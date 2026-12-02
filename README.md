@@ -24,6 +24,9 @@ npm run test:ecrans  # captures sur 12 tailles d'écran (dans captures/) + débo
 - `src/3d/` : copie des scènes du studio 3D (`studio-3d/`) utilisées ici : `fusion-or` (héros), `marque-conseil-audit` (audit), `fusion-glisse` (prestations).
 - `public/` : image de partage `og.png`, polices (`f/`), affiches des scènes (`p/`), vidéos mobiles (`v/`), favicon.
 
+## Scène du héros
+`fusion-or` est rendue sur fond transparent, directement posée sur le bleu nuit du site (aucun masque ni fondu). La vidéo mobile `public/v/fusion-or.mp4` est rendue avec le studio 3D puis composée sur exactement `#0e1733` en RGB avant l'encodage BT.709, sinon le bleu dérive de quelques points et un carré apparaît. L'affiche `public/p/fusion-or.webp` garde la transparence.
+
 ## Règles de la page
 Pas de cartes ni d'ombres, symbole à 3 endroits max (barre, héros, prestations), 3 animations, peu de texte, aucun effet d'apparition au défilement sur le texte.
 

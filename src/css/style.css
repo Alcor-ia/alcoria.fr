@@ -195,7 +195,7 @@ p { text-wrap: pretty; }
 /* v1.6: bigger hero symbol (live scene zoomed via data-zoom; videos and poster scaled) */
 .hero-sym .scene { background-size: 175%; -webkit-mask-image: radial-gradient(closest-side, #000 78%, transparent); mask-image: radial-gradient(closest-side, #000 78%, transparent); }
 .hero-sym .scene .vid { transform: scale(1.75); }
-@media (max-width: 900px) { .hero-sym .scene { background-size: 135%; } .hero-sym .scene .vid { transform: scale(1.35) translateY(4%); } }
+@media (max-width: 900px) { .hero-sym .scene { background-size: 135%; } .hero-sym .scene .vid { transform: scale(1.35); } }
 
 /* v1.7 blog: article pages and index. Reading column ~68ch, same type and palette as the landing. */
 .nav-droite { display: flex; align-items: center; gap: clamp(14px, 2.4vw, 28px); }
@@ -240,3 +240,6 @@ p { text-wrap: pretty; }
 @media (max-width: 560px) { .nav .btn.petit { padding: 0 .9em; font-size: .85rem; } }
 /* v1.8 section 5 centred on the reader: heading instead of the founders' names */
 .nous .h2 { max-width: 13em; }
+/* v1.9 hero scene rendered on the exact site nuit: no mask, no fade */
+.hero-sym .scene { -webkit-mask-image: none; mask-image: none; background-color: var(--nuit); }
+.scene:has(canvas.on), .scene:has(.vid.on) { background-image: none !important; }
