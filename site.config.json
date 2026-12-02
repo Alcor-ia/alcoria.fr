@@ -1,0 +1,24 @@
+{
+  "url": "https://alcoria.fr",
+  "_url_note": "Domaine à confirmer. Toutes les URL absolues (canonical, sitemap, RSS, données structurées) en dépendent.",
+  "nom": "Alcoria",
+  "langue": "fr-FR",
+  "titre": "Alcoria · On vient voir ce que l'IA peut reprendre dans votre travail",
+  "description": "Conseil et formation IA près d'Avignon. On vient voir ce que l'IA peut reprendre dans votre entreprise.",
+  "resume": "Alcoria est une société de conseil et de formation en intelligence artificielle installée près d'Avignon (Vaucluse). Elle fait des audits d'entreprise d'un ou deux jours sur place pour décider quoi automatiser avec l'IA et dans quel ordre, des formations (initiation, ou pratique sur Le Chat, Claude, Mistral Vibe, Claude Code), des outils sur mesure, et un suivi quand une nouveauté touche le métier du client.",
+  "ville": "Avignon",
+  "departement": "Vaucluse",
+  "region": "Provence-Alpes-Côte d'Azur",
+  "pays": "FR",
+  "zones": ["Vaucluse", "Bouches-du-Rhône", "Gard"],
+  "prestations": [
+    { "nom": "Audit d'entreprise", "description": "Un ou deux jours sur place, puis un document qui dit quoi automatiser avec l'IA et dans quel ordre." },
+    { "nom": "Formation IA", "description": "Initiation pour toute l'équipe, ou pratique sur Le Chat, Claude, Mistral Vibe, Claude Code." },
+    { "nom": "Outils sur mesure", "description": "Fabrication de l'outil IA dont l'entreprise a besoin." },
+    { "nom": "Suivi", "description": "Mise à jour des outils quand une nouveauté touche le métier du client." }
+  ],
+  "auteurs": {
+    "tom": { "nom": "Tom Andrieu", "role": "Directeur général", "linkedin": "https://www.linkedin.com/in/andrieu-tom/" },
+    "gabriel": { "nom": "Gabriel Desbouis", "role": "Président", "linkedin": "https://www.linkedin.com/in/gabriel-desbouis/" }
+  }
+}
