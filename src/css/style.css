@@ -147,3 +147,13 @@ p { text-wrap: pretty; }
   .hero h1 { font-size: clamp(1.8rem, 9svh, 3.4rem); }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+
+/* v1.3: one line per idea, no subtext */
+.deux > .fort { padding-right: clamp(24px, 5vw, 96px); max-width: 16em; }
+.deux > .fort + .fort { padding-left: clamp(24px, 5vw, 96px); padding-right: 0; border-left: 1px solid var(--trait); }
+.nous-txt { grid-template-columns: 1fr; }
+.nous-txt .fort { max-width: 28em; }
+@media (max-width: 900px) {
+  .deux > .fort, .deux > .fort + .fort { padding: 0; border: 0; }
+  .deux > .fort + .fort { margin-top: 32px; padding-top: 32px; border-top: 1px solid var(--trait); }
+}
