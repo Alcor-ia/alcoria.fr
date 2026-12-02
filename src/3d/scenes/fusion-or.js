@@ -46,10 +46,24 @@ export function setup({ stage, camera, scene }) {
   // la lumière derrière l'étoile : une petite nappe chaude en retrait, gardée dans l'axe caméra → étoile
   const pool = lightPool({ color: palette.orPale, size: 1.15, power: 1.35 }); pool.position.z = POOL; scene.add(pool);
 
+  // the symbol turns toward the pointer (anywhere on the page, eased), on top of its own slow sway
+  const vise = { x: 0, y: 0 }, cible = { x: 0, y: 0 };
+  const suit = e => {
+    const r = stage.canvas.getBoundingClientRect(); if (!r.width) return;
+    cible.x = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / (window.innerWidth / 2)));
+    cible.y = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / (window.innerHeight / 2)));
+  };
+  if (typeof window !== 'undefined' && !stage.canvas.closest?.('[data-render]')) {
+    window.addEventListener('pointermove', suit, { passive: true });
+    document.documentElement.addEventListener('pointerleave', () => { cible.x = cible.y = 0; });
+  }
+
   return {
     update(t) {
       const p = phase(t, meta.duration), a = p * TAU;
-      rig.rotation.set(0.07 * Math.sin(a + 0.4), 0.44 * Math.sin(a), 0.02 * Math.sin(2 * a));
+      vise.x += (cible.x - vise.x) * 0.05; vise.y += (cible.y - vise.y) * 0.05;
+      const ampl = 1 - 0.6 * Math.min(1, Math.hypot(vise.x, vise.y));   // its own sway quiets down while it watches
+      rig.rotation.set(0.07 * ampl * Math.sin(a + 0.4) + 0.38 * vise.y, 0.44 * ampl * Math.sin(a) + 0.62 * vise.x, 0.02 * Math.sin(2 * a) - 0.08 * vise.x);
       rig.position.y = 0.025 * Math.sin(a + 1);
       // les boîtes à lumière glissent sur l'or (le studio tourne un peu autour de l'objet), et un reflet fait le tour
       scene.environmentRotation.y = 0.35 * Math.sin(a - 0.9);

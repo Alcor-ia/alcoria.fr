@@ -263,3 +263,10 @@ p { text-wrap: pretty; }
 .montant { flex: none; font: 800 clamp(1.35rem, 2.2vw, 2.1rem)/1 var(--f-titre); letter-spacing: -.03em; white-space: nowrap; }
 .montant small { font-size: .5em; font-weight: 600; color: var(--gris); letter-spacing: 0; margin-left: .15em; }
 .tarifs-note { margin-top: 20px; color: var(--gris); font-size: .95rem; }
+/* v1.12 the companion (src/js/compagnon.js): the symbol following the pointer from a distance */
+.compagnon { position: fixed; z-index: 40; left: 0; top: 0; width: 30px; height: 30px; pointer-events: none; opacity: 0; transition: opacity .5s ease;
+  --la: var(--or); --lb: var(--orpale); --oeil: var(--papier); will-change: transform; }
+.compagnon.on { opacity: 1; }
+.compagnon.clair { --la: var(--encre); --lb: var(--gris); --oeil: var(--encre); }
+.compagnon .cp-corps { width: 100%; height: 100%; }
+.compagnon path, .compagnon circle { transition: fill .35s ease; }
