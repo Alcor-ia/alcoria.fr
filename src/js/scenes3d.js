@@ -3,9 +3,9 @@ import * as THREE from 'three';
 import { createStage } from '../3d/core/stage.js';
 import * as fusionOr from '../3d/scenes/fusion-or.js';
 import * as eclate from '../3d/scenes/eclate.js';
-import * as cadran from '../3d/scenes/fusion-cadran.js';
+import * as audit from '../3d/scenes/marque-conseil-audit.js';
 
-const SCENES = { 'fusion-or': fusionOr, 'eclate': eclate, 'fusion-cadran': cadran };
+const SCENES = { 'fusion-or': fusionOr, 'eclate': eclate, 'marque-conseil-audit': audit };
 
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));

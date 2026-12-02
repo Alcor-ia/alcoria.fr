@@ -88,7 +88,7 @@ p { text-wrap: pretty; }
 .audit-txt { align-self: center; display: grid; gap: clamp(20px, 2.6vw, 34px); padding: var(--sec) clamp(24px, 4vw, 72px) var(--sec) var(--gl); }
 .audit-txt p:not(.grand) { font-size: clamp(1.05rem, 1.35vw, 1.3rem); color: var(--texte2); max-width: 28em; }
 .audit-sym { position: relative; min-height: 420px; }
-.audit-sym .scene { position: absolute; inset: 0; background-color: var(--papier2); }
+.audit-sym .scene { position: absolute; inset: 0; background-color: var(--papier); }
 
 /* 4. prestations: nuit, scene left, numbered list right */
 .presta { background: var(--nuit); color: var(--papier); }
