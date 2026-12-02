@@ -238,3 +238,5 @@ p { text-wrap: pretty; }
 .blog-liste p { color: var(--texte2); max-width: 40em; }
 .blog-liste .article-meta { margin-top: .2em; }
 @media (max-width: 560px) { .nav .btn.petit { padding: 0 .9em; font-size: .85rem; } }
+/* v1.8 section 5 centred on the reader: heading instead of the founders' names */
+.nous .h2 { max-width: 13em; }
