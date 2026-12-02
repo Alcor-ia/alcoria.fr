@@ -1,5 +1,6 @@
 // Decides how the scenes play. Phones and tablets get light looping videos (rendered from the same
 import './ui.js';
+import './pied.js';
 // studio scenes); desktops get the live three.js scenes, loaded only then (app3d.js).
 // iOS notes: each video is fetched whole and played from a blob: URL (Safari will not play mp4 from a
 // server that ignores Range requests), attributes are set before the source, and if autoplay is refused

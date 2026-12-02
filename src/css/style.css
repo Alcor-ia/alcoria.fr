@@ -120,10 +120,6 @@ p { text-wrap: pretty; }
 .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 8px; }
 .relais { color: rgba(239,237,232,.55); font-size: .95rem; max-width: 30em; margin-top: clamp(16px, 3vw, 40px); }
 
-/* footer */
-.pied { background: var(--nuit); color: rgba(239,237,232,.55); font-size: .88rem; padding-bottom: env(safe-area-inset-bottom, 0px); }
-.pied-in { display: flex; justify-content: space-between; gap: 8px 24px; flex-wrap: wrap; padding-block: 28px; border-top: 1px solid var(--traitn); }
-.pied a { text-decoration: none; } .pied a:hover { color: var(--papier); }
 
 /* tablets and phones */
 @media (max-width: 900px) {
@@ -171,3 +167,32 @@ p { text-wrap: pretty; }
 .nous-txt { border-top-color: var(--traitn); }
 .nous-txt .fort { color: var(--papier); }
 .contact { border-top: 1px solid var(--traitn); }
+
+/* footer: the Big Dipper drawn in fine lines (find Alcor next to Mizar with the pointer),
+   live Avignon time, and a giant wordmark lit by a gold spotlight that follows the pointer */
+.pied { position: relative; background: var(--nuit); color: var(--papier); overflow: hidden; padding-bottom: env(safe-area-inset-bottom, 0px); border-top: 1px solid var(--traitn); }
+.ciel { position: relative; height: clamp(220px, 32vw, 460px); }
+.ciel-c { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: crosshair; }
+.ciel-msg { position: absolute; right: var(--gr); bottom: 12px; font: italic 500 clamp(1rem, 1.6vw, 1.5rem)/1 var(--f-titre); color: var(--or); opacity: 0; transform: translateY(8px); transition: opacity .6s ease, transform .6s var(--ease); pointer-events: none; }
+.ciel.trouve .ciel-msg { opacity: 1; transform: none; }
+.pied-haut { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto; gap: 28px clamp(24px, 4vw, 64px); align-items: start; padding-block: clamp(28px, 4vw, 48px); border-top: 1px solid var(--traitn); }
+.pied-col { display: grid; gap: 6px; }
+.pied a { text-decoration: none; color: rgba(239,237,232,.72); transition: color .2s ease; }
+.pied a:hover { color: var(--or); }
+.pied-col a { font: 500 clamp(1rem, 1.25vw, 1.2rem)/1.5 var(--f-titre); }
+.heure { color: rgba(239,237,232,.6); font-size: .95rem; }
+.heure-h { font: 700 clamp(2.4rem, 4vw, 3.8rem)/.9 var(--f-titre); letter-spacing: -.04em; color: var(--papier); font-variant-numeric: tabular-nums; }
+.heure-h .sep { animation: clignote 2s steps(1) infinite; }
+@keyframes clignote { 50% { opacity: .25; } }
+.haut { justify-self: end; font: 500 .95rem/1 var(--f-titre); display: inline-flex; gap: .5em; align-items: center; min-height: 44px; padding: 0 1.1em; border: 1px solid var(--traitn); border-radius: 999px; }
+.haut:hover { border-color: var(--or); }
+.geant { --mx: 50%; --my: 40%; padding-inline: var(--gl) var(--gr); line-height: .78; margin-top: clamp(8px, 2vw, 24px); user-select: none; }
+.geant span { display: block; font: 500 clamp(5rem, 32vw, 36rem)/.78 var(--f-marque); letter-spacing: -.055em; white-space: nowrap; text-align: center; transform: translateY(.06em);
+  color: transparent; -webkit-background-clip: text; background-clip: text;
+  background-image: radial-gradient(circle at var(--mx) var(--my), var(--or) 0, rgba(233,196,106,.55) 9%, rgba(239,237,232,.09) 26%, rgba(239,237,232,.06) 60%); }
+.pied-bas { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px 24px; padding-block: 18px 22px; font-size: .85rem; color: rgba(239,237,232,.45); border-top: 1px solid var(--traitn); position: relative; }
+@media (max-width: 900px) {
+  .pied-haut { grid-template-columns: 1fr 1fr; }
+  .heure { grid-row: 1; grid-column: 1 / -1; }
+  .haut { justify-self: start; }
+}
