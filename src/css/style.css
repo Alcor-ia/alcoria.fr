@@ -160,3 +160,14 @@ p { text-wrap: pretty; }
 /* v1.4: copy pass (no section eyebrow, no numbering on a non-sequence) */
 .liste li { grid-template-columns: minmax(0, 1fr); }
 .contact .h2 { max-width: 12em; }
+/* v1.5: prestations on papier with the fused symbol (fusion-glisse); founders move to nuit */
+.presta { background: var(--papier); color: var(--encre); border-top: 1px solid var(--trait); }
+.presta-sym .scene { background-color: var(--papier); -webkit-mask-image: none; mask-image: none; }
+.liste li { border-top-color: var(--trait); }
+.liste li:last-child { border-bottom-color: var(--trait); }
+.liste p { color: var(--texte2); }
+.nous { background: var(--nuit); color: var(--papier); }
+.noms .et { color: rgba(239,237,232,.5); }
+.nous-txt { border-top-color: var(--traitn); }
+.nous-txt .fort { color: var(--papier); }
+.contact { border-top: 1px solid var(--traitn); }
