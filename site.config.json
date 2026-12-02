@@ -10,15 +10,47 @@
   "departement": "Vaucluse",
   "region": "Provence-Alpes-Côte d'Azur",
   "pays": "FR",
-  "zones": ["Vaucluse", "Bouches-du-Rhône", "Gard"],
+  "zones": [
+    "Vaucluse",
+    "Bouches-du-Rhône",
+    "Gard"
+  ],
   "prestations": [
-    { "nom": "Audit d'entreprise", "description": "Un ou deux jours sur place, puis un document qui dit quoi automatiser avec l'IA et dans quel ordre." },
-    { "nom": "Formation IA", "description": "Initiation pour toute l'équipe, ou pratique sur Le Chat, Claude, Mistral Vibe, Claude Code." },
-    { "nom": "Outils sur mesure", "description": "Fabrication de l'outil IA dont l'entreprise a besoin." },
-    { "nom": "Suivi", "description": "Mise à jour des outils quand une nouveauté touche le métier du client." }
+    {
+      "nom": "Audit d'entreprise",
+      "description": "Un ou deux jours sur place, puis un document qui dit quoi automatiser avec l'IA et dans quel ordre.",
+      "prix": "2 400 € HT, déduit de la mise en place si elle est signée dans les 3 mois",
+      "prixMin": 2400
+    },
+    {
+      "nom": "Formation IA",
+      "description": "Initiation pour toute l'équipe, ou pratique sur Le Chat, Claude, Mistral Vibe, Claude Code.",
+      "prix": "atelier de découverte de 3 h : 990 € HT ; journée de formation (12 personnes au plus) : 1 000 € HT",
+      "prixMin": 990
+    },
+    {
+      "nom": "Outils sur mesure",
+      "description": "Fabrication de l'outil IA dont l'entreprise a besoin.",
+      "prix": "premier outil (skill) : 1 500 € HT ; outil plus large chiffré après l'audit",
+      "prixMin": 1500
+    },
+    {
+      "nom": "Suivi",
+      "description": "Mise à jour des outils quand une nouveauté touche le métier du client.",
+      "prix": "à partir de 150 € HT par mois",
+      "prixMin": 150
+    }
   ],
   "auteurs": {
-    "tom": { "nom": "Tom Andrieu", "role": "Directeur général", "linkedin": "https://www.linkedin.com/in/andrieu-tom/" },
-    "gabriel": { "nom": "Gabriel Desbouis", "role": "Président", "linkedin": "https://www.linkedin.com/in/gabriel-desbouis/" }
+    "tom": {
+      "nom": "Tom Andrieu",
+      "role": "Directeur général",
+      "linkedin": "https://www.linkedin.com/in/andrieu-tom/"
+    },
+    "gabriel": {
+      "nom": "Gabriel Desbouis",
+      "role": "Président",
+      "linkedin": "https://www.linkedin.com/in/gabriel-desbouis/"
+    }
   }
 }

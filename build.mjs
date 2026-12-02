@@ -33,7 +33,7 @@ const organisation = () => ({
   areaServed: cfg.zones.map(z => ({ '@type': 'AdministrativeArea', name: z })),
   founder: Object.keys(cfg.auteurs).map(k => ({ '@id': `${URL0}/#${k}` })),
   knowsAbout: ['Intelligence artificielle', 'Automatisation', 'Formation IA', 'Claude Code', 'Mistral', 'IA souveraine'],
-  hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Prestations', itemListElement: cfg.prestations.map(p => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: p.nom, description: p.description } })) },
+  hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Prestations', itemListElement: cfg.prestations.map(p => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: p.nom, description: p.description }, ...(p.prixMin ? { priceSpecification: { '@type': 'PriceSpecification', minPrice: p.prixMin, priceCurrency: 'EUR', valueAddedTaxIncluded: false }, description: p.prix } : {}) })) },
 });
 
 // ---------- page shell ----------
@@ -158,13 +158,13 @@ const llms = articles => `# ${cfg.nom}
 Basée à ${cfg.ville} (${cfg.departement}). Intervient en ${cfg.zones.join(', ')}.
 
 ## Prestations
-${cfg.prestations.map(p => `- **${p.nom}** : ${p.description}`).join('\n')}
+${cfg.prestations.map(p => `- **${p.nom}** : ${p.description}${p.prix ? ` Prix : ${p.prix}.` : ''}`).join('\n')}
 
 ## Fondateurs
 ${Object.values(cfg.auteurs).map(a => `- ${a.nom}, ${a.role} : ${a.linkedin}`).join('\n')}
 
 ## Pages
-- [Accueil](${URL0}/) : présentation, audit, prestations, contact
+- [Accueil](${URL0}/) : présentation, audit, prestations, prix, contact
 ${articles.length ? `- [Blog](${URL0}/blog/)\n${articles.map(a => `- [${a.titre}](${URL0}/blog/${a.slug}/) : ${a.description}`).join('\n')}` : ''}
 `;
 

@@ -253,3 +253,13 @@ p { text-wrap: pretty; }
 .presta .liste li { border-top-color: var(--traitn); }
 .presta .liste li:last-child { border-bottom-color: var(--traitn); }
 @media (min-width: 901px) { .presta-sym .scene { inset: 50% 0 auto; aspect-ratio: 16 / 9; transform: translateY(-50%); } }
+/* v1.11 prices: a plain list, name on the left and amount on the right (Gabriel's grid, Dec 2026) */
+.prix { background: var(--papier2); border-top: 1px solid var(--trait); padding-block: var(--sec); }
+.prix .h2 { margin-bottom: clamp(36px, 5vw, 72px); }
+.tarifs { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--trait); max-width: 64rem; }
+.tarifs li { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; padding-block: clamp(20px, 2.4vw, 32px); border-bottom: 1px solid var(--trait); }
+.tarifs h3 { font-weight: 800; font-size: clamp(1.35rem, 2.2vw, 2.1rem); line-height: 1.05; letter-spacing: -.035em; }
+.tarifs p { margin-top: .35em; color: var(--texte2); font-size: clamp(1rem, 1.15vw, 1.12rem); max-width: 30em; }
+.montant { flex: none; font: 800 clamp(1.35rem, 2.2vw, 2.1rem)/1 var(--f-titre); letter-spacing: -.03em; white-space: nowrap; }
+.montant small { font-size: .5em; font-weight: 600; color: var(--gris); letter-spacing: 0; margin-left: .15em; }
+.tarifs-note { margin-top: 20px; color: var(--gris); font-size: .95rem; }
