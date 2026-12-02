@@ -157,3 +157,6 @@ p { text-wrap: pretty; }
   .deux > .fort, .deux > .fort + .fort { padding: 0; border: 0; }
   .deux > .fort + .fort { margin-top: 32px; padding-top: 32px; border-top: 1px solid var(--trait); }
 }
+/* v1.4: copy pass (no section eyebrow, no numbering on a non-sequence) */
+.liste li { grid-template-columns: minmax(0, 1fr); }
+.contact .h2 { max-width: 12em; }
