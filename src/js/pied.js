@@ -1,8 +1,9 @@
 // Footer: live time in Avignon, and the giant "alcoria" drawn as a field of stars in 3D.
-// The word is sampled from the brand font into a few thousand points with a little depth; the
-// pointer tilts the whole field and pushes the stars aside as it passes; they spring back. The seven stars of the Big Dipper sit brighter across the word,
-// linked by a fine line, and Alcor (the eyesight test the name comes from) shows up in gold
-// when the pointer comes close to Mizar.
+// The word is sampled from the brand font into a few thousand points with a little depth. The "o" is
+// replaced by the symbol, sampled the same way in gold. The seven stars of the Big Dipper sit on the
+// letters themselves (top and foot of the l, the c, the arm of the r, the dot of the i, the a), and the
+// dot of the i is Mizar: Alcor, the eyesight test the name comes from, shows up beside it in gold when the
+// pointer comes close. The pointer tilts the field and pushes the stars aside; they spring back.
 const pied = document.querySelector('.pied');
 if (pied) {
   const reduit = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -19,46 +20,79 @@ if (pied) {
   tic(); setInterval(tic, 15000);
 
   const boite = pied.querySelector('.geant'), c = boite.querySelector('canvas'), g = c.getContext('2d');
-  const MOT = 'alcoria';
-  // Big Dipper, x/y as fractions of the word box (real asterism shape, flipped to read left to right)
-  const OURSE = { dubhe: [.04, .30], merak: [.06, .78], phecda: [.30, .88], megrez: [.37, .50],
-    alioth: [.54, .44], mizar: [.70, .30], alkaid: [.95, .58] };
+  const FONTE = '"Instrument Sans", "Helvetica Neue", Arial, sans-serif';
+  // the symbol, as in the charte (viewBox 4.8 4.8 90.4 90.4); blade 1 is drawn again inside blade 4 (interlock)
+  const LAMES = ['M16 16 L52.87 6.81 A38 38 0 0 1 25.2 52.87Z', 'M84 16 L93.19 52.87 A38 38 0 0 1 47.13 25.2Z',
+    'M84 84 L47.13 93.19 A38 38 0 0 1 74.8 47.13Z', 'M16 84 L6.81 47.13 A38 38 0 0 1 52.87 74.8Z'];
   const TRAITS = [['dubhe', 'merak'], ['merak', 'phecda'], ['phecda', 'megrez'], ['megrez', 'dubhe'], ['megrez', 'alioth'], ['alioth', 'mizar'], ['mizar', 'alkaid']];
+  const COUL = { mot: [239, 237, 232], a: [233, 196, 106], b: [246, 231, 189] };
 
-  let W = 0, H = 0, pts = [], boiteMot = null, vise = [0, 0], cible = [0, 0], ptr = null, vu = 0, trouve = false, visible = false;
+  let W = 0, H = 0, pts = [], ourse = {}, vise = [0, 0], cible = [0, 0], ptr = null, vu = 0, trouve = false, visible = false;
 
   async function construire() {
     const d = Math.min(devicePixelRatio || 1, 2);
     W = c.clientWidth; H = c.clientHeight; if (!W || !H) return;
     c.width = W * d; c.height = H * d; g.setTransform(d, 0, 0, d, 0, 0);
-    try { await document.fonts.load('500 200px "Instrument Sans"'); } catch {}
-    // sample the word into points
-    const off = document.createElement('canvas'), o = off.getContext('2d');
+    try { await document.fonts.load(`500 200px ${FONTE}`); } catch {}
+    const off = document.createElement('canvas'), o = off.getContext('2d', { willReadFrequently: true });
     const ow = Math.min(1400, Math.round(W)), oh = Math.round(ow * H / W);
     off.width = ow; off.height = oh;
-    let fs = oh * 1.05; o.font = `500 ${fs}px "Instrument Sans", "Helvetica Neue", Arial, sans-serif`;
-    o.letterSpacing = '-0.05em';
-    const mw = o.measureText(MOT).width; if (mw > ow * .96) { fs *= ow * .96 / mw; o.font = `500 ${fs}px "Instrument Sans", "Helvetica Neue", Arial, sans-serif`; }
-    const tw = o.measureText(MOT).width;
+    let fs = oh * 1.05;
+    const police = () => { o.font = `500 ${fs}px ${FONTE}`; o.letterSpacing = '-0.05em'; };
+    police();
+    const largeur = s => o.measureText(s).width;
+    // layout: "alc", the symbol in place of the o (its own width, a small gap on each side), "ria"
+    let xh, S, gap, wAlc, wRia, total;
+    const mesure = () => {
+      xh = o.measureText('o').actualBoundingBoxAscent; S = xh * 1.15; gap = xh * .1;
+      wAlc = largeur('alc'); wRia = largeur('ria'); total = wAlc + gap * 2 + S + wRia;
+    };
+    mesure();
+    if (total > ow * .96) { fs *= ow * .96 / total; police(); mesure(); }
+    const x0 = (ow - total) / 2, base = oh * .86, xRia = x0 + wAlc + gap * 2 + S;
+    const bornes = { 0: [x0, x0 + largeur('a')], 1: [x0 + largeur('a'), x0 + largeur('al')], 2: [x0 + largeur('al'), x0 + wAlc],
+      3: [x0 + wAlc, xRia], 4: [xRia, xRia + largeur('r')], 5: [xRia + largeur('r'), xRia + largeur('ri')], 6: [xRia + largeur('ri'), xRia + wRia] };
     o.fillStyle = '#fff'; o.textBaseline = 'alphabetic';
-    const base = oh * .86; o.fillText(MOT, (ow - tw) / 2, base);
-    const data = o.getImageData(0, 0, ow, oh).data;
+    o.fillText('alc', x0, base); o.fillText('ria', xRia, base);
+    const mot = o.getImageData(0, 0, ow, oh).data;
+    // the symbol in the o's place, a little larger than the x-height, centred on it
+    o.clearRect(0, 0, ow, oh);
+    const cx0 = (bornes[3][0] + bornes[3][1]) / 2, cy0 = base - xh / 2;
+    o.save(); o.translate(cx0 - S / 2, cy0 - S / 2); o.scale(S / 90.4, S / 90.4); o.translate(-4.8, -4.8);
+    const P = LAMES.map(s => new Path2D(s));
+    o.fillStyle = '#f00'; o.fill(P[0]); o.fill(P[2]); o.fillStyle = '#0f0'; o.fill(P[1]); o.fill(P[3]);
+    o.clip(P[3]); o.fillStyle = '#f00'; o.fill(P[0]); o.restore();
+    const sym = o.getImageData(0, 0, ow, oh).data;
+
     const pas = Math.max(3, Math.round(ow / 260)), k = W / ow;
     pts = [];
+    const etoile = (x, y, ton, lettre) => ({ x, y, z: (Math.random() - .5) * W * .05, r: Math.random() < .06 ? 1.5 : .55 + Math.random() * .6, p: Math.random() * 6.28, ton, lettre, ox: 0, oy: 0, vx: 0, vy: 0 });
+    const lettreDe = x => { for (const i in bornes) if (x >= bornes[i][0] && x < bornes[i][1]) return +i; return -1; };
     for (let y = 0; y < oh; y += pas) for (let x = 0; x < ow; x += pas) {
-      if (data[(y * ow + x) * 4 + 3] > 128) {
-        const jx = x + (Math.random() - .5) * pas, jy = y + (Math.random() - .5) * pas;
-        pts.push({ x: jx * k - W / 2, y: jy * k - H / 2, z: (Math.random() - .5) * W * .05, r: Math.random() < .06 ? 1.5 : .55 + Math.random() * .6, p: Math.random() * 6.28, ox: 0, oy: 0, vx: 0, vy: 0 });
-      }
+      const i = (y * ow + x) * 4, jx = x + (Math.random() - .5) * pas, jy = y + (Math.random() - .5) * pas;
+      if (mot[i + 3] > 128) pts.push(etoile(jx, jy, 'mot', lettreDe(x)));
+      else if (sym[i + 3] > 128) pts.push(etoile(jx, jy, sym[i] > sym[i + 1] ? 'a' : 'b', 3));
     }
-    // fit the word to the box whatever the font metrics did (letter-spacing support varies)
-    let x0 = Infinity, x1 = -Infinity; for (const q of pts) { if (q.x < x0) x0 = q.x; if (q.x > x1) x1 = q.x; }
-    const sc = Math.min(1, W * .94 / (x1 - x0)), cx = (x0 + x1) / 2;
-    for (const q of pts) q.x = (q.x - cx) * sc;
-    const motW = (x1 - x0) * sc;
+    // fit the word to the box whatever the font metrics did, then move to centred screen units
+    let a0 = Infinity, a1 = -Infinity; for (const q of pts) { if (q.x < a0) a0 = q.x; if (q.x > a1) a1 = q.x; }
+    const sc = Math.min(1, ow * .94 / (a1 - a0)) * k, mx = (a0 + a1) / 2;
+    for (const q of pts) { q.x = (q.x - mx) * sc; q.y = q.y * k - H / 2; }
+
+    // the Big Dipper, on the letters' own stars
+    const de = n => pts.filter(q => q.lettre === n);
+    const plus = (arr, f) => arr.reduce((b, q) => (f(q) > f(b) ? q : b));
+    const l = de(1), cc = de(2), r = de(4), ii = de(5), a = de(6);
+    const pointI = ii.filter(q => q.y < Math.min(...ii.map(t => t.y)) + xh * k * .32);  // the dot of the i
+    const mzx = pointI.reduce((s, q) => s + q.x, 0) / pointI.length, mzy = pointI.reduce((s, q) => s + q.y, 0) / pointI.length;
+    ourse = {
+      dubhe: plus(l, q => -q.y), merak: plus(l, q => q.y),
+      phecda: plus(cc, q => q.x + q.y * .6), megrez: plus(cc, q => q.x - q.y * .6),
+      alioth: plus(r, q => q.x - q.y), mizar: plus(pointI, q => -Math.hypot(q.x - mzx, q.y - mzy)),
+      alkaid: plus(a, q => q.x - q.y * .4),
+    };
+    for (const n in ourse) { ourse[n].ourse = true; ourse[n].z = W * .015; }
     // a thin halo of loose stars around the word
-    for (let i = 0; i < 160; i++) pts.push({ x: (Math.random() - .5) * W, y: (Math.random() - .5) * H, z: (Math.random() - .5) * W * .3, r: .4 + Math.random() * .5, p: Math.random() * 6.28, loin: true, ox: 0, oy: 0, vx: 0, vy: 0 });
-    boiteMot = { x: -motW / 2, y: base * k - fs * .78 * k - H / 2, w: motW, h: fs * .78 * k };
+    for (let i = 0; i < 160; i++) pts.push({ x: (Math.random() - .5) * W, y: (Math.random() - .5) * H, z: (Math.random() - .5) * W * .3, r: .4 + Math.random() * .5, p: Math.random() * 6.28, ton: 'mot', loin: true, ox: 0, oy: 0, vx: 0, vy: 0 });
     dessin(0);
   }
 
@@ -70,7 +104,11 @@ if (pied) {
     const f = W * 1.4 / (W * 1.4 + z2);
     return [W / 2 + x1 * f, H / 2 + y1 * f, f];
   };
-  const ourse = k => { const [u, v] = OURSE[k]; return [boiteMot.x + u * boiteMot.w, boiteMot.y + v * boiteMot.h, W * .02]; };
+  const halo = (X, Y, rayon, rgb, alpha) => {
+    const gr = g.createRadialGradient(X, Y, 0, X, Y, rayon);
+    gr.addColorStop(0, `rgba(${rgb},${alpha})`); gr.addColorStop(1, `rgba(${rgb},0)`);
+    g.fillStyle = gr; g.beginPath(); g.arc(X, Y, rayon, 0, 6.29); g.fill();
+  };
 
   function dessin(t) {
     if (!pts.length) return;
@@ -78,43 +116,45 @@ if (pied) {
     const auto = reduit ? 0 : Math.sin(t / 4200) * .07;
     const ry = vise[0] + auto, rx = vise[1] + (reduit ? 0 : Math.cos(t / 5300) * .03);
     g.clearRect(0, 0, W, H);
-    // word stars: pushed aside by the pointer like a hand through dust, springing back after; gold near it
     const R = Math.max(70, W * .085);
     for (const s of pts) {
       let [X, Y, f] = proj(s.x, s.y, s.z, ry, rx);
       if (ptr && !reduit) {
-        const dx = X + s.ox - ptr[0], dy = Y + s.oy - ptr[1], d = Math.hypot(dx, dy) || 1;
-        if (d < R) { const q = (1 - d / R) ** 2 * (s.loin ? 1.4 : 2.6); s.vx += dx / d * q; s.vy += dy / d * q; }
+        const dx = X + s.ox - ptr[0], dy = Y + s.oy - ptr[1], dd = Math.hypot(dx, dy) || 1;
+        if (dd < R) { const q = (1 - dd / R) ** 2 * (s.loin ? 1.4 : s.ourse ? 1.2 : 2.6); s.vx += dx / dd * q; s.vy += dy / dd * q; }
       }
       s.vx = (s.vx - s.ox * .045) * .86; s.vy = (s.vy - s.oy * .045) * .86;
       s.ox += s.vx; s.oy += s.vy;
-      X += s.ox; Y += s.oy;
+      s.X = X + s.ox; s.Y = Y + s.oy; s.f = f;
+      if (s.ourse) continue;
       const vit = Math.min(1, Math.hypot(s.vx, s.vy) / 3);
-      let a = (s.loin ? .25 : .5) + .3 * Math.sin(t / 800 + s.p) + vit * .4;
-      let or = 0;
-      if (ptr) { const dd = Math.hypot(X - ptr[0], Y - ptr[1]); or = Math.max(0, 1 - dd / (W * .14)); }
-      g.globalAlpha = Math.min(1, a + or * .6);
-      g.fillStyle = or > .05 ? `rgb(${239 - 6 * or | 0},${237 - 41 * or | 0},${232 - 126 * or | 0})` : '#efede8';
-      const r = s.r * f * (1 + or * .8);
-      g.fillRect(X - r, Y - r, r * 2, r * 2);
+      const or = ptr ? Math.max(0, 1 - Math.hypot(s.X - ptr[0], s.Y - ptr[1]) / (W * .14)) : 0;
+      const sym = s.ton !== 'mot';
+      g.globalAlpha = Math.min(1, (s.loin ? .25 : sym ? .62 : .5) + .3 * Math.sin(t / 800 + s.p) + vit * .4 + or * .6);
+      const [cr, cg, cb] = COUL[s.ton];
+      g.fillStyle = !sym && or > .05 ? `rgb(${cr - 6 * or | 0},${cg - 41 * or | 0},${cb - 126 * or | 0})` : `rgb(${cr},${cg},${cb})`;
+      const rr = s.r * f * (1 + or * .8) * (sym ? 1.15 : 1);
+      g.fillRect(s.X - rr, s.Y - rr, rr * 2, rr * 2);
     }
-    // Big Dipper over the word
-    const P = {}; for (const k in OURSE) P[k] = proj(...ourse(k), ry, rx);
-    g.globalAlpha = .45; g.strokeStyle = '#e9c46a'; g.lineWidth = 1; g.setLineDash([2, 6]);
-    g.beginPath(); for (const [a, b] of TRAITS) { g.moveTo(P[a][0], P[a][1]); g.lineTo(P[b][0], P[b][1]); } g.stroke(); g.setLineDash([]);
-    for (const k in P) {
-      const [X, Y] = P[k];
-      g.globalAlpha = .25; g.fillStyle = '#efede8'; g.beginPath(); g.arc(X, Y, 7, 0, 6.29); g.fill();
-      g.globalAlpha = 1; g.beginPath(); g.arc(X, Y, 2.4, 0, 6.29); g.fill();
+    // the Big Dipper: a fine line between letters' stars, which warms up as the pointer comes near
+    const O = ourse, pres = n => ptr ? Math.max(0, 1 - Math.hypot(O[n].X - ptr[0], O[n].Y - ptr[1]) / (W * .2)) : 0;
+    g.lineWidth = 1; g.lineCap = 'round';
+    for (const [p, q] of TRAITS) {
+      const chaud = Math.max(pres(p), pres(q));
+      g.globalAlpha = .16 + chaud * .4; g.strokeStyle = chaud > .05 ? '#e9c46a' : '#efede8';
+      g.beginPath(); g.moveTo(O[p].X, O[p].Y); g.lineTo(O[q].X, O[q].Y); g.stroke();
     }
-    // Alcor
-    const [mx, my] = P.mizar, ax = mx + 11, ay = my - 9;
-    const proche = ptr ? Math.max(0, 1 - Math.hypot(ptr[0] - mx, ptr[1] - my) / 120) : 0;
+    g.globalAlpha = 1;
+    for (const n in O) {
+      const s = O[n], sc = .85 + .15 * Math.sin(t / 900 + s.p), rayon = Math.max(9, W * .009) * s.f;
+      halo(s.X, s.Y, rayon * 1.6 * sc, '239,237,232', .22);
+      halo(s.X, s.Y, rayon * .45, '255,253,247', .95);
+    }
+    // Alcor, just beside Mizar (the dot of the i)
+    const mz = O.mizar, ax = mz.X + Math.max(7, W * .007), ay = mz.Y - Math.max(6, W * .006);
+    const proche = ptr ? Math.max(0, 1 - Math.hypot(ptr[0] - mz.X, ptr[1] - mz.Y) / 120) : 0;
     vu += ((trouve ? 1 : proche) - vu) * .1;
-    if (vu > .02) {
-      g.globalAlpha = vu * .35; g.fillStyle = '#e9c46a'; g.beginPath(); g.arc(ax, ay, 12 * vu, 0, 6.29); g.fill();
-      g.globalAlpha = vu; g.beginPath(); g.arc(ax, ay, 2, 0, 6.29); g.fill();
-    }
+    if (vu > .02) { halo(ax, ay, 14 * vu, '233,196,106', .45 * vu); halo(ax, ay, 3, '246,231,189', vu); }
     if (!trouve && proche > .8) { trouve = true; boite.classList.add('trouve'); }
     g.globalAlpha = 1;
   }
