@@ -15,7 +15,7 @@ npm run test:ecrans  # captures sur 12 tailles d'écran (dans captures/) + débo
 - `src/css/style.css` : styles. Palette et lockup de l'identité en usage ; polices Red Hat auto-hébergées.
 - `src/js/main.js` : choisit le rendu des scènes 3D. Ordinateur : three.js en direct (`scenes3d.js`, chargé seulement là). Téléphone/tablette : vidéos mp4 en boucle (`public/v/`).
 - `src/js/ui.js` : la barre du haut passe en clair hors des sections sombres.
-- `src/js/pied.js` : pied de page (heure d'Avignon en direct, Grande Ourse où Alcor apparaît près de Mizar au survol, logotype géant éclairé par le pointeur).
+- `src/js/pied.js` : pied de page (heure d'Avignon en direct ; « alcoria » géant fait d'étoiles en 3D, incliné par le pointeur, avec la Grande Ourse par-dessus et Alcor qui apparaît près de Mizar).
 - `src/3d/` : copie des scènes du studio 3D (`studio-3d/`) utilisées ici : `fusion-or` (héros), `marque-conseil-audit` (audit), `fusion-glisse` (prestations).
 - `public/` : polices (`f/`), affiches des scènes (`p/`), vidéos mobiles (`v/`), favicon.
 
