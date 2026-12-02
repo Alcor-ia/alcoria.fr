@@ -1,0 +1,120 @@
+// Live three.js scenes (desktop only). One WebGL context per visible slot, released off screen.
+import * as THREE from 'three';
+import { createStage } from '../3d/core/stage.js';
+import * as fusionOr from '../3d/scenes/fusion-or.js';
+import * as eclate from '../3d/scenes/eclate.js';
+import * as cadran from '../3d/scenes/fusion-cadran.js';
+
+const SCENES = { 'fusion-or': fusionOr, 'eclate': eclate, 'fusion-cadran': cadran };
+
+const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+
+function scrubProgress(sec) {
+  const r = sec.getBoundingClientRect();
+  const span = r.height - innerHeight;
+  return span > 0 ? clamp(-r.top / span) : 0;
+}
+
+class Slot {
+  constructor(el) {
+    this.el = el; this.name = el.dataset.scene; this.mod = SCENES[this.name];
+    this.meta = { duration: 8, loop: true, poster: 0, stage: {}, ...this.mod.meta };
+    this.scrub = el.closest('[data-scrub]');
+    this.from = +(el.dataset.from ?? 0); this.to = +(el.dataset.to ?? this.meta.duration);
+    this.t = this.meta.poster || 0; this.lastT = -1;
+    this.active = false; this.loading = false; this.visible = false; this.failed = false;
+  }
+  async activate() {
+    if (this.active || this.loading || this.failed) return;
+    this.loading = true;
+    try {
+      const c = document.createElement('canvas');
+      this.el.appendChild(c); this.canvas = c;
+      const cap = +(this.el.dataset.dpr || 1.5);
+      this.stage = createStage(c, { ...this.meta.stage, pixelRatio: Math.min(devicePixelRatio || 1, cap) });
+      this.ctx = { THREE, stage: this.stage, scene: this.stage.scene, camera: this.stage.camera, renderer: this.stage.renderer, params: {}, meta: this.meta };
+      const inst = (await this.mod.setup(this.ctx)) || {};
+      this.update = inst.update || (() => {});
+      this.active = true; this.lastT = -1; this.fresh = true;
+      this.resize();
+    } catch (e) {
+      console.warn('scene', this.name, e); this.failed = true; this.canvas?.remove();
+    }
+    this.loading = false;
+  }
+  deactivate() {
+    if (!this.active) return;
+    this.active = false;
+    try {
+      this.stage.scene.traverse(o => { o.geometry?.dispose?.(); const m = o.material; (Array.isArray(m) ? m : m ? [m] : []).forEach(x => x.dispose?.()); });
+      this.stage.dispose(); this.stage.renderer.forceContextLoss();
+    } catch {}
+    this.canvas.remove(); this.canvas = null; this.stage = null;
+  }
+  resize() {
+    if (!this.active) return;
+    const w = Math.max(1, this.el.clientWidth), h = Math.max(1, this.el.clientHeight);
+    this.stage.setSize(w, h);
+    const cam = this.stage.camera, a = w / h, base = 16 / 9;
+    let zoom = a < base ? Math.max(0.42, Math.pow(a / base, 0.8)) : 1;
+    zoom *= +(this.el.dataset.zoom || 1);
+    cam.zoom = zoom;
+    const shift = w > 900 ? +(this.el.dataset.shift || 0) : 0;
+    if (shift) cam.setViewOffset(w, h, -shift * w, 0, w, h); else cam.clearViewOffset();
+    cam.updateProjectionMatrix();
+    this.lastT = -1;
+  }
+  frame(dt) {
+    if (!this.active || !this.visible) return;
+    let t;
+    if (this.scrub) t = this.from + (this.to - this.from) * scrubProgress(this.scrub);
+    else if (REDUCED) t = this.meta.poster || 0;
+    else { this.t = (this.t + dt) % this.meta.duration; t = this.t; }
+    if (t === this.lastT) return;
+    this.lastT = t;
+    this.update(t, this.ctx); this.stage.render();
+    if (this.fresh) { this.fresh = false; requestAnimationFrame(() => this.canvas?.classList.add('on')); }
+  }
+}
+
+const slots = [...document.querySelectorAll('[data-scene]')].filter(el => SCENES[el.dataset.scene]).map(el => new Slot(el));
+const byEl = new Map(slots.map(s => [s.el, s]));
+
+// stacked layers (offers stage): only the current one holds a WebGL context; the previous one is
+// released once it has faded out
+const sync = s => {
+  if (!s.el.hasAttribute('data-layer')) { if (s.near) s.activate(); else s.deactivate(); return; }
+  clearTimeout(s.off);
+  if (s.near && s.el.classList.contains('now')) s.activate();
+  else if (!s.near) s.deactivate();
+  else s.off = setTimeout(() => { if (!s.el.classList.contains('now')) s.deactivate(); }, 1000);
+};
+const near = new IntersectionObserver(es => es.forEach(e => { const s = byEl.get(e.target); s.near = e.isIntersecting; sync(s); }), { rootMargin: '500px 0px 500px 0px' });
+addEventListener('couche', () => slots.forEach(s => { if (s.el.hasAttribute('data-layer')) { s.lastT = -1; sync(s); } }));
+const seen = new IntersectionObserver(es => es.forEach(e => { const s = byEl.get(e.target); s.visible = e.isIntersecting; s.lastT = -1; }), { rootMargin: '0px' });
+const ro = new ResizeObserver(es => es.forEach(e => byEl.get(e.target)?.resize()));
+slots.forEach(s => { near.observe(s.el); seen.observe(s.el); ro.observe(s.el); });
+
+// text steps inside scrubbed sections
+const scrubs = [...document.querySelectorAll('[data-scrub]')];
+function steps() {
+  for (const sec of scrubs) {
+    const p = scrubProgress(sec);
+    sec.style.setProperty('--p', p.toFixed(4));
+    const items = sec.querySelectorAll('[data-step]');
+    if (!items.length) continue;
+    const n = items.length, k = Math.min(n - 1, Math.floor(p * n * 0.999));
+    items.forEach((it, i) => it.classList.toggle('now', i === k));
+  }
+}
+
+let last = performance.now();
+function loop(now) {
+  const dt = Math.min(0.1, (now - last) / 1000); last = now;
+  steps();
+  for (const s of slots) s.frame(dt);
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+
