@@ -192,3 +192,7 @@ p { text-wrap: pretty; }
   .heure { grid-row: 1; grid-column: 1 / -1; }
   .haut { justify-self: start; }
 }
+/* v1.6: bigger hero symbol (live scene zoomed via data-zoom; videos and poster scaled) */
+.hero-sym .scene { background-size: 175%; -webkit-mask-image: radial-gradient(closest-side, #000 78%, transparent); mask-image: radial-gradient(closest-side, #000 78%, transparent); }
+.hero-sym .scene .vid { transform: scale(1.75); }
+@media (max-width: 900px) { .hero-sym .scene { background-size: 135%; } .hero-sym .scene .vid { transform: scale(1.35) translateY(4%); } }
