@@ -243,3 +243,13 @@ p { text-wrap: pretty; }
 /* v1.9 hero scene rendered on the exact site nuit: no mask, no fade */
 .hero-sym .scene { -webkit-mask-image: none; mask-image: none; background-color: var(--nuit); }
 .scene:has(canvas.on), .scene:has(.vid.on) { background-image: none !important; }
+/* v1.10 prestations on nuit with the formation scene (transparent canvas on the section); section 5 back on papier */
+.presta { background: var(--nuit); color: var(--papier); border-top: 0; }
+.presta-sym .scene { background-color: transparent; background-size: cover; -webkit-mask-image: none; mask-image: none; }
+.presta .liste p { color: var(--texten); }
+.nous { background: var(--papier); color: var(--encre); border-top: 1px solid var(--trait); }
+.nous-txt { border-top-color: var(--trait); }
+.nous-txt .fort { color: var(--encre); }
+.presta .liste li { border-top-color: var(--traitn); }
+.presta .liste li:last-child { border-bottom-color: var(--traitn); }
+@media (min-width: 901px) { .presta-sym .scene { inset: 50% 0 auto; aspect-ratio: 16 / 9; transform: translateY(-50%); } }

@@ -1,6 +1,6 @@
 // Footer: live time in Avignon, and the giant "alcoria" drawn as a field of stars in 3D.
 // The word is sampled from the brand font into a few thousand points with a little depth; the
-// pointer tilts the whole field. The seven stars of the Big Dipper sit brighter across the word,
+// pointer tilts the whole field and pushes the stars aside as it passes; they spring back. The seven stars of the Big Dipper sit brighter across the word,
 // linked by a fine line, and Alcor (the eyesight test the name comes from) shows up in gold
 // when the pointer comes close to Mizar.
 const pied = document.querySelector('.pied');
@@ -48,7 +48,7 @@ if (pied) {
     for (let y = 0; y < oh; y += pas) for (let x = 0; x < ow; x += pas) {
       if (data[(y * ow + x) * 4 + 3] > 128) {
         const jx = x + (Math.random() - .5) * pas, jy = y + (Math.random() - .5) * pas;
-        pts.push({ x: jx * k - W / 2, y: jy * k - H / 2, z: (Math.random() - .5) * W * .05, r: Math.random() < .06 ? 1.5 : .55 + Math.random() * .6, p: Math.random() * 6.28 });
+        pts.push({ x: jx * k - W / 2, y: jy * k - H / 2, z: (Math.random() - .5) * W * .05, r: Math.random() < .06 ? 1.5 : .55 + Math.random() * .6, p: Math.random() * 6.28, ox: 0, oy: 0, vx: 0, vy: 0 });
       }
     }
     // fit the word to the box whatever the font metrics did (letter-spacing support varies)
@@ -57,7 +57,7 @@ if (pied) {
     for (const q of pts) q.x = (q.x - cx) * sc;
     const motW = (x1 - x0) * sc;
     // a thin halo of loose stars around the word
-    for (let i = 0; i < 160; i++) pts.push({ x: (Math.random() - .5) * W, y: (Math.random() - .5) * H, z: (Math.random() - .5) * W * .3, r: .4 + Math.random() * .5, p: Math.random() * 6.28, loin: true });
+    for (let i = 0; i < 160; i++) pts.push({ x: (Math.random() - .5) * W, y: (Math.random() - .5) * H, z: (Math.random() - .5) * W * .3, r: .4 + Math.random() * .5, p: Math.random() * 6.28, loin: true, ox: 0, oy: 0, vx: 0, vy: 0 });
     boiteMot = { x: -motW / 2, y: base * k - fs * .78 * k - H / 2, w: motW, h: fs * .78 * k };
     dessin(0);
   }
@@ -78,12 +78,21 @@ if (pied) {
     const auto = reduit ? 0 : Math.sin(t / 4200) * .07;
     const ry = vise[0] + auto, rx = vise[1] + (reduit ? 0 : Math.cos(t / 5300) * .03);
     g.clearRect(0, 0, W, H);
-    // word stars, gold near the pointer
+    // word stars: pushed aside by the pointer like a hand through dust, springing back after; gold near it
+    const R = Math.max(70, W * .085);
     for (const s of pts) {
-      const [X, Y, f] = proj(s.x, s.y, s.z, ry, rx);
-      let a = (s.loin ? .25 : .5) + .3 * Math.sin(t / 800 + s.p);
+      let [X, Y, f] = proj(s.x, s.y, s.z, ry, rx);
+      if (ptr && !reduit) {
+        const dx = X + s.ox - ptr[0], dy = Y + s.oy - ptr[1], d = Math.hypot(dx, dy) || 1;
+        if (d < R) { const q = (1 - d / R) ** 2 * (s.loin ? 1.4 : 2.6); s.vx += dx / d * q; s.vy += dy / d * q; }
+      }
+      s.vx = (s.vx - s.ox * .045) * .86; s.vy = (s.vy - s.oy * .045) * .86;
+      s.ox += s.vx; s.oy += s.vy;
+      X += s.ox; Y += s.oy;
+      const vit = Math.min(1, Math.hypot(s.vx, s.vy) / 3);
+      let a = (s.loin ? .25 : .5) + .3 * Math.sin(t / 800 + s.p) + vit * .4;
       let or = 0;
-      if (ptr) { const dd = Math.hypot(X - ptr[0], Y - ptr[1]); or = Math.max(0, 1 - dd / (W * .12)); }
+      if (ptr) { const dd = Math.hypot(X - ptr[0], Y - ptr[1]); or = Math.max(0, 1 - dd / (W * .14)); }
       g.globalAlpha = Math.min(1, a + or * .6);
       g.fillStyle = or > .05 ? `rgb(${239 - 6 * or | 0},${237 - 41 * or | 0},${232 - 126 * or | 0})` : '#efede8';
       const r = s.r * f * (1 + or * .8);
@@ -113,11 +122,12 @@ if (pied) {
   const boucle = t => { if (visible) dessin(t); requestAnimationFrame(boucle); };
   const ou = e => {
     const r = c.getBoundingClientRect(); ptr = [e.clientX - r.left, e.clientY - r.top];
-    cible = [(ptr[0] / W - .5) * .5, -(ptr[1] / H - .5) * .35];
+    cible = [(ptr[0] / W - .5) * .8, -(ptr[1] / H - .5) * .5];
   };
-  c.addEventListener('pointermove', ou);
-  c.addEventListener('pointerdown', ou);
-  c.addEventListener('pointerleave', () => { ptr = null; cible = [0, 0]; });
+  // the whole footer listens, so the sky already leans while the pointer is on the links above it
+  pied.addEventListener('pointermove', ou);
+  pied.addEventListener('pointerdown', ou);
+  pied.addEventListener('pointerleave', () => { ptr = null; cible = [0, 0]; });
   let attente; new ResizeObserver(() => { clearTimeout(attente); attente = setTimeout(construire, 120); }).observe(c);
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(c);
   requestAnimationFrame(boucle);
