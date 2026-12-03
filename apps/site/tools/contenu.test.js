@@ -109,3 +109,14 @@ test('pages métiers : pas de pages qui se ressemblent', () => {
 test('le dossier content/blog existe', () => {
   expect(existsSync(path.join(racine, 'blog'))).toBe(true);
 });
+
+const prefixes = { blog: 'blog', guides: 'guides', formations: 'formations', exemples: 'exemples', 'ia-pour': 'metiers' };
+test('liens internes : chaque page visée existe', () => {
+  const morts = [];
+  for (const { dossier, f, p } of fichiers) {
+    for (const [, prefixe, slug] of readFileSync(p, 'utf8').matchAll(/\]\((?:https:\/\/alcoria\.fr)?\/(blog|guides|formations|exemples|ia-pour)\/([a-z0-9-]+)\/?(?:#[^)]*)?\)/g)) {
+      if (!slugs(prefixes[prefixe]).includes(slug)) morts.push(`${dossier}/${f} → /${prefixe}/${slug}/`);
+    }
+  }
+  expect(morts).toEqual([]);
+});
