@@ -98,7 +98,7 @@ On parle comme le voisin de bureau qui sait faire : franc, concret, sans vendre 
 
 | On dit | On ne dit pas | Pourquoi |
 |---|---|---|
-| l'IA, ChatGPT, Le Chat, Claude | LLM, IA générative, modèles de fondation | Ses mots à lui. Il nomme l'outil qu'il a essayé. |
+| l'IA, ChatGPT, Le Chat ou Vibe, Claude | LLM, IA générative, modèles de fondation | Ses mots à lui. Il nomme l'outil qu'il a essayé. |
 | vos devis, vos relances, vos rapports, vos comptes rendus | vos processus, vos workflows, vos cas d'usage | Il pense en tâches, pas en processus. |
 | ce que l'IA peut reprendre, confier à l'IA | automatiser votre entreprise, transformation IA | « Transformation » vend une refonte et fait peur. |
 | un outil qui suit vos règles de rédaction | skill, agent, prompt (sans explication) | « Skill » est notre mot. Il s'explique en clair la première fois. |

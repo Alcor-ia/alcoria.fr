@@ -2,7 +2,7 @@ Statut : brouillon, à relire par gabriel
 
 Dans votre équipe, quelqu'un a probablement déjà collé un document client dans son compte ChatGPT personnel. Vous ne le savez sans doute pas.
 
-Ce n'est pas de la mauvaise volonté. Chacun se débrouille avec l'outil qu'il a trouvé. Certains obtiennent de très bons résultats et les gardent pour eux. D'autres n'osent pas s'y mettre.
+Chacun se débrouille avec l'outil qu'il a trouvé. Certains obtiennent de très bons résultats et les gardent pour eux. D'autres n'osent pas s'y mettre.
 
 Interdire ne règle rien : l'usage passe sur les téléphones, là où vous ne voyez plus rien.
 

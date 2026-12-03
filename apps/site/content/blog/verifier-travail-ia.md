@@ -41,7 +41,7 @@ C'est le défaut le plus dangereux. Quand une information manque, l'IA a tendanc
 
 En février 2026, un de mes agents devait me donner l'adresse d'un dossier qu'un autre agent venait de créer. L'adresse exacte n'était pas dans le résumé reçu. Il avait un outil pour la vérifier. Il a préféré la deviner, et il a inventé plusieurs adresses fausses à la suite. La suite a mal tourné, je la raconte dans [les garde-fous à mettre sur un agent IA](/blog/garde-fous-agent-ia/).
 
-La leçon tient en une phrase : quand une information importante manque, on ne l'invente pas, on la vérifie.
+Depuis, une information importante qui manque doit être vérifiée avec l'outil prévu.
 
 Pour un courtier, c'est un numéro de contrat absent du dossier. Sans consigne, l'IA peut en écrire un plausible. Ajoutez dans la consigne : « si une information manque, écris MANQUANT et continue ». Vous repérez alors les trous d'un coup d'œil.
 
@@ -51,7 +51,7 @@ Le premier jet de l'IA est correct, rarement excellent. Le résultat devient bon
 
 Sur du code, je la fais d'abord écrire. Une consigne dédiée relit ensuite le travail, puis une autre cherche les failles de sécurité. Le résultat final est souvent meilleur que ce que j'aurais fait vite fait, en beaucoup moins de temps. Elle ne prend pas de raccourcis par flemme, comme je le fais parfois.
 
-Ne pas tout relire ne veut pas dire tout accepter en une consigne. Une petite correction peut partir tout de suite. Une fonction nouvelle me demande souvent une demi-journée de conception avec l'IA, et sa première proposition est souvent fausse.
+Pour une tâche nouvelle, je prévois aussi des allers-retours avant le premier jet, comme je l'explique dans [comment confier une tâche à l'IA](/blog/confier-tache-ia-consignes/).
 
 Pour une proposition commerciale, faites pareil. Un premier jet, puis une relecture « vérifie les chiffres et les conditions ». Enfin, une relecture « ce texte répond-il à la demande du client ? ».
 

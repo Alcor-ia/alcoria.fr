@@ -15,7 +15,7 @@ Ne l'interdisez pas : l'usage passera seulement sous le radar. Faites d'abord le
 
 ## Ce qui se passe quand chacun se débrouille
 
-Chacun obtient des résultats différents, et personne ne sait ce qui sort de l'entreprise. Les deux problèmes arrivent ensemble.
+Chacun obtient des résultats différents, et personne ne sait ce qui sort de l'entreprise.
 
 Dans un cabinet de conseil de dix personnes, l'un colle un contrat client dans son compte ChatGPT personnel pour le résumer. Une autre n'ose pas s'en servir. Un troisième a trouvé une façon de préparer ses propositions qui marche très bien, mais il la garde pour lui. Le dirigeant ne voit rien de tout ça.
 
@@ -33,21 +33,19 @@ Une réunion de trente minutes suffit, ou un tableau à remplir. Trois colonnes 
 
 Choisissez un outil, sur un compte de l'entreprise, avec des réglages que vous contrôlez. Un compte personnel gratuit ne vous donne aucune prise sur ce que deviennent les données.
 
-Les grands outils ont des offres pour les entreprises : Claude, ChatGPT, Copilot, ou Vibe (l'ancien Le Chat de Mistral). Leurs conditions sur les données changent souvent. Lisez-les le jour où vous choisissez, et vérifiez où les données sont stockées.
+Les grands outils ont des offres pour les entreprises : Claude, ChatGPT, Copilot ou Vibe de Mistral (ex-Le Chat). Leurs conditions sur les données changent souvent. Lisez-les le jour où vous choisissez, et vérifiez où les données sont stockées.
 
 La bonne question part de vos dossiers. Un [courtier qui manipule des données de santé](/ia-pour/courtier-assurance/) n'a pas les mêmes contraintes qu'un artisan qui rédige des devis. Quand rien ne doit sortir, un modèle hébergé en Europe ou chez vous peut convenir. Nous en avons déjà déployé qui gardent les données en interne.
 
 ## Écrire les règles sur une page
 
-Les règles tiennent sur une page : l'outil autorisé, ce qui n'y entre jamais, qui relit quoi, à qui poser une question. Au-delà d'une page, personne ne les lit.
+Les règles tiennent sur une page, sinon personne ne les lit. La plus utile porte sur les données, par exemple « aucun nom de client, aucun numéro de contrat, aucune donnée de santé dans l'outil ». Chacun doit pouvoir l'appliquer sans demander.
 
-La règle la plus utile porte sur les données. Par exemple : « aucun nom de client, aucun numéro de contrat, aucune donnée de santé dans l'outil ». Chacun doit pouvoir l'appliquer sans demander.
-
-J'ai écrit un modèle dans [une charte IA d'une page pour une PME](/blog/charte-ia-entreprise/). Il sert de point de départ, à adapter avec votre équipe.
+Le modèle complet, à adapter avec votre équipe, est dans [une charte IA d'une page pour une PME](/blog/charte-ia-entreprise/).
 
 ## Nommer un référent
 
-Nommez une ou deux personnes qui aiment l'outil et que les autres écoutent. Le référent répond aux questions, partage ce qui marche et fait remonter les problèmes.
+Nommez une ou deux personnes qui aiment l'outil et que les autres écoutent. Le référent répond aux questions et fait remonter les problèmes.
 
 Dans votre équipe, c'est souvent celui qui s'en servait déjà en cachette. Donnez-lui un peu de temps chaque semaine pour ce rôle, et dites-le à tout le monde.
 

@@ -24,7 +24,7 @@ En août 2026, j'ai terminé la refonte complète d'un site, un de mes plus gros
 
 ## Ce qui devient rare
 
-Ce qui devient rare, c'est le jugement : savoir quoi faire, dans quel ordre, et pourquoi. En mars 2026, un post de [@signulll](https://x.com/signulll/status/2030404483897815089) l'a résumé mieux que moi. Construire est devenu facile. Les écarts de résultat viennent du choix de ce qu'on construit, et de la façon d'en parler.
+Ce qui devient rare, c'est le jugement. En mars 2026, un post de [@signulll](https://x.com/signulll/status/2030404483897815089) l'a résumé mieux que moi. Construire est devenu facile. Les écarts de résultat viennent du choix de ce qu'on construit, et de la façon d'en parler.
 
 Prenez un bureau d'études. Rédiger le rapport va beaucoup plus vite avec l'IA. Choisir ce qu'on recommande au client et trancher entre deux solutions reste le travail de l'équipe. Et c'est ce que le client paie.
 
@@ -48,11 +48,9 @@ Dans votre équipe, une assistante très fière de ses courriers impeccables peu
 
 ## Que faire du temps gagné
 
-Je pense que le temps gagné sert mieux à comprendre vos clients qu'à produire encore plus. C'est la décision la plus importante, et elle revient au dirigeant.
+Je pense que le temps gagné sert mieux à comprendre vos clients qu'à produire encore plus. Dans mon métier, j'ai vu trop d'équipes mesurer leur réussite au volume livré. On peut tout livrer et ne servir à personne.
 
-Dans mon métier, j'ai vu trop d'équipes mesurer leur réussite au volume livré. On peut tout livrer et ne servir à rien. Ce qui compte, c'est l'effet sur ceux qui utilisent le travail.
-
-Pour un cabinet de conseil, ça peut vouloir dire passer plus de temps en rendez-vous et moins sur la mise en forme. Pour un courtier, rappeler ses clients avant le renouvellement au lieu d'empiler les dossiers. À vous de choisir : plus de clients, plus de qualité, ou une autre organisation.
+Pour un cabinet de conseil, ça peut vouloir dire passer plus de temps en rendez-vous et moins sur la mise en forme. La décision revient au dirigeant. Gabriel détaille les options dans [que faire du temps gagné grâce à l'IA](/blog/temps-gagne-ia-que-faire/).
 
 ## Par où commencer avec l'équipe
 
@@ -64,12 +62,12 @@ Avant ça, il vaut mieux savoir ce que l'IA peut reprendre chez vous. C'est l'ob
 
 ### L'IA va-t-elle remplacer mes salariés ?
 
-Elle reprend des tâches. Ce qui change, c'est la part de leur journée consacrée à produire, et celle consacrée à juger et à relire. Ce que vous faites du temps gagné reste votre décision.
+Elle reprend des tâches plus souvent qu'un poste entier. Gabriel explique comment préparer chaque personne dans [l'IA va-t-elle remplacer mes salariés ?](/blog/ia-remplacer-salaries-pme/).
 
 ### Comment annoncer l'arrivée de l'IA à l'équipe ?
 
-En nommant les tâches concernées et ce que vous attendez de chacun ensuite. Le flou inquiète plus que le changement lui-même.
+En nommant les tâches concernées et ce que vous attendez de chacun ensuite. Une annonce vague laisse chacun imaginer le pire.
 
 ### Mes salariés utilisent déjà ChatGPT chacun de leur côté. Que faire ?
 
-Faites le tour des usages, fixez des règles communes et choisissez un outil partagé. Une [formation Claude pour l'équipe](/formations/claude-pour-equipe/) aide chacun à travailler de la même façon.
+Faites le tour des usages, puis choisissez un outil partagé et des règles communes. La marche à suivre est dans [votre équipe utilise ChatGPT chacun dans son coin](/blog/equipe-chatgpt-chacun-dans-son-coin/). Une [formation Claude pour l'équipe](/formations/claude-pour-equipe/) aide chacun à travailler de la même façon.

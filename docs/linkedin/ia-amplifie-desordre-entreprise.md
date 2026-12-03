@@ -8,7 +8,7 @@ L'IA accélère ce qui existe. Un travail bien rangé va plus vite. Un travail f
 
 Prenez un cabinet de courtage où une seule personne sait quelles garanties proposer à tel client. Tant que la règle reste dans sa tête, l'IA n'y change rien. Une fois écrite, elle s'applique à chaque dossier, même pendant les congés.
 
-Avant d'acheter un outil, écrivez vos modèles, vos règles de rédaction et les exceptions qu'un nouveau salarié mettrait six mois à découvrir. Ce travail sert deux fois.
+Avant d'acheter un outil, écrivez vos modèles, vos règles de rédaction et les exceptions qu'un nouveau salarié mettrait six mois à découvrir. Un nouveau salarié en profitera autant que l'IA.
 
 Combien de règles de votre entreprise ne vivent que dans une tête ?
 

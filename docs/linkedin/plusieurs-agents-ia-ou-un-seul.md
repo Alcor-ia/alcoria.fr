@@ -8,7 +8,7 @@ J'en ai tiré une règle. Un travail qui passe de main en main perd de l'informa
 
 Aujourd'hui, j'ai plusieurs agents, mais chacun sur un sujet séparé. Un pour les erreurs d'une application, un pour la vitesse du site. Ils ne se passent rien.
 
-Pour une PME, c'est plutôt rassurant. Pas besoin d'une architecture compliquée pour commencer. Un assistant bien réglé sur une tâche précise suffit.
+Pour une PME, c'est rassurant : pas besoin d'une architecture compliquée pour commencer. Un assistant bien réglé sur une tâche précise suffit.
 
 Par quelle tâche commenceriez-vous ?
 

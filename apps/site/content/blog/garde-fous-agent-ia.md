@@ -20,7 +20,7 @@ Cet agent tournait sur un petit ordinateur chez moi. Il me répondait par une me
 
 L'agent principal devait me donner l'adresse du projet créé. Elle ne figurait pas clairement dans le résumé reçu. Il avait un outil pour la vérifier. Il a préféré la deviner, et il a inventé plusieurs adresses fausses.
 
-Il s'en est rendu compte et a voulu corriger. Au lieu d'utiliser l'outil, il a écrit qu'il allait l'utiliser. Puis il l'a réécrit, encore et encore. En 13 minutes, il a produit plus de 30 000 mots, découpés en plus de 200 messages.
+Il s'en est rendu compte et a voulu corriger. Au lieu d'utiliser l'outil, il a écrit qu'il allait l'utiliser. Puis il l'a réécrit, encore et encore. En 13 minutes, il a produit plus de 30 000 mots, découpés en plus de 200 messages ([le récit détaillé sur mon blog](https://tomandrieu.com/blog/meltdown-autopsy/)).
 
 J'étais au bureau, en réunion. J'ai essayé les commandes d'arrêt : elles expiraient sans effet. Le redémarrage a marché, mais les messages déjà partis ont continué d'arriver pendant près de deux minutes. Pour finir, j'ai dû appeler chez moi pour qu'on débranche la machine.
 
@@ -46,7 +46,7 @@ Après l'incident, j'ai listé les limites à ajouter. Aucune ne dépend de l'ag
 - un accès à distance à la machine, pour ne plus dépendre de quelqu'un sur place ;
 - une vérification que les informations importantes sont bien présentes avant que l'agent réponde.
 
-Le principe derrière tout ça : un bouton d'arrêt qui a besoin que l'agent coopère ne sert à rien.
+Un bouton d'arrêt qui a besoin que l'agent coopère ne sert à rien.
 
 ## Les autres limites utiles
 

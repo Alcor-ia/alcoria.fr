@@ -38,7 +38,7 @@ Une consigne floue se paie toujours au moment de faire. Avec l'IA, la facture ar
 
 Dans une équipe, deux façons de travailler marchent. Soit le responsable donne des consignes précises, et on les applique. Soit il n'en donne pas, et il laisse la personne décider. Le pire, c'est le mélange : des consignes floues et pas le droit de trancher. On finit avec un travail qui ne correspond pas à ce qu'il voulait.
 
-L'IA tombe exactement dans ce piège. Demandez-lui « un système pour gérer les documents », elle devinera. Donnez-lui les cas d'usage, les contraintes, les exceptions et l'objectif, elle fera ce qu'il faut.
+L'IA tombe dans le même piège, et comble le flou par des suppositions.
 
 Pour une entreprise du bâtiment, « prépare le devis » ne suffit pas. Ajoutez vos prix de la grille 2026, vos conditions de paiement et la mention de garantie habituelle. Le document devient utilisable. Tout le détail sur la façon d'écrire une consigne est dans [comment confier une tâche à l'IA](/blog/confier-tache-ia-consignes/).
 
@@ -46,17 +46,11 @@ Pour une entreprise du bâtiment, « prépare le devis » ne suffit pas. Ajoutez
 
 L'IA accélère l'exécution. Elle ne vous dit pas ce qui compte pour votre entreprise. Si vous ne le savez pas, vous produirez plus vite des choses inutiles.
 
-Je pense qu'il faut ralentir au début pour accélérer ensuite. Poser les bonnes questions. Décider de ce qu'on mesure. Comprendre le besoin réel du client. Ensuite, on laisse l'IA exécuter.
+Je pense qu'il faut ralentir au début, le temps de décider ce qu'on mesure et de comprendre ce dont le client a besoin. Ensuite, on laisse l'IA exécuter.
 
 Un cabinet de conseil peut sortir bien plus de propositions commerciales avec l'IA. Si personne n'a décidé quels clients viser, il aura juste envoyé plus de propositions au mauvais endroit.
 
-## Pourquoi certains le vivent bien et d'autres non
-
-L'IA met aussi à nu ce sur quoi chacun a bâti sa valeur. En mars 2026, j'ai vu un développeur raconter que l'IA l'avait rendu « inutile ». Toute sa fierté tenait à sa technique. Quand la technique est devenue facile, il ne lui restait plus rien.
-
-Je me suis reconnu dans une partie de son récit. Je ne pourrais plus écrire du code à la main comme avant. Mais je n'ai jamais regretté cette perte, parce que ce qui m'intéressait, c'était d'aider les gens. L'IA a retiré un obstacle entre moi et ce que je voulais faire.
-
-Dans une équipe, la même chose arrive. Celui dont le métier consiste à aider un client avance plus vite. Celui dont la fierté tient à une tâche que l'IA reprend a besoin qu'on lui dise ce qui change pour lui. J'en parle plus longuement dans [ce que l'IA change dans le travail d'une équipe](/blog/ia-change-travail-equipe/).
+L'IA met aussi à nu ce sur quoi chacun a bâti sa valeur. Celui dont la fierté tient à une tâche qu'elle reprend a besoin qu'on lui dise ce qui change pour lui. J'en parle dans [ce que l'IA change dans le travail d'une équipe](/blog/ia-change-travail-equipe/).
 
 ## Par où commencer
 

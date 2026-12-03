@@ -21,8 +21,6 @@ Au début, tout passait par une messagerie. Le chef envoyait les tâches dans de
 
 J'ai donc construit un tableau de tâches dédié, avec une base de données. Le chef se réveillait plusieurs fois par jour, lisait la liste, créait des tâches pour les autres. Chaque agent se réveillait à son tour, faisait sa tâche, notait le résultat et se rendormait.
 
-L'idée était séduisante. Des agents qui collaborent et se passent la main, chacun dans son rôle.
-
 ## Ce qui a coincé
 
 La coordination coûtait plus cher que le travail. Gérer sept agents qui se parlent demande un effort énorme, et les gains n'étaient pas clairs.
@@ -35,11 +33,11 @@ Petit à petit, j'ai arrêté de m'en servir. Les tâches étaient de moins en m
 
 Un travail qui passe de main en main perd de l'information à chaque passage. C'est vrai pour les agents comme pour les gens.
 
-Ma leçon principale : évitez de faire circuler une patate chaude entre plusieurs agents. Laissez-en un seul la porter du début à la fin, en plusieurs étapes. Donnez-lui les outils et les consignes dont il a besoin à chaque étape.
+Depuis, j'évite de faire circuler la patate chaude entre plusieurs agents. Un seul la porte du début à la fin, en plusieurs étapes, avec les outils et les consignes de chaque étape.
 
 Prenez un dossier de sinistre dans un cabinet. Une personne le reçoit, une autre l'instruit, une troisième rédige le rapport. À chaque passage, un détail se perd ou se répète. Un seul agent qui suit le dossier du début à la fin, avec une consigne par étape, garde tout le contexte. C'est aussi plus simple à surveiller : quand ça rate, vous savez où regarder.
 
-## Diriger une équipe de robots ?
+## Je ne veux pas diriger des robots
 
 Je n'ai pas envie de parler à huit robots. Je ne pense pas que l'avenir du travail consiste à devenir le manager d'une équipe d'agents.
 
@@ -53,7 +51,7 @@ Plusieurs agents marchent bien quand chacun travaille sur un sujet séparé, san
 
 J'ai un agent qui surveille les erreurs d'une application, un autre qui s'occupe de la vitesse du site, un autre du référencement. Ils ne se passent rien. Chacun a son objectif, ses données et son compte rendu. Je le raconte dans [un agent IA peut-il travailler seul, en continu ?](/blog/agent-ia-travail-continu/).
 
-Dans une entreprise du bâtiment, ce serait un agent pour les relances de devis et un autre pour le tri des mails. Deux sujets, deux agents, aucune passation. [Un agent qui trie les mails entrants](/exemples/tri-mails-entrants/) en donne un exemple.
+Dans une entreprise du bâtiment, ce serait un agent pour les relances de devis et un autre pour le tri des mails. [Un agent qui trie les mails entrants](/exemples/tri-mails-entrants/) en donne un exemple.
 
 ## Ce que j'en garde pour plus tard
 

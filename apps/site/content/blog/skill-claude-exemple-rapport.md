@@ -12,15 +12,15 @@ source:
 brouillon: true
 ---
 
-Un skill est un dossier qui contient un fichier SKILL.md. En tête, deux lignes disent à Claude ce que fait le skill et quand s'en servir. Dessous, vos consignes : le plan, les formules, les contrôles. Claude garde la description en tête et ne charge le reste que si la tâche le demande. Pour un rapport, c'est votre façon de faire, écrite une fois.
+Un skill est un dossier qui contient un fichier SKILL.md. En tête, deux lignes disent à Claude ce que fait le skill et quand s'en servir. Dessous, vos consignes : le plan, les formules, les contrôles. Claude ne charge le reste que si la tâche le demande. Pour un rapport, c'est votre façon de faire, écrite une fois.
 
 ## D'où vient l'idée, chez moi
 
 J'écris un skill dès qu'une tâche revient et que je me surprends à réexpliquer la même chose. La première fois sert à mettre au point. Les suivantes réutilisent le travail.
 
-En octobre, j'ai construit un meuble avec du bois en trop de ma mezzanine. J'ai tout décrit à Claude : l'objectif, les photos, les mesures, mon niveau. Après plusieurs allers-retours, les plans et le pas-à-pas étaient bons. Il me restait quatre bastaings. J'en ai fait un skill pour refaire l'opération sans tout réexpliquer.
+J'en ai même écrit un pour un meuble, après avoir tiré des plans du bois en trop de ma mezzanine. L'histoire est dans [comment confier une tâche à l'IA](/blog/confier-tache-ia-consignes/).
 
-Un bon skill est précis. J'ai déjà écrit sur X qu'un vrai skill n'est pas un fichier qui dit vaguement à l'IA quoi faire. Il donne des règles qu'elle ne peut pas contourner, comme on le ferait pour un nouveau salarié.
+Un bon skill est précis. Il donne des règles que l'IA ne peut pas contourner, comme on en donnerait à un nouveau salarié.
 
 ## Comment Claude s'en sert
 

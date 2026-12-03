@@ -25,9 +25,7 @@ La différence avec Claude dans le navigateur se voit vite. Dans une conversatio
 
 ## Ce que j'en fais, hors du code
 
-Je suis développeur, mais je m'en sers aussi pour des choses qui n'ont rien à voir avec le code. Le meilleur exemple est un meuble.
-
-En octobre, j'ai acheté trop de bois pour ma mezzanine. J'ai créé un projet dans Claude Code avec l'objectif du chantier, mes photos, mes mesures et la qualité attendue. J'ai presque tout fait à la voix. Après quelques allers-retours, j'avais des plans en 3D avec les cotes, puis un pas-à-pas pour savoir par où commencer.
+Je suis développeur, mais je m'en sers aussi hors du code. En octobre, il m'a aidé à tirer un meuble du bois en trop de ma mezzanine, plans en 3D et pas-à-pas compris. Je raconte comment je lui ai décrit le chantier dans [comment confier une tâche à l'IA](/blog/confier-tache-ia-consignes/).
 
 J'ai aussi des projets qui tournent chaque jour sur un sujet, avec un objectif écrit. Je le raconte dans [un agent IA peut-il travailler seul, en continu ?](/blog/agent-ia-travail-continu/). Le principe est le même pour un non-développeur : un dossier, un objectif clair, et Claude qui revient dessus.
 
@@ -59,7 +57,7 @@ Un assistant qui agit seul a besoin de limites. J'en ai fait l'expérience, je l
 
 Juger si le résultat est bon. Vous ne lirez pas le code, donc vérifiez autrement : sur des cas dont vous connaissez la réponse.
 
-C'est ce que je fais aussi, même en tant que développeur. Je ne valide plus en relisant chaque ligne. Je valide avec des contrôles tirés de mes objectifs et du monde réel. Pour votre page de devis, prenez cinq devis déjà faits à la main et comparez les montants. S'ils tombent juste, l'outil fait le travail. S'ils ne tombent pas juste, vous savez où chercher.
+Je fais pareil comme développeur, et je l'explique dans [comment vérifier le travail d'une IA](/blog/verifier-travail-ia/). Pour votre page de devis, prenez cinq devis déjà faits à la main et comparez les montants. S'ils tombent juste, l'outil fait le travail. Sinon, vous savez où chercher.
 
 La deuxième difficulté arrive avec le temps. Un petit outil qui grossit, que trois personnes utilisent et dont dépend la facturation, mérite quelqu'un qui sait le maintenir. Tant qu'il sert à une personne et se refait en une heure, vous pouvez le garder seul.
 

@@ -12,13 +12,13 @@ source:
 brouillon: true
 ---
 
-Donnez à l'IA ce que vous donneriez à un nouveau salarié. Le résultat attendu, les documents, le niveau de qualité, les cas particuliers. Prévoyez ensuite plusieurs allers-retours, car sa première proposition est souvent fausse. Quand la tâche revient chaque semaine, écrivez la consigne une fois pour toutes et réutilisez-la.
+Donnez à l'IA ce que vous donneriez à un nouveau salarié : le résultat attendu, les documents, le niveau de qualité et les cas particuliers. Prévoyez ensuite plusieurs allers-retours, car sa première proposition est souvent fausse. Quand la tâche revient chaque semaine, écrivez la consigne une fois pour toutes et réutilisez-la.
 
 ## Pourquoi une consigne vague donne un résultat au hasard
 
-Une consigne vague oblige l'IA à deviner. Ses suppositions valent les vôtres, en pire : elle ne connaît ni vos clients ni vos habitudes.
+Une consigne vague oblige l'IA à deviner. Elle ne connaît ni vos clients ni vos habitudes, alors elle suppose.
 
-Je l'ai vécu bien avant l'IA. On me demandait « une fonction pour gérer les documents ». Gérer veut dire quoi ? Envoyer, classer, partager ? Et quels documents ? Les PDF seulement, ou tout ? J'ai appris à poser ces questions avant de commencer. Avec l'IA, personne ne les pose à votre place. Elle part avec ce que vous avez écrit.
+Je l'ai vécu bien avant l'IA. On me demandait « une fonction pour gérer les documents ». Gérer, c'est envoyer, classer ou partager ? Et quels documents ? J'ai appris à poser ces questions avant de commencer. Avec l'IA, personne ne les pose à votre place. Elle part avec ce que vous avez écrit.
 
 Prenez un bureau d'études qui demande « fais-moi le compte rendu de la visite de ce matin ». L'IA rendra un texte propre et générique. Ajoutez le plan habituel, le destinataire, la longueur, les trois points à ne jamais oublier. Le texte ressemble alors à ceux du bureau.
 
@@ -49,7 +49,7 @@ Ce que j'en retiens pour vous : ne passez pas vingt minutes à polir une phrase.
 
 Pour une petite tâche, une consigne suffit souvent. Pour une tâche nouvelle et importante, je passe parfois une demi-journée à la construire avec l'IA. Et sa première proposition est souvent fausse.
 
-Beaucoup de gens confondent deux choses. Faire confiance à l'IA ne veut pas dire tout lui demander en une phrase et prendre le premier résultat. Une petite correction peut partir tout de suite. Un nouveau travail se conçoit à deux.
+Faire confiance à l'IA ne veut pas dire tout lui demander en une phrase et prendre le premier résultat. Une petite correction peut partir tout de suite. Un nouveau travail se conçoit à deux.
 
 Sur la mezzanine, j'ai itéré jusqu'à ce que les plans correspondent à ce que j'avais en tête. Elle s'est parfois trompée, rien de grave. Des plans en 3D avec les mesures m'ont aidé à me projeter avant de couper. Ensuite seulement, j'ai demandé un tutoriel pas à pas.
 

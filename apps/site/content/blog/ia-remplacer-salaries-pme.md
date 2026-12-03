@@ -33,7 +33,7 @@ Le guide [par où commencer avec l'IA dans une PME](/guides/ia-pme-par-ou-commen
 
 L'IA prend une part croissante du travail de bureau, ça me paraît solide. Le rythme, en revanche, est une prédiction, et je me méfie de ceux qui l'annoncent avec certitude.
 
-C'est une des lacunes que j'ai écrites noir sur blanc dans notre stratégie d'octobre. Si le remplacement est lent, vendre l'urgence revient à vendre la peur. On a donc décidé de vendre un gain mesuré sur vos tâches, et rien d'autre.
+Je l'ai écrit noir sur blanc dans notre stratégie d'octobre : si le remplacement est lent, vendre l'urgence revient à vendre la peur. Nous partons donc de vos tâches d'aujourd'hui, et de rien d'autre.
 
 Pour un bureau d'études, ça veut dire regarder les rapports de cette année, pas un scénario pour 2030. Ce que l'IA sait faire aujourd'hui sur vos documents se vérifie en une journée.
 
@@ -49,15 +49,15 @@ Le dirigeant qui veut seulement réduire son équipe n'est pas la personne avec 
 
 Dites dès le départ ce qui change, pour qui, et ce que vous attendez ensuite. Une annonce floue alimente exactement la crainte que vous voulez éviter.
 
-Une bonne annonce nomme les tâches. « Les comptes rendus de visite seront préparés par l'outil. Vous les relirez et les signerez. Le temps gagné servira à rappeler les clients. » Chacun voit sa place.
+Une bonne annonce nomme les tâches. « Les comptes rendus de visite seront préparés par l'outil. Vous les relirez et les signerez. » Chacun voit sa place.
 
 Une mauvaise annonce parle de « l'IA qui arrive dans l'entreprise » sans rien de concret. Tom raconte dans [ce que l'IA change dans le travail d'une équipe](/blog/ia-change-travail-equipe/) comment le travail se déplace vers le jugement et la relecture. Et le temps libéré mérite sa propre décision : voyez [que faire du temps gagné grâce à l'IA](/blog/temps-gagne-ia-que-faire/).
 
 ## La tension qu'on assume
 
-Nous formons des gens dont une partie des tâches va partir à l'IA. Cette tension n'a pas de solution parfaite, et je préfère l'écrire.
+Nous formons des gens dont une partie des tâches va partir à l'IA. Elle n'a pas de solution parfaite.
 
-Ce qu'on peut faire, c'est la traiter honnêtement. On annonce ce qui change avant la formation. On forme sur les tâches qui restent et sur celles qui arrivent, pas seulement sur l'outil. Et on mesure avant et après, pour parler de faits.
+Nous annonçons ce qui change avant la formation. Puis nous formons sur les tâches qui restent et sur celles qui arrivent, en plus de l'outil.
 
 Une comptable de cabinet formée à relire ce que l'IA prépare garde la main sur son travail. Celle qui découvre l'outil sans explication le vit comme une menace. La [formation initiation pour toute l'équipe](/formations/initiation-ia-equipe/), par groupes de 8 au plus, part de cette idée.
 

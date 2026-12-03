@@ -23,13 +23,13 @@ Un technicien de bureau d'études qui veut faire relire son rapport de visite do
 
 ## Ce qu'elle doit couvrir
 
-Six sujets suffisent : les outils, les données, la relecture, la transparence, les décisions sur des personnes, et qui s'en occupe. Le reste peut attendre.
+Elle parle des outils, des données, de la relecture, de ce qu'on dit aux clients, des décisions sur des personnes et du référent. Le reste peut attendre.
 
-Ces sujets viennent des garde-fous que nous avons écrits pour Alcoria, avant de les proposer à d'autres. Deux d'entre eux méritent qu'on s'y arrête.
+Ces sujets viennent des garde-fous que nous avons écrits pour Alcoria. Deux demandent plus d'attention.
 
 Les données d'abord. La [fiche de la CNIL sur les cas d'usage de l'IA en TPE et PME](https://cnil.fr/sites/cnil/files/2025-03/tpe_pme_ficheia_2_cas_d_usage.pdf) aide à faire le tri. Pour un [courtier en assurance](/ia-pour/courtier-assurance/), la règle tombe vite : aucune donnée de santé dans un outil grand public.
 
-Les décisions sur des personnes ensuite. Trier des candidats, noter des salariés ou des clients avec l'IA pose un vrai problème. L'AI Act classe une partie de ces usages parmi les plus encadrés. Dans une PME, le plus simple est de les exclure, ou d'imposer une décision humaine à chaque fois.
+Les décisions sur des personnes ensuite. Trier des candidats ou noter des salariés avec l'IA fait partie des usages que l'AI Act encadre le plus. Dans une PME, le plus simple est de les exclure, ou d'imposer une décision humaine à chaque fois.
 
 ## Un modèle de charte d'une page
 
@@ -53,11 +53,11 @@ Voici un modèle à reprendre. Remplacez ce qui est entre crochets, retirez ce q
 >
 > **8. Les questions.** [Référent] répond aux questions et fait remonter les problèmes. La charte est relue tous les six mois.
 
-Huit points, une page. Si vous dépassez, c'est probablement qu'une règle devrait devenir une formation.
+Si votre version dépasse une page, une des règles devrait sans doute devenir une formation.
 
 ## Comment l'écrire avec l'équipe
 
-Écrivez-la avec ceux qui utilisent l'outil, pas seuls dans votre bureau. Une règle discutée est mieux appliquée qu'une règle reçue.
+Écrivez-la avec ceux qui utilisent l'outil. Une règle discutée est mieux appliquée qu'une règle reçue.
 
 Faites d'abord le tour des usages, sans sanction. Vous saurez quels outils sont déjà là et quelles données circulent. Je décris cette étape dans [votre équipe utilise ChatGPT chacun dans son coin](/blog/equipe-chatgpt-chacun-dans-son-coin/).
 
@@ -69,7 +69,7 @@ Si vous avez un CSE, présentez-lui la charte avant de la diffuser. Pour sa plac
 
 Une charte fixe les règles. Elle n'apprend pas à s'en servir, et elle ne choisit pas l'outil à votre place.
 
-Le point 3 sur la relecture reste théorique si personne ne sait repérer une réponse inventée. Tom détaille la méthode dans [comment vérifier le travail d'une IA](/blog/verifier-travail-ia/). La [formation initiation pour toute l'équipe](/formations/initiation-ia-equipe/) se termine justement par l'écriture de cette page, avec le groupe.
+Le point 3 sur la relecture reste théorique si personne ne sait repérer une réponse inventée. Tom détaille la méthode dans [comment vérifier le travail d'une IA](/blog/verifier-travail-ia/). La [formation initiation pour toute l'équipe](/formations/initiation-ia-equipe/) se termine par l'écriture de cette page, avec le groupe.
 
 La formation compte aussi pour une autre raison. D'après le [JDN du 13 novembre 2026](https://www.journaldunet.com/intelligence-artificielle/1557865-ai-act-article-4-reecrit-ce-que-les-entreprises-doivent-encore-pouvoir-montrer/), l'article 4 de l'AI Act a été réécrit cette année. Les entreprises doivent toujours pouvoir montrer ce qu'elles font pour former leur personnel. Une charte et une trace des formations données sont un bon début. Le détail est dans notre guide [AI Act : ce qu'une PME doit faire](/guides/ai-act-pme/).
 

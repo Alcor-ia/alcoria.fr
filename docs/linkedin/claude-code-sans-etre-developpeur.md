@@ -1,8 +1,6 @@
 Statut : brouillon, à relire par tom
 
-On me demande souvent si Claude Code est réservé aux développeurs. Je m'en sers moi-même pour des choses qui n'ont rien à voir avec le code.
-
-En octobre, j'ai créé un projet dans Claude Code pour un meuble. Mes photos, mes mesures, l'objectif, presque tout à la voix. Au bout de quelques allers-retours, j'avais des plans en 3D avec les cotes et un pas-à-pas.
+On me demande souvent si Claude Code est réservé aux développeurs. Je m'en sers moi-même hors du code, jusqu'à dessiner les plans d'un meuble.
 
 Claude Code travaille dans un dossier de votre ordinateur. Il lit les fichiers, les modifie, lance des commandes. L'application de bureau de Claude l'inclut, sans terminal.
 

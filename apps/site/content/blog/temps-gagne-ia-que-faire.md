@@ -24,7 +24,7 @@ Je pense que c'est la question la plus utile à poser au début d'un projet IA. 
 
 Mesurez la tâche avant de toucher à quoi que ce soit, puis remesurez après. Sans point de départ, un gain annoncé reste une impression.
 
-C'est une règle que je me suis fixée par écrit : on vend des gains constatés, pas des promesses. Concrètement, ça tient sur une feuille.
+Nous n'annonçons aucun gain avant de l'avoir mesuré avec vous. La mesure tient sur une feuille.
 
 Dans un bureau d'études, notez le temps passé sur les cinq derniers rapports de visite, du retour de chantier à l'envoi. Faites la même chose sur les cinq suivants, avec l'outil. Vous avez votre écart réel, sur vos dossiers, et vous savez de quoi vous parlez quand vous décidez de son usage.
 
@@ -34,10 +34,9 @@ Mesurez aussi ce qui se dégrade. Un rapport plus rapide mais renvoyé deux fois
 
 Il y a quatre grandes options, et elles se combinent. Le choix dépend de votre entreprise, pas de l'outil.
 
-- **Plus de clients.** Le temps gagné sert à prendre plus de dossiers avec la même équipe. Un [cabinet de conseil](/ia-pour/cabinet-conseil/) peut répondre à plus d'appels d'offres.
-- **Plus de qualité.** Le même nombre de dossiers, mieux suivis. Un courtier rappelle ses clients, un bureau d'études relit ses notes de calcul à deux.
-- **Une autre organisation.** Une personne passe de la saisie au suivi client, ou devient le référent IA de l'équipe.
-- **Du temps rendu.** Moins de soirées sur les devis, moins de samedis au bureau.
+Plus de clients d'abord : avec la même équipe, un [cabinet de conseil](/ia-pour/cabinet-conseil/) répond à plus d'appels d'offres. Plus de qualité ensuite, avec autant de dossiers mieux suivis. Un courtier rappelle ses clients, un bureau d'études relit ses notes de calcul à deux.
+
+L'organisation peut aussi changer, quand une personne passe de la saisie au suivi client ou devient le référent IA de l'équipe. Reste le temps rendu : moins de soirées sur les devis, moins de samedis au bureau.
 
 La dernière option n'a rien de secondaire. D'après un [sondage OpinionWay publié le 6 octobre 2026](https://www.lebigdata.fr/ia-agentique-tpe-pme-opinionway), 39 % des dirigeants de TPE et PME en attendent un meilleur équilibre entre travail et vie personnelle. Ils passent avant ceux qui en attendent un gain d'argent.
 
@@ -45,11 +44,7 @@ Pour un artisan, la décision peut être très simple : les devis se font avant 
 
 ## Ce que nous ne faisons pas
 
-Nous n'acceptons pas de mission dont le seul but est de réduire l'équipe sans plan pour les personnes concernées. C'est écrit dans nos règles depuis le départ.
-
-Quand une tâche part à l'IA, quelqu'un la faisait. Avant de lancer l'outil, on décide avec vous ce que cette personne fera ensuite : une autre tâche, une formation, un nouveau rôle. Une assistante qui passait ses matinées à mettre en forme des rapports peut reprendre le suivi des relances clients.
-
-Je développe ce point dans [l'IA va-t-elle remplacer mes salariés ?](/blog/ia-remplacer-salaries-pme/).
+Nous n'acceptons pas de mission dont le seul but est de réduire l'équipe sans plan pour les personnes concernées. Une assistante qui passait ses matinées à mettre en forme des rapports peut reprendre le suivi des relances clients, encore faut-il le décider avec elle. Je développe ce point dans [l'IA va-t-elle remplacer mes salariés ?](/blog/ia-remplacer-salaries-pme/).
 
 ## Le dire à l'équipe
 
@@ -73,7 +68,7 @@ Personne ne peut vous donner un chiffre honnête sans regarder vos tâches. Mesu
 
 ### Faut-il réduire les effectifs quand l'IA fait gagner du temps ?
 
-Ce n'est pas une obligation, et ce n'est pas notre conseil par défaut. La plupart des PME ont des tâches en retard, des clients à mieux suivre ou des soirées à récupérer. Décidez avec un plan pour chaque personne concernée.
+Rien ne vous y oblige, et nous ne le conseillons pas par défaut. La plupart des PME ont des tâches en retard, des clients à mieux suivre ou des soirées à récupérer. Décidez avec un plan pour chaque personne concernée.
 
 ### Qui doit décider de l'usage du temps gagné ?
 

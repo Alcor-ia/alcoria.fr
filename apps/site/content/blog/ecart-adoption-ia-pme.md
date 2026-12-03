@@ -44,13 +44,13 @@ C'est une crainte légitime, et je n'ai pas de réponse définitive. En octobre,
 
 Personne ne sait ce qu'on aura dans vingt ans. Ce que je constate, c'est que le savoir de votre entreprise ne disparaît pas si vous l'écrivez. Les consignes, les modèles, les règles de rédaction restent à vous, quel que soit l'outil.
 
-Un skill écrit pour Claude est un fichier texte. Il se relit, se modifie et se reprend ailleurs. C'est pourquoi on insiste pour que [l'outil vous appartienne et tourne sans nous](/#prestations). Je développe ce point dans [l'IA peut-elle régler les problèmes d'organisation d'une PME ?](/blog/ia-amplifie-desordre-entreprise/).
+Un skill écrit pour Claude est un fichier texte. Il se relit, se modifie et se reprend ailleurs. C'est pourquoi on insiste pour que [l'outil vous appartienne et tourne sans nous](/#prestations). Quoi écrire en premier : voyez [l'IA peut-elle régler les problèmes d'organisation d'une PME ?](/blog/ia-amplifie-desordre-entreprise/).
 
 ## Combien de temps cet écart va durer
 
 À mon avis, pas très longtemps. En mars 2026, j'estimais l'avance de ceux qui s'y mettent à 18 à 24 mois. Les outils deviennent plus simples chaque trimestre.
 
-Ce qui me demandait deux semaines à maîtriser en demandera probablement deux jours dans un an. Quand les outils seront simples pour tout le monde, la différence se fera de nouveau sur le métier et la relation client.
+Ce qui demande aujourd'hui quelques jours de pratique sera sans doute plus simple dans un an. Quand les outils seront simples pour tout le monde, la différence se fera de nouveau sur le métier et la relation client.
 
 Je ne dis pas ça pour vous presser. Si vous commencez plus tard, vous trouverez des outils plus faciles. Si vous commencez maintenant, vous apprendrez sur vos propres dossiers, et vous déciderez vous-même de ce que l'IA fait chez vous.
 

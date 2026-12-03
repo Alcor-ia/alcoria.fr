@@ -11,7 +11,7 @@ source:
 brouillon: true
 ---
 
-Oui, sur un objectif précis qui se mesure. Depuis octobre 2026, des agents IA travaillent chaque jour sur mes projets. Ils lisent les erreurs d'une application, mesurent la vitesse d'un site, et proposent des corrections que je relis. Ça marche quand l'objectif se mesure et qu'un humain valide. Sans ces deux conditions, j'ai vu l'agent tourner à vide.
+Oui, si l'objectif se mesure et qu'un humain valide. Depuis octobre 2026, des agents IA travaillent chaque jour sur mes projets. L'un lit les erreurs d'une application, un autre mesure la vitesse d'un site. Ils proposent des corrections que je relis avant qu'elles partent. Sans objectif mesurable, j'ai vu des agents tourner à vide.
 
 ## Comment je m'en sers aujourd'hui
 
@@ -31,7 +31,7 @@ J'ai fait lire à l'agent les 600 derniers passages de cette chaîne pour établ
 
 Ensuite, j'ai créé un projet dédié avec une tâche planifiée chaque semaine. L'agent relit les derniers passages, cherche d'autres pistes et surveille les nouveautés du marché. Quand je vois passer une idée utile, je la lui envoie.
 
-Ces chiffres valent pour une machine et un projet précis. Ils montrent surtout qu'un agent sait lire beaucoup de données répétitives et en tirer des pistes concrètes.
+Ces chiffres valent pour ce projet et cette machine. Chez vous, l'écart sera différent.
 
 ## Une part de mécanique, une part d'essais
 
@@ -43,19 +43,17 @@ Prenez une PME de services qui veut répondre plus vite aux demandes de devis. L
 
 ## Ce qui n'a pas marché avant
 
-Début 2026, j'ai essayé un système plus ambitieux, avec sept agents qui se passaient les tâches entre eux. Il créait beaucoup de tâches et en terminait peu.
+Début 2026, j'ai essayé un système plus ambitieux, avec sept agents qui se passaient les tâches entre eux. Il créait beaucoup de tâches et en terminait peu. C'était devenu invivable, j'ai arrêté. Je raconte cette expérience, chiffres compris, dans [faut-il plusieurs agents IA ou un seul ?](/blog/plusieurs-agents-ia-ou-un-seul/).
 
-J'avais environ 50 tâches créées par heure, avec un taux d'échec d'environ 40 % ([bilan publié en février 2026](https://tomandrieu.com/blog/olympus-ai-agents-dashboard/)). Au final, la moitié des tâches servaient à rattraper les précédentes. Certains réveils programmés des agents sautaient sans prévenir. C'était devenu invivable et inutile, j'ai arrêté.
-
-J'en ai tiré une règle : on mesure ce qui est terminé et utile, jamais ce qui a été lancé. Une liste de tâches qui s'allonge donne une impression d'avancement. Je raconte cette expérience dans [faut-il plusieurs agents IA ou un seul ?](/blog/plusieurs-agents-ia-ou-un-seul/).
+J'en ai gardé une règle. On mesure ce qui est terminé et utile, jamais ce qui a été lancé, car une liste de tâches qui s'allonge donne seulement une impression d'avancement.
 
 ## Quel sujet confier dans une PME
 
 Choisissez un sujet avec des données qui arrivent régulièrement et un résultat que vous savez mesurer. Gardez la décision finale.
 
-Quelques sujets s'y prêtent. Le tri des mails entrants, avec un brouillon de réponse. La relance des devis non signés. Le suivi des délais sur les dossiers en cours. Dans chaque cas, l'agent prépare et vous validez. [Un agent qui trie les mails entrants et prépare les réponses](/exemples/tri-mails-entrants/) montre à quoi ça ressemble.
+Dans un cabinet, l'agent peut trier les mails entrants et préparer un brouillon de réponse. Dans une entreprise du bâtiment, il peut relancer les devis non signés. Dans les deux cas, il prépare et vous validez. [Un agent qui trie les mails entrants et prépare les réponses](/exemples/tri-mails-entrants/) montre à quoi ça ressemble.
 
-Un agent qui agit seul a aussi besoin de limites : ce qu'il peut envoyer, à quelle fréquence, et comment l'arrêter. [Les garde-fous d'un agent IA](/blog/garde-fous-agent-ia/) détaillent ce que j'ai mis en place après un incident.
+Un agent qui agit seul a aussi besoin de limites, à commencer par un moyen de l'arrêter. [Les garde-fous d'un agent IA](/blog/garde-fous-agent-ia/) détaillent ce que j'ai mis en place après un incident.
 
 ## Questions fréquentes
 
