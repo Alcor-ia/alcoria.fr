@@ -1,0 +1,49 @@
+// The contact form. Rendered to HTML at build time, made interactive by js/contact.js once the
+// section comes near. It posts to api/contact (server.js on the VPS, which mails contact@alcoria.fr).
+// Without that server (the preview), it opens the visitor's mail app with the message filled in.
+import { useState } from 'react';
+import { Button } from './ui/button.jsx';
+import { Input } from './ui/input.jsx';
+import { Textarea } from './ui/textarea.jsx';
+import { Label } from './ui/label.jsx';
+
+export const ADRESSE = 'contact@alcoria.fr';
+
+const mailto = d => `mailto:${ADRESSE}?subject=${encodeURIComponent(`Message de ${d.nom || 'votre site'}`)}&body=${encodeURIComponent(`${d.message || ''}\n\n${d.nom || ''}\n${d.email || ''}`)}`;
+
+export function ContactForm({ action }) {
+  const [etat, setEtat] = useState('pret');   // pret | envoi | envoye | erreur
+
+  async function envoyer(e) {
+    e.preventDefault();
+    const f = e.currentTarget, d = Object.fromEntries(new FormData(f));
+    setEtat('envoi');
+    try {
+      const r = await fetch(action, { method: 'POST', headers: { 'content-type': 'application/json', accept: 'application/json' }, body: JSON.stringify(d) });
+      if (!r.ok) throw new Error(r.status);
+      setEtat('envoye'); f.reset();
+    } catch {
+      setEtat('erreur');
+      location.href = mailto(d);
+    }
+  }
+
+  if (etat === 'envoye') return <p className="grand" role="status">C'est envoyé. On vous répond par mail.</p>;
+
+  return (
+    <form className="mx-auto grid w-full max-w-xl gap-5 text-left" action={action} method="post" onSubmit={envoyer}>
+      <div className="grid gap-5 sm:grid-cols-2">
+        <div className="grid gap-2"><Label htmlFor="c-nom">Nom</Label><Input id="c-nom" name="nom" autoComplete="name" required maxLength={120} /></div>
+        <div className="grid gap-2"><Label htmlFor="c-email">E-mail</Label><Input id="c-email" name="email" type="email" autoComplete="email" required maxLength={200} /></div>
+      </div>
+      <div className="grid gap-2"><Label htmlFor="c-message">Message</Label><Textarea id="c-message" name="message" required maxLength={5000} /></div>
+      {/* left empty by people, filled by bots */}
+      <div className="hidden" aria-hidden="true"><input name="site" tabIndex={-1} autoComplete="off" /></div>
+      <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+        <Button type="submit" fleche disabled={etat === 'envoi'}>Envoyer</Button>
+        <a className="text-muted-foreground underline-offset-4 hover:text-foreground" href={`mailto:${ADRESSE}`}>ou écrire à {ADRESSE}</a>
+      </div>
+      {etat === 'erreur' && <p className="text-sm text-destructive" role="alert">L'envoi n'a pas marché. Votre messagerie s'ouvre avec le message.</p>}
+    </form>
+  );
+}

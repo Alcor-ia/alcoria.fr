@@ -1,22 +1,20 @@
 {
-  "name": "alcoria-site",
+  "name": "alcoria",
   "private": true,
   "type": "module",
   "packageManager": "bun@1.4.4",
   "engines": {
     "bun": ">=1.4.0"
   },
+  "workspaces": [
+    "apps/*"
+  ],
   "scripts": {
-    "build": "bun build.js",
-    "dev": "bun build.js --watch",
-    "test:ecrans": "bun tools/test-ecrans.js",
-    "apercu": "bun build.js && bun tools/apercu.js"
-  },
-  "dependencies": {
-    "marked": "^12.0.2",
-    "three": "0.170.0"
-  },
-  "devDependencies": {
-    "playwright": "^1.50.0"
+    "dev": "bun --filter @alcoria/site dev",
+    "build": "bun --filter @alcoria/site build",
+    "start": "bun --filter @alcoria/serveur start",
+    "test": "bun test",
+    "test:ecrans": "bun --filter @alcoria/site test:ecrans",
+    "apercu": "bun --filter @alcoria/site apercu"
   }
 }

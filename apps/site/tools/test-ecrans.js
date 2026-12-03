@@ -1,5 +1,5 @@
 // Screenshots the built site (dist/) at 12 screen sizes and flags horizontal overflow.
-// node tools/test-ecrans.mjs [outdir]   -> outdir/<w>x<h>.jpg + full-page captures for 3 sizes
+// bun run test:ecrans [outdir]   -> outdir/<w>x<h>.jpg + full-page captures for 3 sizes
 import { chromium } from 'playwright';
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path';
 const out = process.argv[2] || 'captures'; fs.mkdirSync(out, { recursive: true });

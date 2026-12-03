@@ -1,0 +1,37 @@
+/* Tailwind for the shadcn components only (src/app). No preflight: style.css stays the base and wins
+   where both style an element. The shadcn tokens point at the site's colours and fonts, so a component
+   added with `bunx shadcn add <name>` comes out in the house style. */
+@layer theme, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@source "../app";
+
+@theme inline {
+  --color-nuit: var(--nuit);
+  --color-papier: var(--papier);
+  --color-encre: var(--encre);
+  --color-or: var(--or);
+  --color-orpale: var(--orpale);
+  --color-orfonce: var(--orfonce);
+  --color-gris: var(--gris);
+
+  --color-background: var(--nuit);
+  --color-foreground: var(--papier);
+  --color-primary: var(--or);
+  --color-primary-foreground: var(--encre);
+  --color-secondary: var(--papier);
+  --color-secondary-foreground: var(--encre);
+  --color-muted: rgba(239, 237, 232, .06);
+  --color-muted-foreground: var(--texten);
+  --color-accent: var(--orpale);
+  --color-accent-foreground: var(--encre);
+  --color-destructive: #ef9a7f;
+  --color-border: var(--traitn);
+  --color-input: var(--traitn);
+  --color-ring: var(--or);
+
+  --font-titre: var(--f-titre);
+  --font-texte: var(--f-texte);
+  --font-mono: var(--f-mono);
+  --radius: 14px;
+}

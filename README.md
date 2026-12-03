@@ -1,62 +1,70 @@
-# Site Alcoria
+# Alcoria
 
-Site statique d'Alcoria (landing + blog). Aucun serveur applicatif : `dist/` se pose tel quel sur n'importe quel serveur web (nginx, Caddy…) du VPS.
+Le site d'Alcoria (landing et blog) et le petit serveur qui le sert. Tout tourne avec [Bun](https://bun.sh), sans npm.
 
-## Commandes
+```
+apps/
+  site/      générateur statique : pages en React rendues en HTML au build, scènes three.js, blog en Markdown
+  serveur/   serveur bun pour le VPS : sert apps/site/dist et envoie le formulaire de contact par mail (Resend)
+```
+
+## Commandes (à la racine)
 ```
 bun install
-bun run dev          # rebuild auto + serveur local http://localhost:8080
-bun run build        # produit dist/
-bun run build --drafts  # inclut aussi les articles en brouillon
-bun run test:ecrans  # captures sur 12 tailles d'écran (dans captures/) + débordements horizontaux
+bun run dev                # rebuild auto + aperçu local sur http://localhost:8080
+bun run build              # produit apps/site/dist/
+bun run build --drafts     # inclut les articles en brouillon
+bun test                   # tests du serveur
+bun run test:ecrans        # captures sur 12 tailles d'écran + débordements horizontaux
+bun run start              # lance le serveur (lit .env à la racine)
 ```
 
-## Structure
+## Le site (`apps/site`)
 - `site.config.json` : nom, domaine, description, ville, zones, prestations, auteurs. Source unique des données SEO.
-- `build.mjs` : petit générateur. Assemble les pages, le blog, `sitemap.xml`, `robots.txt`, `llms.txt`, `blog/rss.xml` et les données structurées JSON-LD.
-- `src/pages/accueil.html` : le contenu de la landing. `src/partials/` : barre du haut, pied de page, symbole.
-- `content/blog/*.md` : les articles (voir plus bas).
-- `.claude/skills/` : skills SEO/AEO et rédaction pour Claude (voir `.claude/skills/README.md`).
-- `src/css/style.css` : styles. Palette et lockup de l'identité en usage ; polices Red Hat auto-hébergées.
-- `src/js/main.js` : choisit le rendu des scènes 3D. Ordinateur : three.js en direct (`scenes3d.js`, chargé seulement là). Téléphone/tablette : vidéos mp4 en boucle (`public/v/`).
-- `src/js/ui.js` : la barre du haut passe en clair hors des sections sombres.
-- `src/js/pied.js` : pied de page (heure d'Avignon en direct ; « alcoria » géant fait d'étoiles en 3D, incliné par le pointeur, avec la Grande Ourse par-dessus et Alcor qui apparaît près de Mizar).
-- `src/3d/` : copie des scènes du studio 3D (`studio-3d/`) utilisées ici : `fusion-or` (héros), `marque-conseil-audit` (audit), `marque-conseil-formation` (prestations).
-- `public/` : image de partage `og.png`, polices (`f/`), affiches des scènes (`p/`), vidéos mobiles (`v/`), favicon.
+- `build.js` : rend les pages React en HTML, puis écrit le blog, `sitemap.xml`, `robots.txt`, `llms.txt`, `blog/rss.xml` et les données structurées JSON-LD. Aucun JavaScript n'est nécessaire pour lire le site.
+- `src/app/` : les pages et leurs morceaux en React (`Accueil.jsx`, `Blog.jsx`, `Nav.jsx`, `Pied.jsx`…). `src/app/ui/` : composants [shadcn/ui](https://ui.shadcn.com).
+- `src/css/style.css` : le design system maison (palette, typo, boutons, sections). `src/css/ui.css` : Tailwind, seulement pour les composants shadcn, avec les couleurs et les polices du site. Les deux sont fusionnés au build.
+- `src/js/` : le comportement dans le navigateur. `main.js` (léger) charge le reste à la demande : `scenes3d.js` (three.js), `contact.js` (React, seulement près du formulaire), plus la plongée dans l'étoile (`plonge.js`), la barre du haut et le pied de page.
+- `src/3d/` : les scènes du studio 3D utilisées ici (`fusion-or` en haut, `marque-conseil-audit`, `marque-conseil-formation`).
+- `content/blog/*.md` : les articles. `public/` : polices, affiches et vidéos des scènes, image de partage, favicon.
 
-## Scène du héros
-`fusion-or` est rendue sur fond transparent, directement posée sur le bleu nuit du site (aucun masque ni fondu). La vidéo mobile `public/v/fusion-or.mp4` est rendue avec le studio 3D puis composée sur exactement `#0e1733` en RGB avant l'encodage BT.709, sinon le bleu dérive de quelques points et un carré apparaît. L'affiche `public/p/fusion-or.webp` garde la transparence.
+Sur téléphone, les scènes sont des vidéos en boucle ; celle du haut est remplacée par la vraie scène 3D dès qu'elle est prête, pour que la plongée reste nette.
 
-## Règles de la page
-Pas de cartes ni d'ombres, symbole à 3 endroits max (barre, héros, prestations), 3 animations, peu de texte, aucun effet d'apparition au défilement sur le texte.
-
-## Écrire un article
-1. Copier `content/blog/_exemple.md` en `content/blog/mon-sujet.md` (le nom du fichier donne l'adresse : `/blog/mon-sujet/`).
-2. Remplir le frontmatter : `titre`, `description`, `date`, `auteur` (`tom` ou `gabriel`), `tags`. Garder `brouillon: true` jusqu'à la relecture.
-3. Le premier paragraphe répond directement à la question du titre. Une section `## Questions fréquentes` avec des `### Question ?` devient des données FAQ.
-4. `bun run build --drafts` pour relire, puis retirer `brouillon: true` et `bun run build`.
-
-Le lien « Blog » n'apparaît dans la barre et le pied de page qu'à partir du premier article publié. On publie sur le site d'abord, puis une version adaptée sur LinkedIn avec le lien.
-Avec Claude : demander d'utiliser le skill `blog-alcoria`.
-
-## Après la mise en ligne
-- Confirmer le domaine dans `site.config.json` (toutes les URL absolues en dépendent).
-- Déclarer le sitemap dans Google Search Console et Bing Webmaster Tools (Bing alimente ChatGPT et Copilot).
-- Créer la fiche Google Business Profile, Bing Places et Apple Business Connect, avec exactement le même nom, la même adresse et le même téléphone partout.
-
-## Déploiement sur le VPS (exemple nginx)
+### Ajouter un composant shadcn
 ```
-bun run build
-rsync -av --delete dist/ user@vps:/var/www/alcoria/
+cd apps/site && bunx shadcn@latest add <nom>
 ```
+Il arrive dans `src/app/ui/` et prend tout seul les couleurs du site (`src/css/ui.css`). Le bouton (`ui/button.jsx`) reprend les styles maison `.btn`.
+
+### Écrire un article
+1. Copier `apps/site/content/blog/_exemple.md` en `mon-sujet.md` (l'adresse sera `/blog/mon-sujet/`).
+2. Remplir `titre`, `description`, `date`, `auteur` (`tom` ou `gabriel`), `tags`. Garder `brouillon: true` jusqu'à la relecture.
+3. Le premier paragraphe répond à la question du titre. Une section `## Questions fréquentes` avec des `### Question ?` devient des données FAQ.
+4. `bun run build --drafts` pour relire, puis retirer `brouillon: true`.
+
+Le lien « Blog » apparaît dans la barre et le pied de page à partir du premier article publié. Avec Claude : skill `blog-alcoria`.
+
+## Le serveur (`apps/serveur`)
+Il sert les fichiers de `apps/site/dist` et reçoit `POST /api/contact` (nom, e-mail, message), qu'il envoie à l'équipe par l'API Resend avec l'adresse du visiteur en réponse. Champ piège contre les robots, 5 messages par adresse IP toutes les 10 minutes, envois depuis un autre site refusés.
+
+Configuration : copier `.env.example` en `.env` à la racine et remplir `RESEND_API_KEY` (le domaine de `CONTACT_FROM` doit être vérifié dans Resend). Le fichier `.env` n'est jamais commité.
+
+### Sur le VPS
 ```
-server {
-  server_name alcoria.fr;
-  root /var/www/alcoria;
-  location ~* \.(js|css|woff2|jpg|mp4|svg)$ { expires 30d; add_header Cache-Control "public"; }
+git pull && bun install --frozen-lockfile && bun run build
+bun run start          # à lancer avec systemd, derrière Caddy ou nginx pour le HTTPS
+```
+Exemple Caddy :
+```
+alcoria.fr {
+  reverse_proxy localhost:3000
 }
 ```
 
-## Aperçu sur claude.ai
+## Après la mise en ligne
+- Confirmer le domaine dans `site.config.json` (toutes les URL absolues en dépendent).
+- Déclarer le sitemap dans Google Search Console et Bing Webmaster Tools.
+- Créer les fiches Google Business Profile, Bing Places et Apple Business Connect avec exactement le même nom, la même adresse et le même téléphone.
 
-`bun run apercu` construit le site puis prépare `dist/apercu.html` (la page sans l'enveloppe du document, ni canonical, Open Graph ou JSON-LD) et `dist/apercu-fichiers.json` (les fichiers à publier avec). L'aperçu est publié depuis ces deux fichiers, sur le même lien à chaque fois.
+## Aperçu sur claude.ai
+`bun run apercu` construit le site puis prépare `apps/site/dist/apercu.html` et `apercu-fichiers.json` (les fichiers à publier avec). L'aperçu est publié depuis ces deux fichiers, sur le même lien à chaque fois.

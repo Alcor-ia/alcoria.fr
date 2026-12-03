@@ -3,13 +3,22 @@
 //   bun run dev                rebuild on change + local server on http://localhost:8080
 //   bun run build --drafts     also builds articles marked `brouillon: true`
 // Bun only (no npm, no esbuild): Bun.build bundles the JS, Bun.YAML reads the article front matter.
-// Pages: src/pages/accueil.html -> /index.html ; content/blog/*.md -> /blog/<slug>/index.html,
+// Pages are React components (src/app), rendered to plain HTML here; only the contact form is made
+// interactive in the browser (js/contact.js). src/app/Accueil.jsx -> /index.html ; content/blog/*.md -> /blog/<slug>/index.html,
 // /blog/index.html, /blog/rss.xml. SEO files: sitemap.xml, robots.txt, llms.txt, JSON-LD on every page.
-// All internal links are relative ({{B}} = path back to the root), so dist/ also works from a sub-folder.
+// All internal links are relative (B = path back to the root), so dist/ also works from a sub-folder.
+// CSS: style.css (the house design system) + ui.css (Tailwind, for the shadcn components) -> one file.
 import { cp, rm, mkdir, readFile, writeFile, readdir } from 'node:fs/promises';
 import { watch as fsWatch } from 'node:fs';
 import path from 'node:path';
 import { marked } from 'marked';
+import { renderToStaticMarkup, renderToString } from 'react-dom/server';
+import { Symbole } from './src/app/Symbole.jsx';
+import { Nav } from './src/app/Nav.jsx';
+import { Pied } from './src/app/Pied.jsx';
+import { Accueil } from './src/app/Accueil.jsx';
+import { Article, BlogIndex } from './src/app/Blog.jsx';
+import { ContactForm } from './src/app/ContactForm.jsx';
 
 const args = process.argv.slice(2);
 const WATCH = args.includes('--watch'), DRAFTS = args.includes('--drafts');
@@ -36,16 +45,16 @@ const organisation = () => ({
 });
 
 // ---------- page shell ----------
-const partials = {};
-for (const f of ['symbole', 'nav', 'pied']) partials[f] = await readFile(`src/partials/${f}.html`, 'utf8');
+// the contact form is rendered with renderToString so the browser can hydrate it
+const ile = html => html.replace(/(<div[^>]*data-ile="contact"[^>]*data-action="([^"]*)"[^>]*>)(<\/div>)/,
+  (_, ouv, action, ferm) => ouv + renderToString(<ContactForm action={action} />) + ferm);
 
 function page({ chemin, titre, description, corps, type = 'website', ld = [], extraHead = '', nbArticles }) {
   const depth = chemin.split('/').filter(Boolean).length;
   const B = depth ? '../'.repeat(depth) : '';
   const canon = `${URL0}/${chemin}`;
-  const lienBlog = nbArticles ? `<a class="nav-lien" href="${B}blog/">Blog</a>` : '';
-  const lienBlogPied = nbArticles ? `\n      <a href="${B}blog/">Blog</a>` : '';
-  const fill = s => s.replaceAll('{{B}}', B).replaceAll('{{LIEN_BLOG}}', lienBlog).replaceAll('{{LIEN_BLOG_PIED}}', lienBlogPied);
+  const blog = nbArticles > 0;
+  const body = ile(renderToStaticMarkup(<><Symbole /><Nav B={B} blog={blog} />{corps(B)}<Pied B={B} blog={blog} /></>));
   return `<!doctype html>
 <html lang="fr">
 <head>
@@ -71,8 +80,8 @@ ${nbArticles ? `<link rel="alternate" type="application/rss+xml" title="Blog Alc
 ${extraHead}${jsonld({ '@context': 'https://schema.org', '@graph': ld })}
 </head>
 <body>
-${fill(partials.symbole)}${fill(partials.nav)}
-${fill(corps)}${fill(partials.pied)}</body>
+${body}
+</body>
 </html>
 `;
 }
@@ -111,37 +120,6 @@ async function lireArticles() {
   }
   return out.sort((a, b) => new Date(b.date) - new Date(a.date));
 }
-
-const vueArticle = a => {
-  const au = cfg.auteurs[a.auteur];
-  return `<main class="article-page">
-  <article class="wrap article">
-    <nav class="fil" aria-label="Fil d'Ariane"><a href="{{B}}">Accueil</a> / <a href="{{B}}blog/">Blog</a></nav>
-    <header class="article-tete">
-      <h1>${esc(a.titre)}</h1>
-      <p class="article-meta"><a href="${au.linkedin}" rel="author noopener">${esc(au.nom)}</a> · <time datetime="${iso(a.date)}">${dateFr(a.date)}</time>${a.maj ? ` · mis à jour le <time datetime="${iso(a.maj)}">${dateFr(a.maj)}</time>` : ''} · ${a.minutes} min</p>
-    </header>
-    <div class="prose">
-${a.html}
-    </div>
-    <footer class="article-fin">
-      <p>Vous voulez savoir ce que ça donnerait chez vous&nbsp;?</p>
-      <a class="btn or" href="{{B}}#contact">Écrire à Tom et Gabriel <span class="fl" aria-hidden="true">→</span></a>
-    </footer>
-  </article>
-</main>
-`;
-};
-
-const vueIndex = articles => `<main class="article-page">
-  <div class="wrap blog">
-    <h1 class="h2">Blog</h1>
-    ${articles.length ? `<ol class="blog-liste">
-${articles.map(a => `      <li><a href="{{B}}blog/${a.slug}/"><h2>${esc(a.titre)}</h2><p>${esc(a.description)}</p><span class="article-meta">${esc(cfg.auteurs[a.auteur].nom)} · <time datetime="${iso(a.date)}">${dateFr(a.date)}</time></span></a></li>`).join('\n')}
-    </ol>` : '<p class="grand">Les premiers articles arrivent.</p>'}
-  </div>
-</main>
-`;
 
 const rss = articles => `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
@@ -210,15 +188,15 @@ async function pages() {
   const articles = await lireArticles();
   const n = articles.length;
   const ldBase = [organisation(), ...Object.keys(cfg.auteurs).map(personne), { '@type': 'WebSite', '@id': `${URL0}/#site`, url: `${URL0}/`, name: cfg.nom, inLanguage: cfg.langue, publisher: { '@id': ORG_ID } }];
-  await writeFile('dist/index.html', page({ chemin: '', titre: cfg.titre, description: cfg.description, corps: await readFile('src/pages/accueil.html', 'utf8'), ld: ldBase, nbArticles: n }));
+  await writeFile('dist/index.html', page({ chemin: '', titre: cfg.titre, description: cfg.description, corps: B => <Accueil B={B} contact={`${B}api/contact`} />, ld: ldBase, nbArticles: n }));
   if (n) {
     await mkdir('dist/blog', { recursive: true });
-    await writeFile('dist/blog/index.html', page({ chemin: 'blog/', titre: `Blog · ${cfg.nom}`, description: `Articles de Tom Andrieu et Gabriel Desbouis sur l'IA en entreprise.`, corps: vueIndex(articles), nbArticles: n,
+    await writeFile('dist/blog/index.html', page({ chemin: 'blog/', titre: `Blog · ${cfg.nom}`, description: `Articles de Tom Andrieu et Gabriel Desbouis sur l'IA en entreprise.`, corps: () => <BlogIndex articles={articles} auteurs={cfg.auteurs} dateFr={dateFr} iso={iso} />, nbArticles: n,
       ld: [...ldBase, { '@type': 'Blog', '@id': `${URL0}/blog/#blog`, url: `${URL0}/blog/`, name: `Blog ${cfg.nom}`, publisher: { '@id': ORG_ID }, inLanguage: cfg.langue }] }));
     for (const a of articles) {
       await mkdir(`dist/blog/${a.slug}`, { recursive: true });
       const url = `${URL0}/blog/${a.slug}/`;
-      await writeFile(`dist/blog/${a.slug}/index.html`, page({ chemin: `blog/${a.slug}/`, titre: `${a.titre} · ${cfg.nom}`, description: a.description, type: 'article', corps: vueArticle(a), nbArticles: n,
+      await writeFile(`dist/blog/${a.slug}/index.html`, page({ chemin: `blog/${a.slug}/`, titre: `${a.titre} · ${cfg.nom}`, description: a.description, type: 'article', corps: () => <Article a={a} auteur={cfg.auteurs[a.auteur]} dateFr={dateFr} iso={iso} />, nbArticles: n,
         extraHead: `${a.brouillon ? '<meta name="robots" content="noindex">\n' : ''}<meta property="article:published_time" content="${iso(a.date)}">\n<meta name="author" content="${esc(cfg.auteurs[a.auteur].nom)}">\n`,
         ld: [...ldBase,
           { '@type': 'BlogPosting', '@id': `${url}#article`, headline: a.titre, description: a.description, datePublished: iso(a.date), dateModified: iso(a.maj || a.date), inLanguage: cfg.langue, wordCount: a.mots, keywords: a.tags.join(', '), mainEntityOfPage: url, author: { '@id': `${URL0}/#${a.auteur}` }, publisher: { '@id': ORG_ID }, image: `${URL0}/og.png` },
@@ -242,15 +220,18 @@ await mkdir('dist', { recursive: true });
 await cp('public', 'dist', { recursive: true });
 await pages();
 
-// JS bundles (three.js only loads on desktop, from scenes3d.js); the CSS is copied as is (fonts sit in public/f)
+// JS bundles: three.js loads from scenes3d.js, React from contact.js, each only when needed (fonts sit in public/f)
 async function assets() {
   const r = await Bun.build({
-    entrypoints: ['src/js/main.js', 'src/js/scenes3d.js'], outdir: 'dist/js', naming: '[name].[ext]',
-    minify: !WATCH, format: 'esm', target: 'browser', splitting: false, external: ['./scenes3d.js'],
+    entrypoints: ['src/js/main.js', 'src/js/scenes3d.js', 'src/js/contact.js'], outdir: 'dist/js', naming: '[name].js',
+    minify: !WATCH, format: 'esm', target: 'browser', splitting: false, external: ['*/scenes3d.js', '*/contact.js'],
+    define: { 'process.env.NODE_ENV': JSON.stringify(WATCH ? 'development' : 'production') },
   });
   if (!r.success) { for (const l of r.logs) console.error(l); throw new Error('build JS'); }
   await mkdir('dist/css', { recursive: true });
-  await cp('src/css/style.css', 'dist/css/style.css');
+  const tw = Bun.spawnSync(['bun', 'x', 'tailwindcss', '-i', 'src/css/ui.css', ...(WATCH ? [] : ['--minify'])], { stderr: 'pipe' });
+  if (!tw.success) throw new Error(`tailwind: ${tw.stderr}`);
+  await writeFile('dist/css/style.css', (await readFile('src/css/style.css', 'utf8')) + '\n' + tw.stdout);
 }
 await assets();
 
@@ -259,7 +240,8 @@ if (WATCH) {
   fsWatch('src/js', { recursive: true }, refaire(assets));
   fsWatch('src/css', { recursive: true }, refaire(assets));
   fsWatch('src/3d', { recursive: true }, refaire(assets));
-  for (const d of ['src/pages', 'src/partials', 'content/blog']) fsWatch(d, { recursive: true }, refaire(pages));
+  fsWatch('src/app', { recursive: true }, refaire(assets));   // Tailwind classes; the pages need a restart (bun --watch does it)
+  for (const d of ['content/blog']) fsWatch(d, { recursive: true }, refaire(pages));
   const srv = Bun.serve({ port: 8080, async fetch(req) {
     let p = decodeURIComponent(new URL(req.url).pathname);
     if (p.endsWith('/')) p += 'index.html';
