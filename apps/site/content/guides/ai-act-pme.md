@@ -8,25 +8,24 @@ tags: [ai-act, reglementation, formation]
 brouillon: true
 ---
 
-Une PME qui utilise des outils d'IA sans en fabriquer doit d'abord former les personnes qui s'en servent (article 4) et éviter les pratiques interdites. Dans quelques cas, comme une vidéo truquée, elle doit aussi prévenir le public. Les obligations lourdes ne visent que les usages « à haut risque », comme le tri de candidats.
+Une PME qui utilise des outils d'IA sans en fabriquer doit d'abord former les personnes qui s'en servent et éviter les pratiques interdites. Dans quelques cas, comme une vidéo truquée, elle doit aussi prévenir le public. Les obligations lourdes visent les usages « à haut risque », comme le tri de candidats, et ne s'appliqueront qu'en décembre 2027.
 
 **L'essentiel**
 
-- Le règlement européen sur l'IA est le [règlement (UE) 2024/1689](https://eur-lex.europa.eu/eli/reg/2024/1689/oj/fra). Il distingue le fournisseur, qui fabrique l'outil, et le déployeur, qui l'utilise dans son activité. Une PME qui prend un abonnement à ChatGPT est un déployeur.
+- Le règlement européen sur l'IA est le [règlement (UE) 2024/1689](https://eur-lex.europa.eu/eli/reg/2024/1689/oj/fra). Il distingue le fournisseur, qui fabrique l'outil, et le déployeur, qui l'utilise dans son activité. Une PME abonnée à ChatGPT est un déployeur.
 - Le [règlement (UE) 2026/1744](https://eur-lex.europa.eu/eli/reg/2026/1744/oj/fra), dit « omnibus numérique sur l'IA », a été publié au Journal officiel le 24 juillet 2026 et s'applique depuis le 27 juillet ([Cuatrecasas, 24 juillet 2026](https://www.cuatrecasas.com/en/global/intellectual-property/art/digital-omnibus-ai-has-been-published)). Il a réécrit l'article 4 et reporté une partie du calendrier.
-- Depuis cette réécriture, l'article 4 est une obligation de moyens : l'entreprise prend des mesures pour favoriser la maîtrise de l'IA, sans niveau à atteindre pour chaque personne ([JDN, 13 novembre 2026](https://www.journaldunet.com/intelligence-artificielle/1557865-ai-act-article-4-reecrit-ce-que-les-entreprises-doivent-encore-pouvoir-montrer/)).
-- Les obligations des systèmes à haut risque listés à l'annexe III (recrutement, solvabilité, certaines assurances) sont reportées du 2 août 2026 au 2 décembre 2027 ([Cuatrecasas, 24 juillet 2026](https://www.cuatrecasas.com/en/global/intellectual-property/art/digital-omnibus-ai-has-been-published)).
-- Pour montrer ce que vous avez fait, il suffit de tenir la liste de vos usages et un registre des formations, et de nommer la personne qui les met à jour ([JDN, 13 novembre 2026](https://www.journaldunet.com/intelligence-artificielle/1557865-ai-act-article-4-reecrit-ce-que-les-entreprises-doivent-encore-pouvoir-montrer/)).
+- Selon le [JDN du 13 novembre 2026](https://www.journaldunet.com/intelligence-artificielle/1557865-ai-act-article-4-reecrit-ce-que-les-entreprises-doivent-encore-pouvoir-montrer/), l'article 4 réécrit est une obligation de moyens : l'entreprise prend des mesures, sans niveau à atteindre pour chaque personne.
+- D'après [Cuatrecasas](https://www.cuatrecasas.com/en/global/intellectual-property/art/digital-omnibus-ai-has-been-published), les obligations des systèmes à haut risque de l'annexe III (recrutement, solvabilité, certaines assurances) passent du 2 août 2026 au 2 décembre 2027.
 
 ## Réponses rapides
 
-**L'AI Act s'applique-t-il à une PME qui utilise seulement ChatGPT ?** Oui, en tant que déployeur. Pour un usage courant (rédiger, résumer, trier), les obligations se limitent à la maîtrise de l'IA et à quelques règles de transparence.
+**L'AI Act s'applique-t-il à une PME qui utilise seulement ChatGPT ?** Oui, en tant que déployeur, quelle que soit sa taille. Pour rédiger, résumer ou trier, les obligations se limitent à la maîtrise de l'IA et à quelques règles de transparence.
 
-**La formation à l'IA est-elle obligatoire ?** L'article 4 demande de prendre des mesures pour développer la maîtrise de l'IA chez les personnes qui l'utilisent. Il n'impose ni certificat, ni durée, ni organisme. Une formation est la mesure la plus simple à documenter.
+**La formation à l'IA est-elle obligatoire ?** L'article 4 demande de prendre des mesures pour développer la maîtrise de l'IA chez les personnes qui l'utilisent. D'après la Commission, il n'impose aucun certificat. Une formation est la mesure la plus simple à documenter.
 
-**L'AI Act a-t-il été reporté ?** En partie. L'omnibus de juillet 2026 a repoussé les obligations des systèmes à haut risque à décembre 2027 et août 2028. Les interdictions et l'article 4 s'appliquent depuis le 2 février 2025.
+**L'AI Act a-t-il été reporté ?** En partie. Selon nos sources sur l'omnibus, le haut risque passe à décembre 2027 et août 2028. Les interdictions et l'article 4 s'appliquent depuis le 2 février 2025.
 
-**Quelle amende pour une PME ?** Le règlement prévoit des plafonds par type de manquement. Pour une PME, c'est le plus bas des deux montants (somme fixe ou pourcentage du chiffre d'affaires) qui s'applique, selon l'article 99 du règlement.
+**Quelle amende pour une PME ?** Le règlement fixe des plafonds par type de manquement. Pour une PME, l'article 99 du [texte de 2024](https://eur-lex.europa.eu/eli/reg/2024/1689/oj/fra) retient le plus bas des deux montants, somme fixe ou part du chiffre d'affaires.
 
 ## Le calendrier, daté
 
@@ -35,93 +34,86 @@ Une PME qui utilise des outils d'IA sans en fabriquer doit d'abord former les pe
 | 2 février 2025 | Pratiques interdites, maîtrise de l'IA (article 4) | Oui |
 | 2 août 2025 | Modèles d'IA à usage général, régime des sanctions | Les sanctions, oui |
 | 2 août 2026 | Transparence (article 50) et la plupart des autres règles | Oui, dans quelques cas |
-| 2 décembre 2027 | Haut risque de l'annexe III, après report | Oui, si vous utilisez l'IA pour recruter, noter un crédit, tarifer une assurance santé ou vie |
+| 2 décembre 2027 | Haut risque de l'annexe III, après report | Oui, si l'IA vous sert à recruter, noter un crédit, tarifer une assurance santé ou vie |
 | 2 août 2028 | Haut risque de l'annexe I (IA dans des produits réglementés), après report | Rarement |
 
-Les trois premières dates viennent de l'article 113 du [règlement 2024/1689](https://eur-lex.europa.eu/eli/reg/2024/1689/oj/fra). Les deux dernières viennent de l'omnibus 2026/1744, d'après l'analyse du cabinet [Cuatrecasas du 24 juillet 2026](https://www.cuatrecasas.com/en/global/intellectual-property/art/digital-omnibus-ai-has-been-published) et le [JDN du 13 novembre 2026](https://www.journaldunet.com/intelligence-artificielle/1557865-ai-act-article-4-reecrit-ce-que-les-entreprises-doivent-encore-pouvoir-montrer/).
+Les trois premières dates viennent de l'article 113 du [règlement 2024/1689](https://eur-lex.europa.eu/eli/reg/2024/1689/oj/fra), dans sa version de 2024. Les deux dernières viennent de l'omnibus 2026/1744, d'après le cabinet [Cuatrecasas (24 juillet 2026)](https://www.cuatrecasas.com/en/global/intellectual-property/art/digital-omnibus-ai-has-been-published) et le [JDN (13 novembre 2026)](https://www.journaldunet.com/intelligence-artificielle/1557865-ai-act-article-4-reecrit-ce-que-les-entreprises-doivent-encore-pouvoir-montrer/). Nous n'avons pas lu le texte intégral de l'omnibus.
 
 ## Fournisseur ou déployeur : où vous situez-vous ?
 
-Vous êtes déployeur si vous utilisez un outil d'IA sous votre autorité, dans votre activité professionnelle. Vous êtes fournisseur si vous développez un système d'IA et le mettez sur le marché sous votre nom.
+Vous êtes déployeur si vous utilisez un outil d'IA sous votre autorité, dans votre activité professionnelle. Vous êtes fournisseur si vous développez un système d'IA et le mettez sur le marché sous votre nom (article 3 du [règlement](https://eur-lex.europa.eu/eli/reg/2024/1689/oj/fra)).
 
-Un cabinet de conseil qui rédige ses comptes rendus avec Claude est déployeur. Un éditeur de logiciel qui vend un module de tri de CV est fournisseur. La plupart des obligations du règlement pèsent sur le fournisseur.
+Un cabinet de conseil qui rédige ses comptes rendus avec Claude est déployeur. Un éditeur qui vend un module de tri de CV est fournisseur. La plupart des obligations pèsent sur le fournisseur.
 
-Un cas demande de la prudence : si vous modifiez fortement un système à haut risque, ou si vous le vendez sous votre nom, vous pouvez devenir fournisseur. Pour un outil sur mesure utilisé en interne, posez la question à la personne qui le fabrique.
+Si vous modifiez fortement un système à haut risque, ou le vendez sous votre nom, vous pouvez devenir fournisseur (article 25). Pour un outil sur mesure utilisé en interne, posez la question à celui qui le fabrique.
 
 ## L'article 4 : la maîtrise de l'IA
 
-L'article 4 s'applique à tous les fournisseurs et déployeurs, quelle que soit leur taille, depuis le 2 février 2025. Dans sa version de 2024, il demandait de garantir « dans toute la mesure du possible » un niveau suffisant de maîtrise de l'IA. Depuis l'omnibus de juillet 2026, il demande de prendre des mesures pour en favoriser le développement ([JDN, 13 novembre 2026](https://www.journaldunet.com/intelligence-artificielle/1557865-ai-act-article-4-reecrit-ce-que-les-entreprises-doivent-encore-pouvoir-montrer/)).
+L'article 4 vise tous les fournisseurs et déployeurs, quelle que soit leur taille, depuis le 2 février 2025. Dans sa version de 2024, il demandait de garantir « dans toute la mesure du possible » un niveau suffisant de maîtrise de l'IA ([EUR-Lex](https://eur-lex.europa.eu/eli/reg/2024/1689/oj/fra)). Selon le [JDN (13 novembre 2026)](https://www.journaldunet.com/intelligence-artificielle/1557865-ai-act-article-4-reecrit-ce-que-les-entreprises-doivent-encore-pouvoir-montrer/), l'omnibus lui demande désormais de prendre des mesures pour en favoriser le développement.
 
-La Commission européenne a publié des questions-réponses sur cet article. Elle y indique qu'aucun certificat n'est exigé et qu'un registre interne des formations peut être tenu. Elle prévient aussi que demander au personnel de lire la notice de l'outil risque de ne pas suffire ([questions-réponses de la Commission, mises à jour le 26 novembre 2026](https://digital-strategy.ec.europa.eu/en/faqs/ai-literacy-questions-answers)). Les mesures s'adaptent au rôle de chacun et aux risques des outils utilisés.
+La Commission européenne a publié des questions-réponses sur cet article. Aucun certificat n'est exigé, et un registre interne des formations peut être tenu. Faire lire la notice de l'outil au personnel risque de ne pas suffire ([Commission, mise à jour du 26 novembre 2026](https://digital-strategy.ec.europa.eu/en/faqs/ai-literacy-questions-answers)). Les mesures s'adaptent au rôle de chacun et aux risques des outils.
 
-Prenez une entreprise du bâtiment de quinze personnes qui utilise Vibe pour ses devis et ses mails. Une demi-journée de prise en main pour le bureau, une page de règles et une trace écrite de qui a été formé suffisent pour commencer. Le conducteur de travaux qui ne touche pas à l'outil n'a pas besoin de la même formation que la personne du bureau qui l'utilise tous les jours.
+Prenez une entreprise du bâtiment de quinze personnes qui utilise Vibe pour ses devis et ses mails. Pour le bureau, une demi-journée de prise en main et une [charte d'une page](/blog/charte-ia-entreprise/) forment un premier jeu de mesures. Notez qui a été formé, et quand. Le conducteur de travaux qui ne touche pas à l'outil n'a pas besoin de la même formation.
 
 ## Les pratiques interdites
 
-Certains usages sont interdits depuis le 2 février 2025, par l'article 5 du règlement. Ceux qu'une PME pourrait croiser :
+L'article 5 du [règlement](https://eur-lex.europa.eu/eli/reg/2024/1689/oj/fra) interdit certains usages depuis le 2 février 2025. Une PME pourrait croiser ceux-ci :
 
-- reconnaître les émotions des salariés sur le lieu de travail, sauf raison médicale ou de sécurité ;
+- reconnaître les émotions des salariés au travail, sauf raison médicale ou de sécurité ;
 - noter des personnes sur leur comportement social, avec des conséquences sans rapport avec le contexte d'origine ;
 - manipuler des personnes par des techniques subliminales, ou exploiter leur âge ou leur handicap ;
 - déduire l'origine, les opinions politiques ou l'orientation sexuelle d'une personne à partir de données biométriques.
 
-Un outil de suivi de l'humeur des équipes par caméra, vendu comme outil de bien-être, tombe dans le premier cas. L'omnibus de 2026 interdit en plus de créer des images sexuelles truquées d'une personne sans son accord, ou des contenus pédopornographiques ([Cuatrecasas, 24 juillet 2026](https://www.cuatrecasas.com/en/global/intellectual-property/art/digital-omnibus-ai-has-been-published)).
+Une caméra qui suit l'humeur des équipes, vendue comme outil de bien-être, tombe dans le premier cas. Selon [Cuatrecasas (24 juillet 2026)](https://www.cuatrecasas.com/en/global/intellectual-property/art/digital-omnibus-ai-has-been-published), l'omnibus interdit aussi les images sexuelles truquées d'une personne sans son accord et les contenus pédopornographiques.
 
 ## La transparence : prévenir dans quelques cas
 
-L'article 50 s'applique depuis le 2 août 2026. Pour un déployeur, il demande surtout deux choses :
+L'article 50 du [règlement](https://eur-lex.europa.eu/eli/reg/2024/1689/oj/fra) s'applique depuis le 2 août 2026. Un déployeur doit surtout signaler deux choses. La première, une image, un son ou une vidéo générés ou modifiés par IA qui imitent une personne, un lieu ou un événement réel (un « hypertrucage »). La seconde, un texte généré par IA et publié pour informer le public sur un sujet d'intérêt général, sauf si une personne l'a relu et en assume la responsabilité éditoriale.
 
-- signaler qu'une image, un son ou une vidéo a été généré ou modifié par IA quand il imite une personne, un lieu ou un événement réel (un « hypertrucage ») ;
-- signaler qu'un texte publié pour informer le public sur un sujet d'intérêt général a été généré par IA, sauf s'il a été relu par une personne qui en assume la responsabilité éditoriale.
-
-Un courtier qui fait rédiger ses mails clients par l'IA et les relit n'a pas d'obligation de mention. Une agence immobilière qui publie une vidéo truquée d'un appartement doit la signaler.
+À notre lecture, un courtier qui fait rédiger ses mails clients par l'IA et les relit n'est pas visé. Une agence immobilière qui publie une vidéo truquée d'un appartement doit la signaler.
 
 ## Le haut risque : recrutement, crédit, assurance
 
-Un usage est à haut risque quand il figure à l'annexe III du règlement. Pour une PME, trois cas reviennent : trier ou évaluer des candidats à l'embauche, évaluer la solvabilité d'une personne, et fixer le prix d'une assurance santé ou vie pour une personne.
+Un usage est à haut risque quand il figure à l'annexe III du [règlement](https://eur-lex.europa.eu/eli/reg/2024/1689/oj/fra). Pour une PME, trois cas reviennent : trier des candidats à l'embauche, évaluer la solvabilité d'une personne, fixer le prix de son assurance santé ou vie.
 
-Si vous utilisez un tel outil, vos obligations de déployeur (article 26) s'appliqueront au 2 décembre 2027. Il faudra suivre la notice du fournisseur, confier la surveillance à une personne formée, garder les journaux et informer les personnes concernées. Un cabinet de recrutement qui classe des CV avec l'IA a donc un an pour s'y préparer. Un courtier qui compare des contrats sans noter les personnes n'est pas dans ce cas.
+Si vous utilisez un tel outil, l'article 26 fixe vos obligations de déployeur, applicables au 2 décembre 2027 d'après nos sources sur l'omnibus. Il faut suivre la notice du fournisseur, confier la surveillance à une personne formée, garder les journaux et informer les personnes concernées. Un cabinet de recrutement qui classe des CV avec l'IA a donc un an pour s'y préparer. Un courtier qui compare des contrats sans noter les personnes n'est pas concerné.
 
 ## Ce qu'il faut pouvoir montrer
 
-Le texte n'impose aucun format. Trois documents simples couvrent ce qu'un contrôle ou un client pourrait demander ([JDN, 13 novembre 2026](https://www.journaldunet.com/intelligence-artificielle/1557865-ai-act-article-4-reecrit-ce-que-les-entreprises-doivent-encore-pouvoir-montrer/)) :
+Le texte n'impose aucun format. Le [JDN (13 novembre 2026)](https://www.journaldunet.com/intelligence-artificielle/1557865-ai-act-article-4-reecrit-ce-que-les-entreprises-doivent-encore-pouvoir-montrer/) conseille de tenir trois choses à jour :
 
-1. **La liste des usages** : quels outils, quelles équipes, pour quelles tâches, avec quelles données.
-2. **Le registre des formations** : pour chaque action, la date, les personnes, le contenu, la durée, et l'usage auquel elle se rapporte.
-3. **Un responsable** : la personne qui tient ces deux documents à jour, notamment quand un nouvel outil arrive.
+1. la liste des usages : quels outils, quelles équipes, pour quelles tâches, avec quelles données ;
+2. le registre des formations : pour chaque action, la date, les personnes, le contenu, la durée et l'usage concerné ;
+3. le nom de la personne qui tient ces deux documents, surtout quand un nouvel outil arrive.
 
-La liste des usages vous sert aussi pour le RGPD, si des données personnelles passent dans ces outils. Notre [guide IA et données confidentielles](/guides/ia-donnees-confidentielles/) explique comment classer ces données.
+La liste des usages sert aussi au RGPD si des données personnelles passent dans ces outils. Notre [guide IA et données confidentielles](/guides/ia-donnees-confidentielles/) explique comment les classer.
 
-## Comment Alcoria s'inscrit dans cette obligation
+## Ce qu'Alcoria peut faire
 
-Nos formations se font dans vos locaux, en groupes de 8 personnes au plus, sur les outils que votre équipe utilise. La date, les participants et le programme de chaque session vont dans votre registre. Au choix : la [formation initiation pour toute l'équipe](/formations/initiation-ia-equipe/), l'[atelier découverte de 3 h](/formations/atelier-decouverte-ia/), ou une journée sur un outil précis comme [Vibe de Mistral](/formations/vibe-mistral-entreprise/).
+Nos formations se font dans vos locaux, en groupes de 8 personnes au plus, sur les outils de votre équipe. La date, les participants et le programme de chaque session vont dans votre registre. Vous pouvez choisir la [formation initiation pour toute l'équipe](/formations/initiation-ia-equipe/), l'[atelier découverte de 3 h](/formations/atelier-decouverte-ia/), ou une journée sur [Vibe de Mistral](/formations/vibe-mistral-entreprise/).
 
-Notre [audit d'entreprise](/#audit) produit de son côté la liste de vos usages et des données qu'ils touchent. Pour la méthode pas à pas, voir [par où commencer avec l'IA dans une PME](/guides/ia-pme-par-ou-commencer/).
+Notre [audit d'entreprise](/#audit) produit la liste de vos usages et des données qu'ils touchent. Pour la méthode pas à pas, voir [par où commencer avec l'IA dans une PME](/guides/ia-pme-par-ou-commencer/).
 
 Nous ne donnons pas de conseil juridique. Pour un cas à haut risque ou une question d'interprétation, adressez-vous à un avocat ou à votre organisation professionnelle.
 
 ## Comment on a vérifié
 
-Les articles cités du règlement 2024/1689 (3, 4, 5, 26, 50, 99, 113 et annexe III) renvoient au texte publié sur EUR-Lex. Le 3 décembre 2026, nous avons consulté la fiche EUR-Lex du règlement 2026/1744 (adopté le 8 juillet 2026, en vigueur le 27 juillet 2026). Nous n'avons pas pu ouvrir ce jour-là le texte intégral de l'omnibus. Sa nouvelle rédaction de l'article 4 et les reports de calendrier viennent de l'analyse de Cuatrecasas (24 juillet 2026) et de l'article du JDN (13 novembre 2026), qui concordent. Le schéma des autorités françaises vient de la page de la DGE. Les questions-réponses de la Commission ont été consultées le même jour. Ce guide sera mis à jour à chaque nouvelle ligne directrice ou modification du texte.
+Les articles cités du règlement 2024/1689 (3, 4, 5, 25, 26, 50, 99, 113 et annexe III) renvoient au texte de 2024 publié sur EUR-Lex. Le 3 décembre 2026, nous avons consulté la fiche EUR-Lex du règlement 2026/1744 (adopté le 8 juillet 2026, en vigueur le 27 juillet 2026), sans pouvoir ouvrir son texte intégral. La nouvelle rédaction de l'article 4 et les reports viennent donc de Cuatrecasas (24 juillet 2026) et du JDN (13 novembre 2026), qui concordent. Si l'omnibus modifie un autre article cité ici, ce guide ne le reflète pas encore. Le schéma des autorités françaises vient de la page de la DGE. Les questions-réponses de la Commission ont été lues le même jour. Ce guide sera mis à jour à chaque nouvelle ligne directrice ou modification du texte.
 
 ## Questions fréquentes
 
-### Une TPE doit-elle respecter l'AI Act ?
-
-Oui. L'article 4 et les interdictions s'appliquent quelle que soit la taille de l'entreprise. Pour un usage courant d'outils comme ChatGPT, Claude ou Vibe, il faut surtout une formation documentée et une liste des usages.
-
 ### Faut-il un certificat de formation à l'IA ?
 
-Non. La Commission indique qu'aucun certificat n'est exigé. Un registre interne qui dit qui a été formé, quand et sur quoi permet de montrer les mesures prises.
+Non, d'après les [questions-réponses de la Commission](https://digital-strategy.ec.europa.eu/en/faqs/ai-literacy-questions-answers). Un registre interne qui dit qui a été formé, quand et sur quoi permet de montrer les mesures prises.
 
 ### Qui contrôle l'AI Act en France ?
 
-D'après le schéma publié par la DGE en septembre 2025, la DGCCRF coordonne, la CNIL suit la plupart des pratiques interdites et le haut risque lié à l'emploi, l'Arcom la transparence des contenus. La page précise que ce schéma doit passer par une loi ([DGE, autorités compétentes](https://www.entreprises.gouv.fr/priorites-et-actions/transition-numerique/soutenir-le-developpement-de-lia-au-service-de-0)).
+D'après le schéma publié par la DGE en septembre 2025, la DGCCRF coordonne. La CNIL suit la plupart des pratiques interdites et le haut risque lié à l'emploi, l'Arcom la transparence des contenus. La page précise que ce schéma doit passer par une loi ([DGE, autorités compétentes](https://www.entreprises.gouv.fr/priorites-et-actions/transition-numerique/soutenir-le-developpement-de-lia-au-service-de-0)).
 
 ### Utiliser l'IA pour trier des CV est-il interdit ?
 
-Non, mais c'est un usage à haut risque. À partir du 2 décembre 2027, il demandera une surveillance humaine, le suivi de la notice du fournisseur, la conservation des journaux et l'information des candidats.
+Non, mais c'est un usage à haut risque. D'après nos sources sur l'omnibus, il demandera à partir du 2 décembre 2027 une surveillance humaine, le suivi de la notice, la conservation des journaux et l'information des candidats.
 
 ### L'AI Act remplace-t-il le RGPD ?
 
-Non, les deux s'appliquent ensemble. Dès qu'un outil d'IA traite des données personnelles, le RGPD s'applique en plus de l'AI Act.
+Non. Dès qu'un outil d'IA traite des données personnelles, le RGPD s'applique en plus de l'AI Act.
