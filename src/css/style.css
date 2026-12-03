@@ -58,7 +58,7 @@ p { text-wrap: pretty; }
 .nav-in { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 68px; }
 .lockup { display: inline-flex; align-items: center; gap: .42em; font: 500 1.35rem/1 var(--f-marque); letter-spacing: -.025em; text-decoration: none; --la: var(--or); --lb: var(--orpale); min-height: 44px; }
 .lockup svg { width: 1.18em; height: 1.18em; flex: none; }
-.nav.clair { background: rgba(239,237,232,.9); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); color: var(--encre); box-shadow: 0 1px 0 var(--trait); }
+.nav.clair { background: rgba(239,237,232,.9); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); color: var(--encre); }
 .nav.clair .lockup { --la: var(--encre); --lb: var(--gris); }
 .nav.clair .btn.petit { border-color: var(--trait); color: var(--encre); }
 .nav.clair .btn.petit:hover { background: var(--encre); color: var(--papier); }
@@ -271,21 +271,30 @@ p { text-wrap: pretty; }
 .compagnon .cp-corps { width: 100%; height: 100%; }
 .compagnon path, .compagnon circle { transition: fill .35s ease; }
 
-/* v1.13 the star dive: the hero stays pinned for one screen of scroll; the text leaves, the camera flies
-   through the star (desktop) or the video zooms in (phones), and the light becomes the papier below */
+/* v1.13 the star dive: the hero stays pinned (plonge.js sets the exact heights); the text leaves, the camera
+   flies through the star (desktop) or the video zooms into it (phones); behind the star is the papier of the
+   next section, whose text shows only once the dive is over, already high on the screen */
 .hero { position: relative; }
-.plonge.actif { height: 200vh; height: 200svh; }   /* exact height set by plonge.js */
-.plonge.actif .hero { position: sticky; top: 0; }
-.plonge.actif .hero-txt { opacity: clamp(0, calc(1 - var(--p, 0) * 3.2), 1); transform: translateY(calc(var(--p, 0) * -14svh)); will-change: opacity, transform; }
-.plonge-voile { position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: 0; background: radial-gradient(circle at 50% 50%, rgba(246,231,189,.95) 0, rgba(246,231,189,.55) 30%, rgba(246,231,189,0) 62%); }
-.plonge-voile::after { content: ''; position: absolute; inset: 0; background: var(--papier); opacity: 0; }
-.plonge.actif .plonge-voile { opacity: clamp(0, calc((var(--p, 0) - .6) * 3.5), 1); transform: scale(calc(.6 + var(--p, 0) * 1.6)); }
-.plonge.actif .plonge-voile::after { opacity: clamp(0, calc((var(--p, 0) - .8) * 5.6), 1); }
-/* desktop, live scene: the canvas covers the hero, the symbol box stays as the anchor (and holds the poster) */
+.plonge.actif { height: 240vh; }
+.plonge.actif .hero { position: sticky; top: 0; z-index: 2; transition: background-color .35s ease; }
+/* once the dive is over the hero is plain papier: hide it, so the sections that follow are not covered */
+.plonge.fini .hero { visibility: hidden; }
+.plonge.actif .hero-txt { opacity: clamp(0, calc(1 - var(--p, 0) * 4), 1); transform: translateY(calc(var(--p, 0) * -12vh)); }
+.plonge-voile { position: absolute; inset: 0; z-index: 2; pointer-events: none; background: var(--papier); opacity: 0; }
+/* desktop, live scene: the canvas covers the hero, the symbol box stays as the anchor (and holds the poster);
+   the hero turns papier once the gold covers the screen, so the star opens onto the next section */
 .hero.plein-3d .hero-sym { position: static; background-size: 175%; background-position: center; background-repeat: no-repeat; }
 .hero.plein-3d .hero-sym .scene { position: absolute; inset: 0; background-image: none !important; background-color: transparent; }
 .hero.plein-3d .hero-txt { position: relative; z-index: 1; }
-/* phones and tablets (video): the symbol box slides to the centre and grows into the light */
-.plonge.actif .hero:not(.plein-3d) .hero-sym { transform: translate(calc(var(--cx, 0px) * clamp(0, (var(--p, 0) - .12) * 2.8, 1)), calc(var(--cy, 0px) * clamp(0, (var(--p, 0) - .12) * 2.8, 1))) scale(calc(1 + pow(var(--p, 0), 2.2) * 9));
-}
-.plonge.actif .hero:not(.plein-3d) .hero-txt { opacity: clamp(0, calc(1 - var(--p, 0) * 6), 1); will-change: transform; }
+.hero.plein-3d .plonge-voile { display: none; }
+.hero.fond-papier { background-color: var(--papier); }
+/* phones and tablets (video): the symbol box slides to the centre and the camera seems to go into the star */
+.plonge.actif .hero:not(.plein-3d) .hero-sym { transform: translate(calc(var(--cx, 0px) * clamp(0, (var(--p, 0) - .1) * 3, 1)), calc(var(--cy, 0px) * clamp(0, (var(--p, 0) - .1) * 3, 1))) scale(calc(1 + pow(var(--p, 0), 2.6) * 26)); will-change: transform; }
+.plonge.actif .hero:not(.plein-3d) .hero-txt { opacity: clamp(0, calc(1 - var(--p, 0) * 6), 1); }
+.plonge.actif .hero:not(.plein-3d) .plonge-voile { opacity: clamp(0, calc((var(--p, 0) - .62) * 9), 1); }
+/* the next section overlaps the last screen of the pinned hero: its text appears as the dive ends */
+.plonge.actif + .pourqui { position: relative; z-index: 3; margin-top: calc(-1 * var(--v, 100vh)); padding-top: clamp(104px, 16vh, 180px); }
+.plonge.actif + .pourqui > .wrap { opacity: clamp(0, calc((var(--p, 0) - .965) * 30), 1); transform: translateY(calc(28px - clamp(0, calc((var(--p, 0) - .965) * 30), 1) * 28px)); }
+
+/* v1.14 nav: same treatment on dark and light (a tinted, blurred band, no bottom line); transparent only at the very top */
+.nav.fond:not(.clair) { background: rgba(14,23,51,.82); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }

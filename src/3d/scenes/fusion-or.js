@@ -6,7 +6,7 @@
 import * as THREE from 'three';
 import { mat } from '../core/materials.js';
 import { palette } from '../core/brand.js';
-import { phase, TAU, seg, smooth, inOutCubic, lerp } from '../core/ease.js';
+import { phase, TAU, seg, smooth } from '../core/ease.js';
 import { fusedSolid, meshOf, softboxEnv, castMaps, lightPool } from './_fusion-kit.js';
 
 export const meta = {
@@ -62,13 +62,14 @@ export function setup({ stage, camera, scene, ancre }) {
   }
 
   const poolColor = pool.material.color.clone();
+  const hero = ancre ? stage.canvas.closest('.hero') : null;
 
   return {
     update(t, ctx = {}) {
       const p = phase(t, meta.duration), a = p * TAU;
       // the star dive (scroll, 0..1): the symbol faces the camera, which flies through the star into the light
-      const pl = ctx.plonge || 0, face = smooth(seg(pl, 0, 0.4)), libre = 1 - face;
-      const vol = inOutCubic(seg(pl, 0.1, 0.9));
+      const pl = ctx.plonge || 0, face = smooth(seg(pl, 0, 0.35)), libre = 1 - face;
+      const s = seg(pl, 0.06, 0.97), vol = s < 0.5 ? 2 * s * s : 1 - 2 * (1 - s) * (1 - s);
       vise.x += (cible.x - vise.x) * 0.05; vise.y += (cible.y - vise.y) * 0.05;
       const ampl = (1 - 0.6 * Math.min(1, Math.hypot(vise.x, vise.y))) * libre;   // its own sway quiets down while it watches
       rig.rotation.set((0.07 * ampl * Math.sin(a + 0.4) + 0.38 * vise.y * libre), 0.44 * ampl * Math.sin(a) + 0.62 * vise.x * libre, (0.02 * Math.sin(2 * a) - 0.08 * vise.x) * libre + 0.5 * vol);
@@ -78,7 +79,7 @@ export function setup({ stage, camera, scene, ancre }) {
       sweep.position.set(5 * Math.cos(a + 2.2), 2.2 + 1.2 * Math.sin(a), 5 * Math.sin(a + 2.2));
       sweep.intensity = 0.5 + 0.4 * Math.sin(a + 2.2 - Math.PI / 2 + 1.2);
       const c = Math.sin(p * Math.PI) ** 2;
-      camera.position.set(0.5 * Math.sin(a) * libre, 0.1 * Math.cos(a) * libre, lerp(13 - 0.9 * c, 1.25, vol));
+      camera.position.set(0.5 * Math.sin(a) * libre, 0.1 * Math.cos(a) * libre, (13 - 0.9 * c * libre) * Math.pow(0.018, vol) - 0.9 * smooth(seg(vol, 0.82, 1)));
       camera.lookAt(0, 0, camera.position.z - 10);
       // la nappe reste derrière l'étoile (droite caméra → centre du symbole, prolongée)
       // (during the dive it moves back ahead of the camera, so the camera never passes it)
@@ -87,9 +88,11 @@ export function setup({ stage, camera, scene, ancre }) {
       else pool.position.set(0, 0, pz);
       pool.material.opacity = 0.9 + 0.1 * Math.sin(a * 2 + 1);
       // the light behind the star swells as the camera comes close, then floods the frame
-      const flot = seg(pl, 0.45, 0.95);
-      pool.scale.setScalar(1 + 5 * flot * flot);
-      pool.material.color.copy(poolColor).multiplyScalar(1 + 2.5 * flot);
+      const flot = seg(pl, 0.4, 0.8), cz2 = camera.position.z;
+      pool.scale.setScalar(1 + 3 * flot * flot);
+      pool.material.color.copy(poolColor).multiplyScalar((1 + 0.8 * flot) * (1 - smooth(seg(pl, 0.43, 0.52))));   // fades as the papier comes in, never adds up to white
+      // once the gold covers the whole screen, what shows through the star is the papier of the next section
+      if (hero) { const papier = pl > 0.48; if (papier !== hero.classList.contains('fond-papier')) hero.classList.toggle('fond-papier', papier); }
     },
   };
 }

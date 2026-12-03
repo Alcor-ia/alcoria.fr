@@ -1,33 +1,39 @@
-// The star dive: the hero stays pinned while you scroll one screen; the text leaves, the camera flies into
-// the star of the symbol (desktop, scenes3d.js reads window.plonge) or the video zooms in (phones), and the
-// light behind the star fills the screen and becomes the papier of the next section. Off with reduced motion.
+// The star dive: the hero stays pinned while you scroll; the text leaves, the camera flies all the way
+// through the star of the symbol (desktop, scenes3d.js reads window.plonge) or the video zooms into it
+// (phones), and what is behind the star is the papier of the next section. Only then does the next text
+// show, already high on the screen (the next section overlaps the end of the pinned hero).
+// Off with reduced motion.
 const box = document.querySelector('[data-plonge]');
 if (box && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   box.classList.add('actif');
   window.plonge = 0;
-  const hero = box.querySelector('.hero'), sym = box.querySelector('.hero-sym');
+  const hero = box.querySelector('.hero'), sym = box.querySelector('.hero-sym'), suite = box.nextElementSibling;
+  // the screen height, guarded against a host that sizes the page's frame to its content
+  const V = () => Math.min(innerHeight, screen.height || innerHeight);
+  const COURSE = 1.4;   // screens of scroll for the dive
   let attente = false;
   const maj = () => {
     attente = false;
     // a hero taller than the screen (very small phones) first scrolls to its bottom, then the dive starts
-    const r = box.getBoundingClientRect(), extra = Math.max(0, hero.offsetHeight - innerHeight);
-    const p = Math.min(1, Math.max(0, (-r.top - extra) / innerHeight));
+    const v = V(), r = box.getBoundingClientRect(), extra = Math.max(0, hero.offsetHeight - v);
+    const p = Math.min(1, Math.max(0, (-r.top - extra) / (v * COURSE)));
     window.plonge = p;
-    box.style.setProperty('--p', p.toFixed(4));
-    const claire = p > 0.8;
-    if (claire !== document.documentElement.classList.contains('plonge-claire')) {
-      document.documentElement.classList.toggle('plonge-claire', claire);
-      dispatchEvent(new Event('plonge'));
-    }
+    const t = p.toFixed(4);
+    box.style.setProperty('--p', t);
+    suite?.style.setProperty('--p', t);
+    document.documentElement.classList.toggle('plonge-claire', p > 0.52);
+    box.classList.toggle('fini', p >= 1);
+    dispatchEvent(new Event('plonge'));
   };
-  // phones: how far the symbol box travels to reach the centre of the screen
   const mesure = () => {
-    const extra = Math.max(0, hero.offsetHeight - innerHeight);
+    const v = V(), extra = Math.max(0, hero.offsetHeight - v);
     hero.style.top = `${-extra}px`;
-    box.style.height = `${hero.offsetHeight + innerHeight}px`;
+    box.style.height = `${hero.offsetHeight + v * COURSE}px`;
+    suite?.style.setProperty('--v', `${v}px`);
     if (!sym) return;
+    // phones: how far the symbol box travels to reach the centre of the screen
     box.style.setProperty('--cx', `${(hero.clientWidth / 2 - (sym.offsetLeft + sym.offsetWidth / 2)).toFixed(1)}px`);
-    box.style.setProperty('--cy', `${(extra + innerHeight / 2 - (sym.offsetTop + sym.offsetHeight / 2)).toFixed(1)}px`);
+    box.style.setProperty('--cy', `${(extra + v / 2 - (sym.offsetTop + sym.offsetHeight / 2)).toFixed(1)}px`);
   };
   const demande = () => { if (!attente) { attente = true; requestAnimationFrame(maj); } };
   addEventListener('scroll', demande, { passive: true });

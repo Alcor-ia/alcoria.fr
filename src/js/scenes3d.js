@@ -105,6 +105,7 @@ class Slot {
     else if (REDUCED) t = this.meta.poster || 0;
     else { this.t = (this.t + dt) % this.meta.duration; t = this.t; }
     const bouge = this.ancre ? this.cadre() : false;
+    if (this.ancre && window.plonge >= 1 && this.lastT >= 0) return;   // the dive is over: only papier shows
     if (t === this.lastT && !bouge) return;
     this.lastT = t;
     this.update(t, this.ctx); this.stage.render();
