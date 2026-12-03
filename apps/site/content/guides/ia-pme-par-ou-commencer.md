@@ -16,7 +16,7 @@ Commencez par une liste : les tâches qui reviennent chaque semaine, et les docu
 - Le bon premier cas revient souvent, se vérifie vite, et ne touche pas de données sensibles. Un compte rendu de réunion, oui. Un dossier médical, non.
 - Un seul outil pour toute l'équipe, sur une offre professionnelle. Sinon chacun utilise son compte gratuit, avec vos documents dedans.
 - Les règles tiennent sur une page : ce qu'on peut y mettre, ce qu'on n'y met jamais, qui relit.
-- Le droit européen demande déjà que les personnes qui utilisent l'IA y soient formées. Voir notre [guide sur l'AI Act pour une PME](/guides/ai-act-pme/).
+- Le règlement européen sur l'IA demande déjà de favoriser la maîtrise de l'IA chez les personnes qui l'utilisent. Voir notre [guide sur l'AI Act pour une PME](/guides/ai-act-pme/).
 
 ## Réponses rapides
 
@@ -26,13 +26,13 @@ Commencez par une liste : les tâches qui reviennent chaque semaine, et les docu
 
 **Par quel outil commencer ?** Par celui qui s'intègre à ce que vous utilisez déjà (Microsoft 365, Google Workspace) ou qui garde vos données en Europe. Le choix se fait après avoir classé vos données, pas avant.
 
-**Combien de temps avant de voir un résultat ?** Sur une tâche simple, on le voit dès la première semaine d'usage. Sur un outil fabriqué pour vous, comptez quelques semaines de réglages.
+**Combien de temps avant de voir un résultat ?** Sur une tâche simple, quelques jours d'usage suffisent pour savoir si le cas tient. Un outil fabriqué pour vous demande plus de réglages.
 
 ## Les cinq étapes en un coup d'œil
 
 | Étape | Ce que vous faites | Ce que vous obtenez |
 |---|---|---|
-| 1. Les tâches | Lister ce qui revient chaque semaine | Une liste de 15 à 30 lignes |
+| 1. Les tâches | Lister ce qui revient chaque semaine | Une ligne par tâche |
 | 2. Les données | Classer chaque document en trois couleurs | Ce qui peut sortir, ce qui reste |
 | 3. Le premier cas | Choisir une tâche fréquente et vérifiable | Un test de deux à quatre semaines |
 | 4. L'outil | Un compte pro pour chacun, le même pour tous | Les échanges ne servent pas à l'entraînement |
@@ -44,7 +44,7 @@ Notez pendant une semaine ce que chacun refait souvent. Une ligne par tâche : q
 
 Dans une entreprise du bâtiment, la liste ressemble à ceci : chiffrer un devis après la visite, relancer les factures, faire le planning des équipes, répondre aux mails des fournisseurs. Dans un bureau d'études : rédiger le rapport, reprendre les notes de chantier, mettre en forme les annexes, préparer le mémoire technique.
 
-Ne cherchez pas encore ce que l'IA peut faire. Décrivez le travail tel qu'il est. Si la tâche est floue ou change à chaque fois, l'IA reprendra ce flou. J'en parle dans [l'IA peut-elle régler les problèmes d'organisation d'une PME ?](/blog/ia-amplifie-desordre-entreprise/).
+Ne cherchez pas encore ce que l'IA peut faire. Décrivez le travail tel qu'il est. Si la tâche est floue ou change à chaque fois, l'IA reprendra ce flou.
 
 ## Étape 2 : classez vos données avant de choisir un outil
 
@@ -58,7 +58,7 @@ Pour les données personnelles, la CNIL juge un déploiement sur site plus sûr,
 
 Prenez la tâche qui coche trois cases : elle revient au moins chaque semaine, son résultat se vérifie en quelques minutes, et ses documents sont verts ou orange.
 
-Le compte rendu de réunion coche souvent les trois. On donne les notes, l'IA rédige au format maison, la personne qui était à la réunion relit en cinq minutes. Le tri des mails entrants marche aussi bien : voir [trier les mails entrants et préparer les réponses](/exemples/tri-mails-entrants/).
+Le compte rendu de réunion coche souvent les trois. On donne les notes, l'IA rédige au format maison, la personne qui était à la réunion relit avant diffusion. Le tri des mails entrants marche aussi bien : voir [trier les mails entrants et préparer les réponses](/exemples/tri-mails-entrants/).
 
 Évitez pour commencer ce qui engage l'entreprise sans relecture : un devis envoyé tel quel, une réponse juridique, une décision sur une personne. Ces cas viennent plus tard, avec des contrôles. [Comment vérifier le travail d'une IA avant de s'y fier](/blog/verifier-travail-ia/) explique lesquels.
 
@@ -68,9 +68,9 @@ Testez deux à quatre semaines, avec deux ou trois personnes. Notez le temps pas
 
 Donnez à toute l'équipe le même outil, sur une offre payante pour les entreprises. Les offres gratuites ou individuelles peuvent utiliser vos échanges pour entraîner les modèles, et vous n'avez aucune vue sur ce que chacun y met.
 
-Les grands choix en décembre 2026 : ChatGPT (OpenAI), Claude (Anthropic), Vibe (Mistral, ex-Le Chat) et Microsoft 365 Copilot. Leurs offres pour les entreprises s'engagent à ne pas entraîner leurs modèles sur vos données par défaut. Elles diffèrent sur l'hébergement et le droit applicable. Notre [guide IA et données confidentielles](/guides/ia-donnees-confidentielles/) les compare, sources à l'appui.
+Les grands choix en décembre 2026 : ChatGPT (OpenAI), Claude (Anthropic), Vibe (Mistral, ex-Le Chat) et Microsoft 365 Copilot. Sur leurs offres entreprise, vos échanges n'entraînent pas les modèles, par défaut ou après un réglage de l'administrateur (c'est le cas sur Vibe Team). Elles diffèrent sur l'hébergement et le droit applicable. Notre [guide IA et données confidentielles](/guides/ia-donnees-confidentielles/) les compare, sources à l'appui.
 
-Un outil commun permet aussi de partager les bonnes consignes. Quand quelqu'un trouve la façon de demander un compte rendu propre, toute l'équipe la reprend. C'est le principe des skills, que nous enseignons dans la [formation pour écrire ses propres skills](/formations/ecrire-ses-skills/).
+Un outil commun permet aussi de partager les bonnes consignes. Quand quelqu'un trouve la façon de demander un compte rendu propre, toute l'équipe la reprend. C'est le principe des skills : une consigne enregistrée que toute l'équipe relance.
 
 ## Étape 5 : écrivez les règles sur une page
 
@@ -87,15 +87,15 @@ Ajoutez une ligne sur la formation : qui a été formé, quand, sur quoi. Le rè
 
 Quand le premier cas tourne, revenez à la liste de l'étape 1 et prenez le suivant. Le deuxième va plus vite : l'outil est réglé, les règles existent, l'équipe a l'habitude.
 
-Certaines tâches demandent plus qu'un abonnement : un assistant qui cherche dans vos dossiers, un modèle hébergé chez vous pour les documents rouges, un agent qui enchaîne plusieurs étapes. Voir [une IA hébergée chez vous pour vos dossiers confidentiels](/exemples/modele-ia-local-dossiers-confidentiels/) et [quels garde-fous mettre sur un agent IA](/blog/garde-fous-agent-ia/).
+Certaines tâches demandent plus qu'un abonnement : un assistant qui cherche dans vos dossiers, un modèle hébergé chez vous pour les documents rouges, un agent qui enchaîne plusieurs étapes. Ces cas se décident un par un, avec les mêmes questions : quelles données, qui vérifie.
 
-Pour voir à quoi ressemblent ces tâches dans votre métier, nos pages par métier détaillent les cas courants : [l'IA pour une entreprise du bâtiment](/ia-pour/entreprise-batiment/), [pour un courtier en assurance](/ia-pour/courtier-assurance/), [pour un bureau d'études](/ia-pour/bureau-etudes/), [pour un cabinet de conseil](/ia-pour/cabinet-conseil/).
+Pour voir à quoi ressemblent ces tâches dans votre métier, nos pages par métier détaillent les cas courants : [l'IA pour une entreprise du bâtiment](/ia-pour/entreprise-batiment/), [pour un courtier en assurance](/ia-pour/courtier-assurance/), [pour un bureau d'études](/ia-pour/bureau-etudes/).
 
 ## Se faire aider, ou pas
 
 Vous pouvez suivre cette méthode seul. Elle demande du temps de dirigeant, surtout aux étapes 1 et 2.
 
-Si vous préférez un regard extérieur, notre [audit d'entreprise](/#audit) fait les étapes 1 à 3 avec vous : on vient un ou deux jours, on regarde le travail réel, et on vous remet un document qui dit quoi confier à l'IA, dans quel ordre, et quelles données peuvent sortir. Pour l'étape 4, la [formation initiation pour toute l'équipe](/formations/initiation-ia-equipe/) ou l'[atelier découverte de 3 h](/formations/atelier-decouverte-ia/) mettent tout le monde au même niveau.
+Si vous préférez un regard extérieur, notre [audit d'entreprise](/#audit) fait les étapes 1 à 3 avec vous. On vient un ou deux jours et on regarde le travail réel. Vous recevez un document qui dit quoi confier à l'IA, dans quel ordre, et quelles données peuvent sortir. Pour l'étape 4, la [formation initiation pour toute l'équipe](/formations/initiation-ia-equipe/) met tout le monde au même niveau sur l'outil choisi, en groupes de 8 personnes au plus.
 
 En Région Sud, une prestation de conseil en IA peut être prise en charge par la Région. Notre [guide pour financer une formation ou un accompagnement IA](/guides/financer-formation-ia/) détaille les dispositifs et leurs conditions.
 

@@ -54,7 +54,7 @@ L'article 4 s'applique à tous les fournisseurs et déployeurs, quelle que soit 
 
 La Commission européenne a publié des questions-réponses sur cet article. Elle y indique qu'aucun certificat n'est exigé et qu'un registre interne des formations peut être tenu. Elle prévient aussi que demander au personnel de lire la notice de l'outil risque de ne pas suffire ([questions-réponses de la Commission, mises à jour le 26 novembre 2026](https://digital-strategy.ec.europa.eu/en/faqs/ai-literacy-questions-answers)). Les mesures s'adaptent au rôle de chacun et aux risques des outils utilisés.
 
-En pratique, pour une entreprise du bâtiment de quinze personnes qui utilise Vibe pour ses devis et ses mails : une demi-journée de prise en main pour les personnes du bureau, une page de règles, et une trace écrite de qui a été formé et quand. Le conducteur de travaux qui ne touche pas à l'outil n'a pas besoin de la même formation que la personne du bureau qui l'utilise tous les jours.
+Prenez une entreprise du bâtiment de quinze personnes qui utilise Vibe pour ses devis et ses mails. Une demi-journée de prise en main pour le bureau, une page de règles et une trace écrite de qui a été formé suffisent pour commencer. Le conducteur de travaux qui ne touche pas à l'outil n'a pas besoin de la même formation que la personne du bureau qui l'utilise tous les jours.
 
 ## Les pratiques interdites
 
@@ -80,7 +80,7 @@ Un courtier qui fait rédiger ses mails clients par l'IA et les relit n'a pas d'
 
 Un usage est à haut risque quand il figure à l'annexe III du règlement. Pour une PME, trois cas reviennent : trier ou évaluer des candidats à l'embauche, évaluer la solvabilité d'une personne, et fixer le prix d'une assurance santé ou vie pour une personne.
 
-Si vous utilisez un tel outil, vos obligations de déployeur (article 26) s'appliqueront au 2 décembre 2027 : suivre la notice du fournisseur, confier la surveillance à une personne formée, garder les journaux, informer les personnes concernées. Un cabinet de recrutement qui classe des CV avec l'IA a donc un an pour s'y préparer. Un courtier qui compare des contrats sans noter les personnes n'est pas dans ce cas.
+Si vous utilisez un tel outil, vos obligations de déployeur (article 26) s'appliqueront au 2 décembre 2027. Il faudra suivre la notice du fournisseur, confier la surveillance à une personne formée, garder les journaux et informer les personnes concernées. Un cabinet de recrutement qui classe des CV avec l'IA a donc un an pour s'y préparer. Un courtier qui compare des contrats sans noter les personnes n'est pas dans ce cas.
 
 ## Ce qu'il faut pouvoir montrer
 
@@ -108,7 +108,7 @@ Les articles cités du règlement 2024/1689 (3, 4, 5, 26, 50, 99, 113 et annexe 
 
 ### Une TPE doit-elle respecter l'AI Act ?
 
-Oui. L'article 4 et les interdictions s'appliquent quelle que soit la taille de l'entreprise. Pour un usage courant d'outils comme ChatGPT, Claude ou Vibe, l'essentiel tient en une formation documentée et une liste des usages.
+Oui. L'article 4 et les interdictions s'appliquent quelle que soit la taille de l'entreprise. Pour un usage courant d'outils comme ChatGPT, Claude ou Vibe, il faut surtout une formation documentée et une liste des usages.
 
 ### Faut-il un certificat de formation à l'IA ?
 

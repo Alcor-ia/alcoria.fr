@@ -56,7 +56,7 @@ Votre OPCO figure sur vos bulletins de paie ou dans votre convention collective.
 
 ## Le FNE-Formation : à vérifier auprès de votre OPCO
 
-Le FNE-Formation est une aide de l'État, versée par les OPCO, pour former des salariés aux transitions, dont le numérique. La dernière fiche officielle que nous avons trouvée prévoyait une prise en charge de 70 % pour les entreprises de moins de 50 salariés, avec des actions terminées au plus tard le 31 décembre 2025 et un organisme titulaire de la certification Qualiopi ([fiche DREETS sur Les-aides.fr](https://les-aides.fr/aide/V2Fv3w/dreets.fne-formation.pdf)).
+Le FNE-Formation est une aide de l'État, versée par les OPCO, pour former des salariés aux transitions, dont le numérique. La dernière fiche officielle que nous avons trouvée prévoyait 70 % de prise en charge pour les moins de 50 salariés. Les actions devaient finir au plus tard le 31 décembre 2025, avec un organisme titulaire de la certification Qualiopi ([fiche DREETS sur Les-aides.fr](https://les-aides.fr/aide/V2Fv3w/dreets.fne-formation.pdf)).
 
 Nous n'avons pas trouvé de texte officiel qui ouvre une édition 2026. Votre OPCO sait si le dispositif finance encore des actions et lesquelles.
 

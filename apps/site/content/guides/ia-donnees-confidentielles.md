@@ -86,7 +86,7 @@ Nous formons à ces réglages dans la [formation Vibe de Mistral en entreprise](
 
 ### Microsoft 365 Copilot
 
-Microsoft 365 Copilot travaille sur les données de votre environnement Microsoft 365, avec les droits d'accès que chaque utilisateur a déjà. Microsoft indique que les demandes, les réponses et vos données ne servent pas à entraîner les modèles de fondation. Le trafic des clients de l'Union européenne reste dans sa frontière de données de l'UE, avec une exception : les modèles d'Anthropic, utilisés comme sous-traitant, en sont exclus à ce jour ([Microsoft, page mise à jour le 3 novembre 2026](https://learn.microsoft.com/en-us/copilot/microsoft-365/microsoft-365-copilot-privacy)).
+Microsoft 365 Copilot travaille sur les données de votre environnement Microsoft 365, avec les droits d'accès que chaque utilisateur a déjà. Microsoft indique que les demandes, les réponses et vos données ne servent pas à entraîner les modèles de fondation. Le trafic des clients de l'Union européenne reste dans sa frontière de données de l'UE. Seule exception à ce jour, les modèles d'Anthropic, que Microsoft utilise comme sous-traitant ([Microsoft, page mise à jour le 3 novembre 2026](https://learn.microsoft.com/en-us/copilot/microsoft-365/microsoft-365-copilot-privacy)).
 
 Le point à surveiller est interne. Copilot voit tout ce que l'utilisateur peut ouvrir. Un dossier partagé trop largement devient lisible par l'IA de chacun.
 
@@ -94,7 +94,7 @@ Le point à surveiller est interne. Copilot voit tout ce que l'utilisateur peut 
 
 Un modèle à poids ouverts s'installe sur un serveur que vous contrôlez : dans vos locaux, ou chez un hébergeur européen que vous choisissez. Les documents ne quittent jamais cet environnement. Mistral, entre autres, publie des modèles de ce type.
 
-C'est la bonne réponse pour les documents rouges. Un cabinet qui veut interroger ses dossiers clients, ou un bureau d'études qui travaille sous accord de confidentialité, peut ainsi profiter de l'IA sans rien envoyer à un éditeur. Nous avons déployé des modèles de ce genre, qui gardent les données en interne : voir [une IA hébergée chez vous pour vos dossiers confidentiels](/exemples/modele-ia-local-dossiers-confidentiels/) et [un assistant qui répond en citant vos documents internes](/exemples/assistant-documentaire-sources/).
+C'est la bonne réponse pour les documents rouges. Un cabinet qui veut interroger ses dossiers clients, ou un bureau d'études qui travaille sous accord de confidentialité, peut ainsi profiter de l'IA sans rien envoyer à un éditeur. Nous avons déployé des modèles de ce genre, qui gardent les données en interne. Voir [une IA hébergée chez vous pour vos dossiers confidentiels](/exemples/modele-ia-local-dossiers-confidentiels/) et [un assistant qui répond en citant vos documents internes](/exemples/assistant-documentaire-sources/).
 
 Il faut un serveur ou un abonnement d'hébergement, une installation, puis des mises à jour. Les modèles installés chez soi sont aussi en général moins puissants que les plus gros modèles des éditeurs. Pour une tâche ciblée (chercher dans des dossiers, résumer, extraire), ils suffisent souvent.
 
@@ -108,7 +108,7 @@ Si vous voulez qu'on fasse ce classement avec vous, notre [audit d'entreprise](/
 
 ## Comment on a vérifié
 
-Le 3 décembre 2026, nous avons lu les pages officielles d'OpenAI (données des entreprises), d'Anthropic (centre de confidentialité, page mise à jour le 18 août 2026), de Mistral (documentation et centre d'aide) et de Microsoft (documentation de Microsoft 365 Copilot, mise à jour le 3 novembre 2026), ainsi que les questions-réponses de la CNIL et la page de l'Agence du numérique en santé sur la certification HDS. Les offres et leurs réglages changent souvent ; vérifiez la page de l'éditeur avant de signer. Ce guide décrit des pratiques ; il ne remplace pas l'avis de votre délégué à la protection des données ou d'un avocat.
+Le 3 décembre 2026, nous avons lu les pages officielles des éditeurs. OpenAI : données des entreprises. Anthropic : centre de confidentialité (mis à jour le 18 août 2026) et page régionale. Mistral : centre d'aide, documentation et politique de confidentialité. Microsoft : documentation de Microsoft 365 Copilot (mise à jour le 3 novembre 2026). Nous avons aussi lu les questions-réponses de la CNIL. La page de l'Agence du numérique en santé sur la certification HDS a été repérée, pas relue en détail. Les offres et leurs réglages changent souvent ; vérifiez la page de l'éditeur avant de signer. Ce guide décrit des pratiques ; il ne remplace pas l'avis de votre délégué à la protection des données ou d'un avocat.
 
 ## Questions fréquentes
 
