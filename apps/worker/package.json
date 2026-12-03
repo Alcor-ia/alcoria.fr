@@ -1,0 +1,12 @@
+{
+  "name": "@alcoria/worker",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "deploy": "wrangler deploy",
+    "apercu": "wrangler versions upload"
+  },
+  "devDependencies": {
+    "wrangler": "4.171.0"
+  }
+}
