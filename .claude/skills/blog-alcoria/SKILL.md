@@ -1,11 +1,17 @@
 ---
 name: blog-alcoria
-description: Écrire ou retravailler un article du blog Alcoria (depuis un post LinkedIn, le manifeste de Gabriel ou une idée) au bon format Markdown, avec les règles de copy d'Alcoria et les règles SEO/AEO du projet.
+description: Écrire ou retravailler un article du blog Alcoria (depuis un post LinkedIn de Gabriel, un post X de Tom, le manifeste ou une idée), et sa version LinkedIn, au bon format Markdown, avec les règles de copy et SEO/AEO du projet.
 ---
 
 # Article de blog Alcoria
 
-Lire d'abord `.claude/product-marketing.md` (faits, interdits, ton).
+Lire d'abord `.claude/product-marketing.md` (faits, interdits, ton), `.claude/rules/copy.md`, `.claude/rules/contenu.md` et `docs/audience.md`. Le sujet vient de `docs/seo/calendrier.md` ou de `docs/seo/mots-cles.md`.
+
+## Les sources
+- **Posts X de Tom** : archive publique `frontend/data/social/posts.json` du dépôt github.com/Seeyko/tomandrieu.com (et ses articles `blog/articles/<slug>/index.fr.md`). Ignorer les réponses, regrouper les fils par `thread.id`.
+- **Posts LinkedIn et manifeste de Gabriel** : fournis par Gabriel dans le dossier partagé du projet. Sans eux, on n'écrit aucune anecdote ni opinion nouvelle en son nom.
+- Un post de développeur se réécrit pour un dirigeant : on garde ce que l'IA a fait ou raté, on retire le jargon, on vouvoie le lecteur. Le vécu reste à la première personne de l'auteur.
+- Chaque fait personnel repris d'une source est listé dans la PR pour validation par l'auteur.
 
 ## Étapes
 
@@ -18,9 +24,10 @@ Lire d'abord `.claude/product-marketing.md` (faits, interdits, ton).
    - un exemple réel par section (un métier, une tâche, une durée constatée) ;
    - 3 à 10 liens internes avec des ancres descriptives : vers `/#audit`, `/#prestations`, et vers d'autres articles (voir `references/internal-linking.md`) ;
    - si des questions reviennent, une section `## Questions fréquentes` avec des `### Question ?`. Le build en tire les données FAQ.
-4. **Passe anti-IA.** Appliquer `unslop-seo` adapté au français, puis relire contre les règles de `.claude/product-marketing.md`. Supprimer les triades, les formules d'ouverture, les « ce n'est pas X, c'est Y », le vocabulaire gonflé (« révolutionner », « incontournable », « véritable »).
-5. **Vérifier.** `bun run build --drafts`, ouvrir la page, contrôler que le titre fait moins de 65 caractères, la description moins de 160, et que l'auteur est le bon (signaux E-E-A-T : voir `references/eeat-signals.md`).
-6. **Publier.** L'auteur relit et retire `brouillon: true`. On publie sur le site d'abord. Sur LinkedIn, on poste une version adaptée ou un résumé avec le lien, jamais une copie intégrale (LinkedIn devient sinon la page de référence).
+4. **Passe anti-IA.** `write-copy`, `humanizer`, `avoid-ai-writing` (et `unslop-seo` adapté au français), puis relire contre les règles de `.claude/product-marketing.md`. Supprimer les triades, les formules d'ouverture, les « ce n'est pas X, c'est Y », le vocabulaire gonflé (« révolutionner », « incontournable », « véritable »).
+5. **Vérifier.** `bun test` (il bloque les mots interdits, les chiffres sans lien, les champs manquants), `bun run build --drafts`, ouvrir la page, contrôler que le titre fait moins de 65 caractères, la description moins de 160, et que l'auteur est le bon (signaux E-E-A-T : voir `references/eeat-signals.md`).
+6. **Version LinkedIn.** Dans `docs/linkedin/<slug>.md` : 120 à 220 mots, voix de l'auteur, première ligne sur le vécu ou la question du lecteur, 2 hashtags au plus, lien vers l'article à la fin, `Statut : brouillon, à relire par <auteur>` en tête. Jamais une copie de l'article.
+7. **Publier.** L'auteur relit et retire `brouillon: true`. On publie sur le site d'abord. Sur LinkedIn, on poste une version adaptée ou un résumé avec le lien, jamais une copie intégrale (LinkedIn devient sinon la page de référence).
 
 ## Ce que le build fait déjà
 
