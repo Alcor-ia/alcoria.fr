@@ -14,6 +14,45 @@ function shapesOf(multi) {
   });
 }
 
+/**
+ * Analytic normals on the wall and the rounded bevel. Creased normals from the triangle soup are uneven
+ * (their z part jumps from one contour point to the next), which shows as a saw-tooth highlight once the
+ * camera flies close. The bevel is a quarter circle: its normal is the wall's outward direction tilted by
+ * the angle given by the height alone. The outward direction comes from the wall vertices, smoothed over
+ * neighbours on the same side of a crease (the star tips stay sharp).
+ */
+function roundNormals(g, zw, bevel, crease) {
+  const P = g.attributes.position, N = g.attributes.normal, cell = 0.02, grid = new Map(), cosC = Math.cos(crease);
+  const key = (x, y) => `${Math.floor(x / cell)},${Math.floor(y / cell)}`;
+  const wall = [];
+  for (let i = 0; i < P.count; i++) {
+    if (Math.abs(P.getZ(i)) > zw + 1e-6) continue;
+    const nx = N.getX(i), ny = N.getY(i), l = Math.hypot(nx, ny); if (l < 1e-6) continue;
+    const w = [P.getX(i), P.getY(i), nx / l, ny / l]; wall.push(w);
+    const k = key(w[0], w[1]); (grid.get(k) || grid.set(k, []).get(k)).push(w);
+  }
+  // smoothed outward direction at a point of the contour, keeping to the side of the guess d
+  const dir = (x, y, dx, dy, r = 0.014) => {
+    let sx = 0, sy = 0; const cx = Math.floor(x / cell), cy = Math.floor(y / cell);
+    for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) for (const w of grid.get(`${cx + a},${cy + b}`) || []) {
+      const d2 = (w[0] - x) ** 2 + (w[1] - y) ** 2; if (d2 > r * r || w[2] * dx + w[3] * dy < cosC) continue;
+      const k = 1 - Math.sqrt(d2) / r; sx += w[2] * k; sy += w[3] * k;
+    }
+    const l = Math.hypot(sx, sy); return l > 1e-6 ? [sx / l, sy / l] : [dx, dy];
+  };
+  for (let i = 0; i < P.count; i++) {
+    const x = P.getX(i), y = P.getY(i), z = P.getZ(i), az = Math.abs(z);
+    let nx = N.getX(i), ny = N.getY(i); const l = Math.hypot(nx, ny);
+    if (l < 1e-3) continue;   // the flat faces, handled by the caller
+    nx /= l; ny /= l;
+    if (az <= zw + 1e-6) { const [dx, dy] = dir(x, y, nx, ny); N.setXYZ(i, dx, dy, 0); continue; }
+    const c = Math.min(1, (az - zw) / bevel), s = Math.sqrt(1 - c * c), inset = bevel * (1 - s);
+    const [dx, dy] = dir(x + nx * inset, y + ny * inset, nx, ny);
+    N.setXYZ(i, dx * s, dy * s, Math.sign(z) * c);
+  }
+  N.needsUpdate = true;
+}
+
 /** Extrusion d'un multipolygone (format polygon-clipping), centrée en z, arêtes vives gardées, courbes lissées. */
 export function solidFromPolygons(multi, { depth = 0.18, bevel = 0.03, bevelSegments = 8, crease = 0.6, pillow = 0 } = {}) {
   let g = new THREE.ExtrudeGeometry(shapesOf(multi), {
@@ -21,6 +60,7 @@ export function solidFromPolygons(multi, { depth = 0.18, bevel = 0.03, bevelSegm
   });
   g.translate(0, 0, -(depth - 2 * bevel) / 2);
   g = toCreasedNormals(g, crease);
+  roundNormals(g, (depth - 2 * bevel) / 2, bevel, crease);
   // les deux faces restent parfaitement planes (le congé s'y raccorde en tangence) : pas de reflets en éventail
   const P = g.attributes.position, N = g.attributes.normal, zc = (depth - 2 * bevel) / 2 + bevel - 1e-5;
   // pillow > 0 : face très légèrement bombée (normales seulement, la silhouette ne change pas) → les reflets

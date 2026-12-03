@@ -7,6 +7,9 @@ import * as audit from '../3d/scenes/marque-conseil-audit.js';
 
 const SCENES = { 'fusion-or': fusionOr, 'marque-conseil-formation': formation, 'marque-conseil-audit': audit };
 
+// phones (main.js sets window.heroSeul): only the hero scene runs live, and it takes over from the video
+// at the top of the page, so the dive zooms on real geometry instead of an enlarged video frame
+const SEUL = !!window.heroSeul;
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const smooth = x => x * x * (3 - 2 * x);
@@ -35,7 +38,7 @@ class Slot {
     if (this.active || this.loading || this.failed) return;
     this.loading = true;
     try {
-      if (this.ancre) {
+      if (this.ancre && !SEUL) {
         // the poster stays on the anchor until the first frame
         this.ancre.style.backgroundImage = this.el.style.backgroundImage;
         this.hero.classList.add('plein-3d');
@@ -109,8 +112,16 @@ class Slot {
     const r = this.stage.renderer, d = r.getPixelRatio();
     if (d > 1) { r.setPixelRatio(Math.max(1, d * 0.8)); this.resize(); this.stage.render(); }
   }
+  // phones: switch from the video to the live scene, only while the dive has not started
+  relais() {
+    if (window.plonge > 0.02) return false;
+    this.hero.classList.add('plein-3d'); this.relaye = true;
+    this.resize();
+    return true;
+  }
   frame(dt) {
     if (!this.active || !this.visible) return;
+    if (SEUL && this.ancre && !this.relaye && !this.relais()) return;
     if (!this.ancre && window.plonge < 1) return;   // during the dive only the hero draws
     let t;
     if (this.scrub) t = this.from + (this.to - this.from) * scrubProgress(this.scrub);
@@ -121,11 +132,11 @@ class Slot {
     if (t === this.lastT && !bouge) return;
     this.lastT = t;
     this.update(t, this.ctx); this.stage.render(); this.mesure(dt);
-    if (this.fresh) { this.fresh = false; requestAnimationFrame(() => { this.canvas?.classList.add('on'); if (this.ancre) setTimeout(() => { if (this.active) this.ancre.style.backgroundImage = 'none'; }, 800); }); }
+    if (this.fresh) { this.fresh = false; requestAnimationFrame(() => { this.canvas?.classList.add('on'); if (this.ancre) setTimeout(() => { if (this.active) this.ancre.style.backgroundImage = 'none'; this.el.querySelector('.vid')?.remove(); }, 800); }); }
   }
 }
 
-const slots = [...document.querySelectorAll('[data-scene]')].filter(el => SCENES[el.dataset.scene]).map(el => new Slot(el));
+const slots = [...document.querySelectorAll('[data-scene]')].filter(el => SCENES[el.dataset.scene] && (!SEUL || el.hasAttribute('data-plein'))).map(el => new Slot(el));
 const byEl = new Map(slots.map(s => [s.el, s]));
 
 // stacked layers (offers stage): only the current one holds a WebGL context; the previous one is

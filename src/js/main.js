@@ -46,6 +46,12 @@ if (coarse) {
   for (const ev of ['touchend', 'click', 'scroll']) addEventListener(ev, kick, { passive: true });
   addEventListener('couche', () => vids.forEach(v => visible.has(v) ? tryPlay(v) : v.pause()));
   document.addEventListener('visibilitychange', () => { if (!document.hidden) kick(); });
+  // the hero video shows first; the live hero scene is then built in the background and takes over
+  // (the dive zooms a lot on the star: a video frame blurs, real geometry stays sharp)
+  if (!reduced && document.querySelector('[data-plein]')) {
+    const go = () => setTimeout(() => { window.heroSeul = true; import('./scenes3d.js'); }, 600);
+    if (document.readyState === 'complete') go(); else addEventListener('load', go, { once: true });
+  }
 } else {
   import('./scenes3d.js');
 }
