@@ -3,9 +3,9 @@
   "_url_note": "Domaine à confirmer. Toutes les URL absolues (canonical, sitemap, RSS, données structurées) en dépendent.",
   "nom": "Alcoria",
   "langue": "fr-FR",
-  "titre": "Alcoria · On vient voir ce que l'IA peut reprendre dans votre travail",
-  "description": "Conseil et formation IA près d'Avignon. On vient chez vous voir ce que l'IA peut reprendre dans votre travail, puis on forme votre équipe.",
-  "resume": "Alcoria est une société de conseil et de formation en intelligence artificielle installée près d'Avignon (Vaucluse). Elle fait des audits d'entreprise d'un ou deux jours sur place pour décider quoi automatiser avec l'IA et dans quel ordre, des formations (initiation, ou pratique sur Vibe (Mistral), Claude, Claude Code), des outils sur mesure, et un suivi quand une nouveauté touche le métier du client.",
+  "titre": "Alcoria · Conseil et formation IA près d'Avignon",
+  "description": "Conseil et formation IA près d'Avignon. On regarde avec vous où l'IA peut vous faire gagner du temps, puis on forme votre équipe.",
+  "resume": "Alcoria est une société de conseil et de formation en intelligence artificielle installée près d'Avignon (Vaucluse). Elle fait des audits d'entreprise d'un ou deux jours sur place pour décider quoi automatiser avec l'IA et dans quel ordre, des formations (initiation, ou pratique sur Claude, Claude Code ou Vibe, l'assistant de Mistral), des outils sur mesure, et un suivi quand une nouveauté touche le métier du client.",
   "ville": "Avignon",
   "departement": "Vaucluse",
   "region": "Provence-Alpes-Côte d'Azur",
@@ -24,21 +24,21 @@
     },
     {
       "nom": "Formation IA",
-      "description": "Initiation pour toute l'équipe, ou pratique sur Vibe (Mistral), Claude, Claude Code.",
+      "description": "Initiation pour toute l'équipe, ou pratique sur Claude, Claude Code ou Vibe, l'assistant de Mistral.",
       "prix": "atelier de découverte de 3 h : 990 € HT ; journée de formation (groupes de 8 personnes au plus) : 1 000 € HT",
       "prixMin": 990
     },
     {
       "nom": "Outils sur mesure",
       "description": "Fabrication de l'outil IA dont l'entreprise a besoin.",
-      "prix": "premier outil (skill) : 1 500 € HT ; outil plus large chiffré après l'audit",
+      "prix": "premier outil (skill) : 1 500 € HT ; chaque outil en plus : 800 € HT ; application sur mesure sur devis",
       "prixMin": 1500
     },
     {
       "nom": "Suivi",
       "description": "Mise à jour des outils quand une nouveauté touche le métier du client.",
-      "prix": "à partir de 150 € HT par mois",
-      "prixMin": 150
+      "prix": "à partir de 300 € HT par mois",
+      "prixMin": 300
     }
   ],
   "auteurs": {
@@ -61,11 +61,11 @@
     },
     "skill-supplementaire": {
       "nom": "Skill supplémentaire",
-      "prix": "500 € HT"
+      "prix": "800 € HT"
     },
     "suivi-skills": {
       "nom": "Suivi des skills",
-      "prix": "150 € HT par mois, engagement 12 mois"
+      "prix": "300 € HT par mois, engagement 12 mois"
     },
     "formation-intra": {
       "nom": "Formation dans vos locaux",
@@ -85,7 +85,7 @@
     },
     "assistant-documentaire": {
       "nom": "Assistant documentaire",
-      "prix": "mise en place dès 12 000 € HT, abonnement dès 390 € HT par mois"
+      "prix": "mise en place dès 12 000 € HT, abonnement dès 390 € HT par mois (490 € HT pour une PME)"
     },
     "journee-conseil": {
       "nom": "Journée de conseil ou de développement",
