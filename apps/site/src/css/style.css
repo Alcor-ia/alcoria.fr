@@ -329,3 +329,11 @@ p { text-wrap: pretty; }
 .hub-groupe + .hub-groupe { margin-top: clamp(48px, 6vw, 88px); }
 .hub-titre { font-weight: 800; font-size: clamp(1.4rem, 2.4vw, 2rem); letter-spacing: -.03em; margin-bottom: .8em; }
 @media (max-width: 760px) { .nav-lien { display: none; } }
+
+/* v1.16 prices over the whole width: heading on the left (stays in view while the list scrolls), list on the right */
+@media (min-width: 900px) {
+  .prix .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); column-gap: clamp(36px, 5vw, 96px); align-items: start; }
+  .prix .h2 { grid-row: 1 / span 2; margin-bottom: 0; position: sticky; top: 110px; }
+  .tarifs { grid-column: 2; max-width: none; }
+  .tarifs-note { grid-column: 2; }
+}
