@@ -3,7 +3,8 @@
 // next to things), keep a critically damped spring so it arrives without wobbling, let speed show in the
 // body (lean, stretch), and switch it off for touch screens and reduced motion.
 // It rides just below-right of the pointer, like an agent at your shoulder, and keeps up quickly. It spins a little as it travels, leans toward links when the pointer hovers one, and hops on a click.
-// Colours follow the lockup: gold over the dark sections, ink over the light ones.
+// Colours carry the brand's meaning: the companion is the visitor, white over the dark sections, black over the
+// light ones (not trained / not hooked yet), gold while it points at a link.
 const fin = matchMedia('(pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches;
 if (fin) {
   const NS = 'http://www.w3.org/2000/svg';
@@ -13,8 +14,7 @@ if (fin) {
   el.className = 'compagnon';
   el.setAttribute('aria-hidden', 'true');
   el.innerHTML = `<div class="cp-corps"><svg viewBox="4.8 4.8 90.4 90.4" width="100%" height="100%">
-    <g class="cp-lames"><path d="${LAMES[0]}" fill="var(--la)"/><path d="${LAMES[1]}" fill="var(--lb)"/><path d="${LAMES[2]}" fill="var(--la)"/><path d="${LAMES[3]}" fill="var(--lb)"/>
-    <clipPath id="cp-cp"><path d="${LAMES[3]}"/></clipPath><g clip-path="url(#cp-cp)"><path d="${LAMES[0]}" fill="var(--la)"/></g></g></svg></div>`;
+    <g class="cp-lames"><path d="${LAMES.join(' ')}" fill="var(--lg)"/></g></svg></div>`;
   document.body.appendChild(el);
   const corps = el.firstChild, lames = el.querySelector('.cp-lames');
 
@@ -30,6 +30,7 @@ if (fin) {
     px = e.clientX; py = e.clientY; dernierMvt = performance.now();
     if (!vu) { vu = true; x = px + DX; y = py + DY; el.classList.add('on'); }
     survol = !!e.target.closest?.('a, button, [role="button"], .pied canvas');
+    el.classList.toggle('or', !!e.target.closest?.('a, button, [role="button"]'));
   }, { passive: true });
   document.documentElement.addEventListener('pointerleave', () => el.classList.remove('on'));
   document.documentElement.addEventListener('pointerenter', () => { if (vu) el.classList.add('on'); });

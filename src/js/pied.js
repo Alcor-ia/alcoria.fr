@@ -25,7 +25,7 @@ if (pied) {
   const LAMES = ['M16 16 L52.87 6.81 A38 38 0 0 1 25.2 52.87Z', 'M84 16 L93.19 52.87 A38 38 0 0 1 47.13 25.2Z',
     'M84 84 L47.13 93.19 A38 38 0 0 1 74.8 47.13Z', 'M16 84 L6.81 47.13 A38 38 0 0 1 52.87 74.8Z'];
   const TRAITS = [['dubhe', 'merak'], ['merak', 'phecda'], ['phecda', 'megrez'], ['megrez', 'dubhe'], ['megrez', 'alioth'], ['alioth', 'mizar'], ['mizar', 'alkaid']];
-  const COUL = { mot: [239, 237, 232], a: [233, 196, 106], b: [246, 231, 189] };
+  const COUL = { mot: [239, 237, 232], a: [233, 196, 106], b: [233, 196, 106] };   // the symbol in one gold (no two-tone logo)
 
   let W = 0, H = 0, pts = [], ourse = {}, vise = [0, 0], cible = [0, 0], ptr = null, vu = 0, trouve = false, visible = false;
 

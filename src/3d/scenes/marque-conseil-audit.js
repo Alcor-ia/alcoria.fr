@@ -6,7 +6,7 @@
 // Finition studio (déc. 2026) : cyclorama papier sans arête, une seule lumière à ombres (douces, fixe
 // dans le monde : aucune ombre ne « nage » pendant le travelling), blocs en plâtre mat aux vraies
 // dimensions (congé constant, quatre valeurs du clair au taupe, une gorge fine sur les deux grands),
-// symbole en laque noire. Les blocs sont 4 InstancedMesh (un par gabarit) : 4 appels de dessin.
+// symbole en or (site, déc. 2026 : l'or, c'est quelqu'un qui travaille déjà avec l'IA, ici nous qui faisons l'audit). Les blocs sont 4 InstancedMesh (un par gabarit) : 4 appels de dessin.
 import * as THREE from 'three';
 import { createSolidLogo } from '../core/solid.js';
 import { seg, smoother, rng, lerp } from '../core/ease.js';
@@ -69,7 +69,7 @@ export function setup(ctx) {
     scene.add(m); return m;
   });
 
-  const logo = dress(createSolidLogo({ material: finish.laque({ clearcoatRoughness: 0.26 }), pitchDeg: 3, depth: 0.18, bevel: 0.03 }), null, { depth: 0.18, bevel: 0.036 });
+  const logo = dress(createSolidLogo({ material: finish.or(), pitchDeg: 3, depth: 0.18, bevel: 0.03 }), null, { depth: 0.18, bevel: 0.036 });
   scene.add(logo.group);
   // bond c : part à c*STEP+T0 de la colonne c-1, atterrit sur la colonne c
   const events = [];

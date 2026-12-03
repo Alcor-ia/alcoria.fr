@@ -56,10 +56,10 @@ p { text-wrap: pretty; }
 /* nav: transparent over the hero, papier once past it */
 .nav { position: fixed; z-index: 20; inset: 0 0 auto; padding-top: env(safe-area-inset-top, 0px); color: var(--papier); transition: background-color .4s ease, color .4s ease, box-shadow .4s ease; }
 .nav-in { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 68px; }
-.lockup { display: inline-flex; align-items: center; gap: .42em; font: 500 1.35rem/1 var(--f-marque); letter-spacing: -.025em; text-decoration: none; --la: var(--or); --lb: var(--orpale); min-height: 44px; }
+.lockup { display: inline-flex; align-items: center; gap: .42em; font: 500 1.35rem/1 var(--f-marque); letter-spacing: -.025em; text-decoration: none; --lg: var(--or); min-height: 44px; }
 .lockup svg { width: 1.18em; height: 1.18em; flex: none; }
 .nav.clair { background: rgba(239,237,232,.9); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); color: var(--encre); }
-.nav.clair .lockup { --la: var(--encre); --lb: var(--gris); }
+.nav.clair .lockup { --lg: var(--orfonce); }
 .nav.clair .btn.petit { border-color: var(--trait); color: var(--encre); }
 .nav.clair .btn.petit:hover { background: var(--encre); color: var(--papier); }
 
@@ -265,9 +265,14 @@ p { text-wrap: pretty; }
 .tarifs-note { margin-top: 20px; color: var(--gris); font-size: .95rem; }
 /* v1.12 the companion (src/js/compagnon.js): the symbol following the pointer from a distance */
 .compagnon { position: fixed; z-index: 40; left: 0; top: 0; width: 22px; height: 22px; pointer-events: none; opacity: 0; transition: opacity .5s ease;
-  --la: var(--or); --lb: var(--orpale); will-change: transform; }
+  --lg: var(--papier); will-change: transform; transition: color .3s; }
 .compagnon.on { opacity: 1; }
-.compagnon.clair { --la: var(--encre); --lb: var(--gris); }
+.compagnon.clair { --lg: var(--encre); }
+/* the logo's colours carry a meaning: gold = someone already working with AI (us, or a manager), black = someone
+   not hooked yet, white = a client's team not trained yet. The companion is the visitor: white on dark, black on
+   light, and gold while it points at a link (one step from getting in touch). */
+.compagnon.or { --lg: var(--or); }
+.compagnon.or.clair { --lg: var(--orfonce); }
 .compagnon .cp-corps { width: 100%; height: 100%; }
 .compagnon path, .compagnon circle { transition: fill .35s ease; }
 
