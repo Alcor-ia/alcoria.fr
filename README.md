@@ -56,3 +56,7 @@ server {
   location ~* \.(js|css|woff2|jpg|mp4|svg)$ { expires 30d; add_header Cache-Control "public"; }
 }
 ```
+
+## Aperçu sur claude.ai
+
+`npm run apercu` construit le site puis prépare `dist/apercu.html` (la page sans l'enveloppe du document, ni canonical, Open Graph ou JSON-LD) et `dist/apercu-fichiers.json` (les fichiers à publier avec). L'aperçu est publié depuis ces deux fichiers, sur le même lien à chaque fois.

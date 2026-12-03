@@ -1,0 +1,23 @@
+// Prepares the claude.ai preview from the real build: dist/apercu.html is dist/index.html without the
+// document shell (the artifact host adds it) and without what only makes sense on alcoria.fr (canonical,
+// Open Graph, JSON-LD, RSS). The other files are published as they are in dist/.
+// npm run apercu  ->  dist/apercu.html + dist/apercu-fichiers.json (map for the publish call)
+import fs from 'node:fs'; import path from 'node:path';
+const html = fs.readFileSync('dist/index.html', 'utf8');
+const head = html.match(/<head>([\s\S]*?)<\/head>/)[1];
+const body = html.match(/<body[^>]*>([\s\S]*?)<\/body>/)[1];
+const garde = head.split('\n').map(l => l.trim()).filter(l => l &&
+  !/^<meta charset|^<meta name="viewport"|^<title>|rel="canonical"|property="og:|name="twitter:|application\/ld\+json|rel="alternate"/.test(l));
+// JSON-LD can span several lines: drop any leftover block
+const tete = garde.join('\n').replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, '');
+const page = `<title>Landing Alcoria</title>\n<meta name="claude:viewport-fit-sides" content="cover">\n${tete}\n${body.trim()}\n`;
+fs.writeFileSync('dist/apercu.html', page);
+const fichiers = {};
+const parcours = d => { for (const f of fs.readdirSync(d, { withFileTypes: true })) {
+  const p = path.join(d, f.name);
+  if (f.isDirectory()) parcours(p);
+  else if (!/^(index|apercu)\.html$|apercu-fichiers\.json$|\.(txt|xml)$|og\.png$/.test(f.name) || d !== 'dist') fichiers[path.relative('dist', p)] = p;
+} };
+parcours('dist');
+fs.writeFileSync('dist/apercu-fichiers.json', JSON.stringify(fichiers, null, 1));
+console.log(`dist/apercu.html (${(page.length / 1024).toFixed(0)} ko), ${Object.keys(fichiers).length} fichiers`);

@@ -1,4 +1,5 @@
 // Decides how the scenes play. Phones and tablets get light looping videos (rendered from the same
+import './plonge.js';
 import './ui.js';
 import './pied.js';
 import './compagnon.js';

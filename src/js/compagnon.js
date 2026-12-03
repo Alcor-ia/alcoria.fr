@@ -21,6 +21,7 @@ if (fin) {
   const TAILLE = 22, DX = 22, DY = 24;     // px; it rides just below-right of the pointer, like an agent at your shoulder
   const K = 260, C = 2 * Math.sqrt(K);     // quick, critically damped: it keeps up without wobbling
   const SOMBRES = '.hero, .presta, .contact, .pied';
+  const sombreSous = el => !!el?.closest(SOMBRES) && !(el.closest('.hero') && document.documentElement.classList.contains('plonge-claire'));
   let x = -100, y = -100, vx = 0, vy = 0, px = -1, py = -1, vu = false, angle = 0, penche = 0;
   let dernierMvt = 0, saut = 0, survol = false, sombre = true, prochainTeinte = 0;
 
@@ -28,7 +29,7 @@ if (fin) {
     if (e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
     px = e.clientX; py = e.clientY; dernierMvt = performance.now();
     if (!vu) { vu = true; x = px + DX; y = py + DY; el.classList.add('on'); }
-    survol = !!e.target.closest?.('a, button, [role="button"], canvas');
+    survol = !!e.target.closest?.('a, button, [role="button"], .pied canvas');
   }, { passive: true });
   document.documentElement.addEventListener('pointerleave', () => el.classList.remove('on'));
   document.documentElement.addEventListener('pointerenter', () => { if (vu) el.classList.add('on'); });
@@ -60,7 +61,7 @@ if (fin) {
         el.style.visibility = 'hidden';
         const sous = document.elementFromPoint(Math.max(0, Math.min(innerWidth - 1, x)), Math.max(0, Math.min(innerHeight - 1, y)));
         el.style.visibility = '';
-        const s = !!sous?.closest(SOMBRES);
+        const s = sombreSous(sous);
         if (s !== sombre) { sombre = s; el.classList.toggle('clair', !s); }
       }
     }

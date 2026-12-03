@@ -9,6 +9,7 @@ const SCENES = { 'fusion-or': fusionOr, 'marque-conseil-formation': formation, '
 
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const smooth = x => x * x * (3 - 2 * x);
 
 function scrubProgress(sec) {
   const r = sec.getBoundingClientRect();
@@ -24,16 +25,26 @@ class Slot {
     this.from = +(el.dataset.from ?? 0); this.to = +(el.dataset.to ?? this.meta.duration);
     this.t = this.meta.poster || 0; this.lastT = -1;
     this.active = false; this.loading = false; this.visible = false; this.failed = false;
+    // data-plein: the canvas covers the whole hero, the symbol is drawn where its box (the anchor) sits,
+    // so the star dive can bring it to the centre and fly through it without any box edge showing
+    this.ancre = el.hasAttribute('data-plein') ? el.parentElement : null;
+    this.hero = this.ancre ? el.closest('.hero') : null;
+    this.lastP = -1;
   }
   async activate() {
     if (this.active || this.loading || this.failed) return;
     this.loading = true;
     try {
+      if (this.ancre) {
+        // the poster stays on the anchor until the first frame
+        this.ancre.style.backgroundImage = this.el.style.backgroundImage;
+        this.hero.classList.add('plein-3d');
+      }
       const c = document.createElement('canvas');
       this.el.appendChild(c); this.canvas = c;
       const cap = +(this.el.dataset.dpr || 1.5);
       this.stage = createStage(c, { ...this.meta.stage, pixelRatio: Math.min(devicePixelRatio || 1, cap) });
-      this.ctx = { THREE, stage: this.stage, scene: this.stage.scene, camera: this.stage.camera, renderer: this.stage.renderer, params: {}, meta: this.meta };
+      this.ctx = { THREE, stage: this.stage, scene: this.stage.scene, camera: this.stage.camera, renderer: this.stage.renderer, params: {}, meta: this.meta, ancre: this.ancre, plonge: 0 };
       const inst = (await this.mod.setup(this.ctx)) || {};
       this.update = inst.update || (() => {});
       this.active = true; this.lastT = -1; this.fresh = true;
@@ -51,12 +62,23 @@ class Slot {
       this.stage.dispose(); this.stage.renderer.forceContextLoss();
     } catch {}
     this.canvas.remove(); this.canvas = null; this.stage = null;
+    if (this.ancre) { this.hero.classList.remove('plein-3d'); this.ancre.style.backgroundImage = ''; }
   }
   resize() {
     if (!this.active) return;
     const w = Math.max(1, this.el.clientWidth), h = Math.max(1, this.el.clientHeight);
     this.stage.setSize(w, h);
     const cam = this.stage.camera, a = w / h, base = 16 / 9;
+    if (this.ancre) {
+      // same size and place as when the scene filled the anchor box
+      const er = this.el.getBoundingClientRect(), ar = this.ancre.getBoundingClientRect();
+      const aa = ar.width / Math.max(1, ar.height);
+      const zb = (aa < base ? Math.max(0.42, Math.pow(aa / base, 0.8)) : 1) * +(this.el.dataset.zoom || 1);
+      cam.zoom = zb * ar.height / h;
+      this.dx = ar.left - er.left + ar.width / 2 - w / 2; this.dy = ar.top - er.top + ar.height / 2 - h / 2;
+      this.w = w; this.h = h; this.lastP = -1; this.cadre(); this.lastT = -1;
+      return;
+    }
     let zoom = a < base ? Math.max(0.42, Math.pow(a / base, 0.8)) : 1;
     zoom *= +(this.el.dataset.zoom || 1);
     cam.zoom = zoom;
@@ -65,16 +87,28 @@ class Slot {
     cam.updateProjectionMatrix();
     this.lastT = -1;
   }
+  // during the dive the symbol slides from its box to the centre of the screen
+  cadre() {
+    const p = window.plonge || 0;
+    if (p === this.lastP) return false;
+    this.lastP = p; this.ctx.plonge = p;
+    const k = 1 - smooth(clamp(p / 0.45));
+    const cam = this.stage.camera;
+    cam.setViewOffset(this.w, this.h, -this.dx * k, -this.dy * k, this.w, this.h);
+    cam.updateProjectionMatrix();
+    return true;
+  }
   frame(dt) {
     if (!this.active || !this.visible) return;
     let t;
     if (this.scrub) t = this.from + (this.to - this.from) * scrubProgress(this.scrub);
     else if (REDUCED) t = this.meta.poster || 0;
     else { this.t = (this.t + dt) % this.meta.duration; t = this.t; }
-    if (t === this.lastT) return;
+    const bouge = this.ancre ? this.cadre() : false;
+    if (t === this.lastT && !bouge) return;
     this.lastT = t;
     this.update(t, this.ctx); this.stage.render();
-    if (this.fresh) { this.fresh = false; requestAnimationFrame(() => this.canvas?.classList.add('on')); }
+    if (this.fresh) { this.fresh = false; requestAnimationFrame(() => { this.canvas?.classList.add('on'); if (this.ancre) setTimeout(() => { if (this.active) this.ancre.style.backgroundImage = 'none'; }, 800); }); }
   }
 }
 
