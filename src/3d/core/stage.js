@@ -27,7 +27,7 @@ export function createStage(canvas, {
   fog = null,   // e.g. { color: '#efede8', near: 12, far: 40 }
   pixelRatio = Math.min(2, window.devicePixelRatio || 1),
 } = {}) {
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: transparent, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: transparent, preserveDrawingBuffer: typeof document !== 'undefined' && !!document.querySelector('[data-render]'), powerPreference: 'high-performance' });
   renderer.setPixelRatio(pixelRatio);
   renderer.toneMapping = toneMapping === "aces" ? THREE.ACESFilmicToneMapping : toneMapping === "agx" ? THREE.AgXToneMapping : THREE.NeutralToneMapping;
   renderer.toneMappingExposure = exposure;

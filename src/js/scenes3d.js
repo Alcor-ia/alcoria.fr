@@ -98,8 +98,20 @@ class Slot {
     cam.updateProjectionMatrix();
     return true;
   }
+  // a slow machine (average frame over 24 ms, twice in a row) gets fewer pixels, down to 1 pixel per CSS pixel
+  mesure(dt) {
+    this.n = (this.n || 0) + 1; this.acc = (this.acc || 0) + dt;
+    if (this.n < 30) return;
+    const moy = this.acc / this.n; this.n = this.acc = 0;
+    this.lent = moy > 0.024 ? (this.lent || 0) + 1 : 0;
+    if (this.lent < 2) return;
+    this.lent = 0;
+    const r = this.stage.renderer, d = r.getPixelRatio();
+    if (d > 1) { r.setPixelRatio(Math.max(1, d * 0.8)); this.resize(); this.stage.render(); }
+  }
   frame(dt) {
     if (!this.active || !this.visible) return;
+    if (!this.ancre && window.plonge < 1) return;   // during the dive only the hero draws
     let t;
     if (this.scrub) t = this.from + (this.to - this.from) * scrubProgress(this.scrub);
     else if (REDUCED) t = this.meta.poster || 0;
@@ -108,7 +120,7 @@ class Slot {
     if (this.ancre && window.plonge >= 1 && this.lastT >= 0) return;   // the dive is over: only papier shows
     if (t === this.lastT && !bouge) return;
     this.lastT = t;
-    this.update(t, this.ctx); this.stage.render();
+    this.update(t, this.ctx); this.stage.render(); this.mesure(dt);
     if (this.fresh) { this.fresh = false; requestAnimationFrame(() => { this.canvas?.classList.add('on'); if (this.ancre) setTimeout(() => { if (this.active) this.ancre.style.backgroundImage = 'none'; }, 800); }); }
   }
 }
@@ -119,7 +131,7 @@ const byEl = new Map(slots.map(s => [s.el, s]));
 // stacked layers (offers stage): only the current one holds a WebGL context; the previous one is
 // released once it has faded out
 const sync = s => {
-  if (!s.el.hasAttribute('data-layer')) { if (s.near) s.activate(); else s.deactivate(); return; }
+  if (!s.el.hasAttribute('data-layer')) { if (s.near) s.activate(); return; }   // kept once built: no rebuild hitch on the way back
   clearTimeout(s.off);
   if (s.near && s.el.classList.contains('now')) s.activate();
   else if (!s.near) s.deactivate();
@@ -130,6 +142,10 @@ addEventListener('couche', () => slots.forEach(s => { if (s.el.hasAttribute('dat
 const seen = new IntersectionObserver(es => es.forEach(e => { const s = byEl.get(e.target); s.visible = e.isIntersecting; s.lastT = -1; }), { rootMargin: '0px' });
 const ro = new ResizeObserver(es => es.forEach(e => byEl.get(e.target)?.resize()));
 slots.forEach(s => { near.observe(s.el); seen.observe(s.el); ro.observe(s.el); });
+// build every scene ahead of time, one by one, while the page is idle, so none is built mid-scroll
+(window.requestIdleCallback || (f => setTimeout(f, 1200)))(async () => {
+  for (const s of slots) { await s.activate(); await new Promise(r => setTimeout(r, 300)); }
+}, { timeout: 3000 });
 
 // text steps inside scrubbed sections
 const scrubs = [...document.querySelectorAll('[data-scrub]')];
