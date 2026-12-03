@@ -18,7 +18,7 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 if (coarse) {
   const vids = [];
   const visible = new Set();
-  const parked = v => v.parentElement.hasAttribute('data-layer') && !v.parentElement.classList.contains('now');
+  const parked = v => !v.isConnected || (v.parentElement.hasAttribute('data-layer') && !v.parentElement.classList.contains('now'));   // the hero video leaves the page once the 3D takes over
   const tryPlay = v => { if (!v.src) return; if (parked(v)) { v.pause(); return; } const p = v.play(); if (p && p.catch) p.catch(() => {}); };
   const load = v => {
     if (v.dataset.loading) return; v.dataset.loading = '1';
