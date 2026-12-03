@@ -1,9 +1,28 @@
-# Site Alcoria : règles pour Claude
+# Alcoria
 
-Monorepo bun : `apps/site` (générateur statique, pages en React) et `apps/serveur` (sert le site, reçoit le formulaire). Jamais npm, toujours bun. Aucun secret dans le repo (il sera public) : tout passe par `.env`, voir `.env.example`.
+Site d'Alcoria (conseil et formation IA, Avignon). Monorepo bun, dépôt destiné à être public. Deux associés travaillent ici avec leurs agents : Tom Andrieu et Gabriel Desbouis.
 
+## Carte
+- `apps/site/` : générateur statique (`build.js`), pages en React (`src/app/*.jsx`), données SEO (`site.config.json`).
+- `apps/site/content/` : `blog/`, `formations/`, `exemples/`, `metiers/`. Markdown + frontmatter YAML. Formats : `.claude/rules/contenu.md`.
+- `apps/serveur/` : serveur bun qui sert `apps/site/dist` et reçoit le formulaire de contact.
+- `docs/` : `audience.md` (pour qui on écrit), `seo/` (stratégie, mots-clés, programmatique, suivi AEO, calendrier).
+- `.claude/` : `product-marketing.md` (faits et interdits), `rules/`, `skills/`, `agents/`.
 
-- **Tout texte visible ajouté ou modifié passe par les skills de copy, sans exception** (règle de Tom) : `write-copy` de github.com/Seeyko/skills (règle des 75 %, échelle de suppression, test du doigt), puis humanizer et avoid-ai-writing. Même pour une ligne ou une note de prix.
-- Contexte, faits vérifiables et interdits : `.claude/product-marketing.md`. Articles : skill `blog-alcoria`.
-- Pas de surtitre ni de sous-titre décoratif. Jamais « expert », jamais « ingénieurs IA ». Pas de prix inventé : la grille de Gabriel fait foi (formation par groupes de 8 au plus).
-- Après un changement : `bun run build`, `bun test`, vérifier en navigateur (ordinateur et téléphone), `bun run test:ecrans`.
+## Commandes
+`bun install` · `bun run dev` · `bun run build` (`--drafts` pour voir les brouillons) · `bun test` · `bun run test:ecrans`
+
+## Règles fermes
+- **bun seulement.** Jamais npm, npx, yarn ni pnpm. Outillage minimal : pas de dépendance sans raison écrite dans la PR.
+- **Aucun secret, aucune donnée personnelle** dans le dépôt : variables dans `.env` (modèle `.env.example`), jamais de clé, d'IP, d'e-mail privé, de nom de client.
+- **Aucun fait inventé.** Pas de client (aucun n'a signé), pas de chiffre sans source liée et datée, pas de prix hors de la grille de Gabriel (`site.config.json`). Dans le doute, retire.
+- **Tout texte visible** suit `.claude/rules/copy.md`, même une ligne.
+- **Le contenu naît en brouillon** (`brouillon: true`). Seul l'auteur nommé retire la ligne, après relecture.
+- `bun test` vert avant chaque PR : il vérifie aussi le contenu (`apps/site/tools/contenu.test.js`). Ne contourne jamais un test : corrige le texte.
+
+## Travailler à deux
+- Une branche et une PR par sujet. Jamais de commit direct sur `main`. Titre de PR lisible par un non-développeur, captures pour tout changement visible.
+- Avant de commencer : `git fetch`, lis les PR ouvertes. Si une PR touche les mêmes fichiers, travaille dessus ou attends sa fusion.
+- Qui relit : un article ou un post est validé par son auteur (`auteur:`). Les prix, l'offre et `product-marketing.md` par Gabriel. Le design, le code et l'outillage par Tom. Un changement de ces règles par les deux.
+- Une PR de code verte et petite peut être fusionnée par son auteur. Une PR qui publie du contenu, change un prix, la CI ou ces règles attend l'accord de l'autre associé.
+- Une décision prise en relecture devient une règle ici ou dans `.claude/rules/`, dans la même PR, avec sa raison.
