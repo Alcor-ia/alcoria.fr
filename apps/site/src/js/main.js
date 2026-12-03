@@ -53,8 +53,7 @@ if (coarse) {
   // the hero video shows first; the live hero scene is then built in the background and takes over
   // (the dive zooms a lot on the star: a video frame blurs, real geometry stays sharp)
   if (!reduced && document.querySelector('[data-plein]')) {
-    const go = () => setTimeout(() => { window.heroSeul = true; import('./scenes3d.js'); }, 600);
-    if (document.readyState === 'complete') go(); else addEventListener('load', go, { once: true });
+    window.heroSeul = true; import('./scenes3d.js');
   }
 } else {
   import('./scenes3d.js');
