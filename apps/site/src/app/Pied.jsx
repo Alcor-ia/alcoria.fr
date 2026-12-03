@@ -1,4 +1,4 @@
-export function Pied({ B, blog }) {
+export function Pied({ B, hubs = {} }) {
   return (
     <footer className="pied">
       <div className="wrap pied-haut">
@@ -7,7 +7,11 @@ export function Pied({ B, blog }) {
           <a href={`${B}#prestations`}>Formation, outils, suivi</a>
           <a href={`${B}#apres`}>Après l'audit</a>
           <a href={`${B}#prix`}>Les prix</a>
-          {blog && <a href={`${B}blog/`}>Blog</a>}
+          {hubs.formations > 0 && <a href={`${B}formations/`}>Formations</a>}
+          {hubs.metiers > 0 && <a href={`${B}ia-pour/`}>L'IA par métier</a>}
+          {hubs.exemples > 0 && <a href={`${B}exemples/`}>Exemples d'outils</a>}
+          {hubs.guides > 0 && <a href={`${B}guides/`}>Guides</a>}
+          {hubs.blog > 0 && <a href={`${B}blog/`}>Blog</a>}
         </nav>
         <div className="pied-col">
           <a href="https://www.linkedin.com/in/andrieu-tom/" rel="noopener">Tom sur LinkedIn <span aria-hidden="true">↗</span></a>

@@ -6,7 +6,7 @@
     "build": "bun build.js",
     "dev": "bun --watch build.js --watch",
     "test:ecrans": "bun build.js && bun tools/test-ecrans.js",
-    "apercu": "bun build.js && bun tools/apercu.js"
+    "apercu": "bun build.js --drafts && bun tools/apercu.js"
   },
   "dependencies": {
     "@radix-ui/react-label": "^2.1.17",

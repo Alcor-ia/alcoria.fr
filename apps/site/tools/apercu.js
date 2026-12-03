@@ -2,8 +2,12 @@
 // document shell (the artifact host adds it) and without what only makes sense on alcoria.fr (canonical,
 // Open Graph, JSON-LD, RSS). The other files are published as they are in dist/.
 // bun run apercu  ->  dist/apercu.html + dist/apercu-fichiers.json (map for the publish call)
+// Content pages (drafts included) are published as their own pages; a folder link (`blog/`, `../../#contact`)
+// becomes a link to its index.html, since the artifact host does not resolve folders.
 import fs from 'node:fs'; import path from 'node:path';
-const html = fs.readFileSync('dist/index.html', 'utf8');
+const versIndex = h => h.replace(/href="(?![a-z]+:|#|\/)([^"#]*\/|\.\.?)?(#[^"]*)?"/g, (m, d = '', a = '') =>
+  d || a ? `href="${d === '.' || d === '..' ? d + '/' : d}index.html${a}"` : m);
+const html = versIndex(fs.readFileSync('dist/index.html', 'utf8'));
 const head = html.match(/<head>([\s\S]*?)<\/head>/)[1];
 const body = html.match(/<body[^>]*>([\s\S]*?)<\/body>/)[1];
 const garde = head.split('\n').map(l => l.trim()).filter(l => l &&
@@ -16,6 +20,7 @@ const fichiers = {};
 const parcours = d => { for (const f of fs.readdirSync(d, { withFileTypes: true })) {
   const p = path.join(d, f.name);
   if (f.isDirectory()) parcours(p);
+  else if (f.name === 'index.html' && d !== 'dist') { fs.writeFileSync(p, versIndex(fs.readFileSync(p, 'utf8'))); fichiers[path.relative('dist', p)] = p; }
   else if (!/^(index|apercu)\.html$|apercu-fichiers\.json$|\.(txt|xml)$|og\.png$/.test(f.name) || d !== 'dist') fichiers[path.relative('dist', p)] = p;
 } };
 parcours('dist');

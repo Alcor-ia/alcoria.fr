@@ -17,7 +17,7 @@ import { Symbole } from './src/app/Symbole.jsx';
 import { Nav } from './src/app/Nav.jsx';
 import { Pied } from './src/app/Pied.jsx';
 import { Accueil } from './src/app/Accueil.jsx';
-import { Article, BlogIndex } from './src/app/Blog.jsx';
+import { TYPES, PageContenu, Hub, Taches } from './src/app/Contenu.jsx';
 import { ContactForm } from './src/app/ContactForm.jsx';
 
 const args = process.argv.slice(2);
@@ -49,12 +49,12 @@ const organisation = () => ({
 const ile = html => html.replace(/(<div[^>]*data-ile="contact"[^>]*data-action="([^"]*)"[^>]*>)(<\/div>)/,
   (_, ouv, action, ferm) => ouv + renderToString(<ContactForm action={action} />) + ferm);
 
-function page({ chemin, titre, description, corps, type = 'website', ld = [], extraHead = '', nbArticles }) {
+function page({ chemin, titre, description, corps, type = 'website', ld = [], extraHead = '', hubs = {} }) {
   const depth = chemin.split('/').filter(Boolean).length;
   const B = depth ? '../'.repeat(depth) : '';
   const canon = `${URL0}/${chemin}`;
-  const blog = nbArticles > 0;
-  const body = ile(renderToStaticMarkup(<><Symbole /><Nav B={B} blog={blog} />{corps(B)}<Pied B={B} blog={blog} /></>));
+  const nbArticles = hubs.blog;
+  const body = ile(renderToStaticMarkup(<><Symbole /><Nav B={B} hubs={hubs} />{corps(B)}<Pied B={B} hubs={hubs} /></>));
   return `<!doctype html>
 <html lang="fr">
 <head>
@@ -86,7 +86,7 @@ ${body}
 `;
 }
 
-// ---------- blog ----------
+// ---------- content ----------
 // "## Questions fréquentes" followed by "### Question ?" blocks becomes FAQPage data (read by Google and answer engines)
 function faq(md) {
   const m = md.match(/^##\s+Questions fréquentes\s*$([\s\S]*?)(?=^##\s|(?![\s\S]))/m);
@@ -104,22 +104,39 @@ function frontMatter(txt) {
   return m ? { data: Bun.YAML.parse(m[1]) || {}, content: m[2] } : { data: {}, content: txt };
 }
 
-async function lireArticles() {
+// content/<type>/*.md -> items. Drafts are built only with --drafts (then noindex, and never in the
+// sitemap, llms.txt or RSS). The full format checks live in tools/contenu.test.js.
+async function lire(type) {
   let files = [];
-  try { files = (await readdir('content/blog')).filter(f => f.endsWith('.md') && !f.startsWith('_')); } catch {}
+  try { files = (await readdir(`content/${type}`)).filter(f => f.endsWith('.md') && !f.startsWith('_')); } catch {}
   const out = [];
   for (const f of files) {
-    const { data, content } = frontMatter(await readFile(path.join('content/blog', f), 'utf8'));
+    const { data, content } = frontMatter(await readFile(path.join('content', type, f), 'utf8'));
     if (data.brouillon && !DRAFTS) continue;
-    for (const k of ['titre', 'description', 'date', 'auteur']) if (!data[k]) throw new Error(`${f}: champ "${k}" manquant`);
-    if (!cfg.auteurs[data.auteur]) throw new Error(`${f}: auteur "${data.auteur}" inconnu (tom ou gabriel)`);
+    for (const k of ['titre', 'description']) if (!data[k]) throw new Error(`${type}/${f}: champ "${k}" manquant`);
+    if (data.auteur && !cfg.auteurs[data.auteur]) throw new Error(`${type}/${f}: auteur "${data.auteur}" inconnu (tom ou gabriel)`);
+    if (['blog', 'guides'].includes(type)) for (const k of ['date', 'auteur']) if (!data[k]) throw new Error(`${type}/${f}: champ "${k}" manquant`);
     const slug = data.slug || slugify(f.replace(/\.md$/, '').replace(/^\d{4}-\d{2}-\d{2}-/, ''));
-    const html = marked.parse(content);
+    // content links are written from the site root (/formations/...): made relative, every content page is two folders deep
+    const html = marked.parse(content).replace(/href="\/(?!\/)/g, 'href="../../');
     const mots = content.split(/\s+/).filter(Boolean).length;
-    out.push({ ...data, slug, html, mots, faq: faq(content), minutes: Math.max(1, Math.round(mots / 220)), tags: data.tags || [] });
+    out.push({ ...data, type, slug, html, mots, faq: faq(content), minutes: ['blog', 'guides'].includes(type) ? Math.max(1, Math.round(mots / 220)) : null, tags: data.tags || [] });
   }
-  return out.sort((a, b) => new Date(b.date) - new Date(a.date));
+  const parDate = (a, b) => new Date(b.date) - new Date(a.date);
+  return out.sort(type === 'blog' || type === 'guides' ? parDate : (a, b) => a.titre.localeCompare(b.titre, 'fr'));
 }
+
+// meta descriptions of the hubs (shown by search engines under the link)
+const descriptionsHub = {
+  blog: "Articles de Tom Andrieu et Gabriel Desbouis sur l'IA en entreprise.",
+  guides: "Guides pour une PME qui démarre avec l'IA, écrits par Tom Andrieu et Gabriel Desbouis.",
+  formations: "Formations IA dans vos locaux, près d'Avignon, par groupes de 8 personnes au plus.",
+  exemples: "Des outils d'IA qu'on peut fabriquer pour une PME, montrés sur des données fictives.",
+  metiers: "Ce que l'IA peut reprendre dans votre métier, des artisans aux cabinets.",
+};
+
+const urlDe = c => `${TYPES[c.type].url}/${c.slug}/`;
+const publies = l => l.filter(c => !c.brouillon);
 
 const rss = articles => `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
@@ -134,7 +151,7 @@ ${articles.map(a => `<item><title>${esc(a.titre)}</title><link>${URL0}/blog/${a.
 </rss>
 `;
 
-const llms = articles => `# ${cfg.nom}
+const llms = tout => `# ${cfg.nom}
 
 > ${cfg.resume}
 
@@ -148,15 +165,20 @@ ${Object.values(cfg.auteurs).map(a => `- ${a.nom}, ${a.role} : ${a.linkedin}`).j
 
 ## Pages
 - [Accueil](${URL0}/) : présentation, audit, prestations, prix, contact
-${articles.length ? `- [Blog](${URL0}/blog/)\n${articles.map(a => `- [${a.titre}](${URL0}/blog/${a.slug}/) : ${a.description}`).join('\n')}` : ''}
+${Object.entries(tout).filter(([, l]) => publies(l).length).map(([t, l]) => `\n## ${TYPES[t].hub}\n- [${TYPES[t].hub}](${URL0}/${TYPES[t].url}/)\n${publies(l).map(c => `- [${c.titre}](${URL0}/${urlDe(c)}) : ${c.description}`).join('\n')}`).join('\n')}
 `;
 
-const sitemap = articles => `<?xml version="1.0" encoding="UTF-8"?>
+const sitemap = tout => {
+  const urls = [`${URL0}/`];
+  for (const [t, l] of Object.entries(tout)) if (publies(l).length) urls.push(`${URL0}/${TYPES[t].url}/`, ...publies(l).map(c => `${URL0}/${urlDe(c)}`));
+  const lastmod = c => c.maj || c.date;
+  const dates = Object.fromEntries(Object.values(tout).flat().filter(c => lastmod(c)).map(c => [`${URL0}/${urlDe(c)}`, iso(lastmod(c))]));
+  return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>${URL0}/</loc></url>
-${articles.length ? `<url><loc>${URL0}/blog/</loc><lastmod>${iso(articles[0].maj || articles[0].date)}</lastmod></url>\n` : ''}${articles.map(a => `<url><loc>${URL0}/blog/${a.slug}/</loc><lastmod>${iso(a.maj || a.date)}</lastmod></url>`).join('\n')}
+${urls.map(u => `<url><loc>${u}</loc>${dates[u] ? `<lastmod>${dates[u]}</lastmod>` : ''}</url>`).join('\n')}
 </urlset>
 `;
+};
 
 const robots = () => `User-agent: *
 Allow: /
@@ -184,34 +206,69 @@ Allow: /
 Sitemap: ${URL0}/sitemap.xml
 `;
 
+// links shown under a page; only to pages that are part of this build
+function liensDe(c, tout, existe) {
+  const lien = (type, slug, titre) => { const x = tout[type]?.find(y => y.slug === slug); return x && existe(x) ? { href: `../../${urlDe(x)}`, titre: titre || x.titre } : null; };
+  if (c.type === 'metiers') return [
+    { href: '../../#audit', titre: "L'audit, un ou deux jours chez vous" },
+    lien('formations', c.formation), lien('exemples', c.exemple),
+    ...(c.voisins || []).map(v => lien('metiers', v)),
+    lien('guides', 'ia-donnees-confidentielles'),
+    ...(c.articles || []).map(a => lien('blog', a)),
+  ].filter(Boolean);
+  if (c.type === 'formations') return [lien('formations', 'atelier-decouverte-ia'), { href: '../../#prix', titre: 'Les prix' }].filter(l => l && l.href !== `../../${urlDe(c)}`);
+  return [];
+}
+
 async function pages() {
-  const articles = await lireArticles();
-  const n = articles.length;
+  const tout = Object.fromEntries(await Promise.all(Object.keys(TYPES).map(async t => [t, await lire(t)])));
+  const hubs = Object.fromEntries(Object.entries(tout).map(([t, l]) => [t, l.length]));
+  const existe = () => true;   // everything read is built (drafts too, with --drafts)
   const ldBase = [organisation(), ...Object.keys(cfg.auteurs).map(personne), { '@type': 'WebSite', '@id': `${URL0}/#site`, url: `${URL0}/`, name: cfg.nom, inLanguage: cfg.langue, publisher: { '@id': ORG_ID } }];
-  await writeFile('dist/index.html', page({ chemin: '', titre: cfg.titre, description: cfg.description, corps: B => <Accueil B={B} contact={`${B}api/contact`} />, ld: ldBase, nbArticles: n }));
-  if (n) {
-    await mkdir('dist/blog', { recursive: true });
-    await writeFile('dist/blog/index.html', page({ chemin: 'blog/', titre: `Blog · ${cfg.nom}`, description: `Articles de Tom Andrieu et Gabriel Desbouis sur l'IA en entreprise.`, corps: () => <BlogIndex articles={articles} auteurs={cfg.auteurs} dateFr={dateFr} iso={iso} />, nbArticles: n,
-      ld: [...ldBase, { '@type': 'Blog', '@id': `${URL0}/blog/#blog`, url: `${URL0}/blog/`, name: `Blog ${cfg.nom}`, publisher: { '@id': ORG_ID }, inLanguage: cfg.langue }] }));
-    for (const a of articles) {
-      await mkdir(`dist/blog/${a.slug}`, { recursive: true });
-      const url = `${URL0}/blog/${a.slug}/`;
-      await writeFile(`dist/blog/${a.slug}/index.html`, page({ chemin: `blog/${a.slug}/`, titre: `${a.titre} · ${cfg.nom}`, description: a.description, type: 'article', corps: () => <Article a={a} auteur={cfg.auteurs[a.auteur]} dateFr={dateFr} iso={iso} />, nbArticles: n,
-        extraHead: `${a.brouillon ? '<meta name="robots" content="noindex">\n' : ''}<meta property="article:published_time" content="${iso(a.date)}">\n<meta name="author" content="${esc(cfg.auteurs[a.auteur].nom)}">\n`,
-        ld: [...ldBase,
-          { '@type': 'BlogPosting', '@id': `${url}#article`, headline: a.titre, description: a.description, datePublished: iso(a.date), dateModified: iso(a.maj || a.date), inLanguage: cfg.langue, wordCount: a.mots, keywords: a.tags.join(', '), mainEntityOfPage: url, author: { '@id': `${URL0}/#${a.auteur}` }, publisher: { '@id': ORG_ID }, image: `${URL0}/og.png` },
-          { '@type': 'BreadcrumbList', itemListElement: [
-            { '@type': 'ListItem', position: 1, name: 'Accueil', item: `${URL0}/` },
-            { '@type': 'ListItem', position: 2, name: 'Blog', item: `${URL0}/blog/` },
-            { '@type': 'ListItem', position: 3, name: a.titre, item: url }] },
-          ...(a.faq.length ? [{ '@type': 'FAQPage', '@id': `${url}#faq`, mainEntity: a.faq.map(x => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.r } })) }] : [])] }));
+  await writeFile('dist/index.html', page({ chemin: '', titre: cfg.titre, description: cfg.description, corps: B => <Accueil B={B} contact={`${B}api/contact`} />, ld: ldBase, hubs }));
+  const fil = (type, c) => ({ '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Accueil', item: `${URL0}/` },
+    { '@type': 'ListItem', position: 2, name: TYPES[type].hub, item: `${URL0}/${TYPES[type].url}/` },
+    ...(c ? [{ '@type': 'ListItem', position: 3, name: c.titre, item: `${URL0}/${urlDe(c)}` }] : [])] });
+
+  for (const [type, items] of Object.entries(tout)) {
+    if (!items.length) continue;
+    const hub = TYPES[type].url;
+    await mkdir(`dist/${hub}`, { recursive: true });
+    await writeFile(`dist/${hub}/index.html`, page({ chemin: `${hub}/`, titre: `${TYPES[type].hub} · ${cfg.nom}`, description: descriptionsHub[type], hubs,
+      extraHead: publies(items).length ? '' : '<meta name="robots" content="noindex">\n',
+      corps: () => <Hub type={type} items={items} auteurs={cfg.auteurs} dateFr={dateFr} iso={iso} />,
+      ld: [...ldBase, { '@type': type === 'blog' ? 'Blog' : 'CollectionPage', '@id': `${URL0}/${hub}/#page`, url: `${URL0}/${hub}/`, name: `${TYPES[type].hub} · ${cfg.nom}`, publisher: { '@id': ORG_ID }, inLanguage: cfg.langue }, fil(type)] }));
+
+    for (const c of items) {
+      const url = `${URL0}/${urlDe(c)}`, auteur = cfg.auteurs[c.auteur];
+      if (type === 'metiers' && c.taches?.length) {
+        // the tasks table goes right under the section about them (or first, if the body has no such section)
+        const t = renderToStaticMarkup(<Taches taches={c.taches} />), m = c.html.match(/<h2[^>]*>Ce que l(?:'|&#39;|’)IA peut reprendre[\s\S]*?<\/h2>/);
+        c.html = m ? c.html.replace(m[0], m[0] + t) : t + c.html;
+      }
+      const lies = ['formations', 'exemples'].includes(type)
+        ? tout.metiers.filter(m => (type === 'formations' ? m.formation : m.exemple) === c.slug).map(m => ({ href: `../../${urlDe(m)}`, titre: m.metier ? `L'IA pour un ${m.metier}` : m.titre }))
+        : [];
+      const principal = type === 'formations'
+        ? { '@type': 'Course', '@id': `${url}#formation`, name: c.titre, description: c.description, inLanguage: cfg.langue, provider: { '@id': ORG_ID },
+            hasCourseInstance: { '@type': 'CourseInstance', courseMode: 'onsite', ...(c.duree ? { courseWorkload: c.duree } : {}) } }
+        : { '@type': type === 'blog' ? 'BlogPosting' : 'Article', '@id': `${url}#article`, headline: c.titre, description: c.description, inLanguage: cfg.langue, mainEntityOfPage: url, publisher: { '@id': ORG_ID }, image: `${URL0}/og.png`,
+            ...(c.date ? { datePublished: iso(c.date), dateModified: iso(c.maj || c.date) } : {}), ...(auteur ? { author: { '@id': `${URL0}/#${c.auteur}` } } : {}),
+            ...(c.tags.length ? { keywords: c.tags.join(', ') } : {}), ...(c.metier ? { about: { '@type': 'Occupation', name: c.metier } } : {}), wordCount: c.mots };
+      await mkdir(`dist/${urlDe(c)}`, { recursive: true });
+      await writeFile(`dist/${urlDe(c)}index.html`, page({ chemin: urlDe(c), titre: `${c.titre} · ${cfg.nom}`, description: c.description, type: 'article', hubs,
+        corps: () => <PageContenu type={type} c={c} auteur={auteur} offre={c.offre ? cfg.offres?.[c.offre] : null} liens={liensDe(c, tout, existe)} lies={lies} dateFr={dateFr} iso={iso} />,
+        extraHead: `${c.brouillon ? '<meta name="robots" content="noindex">\n' : ''}${c.date ? `<meta property="article:published_time" content="${iso(c.date)}">\n` : ''}${auteur ? `<meta name="author" content="${esc(auteur.nom)}">\n` : ''}`,
+        ld: [...ldBase, principal, fil(type, c),
+          ...(c.faq.length ? [{ '@type': 'FAQPage', '@id': `${url}#faq`, mainEntity: c.faq.map(x => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.r } })) }] : [])] }));
     }
-    await writeFile('dist/blog/rss.xml', rss(articles));
   }
-  await writeFile('dist/sitemap.xml', sitemap(articles));
+  if (publies(tout.blog).length) await writeFile('dist/blog/rss.xml', rss(publies(tout.blog)));
+  await writeFile('dist/sitemap.xml', sitemap(tout));
   await writeFile('dist/robots.txt', robots());
-  await writeFile('dist/llms.txt', llms(articles));
-  console.log(`pages: accueil + ${n} article(s)`);
+  await writeFile('dist/llms.txt', llms(tout));
+  console.log(`pages: accueil + ${Object.entries(tout).map(([t, l]) => `${l.length} ${t}`).join(', ')}${DRAFTS ? ' (brouillons compris)' : ''}`);
 }
 
 // ---------- assets ----------
@@ -241,7 +298,7 @@ if (WATCH) {
   fsWatch('src/css', { recursive: true }, refaire(assets));
   fsWatch('src/3d', { recursive: true }, refaire(assets));
   fsWatch('src/app', { recursive: true }, refaire(assets));   // Tailwind classes; the pages need a restart (bun --watch does it)
-  for (const d of ['content/blog']) fsWatch(d, { recursive: true }, refaire(pages));
+  for (const d of ['content']) fsWatch(d, { recursive: true }, refaire(pages));
   const srv = Bun.serve({ port: 8080, async fetch(req) {
     let p = decodeURIComponent(new URL(req.url).pathname);
     if (p.endsWith('/')) p += 'index.html';

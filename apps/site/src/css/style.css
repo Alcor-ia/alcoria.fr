@@ -304,3 +304,28 @@ p { text-wrap: pretty; }
 
 /* v1.14 nav: same treatment on dark and light (a tinted, blurred band, no bottom line); transparent only at the very top */
 .nav.fond:not(.clair) { background: rgba(14,23,51,.82); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+
+/* v1.15 content pages: fact sheet (formations, examples), tasks table (métiers), links under the text, hubs */
+.fiche { margin: clamp(32px, 4vw, 52px) 0 0; border-top: 1px solid var(--trait); }
+.fiche > div { display: grid; grid-template-columns: minmax(7em, 11em) 1fr; gap: .3em 1.5em; padding: .9em 0; border-bottom: 1px solid var(--trait); }
+.fiche dt { font: 600 .9rem/1.5 var(--f-texte); color: var(--gris); padding-top: .1em; }
+.fiche dd { margin: 0; line-height: 1.55; }
+.fiche ul { margin: 0; padding-left: 1.1em; }
+.fiche li + li { margin-top: .3em; }
+.fiche li::marker { color: var(--orfonce); }
+@media (max-width: 560px) { .fiche > div { grid-template-columns: 1fr; } }
+.prose table.taches { font-size: .88em; line-height: 1.45; }
+.prose .taches th, .prose .taches td { vertical-align: top; min-width: 9em; }
+.prose .taches thead th { font: 600 .85rem/1.3 var(--f-texte); color: var(--gris); border-bottom-color: var(--encre); }
+.prose .taches tbody th { font-weight: 700; }
+.liens { margin-top: clamp(44px, 5vw, 72px); }
+.liens h2 { font-weight: 800; font-size: clamp(1.3rem, 2vw, 1.6rem); letter-spacing: -.02em; }
+.liens ul { list-style: none; margin: .9em 0 0; padding: 0; border-top: 1px solid var(--trait); }
+.liens li { border-bottom: 1px solid var(--trait); }
+.liens a { display: block; padding: .8em 0; font: 600 1.05rem/1.35 var(--f-titre); text-decoration: none; }
+.liens a:hover { color: var(--orfonce); }
+.sources li { padding: .7em 0; font-size: .92rem; color: var(--gris); }
+.sources a { display: inline; padding: 0; font: inherit; color: var(--encre); text-decoration: underline; text-decoration-color: var(--trait); text-underline-offset: 3px; }
+.hub-groupe + .hub-groupe { margin-top: clamp(48px, 6vw, 88px); }
+.hub-titre { font-weight: 800; font-size: clamp(1.4rem, 2.4vw, 2rem); letter-spacing: -.03em; margin-bottom: .8em; }
+@media (max-width: 760px) { .nav-lien { display: none; } }

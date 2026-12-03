@@ -53,7 +53,7 @@ export function Accueil({ B, contact }) {
           <div className="presta-txt">
             <h2 className="h2">Avant ou après l'audit</h2>
             <ol className="liste">
-              <li><div><h3>Une formation.</h3><p>Initiation pour toute l'équipe, ou pratique sur Vibe (Mistral), Claude, ClaudeLe&nbsp;Chat, Claude, Mistral&nbsp;Vibe, Claude&nbsp;Codenbsp;Code.</p></div></li>
+              <li><div><h3>Une formation.</h3><p>Initiation pour toute l'équipe, ou pratique sur Vibe (Mistral), Claude, Claude&nbsp;Code.</p></div></li>
               <li><div><h3>Un outil.</h3><p>Si vous savez déjà ce qu'il vous faut, on le fabrique.</p></div></li>
               <li><div><h3>Un suivi.</h3><p>Quand une nouveauté touche votre métier, on met vos outils à jour.</p></div></li>
             </ol>
