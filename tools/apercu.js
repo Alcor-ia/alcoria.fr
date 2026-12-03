@@ -1,7 +1,7 @@
 // Prepares the claude.ai preview from the real build: dist/apercu.html is dist/index.html without the
 // document shell (the artifact host adds it) and without what only makes sense on alcoria.fr (canonical,
 // Open Graph, JSON-LD, RSS). The other files are published as they are in dist/.
-// npm run apercu  ->  dist/apercu.html + dist/apercu-fichiers.json (map for the publish call)
+// bun run apercu  ->  dist/apercu.html + dist/apercu-fichiers.json (map for the publish call)
 import fs from 'node:fs'; import path from 'node:path';
 const html = fs.readFileSync('dist/index.html', 'utf8');
 const head = html.match(/<head>([\s\S]*?)<\/head>/)[1];

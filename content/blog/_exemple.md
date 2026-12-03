@@ -1,6 +1,6 @@
 ---
 # Modèle d'article. Les fichiers qui commencent par _ ne sont jamais publiés.
-# Copier ce fichier en content/blog/mon-sujet.md, remplir, puis `npm run build`.
+# Copier ce fichier en content/blog/mon-sujet.md, remplir, puis `bun run build`.
 titre: "Titre de l'article, tel qu'on le taperait dans Google"
 description: "Une ou deux phrases (150 caractères environ). C'est le texte affiché sous le lien dans Google et repris par les moteurs de réponse."
 date: 2026-12-02

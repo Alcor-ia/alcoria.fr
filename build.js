@@ -1,15 +1,14 @@
 // Build: src/ + content/ + public/ -> dist/ (static files for any web server: nginx, Caddy...).
-//   node build.mjs           one build
-//   node build.mjs --watch   rebuild on change + local server on http://localhost:8080
-//   node build.mjs --drafts  also builds articles marked `brouillon: true`
+//   bun run build              one build
+//   bun run dev                rebuild on change + local server on http://localhost:8080
+//   bun run build --drafts     also builds articles marked `brouillon: true`
+// Bun only (no npm, no esbuild): Bun.build bundles the JS, Bun.YAML reads the article front matter.
 // Pages: src/pages/accueil.html -> /index.html ; content/blog/*.md -> /blog/<slug>/index.html,
 // /blog/index.html, /blog/rss.xml. SEO files: sitemap.xml, robots.txt, llms.txt, JSON-LD on every page.
 // All internal links are relative ({{B}} = path back to the root), so dist/ also works from a sub-folder.
-import * as esbuild from 'esbuild';
 import { cp, rm, mkdir, readFile, writeFile, readdir } from 'node:fs/promises';
 import { watch as fsWatch } from 'node:fs';
 import path from 'node:path';
-import matter from 'gray-matter';
 import { marked } from 'marked';
 
 const args = process.argv.slice(2);
@@ -90,12 +89,18 @@ function faq(md) {
   }).filter(x => x.q && x.r);
 }
 
+// "---\nYAML\n---\nMarkdown" -> { data, content }
+function frontMatter(txt) {
+  const m = txt.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/);
+  return m ? { data: Bun.YAML.parse(m[1]) || {}, content: m[2] } : { data: {}, content: txt };
+}
+
 async function lireArticles() {
   let files = [];
   try { files = (await readdir('content/blog')).filter(f => f.endsWith('.md') && !f.startsWith('_')); } catch {}
   const out = [];
   for (const f of files) {
-    const { data, content } = matter(await readFile(path.join('content/blog', f), 'utf8'));
+    const { data, content } = frontMatter(await readFile(path.join('content/blog', f), 'utf8'));
     if (data.brouillon && !DRAFTS) continue;
     for (const k of ['titre', 'description', 'date', 'auteur']) if (!data[k]) throw new Error(`${f}: champ "${k}" manquant`);
     if (!cfg.auteurs[data.auteur]) throw new Error(`${f}: auteur "${data.auteur}" inconnu (tom ou gabriel)`);
@@ -237,17 +242,29 @@ await mkdir('dist', { recursive: true });
 await cp('public', 'dist', { recursive: true });
 await pages();
 
-const opts = {
-  entryPoints: { 'js/main': 'src/js/main.js', 'js/scenes3d': 'src/js/scenes3d.js', 'css/style': 'src/css/style.css' },
-  outdir: 'dist', bundle: true, minify: !WATCH, format: 'esm', target: 'es2020', splitting: false,
-  external: ['./scenes3d.js', '../f/*'], logLevel: 'info',
-};
+// JS bundles (three.js only loads on desktop, from scenes3d.js); the CSS is copied as is (fonts sit in public/f)
+async function assets() {
+  const r = await Bun.build({
+    entrypoints: ['src/js/main.js', 'src/js/scenes3d.js'], outdir: 'dist/js', naming: '[name].[ext]',
+    minify: !WATCH, format: 'esm', target: 'browser', splitting: false, external: ['./scenes3d.js'],
+  });
+  if (!r.success) { for (const l of r.logs) console.error(l); throw new Error('build JS'); }
+  await mkdir('dist/css', { recursive: true });
+  await cp('src/css/style.css', 'dist/css/style.css');
+}
+await assets();
+
 if (WATCH) {
-  const ctx = await esbuild.context(opts);
-  await ctx.watch();
-  for (const d of ['src/pages', 'src/partials', 'content/blog']) fsWatch(d, { recursive: true }, () => pages().catch(e => console.error(e.message)));
-  const { port } = await ctx.serve({ servedir: 'dist', port: 8080 });
-  console.log(`http://localhost:${port}`);
-} else {
-  await esbuild.build(opts);
+  const refaire = f => () => f().catch(e => console.error(e.message));
+  fsWatch('src/js', { recursive: true }, refaire(assets));
+  fsWatch('src/css', { recursive: true }, refaire(assets));
+  fsWatch('src/3d', { recursive: true }, refaire(assets));
+  for (const d of ['src/pages', 'src/partials', 'content/blog']) fsWatch(d, { recursive: true }, refaire(pages));
+  const srv = Bun.serve({ port: 8080, async fetch(req) {
+    let p = decodeURIComponent(new URL(req.url).pathname);
+    if (p.endsWith('/')) p += 'index.html';
+    const f = Bun.file(path.join('dist', path.normalize(p).replace(/^(\.\.[/\\])+/, '')));
+    return (await f.exists()) ? new Response(f) : new Response('404', { status: 404 });
+  } });
+  console.log(`http://localhost:${srv.port}`);
 }

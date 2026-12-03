@@ -4,11 +4,11 @@ Site statique d'Alcoria (landing + blog). Aucun serveur applicatif : `dist/` se 
 
 ## Commandes
 ```
-npm install
-npm run dev          # rebuild auto + serveur local http://localhost:8080
-npm run build        # produit dist/
-npm run build -- --drafts  # inclut aussi les articles en brouillon
-npm run test:ecrans  # captures sur 12 tailles d'écran (dans captures/) + débordements horizontaux
+bun install
+bun run dev          # rebuild auto + serveur local http://localhost:8080
+bun run build        # produit dist/
+bun run build --drafts  # inclut aussi les articles en brouillon
+bun run test:ecrans  # captures sur 12 tailles d'écran (dans captures/) + débordements horizontaux
 ```
 
 ## Structure
@@ -34,7 +34,7 @@ Pas de cartes ni d'ombres, symbole à 3 endroits max (barre, héros, prestations
 1. Copier `content/blog/_exemple.md` en `content/blog/mon-sujet.md` (le nom du fichier donne l'adresse : `/blog/mon-sujet/`).
 2. Remplir le frontmatter : `titre`, `description`, `date`, `auteur` (`tom` ou `gabriel`), `tags`. Garder `brouillon: true` jusqu'à la relecture.
 3. Le premier paragraphe répond directement à la question du titre. Une section `## Questions fréquentes` avec des `### Question ?` devient des données FAQ.
-4. `npm run build -- --drafts` pour relire, puis retirer `brouillon: true` et `npm run build`.
+4. `bun run build --drafts` pour relire, puis retirer `brouillon: true` et `bun run build`.
 
 Le lien « Blog » n'apparaît dans la barre et le pied de page qu'à partir du premier article publié. On publie sur le site d'abord, puis une version adaptée sur LinkedIn avec le lien.
 Avec Claude : demander d'utiliser le skill `blog-alcoria`.
@@ -46,7 +46,7 @@ Avec Claude : demander d'utiliser le skill `blog-alcoria`.
 
 ## Déploiement sur le VPS (exemple nginx)
 ```
-npm run build
+bun run build
 rsync -av --delete dist/ user@vps:/var/www/alcoria/
 ```
 ```
@@ -59,4 +59,4 @@ server {
 
 ## Aperçu sur claude.ai
 
-`npm run apercu` construit le site puis prépare `dist/apercu.html` (la page sans l'enveloppe du document, ni canonical, Open Graph ou JSON-LD) et `dist/apercu-fichiers.json` (les fichiers à publier avec). L'aperçu est publié depuis ces deux fichiers, sur le même lien à chaque fois.
+`bun run apercu` construit le site puis prépare `dist/apercu.html` (la page sans l'enveloppe du document, ni canonical, Open Graph ou JSON-LD) et `dist/apercu-fichiers.json` (les fichiers à publier avec). L'aperçu est publié depuis ces deux fichiers, sur le même lien à chaque fois.
