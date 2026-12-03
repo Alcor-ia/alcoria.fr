@@ -7,31 +7,26 @@ metier_pluriel: "conseillers en gestion de patrimoine"
 taille: "1 à 15 personnes"
 taches:
   - tache: "Rédiger le rapport d'adéquation ou la lettre de conseil"
-    aujourdhui: "Un modèle fourni par le logiciel ou l'association, complété à la main pour chaque client"
     ia: "Un premier jet où chaque motif renvoie au profil de risque, à l'horizon et aux objectifs recueillis"
     reste: "La préconisation, le contrôle des frais et des supports, la signature"
     donnees: sensibles
     outil: skill
   - tache: "Mettre en forme le bilan patrimonial"
-    aujourdhui: "Saisie dans le logiciel, puis commentaires écrits à la main page par page"
     ia: "Les commentaires de chaque partie à partir des chiffres du logiciel, dans le ton du cabinet"
     reste: "Les chiffres, la stratégie proposée et la présentation au client"
     donnees: sensibles
     outil: skill
   - tache: "Préparer le rendez-vous annuel de suivi"
-    aujourdhui: "Relecture du dossier la veille, notes sur un carnet"
     ia: "Une fiche avec ce qui a changé depuis le dernier rendez-vous et les questions à reposer"
     reste: "La mise à jour du profil, que la réglementation impose"
     donnees: sensibles
     outil: assistant
   - tache: "Faire la veille fiscale et juridique pour la clientèle"
-    aujourdhui: "Lecture des lettres d'information et des revues, tri le week-end"
     ia: "Un résumé des textes de la semaine, avec les clients du portefeuille qui sont concernés par type de situation"
     reste: "La vérification au texte officiel avant tout conseil"
     donnees: publiques
     outil: assistant
   - tache: "Écrire la lettre d'information aux clients"
-    aujourdhui: "Rédigée quand il reste du temps, donc rarement"
     ia: "Un brouillon à partir des notes de veille du cabinet"
     reste: "Le choix des sujets et la relecture"
     donnees: publiques
@@ -106,7 +101,7 @@ Les barèmes fiscaux changent chaque année. Un outil qui ne lit pas les textes 
 
 ## Par où commencer
 
-Beaucoup de cabinets comptent un ou deux conseillers. Le [coaching individuel de deux heures](/formations/coaching-ia-individuel/) part de vos propres lettres de conseil. Pour une équipe plus large, l'[exemple de skill qui met tous les rapports au même format](/exemples/skill-rapports-meme-format/) s'applique au rapport d'adéquation. Si vous placez aussi de la prévoyance, la page sur les [courtiers en assurance](/ia-pour/courtier-assurance/) traite des questionnaires de santé. L'[audit](/#audit) fixe ce qui peut passer dans un outil en ligne.
+L'[exemple de skill qui met tous les rapports au même format](/exemples/skill-rapports-meme-format/) s'applique au rapport d'adéquation. Si vous placez aussi de la prévoyance, la page sur les [courtiers en assurance](/ia-pour/courtier-assurance/) traite des questionnaires de santé. Ce qu'Alcoria propose est décrit sur la page des [formations](/formations/) et dans la section [audit](/#audit).
 
 ## Questions fréquentes
 

@@ -60,6 +60,7 @@ for (const { dossier, f, p } of fichiers) {
     if (data.famille !== undefined) expect(dossier === 'metiers' ? ['manuel', 'dossier'] : ['manuel', 'dossier', 'tous'], 'famille inconnue').toContain(data.famille);
     if (data.offre !== undefined) expect(Object.keys(config.offres || {}), `offre inconnue : ${data.offre}`).toContain(data.offre);
     if (dossier === 'metiers') verifierMetier(data, corps);
+    if (data.brouillon !== true) expect(Array.isArray(data.faits) && data.faits.length > 0, 'page publiée sans `faits:` (réponses de Tom ou Gabriel)').toBe(true);
   });
 }
 

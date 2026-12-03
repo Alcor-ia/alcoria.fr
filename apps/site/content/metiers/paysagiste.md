@@ -7,31 +7,26 @@ metier_pluriel: "paysagistes"
 taille: "2 à 25 personnes"
 taches:
   - tache: "Rédiger le devis d'un aménagement de jardin"
-    aujourdhui: "Croquis et mesures pris chez le client, liste des végétaux et des matériaux retapée le soir"
     ia: "Un devis rédigé depuis la note de visite et la liste des plantes, avec une description du projet que le client comprend"
     reste: "Le projet, le choix des végétaux selon le sol et l'exposition, les prix"
     donnees: internes
     outil: agent
   - tache: "Préparer les contrats d'entretien de l'année"
-    aujourdhui: "On reprend le contrat de l'an dernier pour chaque client et on ajuste à la main le nombre de passages"
     ia: "Le contrat et le calendrier des passages (tontes, tailles, ramassage des feuilles) pour chaque jardin"
     reste: "Le nombre de passages, le prix et ce qu'on accepte de faire"
     donnees: internes
     outil: skill
   - tache: "Refaire le planning quand la météo change"
-    aujourdhui: "Une semaine de pluie ou une canicule, et tout le planning se refait au téléphone"
     ia: "Un planning recalé qui tient compte des passages reportés, et les messages aux clients décalés"
     reste: "L'ordre des chantiers et ce qu'on dit à chaque client"
     donnees: internes
     outil: assistant
   - tache: "Écrire la fiche de conseils remise au client"
-    aujourdhui: "Rarement faite, ou un document générique pour tout le monde"
     ia: "Une fiche propre au jardin créé : arrosage des premières semaines, taille, ce qu'il ne faut pas faire"
     reste: "Les conseils eux-mêmes, qui dépendent des plantes posées et du terrain"
     donnees: publiques
     outil: skill
   - tache: "Préparer les attestations fiscales de fin d'année"
-    aujourdhui: "Faites en mars, client par client, à partir des factures de l'année"
     ia: "Le contrôle des montants par client et la préparation des attestations à partir des factures"
     reste: "La vérification des sommes payées et l'envoi"
     donnees: sensibles
@@ -53,7 +48,6 @@ cadre:
 ne_pas_faire: "L'IA ne choisit pas une plante pour un sol qu'elle n'a pas vu et ne dit pas à un client à quoi il a droit en impôts."
 voisins: [entreprise-batiment, entreprise-nettoyage, domaine-viticole]
 formation: ia-devis-factures-mails
-exemple: devis-note-vocale-chantier
 articles: []
 sources:
   - titre: "Batiweb, Entreprises du paysage : bilan du premier semestre 2026 (Unep)"
@@ -99,7 +93,7 @@ Elle connaît les plantes en général, pas votre terrain. Elle propose sans sou
 
 ## Par où commencer
 
-Commencez par les contrats d'entretien, qui reviennent chaque hiver et se ressemblent d'un jardin à l'autre. La [formation sur les devis, les factures et les mails](/formations/ia-devis-factures-mails/) se fait sur vos propres devis et mails clients. Pour les créations, [l'exemple du devis dicté sur place](/exemples/devis-note-vocale-chantier/) montre l'outil qu'on peut fabriquer ensuite.
+Commencez par les contrats d'entretien, qui reviennent chaque hiver et se ressemblent d'un jardin à l'autre. Ce qu'Alcoria propose est décrit sur la page des [formations](/formations/) et dans la section [audit](/#audit).
 
 ## Questions fréquentes
 

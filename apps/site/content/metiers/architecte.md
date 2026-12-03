@@ -7,31 +7,26 @@ metier_pluriel: "architectes"
 taille: "1 à 20 personnes"
 taches:
   - tache: "Rédiger la notice du dossier de permis de construire"
-    aujourdhui: "Une notice d'un projet précédent reprise et réécrite, souvent à la dernière minute"
     ia: "Un premier jet qui suit les rubriques de l'article R431-8, à partir de vos notes sur le terrain et le parti architectural"
     reste: "Le parti, le choix des matériaux, la cohérence avec les plans et la signature"
     donnees: internes
     outil: skill
   - tache: "Tenir le compte rendu de réunion de chantier"
-    aujourdhui: "Notes sur le chantier, compte rendu tapé le soir, observations reprises de la semaine précédente"
     ia: "Un compte rendu au format de l'agence, avec les observations par entreprise et les réserves encore ouvertes"
     reste: "Les constats sur place, la relecture et la diffusion"
     donnees: internes
     outil: assistant
   - tache: "Préparer le rapport d'analyse des offres des entreprises"
-    aujourdhui: "Lecture de chaque offre, tableau comparatif, rapport écrit à la main pour le maître d'ouvrage"
     ia: "Un tableau qui aligne les prix par lot et signale les postes absents, en parallèle de votre propre lecture"
     reste: "Les critères, le classement et la recommandation au maître d'ouvrage"
     donnees: internes
     outil: skill
   - tache: "Répondre aux mails des clients particuliers et des entreprises"
-    aujourdhui: "Le soir, entre deux esquisses"
     ia: "Un brouillon de réponse à partir de l'historique du projet"
     reste: "Tout ce qui engage l'agence sur un délai, un coût ou une responsabilité"
     donnees: internes
     outil: formation
   - tache: "Résumer les pièces longues d'un dossier"
-    aujourdhui: "Lecture complète d'un règlement de PLU, d'un rapport de sol ou d'un cahier des charges de lotissement"
     ia: "Un résumé des règles qui touchent la parcelle, avec le renvoi à l'article"
     reste: "La lecture de l'article lui-même avant de concevoir"
     donnees: publiques
@@ -103,7 +98,7 @@ Sans consigne, elle confond une observation de DET et une réserve de réception
 
 ## Par où commencer
 
-Partez du compte rendu de chantier, que vous écrivez chaque semaine. La [formation pour rédiger vos rapports avec l'IA](/formations/ia-redaction-rapports/) se fait sur vos notices et vos comptes rendus. L'[exemple de skill pour les comptes rendus de réunion](/exemples/synthese-comptes-rendus-reunion/) montre l'outil qu'on peut installer ensuite. Si vous travaillez avec un [bureau d'études](/ia-pour/bureau-etudes/), les mêmes règles de partage des plans valent des deux côtés. L'[audit d'une ou deux journées](/#audit) écrit la charte que demande l'Ordre.
+Partez du compte rendu de chantier, que vous écrivez chaque semaine. L'[exemple de skill pour les comptes rendus de réunion](/exemples/synthese-comptes-rendus-reunion/) montre l'outil qu'on peut installer ensuite. Si vous travaillez avec un [bureau d'études](/ia-pour/bureau-etudes/), les mêmes règles de partage des plans valent des deux côtés. Ce qu'Alcoria propose est décrit sur la page des [formations](/formations/) et dans la section [audit](/#audit).
 
 ## Questions fréquentes
 

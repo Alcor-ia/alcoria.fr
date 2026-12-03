@@ -52,12 +52,13 @@ function Fiche({ type, c, offre }) {
 
 // métiers: the tasks table, placed by the build under "Ce que l'IA peut reprendre…"
 export function Taches({ taches }) {
+  const avant = taches.some(t => t.aujourdhui); // column shown only when sourced
   return (
     <table className="taches">
-      <thead><tr><th>Tâche</th><th>Aujourd'hui</th><th>Avec l'IA</th><th>Reste à vous</th><th>Données</th></tr></thead>
+      <thead><tr><th>Tâche</th>{avant && <th>Aujourd'hui</th>}<th>Avec l'IA</th><th>Reste à vous</th><th>Données</th></tr></thead>
       <tbody>
         {taches.map(t => (
-          <tr key={t.tache}><th scope="row">{t.tache}</th><td>{t.aujourdhui}</td><td>{t.ia}</td><td>{t.reste}</td><td>{DONNEES[t.donnees] || t.donnees}</td></tr>
+          <tr key={t.tache}><th scope="row">{t.tache}</th>{avant && <td>{t.aujourdhui}</td>}<td>{t.ia}</td><td>{t.reste}</td><td>{DONNEES[t.donnees] || t.donnees}</td></tr>
         ))}
       </tbody>
     </table>

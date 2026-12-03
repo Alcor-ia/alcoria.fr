@@ -7,37 +7,31 @@ metier_pluriel: "électriciens"
 taille: "1 à 20 personnes"
 taches:
   - tache: "Chiffrer une rénovation électrique pièce par pièce"
-    aujourdhui: "Le relevé des prises, points lumineux et circuits est noté pendant la visite, puis recompté le soir dans le logiciel"
     ia: "Un devis rédigé depuis le relevé dicté, pièce par pièce, avec vos ouvrages et vos prix"
     reste: "Les choix techniques, le tableau, les prix et la signature"
     donnees: internes
     outil: agent
   - tache: "Préparer le dossier de l'attestation de conformité"
-    aujourdhui: "Liste des circuits, repérage du tableau et schéma refaits à la main pour chaque chantier"
     ia: "La liste des circuits et les étiquettes du tableau tirées des notes de chantier, prêtes à reporter sur le schéma"
     reste: "L'attestation, signée par l'électricien qui a fait les travaux, puis visée par l'organisme agréé"
     donnees: internes
     outil: skill
   - tache: "Écrire le rapport d'intervention"
-    aujourdhui: "Quelques mots sur le bon d'intervention, réécrits plus tard pour le client ou le syndic"
     ia: "Un rapport lisible depuis la note vocale du technicien : panne trouvée, travaux faits, ce qui reste à prévoir"
     reste: "Le constat technique et ce qu'on recommande au client"
     donnees: internes
     outil: skill
   - tache: "Monter le planning des interventions"
-    aujourdhui: "Calé au téléphone, ajusté à chaque urgence ou retard de livraison de matériel"
     ia: "Une proposition de planning par technicien, qui regroupe les interventions par secteur et signale les conflits"
     reste: "L'ordre des urgences et qui part où"
     donnees: internes
     outil: assistant
   - tache: "Préparer une demande de borne de recharge"
-    aujourdhui: "Plusieurs échanges avec le client pour connaître l'abonnement, la distance au tableau et l'usage"
     ia: "Le questionnaire à envoyer avant la visite, puis une synthèse des réponses pour préparer le chiffrage"
     reste: "La visite, le dimensionnement et le choix du matériel"
     donnees: internes
     outil: assistant
   - tache: "Rassembler le dossier des ouvrages exécutés d'un client professionnel"
-    aujourdhui: "Fiches techniques, plans et notices cherchés dans les mails et les dossiers du chantier"
     ia: "Le sommaire du dossier, la liste des pièces manquantes et les textes d'accompagnement"
     reste: "Les plans de récolement et la vérification des pièces"
     donnees: internes
@@ -59,7 +53,6 @@ cadre:
 ne_pas_faire: "L'IA ne dimensionne pas une ligne, ne choisit pas une protection et ne remplit jamais seule une attestation de conformité."
 voisins: [plombier-chauffagiste, entreprise-batiment, climatisation-frigoriste]
 formation: ia-devis-factures-mails
-exemple: devis-note-vocale-chantier
 articles: []
 sources:
   - titre: "Ministère de la Transition écologique, Sécurité des installations électriques et gaz"
@@ -103,7 +96,7 @@ Elle répond avec aplomb à des questions de norme, et se trompe. Une section de
 
 ## Par où commencer
 
-Commencez par le rapport d'intervention ou le devis de rénovation. Vous les écrivez souvent, et une erreur s'y voit tout de suite à la relecture. La [formation devis, factures et mails](/formations/ia-devis-factures-mails/) se fait sur vos propres devis. Ensuite, [l'outil de devis à partir d'une note vocale](/exemples/devis-note-vocale-chantier/) montre ce qu'on peut fabriquer. Avant de vous fier à une réponse technique, lisez [comment vérifier le travail d'une IA](/blog/verifier-travail-ia/).
+Commencez par le rapport d'intervention ou le devis de rénovation. Vous les écrivez souvent, et une erreur s'y voit tout de suite à la relecture. Ce qu'Alcoria propose est décrit sur la page des [formations](/formations/) et dans la section [audit](/#audit).
 
 ## Questions fréquentes
 

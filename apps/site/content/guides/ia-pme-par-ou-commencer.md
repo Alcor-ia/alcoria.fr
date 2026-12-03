@@ -52,9 +52,9 @@ Ce classement décide de l'outil. Une PME dont les documents sont presque tous v
 
 Prenez une tâche qui revient au moins chaque semaine, dont le résultat se vérifie en quelques minutes, sur des documents verts ou orange.
 
-Le compte rendu de réunion convient souvent. On donne les notes, l'IA rédige au format maison, et la personne qui était présente relit avant diffusion. Le tri des mails entrants convient aussi : voir [trier les mails entrants et préparer les réponses](/exemples/tri-mails-entrants/).
+Le compte rendu de réunion convient souvent. On donne les notes, l'IA rédige au format maison, et la personne qui était présente relit avant diffusion.
 
-Laissez pour plus tard ce qui engage l'entreprise sans relecture, comme un devis envoyé tel quel ou une décision sur une personne. Ces cas demandent des contrôles, décrits dans [comment vérifier le travail d'une IA avant de s'y fier](/blog/verifier-travail-ia/).
+Laissez pour plus tard ce qui engage l'entreprise sans relecture, comme un devis envoyé tel quel ou une décision sur une personne. Ces cas demandent des contrôles.
 
 Testez deux à quatre semaines, avec deux ou trois personnes. Notez le temps passé avant et après, et les erreurs trouvées à la relecture.
 
@@ -64,11 +64,11 @@ Donnez à toute l'équipe le même outil, sur une offre payante pour les entrepr
 
 En décembre 2026, les grands choix sont ChatGPT, Claude, Vibe (Mistral, ex-Le Chat) et Microsoft 365 Copilot. Ils diffèrent surtout sur l'hébergement et le droit applicable, comparés dans le guide sur les données cité à l'étape 2.
 
-Un outil commun permet aussi de partager les consignes qui marchent. Une fois enregistrée, une consigne devient un skill que toute l'équipe relance : voir [un exemple de skill sur un rapport](/blog/skill-claude-exemple-rapport/).
+Un outil commun permet aussi de partager les consignes qui marchent. Une fois enregistrée, une consigne devient un skill que toute l'équipe relance : voir [un skill qui met les rapports au même format](/exemples/skill-rapports-meme-format/).
 
 ## Étape 5 : écrivez les règles sur une page
 
-Une page suffit, signée par le dirigeant et affichée là où l'équipe la voit. Elle dit quel compte utiliser, quels documents n'entrent jamais dans l'outil (les rouges de l'étape 2), qui relit avant envoi et qui contacter en cas de doute. Notre [modèle de charte IA d'une page](/blog/charte-ia-entreprise/) est prêt à adapter.
+Une page suffit, signée par le dirigeant et affichée là où l'équipe la voit. Elle dit quel compte utiliser, quels documents n'entrent jamais dans l'outil (les rouges de l'étape 2), qui relit avant envoi et qui contacter en cas de doute.
 
 Ajoutez une ligne sur la formation : qui a été formé, quand, sur quoi. Le règlement européen sur l'IA demande de favoriser la maîtrise de l'IA chez les personnes qui s'en servent, et cette ligne en garde la trace. Les détails sont dans le [guide sur l'AI Act](/guides/ai-act-pme/).
 
@@ -84,13 +84,13 @@ Nos pages par métier détaillent les cas courants, par exemple [l'IA pour une e
 
 Vous pouvez suivre cette méthode seul. Elle demande du temps de dirigeant, surtout aux étapes 1 et 2.
 
-Notre [audit d'entreprise](/#audit) fait les étapes 1 à 3 avec vous. On vient un ou deux jours et on regarde le travail réel. Vous recevez un document qui dit quoi confier à l'IA et dans quel ordre, avec les données qui peuvent sortir. Pour l'étape 4, la [formation initiation pour toute l'équipe](/formations/initiation-ia-equipe/) forme tout le monde sur l'outil choisi, en groupes de 8 personnes au plus.
+Ce qu'Alcoria propose est décrit sur la page des [formations](/formations/) et dans la section [audit](/#audit).
 
 En Région Sud, la Région peut prendre en charge un conseil en IA. Notre [guide pour financer une formation ou un accompagnement IA](/guides/financer-formation-ia/) détaille les dispositifs et leurs conditions.
 
 ## Comment on a vérifié
 
-Guide écrit le 3 décembre 2026 à partir de la méthode que nous appliquons en audit et en formation. Le chiffre d'usage vient de l'Insee Première n° 2120 publié le 21 juillet 2026, consulté le 3 décembre 2026. Les engagements des éditeurs sur les données sont sourcés dans le guide dédié. Nous mettons ce guide à jour quand un outil ou une règle change ; la date de mise à jour figure en tête.
+Guide écrit le 3 décembre 2026. Le chiffre d'usage vient de l'Insee Première n° 2120 publié le 21 juillet 2026, consulté le 3 décembre 2026. Les engagements des éditeurs sur les données sont sourcés dans le guide dédié.
 
 ## Questions fréquentes
 
@@ -104,11 +104,11 @@ Choisissez d'abord l'outil, puis formez sur cet outil-là. Après une formation 
 
 ### Peut-on laisser chacun utiliser la version gratuite de ChatGPT ?
 
-Nous le déconseillons pour le travail. Les offres gratuites peuvent entraîner les modèles avec vos échanges, et vous ne voyez pas ce qui y est mis. Une offre d'équipe règle ces deux points.
+Pour le travail, mieux vaut éviter : les offres gratuites peuvent entraîner les modèles avec vos échanges, et vous ne voyez pas ce qui y est mis. Une offre d'équipe règle ces deux points.
 
 ### Combien coûte le démarrage ?
 
-Un abonnement professionnel par personne, et du temps pour lister les tâches et écrire les règles. Un accompagnement extérieur est facultatif ; nos prix sont publiés sur la page des prestations.
+Un abonnement professionnel par personne, et du temps pour lister les tâches et écrire les règles. Un accompagnement extérieur est facultatif.
 
 ### Que faire si l'équipe ne veut pas utiliser l'IA ?
 
