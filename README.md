@@ -49,6 +49,7 @@ Le site tourne sur Cloudflare, pas sur le VPS : il reste en ligne quand le VPS r
 - Les fichiers de `apps/site/dist` sont servis par Cloudflare directement. En-têtes et cache : `apps/site/public/_headers`.
 - Le Worker `apps/worker` ne tourne que pour `POST /api/contact` : il envoie le message à l'équipe par l'API Resend, avec l'adresse du visiteur en réponse. Champ piège contre les robots, 5 messages par adresse IP et par minute, envois depuis un autre site refusés. Le code du formulaire est partagé avec le serveur bun (`apps/serveur/contact.js`).
 - **Mise en ligne automatique** (`.github/workflows/build.yml`) : chaque fusion sur `main` est mise en ligne sur alcoria.fr si la construction et les tests passent. Chaque PR reçoit une adresse d'aperçu `https://pr-<numéro>-alcoria.alcoria.workers.dev`, dans le résumé de la CI.
+- `www.alcoria.fr` redirige vers `alcoria.fr` par un second petit Worker, `alcoria-www` (`apps/worker/src/www.js`), mis en ligne en même temps.
 - **Revenir en arrière** : tableau de bord Cloudflare, Workers & Pages → `alcoria` → Deployments → Rollback, ou `bun run wrangler rollback` dans `apps/worker`.
 - Secrets : `CLOUDFLARE_API_TOKEN` et `CLOUDFLARE_ACCOUNT_ID` dans les secrets du dépôt GitHub, la clé Resend en secret du Worker (`bun run wrangler secret put RESEND_API_KEY` dans `apps/worker`). Jamais dans le dépôt.
 
