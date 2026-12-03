@@ -54,7 +54,7 @@ Arborescence plate, URL en minuscules sans accents, barre oblique finale, comme 
 ├── /a-propos/                      l'entité : qui, où, quoi, depuis quand, faits vérifiables
 │   ├── /auteurs/tom-andrieu/
 │   └── /auteurs/gabriel-desbouis/
-├── /partenaires/                   prestataires informatiques et experts-comptables (P2)
+├── /partenaires/                   prestataires informatiques et cabinets comptables (P2)
 └── /contact/
 ```
 
@@ -120,7 +120,7 @@ Budget : environ 2 heures par semaine. Ni achat de liens ni échange de liens en
 | Profils et annuaires (section 5) | Une fois | 10 à 15 liens et mentions cohérents | Base de l'entité, peu de poids seul |
 | Interventions locales | 1 par mois | Page d'événement avec lien : CCI de Vaucluse (webinaires IA déjà organisés), CPME 84 (petits-déjeuners IA déjà organisés), agence CMA d'Avignon, Université d'Avignon (festival IA chaque automne), French Tech Grande Provence | Chaque intervention donne aussi un article « ce qu'on a montré » sur le blog |
 | Presse locale | 1 sujet par trimestre | L'Écho du mardi (couvre les événements IA de la CCI et de la CPME), La Provence, Vaucluse Matin | Angle avec une donnée propre, pas l'annonce de création : par exemple le relevé « ce que répondent les IA à un artisan du Vaucluse » tiré d'`aeo-suivi.md`, ou le site open source |
-| Relais | Continu | Une page partenaires chez le prestataire informatique et l'expert-comptable, un lien réciproque sur `/partenaires/` | Cible relais du cadrage |
+| Relais | Continu | Une page partenaires chez le prestataire informatique et le cabinet comptable, un lien réciproque sur `/partenaires/` | Cible relais du cadrage |
 | Open source | Continu | Dépôt GitHub du site, skills publiés, articles techniques de Tom | Liens de développeurs, preuve qu'ils fabriquent. Sans secret dans le dépôt (règle du projet) |
 | LinkedIn de Gabriel, X de Tom | Hebdo | Mentions de marque, trafic de marque | Publier sur le site d'abord, puis une version adaptée (recherche-skills.md 3.5) |
 | Fédérations de métier | 1 à 2 par semestre | Atelier ou article pour la CAPEB 84, la FFB, une chambre de courtiers | Les pages métiers s'en servent comme source et comme lien |

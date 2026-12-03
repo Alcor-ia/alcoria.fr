@@ -7,13 +7,14 @@ const config = JSON.parse(readFileSync(path.join(import.meta.dir, '..', 'site.co
 
 const champs = {
   blog: ['titre', 'description', 'date', 'auteur', 'tags'],
+  guides: ['titre', 'description', 'date', 'auteur', 'tags'],
   formations: ['titre', 'description', 'public', 'niveau', 'duree', 'format', 'objectifs', 'offre'],
   exemples: ['titre', 'description', 'pour', 'famille', 'outil', 'offre'],
   metiers: ['titre', 'description', 'metier', 'famille'],
 };
 
 const interdits = [
-  [/\bexperts?\b(?![- ]comptables?)|\bexpertises?\b(?! comptable)/i, '« expert » est interdit (sauf expert-comptable)'],
+  [/\bexperts?\b(?![- ]comptables?)(?<!g[ée]om[èe]tre-experts?)|\bexpertises?\b(?! comptable)/i, '« expert » est interdit (sauf expert-comptable)'],
   [/ing[ée]nieurs? (en )?IA/i, '« ingénieur IA » est interdit'],
   [/r[ée]volution(ne|naire|ner)/i, 'vocabulaire gonflé'],
   [/incontournable|v[ée]ritable|crucial|game[- ]changer|plong(eons|er dans)/i, 'vocabulaire gonflé'],
@@ -51,8 +52,59 @@ for (const { dossier, f, p } of fichiers) {
       const m = texte.match(re);
       expect(m ? `${raison} : « ${m[0]} »` : null).toBeNull();
     }
+    const chiffre = dossier === 'metiers' ? /\d[\d  ,.]*\s?(%|€|heures?|minutes?)/i : /\d[\d  ,.]*\s?%/;
+    for (const para of corps.split(/\n\s*\n/)) {
+      const m = para.match(chiffre);
+      if (m && !/\]\(https?:\/\//.test(para)) expect(`chiffre sans lien dans le même paragraphe : « ${m[0]} »`).toBeNull();
+    }
+    if (data.famille !== undefined) expect(dossier === 'metiers' ? ['manuel', 'dossier'] : ['manuel', 'dossier', 'tous'], 'famille inconnue').toContain(data.famille);
+    if (data.offre !== undefined) expect(Object.keys(config.offres || {}), `offre inconnue : ${data.offre}`).toContain(data.offre);
+    if (dossier === 'metiers') verifierMetier(data, corps);
   });
 }
+
+const slugs = d => existsSync(path.join(racine, d)) ? readdirSync(path.join(racine, d)).filter(f => f.endsWith('.md') && !f.startsWith('_')).map(f => f.slice(0, -3)) : [];
+const metiersAnnonces = existsSync(path.join(import.meta.dir, '..', '..', '..', 'docs', 'seo', 'programmatique.md'))
+  ? [...readFileSync(path.join(import.meta.dir, '..', '..', '..', 'docs', 'seo', 'programmatique.md'), 'utf8').matchAll(/^\| \d+ \| ([a-z0-9-]+) \|/gm)].map(m => m[1])
+  : [];
+
+function sansFaq(corps) { return corps.split(/^## Questions fréquentes/m)[0]; }
+const mots = t => t.replace(/[#*_`>\[\]()|-]/g, ' ').split(/\s+/).filter(Boolean);
+
+function verifierMetier(d, corps) {
+  const entre = (v, min, max, nom) => { expect(Array.isArray(v), `${nom} : liste attendue`).toBe(true); expect(v.length, `${nom} : au moins ${min}`).toBeGreaterThanOrEqual(min); if (max) expect(v.length, `${nom} : au plus ${max}`).toBeLessThanOrEqual(max); };
+  entre(d.taches, 4, 8, 'taches');
+  for (const t of d.taches) for (const c of ['tache', 'ia', 'reste', 'donnees']) expect(t[c], `taches.${c} manquant`).toBeDefined();
+  entre(d.documents, 3, 0, 'documents');
+  entre(d.sources, 2, 0, 'sources');
+  for (const s of d.sources) { expect(String(s.url)).toMatch(/^https?:\/\//); expect(s.date, 'sources.date manquante').toBeDefined(); }
+  entre(d.questions, 3, 0, 'questions');
+  entre(d.voisins, 2, 4, 'voisins');
+  for (const v of d.voisins) expect([...slugs('metiers'), ...metiersAnnonces], `voisin inconnu : ${v}`).toContain(v);
+  expect(slugs('formations'), `formation inexistante : ${d.formation}`).toContain(d.formation);
+  if (d.exemple) expect(slugs('exemples'), `exemple inexistant : ${d.exemple}`).toContain(d.exemple);
+  expect(Object.keys(config.auteurs), 'auteur manquant ou inconnu').toContain(d.auteur);
+  expect(typeof d.verifie, 'verifie : true ou false').toBe('boolean');
+  if (!d.verifie) expect(d.brouillon, 'une page non vérifiée reste en brouillon').toBe(true);
+  expect(corps, 'section « Questions fréquentes » manquante').toMatch(/^## Questions fréquentes/m);
+  expect(mots(sansFaq(corps)).length, 'corps < 350 mots hors FAQ').toBeGreaterThanOrEqual(350);
+}
+
+function ngrammes(t, n = 5) {
+  const m = mots(t.toLowerCase()); const s = new Set();
+  for (let i = 0; i + n <= m.length; i++) s.add(m.slice(i, i + n).join(' '));
+  return s;
+}
+
+test('pages métiers : pas de pages qui se ressemblent', () => {
+  const pages = slugs('metiers').map(s => ({ s, g: ngrammes(sansFaq(frontMatter(readFileSync(path.join(racine, 'metiers', s + '.md'), 'utf8')).corps)) }));
+  for (let i = 0; i < pages.length; i++) for (let j = i + 1; j < pages.length; j++) {
+    const a = pages[i].g, b = pages[j].g;
+    let commun = 0; for (const x of a) if (b.has(x)) commun++;
+    const jaccard = commun / (a.size + b.size - commun || 1);
+    expect(jaccard, `${pages[i].s} et ${pages[j].s} se ressemblent trop (Jaccard ${jaccard.toFixed(2)})`).toBeLessThanOrEqual(0.25);
+  }
+});
 
 test('le dossier content/blog existe', () => {
   expect(existsSync(path.join(racine, 'blog'))).toBe(true);

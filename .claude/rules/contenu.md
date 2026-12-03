@@ -13,6 +13,7 @@ Nom de fichier = adresse : minuscules, sans accents, tirets. Les fichiers `_*.md
 | Dossier | Adresse | Champs obligatoires | Skill |
 |---|---|---|---|
 | `blog/` | `/blog/<slug>/` | titre, description, date, auteur (`tom`, `gabriel`), tags | `blog-alcoria` |
+| `guides/` | `/guides/<slug>/` | comme `blog/` ; page pilier tenue à jour (`maj:`) | `blog-alcoria`, `seo-content` |
 | `formations/` | `/formations/<slug>/` | titre, description, public, niveau (`initiation`, `pratique`, `avance`), duree, format, outils, prerequis, objectifs, offre | `blog-alcoria` (structure), `seo-content` |
 | `exemples/` | `/exemples/<slug>/` | titre, description, pour, famille (`manuel`, `dossier`, `tous`), outil, offre | idem |
 | `metiers/` | `/ia-pour/<slug>/` | voir `docs/seo/programmatique.md` | `pages-metiers` |

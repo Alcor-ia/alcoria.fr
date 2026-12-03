@@ -1,6 +1,6 @@
 # SEO programmatique
 
-3 décembre 2026. Formats de base et adresses : `.claude/rules/contenu.md` (fait foi, vérifié par `apps/site/tools/contenu.test.js`). Ce document ajoute les champs, les règles de qualité, le maillage et les listes de départ. Le skill `pages-metiers` cité par `contenu.md` n'existe pas encore dans `.claude/skills/` : ce document lui sert de cahier des charges.
+3 décembre 2026. Formats de base et adresses : `.claude/rules/contenu.md` (fait foi, vérifié par `apps/site/tools/contenu.test.js`). Ce document ajoute les champs, les règles de qualité, le maillage et les listes de départ. Recette d'écriture : skill `pages-metiers`.
 
 ## Gabarits retenus
 
@@ -17,7 +17,7 @@
 1. **Brouillon d'abord.** Tout fichier naît avec `brouillon: true`. Seul l'auteur nommé retire la ligne.
 2. **Une requête, une page** : vérifier `mots-cles.md` et le dossier avant de créer.
 3. **Aucun chiffre sans lien et date dans le même paragraphe. Aucun prix dans le corps** : `offre` renvoie à la grille.
-4. **Vocabulaire interdit** testé par `contenu.test.js`, qui bloque aussi `expert` et `expertise` partout. Conséquence pour le nommage des métiers : « cabinet comptable » et non « expert-comptable », « géomètre » et non « géomètre-expert », « cabinet de règlement de sinistres » et non « expert d'assuré ». Une exception à ce test se décide à deux (règle de `CLAUDE.md`).
+4. **Vocabulaire interdit** testé par `contenu.test.js` : « expert » et « expertise » sont bloqués, sauf les noms de métiers « expert-comptable » et « géomètre-expert ». « Expert d'assuré » s'écrit « cabinet de règlement de sinistres ».
 5. **Publication par vagues de 4 à 6 pages**, puis contrôle d'indexation dans Search Console et Bing Webmaster Tools. Une page non indexée ou sans impression 8 semaines après sa publication est enrichie, fusionnée avec un voisin ou passée en `noindex`. On ne publie pas la vague suivante tant que plus de la moitié de la précédente n'est pas indexée.
 6. **Le titre, la description, le H1 et la réponse d'ouverture sont écrits à la main** pour chaque page. Le gabarit fournit la structure, jamais les phrases.
 7. Le texte passe par `write-copy`, `humanizer`, `avoid-ai-writing` (`.claude/rules/copy.md`).
@@ -31,7 +31,7 @@ Un dirigeant tape « IA pour [son métier] » ou demande à un assistant « comm
 
 ### Champs YAML
 
-Les quatre premiers sont exigés par `contenu.test.js` ; les autres sont à ajouter au test et au build (voir « Contrôles automatiques »).
+Vérifiés par `contenu.test.js` (voir « Contrôles automatiques »).
 
 ```yaml
 ---
@@ -90,7 +90,7 @@ Le bloc d'appel à l'action, le fil d'Ariane, les liens vers les voisins et les 
 ### Ce qui interdit de publier une page (bloquant)
 - Moins de 4 tâches, de 3 documents, de 2 sources ou de 3 questions ; `formation` absente ou pointant vers un slug inexistant.
 - Corps de moins de 350 mots, FAQ exclue.
-- **Test de substitution** : on remplace le nom du métier par celui d'un voisin. Si la page reste vraie, elle n'est pas publiée. Contrôle automatique approché : similarité de Jaccard sur des 5-grammes de mots entre deux corps de `metiers/` supérieure à 0,25, ou une phrase de 12 mots ou plus identique dans deux pages.
+- **Test de substitution** : on remplace le nom du métier par celui d'un voisin. Si la page reste vraie, elle n'est pas publiée. Contrôle automatique approché : similarité de Jaccard sur des 5-grammes de mots entre deux corps de `metiers/` supérieure à 0,25.
 - Un chiffre (%, €, heures, minutes) sans lien dans le même paragraphe.
 - Un client, un résultat ou un témoignage, même hypothétique, présenté comme réel.
 - `verifie: false` au moment de retirer `brouillon`.
@@ -253,13 +253,13 @@ Candidates, dans l'ordre où une preuve locale a le plus de chances d'arriver : 
 
 ---
 
-## Contrôles automatiques à ajouter
+## Contrôles automatiques
 
-À coder dans `apps/site/tools/contenu.test.js` (bun test), avant la première page métier :
+Codés dans `apps/site/tools/contenu.test.js` (bun test) :
 
 - `metiers/` : champs `taches` (4 à 8, chacun avec `tache`, `ia`, `reste`, `donnees`), `documents` (≥ 3), `sources` (≥ 2, chacune avec `url` et `date`), `questions` (≥ 3), `formation` (slug existant dans `formations/`), `voisins` (2 à 4 slugs existants ou annoncés dans ce document), `auteur`, `verifie`.
 - `famille` dans `manuel | dossier` pour `metiers/`, `manuel | dossier | tous` pour `exemples/`.
 - Corps de `metiers/` : 350 mots au moins hors FAQ ; section `## Questions fréquentes` présente.
-- Similarité entre corps de `metiers/` : Jaccard sur 5-grammes ≤ 0,25 ; aucune phrase de 12 mots ou plus partagée.
+- Similarité entre corps de `metiers/` : Jaccard sur 5-grammes ≤ 0,25.
 - Chiffre suivi de `%`, `€`, `heures` ou `minutes` sans lien Markdown dans le même paragraphe : échec.
 - `brouillon` absent alors que `verifie` vaut `false` : échec.

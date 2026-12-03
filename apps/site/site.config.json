@@ -52,5 +52,52 @@
       "role": "Président",
       "linkedin": "https://www.linkedin.com/in/gabriel-desbouis/"
     }
+  },
+  "offres": {
+    "_note": "Grille de Gabriel, décembre 2026. Les contenus renvoient à une offre par son identifiant (champ offre) ; le prix ne s'écrit qu'ici.",
+    "skill-pilote": {
+      "nom": "Pilote : un skill",
+      "prix": "1 500 € HT"
+    },
+    "skill-supplementaire": {
+      "nom": "Skill supplémentaire",
+      "prix": "500 € HT"
+    },
+    "suivi-skills": {
+      "nom": "Suivi des skills",
+      "prix": "150 € HT par mois, engagement 12 mois"
+    },
+    "formation-intra": {
+      "nom": "Formation dans vos locaux",
+      "prix": "1 000 € HT la journée, 8 personnes au plus"
+    },
+    "atelier-decouverte": {
+      "nom": "Atelier découverte (3 h)",
+      "prix": "990 € HT"
+    },
+    "coaching": {
+      "nom": "Coaching IA individuel (2 h)",
+      "prix": "190 € HT la séance"
+    },
+    "diagnostic-dirigeant": {
+      "nom": "Audit d'entreprise",
+      "prix": "2 400 € HT, déduit de la mise en place si elle est signée dans les 3 mois"
+    },
+    "assistant-documentaire": {
+      "nom": "Assistant documentaire",
+      "prix": "mise en place dès 12 000 € HT, abonnement dès 390 € HT par mois"
+    },
+    "journee-conseil": {
+      "nom": "Journée de conseil ou de développement",
+      "prix": "800 € HT la journée, décomptée à la demi-journée"
+    },
+    "developpement": {
+      "nom": "Développement sur mesure",
+      "prix": "sur devis, après cadrage"
+    },
+    "direction-ia": {
+      "nom": "Direction IA externalisée",
+      "prix": "950, 1 800 ou 3 400 € HT par mois selon le rythme, engagement 6 mois"
+    }
   }
 }

@@ -16,6 +16,7 @@
 |---|---|---|---|---|---|---|
 | audit ia pme | comm | fort | /audit-ia/ | P3 | T, TIA, guides génériques | Le seul à dire ce que contient le document, en combien de jours, à quel prix, et qui vient (deux noms, deux visages) |
 | audit ia entreprise prix / combien coûte un audit ia | comm | moyen | /tarifs/ (section audit) | P1 | T (« méthode et coût 2026 »), TIA (fourchettes 2 000 à 8 000 €) | Un prix réel publié, la règle de déduction écrite, ce qui est inclus et ce qui ne l'est pas |
+| que contient un audit ia | info | faible | /blog/que-contient-un-audit-ia/ | P2 | T (PDF de 10 à 20 pages décrit), TIA | Une page type montrée, sur une entreprise fictive annoncée comme telle ; renvoie à /audit-ia/ |
 | audit ia avignon / audit ia vaucluse | local | faible | /audit-ia/ | P1 | Data Lumen, Versatik (page ville générique) | Un ou deux jours sur place dans le Vaucluse, Gard, Bouches-du-Rhône ; dirigeant présent ; page signée |
 | consultant ia avignon / consultant intelligence artificielle vaucluse | local | faible | / (accueil) | P1 | Data Lumen, Barberin, SAB84, Vpcrazy | Fondateurs nommés, faits vérifiables, prix publics, GBP |
 | diagnostic ia gratuit pme | comm | moyen | /guides/financer-formation-ia/ (section Mon assistant IA) | P2 | Région Sud via les-aides.fr, Opco EP, CCI | Dire honnêtement ce que couvrent les dispositifs gratuits et quand un audit payant apporte autre chose |
@@ -34,11 +35,13 @@
 | formation ia vaucluse / formation ia carpentras, orange, cavaillon | local | faible | /formations/ | P2 | MF | Zone et déplacement écrits sur la page, pas de page par commune |
 | formation ia nimes | local | faible | /formations/ | P2 | Formalive (page ville), MF, Malt | Idem ; page dédiée seulement aux conditions de `programmatique.md` |
 | formation ia salariés / formation ia pour toute l'équipe | comm | moyen | /formations/initiation-ia-equipe/ | P2 | TIA, organismes nationaux | Une journée, des exercices sur les documents de l'équipe, la règle des données qui ne sortent pas |
+| encadrer l'usage de chatgpt en entreprise / équipe qui utilise chatgpt en désordre | info | moyen | /blog/equipe-chatgpt-chacun-dans-son-coin/ | P1 | Cabinets d'avocats (charte), TIA | Le déclencheur de la famille dossier (cadrage v2) : remettre de l'ordre sans interdire ; renvoie à /formations/initiation-ia-equipe/ |
 | atelier ia entreprise / atelier découverte ia | comm | faible | /formations/atelier-decouverte-ia/ | P1 | CCI, CMA | 3 h chez vous, sortie claire : rien, une formation, ou un outil |
 | formation ia dirigeant tpe | comm | moyen | /formations/coaching-ia-dirigeant/ (à créer, offre coaching de la grille) | P2 | TIA (« meilleure formation IA dirigeants »), CCI | Séances de 2 h sur les tâches du dirigeant |
 | formation claude entreprise | comm | moyen | /formations/claude-pour-equipe/ | P1 | T, Studeria (« top 10 formations Claude [ville] ») | Projets, skills, connecteurs, réglages de données : ce qu'une équipe configure vraiment |
 | formation claude code / formation claude code entreprise | comm | moyen | /formations/claude-code-equipe/ (à créer) | P1 | T (programme PDF), Learni, Jedha, Hackceleration, MF | Donnée par des gens qui s'en servent tous les jours ; ouvert aux non-développeurs qui fabriquent des outils internes |
 | formation claude code avignon / marseille | local | faible | /formations/claude-code-equipe/ | P1 | Studeria (Marseille, Montpellier) | Présentiel dans le Sud-Est |
+| claude code sans être développeur | info | faible | /blog/claude-code-sans-etre-developpeur/ | P2 | Quelques blogs | Ce qu'un non-développeur fabrique vraiment ; renvoie à /formations/claude-code-equipe/ |
 | formation le chat mistral / formation mistral entreprise | comm | moyen | /formations/vibe-mistral-entreprise/ | P1 | T (plusieurs pages Mistral), Gereso, Elephorm | Outil européen ; ce qu'on peut y mettre et ce qu'on garde ; l'ancien nom « Le Chat » reste dans le texte tant que les gens le tapent (nom de produit à revérifier le jour de l'écriture) |
 | formation mistral vibe | comm | faible | /formations/vibe-mistral-entreprise/ | P1 | Peu de pages | Premier contenu pratique en français sur le sujet, si c'est toujours vrai le jour de la publication |
 | formation skills claude / créer un skill claude | comm | faible | /formations/claude-pour-equipe/ (section skills) puis article | P1 | Peu de pages FR | Le savoir-faire propre (skills de rapports de la grille), exemples réels du dépôt open source |
@@ -67,7 +70,7 @@
 | ia souveraine pme | info | moyen | /guides/ia-donnees-confidentielles/ (section) | P2 | T, TIA, Agence Scroll, Reply | Concret : où tourne le modèle, qui peut lire, combien ça coûte en vrai ; pas de discours |
 | mistral ou chatgpt entreprise / mistral vs chatgpt | comm | fort | /blog/mistral-ou-chatgpt-pme/ | P2 | TIA, T, JDN, Tech-insider, Walter Learning | Un seul versus (règle `seo-content`) ; testé sur des documents de PME, méthode et date écrites |
 | claude ou chatgpt pour une pme | comm | moyen | /blog/claude-ou-chatgpt-pme/ | P2 | Walter Learning, comparateurs | Idem, par usage (rapports, devis, mails) |
-| modèle ia local entreprise / ia hébergée en interne | info | faible | /outils-sur-mesure/ (section) puis article | P2 | T (coût migration Mistral on-premise) | Ce que les fondateurs ont déployé ; matériel modeste ; quand ça ne vaut pas le coup |
+| modèle ia local entreprise / ia hébergée en interne | info | faible | /blog/modele-ia-local-entreprise/ | P2 | T (coût migration Mistral on-premise) | Ce que les fondateurs ont déployé ; matériel modeste ; quand ça ne vaut pas le coup |
 | ai act pme obligations | info | fort | /guides/ai-act-pme/ | P2 | TIA, Nordflux, cabinets, JDN | Daté et sourcé : l'article 4 réécrit (règlement 2026/1744 d'après le JDN du 13 novembre 2026), ce qu'une PME doit pouvoir montrer (inventaire des usages, registre de formation) |
 | ai act formation obligatoire / article 4 ai act | info | moyen | /guides/ai-act-pme/ (section) | P2 | TIA, France FG, données personnelles | Obligation de moyens, pas de résultat ; un registre simple à tenir ; pas d'argument de peur |
 | charte ia entreprise modèle | info | moyen | /blog/charte-ia-entreprise/ | P2 | CMS (cabinet), modèles en ligne | Une charte courte qu'une PME peut adopter, issue de l'audit |
@@ -90,6 +93,7 @@
 |---|---|---|---|---|---|---|
 | outil ia sur mesure pme / développement outil ia | comm | moyen | /outils-sur-mesure/ | P2 | Agences d'automatisation, T | Prix du premier skill publié ; l'outil appartient au client et tourne sans Alcoria |
 | skill claude entreprise / skill de rapport | comm | faible | /outils-sur-mesure/ (section skills) | P1 | Peu de pages FR | Exemples dans `/exemples/` ; fonctionne dans Claude, ChatGPT, Copilot ou un modèle européen (grille) |
+| qu'est-ce qu'un skill claude | info | faible | /blog/skill-claude-exemple-rapport/ | P1 | Documentation de l'éditeur, peu de pages FR | Définition en une phrase, puis un vrai skill du dépôt public ; renvoie à /outils-sur-mesure/ et /formations/claude-pour-equipe/ |
 | automatiser rapports ia | comm | faible | /exemples/<slug-rapport>/ | P1 | T | Démonstration annoncée comme telle, avant/après |
 | assistant ia base documentaire / rag pme | comm | faible | /outils-sur-mesure/ (section assistant documentaire) | P2 | Agences, éditeurs | Citation des sources, hébergement chez le client ou en Europe, prix d'entrée publiés |
 | agent ia pme | comm | moyen | /outils-sur-mesure/ | P3 | Barberin, LNEWG, Versatik, T | Ce qu'un agent fait vraiment dans une PME en 2026, avec ses limites |

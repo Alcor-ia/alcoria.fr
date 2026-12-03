@@ -4,7 +4,7 @@ Site d'Alcoria (conseil et formation IA, Avignon). Monorepo bun, dépôt destin�
 
 ## Carte
 - `apps/site/` : générateur statique (`build.js`), pages en React (`src/app/*.jsx`), données SEO (`site.config.json`).
-- `apps/site/content/` : `blog/`, `formations/`, `exemples/`, `metiers/`. Markdown + frontmatter YAML. Formats : `.claude/rules/contenu.md`.
+- `apps/site/content/` : `blog/`, `guides/`, `formations/`, `exemples/`, `metiers/`. Markdown + frontmatter YAML. Formats : `.claude/rules/contenu.md`.
 - `apps/serveur/` : serveur bun qui sert `apps/site/dist` et reçoit le formulaire de contact.
 - `docs/` : `audience.md` (pour qui on écrit), `seo/` (stratégie, mots-clés, programmatique, suivi AEO, calendrier).
 - `.claude/` : `product-marketing.md` (faits et interdits), `rules/`, `skills/`, `agents/`.
