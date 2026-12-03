@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Bash(bun install)",
+      "Bash(bun install --frozen-lockfile)",
+      "Bash(bun run build)",
+      "Bash(bun run build --drafts)",
+      "Bash(bun run dev)",
+      "Bash(bun run test:ecrans)",
+      "Bash(bun test)",
+      "Bash(bun test:*)"
+    ],
+    "deny": [
+      "Bash(npm:*)",
+      "Bash(npx:*)",
+      "Bash(yarn:*)",
+      "Bash(pnpm:*)",
+      "Read(./.env)"
+    ]
+  }
+}

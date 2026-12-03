@@ -1,0 +1,180 @@
+# Pour qui on écrit
+
+Étude d'audience d'Alcoria, 3 décembre 2026. Gabarit : `.claude/skills/audience-study/SKILL.md`. À lire avant chaque article, page métier, page formation ou post LinkedIn. Les citations sont courtes, avec leurs fautes d'origine. **Revérifiez chaque citation et chaque chiffre à la source avant de les publier.** Les chiffres viennent tous de la section 10.
+
+## 1. L'essentiel
+
+**Le tigre :** le patron qui a repris la main. Il sait ce que ses équipes font avec l'IA, ce qui sort de chez lui et ce qu'il fait du temps gagné. Il ne cherche pas à devenir « un patron à la pointe ». Il veut décider en connaissance de cause et retrouver ses soirées. Les dirigeants qui attendent de l'IA un meilleur équilibre vie pro et vie perso sont 39 % ; ils passent avant ceux qui en attendent un gain d'argent (OpinionWay, oct. 2026).
+
+- **Il en a déjà entendu parler, et souvent il a déjà essayé.** 40 % des TPE-PME utilisent l'IA, mais 19 % seulement paient (France Num, sept. 2026). Il arrive donc rarement curieux. Il arrive méfiant ou déçu, avec en tête : « Censé faire gagner du temps, il nous en fait perdre. »
+- **Ce qui le bloque, c'est qu'il ne sait pas par où commencer.** Les non-utilisateurs disent « pas utile chez moi » (71 %) et « on ne sait pas faire » (54 %) (INSEE, 2025). On lui répond par ses tâches à lui, nommées une par une, et on oublie l'IA en général.
+- **La confidentialité est sa première méfiance avant de payer.** 53 % des dirigeants craignent de perdre leurs données ou de se les faire pirater (France Num 2026), et 53 % aussi citent la sécurité des données comme frein à l'IA (OpinionWay 2026). Elle ne déclenche pas l'achat, mais elle peut le faire capoter.
+- **Son premier conseiller, c'est son comptable.** 41 % des TPE-PME le citent comme interlocuteur privilégié sur le numérique, en hausse de 23 points (France Num 2026). La cible relais pèse donc plus qu'une ligne en bas de page.
+
+**Cœur de cible :** le dirigeant d'un cabinet de 5 à 20 personnes qui produit des rapports et des dossiers (famille B : conseil, courtage et conseil en assurance, bureau d'études, rapports de sinistre ou de diagnostic, cabinet comptable), dans le Vaucluse, les Bouches-du-Rhône ou le Gard. Ses équipes utilisent déjà ChatGPT, chacune de son côté. Les raisons sont en section 5.
+
+## 2. Les problèmes
+
+| Problème | Leurs mots | Ce qu'Alcoria apporte vraiment |
+|---|---|---|
+| Les rapports se ressemblent, et chacun les écrit à sa façon | « J'ai plusieurs milliers de contrat client, je veux extraire numéro client, tarif associé, date de signature. » (HFR, mai 2025) | Un outil (skill) qui suit vos gabarits et vos règles de rédaction, testé sur un vrai dossier. |
+| Les salariés utilisent l'IA sans rien dire | 39 % des ingénieurs utilisateurs disent que leur hiérarchie le sait (ADESATT, cité par Techniques de l'Ingénieur, sept. 2026) | L'audit fait le tour des usages. On fixe des règles et on choisit un outil commun. |
+| Les données des clients | « Comment permettre à mes collaborateurs d'utiliser l'IA tout en protégeant les données de mes clients ? » (comptable cité par un prestataire informatique, Guide du MSP, oct. 2026) | Le document d'audit dit quelles données peuvent sortir. On déploie des modèles qui gardent les données chez vous ou en Europe. |
+| ChatGPT déçoit | « Les réponses sont banales et souvent erronées. » · « Plus de 50% d'une conversation consiste à rappeler à ChatGPT ce qu'il a oublié. » (avis Trustpilot, déc. et nov. 2025) | Un outil qui connaît vos règles, et une formation sur vos propres dossiers. On dit aussi où l'IA ne marche pas. |
+| Devis, factures et relances le soir (famille A) | « le temps administratif prend de plus en plus de place » (CAPEB, mai 2026) | Le premier outil pour un devis ou une relance. On ne promet aucun nombre d'heures. |
+| Ne pas savoir par où commencer | Des entreprises prêtes, mais qui « ne savaient pas comment » (CCI Gard, nov. 2025) | Un document qui dit quoi confier à l'IA, et dans quel ordre. |
+| L'IA se trompe avec aplomb | « une IA peut mentir, etre de mauvaise foi » (Trustpilot, nov. 2025) · « si tu cadres pas l'IA elle fait n'importe quoi. » (HFR, mars 2026) | Des contrôles dans l'outil, et la relecture humaine reste à sa place. |
+
+## 3. Son état d'esprit quand il tombe sur Alcoria
+
+**Le moment qui le fait chercher :**
+- famille B : un collaborateur colle un dossier client dans ChatGPT, un client demande « vous utilisez l'IA ? », un concurrent répond plus vite, ou un rapport type mange encore une journée ;
+- famille A : un dimanche passé sur les devis, une relance oubliée, un logiciel de facturation qui met de l'IA partout ;
+- tous : un atelier gratuit de la CCI ou de la CMA qui a donné envie sans rien changer, ou un post LinkedIn qui l'inquiète.
+
+**Ses émotions :**
+- **La lassitude :** « Censé faire gagner du temps, il nous en fait perdre. » (Trustpilot, déc. 2025)
+- **La méfiance envers les vendeurs :** « Nous sommes un peu comme il y a une vingtaine d'années avec la bulle internet. » (CCI Gard, Objectif Gard, nov. 2025)
+- **La peur de l'erreur :** « j'ai ensuite trié et vérifié toutes ces informations. » (RH d'une cave coopérative du Var, Réussir Vigne, févr. 2026)
+- **L'inquiétude pour les données :** « Les sujets de la confidentialité, de la sécurité et du Patriot Act US étant des gros freins. » (HFR, mars 2026)
+- **La crainte pour les postes, chez lui ou chez ses salariés :** « Je vais bientôt être remplacé par une IA vu ma lenteur. » (HFR, mai 2025). 45 % des salariés craignent d'être remplacés, au moins en partie (Odoxa, juin 2026).
+- **Le soulagement quand ça marche :** « Je ne pourrais plus m'en passer ! » · « m'enlève de la charge mentale » (même cave du Var)
+
+**Ce qu'il veut :** un avis franc sur son cas, un prix connu d'avance, ne rien risquer sur les données de ses clients, et quelque chose qui marche sur un vrai dossier avant d'aller plus loin.
+
+## 4. Ses méfiances avant de payer
+
+| Sa méfiance | La réponse d'Alcoria |
+|---|---|
+| **« C'est combien, et ça rapporte quoi ? »** (cadrage : première objection de la famille A ; 2 % des TPE-PME dépensent en conseil numérique, France Num 2026) | Les prix sont affichés : atelier de 3 h à 990 € HT, premier outil à 1 500 € HT, audit à 2 400 € HT déduit si la suite est signée dans les 3 mois. L'outil vous appartient et marche sans nous. On n'annonce aucun gain chiffré. |
+| **« La CMA forme gratuitement. »** C'est vrai : la CMA PACA propose une journée « S'initier à l'IA », gratuite pour les dirigeants, à Avignon et Marseille notamment. La Région Sud paie aussi à 100 % un conseil IA aux PME d'au moins 2 actifs (« Mon assistant IA »). | On ne critique jamais ces offres et on les conseille quand elles suffisent. Ce qui change chez nous : on vient chez vous, on travaille sur vos dossiers, et on fabrique l'outil ensuite. On ne promet ni OPCO ni CPF, puisqu'Alcoria n'est pas certifiée Qualiopi. |
+| **« Mes dossiers clients ne sortent pas d'ici. »** (53 %, France Num 2026 ; 43 % hésitent à confier des sujets confidentiels à leur comptable, Staff & Go, juin 2026) | Le document d'audit dit ce qui peut sortir et ce qui reste. Tom et Gabriel ont déjà déployé des modèles qui gardent les données en interne. On choisit un hébergement en Europe ou chez vous quand la donnée l'exige. |
+| **« J'ai essayé ChatGPT, ça invente. »** | On part de vos rapports et de vos gabarits. L'outil est testé sur un vrai dossier devant vous, et on vous dit où il ne marche pas. |
+| **« Vous êtes deux, sans références. »** (hypothèse du cadrage, non vue en ligne) | On ne s'en cache pas : ceux qui viennent sont ceux qui fabriquent, avec deux noms et deux visages. Ils ont mis en production des applications IA et formé plus de 100 personnes. Le code et l'outil restent à vous. Aucun client n'est cité, puisqu'aucun n'a signé. |
+| **« Je vais faire peur à mes équipes. »** (45 % des salariés, Odoxa 2026 ; 10 % des dirigeants qui refusent l'IA citent ses effets sur la réflexion des salariés, Bpifrance Le Lab, janv. 2026) | On dit dès le départ ce qui change. On forme l'équipe, par groupes de 8 au plus. Avec vous, on décide quoi faire du temps gagné : plus de clients, plus de qualité ou une autre organisation. |
+| **« J'ai pas le temps. »** (cadrage, famille A) | Un atelier de 3 h, chez vous. L'audit se fait en un ou deux jours sur place. |
+
+Ses cinq premières méfiances, dans l'ordre : les données, le prix, l'offre gratuite, la déception laissée par ChatGPT, « vous êtes deux ».
+
+## 5. Les profils
+
+**Cœur de cible : profil 1.** Pourquoi lui :
+- Les services spécialisés et techniques utilisent l'IA à 60 %, contre 30 % dans le bâtiment (France Num 2026). Ils ont déjà le problème du désordre.
+- Ils ont un livrable répétitif que la grille sait traiter (skill de rapports à 1 500 €).
+- Ils ont un budget : 32 % des PME paient une solution IA, contre 19 % de l'ensemble.
+- Ils sont nombreux : environ 10 900 établissements de 10 à 49 salariés dans les Bouches-du-Rhône et 3 000 dans le Vaucluse (INSEE Flores fin 2024, tous secteurs, à revérifier). Chez les 5 à 20 personnes qui écrivent des rapports, la part reste à mesurer.
+
+| Qui | Son état | Qui il veut devenir | Ce qu'on lui dit | À ne pas dire | Ce que disent les études |
+|---|---|---|---|---|---|
+| **1. Dirigeant d'un cabinet de rapports, 5 à 20 pers.** (courtier, bureau d'études, conseil, rapports de sinistre) | Ses équipes utilisent ChatGPT en désordre. Il a peur pour les dossiers et ses rapports sont inégaux. | Celui qui sait ce que son cabinet fait avec l'IA, et dont les rapports sortent pareils, quel que soit l'auteur. | « Vos rapports suivent vos règles, quel que soit celui qui les écrit. » · « On vous dit ce qui peut sortir de chez vous. » | « Divisez par deux le temps de rédaction », « remplacez vos assistants », « IA souveraine » en titre. | 54 % des cabinets comptables laissent l'IA s'installer sans cadre (Groupe SVP, sept. 2026). 57 % des ingénieurs n'ont aucun cadre (ADESATT). |
+| **2. Comptable (cliente et relais)** | Ses clients arrivent avec des réponses de ChatGPT : 63 % s'en servent pour vérifier les conseils de leur cabinet (Staff & Go, juin 2026). Seuls 8 % acceptent sans condition que leur cabinet utilise l'IA sur leurs données. | Le conseiller vers qui ses clients se tournent aussi pour l'IA. | « Vos clients vous posent des questions sur l'IA. Envoyez-nous ceux qui veulent aller plus loin. » | Tout ce qui touche à la tenue des comptes. « Cabinet d'expertise » (mot interdit sur le site). | 41 % des TPE-PME le citent comme premier interlocuteur (France Num 2026). |
+| **3. Artisan ou entreprise du BTP, 5 à 30 pers.** (famille A) | Fatigué, pressé. Les devis et relances débordent sur le soir. Méfiant envers tout vendeur. | Celui qui finit sa journée au chantier, et pas au bureau le soir. | « Les devis du soir, on regarde ce que l'IA peut en reprendre. » | « Toute votre informatique », des heures gagnées, du jargon. | 30 % du bâtiment utilise l'IA (France Num 2026). Moins de 10 % du BTP utilise des solutions IA (DGE, oct. 2026). La CMA forme gratuitement. |
+| **4. Domaine viticole** | Peu d'administratifs, beaucoup d'export, de mails et de fiches. | Celui qui passe son temps à la vigne et au chai. | « Les fiches et les mails d'export, on regarde ce que l'IA peut en prendre. » | « Agriculture de précision » : on ne la fait pas. | L'agriculture est le secteur qui utilise le moins l'IA, 18 % (France Num 2026). Une RH de cave du Var : « un gain de temps formidable ». |
+| **5. Prestataire informatique (relais)** | Ses clients lui parlent d'IA. Il gère les accès, mais ne se sent pas légitime pour former. | Celui qui garde son client et lui apporte la réponse. | « Un client vous parle d'IA ? On forme, vous gardez le parc. » | Tout ce qui ressemble à de l'infogérance concurrente. | Un MSP : les entreprises « attendront de leurs prestataires qu'ils les aident » (Guide du MSP, oct. 2026). La seule piste actuelle vient de là (cadrage v2). |
+
+Hors cible : ETI, chatbot de site, SEO, et le dirigeant qui veut seulement réduire son équipe.
+
+## 6. Ce qu'on promet
+
+On promet ce qu'on fait : on vient, on regarde, on écrit un document, on forme, on fabrique, on met à jour. On ne promet aucun résultat.
+
+| Niveau | Phrases |
+|---|---|
+| **Vert, partout** | « On vient chez vous voir ce que l'IA peut reprendre dans votre travail. » · « Vous savez quoi confier à l'IA, et dans quel ordre. » · « On vous dit quelles données peuvent sortir de chez vous. » · « L'outil vous appartient. Il marche sans nous. » · « On travaille sur vos propres dossiers. » · « Le prix est écrit avant qu'on vienne. » · « Par groupes de huit au plus. » |
+| **Orange, avec soin** | « Gagner du temps » s'ancre sur une tâche nommée : « vos comptes rendus de visite ». « Vos données restent chez vous » seulement quand l'outil le permet vraiment : sinon, « on choisit un hébergement en Europe ». « Votre comptable vous en a parlé » n'est vrai que si un partenariat existe. « Souverain » : dans une page sur les données, jamais en titre. |
+| **Rouge, jamais** | Tout gain chiffré (« 10 h par semaine », « -50 % »). « Finançable OPCO ou CPF ». « Nos clients ». « La seule agence du Vaucluse ». « Ne vous laissez pas dépasser ». « Remplacez votre secrétaire ». « Conforme RGPD » sans contrat ni audit. « Zéro erreur ». |
+
+**Les mots réglementés.** « Formation » : l'activité doit être déclarée, et « certifiée » ne s'écrit pas avant Qualiopi. « Audit » sert d'étiquette de prestation : ce n'est ni un audit légal ni un audit comptable, et on ne le place jamais près du mot « comptable ». « Conseil juridique » et tenue de comptes : jamais.
+
+## 7. Les moments d'ego
+
+1. **Il est cru.** On dit d'abord ce qu'il vit : « Le soir, il reste les devis. » « Vos équipes utilisent déjà ChatGPT, chacune à sa façon. » On ne le traite jamais de retardataire.
+2. **Il réussit.** Le premier rapport sort avec l'outil, il le relit et le signe. C'est ce moment que les cas, les démonstrations et les posts doivent montrer.
+3. **Il tient.** Son équipe s'en sert sans nous, avec des référents formés en interne. Le suivi lui dit quand une nouveauté touche son métier.
+
+## 8. Le ton et les mots
+
+On parle comme le voisin de bureau qui sait faire : franc, concret, sans vendre par la peur. Un métier et une tâche par paragraphe.
+
+| On dit | On ne dit pas | Pourquoi |
+|---|---|---|
+| l'IA, ChatGPT, Le Chat ou Vibe, Claude | LLM, IA générative, modèles de fondation | Ses mots à lui. Il nomme l'outil qu'il a essayé. |
+| vos devis, vos relances, vos rapports, vos comptes rendus | vos processus, vos workflows, vos cas d'usage | Il pense en tâches, pas en processus. |
+| ce que l'IA peut reprendre, confier à l'IA | automatiser votre entreprise, transformation IA | « Transformation » vend une refonte et fait peur. |
+| un outil qui suit vos règles de rédaction | skill, agent, prompt (sans explication) | « Skill » est notre mot. Il s'explique en clair la première fois. |
+| l'IA invente, elle se trompe avec aplomb | hallucination | C'est ce qu'il a vécu. |
+| ce qui peut sortir de chez vous, hébergé en Europe | souveraineté, RGPD-compliant, Cloud Act (en titre) | Il pense « mes dossiers », pas « souveraineté ». L'utilité fait entrer, la souveraineté fait choisir. |
+| vos salariés utilisent déjà ChatGPT sur leur compte perso | shadow IA | C'est le jargon des DSI. |
+| un avis franc, on vous dit ce qu'on en pense | conseil stratégique, vision | Leur légitimité est technique, ils ne viennent pas faire de la stratégie. |
+| Tom et Gabriel, on | notre équipe, nos consultants | Ils sont deux, et c'est assumé. |
+| un ou deux jours chez vous, un atelier de 3 h | accompagnement 360°, parcours, masterclass | Il veut savoir combien de temps et où. |
+| plus de clients, plus de qualité ou une autre organisation | gains de productivité, ROI | Il décide de ce que devient le temps gagné. |
+| cabinet comptable, votre comptable, rapports de sinistre | expert-comptable, cabinet d'expertise, expert | Le mot « expert » est interdit, et le test `contenu.test.js` refuse aussi « expert-comptable ». |
+| près d'Avignon, Vaucluse, Gard, Bouches-du-Rhône | PACA, Sud-Est, partout en France | Il cherche quelqu'un qui peut venir chez lui. |
+| la CMA, la Région : utiles pour commencer | « contrairement aux formations gratuites » | Il les connaît et les respecte. Les dénigrer nous rend suspects. |
+| ce que l'IA change pour votre équipe | « l'IA ne remplacera personne », « vos emplois vont disparaître » | Les deux sonnent faux. On nomme ce qui change. |
+| paperasse (famille A, au besoin) | charge administrative chronophage | C'est le mot d'un patron, l'autre sort d'une plaquette. |
+
+## 9. Ce que ça change
+
+| Où | Aujourd'hui | Proposition |
+|---|---|---|
+| **Articles du blog** | Aucun article publié (seul `_exemple.md`). | Chaque article part d'une tâche et d'un métier (« le compte rendu de visite en bureau d'études »), puis répond à une méfiance de la section 4. Premiers sujets : « ChatGPT au cabinet : ce qui peut sortir, ce qui doit rester », « Vos salariés utilisent déjà ChatGPT : par où commencer », « CMA, Région, Alcoria : qui fait quoi », « Pourquoi l'IA invente, et comment un outil cadré l'évite en partie ». Un chiffre seulement avec son lien et sa date. Pas de « 10 outils IA pour ». |
+| **Pages métiers** | Aucune. | Une page par métier du cœur de cible : courtage, bureau d'études, conseil, cabinet comptable. Puis le BTP et les domaines viticoles. Le titre donne la tâche (« Les rapports de visite, écrits selon vos règles »). Puis trois blocs : ce qu'on regarde chez vous, quelles données peuvent sortir, le prix. Jamais « IA pour courtiers » seul en titre, ni un gain chiffré, ni un client. |
+| **Pages formations** | Prix sur la landing, aucune page. | On dit d'abord pour qui, sur quels dossiers, combien de personnes (8 au plus), où et combien. Une ligne honnête sur la CMA et la Région. Pas de logo OPCO, pas de CPF. Le programme se rédige en tâches (« écrire une relance avec Le Chat »), jamais en notions. |
+| **Posts LinkedIn** | Aucun. | Une scène vécue en atelier ou en démonstration, puis ce qu'on en a tiré, puis une question au dirigeant. Exemples : « Un salarié colle un dossier client dans ChatGPT. Vous le savez ? », « Ce que l'IA fait mal dans un rapport type ». On parle aussi aux comptables et aux prestataires informatiques (« vos clients vous parlent d'IA »). Jamais de peur, de « 2027 sera », de client inventé. |
+| **Landing** | « On vient chez vous voir ce que l'IA peut reprendre dans votre travail » ; deux familles ; prix affichés. | À garder. Le bloc famille B gagne une ligne sur les données (« et ce qui peut sortir de chez vous »). La ligne pour les prestataires informatiques mentionne aussi les cabinets comptables. |
+
+**Ce qu'on garde :**
+- le « on vient chez vous » ;
+- les prix affichés ;
+- « l'outil vous appartient » ;
+- les groupes de 8 ;
+- la déduction de l'audit.
+
+**Ce qu'on retire :**
+- toute allusion à la souveraineté en titre ;
+- les mots « skill » et « agent » sans explication.
+
+**Ce qu'on améliore :**
+- la famille B passe devant la famille A partout ;
+- la confidentialité devient une réponse visible sur chaque page métier ;
+- la cible relais (comptables, prestataires) reçoit sa propre page.
+
+## 10. Sources et niveau de confiance
+
+**Confiance : moyenne sur les chiffres, faible sur les verbatims de dirigeants du Sud.** Les études publiques sont solides et récentes. Les citations à la première personne viennent surtout de forums tech (HFR), d'avis Trustpilot et de la presse : peu sont des dirigeants de TPE de la région. La méfiance « vous êtes deux » est une hypothèse du cadrage, sans source en ligne. Les vraies réponses viendront des premiers rendez-vous : demandez à chacun ce qui l'a fait chercher, ce qu'il a déjà essayé, et ce qui le retient.
+
+**Lu :**
+- France Num 2026, communiqué DGE du 28 sept. 2026 : https://www.entreprises.gouv.fr/espace-presse/barometre-france-num-2026-quatre-tpe-pme-sur-dix-utilisent-desormais-lintelligence
+- France Num 2026, détail par secteur, dépenses et interlocuteurs (ActuIA, 1er oct. 2026) : https://www.actuia.com/actualite/40-des-tpe-pme-utilisent-lia-mais-19seulement-la-paient/
+- INSEE Première n° 2120, l'IA dans les entreprises en 2025 : https://www.insee.fr/fr/statistiques/9025878
+- Crédoc CMV n° 358, mai 2026 : https://www.credoc.fr/download/pdf/4p/CMV358.pdf
+- Bpifrance Le Lab, 82e baromètre, 13 janv. 2026 (La Gazette France) : https://www.lagazettefrance.fr/article/les-tpe-pme-abordent-2026-avec-prudence
+- OpinionWay pour Alibaba.com, 501 dirigeants (LeBigData, 6 oct. 2026) : https://www.lebigdata.fr/ia-agentique-tpe-pme-opinionway
+- Odoxa pour Saegus, avril 2026 (CB News, 1er juin 2026) : https://www.cbnews.fr/node/101258
+- DGE, IA et artisanat, 7 oct. 2026 : https://www.entreprises.gouv.fr/decryptages-de-nos-experts/intelligence-artificielle-et-artisanat-usages-conditions-de-reussite-et
+- CAPEB, formation IA, 12 mai 2026 : https://www.capeb.fr/actualites/l-ia-votre-nouvel-apprenti-pour-gagner-du-temps-au-quotidien
+- CMA PACA, « S'initier à l'IA » : https://cmar-paca.fr/detail-offre/sinitier-a-lia-dans-un-contexte-professionnel/generate (la page affiche à la fois 273 € et « gratuit » : à confirmer)
+- Région Sud, « Mon assistant IA », mise à jour du 7 juil. 2026 : https://les-aides.fr/aide/dCIf3w/region-sud/mon-assistant-ia.html
+- CCI Gard, Riality IA Lab (Objectif Gard, 26 nov. 2025) : https://www.objectifsud.fr/economie/gard-la-cci-se-lance-dans-lia-au-service-du-territoire-155996.php
+- Atelier IA gratuit pour les TPE, Bagnols-sur-Cèze (Objectif Gard, mai 2026) : https://www.objectifsud.fr/economie/bagnolsceze-un-atelier-autour-de-lintelligence-artificielle-pour-les-tpe-163910.php
+- Réussir Vigne, cave coopérative du Var, 7 févr. 2026 : https://www.reussir.fr/cave-cooperative-de-vinification-dans-le-var-lia-me-procure-un-gain-de-temps-formidable
+- Groupe SVP, baromètre IA (L'Essentiel de l'Éco, 17 sept. 2026) : https://lessentieldeleco.fr/8452-experts-comptables-lia-avance-plus-vite-que-les-cabinets/
+- Staff & Go, 2 412 professionnels, juin 2026 (Breizh-Info, 14 juil. 2026, source secondaire à recouper) : https://www.breizh-info.com/2026/07/14/262198/cabinets-comptables-63-des-entreprises-utilisent-deja-lia-pour-les-challenger/
+- Techniques de l'Ingénieur, IESF, CINOV et ADESATT, 21 sept. 2026 : https://www.techniques-ingenieur.fr/actualite/articles/quand-les-ingenieurs-automatisent-leur-travail-sans-le-dire-161507/
+- Guide du MSP, 29 oct. 2026 : https://www.guide-du-msp.com/news/lia-entre-dans-les-pme-notre-metier-est-de-leur-permettre-den-garder-le-controle-cyrille-jeunehomme-aci-technology/
+- BDM, PME qui encadre ses usages de l'IA, 12 mai 2026 : https://www.blogdumoderateur.com/shadow-ia-rgpd-donnees-sensibles-temoignage-patron-pme-structure-usages-ia/
+- Forum HardWare.fr, fils sur l'IA générative (mai 2025, mars 2026) : https://forum.hardware.fr/hfr/ia/generative-chatgpt-copilot-sujet_3_323.htm et https://forum.hardware.fr/hfr/ia/generative-chatgpt-copilot-sujet_3_147.htm
+- Avis Trustpilot sur ChatGPT, nov. 2025 à janv. 2026 : https://fr-be.trustpilot.com/review/chatgpt.com?page=8
+- En interne : cadrage v2, stratégie d'octobre de Gabriel (chiffres revérifiés ici ; son « 32 % sans intention » ne se retrouve pas dans la source lue, qui dit 10 %), grille de prix, `site.config.json`.
+
+**Pas lu ou inaccessible :**
+- Reddit (r/france, r/vosfinances, r/artisans), bloqué depuis cet environnement ;
+- les avis Google de formations IA ;
+- les commentaires LinkedIn ;
+- La Provence et Vaucluse Matin (aucun article pertinent trouvé, paywall) ;
+- France 3 Vaucluse sur l'IA dans les vignobles (accès refusé) ;
+- une enquête propre aux courtiers français de proximité (aucune trouvée).
+
+À combler en priorité, par cinq entretiens de dirigeants du cœur de cible avant d'écrire les pages métiers.

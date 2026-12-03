@@ -1,16 +1,32 @@
 # Skills du projet
 
-| Skill | Rôle | Origine (licence MIT, fichier LICENSE dans chaque dossier) |
-|---|---|---|
-| `blog-alcoria` | Écrire un article au format du site | Alcoria. Références reprises de AgriciDaniel/claude-blog |
-| `ai-seo` | Être cité par ChatGPT, Perplexity, Google AI | coreyhaines31/marketingskills |
-| `schema` | Données structurées | coreyhaines31/marketingskills |
-| `seo-audit` | Audit SEO technique et on-page | coreyhaines31/marketingskills |
-| `seo-local` | SEO local (fiche Google, Bing Places, cohérence NAP) | AgriciDaniel/claude-seo |
-| `seo-schema` | Données structurées, vue claude-seo | AgriciDaniel/claude-seo |
-| `seo-geo` | AEO/GEO, position prudente sur llms.txt | AgriciDaniel/claude-seo |
-| `unslop-seo` | Relecture anti-style IA (à appliquer en français) | Illyism/seo-skills |
-| `audit-website-aeo` | Score AEO reproductible d'un site en ligne | onvoyage-ai/gtm-engineer-skills |
+En cas de conflit, les règles du projet (`CLAUDE.md`, `.claude/rules/`) gagnent sur un skill tiers. Un skill tiers garde sa LICENSE à côté et se met à jour depuis l'amont.
 
-Copiés le 2 décembre 2026. Les skills claude-seo font parfois appel à des scripts Python du plugin d'origine, absents ici : ignorer ces étapes ou installer le plugin complet.
-Recherche complète : `recherche-skills.md` dans le dossier projet `site-alcoria-final/seo/`.
+## Alcoria
+| Skill | Rôle |
+|---|---|
+| `blog-alcoria` | Article du blog (depuis un post X de Tom, un post LinkedIn de Gabriel ou une idée) et sa version LinkedIn |
+| `pages-metiers` | Pages « L'IA pour [métier] » (SEO programmatique) |
+| `suivi-seo` | Relevé AEO mensuel, pas SEO de la semaine |
+
+## Méthode de Tom (github.com/Seeyko/skills, MIT)
+| Skill / agent | Rôle |
+|---|---|
+| `write-copy` | Tout texte visible : règle des 75 %, échelle de suppression, promesses permises |
+| `seo-content` | Article qui se classe et se fait citer, comparatifs, un pas par jour |
+| `audience-study`, agent `audience-researcher` | Étude d'audience (résultat : `docs/audience.md`) |
+| agents `copy-cutter`, `story-reviewer` | Relecture d'un texte par deux regards neufs en parallèle |
+
+## Tiers (MIT)
+| Skill | Rôle | Origine |
+|---|---|---|
+| `humanizer` | Retirer les signes d'un texte écrit par une IA | blader/humanizer |
+| `avoid-ai-writing` | Audit et réécriture anti-IA (contexte blog, linkedin) | conorbronsdon/avoid-ai-writing |
+| `copywriting`, `copy-editing` | Écrire et relire une page | coreyhaines31/marketingskills |
+| `content-strategy`, `site-architecture`, `programmatic-seo` | Plan de contenu, arborescence, pages générées | coreyhaines31/marketingskills |
+| `ai-seo`, `schema`, `seo-audit` | Citations par les IA, données structurées, audit | coreyhaines31/marketingskills |
+| `seo-local`, `seo-schema`, `seo-geo` | SEO local, données structurées, AEO | AgriciDaniel/claude-seo |
+| `unslop-seo` | Relecture anti-style IA (à appliquer en français) | Illyism/seo-skills |
+| `audit-website-aeo` | Score AEO d'un site en ligne | onvoyage-ai/gtm-engineer-skills |
+
+Copiés les 2 et 3 décembre 2026. Les skills claude-seo appellent parfois des scripts Python du plugin d'origine, absents ici : ignorer ces étapes. `write-copy` est écrit en tutoiement : sur ce site, on vouvoie (`.claude/rules/copy.md`).
