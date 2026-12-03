@@ -90,44 +90,44 @@ date: 2026-12-03
 brouillon: true
 ---
 
-Dans une entreprise du bâtiment, l'IA peut écrire le premier jet de la paperasse du soir. Elle tire le devis de la note de visite et prépare la situation de travaux de fin de mois. Elle rédige aussi la relance d'une facture en retard. Vous vérifiez les quantités et les prix avant que rien ne parte.
+Dans une entreprise du bâtiment, l'IA peut écrire le premier jet de la paperasse du soir. Elle tire le devis de la note de visite et prépare la situation de travaux de fin de mois. Elle rédige aussi la relance d'une facture en retard. Vous vérifiez les quantités et les prix avant que quoi que ce soit parte.
 
 ## Ce que l'IA peut reprendre chez une entreprise du bâtiment
 
-Le soir, il reste les devis. Chez les artisans du BTP et du paysage interrogés par la CAPEB, 77 % disent que le travail empiète sur leur vie privée. Et 48 % travaillent régulièrement le week-end ([baromètre Artisanté, CAPEB, 26 mai 2026](https://www.capeb.fr/actualites/barometre-artisante-2025-la-capeb-alerte)). L'administratif figure parmi les causes de stress citées.
+Le soir, il reste les devis. Chez les artisans du BTP et du paysage interrogés par la CAPEB, 77 % disent que le travail empiète sur leur vie privée, et 48 % travaillent régulièrement le week-end ([baromètre Artisanté, CAPEB, 26 mai 2026](https://www.capeb.fr/actualites/barometre-artisante-2025-la-capeb-alerte)). L'administratif figure parmi les causes de stress citées.
 
-Le devis d'abord. En sortant de chez le client, vous dictez vos relevés : « cuisine, dépose carrelage sol, quatorze mètres carrés, ragréage, pose grès fourni ». L'outil retrouve chaque ligne dans votre bibliothèque d'ouvrages et applique vos prix. Ce qu'il ne trouve pas, il le signale. Les mentions de l'arrêté du 24 janvier 2017, rappelées sur [service-public.fr](https://entreprendre.service-public.gouv.fr/vosdroits/F31144?profil=societe), vont dans le modèle une fois pour toutes.
+En sortant de chez le client, vous dictez vos relevés : « cuisine, dépose carrelage sol, quatorze mètres carrés, ragréage, pose grès fourni ». L'outil en tire les lignes du devis avec vos ouvrages et vos prix. Les mentions de l'arrêté du 24 janvier 2017, rappelées sur [service-public.fr](https://entreprendre.service-public.gouv.fr/vosdroits/F31144?profil=societe), vont dans le modèle une fois pour toutes.
 
 Sur un chantier de plusieurs mois, chaque fin de mois demande l'avancement lot par lot. L'IA reprend vos comptes rendus de la période et pré-remplit le tableau de la situation. Vous corrigez le pourcentage du gros œuvre que vous avez vu sur place.
 
-Pour les impayés, un agent lit les échéances dans votre logiciel et prépare une relance par client en retard, au ton de l'entreprise. Il vous la soumet. Le client avec qui un litige est en cours, vous l'appelez vous-même.
+Pour les impayés, l'outil lit les échéances dans votre logiciel et prépare une relance par client en retard, au ton de l'entreprise. Il vous la soumet avant l'envoi. Le client avec qui vous êtes en litige, vous l'appelez vous-même.
 
-Le vendredi, l'outil propose le planning de la semaine suivante. Il part des chantiers ouverts et des absences. Le compte rendu de chantier part des photos et des notes vocales. Il liste les réserves à lever avant la réception.
+Le compte rendu de chantier, lui, part des photos et des notes vocales, et liste les réserves à lever avant la réception.
 
 ## Ce qui ne doit pas sortir du chantier
 
-Les données des particuliers restent chez vous : adresse, téléphone, code du portail, dates d'absence. Vos prix et vos marges aussi. Un compte gratuit de ChatGPT peut garder ce que vous y tapez. Il faut un abonnement professionnel qui l'interdit par contrat, avec des serveurs en Europe.
+Les données des particuliers restent chez vous : adresse, téléphone, code du portail, dates d'absence. Vos prix et vos marges aussi. Un compte gratuit de ChatGPT peut garder ce que vous y tapez. Prenez un abonnement professionnel qui l'interdit par contrat, avec des serveurs en Europe.
 
-Côté factures, le calendrier est fixé. Depuis le 1er septembre 2026, toute entreprise doit pouvoir recevoir ses factures par une plateforme agréée. Les TPE et PME émettront au plus tard le 1er septembre 2027 ([impots.gouv.fr](https://www.impots.gouv.fr/foire-aux-questions-je-decouvre-la-facturation-electronique)). L'outil d'IA prépare le texte ; la facture, elle, part de votre logiciel.
+Pour les factures, le calendrier est fixé. Depuis le 1er septembre 2026, toute entreprise doit pouvoir recevoir ses factures par une plateforme agréée, et les TPE et PME émettront au plus tard le 1er septembre 2027 ([impots.gouv.fr](https://www.impots.gouv.fr/foire-aux-questions-je-decouvre-la-facturation-electronique)). L'IA prépare le texte, mais la facture part de votre logiciel.
 
 ## Ce qu'elle fait mal
 
-Elle ne voit pas le chantier. Si la note oublie qu'il faut un échafaudage côté rue, le devis l'oubliera aussi. Demandez-lui un métré depuis une photo et elle se trompe. Un mur de biais ou une trémie suffisent. Elle ne connaît ni les délais réels d'un fournisseur ni l'humeur d'un maître d'ouvrage. Le planning qu'elle propose reste une proposition.
+Elle ne voit pas le chantier. Si la note oublie qu'il faut un échafaudage côté rue, le devis l'oubliera aussi. Un métré tiré d'une photo sera faux dès qu'il y a un mur de biais ou une trémie. Elle ne connaît ni les délais réels d'un fournisseur ni l'humeur d'un maître d'ouvrage.
 
 ## Par où commencer
 
-Commencez par le document qui vous prend le plus de soirées, souvent le devis. Notre formation sur [les devis, les factures et les mails](/formations/ia-devis-factures-mails/) se fait sur vos propres devis. Pour les impayés, voyez [l'exemple d'agent de relance](/exemples/relance-factures-impayees/) ; pour les devis, [celui qui part d'une note vocale](/exemples/devis-note-vocale-chantier/). L'audit, un ou deux jours chez vous, dit quoi confier à l'IA et dans quel ordre.
+Commencez par le document qui vous prend le plus de soirées, souvent le devis. La formation sur [les devis, les factures et les mails](/formations/ia-devis-factures-mails/) se fait sur vos propres devis. Pour les impayés, voyez ensuite [l'outil de relance](/exemples/relance-factures-impayees/) ; pour les devis, [celui qui part d'une note vocale](/exemples/devis-note-vocale-chantier/). L'audit, un ou deux jours chez vous, dit quoi confier à l'IA et dans quel ordre.
 
 ## Questions fréquentes
 
 ### L'IA peut-elle faire mes devis à ma place ?
-Elle prépare le texte et les lignes depuis votre note. Les quantités, les prix et la signature restent à vous, et chaque devis se relit avant de partir.
+Elle prépare le texte et les lignes depuis votre note. Les quantités, les prix et la signature restent à vous.
 
 ### Ça remplace mon logiciel de devis et de facturation ?
 Non. Le logiciel garde la numérotation, la TVA et l'envoi. L'IA lui prépare le contenu, par import quand il le permet.
 
 ### Peut-on mettre l'adresse d'un client dans ChatGPT ?
-Pas dans un compte gratuit ou personnel. Utilisez un service sous contrat professionnel, ou retirez le nom et l'adresse avant de coller la note.
+Retirez d'abord le nom et l'adresse de la note, ou passez par un service sous contrat professionnel.
 
 ### Et pour la facture électronique ?
-C'est votre logiciel de facturation et votre plateforme agréée qui s'en chargent. L'IA n'émet pas de facture.
+Votre logiciel de facturation et votre plateforme agréée s'en chargent. L'IA n'émet aucune facture.

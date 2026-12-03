@@ -16,19 +16,19 @@ offre: formation-intra
 brouillon: true
 ---
 
-En une journée, vous apprenez à écrire un skill : un fichier d'instructions que l'IA charge quand une tâche le demande, pour produire un document au format de l'entreprise à chaque fois. Vous repartez avec un skill écrit sur vos exemples, testé sur un vrai dossier et installé pour l'équipe.
+En une journée, vous apprenez à écrire un skill, un fichier d'instructions que l'IA charge quand une tâche le demande. Il lui fait produire un document au format de l'entreprise, à chaque fois. Vous repartez avec un skill écrit sur vos exemples, testé sur un vrai dossier et installé pour l'équipe.
 
 ## Programme
 
-**Matin : comprendre et décortiquer.**
-- Ce qu'est un skill : un dossier avec un fichier SKILL.md en Markdown, et parfois des scripts ou des modèles. Le format est un standard ouvert, repris par Claude, ChatGPT et Vibe.
-- On décortique vos trois exemples : le plan, les formules qui reviennent, les règles implicites que personne n'a jamais écrites.
-- On écrit la première version du skill.
+**Matin : décortiquer vos exemples.**
+- Un skill est un dossier qui contient un fichier SKILL.md en Markdown, parfois avec des scripts ou des modèles. Claude, ChatGPT et Vibe lisent ce format.
+- On décortique vos trois exemples : le plan, les formules qui reviennent, les règles que personne n'a jamais écrites.
+- On écrit la première version.
 
-**Après-midi : tester, corriger, installer.**
-- Test sur un dossier réel. On compare au document fait à la main et on corrige les instructions.
-- Ajouter des contrôles : les champs obligatoires, les chiffres à vérifier, les mentions à ne jamais oublier.
-- Installer le skill pour l'équipe et décider qui le fait évoluer quand vos modèles changent.
+**Après-midi : tester et installer.**
+- Test sur un dossier réel, comparé au document fait à la main. On corrige les instructions.
+- On ajoute les contrôles, comme les champs obligatoires, les chiffres à vérifier ou les mentions à ne jamais oublier.
+- On installe le skill pour l'équipe et on décide qui le fait évoluer quand vos modèles changent.
 
 ## Ce que vous repartez avec
 
@@ -39,16 +39,16 @@ En une journée, vous apprenez à écrire un skill : un fichier d'instructions q
 ## Questions fréquentes
 
 ### Combien coûte la journée ?
-Le prix est celui d'une journée pour le groupe. Il est indiqué sur la page des tarifs.
+Un prix de groupe, dans [nos tarifs](/#prix).
 
 ### Est-ce finançable par l'OPCO ?
-Non. Alcoria n'est pas certifiée Qualiopi, et un OPCO ne peut financer que des formations données par un organisme certifié. La formation n'est pas éligible au CPF.
+Non. Alcoria n'est pas certifiée Qualiopi, et l'OPCO comme le CPF l'exigent.
 
 ### Faut-il savoir coder ?
-Non. Un skill s'écrit en texte, en Markdown. Les scripts sont facultatifs, et on les montre seulement si le groupe le souhaite.
+Non. Un skill s'écrit en texte. Les scripts sont facultatifs, montrés seulement si le groupe le demande.
 
 ### Le skill fonctionnera-t-il si on change d'outil ?
-Claude, ChatGPT et Vibe lisent le même format de skill. Il faut parfois l'ajuster, mais on ne repart pas de zéro.
+En grande partie. Claude, ChatGPT et Vibe lisent le même format, avec parfois quelques ajustements.
 
 ### Vous pouvez aussi l'écrire pour nous ?
-Oui. Si vous préférez que le premier skill soit construit par nous, c'est l'offre « skill pilote ». La formation sert à ceux qui veulent les écrire eux-mêmes.
+Oui, c'est l'offre « skill pilote », illustrée par [l'exemple des rapports au même format](/exemples/skill-rapports-meme-format/). La formation sert à ceux qui veulent les écrire eux-mêmes.

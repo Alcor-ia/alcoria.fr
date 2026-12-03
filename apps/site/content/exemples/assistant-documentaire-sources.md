@@ -8,42 +8,42 @@ offre: assistant-documentaire
 brouillon: true
 ---
 
-Exemple de ce que nous pouvons construire. Ce n'est pas le compte rendu d'un projet livré.
+Un exemple de ce qu'on peut fabriquer chez vous. Cet outil n'a pas encore été livré à une entreprise.
 
-La réponse existe quelque part dans le cabinet : un ancien rapport, une note interne, une clause d'un contrat type, une jurisprudence rangée par un associé parti depuis. Personne ne sait plus où. On demande au plus ancien, qui interrompt son travail, ou on refait la recherche de zéro.
+La réponse existe quelque part au cabinet : un ancien rapport, une note interne, une clause d'un contrat type. Personne ne sait plus où. On demande au plus ancien, qui s'interrompt, ou on refait la recherche.
 
 ## Ce que fait l'outil
 
-1. On indexe vos dossiers : rapports, notes, contrats types, documentation technique, selon ce que vous décidez d'y mettre.
-2. Un collaborateur pose sa question en français, comme il la poserait à un collègue.
-3. L'assistant cherche dans vos documents, et seulement dans vos documents.
-4. Il répond en citant chaque source : le document, la page ou le passage. Un clic ouvre la pièce.
+1. On branche l'assistant sur les dossiers que vous choisissez : rapports, notes, contrats types, documentation technique.
+2. Un collaborateur pose sa question en français, comme à un collègue.
+3. L'assistant cherche dans vos documents, et seulement là.
+4. Il répond en citant chaque source, le document et le passage. Un clic ouvre la pièce.
 5. S'il ne trouve rien, il le dit au lieu d'inventer.
 
-Les droits suivent ceux de vos dossiers : un collaborateur ne voit pas dans les réponses un document qu'il n'a pas le droit d'ouvrir.
+Les droits suivent ceux de vos dossiers : personne ne voit dans une réponse un document qu'il n'a pas le droit d'ouvrir.
 
 ## Où il tourne et où vont les données
 
-L'assistant est déployé chez vous, sur votre serveur, ou sur un cloud européen à votre nom. Le modèle qui rédige les réponses est choisi selon ce que vos données ont le droit de faire : un modèle hébergé avec l'assistant si rien ne doit sortir, ou un modèle en ligne sous contrat professionnel si c'est permis. On écrit ce choix noir sur blanc avant de commencer.
+L'assistant est installé chez vous, sur votre serveur, ou sur un cloud européen à votre nom. Le modèle qui rédige les réponses dépend de ce que vos données ont le droit de faire : hébergé avec l'assistant si rien ne doit sortir, en ligne sous contrat professionnel si c'est permis. Ce choix s'écrit noir sur blanc avant de commencer.
 
 ## Ce qu'il ne fait pas
 
-Il ne connaît que les documents qu'on lui a donnés. Il ne remplace pas l'avis de la personne qui connaît le dossier : il lui fait gagner la recherche. Il ne modifie pas vos documents. Il peut se tromper en résumant une pièce, d'où la citation systématique, pour que chacun puisse vérifier.
+Il ne connaît que les documents qu'on lui a donnés, et ne les modifie pas. Il épargne la recherche à la personne qui connaît le dossier, sans remplacer son avis. Il peut se tromper en résumant une pièce, et la citation est là pour que chacun vérifie.
 
 ## Comment on le construit avec vous
 
-On commence par choisir les dossiers à indexer et ceux à laisser dehors. On construit une première version sur une partie de la base, et on la teste avec deux ou trois collaborateurs sur des questions tirées de leur travail. On ajuste, puis on ouvre à toute l'équipe et on forme chacun à vérifier les sources citées.
+On choisit d'abord les dossiers à brancher et ceux à laisser dehors. Une première version tourne sur une partie de la base, testée par deux ou trois collaborateurs sur des questions de leur travail. Après les ajustements, on ouvre à toute l'équipe et on apprend à chacun à vérifier les sources citées.
 
 ## Questions fréquentes
 
 ### Combien coûte un assistant documentaire ?
-Il y a une mise en place puis un abonnement. Les montants de départ sont sur la page des tarifs, le chiffre exact dépend de la taille de votre base.
+Une mise en place, puis un abonnement. Les montants de départ sont dans [nos tarifs](/#prix) ; le chiffre exact dépend de la taille de votre base.
 
 ### Nos documents servent-ils à entraîner un modèle ?
-Non. L'assistant cherche dans vos documents au moment de la question. Si le modèle tourne chez vous, rien ne sort. S'il est en ligne, on choisit une offre professionnelle dont le contrat exclut l'entraînement sur vos données.
+Non. L'assistant cherche dans vos documents au moment de la question. Avec un modèle chez vous, rien ne sort. En ligne, on prend une offre dont le contrat exclut l'entraînement.
 
 ### Faut-il ranger nos dossiers avant ?
-Pas forcément. Un rangement correct aide, mais l'assistant retrouve aussi une information mal classée. On vous dit pendant la mise en place ce qui gagnerait à être mieux rangé.
+Pas forcément. Un rangement correct aide, mais l'assistant retrouve aussi une information mal classée.
 
 ### Peut-on l'essayer avant de s'engager ?
-On peut commencer par un skill ou un audit pour vérifier que l'assistant répond à un vrai besoin chez vous.
+On peut commencer par un skill ou par un [audit](/#audit), pour vérifier que l'assistant répond à un vrai besoin chez vous.

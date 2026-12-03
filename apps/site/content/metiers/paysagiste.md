@@ -75,39 +75,39 @@ date: 2026-12-03
 brouillon: true
 ---
 
-Chez un paysagiste, l'IA peut reprendre le devis d'aménagement tiré de la visite et la préparation des contrats d'entretien de l'année. Elle aide aussi à recaler le planning quand la pluie ou la chaleur bouscule la semaine. Le choix des plantes, le projet et les prix restent les vôtres.
+Chez un paysagiste, l'IA peut reprendre le devis d'aménagement tiré de la visite et préparer les contrats d'entretien de l'année. Elle aide aussi à recaler le planning quand la pluie ou la chaleur bouscule la semaine. Le choix des plantes, le projet et les prix restent les vôtres.
 
 ## Ce que l'IA peut reprendre chez un paysagiste
 
-Le métier a deux rythmes : la création, qui se chiffre au projet, et l'entretien, qui se planifie à l'année. Au premier semestre 2026, l'entretien a progressé de 4 % et les particuliers sont restés la clientèle la plus active, selon l'Unep ([Batiweb, 11 septembre 2026](https://www.batiweb.com/actualites/vie-des-societes/entreprises-paysage-activite-1er-semestre-2026-49278)). Plus de jardins suivis, c'est plus de contrats, de passages et de reports à gérer.
+La création se chiffre au projet, l'entretien se planifie à l'année. Au premier semestre 2026, l'entretien a progressé de 4 % et les particuliers sont restés la clientèle la plus active, selon l'Unep ([Batiweb, 11 septembre 2026](https://www.batiweb.com/actualites/vie-des-societes/entreprises-paysage-activite-1er-semestre-2026-49278)). Plus de jardins suivis, c'est plus de passages et de reports à caler.
 
-Pour un aménagement, vous faites le tour du terrain, vous prenez les cotes et vous notez les plantes. L'outil transforme cette note en devis : terrassement, apport de terre, bordures, liste des végétaux avec les tailles de pot. Il ajoute un texte qui décrit le jardin fini en mots simples.
+Pour un aménagement, vous faites le tour du terrain, vous prenez les cotes et vous notez les plantes. L'outil en tire le devis, du terrassement à la liste des végétaux avec leur taille de pot. Il ajoute quelques lignes qui décrivent au client le jardin fini.
 
-En hiver, il faut refaire les contrats d'entretien. L'IA reprend le contrat de l'an dernier et prépare le calendrier des passages. Tontes d'avril à octobre, taille des haies, feuilles en novembre. Vous changez le nombre de passages et le prix.
+En hiver, l'IA reprend les contrats d'entretien de l'an dernier et prépare le calendrier des passages : tontes d'avril à octobre, taille des haies, feuilles en novembre. Vous changez le nombre de passages et le prix.
 
-Le planning se casse dès que le temps change. L'Unep cite les canicules et les incendies comme la première préoccupation des dirigeants du secteur, devant la conjoncture ([Batiweb, 11 septembre 2026](https://www.batiweb.com/actualites/vie-des-societes/entreprises-paysage-activite-1er-semestre-2026-49278)). Après trois jours de pluie, l'assistant propose un planning recalé et prépare les messages aux clients dont le passage glisse.
+Le planning casse dès que le temps change. L'Unep cite les canicules et les incendies comme la première préoccupation des dirigeants du secteur ([Batiweb, 11 septembre 2026](https://www.batiweb.com/actualites/vie-des-societes/entreprises-paysage-activite-1er-semestre-2026-49278)). Après trois jours de pluie, l'outil propose un planning recalé et prépare les messages aux clients dont le passage glisse.
 
 Après une création, le client reçoit une fiche de conseils propre à son jardin : arrosage du gazon semé, paillage, première taille. L'IA la rédige à partir de la liste des plantes posées.
 
 ## Ce qui ne doit pas sortir de l'entreprise
 
-Les particuliers paient souvent leur entretien de jardin avec un crédit d'impôt. Il vaut 50 % des dépenses, retenues jusqu'à 5 000 € par an pour les petits travaux de jardinage ([service-public.fr, avril 2026](https://www.service-public.gouv.fr/particuliers/vosdroits/F12)). Si votre entreprise est déclarée en services à la personne, vous remettez à chaque client une attestation annuelle avant le 31 mars ([modèle sur service-public.fr](https://entreprendre.service-public.gouv.fr/vosdroits/R32522?profil=societe)). Ces montants, liés au nom et à l'adresse, sont des données personnelles et fiscales. Les clés et les codes de portail confiés aux équipes aussi. Ils restent dans votre logiciel de facturation, jamais dans un compte gratuit.
+Beaucoup de particuliers paient l'entretien de leur jardin avec un crédit d'impôt de 50 % des dépenses, retenues jusqu'à 5 000 € par an pour les petits travaux de jardinage ([service-public.fr, avril 2026](https://www.service-public.gouv.fr/particuliers/vosdroits/F12)). Une entreprise déclarée en services à la personne remet à chaque client une attestation annuelle avant le 31 mars ([modèle sur service-public.fr](https://entreprendre.service-public.gouv.fr/vosdroits/R32522?profil=societe)). Ces montants, liés au nom et à l'adresse, sont des données personnelles et fiscales, comme les clés et les codes de portail confiés aux équipes. Ils restent dans votre logiciel de facturation, jamais dans un compte gratuit.
 
 ## Ce qu'elle fait mal
 
-Elle connaît les plantes en général, pas votre terrain. Elle propose sans sourciller un érable du Japon en plein soleil sur un sol calcaire du Vaucluse. Elle ne sait pas si une restriction d'arrosage est en cours dans la commune. Sur les règles fiscales, elle mélange les années et les plafonds : on vérifie sur service-public.fr.
+Elle connaît les plantes en général, pas votre terrain. Elle propose sans sourciller un érable du Japon en plein soleil sur un sol calcaire du Vaucluse. Elle ignore si la commune a restreint l'arrosage. Sur les règles fiscales, elle mélange les années et les plafonds, alors vérifiez sur service-public.fr.
 
 ## Par où commencer
 
-Commencez par les contrats d'entretien, parce qu'ils reviennent chaque hiver et se ressemblent d'un jardin à l'autre. La [formation sur les devis, les factures et les mails](/formations/ia-devis-factures-mails/) se fait sur vos propres contrats et devis. [L'exemple du devis dicté sur place](/exemples/devis-note-vocale-chantier/) montre l'outil qu'on peut fabriquer pour les créations. L'audit dit le reste, dans l'ordre.
+Commencez par les contrats d'entretien, qui reviennent chaque hiver et se ressemblent d'un jardin à l'autre. La [formation sur les devis, les factures et les mails](/formations/ia-devis-factures-mails/) se fait sur vos propres devis et mails clients. Pour les créations, [l'exemple du devis dicté sur place](/exemples/devis-note-vocale-chantier/) montre l'outil qu'on peut fabriquer ensuite.
 
 ## Questions fréquentes
 
 ### L'IA peut-elle choisir les plantes d'un massif ?
-Elle peut proposer des idées. Elle ne voit ni le sol, ni l'exposition, ni le vent : le choix reste au paysagiste.
+Elle peut proposer des idées. Elle ne voit ni le sol, ni l'exposition, ni le vent, et le choix reste au paysagiste.
 
 ### Peut-elle faire mes attestations fiscales ?
-Elle peut contrôler les montants et préparer les documents à partir de vos factures. Vous vérifiez chaque somme avant l'envoi.
+Elle peut contrôler les montants et préparer les documents depuis vos factures. Vous vérifiez chaque somme avant l'envoi.
 
 ### Mon planning dépend de la météo : l'IA peut-elle suivre ?
-Elle peut recaler le planning et préparer les messages aux clients quand vous lui dites ce qui a sauté. La décision de sortir ou non reste la vôtre.
+Dites-lui ce qui a sauté, elle recale le planning et prépare les messages aux clients. Sortir ou non reste votre décision.

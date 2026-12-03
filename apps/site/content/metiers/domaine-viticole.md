@@ -87,35 +87,35 @@ Au bureau d'un domaine viticole, l'IA peut reprendre la fiche technique de chaqu
 
 Dans beaucoup de domaines, le bureau, c'est le vigneron le soir, ou une personne à mi-temps. L'agriculture est le secteur qui utilise le moins l'IA : 18 % des entreprises, selon le baromètre France Num 2026 ([ActuIA, 1er octobre 2026](https://www.actuia.com/actualite/40-des-tpe-pme-utilisent-lia-mais-19seulement-la-paient/)).
 
-La fiche technique d'abord. Chaque millésime demande de refaire les fiches : assemblage, vinification, élevage, notes de dégustation, accords. Vous dictez vos notes au chai. L'outil rédige la fiche au format du domaine, puis la traduit pour l'importateur allemand ou le caviste de Londres. Le degré et les cépages se vérifient sur vos analyses, pas sur la fiche de l'an dernier.
+Chaque millésime oblige à refaire les fiches techniques, de l'assemblage aux accords. Vous dictez vos notes au chai, et l'outil rédige la fiche au format du domaine, puis la traduit pour l'importateur allemand ou le caviste de Londres. Le degré et les cépages se vérifient sur vos analyses, pas sur la fiche de l'an dernier.
 
-L'export ensuite. Après un salon, il reste des cartes de visite et des notes griffonnées. L'assistant écrit un mail par contact, dans sa langue, qui rappelle les vins goûtés sur le stand. Vous ajoutez le tarif et les conditions que vous voulez proposer.
+Après un salon, il reste des cartes de visite et des notes griffonnées. L'outil écrit à chaque contact un mail dans sa langue, qui rappelle les vins goûtés sur le stand. Vous ajoutez le tarif et les conditions.
 
-Les commandes arrivent par mail, SMS ou téléphone. L'IA les lit et les met en forme pour le logiciel ou le bon de préparation. Elle signale le doute : « six cartons de rouge » quand vous avez deux rouges en vente.
+Les commandes arrivent par mail, SMS ou téléphone. L'IA les met en forme pour le logiciel ou le bon de préparation, et signale le doute : « six cartons de rouge » quand vous avez deux rouges en vente.
 
-Reste l'étiquette électronique. Depuis le 8 décembre 2023, la liste des ingrédients et la déclaration nutritionnelle doivent accompagner le vin, et peuvent passer par un QR code ([Commission européenne](https://agriculture.ec.europa.eu/media/news/new-rules-wine-labelling-enter-application-2023-12-07_en)). L'IA prépare le texte de chaque page à partir des intrants que vous lui donnez. La conformité se vérifie avec votre œnologue ou votre interprofession.
+Depuis le 8 décembre 2023, la liste des ingrédients et la déclaration nutritionnelle doivent accompagner le vin, et peuvent passer par un QR code ([Commission européenne](https://agriculture.ec.europa.eu/media/news/new-rules-wine-labelling-enter-application-2023-12-07_en)). L'IA prépare le texte de chaque page à partir des intrants que vous lui donnez. La conformité se vérifie avec votre œnologue ou votre interprofession.
 
-Une responsable de cave coopérative du Var utilise l'IA pour ses mails, courriers et procédures. Elle dit vérifier tout ce qu'elle lui fait écrire ([Réussir Vigne, 7 février 2026](https://www.reussir.fr/cave-cooperative-de-vinification-dans-le-var-lia-me-procure-un-gain-de-temps-formidable)).
+Une responsable de cave coopérative du Var utilise l'IA pour ses mails, courriers et procédures, et dit vérifier tout ce qu'elle lui fait écrire ([Réussir Vigne, 7 février 2026](https://www.reussir.fr/cave-cooperative-de-vinification-dans-le-var-lia-me-procure-un-gain-de-temps-formidable)).
 
 ## Ce qui ne doit pas sortir du domaine
 
-Les stocks, les volumes vendus par catégorie et les prix accordés à chaque importateur racontent l'économie du domaine. Avant la DRM, un agent peut rassembler les sorties du mois depuis vos factures et vos bons d'enlèvement. La déclaration, elle, se saisit sur le site des douanes ([obligations du récoltant, douane.gouv.fr](https://www.douane.gouv.fr/professionnels/viticulture/vous-produisez-du-vin-partir-de-la-recolte-de-votre-exploitation)). Ces chiffres restent dans votre logiciel de cave ou passent par un outil sous contrat, hébergé en Europe.
+Les stocks, les volumes vendus par catégorie et les prix accordés à chaque importateur racontent l'économie du domaine. Avant la DRM, l'outil peut rassembler les sorties du mois depuis vos factures et vos bons d'enlèvement, mais la déclaration se saisit sur le site des douanes ([obligations du récoltant, douane.gouv.fr](https://www.douane.gouv.fr/professionnels/viticulture/vous-produisez-du-vin-partir-de-la-recolte-de-votre-exploitation)). Ces chiffres restent dans votre logiciel de cave, ou passent par un outil sous contrat hébergé en Europe.
 
 ## Ce qu'elle fait mal
 
-Elle écrit des notes de dégustation qui se ressemblent toutes : « fruits rouges, belle longueur ». Un acheteur le voit. Gardez vos mots à vous. Elle traduit bien la phrase et mal le vocabulaire du vin : une « vendange en vert » ou une appellation peuvent ressortir faux. Elle confond les règles d'étiquetage d'un pays à l'autre. Un vin pour les États-Unis ne suit pas les règles européennes.
+Ses notes de dégustation se ressemblent toutes, « fruits rouges, belle longueur », et un acheteur le voit. Gardez vos mots. Elle traduit bien la phrase et mal le vocabulaire du vin : une « vendange en vert » ou une appellation peuvent ressortir faux. Elle confond aussi les règles d'étiquetage d'un pays à l'autre, alors qu'un vin pour les États-Unis ne suit pas les règles européennes.
 
 ## Par où commencer
 
-Commencez par les fiches techniques avant les prochains salons, puis les mails de suivi. La [formation d'initiation pour toute l'équipe](/formations/initiation-ia-equipe/) se fait sur vos fiches et vos mails, bureau et chai ensemble. Pour la boîte qui déborde pendant les vendanges, voyez [le tri des mails entrants](/exemples/tri-mails-entrants/). Si vous préférez un outil d'une société française, il existe une [formation sur Vibe de Mistral](/formations/vibe-mistral-entreprise/).
+Commencez par les fiches techniques avant les prochains salons, puis les mails de suivi. La [formation d'initiation pour toute l'équipe](/formations/initiation-ia-equipe/) se fait sur vos fiches et vos mails, bureau et chai ensemble. Pour la boîte qui déborde pendant les vendanges, voyez ensuite [le tri des mails entrants](/exemples/tri-mails-entrants/). Si vous préférez l'outil d'une société française, il existe une [formation sur Vibe de Mistral](/formations/vibe-mistral-entreprise/).
 
 ## Questions fréquentes
 
 ### L'IA peut-elle faire ma DRM ?
-Non. Elle peut rassembler les sorties du mois et signaler les écarts. La saisie et la déclaration restent les vôtres, sur le site des douanes.
+Non. Elle rassemble les sorties du mois et signale les écarts. La déclaration reste la vôtre, sur le site des douanes.
 
 ### Une traduction par IA suffit-elle pour un importateur ?
-Pour un mail courant, souvent oui, après relecture. Pour une fiche technique ou une contre-étiquette, faites relire par quelqu'un qui parle la langue.
+Pour un mail courant, souvent, après relecture. Une fiche technique ou une contre-étiquette se fait relire par quelqu'un qui parle la langue.
 
 ### Peut-on mettre nos tarifs export dans ChatGPT ?
-Non, pas dans la version gratuite. Un tarif par importateur intéresse vos concurrents : utilisez un abonnement professionnel ou Vibe de Mistral sous contrat.
+Pas dans la version gratuite. Un tarif par importateur intéresse vos concurrents : prenez un abonnement professionnel, ou Vibe de Mistral sous contrat.

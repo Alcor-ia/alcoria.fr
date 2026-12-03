@@ -16,35 +16,35 @@ offre: atelier-decouverte
 brouillon: true
 ---
 
-En trois heures, vous voyez l'IA travailler sur vos propres documents, devis ou rapports. Vous repartez en sachant ce qu'elle peut reprendre chez vous et où elle se trompe. Vous savez aussi quels documents ne doivent pas sortir de l'entreprise, et par quoi commencer si vous voulez aller plus loin.
+En trois heures, vous voyez l'IA travailler sur vos propres documents, devis ou rapports, erreurs comprises. Vous repartez en sachant ce qu'elle peut reprendre chez vous et quels documents doivent rester dans l'entreprise. Si la suite vaut le coup, on vous dit par quoi commencer.
 
 ## Programme
 
-**Première heure : vos documents, en direct.** On prend les documents que vous nous avez envoyés et on les fait travailler devant vous. Un rapport à résumer, un devis à rédiger depuis une note. Vous voyez le résultat brut, avec ses erreurs.
+**Première heure : vos documents, devant vous.** On fait travailler l'IA sur les documents que vous avez envoyés, un rapport à résumer ou un devis à tirer d'une note. Vous voyez le résultat brut.
 
-**Deuxième heure : à vous.** Chacun essaie sur un document de son poste. On montre comment poser la demande pour obtenir une réponse utile, et comment vérifier ce que l'outil rend.
+**Deuxième heure : à vous.** Chacun essaie sur un document de son poste. On montre comment poser la demande et comment vérifier la réponse.
 
-**Dernière heure : ce qui peut sortir, et la suite.** On fait le tri entre ce qui peut passer dans un outil en ligne et ce qui doit rester chez vous. Puis on regarde ensemble les tâches qui reviennent chaque semaine, et lesquelles valent la peine d'être confiées à l'IA.
+**Dernière heure : le tri et la suite.** On sépare ce qui peut passer dans un outil en ligne de ce qui reste chez vous. Puis on cherche les tâches de la semaine qui méritent d'être confiées à l'IA.
 
 ## Ce que vous repartez avec
 
-- La liste des tâches de votre entreprise que l'IA peut reprendre, classées par ordre de gain.
-- Les demandes qui ont marché pendant la séance, à réutiliser telles quelles.
-- Un avis franc sur la suite. Parfois c'est une formation ou un outil, parfois rien pour l'instant.
+- La liste des tâches que l'IA peut reprendre chez vous, de la plus utile à la moins utile.
+- Les demandes qui ont marché pendant la séance.
+- Un avis franc sur la suite : une formation, un outil comme [une IA installée chez vous](/exemples/modele-ia-local-dossiers-confidentiels/), ou rien pour l'instant.
 
 ## Questions fréquentes
 
 ### Combien coûte l'atelier ?
-Le prix est fixe, pour le groupe et non par personne. Il est indiqué sur la page des tarifs.
+Un prix fixe pour le groupe, affiché dans [nos tarifs](/#prix).
 
 ### L'atelier est-il finançable par mon OPCO ?
-Non. Alcoria n'est pas certifiée Qualiopi, et un OPCO ne peut pas prendre en charge une formation donnée par un organisme sans cette certification. L'atelier n'est pas non plus éligible au CPF. Il est payé par l'entreprise.
+Non. Alcoria n'a pas la certification Qualiopi, sans laquelle ni l'OPCO ni le CPF ne prennent en charge. L'entreprise règle l'atelier.
 
 ### Que deviennent les documents qu'on vous envoie ?
-Ils servent à préparer la séance, rien d'autre. Si un document ne doit pas passer dans un outil en ligne, dites-le : on travaille sur une version anonymisée ou sur un document du même type.
+Ils servent à préparer la séance, rien d'autre. Si un document ne doit pas passer dans un outil en ligne, dites-le : on prend une version anonymisée ou un document du même type.
 
 ### Faut-il savoir se servir de l'IA avant ?
-Non. L'atelier est fait pour des personnes qui n'ont jamais ouvert ces outils, ou qui les ont essayés sans en tirer grand-chose.
+Non. L'atelier vise ceux qui n'ont jamais ouvert ces outils, ou qui les ont essayés sans résultat.
 
 ### Combien de personnes peuvent venir ?
-Huit au plus. Au-delà, chacun n'a plus le temps d'essayer sur ses propres documents.
+Huit au plus, pour que chacun essaie sur ses propres documents.

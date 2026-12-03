@@ -75,41 +75,41 @@ date: 2026-12-03
 brouillon: true
 ---
 
-Chez un plombier chauffagiste, l'IA peut mettre au propre l'attestation d'entretien de chaudière et préparer les rappels de contrats avant l'hiver. Elle trie aussi les messages de dépannage arrivés pendant que vous étiez sous un évier. Les mesures, le diagnostic et le prix restent à vous. Elle écrit, vous signez.
+Chez un plombier chauffagiste, l'IA peut mettre au propre l'attestation d'entretien de chaudière et préparer les rappels de contrats avant l'hiver. Elle trie aussi les messages de dépannage arrivés pendant que vous étiez sous un évier. Les mesures, le diagnostic et le prix restent à vous.
 
 ## Ce que l'IA peut reprendre chez un plombier chauffagiste
 
-L'année d'un chauffagiste a deux saisons. À l'automne, tout le monde veut son entretien et les premières pannes tombent. Le reste de l'année, ce sont les fuites, les chauffe-eau et les chantiers de remplacement.
+À l'automne, tout le monde veut son entretien et les premières pannes tombent. Le reste de l'année, ce sont les fuites, les chauffe-eau et les remplacements.
 
-Prenons l'attestation d'entretien. Le client doit la recevoir dans les 15 jours après la visite. Elle porte le rendement, les émissions et des conseils d'usage ([service-public.fr](https://www.service-public.gouv.fr/particuliers/vosdroits/F20760)). Devant la chaudière, vous dictez vos relevés et vos remarques : « vase d'expansion à regonfler, conduit à surveiller ». L'outil rédige l'attestation dans votre modèle et la prépare pour l'envoi. Vous relisez les chiffres avant qu'elle parte.
+Le client doit recevoir son attestation d'entretien dans les 15 jours après la visite. Elle porte le rendement, les émissions et des conseils d'usage ([service-public.fr](https://www.service-public.gouv.fr/particuliers/vosdroits/F20760)). Devant la chaudière, vous dictez vos relevés et vos remarques : « vase d'expansion à regonfler, conduit à surveiller ». L'outil rédige l'attestation dans votre modèle. Vous relisez les chiffres avant qu'elle parte.
 
-Viennent ensuite les rappels de contrats. En août, un agent lit votre fichier, sort les entretiens de l'année à refaire et prépare un message par client. Il les groupe par commune pour que les tournées tiennent la route. Les clients âgés que vous préférez appeler, vous les gardez.
+En août, l'outil lit votre fichier de contrats, sort les entretiens à refaire et prépare un message par client. Il les groupe par commune pour que les tournées tiennent. Les clients âgés que vous préférez appeler, vous les gardez.
 
-Le tri des demandes de dépannage fait gagner des allers-retours. Un SMS avec la photo d'un raccord qui goutte, un vocal paniqué, un mail d'agence immobilière : l'assistant résume chaque demande et la classe. Il propose les questions à poser avant de partir, comme l'emplacement du robinet d'arrêt ou l'âge du ballon.
+Un SMS avec la photo d'un raccord qui goutte, un vocal paniqué, un mail d'agence immobilière : l'outil résume chaque demande et la classe par urgence. Il propose les questions à poser avant de partir, comme l'emplacement du robinet d'arrêt ou l'âge du ballon.
 
-Dernier cas, le devis de remplacement de chaudière. L'outil rédige deux options à partir de vos notes et des fiches techniques. Il ajoute un paragraphe simple sur ce qui change pour le client : place, bruit, entretien.
+Pour un remplacement de chaudière, il rédige le devis en deux options à partir de vos notes et des fiches techniques. Il ajoute un paragraphe simple sur ce qui change pour le client, la place, le bruit et l'entretien.
 
 ## Ce qui ne doit pas sortir de l'entreprise
 
-Votre fichier d'entretiens est le cœur de l'entreprise. Il contient l'adresse, le matériel installé, parfois le code d'accès ou la période où la maison est vide. Ce fichier ne se colle pas dans un ChatGPT gratuit, qui peut conserver ce qu'on y tape. Il passe par un outil payant sous contrat, ou installé sur votre poste.
+Votre fichier d'entretiens contient l'adresse, le matériel installé, parfois le code d'accès ou la période où la maison est vide. Il ne se colle pas dans un ChatGPT gratuit, qui peut conserver ce qu'on y tape. Il passe par un outil payant sous contrat, ou installé sur votre poste.
 
-Le devis de dépannage suit l'arrêté du 24 janvier 2017, rappelé sur [service-public.fr](https://entreprendre.service-public.gouv.fr/vosdroits/F31144?profil=societe). Mettez les mentions dans le modèle une fois. L'IA ne les invente pas à chaque devis.
+Le devis de dépannage suit l'arrêté du 24 janvier 2017, rappelé sur [service-public.fr](https://entreprendre.service-public.gouv.fr/vosdroits/F31144?profil=societe). Mettez les mentions obligatoires dans votre modèle plutôt que de compter sur l'IA pour s'en souvenir.
 
 ## Ce qu'elle fait mal
 
-Elle ne sent pas l'odeur de gaz et n'entend pas le brûleur qui claque. Sur une photo de fuite, elle peut se tromper avec aplomb et confondre condensation et raccord fendu. Elle ne connaît pas les aides du mois : les montants et les conditions bougent souvent, et un chiffre faux dans un devis vous engage. Sur une attestation, elle peut recopier une mesure de l'an dernier si on lui donne l'ancien document. Les valeurs se tapent du jour, et se relisent.
+Elle ne sent pas l'odeur de gaz et n'entend pas le brûleur qui claque. Sur une photo, elle peut confondre condensation et raccord fendu. Elle ne connaît pas les aides du mois, et un montant faux dans un devis vous engage. Si on lui donne l'attestation de l'an dernier, elle peut en recopier une mesure. Les valeurs se tapent le jour même.
 
 ## Par où commencer
 
-Commencez par les attestations : elles tombent toutes à l'automne et se ressemblent d'une chaudière à l'autre. La [formation devis, factures et mails](/formations/ia-devis-factures-mails/) travaille sur vos propres modèles. Pour les devis, voyez [l'outil qui part d'une note vocale](/exemples/devis-note-vocale-chantier/). Pour les messages de dépannage, [le tri des mails entrants](/exemples/tri-mails-entrants/) montre le principe. L'audit dit dans quel ordre avancer.
+Commencez par les attestations : elles tombent toutes à l'automne et se ressemblent d'une chaudière à l'autre. Pour les devis et les mails, la [formation devis, factures et mails](/formations/ia-devis-factures-mails/) travaille sur vos propres modèles. Voyez ensuite [l'outil qui prépare un devis depuis une note vocale](/exemples/devis-note-vocale-chantier/) et, pour les messages de dépannage, [le tri des mails entrants](/exemples/tri-mails-entrants/).
 
 ## Questions fréquentes
 
 ### L'IA peut-elle remplir l'attestation d'entretien à ma place ?
-Elle met en forme ce que vous avez mesuré et constaté. Les valeurs, le contrôle du monoxyde de carbone et la signature restent ceux du technicien.
+Elle met en forme ce que vous avez mesuré. Les valeurs, le contrôle du monoxyde de carbone et la signature restent ceux du technicien.
 
 ### Un client m'envoie une photo de fuite : l'IA peut-elle dire ce que c'est ?
-Elle peut proposer des pistes et les questions à poser. Elle se trompe souvent sur une photo : le diagnostic se fait sur place.
+Elle propose des pistes et les questions à poser, mais se trompe souvent sur photo. Le diagnostic se fait sur place.
 
 ### Peut-on mettre mon fichier de contrats d'entretien dans ChatGPT ?
-Pas dans un compte gratuit ou personnel. Il contient les adresses et les habitudes de vos clients. Gardez-le dans votre logiciel ou un outil sous contrat.
+Pas dans la version gratuite. Ce fichier dit où vivent vos clients et quand ils s'absentent. Gardez-le dans votre logiciel ou dans un outil sous contrat.

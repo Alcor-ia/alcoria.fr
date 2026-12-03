@@ -78,45 +78,41 @@ date: 2026-12-03
 brouillon: true
 ---
 
-Dans un cabinet de conseil, l'IA reprend d'abord la proposition commerciale. Elle suit le cahier des charges point par point, à partir de vos propositions gagnées. Elle range aussi vingt entretiens de diagnostic dans une grille par thème. Les recommandations, leur ordre et la façon de les dire au dirigeant client restent le travail du consultant.
+Dans un cabinet de conseil, l'IA reprend d'abord la proposition commerciale. Elle la construit point par point sur le cahier des charges, à partir de vos propositions gagnées. Elle range aussi vingt entretiens de diagnostic dans une grille par thème. Les recommandations, leur ordre et la façon de les dire au client restent le travail du consultant.
 
 ## Ce que l'IA peut reprendre chez un cabinet de conseil
 
-**La proposition commerciale.** Dans un petit cabinet, l'associé l'écrit le soir, entre deux missions. Une [offre de consultant à Marseille](https://candidat.francetravail.fr/offres/recherche/detail/5598540) range d'ailleurs « appels d'offres, propositions commerciales » dans les tâches courantes du poste. Un outil qui connaît vos propositions gagnées produit le premier jet : contexte reformulé, démarche, livrables, calendrier. Vous gardez la main sur le chiffrage en jours et sur ce que vous avez compris du client en rendez-vous.
+Dans un petit cabinet, l'associé écrit la proposition le soir, entre deux missions. Une [offre de consultant à Marseille](https://candidat.francetravail.fr/offres/recherche/detail/5598540) range d'ailleurs « appels d'offres, propositions commerciales » dans les tâches courantes du poste. Un outil qui connaît vos propositions gagnées produit le premier jet : contexte reformulé, démarche, livrables, calendrier. Le chiffrage en jours et ce que vous avez compris du client restent à vous.
 
-**La synthèse des entretiens.** Après une vague d'entretiens, l'IA classe les constats par thème et note quels entretiens les portent. Vous voyez vite qu'un sujet revient dans douze entretiens sur vingt, ou qu'un seul service le soulève. L'analyse reste la vôtre.
+Après une vague d'entretiens, l'IA classe les constats par thème et note quels entretiens les portent. Vous voyez vite qu'un sujet revient dans douze entretiens sur vingt, ou qu'un seul service le soulève.
 
-**Le rapport de diagnostic.** Le consultant junior écrit, l'associé réécrit. Un skill, c'est-à-dire un fichier de consignes que l'IA suit, peut porter le plan et le ton du cabinet. Le junior sort alors un premier jet plus proche de ce que l'associé attend.
-
-**Les comptes rendus de comité.** Les décisions, les actions et leurs porteurs sortent le jour même au format du cabinet.
+Pour le rapport de diagnostic, le junior écrit et l'associé réécrit. Un skill, c'est-à-dire un fichier de consignes que l'IA suit, peut porter le plan et le ton du cabinet. Le premier jet du junior se rapproche alors de ce que l'associé attend. Les comptes rendus de comité sortent le jour même, au même format, avec les décisions et leurs porteurs.
 
 ## Ce qui ne doit pas sortir du cabinet
 
-Un compte rendu d'entretien contient ce qu'un salarié a dit de son chef, sous promesse d'anonymat. C'est une donnée personnelle, et le client vous l'a confiée pour une mission précise. La [CNIL](https://cnil.fr/fr/les-questions-reponses-de-la-cnil-sur-lutilisation-dun-systeme-dia-generative) déconseille d'en mettre dans un service grand public, et demande un contrat de sous-traitance avec le fournisseur d'un outil en ligne.
+Un compte rendu d'entretien contient ce qu'un salarié a dit de son chef, sous promesse d'anonymat. C'est une donnée personnelle, confiée pour une mission précise. La [CNIL](https://cnil.fr/fr/les-questions-reponses-de-la-cnil-sur-lutilisation-dun-systeme-dia-generative) déconseille d'en mettre dans un service grand public, et demande un contrat de sous-traitance avec le fournisseur d'un outil en ligne.
 
-Le risque est réel dans la profession. L'[étude de la fédération Cinov](https://pressclub.fr/wp-content/uploads/2025/02/CP_20250221_Etude-IAG_Federation-Cinov.pdf), publiée le 21 février 2025, porte sur le conseil, l'ingénierie et le numérique. 57 % des salariés y travaillent sans cadre fixé par l'entreprise. Et 86 % ont appris seuls.
-
-Concrètement, on anonymise les entretiens avant l'outil, ou on garde l'outil chez vous. Les livrables d'un client ne servent pas d'exemple pour un autre sans son accord.
+L'[étude de la fédération Cinov](https://pressclub.fr/wp-content/uploads/2025/02/CP_20250221_Etude-IAG_Federation-Cinov.pdf) du 21 février 2025 porte sur le conseil, l'ingénierie et le numérique. Elle montre que 57 % des salariés y travaillent sans cadre fixé par l'entreprise, et que 86 % ont appris seuls. On anonymise donc les entretiens avant l'outil, ou on garde l'outil chez vous. Les livrables d'un client ne servent pas de modèle pour un autre sans son accord.
 
 ## Ce qu'elle fait mal
 
-Elle lisse les désaccords. Une synthèse d'entretiens faite par l'IA tend vers le consensus et gomme la phrase isolée qui révèle le vrai problème. Relisez les verbatims bruts.
+Elle lisse les désaccords. Une synthèse d'entretiens faite par l'IA tend vers le consensus et gomme la phrase isolée qui pointe le vrai problème. Relisez les verbatims bruts.
 
-Elle hiérarchise mal. Le [baromètre Conseil et IA de l'emlyon](https://www.consultor.fr/articles/lia-beneficie-plus-aux-consultants-qua-leurs-clients-selon-le-premier-barometre-conseil-et-ia-de-lemlyon), présenté par Consultor le 15 juillet 2026, va dans ce sens. L'IA y aide à produire des options, beaucoup moins à trier l'information. Classer dix recommandations reste votre métier.
+Elle trie mal l'information. Selon le [baromètre Conseil et IA de l'emlyon](https://www.consultor.fr/articles/lia-beneficie-plus-aux-consultants-qua-leurs-clients-selon-le-premier-barometre-conseil-et-ia-de-lemlyon), présenté par Consultor le 15 juillet 2026, l'IA aide à produire des options, beaucoup moins à les classer. Hiérarchiser dix recommandations reste votre métier.
 
-Elle écrit comme tout le monde. Sans vos propositions comme modèle, elle sort la proposition que vos concurrents reçoivent aussi.
+Sans vos propositions comme modèle, elle écrit celle que vos concurrents reçoivent aussi.
 
 ## Par où commencer
 
-Choisissez le document que l'associé réécrit le plus souvent, en général la proposition ou le rapport de diagnostic. L'[exemple de skill pour les comptes rendus de réunion](/exemples/synthese-comptes-rendus-reunion/) montre un premier outil simple. La [formation Claude pour l'équipe](/formations/claude-pour-equipe/) installe des projets partagés pour que chacun parte des mêmes modèles. L'[audit d'entreprise](/#audit) dit quels dossiers peuvent passer dans un outil en ligne et lesquels non.
+Choisissez le document que l'associé réécrit le plus souvent, en général la proposition ou le rapport de diagnostic. La [formation Claude pour l'équipe](/formations/claude-pour-equipe/) installe des projets partagés pour que chacun parte des mêmes modèles. L'[exemple de skill pour les comptes rendus de réunion](/exemples/synthese-comptes-rendus-reunion/) montre ensuite un premier outil simple. L'[audit d'entreprise](/#audit) dit quels dossiers peuvent passer dans un outil en ligne.
 
 ## Questions fréquentes
 
 ### Peut-on mettre les comptes rendus d'entretiens dans ChatGPT ?
-Pas tels quels dans un compte personnel. Anonymisez-les d'abord, ou utilisez un outil couvert par un contrat qui exclut la réutilisation des données.
+Pas tels quels dans un compte personnel. Anonymisez-les, ou prenez un outil dont le contrat exclut la réutilisation des données.
 
 ### Le client doit-il savoir que le livrable a été préparé avec l'IA ?
-Relisez votre contrat et ses clauses de confidentialité. Beaucoup de cabinets l'écrivent dans la proposition, ce qui évite la question au moment de la restitution.
+Relisez votre contrat et ses clauses de confidentialité. L'écrire dans la proposition évite la question au moment de la restitution.
 
 ### L'IA peut-elle écrire nos propositions commerciales ?
-Elle écrit un premier jet solide si vous lui donnez vos meilleures propositions et le cahier des charges. Le chiffrage et la démarche restent votre décision.
+Un premier jet, si vous lui donnez vos meilleures propositions et le cahier des charges. Le chiffrage et la démarche restent votre décision.

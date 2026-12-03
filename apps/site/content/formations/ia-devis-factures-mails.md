@@ -16,39 +16,36 @@ offre: formation-intra
 brouillon: true
 ---
 
-En une journée, vous apprenez à faire préparer par l'IA vos devis depuis une note de chantier, vos relances de factures et vos réponses aux mails clients. Vous repartez avec des modèles de demandes testés sur vos propres documents, et vous savez ce qui reste à vérifier avant d'envoyer quoi que ce soit.
+En une journée, vous apprenez à faire écrire par l'IA le premier jet de votre paperasse. Le matin, les devis, à partir d'une note prise sur place. L'après-midi, les relances de factures et les mails clients. On travaille sur vos documents, et vous repartez en sachant ce qu'il faut vérifier avant d'envoyer.
 
 ## Programme
 
 **Matin : les devis.**
-- Partir d'une note prise sur le chantier, écrite ou dictée au téléphone, et en tirer un devis rédigé avec le descriptif des travaux.
-- Ce que l'IA ne sait pas, comme vos prix ou les quantités exactes. Comment les lui donner, et ce qu'on vérifie à chaque fois.
-- Le passage dans votre logiciel de devis : ce qui se copie, ce qu'on ressaisit.
+- Partir d'une note prise sur le chantier ou à l'atelier, écrite ou dictée au téléphone, et en tirer un devis avec le descriptif des travaux.
+- Donner à l'IA ce qu'elle ne sait pas, vos prix et les quantités exactes, puis vérifier chaque ligne.
+- Passer le texte dans votre logiciel de devis : ce qui se copie, ce qui se ressaisit.
 
 **Après-midi : les factures et les mails.**
-- Les relances de factures impayées, de la première relance amicale à la mise en demeure, au ton de votre entreprise.
-- Les mails difficiles, d'une réclamation à un devis contesté. Répondre vite sans s'énerver par écrit.
-- Les données de vos clients et de vos salariés : ce qu'on met dans l'outil, ce qu'on n'y met pas.
+- Les relances d'impayés, du rappel aimable à la mise en demeure, au ton de votre entreprise.
+- Les mails qui fâchent, de la réclamation au devis contesté. Répondre vite sans s'énerver par écrit.
+- Les données de vos clients et de vos salariés : ce qu'on met dans l'outil, ce qu'on garde pour soi.
 
 ## Ce que vous repartez avec
 
-- Des demandes prêtes à l'emploi pour vos devis, vos relances et vos réponses clients, testées sur vos documents.
+- Vos demandes pour les devis, les relances et les mails, testées sur vos documents.
 - La liste de ce qu'on vérifie avant d'envoyer un devis préparé par l'IA.
-- Une idée claire de ce qui gagnerait à être automatisé plus loin, si vous le voulez.
+- Si vous voulez aller plus loin, une idée de l'outil qu'on pourrait fabriquer ensuite : [un devis préparé depuis une note vocale](/exemples/devis-note-vocale-chantier/), ou [des relances qui se préparent seules](/exemples/relance-factures-impayees/).
 
 ## Questions fréquentes
 
 ### Combien coûte la journée ?
-Le prix est celui d'une journée pour le groupe, pas par personne. Il est indiqué sur la page des tarifs.
+Un prix pour le groupe, pas par personne. Il est affiché dans [nos tarifs](/#prix).
 
 ### Mon OPCO peut-il prendre en charge la formation ?
-Non. Alcoria n'est pas certifiée Qualiopi, donc un OPCO ne peut pas financer ses formations. Elles ne sont pas éligibles au CPF. La journée est payée par l'entreprise.
+Non. Alcoria n'est pas certifiée Qualiopi, donc ni l'OPCO ni le CPF ne paient. C'est l'entreprise qui règle la journée.
 
 ### Je ne suis pas à l'aise avec l'ordinateur. C'est pour moi ?
-Oui. Si vous savez envoyer un mail, vous pouvez suivre la journée. On peut aussi tout faire depuis le téléphone pour les notes de chantier.
-
-### L'IA remplace-t-elle mon logiciel de devis ?
-Non. Elle prépare le texte. Les prix, la TVA, la numérotation et l'envoi restent dans votre logiciel.
+Oui. Si vous savez envoyer un mail, vous suivrez. Les notes de chantier se font même depuis le téléphone.
 
 ### Peut-on venir à deux entreprises ?
-La formation se fait dans une seule entreprise, sur ses documents. Si vous connaissez un confrère intéressé, on organise une autre journée chez lui.
+Non, la journée se fait chez une seule entreprise, sur ses documents. Un confrère intéressé aura sa propre journée.

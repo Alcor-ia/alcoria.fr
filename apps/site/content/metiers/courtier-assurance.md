@@ -86,44 +86,44 @@ Chez un courtier, l'IA peut écrire le premier jet des motifs de la lettre de co
 
 ## Ce que l'IA peut reprendre chez un courtier en assurance
 
-**La lettre de conseil.** Avec la [recommandation 2024-R-02 de l'ACPR](https://acpr.banque-france.fr/sites/default/files/media/2024/11/22/20241121_recommandation_acpr_devoir_de_conseil.pdf), publiée le 21 novembre 2024, les motifs du conseil s'écrivent de façon spécifique au client. Les phrases toutes faites ne suffisent plus. L'IA rédige un brouillon où chaque motif renvoie à une réponse du questionnaire. Le [Club Patrimoine](https://www.clubpatrimoine.com/faq/faq-contenus/utiliser-ia-generative-conseil) en tire une règle simple, dans sa mise à jour du 18 novembre 2026. Une phrase qu'on ne relie à aucune pièce du dossier sort de la lettre.
+Depuis la [recommandation 2024-R-02 de l'ACPR](https://acpr.banque-france.fr/sites/default/files/media/2024/11/22/20241121_recommandation_acpr_devoir_de_conseil.pdf), publiée le 21 novembre 2024, les motifs du conseil s'écrivent pour chaque client, et les phrases toutes faites ne suffisent plus. L'IA rédige un brouillon où chaque motif renvoie à une réponse du questionnaire. Le [Club Patrimoine](https://www.clubpatrimoine.com/faq/faq-contenus/utiliser-ia-generative-conseil), dans sa mise à jour du 18 novembre 2026, en tire une règle simple. Une phrase qu'on ne relie à aucune pièce du dossier sort de la lettre.
 
-**Le comparatif de garanties.** Pour une flotte de véhicules ou une multirisque de PME, vous recevez trois propositions aux formats différents. L'IA les lit et remplit le même tableau : plafonds, franchises, exclusions. Elle note la page d'où vient chaque ligne, pour que vous puissiez vérifier vite.
+Pour une flotte de véhicules ou une multirisque de PME, vous recevez trois propositions aux formats différents. L'IA les lit et remplit le même tableau (plafonds, franchises, exclusions) en notant la page d'où vient chaque ligne, pour que vous vérifiiez vite.
 
-**Le compte rendu de rendez-vous.** Vous dictez vos notes en sortant de chez le client. L'outil en tire un compte rendu, puis prépare les réponses du recueil des besoins. Vous corrigez avant de l'envoyer.
+Vous dictez vos notes en sortant de chez le client. L'outil en tire un compte rendu et prépare les réponses du recueil des besoins, que vous corrigez avant l'envoi.
 
-**Le contrôle du recueil.** L'ACPR demande de repérer les réponses incohérentes ou incomplètes et de les signaler au client. L'IA peut lister les trous et les contradictions avant la souscription, au lieu de les découvrir au premier sinistre.
+L'ACPR demande aussi de repérer les réponses incohérentes ou incomplètes et de les signaler au client. L'IA liste les trous et les contradictions avant la souscription, plutôt qu'au premier sinistre.
 
 ## Ce qui ne doit pas sortir du cabinet
 
-Un questionnaire de santé de prévoyance ou d'assurance emprunteur contient des données de santé. La [fiche de la CNIL sur la minimisation dans l'assurance](https://www.cnil.fr/fr/le-principe-de-minimisation-et-les-traitements-du-nir-et-des-donnees-de-sante-dans-le-secteur-de) rappelle que leur traitement est en principe interdit, sauf dérogation. Hors protection sociale, il faut un consentement explicite du client.
+Un questionnaire de santé de prévoyance ou d'assurance emprunteur contient des données de santé. La [fiche de la CNIL sur la minimisation dans l'assurance](https://www.cnil.fr/fr/le-principe-de-minimisation-et-les-traitements-du-nir-et-des-donnees-de-sante-dans-le-secteur-de) rappelle que leur traitement est en principe interdit, sauf dérogation. Hors protection sociale, il faut le consentement explicite du client.
 
-Coller ce questionnaire dans un compte ChatGPT personnel l'envoie chez un éditeur américain, avec une réutilisation possible des saisies. La [CNIL](https://cnil.fr/fr/les-questions-reponses-de-la-cnil-sur-lutilisation-dun-systeme-dia-generative) déconseille d'y mettre des données personnelles et préfère un outil installé chez soi pour les documents sensibles. Les conditions particulières d'un client entreprise sont moins délicates. Elles restent couvertes par vos engagements de confidentialité.
+Coller ce questionnaire dans un compte ChatGPT personnel l'envoie chez un éditeur américain, qui peut réutiliser les saisies. La [CNIL](https://cnil.fr/fr/les-questions-reponses-de-la-cnil-sur-lutilisation-dun-systeme-dia-generative) déconseille d'y mettre des données personnelles et préfère un outil installé chez soi pour les documents sensibles. Les conditions particulières d'un client entreprise sont moins délicates, mais restent couvertes par vos engagements de confidentialité.
 
 En pratique, on trie les dossiers par type. Le comparatif de garanties anonymisé peut passer dans un outil en ligne hébergé en Europe. Le questionnaire médical reste sur un modèle qui tourne au cabinet.
 
 ## Ce qu'elle fait mal
 
-Elle confond deux versions d'un même contrat. Si vous lui donnez les conditions générales de 2023 et l'avenant de 2025, elle peut mélanger les plafonds. Chaque chiffre se contrôle dans le document de l'assureur.
+Elle confond deux versions d'un même contrat. Donnez-lui les conditions générales de 2023 et l'avenant de 2025, et elle peut mélanger les plafonds. Chaque chiffre se contrôle dans le document de l'assureur.
 
-Elle ne connaît pas la souscription. Elle ignore qu'un assureur refuse telle activité dans votre département ou qu'un autre a durci ses exclusions ce trimestre. Ce savoir reste le vôtre, et c'est lui que le client paie.
+Elle ne connaît pas la souscription. Elle ignore qu'un assureur refuse telle activité dans votre département, ou qu'un autre a durci ses exclusions ce trimestre. Ce savoir reste le vôtre.
 
-Elle écrit des motifs trop lisses. Sans consigne, elle produit des phrases vraies pour n'importe quel client, exactement ce que l'ACPR ne veut plus lire.
+Sans consigne, elle écrit des motifs vrais pour n'importe quel client, exactement ce que l'ACPR ne veut plus lire.
 
 ## Par où commencer
 
-Commencez par une seule lettre de conseil, sur un type de contrat que vous placez souvent. On l'écrit avec vous dans un [atelier de trois heures au cabinet](/formations/atelier-decouverte-ia/), sur un dossier anonymisé. Si l'équipe entière rédige, la [formation à la rédaction de rapports avec l'IA](/formations/ia-redaction-rapports/) travaille sur vos propres modèles. Pour les questionnaires de santé, regardez l'[exemple d'IA hébergée au cabinet](/exemples/modele-ia-local-dossiers-confidentiels/). L'[audit d'une ou deux journées](/#audit) fait le tri complet entre ce qui peut sortir et ce qui reste.
+Commencez par une seule lettre de conseil, sur un type de contrat que vous placez souvent. On l'écrit avec vous dans un [atelier de trois heures au cabinet](/formations/atelier-decouverte-ia/), sur un dossier anonymisé. Si toute l'équipe rédige, la [formation à la rédaction de rapports avec l'IA](/formations/ia-redaction-rapports/) travaille sur vos propres modèles. Pour les questionnaires de santé, l'[exemple d'IA hébergée au cabinet](/exemples/modele-ia-local-dossiers-confidentiels/) montre l'outil à installer ensuite. L'[audit d'une ou deux journées](/#audit) fait le tri complet entre ce qui peut sortir et ce qui reste.
 
 ## Questions fréquentes
 
 ### Peut-on faire rédiger la lettre de conseil par l'IA ?
-Oui, pour un premier jet, si chaque motif renvoie au dossier du client. Le texte final est le vôtre et vous en répondez.
+Le premier jet, oui, si chaque motif renvoie au dossier du client. Le texte final est le vôtre et vous en répondez.
 
 ### Peut-on mettre un questionnaire de santé dans ChatGPT ?
-Non, pas dans un compte grand public. Ce sont des données de santé. Il leur faut un outil qui ne garde pas les saisies, idéalement installé chez vous.
+Non, ce sont des données de santé. Il leur faut un outil qui ne garde pas les saisies, idéalement installé chez vous.
 
 ### L'IA peut-elle comparer les offres de plusieurs assureurs ?
-Elle remplit un tableau à partir des documents que vous lui donnez. Elle ne va pas chercher les offres et se trompe parfois de version. Vérifiez chaque ligne.
+Elle remplit un tableau depuis les documents que vous lui donnez, sans aller chercher les offres, et se trompe parfois de version. Vérifiez chaque ligne.
 
 ### Faut-il prévenir les clients que le cabinet utilise l'IA ?
-Aucun texte propre au courtage ne l'impose à ce jour, à notre connaissance. Demandez à votre syndicat professionnel. Le dire simplement rassure souvent plus que le taire.
+À notre connaissance, aucun texte propre au courtage ne l'impose aujourd'hui. Posez la question à votre syndicat professionnel.

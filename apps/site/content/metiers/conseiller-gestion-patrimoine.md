@@ -78,43 +78,43 @@ date: 2026-12-03
 brouillon: true
 ---
 
-Chez un conseiller en gestion de patrimoine, l'IA peut écrire le premier jet du rapport d'adéquation en reliant chaque motif au profil du client. Elle peut aussi commenter les pages d'un bilan patrimonial à partir des chiffres du logiciel. La préconisation, le contrôle des frais et la signature restent au conseiller, qui répond de son conseil.
+Chez un conseiller en gestion de patrimoine, l'IA peut écrire le premier jet du rapport d'adéquation, en reliant chaque motif au profil du client. Elle commente aussi les pages d'un bilan patrimonial à partir des chiffres du logiciel. La préconisation, le contrôle des frais et la signature restent au conseiller, qui répond de son conseil.
 
 ## Ce que l'IA peut reprendre chez un conseiller en gestion de patrimoine
 
-**Le rapport d'adéquation et la lettre de conseil.** La [FAQ du Club Patrimoine](https://www.clubpatrimoine.com/faq/faq-contenus/utiliser-ia-generative-conseil), mise à jour le 18 novembre 2026, admet l'IA pour rédiger la lettre de conseil. Elle pose une condition, que le texte final reste celui du conseiller. Elle renvoie à la recommandation ACPR 2024-R-02, qui exige des motifs propres à chaque client. Un outil bien réglé écrit donc chaque motif à partir d'une réponse précise. L'horizon de placement, la tolérance aux pertes et les préférences de durabilité viennent du questionnaire.
+La [FAQ du Club Patrimoine](https://www.clubpatrimoine.com/faq/faq-contenus/utiliser-ia-generative-conseil), mise à jour le 18 novembre 2026, admet l'IA pour rédiger la lettre de conseil, à condition que le texte final reste celui du conseiller. Elle renvoie à la recommandation ACPR 2024-R-02, qui exige des motifs propres à chaque client. Un outil bien réglé écrit donc chaque motif à partir d'une réponse du questionnaire : l'horizon de placement, la tolérance aux pertes, les préférences de durabilité.
 
-**Le bilan patrimonial.** Le logiciel produit les tableaux. Les commentaires, eux, prennent des heures. L'IA rédige le paragraphe sous chaque tableau, sur la transmission ou la fiscalité des revenus fonciers par exemple, dans le ton du cabinet. Vous corrigez et vous ajoutez la stratégie.
+Pour le bilan patrimonial, le logiciel produit les tableaux, mais les commentaires prennent des heures. L'IA rédige le paragraphe sous chaque tableau, sur la transmission ou la fiscalité des revenus fonciers, dans le ton du cabinet. Vous corrigez et vous ajoutez la stratégie.
 
-**Le rendez-vous de suivi.** La [recommandation de l'ACPR](https://acpr.banque-france.fr/sites/default/files/media/2024/11/22/20241121_recommandation_acpr_devoir_de_conseil.pdf) demande de reprendre contact quand un contrat d'assurance-vie reste longtemps sans opération. L'IA prépare une fiche avec ce qui a changé et les questions du profil à reposer.
+La [recommandation de l'ACPR](https://acpr.banque-france.fr/sites/default/files/media/2024/11/22/20241121_recommandation_acpr_devoir_de_conseil.pdf) demande de reprendre contact quand un contrat d'assurance-vie reste longtemps sans opération. L'IA prépare pour ce rendez-vous une fiche avec ce qui a changé et les questions du profil à reposer.
 
-**La veille.** Après une loi de finances, elle résume les mesures et indique quels types de clients sont concernés. Le texte officiel reste la seule référence avant de conseiller.
+Après une loi de finances, elle résume les mesures et indique quels clients sont concernés. Le texte officiel reste la seule référence avant de conseiller.
 
 ## Ce qui ne doit pas sortir du cabinet
 
-Un dossier de CGP rassemble ce qu'un client ne dit pas à son banquier : revenus, donations, régime matrimonial, parfois un enfant en difficulté. Le [guide IA de la CNCGP](https://cncgp.fr/uploads/accueil/Guide-IA-2025.pdf) est net sur ce point. Il ne faut partager aucune donnée confidentielle ou privée sur les plateformes publiques comme ChatGPT.
+Un dossier de CGP rassemble ce qu'un client ne dit pas à son banquier : revenus, donations, régime matrimonial, parfois un enfant en difficulté. Le [guide IA de la CNCGP](https://cncgp.fr/uploads/accueil/Guide-IA-2025.pdf) demande de ne partager aucune donnée confidentielle ou privée sur les plateformes publiques comme ChatGPT.
 
-L'association conseille plutôt des abonnements professionnels pour l'équipe et une charte d'usage interne. Pour un cabinet de trois personnes, cela tient en une page : quels outils, pour quels documents, et qui relit.
+L'association conseille plutôt des abonnements professionnels pour l'équipe et une charte d'usage interne. Pour un cabinet de trois personnes, cette charte tient en une page : quels outils, pour quels documents, et qui relit.
 
 ## Ce qu'elle fait mal
 
-Elle se trompe sur les frais. Elle peut mélanger les frais de gestion de deux unités de compte ou reprendre une ancienne version du document d'informations clés. Vérifiez chaque chiffre dans la documentation contractuelle.
+Elle se trompe sur les frais, en mélangeant ceux de deux unités de compte ou en reprenant une ancienne version du document d'informations clés. Vérifiez chaque chiffre dans la documentation contractuelle.
 
-Elle raisonne en moyenne. Une stratégie de transmission dépend d'un pacte Dutreil, d'une clause bénéficiaire ou d'un démembrement déjà en place. L'IA propose la solution classique quand votre client est l'exception.
+Elle raisonne en moyenne. Une stratégie de transmission dépend d'un pacte Dutreil, d'une clause bénéficiaire ou d'un démembrement déjà en place, et l'IA propose la solution classique quand votre client est l'exception.
 
-Elle date vite. Les barèmes fiscaux changent chaque année. Un outil qui ne lit pas les textes à jour vous donnera l'abattement de l'an dernier.
+Les barèmes fiscaux changent chaque année. Un outil qui ne lit pas les textes à jour vous donnera l'abattement de l'an dernier.
 
 ## Par où commencer
 
-Beaucoup de cabinets comptent un ou deux conseillers. Le [coaching individuel de deux heures](/formations/coaching-ia-individuel/) part de vos propres lettres de conseil. Pour une équipe de plusieurs personnes, l'[exemple de skill qui met tous les rapports au même format](/exemples/skill-rapports-meme-format/) s'applique au rapport d'adéquation. Si vous placez aussi de la prévoyance, la page sur les [courtiers en assurance](/ia-pour/courtier-assurance/) traite les questionnaires de santé. L'[audit](/#audit) fixe ce qui peut passer dans un outil en ligne.
+Beaucoup de cabinets comptent un ou deux conseillers. Le [coaching individuel de deux heures](/formations/coaching-ia-individuel/) part de vos propres lettres de conseil. Pour une équipe plus large, l'[exemple de skill qui met tous les rapports au même format](/exemples/skill-rapports-meme-format/) s'applique au rapport d'adéquation. Si vous placez aussi de la prévoyance, la page sur les [courtiers en assurance](/ia-pour/courtier-assurance/) traite des questionnaires de santé. L'[audit](/#audit) fixe ce qui peut passer dans un outil en ligne.
 
 ## Questions fréquentes
 
 ### Un CGP peut-il utiliser l'IA pour rédiger une lettre de conseil ?
-Oui, pour un premier jet, à condition que chaque motif s'appuie sur le dossier et que le texte final soit le vôtre. Les exigences de l'ACPR s'appliquent quelle que soit la façon d'écrire.
+Oui, pour un premier jet, si chaque motif s'appuie sur le dossier et que le texte final est le vôtre. Les exigences de l'ACPR restent les mêmes.
 
 ### Peut-on mettre un bilan patrimonial dans ChatGPT ?
-Pas dans un compte grand public. Utilisez un abonnement professionnel qui exclut la réutilisation des données, ou anonymisez le dossier avant.
+Pas dans un compte grand public. Anonymisez le dossier, ou prenez un abonnement professionnel qui exclut la réutilisation des données.
 
 ### L'IA peut-elle faire la veille fiscale du cabinet ?
-Elle résume bien les textes qu'on lui donne. Elle invente parfois un seuil ou une date. Le texte officiel tranche toujours.
+Elle résume bien les textes qu'on lui donne, et invente parfois un seuil ou une date. Le texte officiel tranche.

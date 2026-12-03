@@ -81,37 +81,37 @@ date: 2026-12-03
 brouillon: true
 ---
 
-Chez un électricien, l'IA peut rédiger le devis de rénovation à partir du relevé pièce par pièce. Elle met aussi au propre le rapport d'intervention et la liste des circuits pour l'attestation de conformité. Elle ne calcule ni une section ni une protection. Le choix technique et la signature restent à vous.
+Chez un électricien, l'IA peut rédiger le devis de rénovation à partir du relevé pièce par pièce. Elle met aussi au propre le rapport d'intervention et la liste des circuits du dossier d'attestation. Elle ne calcule ni une section ni une protection. Le choix technique et la signature restent à vous.
 
 ## Ce que l'IA peut reprendre chez un électricien
 
-Une rénovation se chiffre au relevé. Trois prises et deux points lumineux dans la chambre, un circuit spécialisé pour le four, le tableau à remplacer. Vous dictez ce relevé en faisant le tour de la maison. L'outil le range pièce par pièce, retrouve vos ouvrages et vos prix, et rédige le devis. Ce qu'il ne sait pas classer, il le signale au lieu de l'inventer.
+Une rénovation se chiffre au relevé. Trois prises et deux points lumineux dans la chambre, un circuit spécialisé pour le four, le tableau à remplacer. Vous dictez ce relevé en faisant le tour de la maison, et l'outil rédige le devis pièce par pièce avec vos ouvrages et vos prix.
 
-Une installation neuve ou entièrement rénovée demande une attestation de conformité visée avant la mise sous tension ([ministère de la Transition écologique](https://www.ecologie.gouv.fr/politiques-publiques/securite-installations-electriques-gaz)). Le dossier demande un travail de recopie : la liste des circuits, le repérage du tableau, le schéma. L'IA prépare la liste et les étiquettes depuis vos notes de chantier. Vous les reportez sur le schéma, vous vérifiez, vous signez.
+Une installation neuve ou entièrement rénovée demande une attestation de conformité visée avant la mise sous tension ([ministère de la Transition écologique](https://www.ecologie.gouv.fr/politiques-publiques/securite-installations-electriques-gaz)). Le dossier oblige à recopier la liste des circuits et le repérage du tableau. L'IA les prépare depuis vos notes de chantier. Vous les reportez sur le schéma, vous vérifiez et vous signez.
 
-Le rapport d'intervention suit le même chemin. Le technicien dicte en partant : « différentiel 30 mA qui déclenche, défaut d'isolement sur le circuit extérieur, câble à reprendre ». L'outil en tire un rapport clair pour le particulier ou le syndic, avec ce qui reste à prévoir.
+Le technicien peut aussi dicter son rapport d'intervention en partant : « différentiel 30 mA qui déclenche, défaut d'isolement sur le circuit extérieur, câble à reprendre ». L'outil en tire un rapport clair pour le particulier ou le syndic, avec ce qui reste à prévoir.
 
-Le planning, enfin. Une offre d'assistant en entreprise d'électricité décrit le poste : rendez-vous, planning de l'équipe, ajustements selon l'urgence ([France Travail, mars 2025](https://candidat.francetravail.fr/offres/recherche/detail/3522691)). L'assistant d'IA propose un planning qui regroupe les interventions par secteur. Il prévient quand deux chantiers tombent sur le même technicien.
+Reste le planning. Une offre d'assistant en entreprise d'électricité décrit le poste : rendez-vous, planning de l'équipe, ajustements selon l'urgence ([France Travail, mars 2025](https://candidat.francetravail.fr/offres/recherche/detail/3522691)). L'outil propose un planning qui regroupe les interventions par secteur, et prévient quand deux chantiers tombent sur le même technicien.
 
 ## Ce qui ne doit pas sortir de l'atelier
 
-Un schéma électrique et des photos de tableau montrent où sont l'alarme, les caméras et l'entrée de service. Chez un professionnel, le dossier des ouvrages exécutés décrit tout un bâtiment. Ces pièces restent hors des comptes gratuits ou personnels. Pour un client tertiaire, demandez-vous aussi ce que son contrat vous autorise à transmettre.
+Un schéma électrique et des photos de tableau montrent où sont l'alarme, les caméras et l'entrée de service. Chez un professionnel, le dossier des ouvrages exécutés décrit tout un bâtiment. Ces pièces n'entrent pas dans un compte gratuit ou personnel. Pour un client tertiaire, vérifiez aussi ce que son contrat vous permet de transmettre.
 
 ## Ce qu'elle fait mal
 
-Elle répond avec assurance à des questions de norme et se trompe. Une section de câble, un pouvoir de coupure, une règle de salle de bain : tout ça se vérifie dans la norme, jamais dans une réponse de ChatGPT. Elle compte mal sur une photo de tableau chargé, où les repères se confondent. Elle ne sait pas si le client a l'abonnement suffisant pour une borne tant que vous ne lui avez pas donné la facture d'électricité.
+Elle répond avec aplomb à des questions de norme, et se trompe. Une section de câble, un pouvoir de coupure ou une règle de salle de bain se vérifient dans la norme, jamais dans une réponse de ChatGPT. Sur la photo d'un tableau chargé, elle confond les repères. Pour une borne de recharge, elle ne sait pas si l'abonnement suffit tant que vous ne lui donnez pas la facture d'électricité.
 
 ## Par où commencer
 
-Commencez par le rapport d'intervention ou le devis de rénovation. Ce sont les textes que vous écrivez le plus souvent, et l'erreur se voit tout de suite à la relecture. La [formation devis, factures et mails](/formations/ia-devis-factures-mails/) se fait sur vos devis et vos rapports. [L'outil de devis à partir d'une note vocale](/exemples/devis-note-vocale-chantier/) montre ce qu'on peut fabriquer ensuite. Avant de vous fier à une réponse technique, lisez [comment vérifier le travail d'une IA](/blog/verifier-travail-ia/).
+Commencez par le rapport d'intervention ou le devis de rénovation. Vous les écrivez souvent, et une erreur s'y voit tout de suite à la relecture. La [formation devis, factures et mails](/formations/ia-devis-factures-mails/) se fait sur vos propres devis. Ensuite, [l'outil de devis à partir d'une note vocale](/exemples/devis-note-vocale-chantier/) montre ce qu'on peut fabriquer. Avant de vous fier à une réponse technique, lisez [comment vérifier le travail d'une IA](/blog/verifier-travail-ia/).
 
 ## Questions fréquentes
 
 ### L'IA peut-elle remplir l'attestation de conformité ?
-Non. Elle peut préparer la liste des circuits et les textes du dossier. L'attestation est signée par l'électricien qui a fait les travaux.
+Non. Elle prépare la liste des circuits et les textes du dossier. L'attestation est signée par l'électricien qui a fait les travaux.
 
 ### Peut-elle calculer une section de câble ou choisir un disjoncteur ?
-Elle donne une réponse, parfois fausse, toujours sûre d'elle. Ces choix se font avec la norme et votre logiciel de calcul.
+Elle vous donnera une réponse, sûre d'elle et parfois fausse. Ces choix se font avec la norme et votre logiciel de calcul.
 
 ### Je peux envoyer le schéma d'un client à ChatGPT ?
-Évitez. Le schéma dit comment la maison est protégée. Retirez le nom et l'adresse, ou passez par un outil sous contrat qui ne garde rien.
+Évitez, le schéma dit comment la maison est protégée. Retirez le nom et l'adresse, ou passez par un outil sous contrat qui ne garde rien.

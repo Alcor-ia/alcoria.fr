@@ -1,7 +1,7 @@
 ---
 titre: "Formation IA pour rédiger vos rapports, 1 jour"
 description: "Une journée sur vos rapports : préparer, rédiger, relire et mettre au format avec l'IA, sans perdre la main sur ce que vous signez."
-public: "Les équipes de cabinets, bureaux d'études, courtiers et experts qui produisent des rapports et des dossiers."
+public: "Les équipes de cabinets, bureaux d'études et courtiers qui produisent des rapports et des dossiers."
 niveau: pratique
 duree: "1 jour (7 h)"
 format: "Dans vos locaux, groupe de 8 personnes au plus"
@@ -16,39 +16,39 @@ offre: formation-intra
 brouillon: true
 ---
 
-En une journée, votre équipe apprend à faire écrire par l'IA le premier jet d'un rapport à partir de ses notes, au plan et dans le ton du cabinet, puis à le faire relire pour trouver les oublis et les incohérences. Chacun repart avec une consigne réutilisable et des règles claires sur ce qui sort du cabinet.
+En une journée, votre équipe apprend à faire écrire par l'IA le premier jet d'un rapport à partir de ses notes, au plan et dans le ton du cabinet. L'après-midi, elle apprend à le faire relire pour trouver les oublis et les chiffres qui ne collent pas. Chacun repart avec une consigne réutilisable et la liste de ce qui peut sortir du cabinet.
 
 ## Programme
 
-**Matin : du dossier au premier jet.**
-- On part de vos rapports déjà rendus. On en tire le plan et les formules qui reviennent à chaque fois.
-- Des notes brutes au premier jet, à partir de vos notes de visite ou de vos comptes rendus d'entretien.
-- Ce que l'IA fait bien, comme résumer une pièce longue ou remettre des notes en ordre. Ce qu'elle fait mal : les chiffres, et les conclusions qui engagent le cabinet.
+**Matin : des notes au premier jet.**
+- On part de deux ou trois rapports déjà rendus, et on en tire le plan et les formules qui reviennent.
+- On passe de vos notes de visite ou d'entretien à un premier jet.
+- On voit où l'IA aide, pour résumer une pièce longue ou remettre des notes en ordre, et où elle se trompe, sur les chiffres et sur les conclusions qui engagent le cabinet.
 
-**Après-midi : relire, contrôler, garder la main.**
-- Faire relire un rapport pour trouver les contradictions entre deux parties et les chiffres qui changent d'une page à l'autre.
-- Écrire une consigne qui reprend le plan et les règles d'écriture du cabinet, pour que tout le monde obtienne le même format.
-- Les dossiers que vous traitez : ce que vos contrats et le secret professionnel permettent, et les cas où il faut un outil qui garde tout chez vous.
+**Après-midi : relire et garder la main.**
+- Faire chercher par l'IA les contradictions entre deux parties et les chiffres qui changent d'une page à l'autre.
+- Écrire la consigne qui porte le plan et les règles d'écriture du cabinet, pour que chacun obtienne le même format.
+- Trier vos dossiers selon ce que vos contrats et le secret professionnel permettent, et repérer ceux qui demandent un outil installé chez vous.
 
 ## Ce que vous repartez avec
 
-- Une consigne de rédaction au format du cabinet, testée sur un dossier réel pendant la journée.
-- Une grille de relecture à faire passer à l'IA avant chaque envoi.
-- Un tableau, type de dossier par type de dossier, de ce qui peut passer dans l'outil.
+- Une consigne de rédaction au format du cabinet, testée pendant la journée sur un dossier réel.
+- Une grille de relecture à passer avant chaque envoi.
+- Un tableau des types de dossiers qui peuvent passer dans l'outil, et de ceux qui restent chez vous.
 
 ## Questions fréquentes
 
 ### Combien coûte la journée ?
-Le prix est celui d'une journée pour le groupe, jusqu'à huit personnes. Il est indiqué sur la page des tarifs.
+Un forfait pour le groupe, jusqu'à huit personnes, affiché dans [nos tarifs](/#prix).
 
 ### Notre OPCO peut-il financer cette formation ?
-Non. Alcoria n'est pas certifiée Qualiopi : un OPCO ne peut pas prendre en charge ses formations, et elles ne sont pas éligibles au CPF.
+Non. Faute de certification Qualiopi, Alcoria ne peut passer ni par votre OPCO ni par le CPF.
 
 ### Nos dossiers sont confidentiels. Comment travaille-t-on ?
-Vous choisissez les dossiers. S'ils ne peuvent pas passer dans un outil en ligne, on travaille sur des rapports anonymisés ou sur des dossiers clos du même type. Le tri entre ce qui peut sortir et ce qui reste chez vous fait partie de la journée.
+Vous choisissez les dossiers. Si l'un d'eux ne peut pas passer dans un outil en ligne, on prend un rapport anonymisé ou un dossier clos du même type. Pour ceux qui ne doivent jamais sortir, voyez [l'IA installée chez vous](/exemples/modele-ia-local-dossiers-confidentiels/).
 
 ### L'IA va-t-elle écrire nos rapports à notre place ?
-Elle écrit un premier jet et le relit. La personne qui signe reste celle qui vérifie, corrige et conclut. La journée apprend justement à vérifier vite.
+Elle écrit un premier jet et le relit. Celui qui signe vérifie, corrige et conclut. La journée sert justement à vérifier vite.
 
 ### Peut-on aller plus loin après la journée ?
-Oui, en faisant de la consigne un skill que toute l'équipe utilise de la même façon. C'est la formation « Écrire ses propres skills », ou un skill que l'on construit avec vous.
+Oui. La consigne peut devenir un skill, un fichier de consignes que toute l'équipe utilise de la même façon, comme pour [les rapports au même format](/exemples/skill-rapports-meme-format/) ou [les comptes rendus de réunion](/exemples/synthese-comptes-rendus-reunion/). Vous l'écrivez vous-même avec la formation [« Écrire ses propres skills »](/formations/ecrire-ses-skills/), ou on le construit avec vous.

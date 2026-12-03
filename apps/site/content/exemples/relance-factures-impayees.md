@@ -1,6 +1,6 @@
 ---
 titre: "Relancer les factures impayées avec l'IA, sans y penser"
-description: "Exemple d'outil : un agent qui repère les factures en retard, prépare la bonne relance au bon moment et au ton de l'entreprise, et vous la soumet avant envoi."
+description: "Exemple d'outil : il repère les factures en retard, prépare la relance au ton de l'entreprise et vous la soumet avant envoi."
 pour: "Artisans, PME du bâtiment et des services, et tout cabinet qui facture beaucoup de petits montants."
 famille: manuel
 outil: agent
@@ -8,40 +8,40 @@ offre: developpement
 brouillon: true
 ---
 
-Exemple de ce que nous pouvons construire. Ce n'est pas le compte rendu d'un projet livré.
+Un exemple de ce qu'on peut fabriquer chez vous. Cet outil n'a pas encore été livré à une entreprise.
 
-Les relances, on sait qu'il faut les faire. Mais entre deux chantiers, personne ne regarde la liste des factures échues. Quand on s'en occupe, le retard a déjà deux mois, et le ton de la relance s'en ressent. Avec certains clients fidèles, on n'ose pas relancer du tout.
+On sait qu'il faut relancer. Mais entre deux chantiers, personne ne regarde la liste des factures échues. Quand on s'y met, le retard a déjà deux mois, et le ton s'en ressent. Certains clients fidèles, on n'ose pas les relancer du tout.
 
 ## Ce que fait l'outil
 
-1. Chaque matin, l'agent lit la liste des factures dans votre logiciel de facturation ou dans votre export comptable.
-2. Il repère celles qui sont échues et regarde où en est chacune : jamais relancée, déjà relancée une fois, en litige.
-3. Il prépare la relance adaptée selon vos règles : un rappel aimable à quelques jours, une relance plus ferme ensuite, un projet de mise en demeure à la fin. Les délais sont ceux que vous fixez.
-4. Il tient compte de ce qu'il sait du client : un litige en cours, un échéancier accordé, un client que vous préférez appeler vous-même.
+1. Chaque matin, l'outil lit la liste des factures dans votre logiciel de facturation ou dans un export comptable.
+2. Il repère les factures échues et regarde où en est chacune : jamais relancée, déjà relancée, en litige.
+3. Il prépare la relance qui convient selon vos règles, du rappel aimable au projet de mise en demeure. Les délais sont les vôtres.
+4. Il tient compte de ce qu'il sait du client : un litige en cours, un échéancier accordé, un client que vous préférez appeler.
 5. Il vous soumet chaque relance. Vous validez, corrigez ou écartez, et elle part de votre messagerie.
 
 ## Où il tourne et où vont les données
 
-L'agent lit vos factures dans votre logiciel ou dans un export, et prépare les messages dans votre messagerie. Le nom du client, le montant et les dates passent par le modèle d'IA qui rédige la relance. On choisit un service européen sous contrat professionnel ou un modèle installé chez vous.
+L'outil lit vos factures dans votre logiciel ou dans un export, et prépare les messages dans votre messagerie. Le nom du client, le montant et les dates passent par le modèle d'IA qui rédige. On choisit un service européen sous contrat professionnel, ou une IA installée chez vous.
 
 ## Ce qu'il ne fait pas
 
-Il n'envoie rien sans votre accord. Il ne décide pas d'une procédure de recouvrement et ne donne pas d'avis juridique. Il ne pointe pas les paiements : il s'appuie sur ce que dit votre logiciel. Si un règlement n'y est pas saisi, il relancera à tort, d'où la validation avant envoi.
+Il n'envoie rien sans votre accord, ne lance aucune procédure de recouvrement et ne donne pas d'avis juridique. Il ne pointe pas les paiements : si un règlement n'est pas saisi dans votre logiciel, il relancera à tort. C'est pour ça que vous validez chaque envoi.
 
 ## Comment on le construit avec vous
 
-On regarde comment vous facturez et ce que votre logiciel permet de lire. On écrit avec vous les étapes de relance, les délais et le ton, ainsi que la liste des clients à traiter à part. L'agent tourne d'abord à blanc : il prépare les relances sans rien envoyer, et vous comparez avec ce que vous auriez fait. On ajuste, puis vous l'utilisez au quotidien.
+On regarde comment vous facturez et ce que votre logiciel laisse lire. On écrit avec vous les étapes de relance, les délais, le ton, et la liste des clients à traiter à part. L'outil tourne d'abord à blanc : il prépare les relances sans rien envoyer, et vous comparez avec ce que vous auriez fait. Une fois ajusté, il passe au quotidien.
 
 ## Questions fréquentes
 
 ### Combien ça coûte ?
-C'est un développement sur mesure, chiffré après un cadrage selon votre logiciel de facturation.
+C'est un développement sur mesure, chiffré après avoir regardé votre logiciel de facturation.
 
 ### Ça marche avec mon logiciel ?
-Si votre logiciel permet un export ou un accès aux factures, oui. On le vérifie avant de chiffrer.
+S'il permet un export ou un accès aux factures, oui. On le vérifie avant de chiffrer.
 
 ### Mes clients vont-ils recevoir des mails de robot ?
-Non. Les relances sont écrites au ton de votre entreprise, partent de votre adresse, et vous les relisez avant envoi.
+Non. Les relances partent de votre adresse, à votre ton, après votre relecture.
 
 ### Peut-on garder la main sur certains clients ?
-Oui. Vous indiquez les clients à ne jamais relancer par écrit, ou à vous signaler pour un appel.
+Oui. Vous listez ceux qu'on ne relance jamais par écrit, ou qu'il faut vous signaler pour un appel.
