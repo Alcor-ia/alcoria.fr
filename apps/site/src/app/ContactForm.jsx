@@ -1,5 +1,5 @@
 // The contact form. Rendered to HTML at build time, made interactive by js/contact.js once the
-// section comes near. It posts to api/contact (server.js on the VPS, which mails contact@alcoria.fr).
+// section comes near. It posts to api/contact (apps/worker on Cloudflare, which mails contact@alcoria.fr).
 // Without that server (the preview), it opens the visitor's mail app with the message filled in.
 import { useState } from 'react';
 import { Button } from './ui/button.jsx';

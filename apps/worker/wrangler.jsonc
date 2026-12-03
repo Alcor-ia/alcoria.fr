@@ -1,0 +1,23 @@
+// Cloudflare Worker for alcoria.fr. Deployed by .github/workflows/deploy.yml (main -> production, PR -> preview URL).
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "alcoria",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "../site/dist",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "none",
+    "run_worker_first": ["/api/*"]
+  },
+  "routes": [{ "pattern": "alcoria.fr/*", "zone_name": "alcoria.fr" }],
+  "workers_dev": true,
+  "preview_urls": true,
+  "vars": {
+    "CONTACT_TO": "contact@alcoria.fr",
+    "CONTACT_FROM": "Site Alcoria <site@alcoria.fr>"
+  },
+  "ratelimits": [{ "name": "LIMITE", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } }],
+  "observability": { "enabled": true }
+}

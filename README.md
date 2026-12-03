@@ -44,22 +44,18 @@ Il arrive dans `src/app/ui/` et prend tout seul les couleurs du site (`src/css/u
 
 Le lien « Blog » apparaît dans la barre et le pied de page à partir du premier article publié. Avec Claude : skill `blog-alcoria`.
 
-## Le serveur (`apps/serveur`)
-Il sert les fichiers de `apps/site/dist` et reçoit `POST /api/contact` (nom, e-mail, message), qu'il envoie à l'équipe par l'API Resend avec l'adresse du visiteur en réponse. Champ piège contre les robots, 5 messages par adresse IP toutes les 10 minutes, envois depuis un autre site refusés.
+## En ligne : Cloudflare (`apps/worker`)
+Le site tourne sur Cloudflare, pas sur le VPS : il reste en ligne quand le VPS redémarre ou tombe.
+- Les fichiers de `apps/site/dist` sont servis par Cloudflare directement. En-têtes et cache : `apps/site/public/_headers`.
+- Le Worker `apps/worker` ne tourne que pour `POST /api/contact` : il envoie le message à l'équipe par l'API Resend, avec l'adresse du visiteur en réponse. Champ piège contre les robots, 5 messages par adresse IP et par minute, envois depuis un autre site refusés. Le code du formulaire est partagé avec le serveur bun (`apps/serveur/contact.js`).
+- **Mise en ligne automatique** (`.github/workflows/build.yml`) : chaque fusion sur `main` est mise en ligne sur alcoria.fr si la construction et les tests passent. Chaque PR reçoit une adresse d'aperçu `https://pr-<numéro>-alcoria.alcoria.workers.dev`, dans le résumé de la CI.
+- **Revenir en arrière** : tableau de bord Cloudflare, Workers & Pages → `alcoria` → Deployments → Rollback, ou `bun run wrangler rollback` dans `apps/worker`.
+- Secrets : `CLOUDFLARE_API_TOKEN` et `CLOUDFLARE_ACCOUNT_ID` dans les secrets du dépôt GitHub, la clé Resend en secret du Worker (`bun run wrangler secret put RESEND_API_KEY` dans `apps/worker`). Jamais dans le dépôt.
 
-Configuration : copier `.env.example` en `.env` à la racine et remplir `RESEND_API_KEY` (le domaine de `CONTACT_FROM` doit être vérifié dans Resend). Le fichier `.env` n'est jamais commité.
+## Le serveur bun (`apps/serveur`)
+Il sert les fichiers de `apps/site/dist` et reçoit le formulaire, comme le Worker. Utile pour tester en local ou pour héberger ailleurs que sur Cloudflare.
 
-### Sur le VPS
-```
-git pull && bun install --frozen-lockfile && bun run build
-bun run start          # à lancer avec systemd, derrière Caddy ou nginx pour le HTTPS
-```
-Exemple Caddy :
-```
-alcoria.fr {
-  reverse_proxy localhost:3000
-}
-```
+Configuration : copier `.env.example` en `.env` à la racine et remplir `RESEND_API_KEY` (le domaine de `CONTACT_FROM` doit être vérifié dans Resend). Le fichier `.env` n'est jamais commité. Puis `bun run build && bun run start`.
 
 ## Après la mise en ligne
 - Confirmer le domaine dans `site.config.json` (toutes les URL absolues en dépendent).
