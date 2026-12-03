@@ -18,13 +18,11 @@ Le skill, un fichier de consignes que votre outil d'IA suit, écrit chaque compt
 
 1. Vous donnez à votre outil d'IA vos notes, ou la transcription de l'enregistrement si les participants l'ont accepté.
 2. Le skill applique votre modèle de compte rendu : en-tête, participants, points traités, décisions, actions.
-3. Il sépare ce qui a été décidé de ce qui a seulement été discuté.
-4. Il liste les actions avec leur porteur et leur échéance, et signale celles qui n'ont ni l'un ni l'autre.
-5. Vous relisez, corrigez et diffusez comme d'habitude.
+3. Vous relisez, corrigez et diffusez comme d'habitude.
 
 ## Où il tourne et où vont les données
 
-Le skill tourne dans votre outil d'IA, Claude, ChatGPT ou Vibe de Mistral, et les notes vont là où cet outil les envoie. Pour une réunion sensible, on prend un outil sous contrat professionnel ou un modèle installé chez vous. Le skill vous appartient.
+Le skill fonctionne dans votre environnement : Claude, ChatGPT, Copilot ou un modèle européen. Les notes vont là où cet outil les envoie. Le skill vous appartient.
 
 ## Ce qu'il ne fait pas
 
@@ -32,7 +30,7 @@ Il n'enregistre pas la réunion. Quand un point reste flou dans les notes, il le
 
 ## Comment on le construit avec vous
 
-On part de vos meilleurs comptes rendus et de votre modèle s'il existe. On écrit le skill, on le teste sur une réunion réelle et on le compare au compte rendu fait à la main. Une fois corrigé, on l'installe pour l'équipe.
+On part de vos meilleurs comptes rendus et de votre modèle s'il existe. On écrit le skill, on le teste sur une réunion réelle. Une fois corrigé, on l'installe pour l'équipe.
 
 ## Questions fréquentes
 
@@ -46,4 +44,4 @@ Non, des notes prises à la main suffisent. Pour enregistrer, il faut l'accord d
 Oui. Chaque format de plus est un autre skill, construit de la même façon.
 
 ### Et si l'équipe utilise des outils différents ?
-Claude, ChatGPT et Vibe lisent le même format de skill. On l'installe là où chacun travaille.
+Le skill fonctionne dans Claude, ChatGPT, Copilot ou un modèle européen.

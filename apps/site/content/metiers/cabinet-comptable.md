@@ -7,31 +7,26 @@ metier_pluriel: "cabinets comptables"
 taille: "5 à 40 personnes"
 taches:
   - tache: "Relancer les clients pour les pièces manquantes"
-    aujourdhui: "Liste tirée du logiciel, mail écrit à la main client par client, relance oubliée en période fiscale"
     ia: "Un mail par client qui reprend la liste exacte des pièces manquantes et la date limite"
     reste: "L'envoi, et le coup de téléphone quand le client ne répond pas"
     donnees: internes
     outil: skill
   - tache: "Répondre aux questions courantes des clients par mail"
-    aujourdhui: "Le collaborateur répond entre deux révisions, ou la question attend"
     ia: "Un brouillon de réponse qui s'appuie sur les notes internes du cabinet et cite le texte de référence"
     reste: "La réponse engageante, relue et signée par le collaborateur"
     donnees: sensibles
     outil: assistant
   - tache: "Rédiger la note de synthèse qui accompagne les comptes annuels"
-    aujourdhui: "Commentaires écrits à la main à partir de la plaquette et des écarts d'une année sur l'autre"
     ia: "Un premier jet qui commente les variations, poste par poste, à partir des chiffres validés"
     reste: "L'analyse, les conseils au dirigeant et le rendez-vous de restitution"
     donnees: sensibles
     outil: skill
   - tache: "Retrouver une position du cabinet ou une note interne"
-    aujourdhui: "Recherche dans le serveur, question au collègue qui a traité un cas proche"
     ia: "Une réponse qui cite la note interne et le passage d'où elle vient"
     reste: "La vérification que la note est encore à jour"
     donnees: internes
     outil: assistant
   - tache: "Expliquer la réforme de la facturation électronique aux clients"
-    aujourdhui: "Le même mail réécrit pour chaque client, selon sa taille et son logiciel"
     ia: "Un courrier adapté à chaque catégorie de client, à partir d'une note du cabinet"
     reste: "Le conseil sur la plateforme et l'accompagnement du client"
     donnees: publiques
@@ -56,7 +51,6 @@ cadre:
 ne_pas_faire: "Arrêter un traitement fiscal à la place du collaborateur, envoyer une réponse non relue à un client, ou recevoir des bulletins de paie dans un compte gratuit."
 voisins: [conseiller-gestion-patrimoine, cabinet-conseil]
 formation: initiation-ia-equipe
-exemple: assistant-documentaire-sources
 articles: []
 sources:
   - titre: "L'Essentiel de l'Éco, experts-comptables : l'IA avance plus vite que les cabinets (baromètre Groupe SVP)"
@@ -106,7 +100,7 @@ Elle ignore enfin que tel dirigeant préfère le téléphone, ou que tel autre t
 
 ## Par où commencer
 
-Commencez par les relances de pièces, le texte le plus répétitif du cabinet. La [formation d'initiation pour toute l'équipe](/formations/initiation-ia-equipe/) pose les règles communes, par groupes de huit au plus. L'[exemple d'assistant qui répond en citant vos documents internes](/exemples/assistant-documentaire-sources/) montre ensuite l'outil pour les questions des clients. Pour décider ce qui peut sortir, on peut [venir une ou deux journées au cabinet](/#audit). Et si vos clients vous parlent d'IA, la page sur les [cabinets de conseil](/ia-pour/cabinet-conseil/) montre ce qu'en font d'autres métiers du dossier.
+Commencez par les relances de pièces, le texte le plus répétitif du cabinet. Ce qu'Alcoria propose est décrit sur la page des [formations](/formations/) et dans la section [audit](/#audit). Et si vos clients vous parlent d'IA, la page sur les [cabinets de conseil](/ia-pour/cabinet-conseil/) montre ce qu'en font d'autres métiers du dossier.
 
 ## Questions fréquentes
 
@@ -117,4 +111,4 @@ Pas dans son compte personnel. Le cabinet choisit un outil sous contrat, sans r�
 Elle prépare un brouillon depuis vos notes et les textes. Le collaborateur vérifie et signe chaque réponse, comme aujourd'hui.
 
 ### Que répondre au client qui demande quoi faire avec l'IA ?
-Commencez par ce que vous faites au cabinet. Pour ceux qui veulent aller plus loin, on peut venir chez eux, avec votre accord.
+Commencez par ce que vous faites au cabinet.

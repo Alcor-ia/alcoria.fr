@@ -14,7 +14,7 @@ En Provence-Alpes-Côte d'Azur, regardez d'abord « Mon assistant IA » : la Ré
 
 - Région Sud, « Mon assistant IA » : prestation de conseil prise en charge à 100 % pour les PME de la région d'au moins deux actifs et plus d'un an d'existence, micro-entreprises exclues ([fiche Les-aides.fr à jour du 7 juillet 2026](https://les-aides.fr/aide/dCIf3w/region-sud/mon-assistant-ia.html)).
 - OPCO : les fonds des entreprises de moins de 50 salariés sont limités, et certaines enveloppes ont fermé en 2026. AKTO a suspendu le plan de développement des compétences pour dix branches ([brève du 22 septembre 2026](https://www.akto.fr/breve/entreprises-moins-50-salaries-suspension-financement-formations-pdc/)).
-- Les formations d'Alcoria ne passent ni par l'OPCO ni par le CPF. L'entreprise les paie sur son budget.
+- Alcoria n'est pas certifiée Qualiopi : ses formations ne sont pas prises en charge directement par l'OPCO.
 
 ## Réponses rapides
 
@@ -94,9 +94,9 @@ Le salarié paie une participation forfaitaire, sauf si l'employeur abonde son c
 
 ## Ce qu'Alcoria peut faire financer aujourd'hui
 
-Rien par l'OPCO ni par le CPF, faute de certification Qualiopi. Nos formations se paient directement, au prix publié sur la page des prestations. Elles se font dans vos locaux, en groupes de 8 personnes au plus : la [formation initiation pour toute l'équipe](/formations/initiation-ia-equipe/), l'[atelier découverte de 3 h](/formations/atelier-decouverte-ia/) ou la [formation sur les devis, factures et mails](/formations/ia-devis-factures-mails/).
+Alcoria n'est pas certifiée Qualiopi : l'OPCO ne prend pas en charge ses formations directement. Ce qu'Alcoria propose est décrit sur la page des [formations](/formations/) et dans la section [audit](/#audit).
 
-Si vous cherchez un financement complet, regardez d'abord « Mon assistant IA » et votre OPCO. Notre [audit d'entreprise](/#audit) se paie directement, sans dossier à monter. Ceux qui viennent chez vous fabriquent aussi les outils.
+Si vous cherchez un financement complet, regardez d'abord « Mon assistant IA » et votre OPCO.
 
 ## Comment on a vérifié
 

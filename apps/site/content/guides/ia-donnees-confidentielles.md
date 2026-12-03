@@ -73,7 +73,6 @@ Vibe est l'assistant de Mistral qui a remplacé Le Chat en mai 2026. Par défaut
 
 Mistral héberge par défaut vos données dans l'Espace économique européen. Il y a deux exceptions. Si vous choisissez l'API américaine, les données vont aux États-Unis. Selon les fonctions utilisées, des données peuvent aussi partir un temps hors de l'UE, chez des sous-traitants. Les clients Enterprise peuvent couper ces transferts ([Mistral, où sont stockées mes données, lu le 3 décembre 2026](https://help.mistral.ai/en/articles/347629-where-do-you-store-my-data-or-my-organization-s-data)). Pour l'API, une option sans conservation des données existe sur demande ([documentation Mistral](https://docs.mistral.ai/admin/monitor-comply/privacy-data-controls)).
 
-Nous formons à ces réglages dans la [formation Vibe de Mistral en entreprise](/formations/vibe-mistral-entreprise/).
 
 ### Microsoft 365 Copilot
 
@@ -85,17 +84,17 @@ Surveillez surtout vos partages internes. Copilot voit tout ce que l'utilisateur
 
 Un modèle à poids ouverts s'installe sur un serveur que vous contrôlez, dans vos locaux ou chez un hébergeur européen. Les documents ne quittent pas cet environnement. Mistral, entre autres, publie des modèles de ce type.
 
-Il convient aux documents rouges. Un bureau d'études sous accord de confidentialité peut ainsi interroger ses dossiers sans rien envoyer à un éditeur. Nous avons déjà déployé des modèles qui gardent les données en interne. Voir [une IA hébergée chez vous pour vos dossiers confidentiels](/exemples/modele-ia-local-dossiers-confidentiels/) et [un assistant qui répond en citant vos documents internes](/exemples/assistant-documentaire-sources/).
+Il convient aux documents rouges. Un bureau d'études sous accord de confidentialité peut ainsi interroger ses dossiers sans rien envoyer à un éditeur. Nous avons déjà déployé des modèles qui gardent les données en interne.
 
 Il faut un serveur ou un hébergement, une installation, puis des mises à jour. Ces modèles sont en général moins puissants que les plus gros modèles des éditeurs. Pour chercher dans des dossiers ou résumer, ils suffisent souvent.
 
 ## Les règles à donner à l'équipe
 
-Le classement ne sert que si l'équipe le connaît. La CNIL recommande une charte interne, avec un point de contact. Notre [modèle de charte IA d'une page](/blog/charte-ia-entreprise/) reprend la liste des documents rouges et dit qui relit.
+Le classement ne sert que si l'équipe le connaît. La CNIL recommande une charte interne, avec un point de contact. Elle reprend la liste des documents rouges et dit qui relit.
 
 Cette liste des usages vous sert aussi pour l'AI Act, qui demande de former les personnes qui utilisent l'IA : voir [ce que l'AI Act demande à une PME](/guides/ai-act-pme/).
 
-Si vous voulez faire ce classement avec nous, notre [audit d'entreprise](/#audit) dit, document par document, ce qui peut sortir.
+Ce qu'Alcoria propose est décrit sur la page des [formations](/formations/) et dans la section [audit](/#audit).
 
 ## Comment on a vérifié
 

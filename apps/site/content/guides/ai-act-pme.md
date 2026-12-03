@@ -53,7 +53,7 @@ L'article 4 vise tous les fournisseurs et déployeurs, quelle que soit leur tail
 
 La Commission européenne a publié des questions-réponses sur cet article. Aucun certificat n'est exigé, et un registre interne des formations peut être tenu. Faire lire la notice de l'outil au personnel risque de ne pas suffire ([Commission, mise à jour du 26 novembre 2026](https://digital-strategy.ec.europa.eu/en/faqs/ai-literacy-questions-answers)). Les mesures s'adaptent au rôle de chacun et aux risques des outils.
 
-Prenez une entreprise du bâtiment de quinze personnes qui utilise Vibe pour ses devis et ses mails. Pour le bureau, une demi-journée de prise en main et une [charte d'une page](/blog/charte-ia-entreprise/) forment un premier jeu de mesures. Notez qui a été formé, et quand. Le conducteur de travaux qui ne touche pas à l'outil n'a pas besoin de la même formation.
+Prenez une entreprise du bâtiment de quinze personnes qui utilise Vibe pour ses devis et ses mails. Pour le bureau, une demi-journée de prise en main et une charte d'une page forment un premier jeu de mesures. Notez qui a été formé, et quand. Le conducteur de travaux qui ne touche pas à l'outil n'a pas besoin de la même formation.
 
 ## Les pratiques interdites
 
@@ -70,7 +70,7 @@ Une caméra qui suit l'humeur des équipes, vendue comme outil de bien-être, to
 
 L'article 50 du [règlement](https://eur-lex.europa.eu/eli/reg/2024/1689/oj/fra) s'applique depuis le 2 août 2026. Un déployeur doit surtout signaler deux choses. La première, une image, un son ou une vidéo générés ou modifiés par IA qui imitent une personne, un lieu ou un événement réel (un « hypertrucage »). La seconde, un texte généré par IA et publié pour informer le public sur un sujet d'intérêt général, sauf si une personne l'a relu et en assume la responsabilité éditoriale.
 
-À notre lecture, un courtier qui fait rédiger ses mails clients par l'IA et les relit n'est pas visé. Une agence immobilière qui publie une vidéo truquée d'un appartement doit la signaler.
+Une agence immobilière qui publie une vidéo truquée d'un appartement doit la signaler. Pour un texte relu par une personne avant envoi, lisez l'article 50 ou demandez à votre organisation professionnelle.
 
 ## Le haut risque : recrutement, crédit, assurance
 
@@ -90,15 +90,15 @@ La liste des usages sert aussi au RGPD si des données personnelles passent dans
 
 ## Ce qu'Alcoria peut faire
 
-Nos formations se font dans vos locaux, en groupes de 8 personnes au plus, sur les outils de votre équipe. La date, les participants et le programme de chaque session vont dans votre registre. Vous pouvez choisir la [formation initiation pour toute l'équipe](/formations/initiation-ia-equipe/), l'[atelier découverte de 3 h](/formations/atelier-decouverte-ia/), ou une journée sur [Vibe de Mistral](/formations/vibe-mistral-entreprise/).
+Ce qu'Alcoria propose est décrit sur la page des [formations](/formations/) et dans la section [audit](/#audit).
 
-Notre [audit d'entreprise](/#audit) produit la liste de vos usages et des données qu'ils touchent. Pour la méthode pas à pas, voir [par où commencer avec l'IA dans une PME](/guides/ia-pme-par-ou-commencer/).
+Pour la méthode pas à pas, voir [par où commencer avec l'IA dans une PME](/guides/ia-pme-par-ou-commencer/).
 
 Nous ne donnons pas de conseil juridique. Pour un cas à haut risque ou une question d'interprétation, adressez-vous à un avocat ou à votre organisation professionnelle.
 
 ## Comment on a vérifié
 
-Les articles cités du règlement 2024/1689 (3, 4, 5, 25, 26, 50, 99, 113 et annexe III) renvoient au texte de 2024 publié sur EUR-Lex. Le 3 décembre 2026, nous avons consulté la fiche EUR-Lex du règlement 2026/1744 (adopté le 8 juillet 2026, en vigueur le 27 juillet 2026), sans pouvoir ouvrir son texte intégral. La nouvelle rédaction de l'article 4 et les reports viennent donc de Cuatrecasas (24 juillet 2026) et du JDN (13 novembre 2026), qui concordent. Si l'omnibus modifie un autre article cité ici, ce guide ne le reflète pas encore. Le schéma des autorités françaises vient de la page de la DGE. Les questions-réponses de la Commission ont été lues le même jour. Ce guide sera mis à jour à chaque nouvelle ligne directrice ou modification du texte.
+Les articles cités du règlement 2024/1689 (3, 4, 5, 25, 26, 50, 99, 113 et annexe III) renvoient au texte de 2024 publié sur EUR-Lex. Le 3 décembre 2026, nous avons consulté la fiche EUR-Lex du règlement 2026/1744 (adopté le 8 juillet 2026, en vigueur le 27 juillet 2026), sans pouvoir ouvrir son texte intégral. La nouvelle rédaction de l'article 4 et les reports viennent donc de Cuatrecasas (24 juillet 2026) et du JDN (13 novembre 2026), qui concordent. Si l'omnibus modifie un autre article cité ici, ce guide ne le reflète pas encore. Le schéma des autorités françaises vient de la page de la DGE. Les questions-réponses de la Commission ont été lues le même jour.
 
 ## Questions fréquentes
 

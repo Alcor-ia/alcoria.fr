@@ -7,31 +7,26 @@ metier_pluriel: "bureaux d'études techniques"
 taille: "5 à 40 personnes"
 taches:
   - tache: "Adapter un CCTP de lot à un nouveau projet"
-    aujourdhui: "Copie du CCTP d'une opération proche, puis recherche à la main des articles à changer"
     ia: "La liste des articles qui contredisent le programme ou les choix de l'APD, avec une proposition de rédaction"
     reste: "Le choix technique, la référence aux normes et la validation par le chef de projet"
     donnees: internes
     outil: skill
   - tache: "Écrire le mémoire technique d'une réponse à appel d'offres"
-    aujourdhui: "Un mémoire type recollé, réécrit la veille de la remise"
     ia: "Un premier jet qui suit le règlement de consultation, critère par critère, à partir de vos références"
     reste: "La méthodologie propre à l'opération, les moyens réels et les noms de l'équipe"
     donnees: internes
     outil: skill
   - tache: "Rédiger le compte rendu de réunion de chantier ou de synthèse"
-    aujourdhui: "Notes prises en réunion, mises au propre le lendemain"
     ia: "Un compte rendu au format du bureau, avec les actions par lot et par intervenant"
     reste: "La relecture et la diffusion sous votre nom"
     donnees: internes
     outil: assistant
   - tache: "Analyser les devis des entreprises en phase VISA ou ACT"
-    aujourdhui: "Lecture ligne à ligne, tableau comparatif dans Excel"
     ia: "Un tableau qui aligne les postes, signale les oublis et les écarts de quantités"
     reste: "L'avis rendu au maître d'ouvrage"
     donnees: internes
     outil: skill
   - tache: "Relire une note de calcul avant envoi"
-    aujourdhui: "Relecture par un collègue quand il a le temps"
     ia: "Une relecture de forme : hypothèses manquantes, unités incohérentes, renvois cassés"
     reste: "Le calcul lui-même et sa vérification par l'ingénieur qui signe"
     donnees: sensibles
@@ -109,7 +104,7 @@ Elle ne voit pas le site. Un CCTP propre sur le papier peut ignorer une gaine tr
 
 ## Par où commencer
 
-Prenez un livrable que le bureau produit chaque semaine, le compte rendu ou le CCTP d'un lot. La [formation pour rédiger vos rapports avec l'IA](/formations/ia-redaction-rapports/) se fait sur vos propres pièces, à huit personnes au plus. L'[exemple de skill qui met les rapports au même format](/exemples/skill-rapports-meme-format/) montre l'outil qu'on peut construire ensuite. Si vos techniciens écrivent déjà des scripts, la [formation Claude Code](/formations/claude-code-profils-techniques/) leur parlera davantage. L'[audit sur place](/#audit) commence par recenser ce que vos ingénieurs font déjà avec l'IA.
+Prenez un livrable que le bureau produit chaque semaine, le compte rendu ou le CCTP d'un lot. L'[exemple de skill qui met les rapports au même format](/exemples/skill-rapports-meme-format/) montre l'outil qu'on peut construire ensuite. Ce qu'Alcoria propose est décrit sur la page des [formations](/formations/) et dans la section [audit](/#audit).
 
 ## Questions fréquentes
 

@@ -7,31 +7,26 @@ metier_pluriel: "garages automobiles"
 taille: "2 à 20 personnes"
 taches:
   - tache: "Expliquer le devis de réparation au client"
-    aujourdhui: "Le devis sort du logiciel avec des références de pièces, et on réexplique tout au téléphone"
     ia: "Quelques lignes claires jointes au devis : ce qui est usé, ce qui presse, ce qui peut attendre"
     reste: "Le diagnostic, les pièces, le temps barème et le prix"
     donnees: internes
     outil: skill
   - tache: "Demander l'accord pour un travail non prévu"
-    aujourdhui: "Le mécanicien trouve autre chose en démontant, on appelle le client, il ne répond pas, la voiture attend sur le pont"
     ia: "Un message prêt à partir avec la photo, le travail proposé, le prix et le choix entre pièce neuve et pièce de réemploi"
     reste: "Le constat et le prix ; aucun travail ne commence sans l'accord du client"
     donnees: internes
     outil: assistant
   - tache: "Répondre aux avis en ligne"
-    aujourdhui: "On y pense une fois par mois, et l'avis négatif reste sans réponse ou reçoit une réponse énervée"
     ia: "Un brouillon de réponse pour chaque avis, posé, qui reprend les faits du dossier"
     reste: "Ce qu'on reconnaît, ce qu'on propose, et la publication"
     donnees: publiques
     outil: assistant
   - tache: "Relancer les factures des clients professionnels"
-    aujourdhui: "Les flottes et les artisans paient à trente jours, et les retards se voient tard"
     ia: "La liste des factures en retard et une relance par client, au ton du garage"
     reste: "Le choix de relancer, d'appeler ou de garder un véhicule"
     donnees: internes
     outil: agent
   - tache: "Préparer les rappels d'entretien et de contrôle technique"
-    aujourdhui: "Rarement faits, faute de temps, alors que l'historique est dans le logiciel"
     ia: "La liste des véhicules à revoir et un message personnalisé pour chacun"
     reste: "Le choix des clients à relancer et le moment"
     donnees: internes
@@ -50,7 +45,6 @@ cadre:
 ne_pas_faire: "L'IA ne pose pas de diagnostic à la place du mécanicien et n'envoie jamais une demande d'accord ou une réponse publique sans relecture."
 voisins: [transport-routier, serrurier-metallier, entreprise-nettoyage]
 formation: ia-devis-factures-mails
-exemple: relance-factures-impayees
 articles: []
 sources:
   - titre: "ANFA, Autofocus n° 119 : enjeux et usages de l'intelligence artificielle dans les services de l'automobile"
@@ -88,7 +82,7 @@ Les offres d'emploi de secrétaire de garage listent la facturation, les rendez-
 
 ## Ce qui ne doit pas sortir du garage
 
-La plaque, le numéro de série, le kilométrage et le nom du propriétaire forment une fiche complète sur une personne. Vos remises fournisseurs intéressent aussi vos concurrents. Rien de tout ça ne va dans un compte gratuit. L'outil se branche sur votre logiciel de garage, avec un service d'IA sous contrat qui ne garde pas les données.
+La plaque, le numéro de série, le kilométrage et le nom du propriétaire forment une fiche complète sur une personne. Vos remises fournisseurs intéressent aussi vos concurrents. Rien de tout ça ne va dans un compte gratuit.
 
 ## Ce qu'elle fait mal
 
@@ -96,7 +90,7 @@ Elle ne diagnostique pas. Elle peut proposer une piste à partir d'un bruit déc
 
 ## Par où commencer
 
-Commencez par la demande d'accord pour les travaux en plus : elle revient chaque jour et bloque des ponts. La [formation devis, factures et mails](/formations/ia-devis-factures-mails/) se fait sur vos devis et vos messages réels. Pour les retards de paiement des flottes, voyez ensuite [l'outil qui prépare les relances](/exemples/relance-factures-impayees/). L'audit, chez vous, dit par quoi continuer.
+Commencez par la demande d'accord pour les travaux en plus. Ce qu'Alcoria propose est décrit sur la page des [formations](/formations/) et dans la section [audit](/#audit).
 
 ## Questions fréquentes
 

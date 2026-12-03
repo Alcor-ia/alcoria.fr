@@ -7,31 +7,26 @@ metier_pluriel: "cabinets de conseil"
 taille: "3 à 30 personnes"
 taches:
   - tache: "Répondre à un appel d'offres ou écrire une proposition commerciale"
-    aujourdhui: "Une ancienne proposition reprise, adaptée à la main au cahier des charges du client"
     ia: "Un premier jet qui suit le cahier des charges point par point, à partir de vos propositions gagnées"
     reste: "La démarche, le chiffrage en jours et la lecture politique du client"
     donnees: internes
     outil: skill
   - tache: "Synthétiser une série d'entretiens de diagnostic"
-    aujourdhui: "Relecture de vingt comptes rendus, grille d'analyse remplie à la main"
     ia: "Une grille par thème, avec pour chaque constat les entretiens qui le portent"
     reste: "L'interprétation, et ce qu'on choisit de dire au commanditaire"
     donnees: sensibles
     outil: skill
   - tache: "Mettre au propre les comptes rendus de comité de pilotage"
-    aujourdhui: "Notes prises pendant la réunion, compte rendu envoyé avec plusieurs jours de retard"
     ia: "Un compte rendu au format du cabinet avec décisions, actions et porteurs"
     reste: "La relecture avant envoi au client"
     donnees: internes
     outil: assistant
   - tache: "Rédiger le rapport de diagnostic et le support de restitution"
-    aujourdhui: "Un consultant écrit, l'associé réécrit la moitié la veille de la restitution"
     ia: "Un plan et des paragraphes au ton du cabinet, avec les preuves rattachées à chaque recommandation"
     reste: "Les recommandations et leur ordre"
     donnees: sensibles
     outil: skill
   - tache: "Retrouver une référence ou un livrable passé"
-    aujourdhui: "Recherche dans le serveur partagé, ou question à l'associé qui se souvient"
     ia: "Une réponse qui cite le livrable et le passage d'où elle vient"
     reste: "Le choix de ce qui peut être réutilisé chez un autre client"
     donnees: internes
@@ -104,7 +99,7 @@ Sans vos propositions comme modèle, elle écrit celle que vos concurrents reço
 
 ## Par où commencer
 
-Choisissez le document que l'associé réécrit le plus souvent, en général la proposition ou le rapport de diagnostic. La [formation Claude pour l'équipe](/formations/claude-pour-equipe/) installe des projets partagés pour que chacun parte des mêmes modèles. L'[exemple de skill pour les comptes rendus de réunion](/exemples/synthese-comptes-rendus-reunion/) montre ensuite un premier outil simple. L'[audit d'entreprise](/#audit) dit quels dossiers peuvent passer dans un outil en ligne.
+Choisissez le document que l'associé réécrit le plus souvent, en général la proposition ou le rapport de diagnostic. L'[exemple de skill pour les comptes rendus de réunion](/exemples/synthese-comptes-rendus-reunion/) montre ensuite un premier outil simple. Ce qu'Alcoria propose est décrit sur la page des [formations](/formations/) et dans la section [audit](/#audit).
 
 ## Questions fréquentes
 

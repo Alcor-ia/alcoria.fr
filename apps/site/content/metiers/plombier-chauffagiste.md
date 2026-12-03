@@ -7,31 +7,26 @@ metier_pluriel: "plombiers chauffagistes"
 taille: "1 à 15 personnes"
 taches:
   - tache: "Mettre au propre l'attestation d'entretien de chaudière"
-    aujourdhui: "Remplie sur un carnet à souches ou une tablette, parfois retapée au bureau pour l'envoyer par mail"
     ia: "L'attestation rédigée depuis les mesures et les remarques dictées devant la chaudière, avec les conseils au client"
     reste: "Les mesures, le contrôle du monoxyde de carbone et la signature du technicien"
     donnees: internes
     outil: skill
   - tache: "Relancer les contrats d'entretien avant l'hiver"
-    aujourdhui: "On reprend le fichier des clients de l'an dernier et on appelle, souvent quand les appels de panne ont déjà commencé"
     ia: "La liste des entretiens à prévoir, un message de rappel par client et une proposition de tournée par secteur"
     reste: "Le calage des rendez-vous et les clients qu'on rappelle soi-même"
     donnees: internes
     outil: agent
   - tache: "Trier les demandes de dépannage"
-    aujourdhui: "Messages vocaux, SMS avec photo de fuite et mails, lus entre deux interventions"
     ia: "Un résumé de chaque demande, classée par urgence, avec les questions à poser avant de se déplacer"
     reste: "La décision de partir tout de suite ou de caler un créneau"
     donnees: internes
     outil: assistant
   - tache: "Rédiger le devis de dépannage ou de réparation"
-    aujourdhui: "Écrit sur place à la main ou tapé le soir, avec le risque d'oublier une mention"
     ia: "Le descriptif rédigé depuis la note d'intervention, dans un modèle qui porte déjà les mentions obligatoires"
     reste: "Le diagnostic, les pièces, le prix et l'accord du client avant de commencer"
     donnees: internes
     outil: skill
   - tache: "Préparer le devis de remplacement de chaudière ou de pompe à chaleur"
-    aujourdhui: "Comparaison de plusieurs matériels, fiches techniques à recopier, explication des aides au téléphone"
     ia: "Un devis rédigé en deux options, avec un mot clair au client sur ce qui change pour lui"
     reste: "Le dimensionnement, le choix du matériel et ce qu'on dit des aides"
     donnees: internes
@@ -53,7 +48,6 @@ cadre:
 ne_pas_faire: "L'IA ne pose pas de diagnostic à partir d'une photo, ne remplit pas une mesure de combustion qu'on ne lui a pas donnée et ne promet pas de montant d'aide à un client."
 voisins: [electricien, entreprise-batiment, climatisation-frigoriste]
 formation: ia-devis-factures-mails
-exemple: devis-note-vocale-chantier
 articles: []
 sources:
   - titre: "Service-public.fr, Entretien annuel de la chaudière : quelles règles ?"
@@ -101,7 +95,7 @@ Elle ne sent pas l'odeur de gaz et n'entend pas le brûleur qui claque. Sur une 
 
 ## Par où commencer
 
-Commencez par les attestations : elles tombent toutes à l'automne et se ressemblent d'une chaudière à l'autre. Pour les devis et les mails, la [formation devis, factures et mails](/formations/ia-devis-factures-mails/) travaille sur vos propres modèles. Voyez ensuite [l'outil qui prépare un devis depuis une note vocale](/exemples/devis-note-vocale-chantier/) et, pour les messages de dépannage, [le tri des mails entrants](/exemples/tri-mails-entrants/).
+Commencez par les attestations : elles tombent toutes à l'automne et se ressemblent d'une chaudière à l'autre. Ce qu'Alcoria propose est décrit sur la page des [formations](/formations/) et dans la section [audit](/#audit).
 
 ## Questions fréquentes
 

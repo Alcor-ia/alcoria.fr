@@ -10,7 +10,7 @@ brouillon: true
 
 Un exemple de ce qu'on peut fabriquer chez vous. Cet outil n'a pas encore été livré à une entreprise.
 
-Dans un cabinet de cinq ou dix personnes, chaque rapport ressemble un peu à son auteur. L'un met la synthèse au début, l'autre à la fin, et les formules de réserve changent d'un dossier à l'autre. L'associé qui relit passe autant de temps sur la forme que sur le fond.
+Quand plusieurs personnes écrivent les rapports, le plan et les formules de réserve peuvent changer d'un auteur à l'autre. Ce skill fixe la forme pour tout le monde.
 
 ## Ce que fait l'outil
 
@@ -24,7 +24,7 @@ Un skill est un fichier de consignes que l'outil d'IA du cabinet suit chaque foi
 
 ## Où il tourne et où vont les données
 
-Le skill tourne dans l'outil que le cabinet utilise déjà, Claude, ChatGPT ou Vibe de Mistral. Les données vont là où cet outil les envoie, ni plus ni moins. Si vos dossiers doivent rester en Europe ou au cabinet, on choisit l'outil avant d'écrire une ligne. Le skill vous appartient et marche sans nous.
+Le skill fonctionne dans votre environnement : Claude, ChatGPT, Copilot ou un modèle européen. Les données vont là où cet outil les envoie, ni plus ni moins. Le skill vous appartient et marche sans nous.
 
 ## Ce qu'il ne fait pas
 
@@ -32,7 +32,7 @@ Les conclusions et la relecture restent à la personne qui signe. Le skill ne va
 
 ## Comment on le construit avec vous
 
-On part de vos rapports, les bons comme les moins bons, pour en tirer la structure, les règles d'écriture et les contrôles que personne n'a jamais écrits. On teste le skill sur un dossier réel, on compare au rapport fait à la main, on corrige. Puis on le confie à l'équipe, et on décide qui le fait évoluer quand vos gabarits changent.
+On part de vos rapports, les bons comme les moins bons, pour en tirer la structure, les règles d'écriture et les contrôles que personne n'a jamais écrits. On teste le skill sur un dossier réel et on corrige. Puis on le confie à l'équipe, et on décide qui le fait évoluer quand vos gabarits changent.
 
 ## Questions fréquentes
 

@@ -7,37 +7,31 @@ metier_pluriel: "entreprises du bâtiment"
 taille: "5 à 30 personnes"
 taches:
   - tache: "Rédiger le devis après la visite"
-    aujourdhui: "Le métré est pris sur un carnet, le devis est tapé le soir dans le logiciel, ouvrage par ouvrage"
     ia: "Un premier devis rédigé depuis la note de visite, avec les ouvrages de votre bibliothèque et vos prix"
     reste: "Les quantités, les prix, la marge et la signature restent au chef d'entreprise"
     donnees: internes
     outil: agent
   - tache: "Préparer les situations de travaux"
-    aujourdhui: "L'avancement est estimé lot par lot, puis recopié dans un tableau ou le logiciel chaque fin de mois"
     ia: "Le tableau d'avancement pré-rempli depuis les comptes rendus de chantier, et le mail d'envoi au maître d'ouvrage"
     reste: "Le pourcentage d'avancement validé sur place et le montant facturé"
     donnees: internes
     outil: skill
   - tache: "Relancer les factures et les situations impayées"
-    aujourdhui: "On s'en aperçoit en regardant la trésorerie, puis on appelle ou on écrit quand on a un moment"
     ia: "La liste des retards tirée du logiciel, et une relance écrite au bon ton pour chaque client"
     reste: "Le choix d'appeler, d'attendre ou d'envoyer une mise en demeure"
     donnees: internes
     outil: agent
   - tache: "Monter le planning des équipes de la semaine"
-    aujourdhui: "Sur un tableau blanc ou un tableur, refait chaque vendredi et à chaque imprévu"
     ia: "Une proposition de planning depuis les chantiers en cours, les absences et les livraisons annoncées"
     reste: "Les arbitrages entre chantiers et le choix de qui part où"
     donnees: internes
     outil: assistant
   - tache: "Écrire le compte rendu de chantier et la liste des réserves"
-    aujourdhui: "Des photos et des notes vocales sur le téléphone, mises au propre quand on y pense"
     ia: "Un compte rendu au format de l'entreprise depuis les notes et les photos, avec la liste des réserves à lever"
     reste: "Ce qui est constaté, et ce qu'on signe au procès-verbal de réception"
     donnees: internes
     outil: skill
   - tache: "Préparer le mémoire technique d'un appel d'offres"
-    aujourdhui: "Repris du dernier mémoire, adapté à la main au règlement de consultation"
     ia: "Un premier jet qui suit le plan demandé par l'acheteur, à partir de vos anciens mémoires et de vos références"
     reste: "Le prix, les moyens réellement engagés et la décision de répondre"
     donnees: internes
@@ -61,7 +55,6 @@ cadre:
 ne_pas_faire: "L'IA ne fixe pas un prix, ne calcule pas une quantité qu'on ne lui a pas donnée et n'envoie aucun devis ni aucune relance sans relecture."
 voisins: [plombier-chauffagiste, electricien, menuisier, maitre-oeuvre]
 formation: ia-devis-factures-mails
-exemple: relance-factures-impayees
 articles: []
 sources:
   - titre: "CAPEB, baromètre Artisanté 2025 : santé et conditions de travail des artisans du BTP"
@@ -116,7 +109,7 @@ Elle ne voit pas le chantier. Si la note oublie qu'il faut un échafaudage côt�
 
 ## Par où commencer
 
-Commencez par le document qui vous prend le plus de soirées, souvent le devis. La formation sur [les devis, les factures et les mails](/formations/ia-devis-factures-mails/) se fait sur vos propres devis. Pour les impayés, voyez ensuite [l'outil de relance](/exemples/relance-factures-impayees/) ; pour les devis, [celui qui part d'une note vocale](/exemples/devis-note-vocale-chantier/). L'audit, un ou deux jours chez vous, dit quoi confier à l'IA et dans quel ordre.
+Commencez par le document qui vous prend le plus de soirées, souvent le devis. Ce qu'Alcoria propose est décrit sur la page des [formations](/formations/) et dans la section [audit](/#audit).
 
 ## Questions fréquentes
 

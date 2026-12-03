@@ -7,31 +7,26 @@ metier_pluriel: "courtiers en assurance"
 taille: "2 à 30 personnes"
 taches:
   - tache: "Rédiger les motifs de la lettre de conseil"
-    aujourdhui: "Un modèle Word repris pour chaque client, complété à la main à partir du recueil des besoins"
     ia: "Un premier jet des motifs, phrase par phrase, rattaché aux réponses du questionnaire et au tableau de garanties"
     reste: "Le choix du contrat, la vérification de chaque motif et la signature"
     donnees: sensibles
     outil: skill
   - tache: "Comparer les garanties de plusieurs propositions d'assureurs"
-    aujourdhui: "Lecture des conditions générales et particulières, report à la main dans un tableau"
     ia: "Un tableau qui aligne plafonds, franchises et exclusions, avec la page source de chaque ligne"
     reste: "Le contrôle de chaque chiffre dans le document de l'assureur"
     donnees: internes
     outil: skill
   - tache: "Tenir le compte rendu du rendez-vous client"
-    aujourdhui: "Notes manuscrites ou dictées, retapées le soir ou jamais"
     ia: "Un compte rendu structuré à partir des notes, qui sert ensuite au recueil des besoins"
     reste: "La relecture, et le tri de ce qui n'a rien à faire dans le dossier"
     donnees: sensibles
     outil: assistant
   - tache: "Signaler les réponses incohérentes ou manquantes du recueil"
-    aujourdhui: "Repérées à la relecture du dossier, parfois après la souscription"
     ia: "Une liste des questions sans réponse et des contradictions entre deux réponses"
     reste: "Le rappel du client et la mise à jour du questionnaire"
     donnees: sensibles
     outil: skill
   - tache: "Préparer la relance de renouvellement d'un contrat d'entreprise"
-    aujourdhui: "Un courrier type et un tableau Excel des échéances"
     ia: "Un courrier qui reprend la sinistralité de l'année et les points à revoir"
     reste: "La décision de remettre le contrat en concurrence"
     donnees: internes
@@ -56,7 +51,6 @@ cadre:
 ne_pas_faire: "Choisir le contrat à la place du courtier, inventer un motif que le dossier ne justifie pas, ou recevoir un questionnaire de santé dans un outil qui garde les saisies."
 voisins: [conseiller-gestion-patrimoine, cabinet-comptable]
 formation: ia-redaction-rapports
-exemple: modele-ia-local-dossiers-confidentiels
 articles: []
 sources:
   - titre: "ACPR, recommandation 2024-R-02 sur le recueil des informations relatives au client pour le devoir de conseil"
@@ -100,7 +94,7 @@ Un questionnaire de santé de prévoyance ou d'assurance emprunteur contient des
 
 Coller ce questionnaire dans un compte ChatGPT personnel l'envoie chez un éditeur américain, qui peut réutiliser les saisies. La [CNIL](https://cnil.fr/fr/les-questions-reponses-de-la-cnil-sur-lutilisation-dun-systeme-dia-generative) déconseille d'y mettre des données personnelles et préfère un outil installé chez soi pour les documents sensibles. Les conditions particulières d'un client entreprise sont moins délicates, mais restent couvertes par vos engagements de confidentialité.
 
-En pratique, on trie les dossiers par type. Le comparatif de garanties anonymisé peut passer dans un outil en ligne hébergé en Europe. Le questionnaire médical reste sur un modèle qui tourne au cabinet.
+Un comparatif de garanties anonymisé et un questionnaire médical n'ont pas la même sensibilité : le second relève des données de santé (voir la CNIL, plus haut).
 
 ## Ce qu'elle fait mal
 
@@ -112,7 +106,7 @@ Sans consigne, elle écrit des motifs vrais pour n'importe quel client, exacteme
 
 ## Par où commencer
 
-Commencez par une seule lettre de conseil, sur un type de contrat que vous placez souvent. On l'écrit avec vous dans un [atelier de trois heures au cabinet](/formations/atelier-decouverte-ia/), sur un dossier anonymisé. Si toute l'équipe rédige, la [formation à la rédaction de rapports avec l'IA](/formations/ia-redaction-rapports/) travaille sur vos propres modèles. Pour les questionnaires de santé, l'[exemple d'IA hébergée au cabinet](/exemples/modele-ia-local-dossiers-confidentiels/) montre l'outil à installer ensuite. L'[audit d'une ou deux journées](/#audit) fait le tri complet entre ce qui peut sortir et ce qui reste.
+Commencez par une seule lettre de conseil, sur un type de contrat que vous placez souvent. Ce qu'Alcoria propose est décrit sur la page des [formations](/formations/) et dans la section [audit](/#audit).
 
 ## Questions fréquentes
 
@@ -126,4 +120,4 @@ Non, ce sont des données de santé. Il leur faut un outil qui ne garde pas les 
 Elle remplit un tableau depuis les documents que vous lui donnez, sans aller chercher les offres, et se trompe parfois de version. Vérifiez chaque ligne.
 
 ### Faut-il prévenir les clients que le cabinet utilise l'IA ?
-À notre connaissance, aucun texte propre au courtage ne l'impose aujourd'hui. Posez la question à votre syndicat professionnel.
+Posez la question à votre syndicat professionnel, qui suit les textes du courtage.
