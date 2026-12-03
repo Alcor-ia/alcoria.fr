@@ -3,13 +3,24 @@ on:
   pull_request:
   push:
     branches: [main]
+permissions:
+  contents: read
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      # the repository uses SHA-256 object ids, which actions/checkout cannot fetch yet
+      - name: checkout
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}.git"
+          git fetch -q --depth=1 origin "${{ github.sha }}"
+          git checkout -q FETCH_HEAD
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: '1.4.4'
       - run: bun install --frozen-lockfile
       - run: bun run build
+      - run: bun test

@@ -11,7 +11,7 @@ Lire d'abord `.claude/product-marketing.md` (faits, interdits, ton).
 
 1. **Choisir la question.** Un article répond à une question qu'un dirigeant du Vaucluse taperait dans Google ou poserait à ChatGPT. Le titre reprend ses mots (« Combien coûte un audit IA pour une PME ? »), pas un slogan.
 2. **Partir de la source.** Post LinkedIn, passage du manifeste, note de Tom ou Gabriel. Ne rien ajouter qui ne soit pas dans la source ou dans `.claude/product-marketing.md`. Un chiffre sans source vérifiable ne passe pas.
-3. **Écrire le fichier** `content/blog/<slug>.md` à partir de `content/blog/_exemple.md` :
+3. **Écrire le fichier** `apps/site/content/blog/<slug>.md` à partir de `apps/site/content/blog/_exemple.md` :
    - frontmatter `titre`, `description` (150 caractères environ), `date`, `auteur` (`tom` ou `gabriel`), `tags`, `brouillon: true` tant que l'auteur n'a pas relu ;
    - premier paragraphe : la réponse directe, 40 à 60 mots, compréhensible seule ;
    - un `##` par sous-question, chaque section commence par sa réponse en une ou deux phrases ;

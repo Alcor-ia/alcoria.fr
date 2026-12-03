@@ -7,4 +7,4 @@
 - **Concurrence** : ne jamais écrire qu'Alcoria est « la seule » agence de quoi que ce soit dans la région.
 - **Prix** : ne jamais inventer de prix. La grille est tenue par Gabriel.
 - **Langue et ton** : français, phrases courtes, concret. Jamais « expert », jamais « ingénieurs IA ». Pas de surtitres ni de sous-titres décoratifs. Pas de triades, pas de « ce n'est pas X, c'est Y », pas de révélation après deux-points.
-- **Site** : générateur statique maison (`build.mjs`), articles en Markdown dans `content/blog/`. Données structurées, sitemap, robots.txt, llms.txt et RSS sont produits au build depuis `site.config.json`.
+- **Site** : générateur statique maison (`apps/site/build.js`, pages en React), articles en Markdown dans `apps/site/content/blog/`. Données structurées, sitemap, robots.txt, llms.txt et RSS sont produits au build depuis `apps/site/site.config.json`.

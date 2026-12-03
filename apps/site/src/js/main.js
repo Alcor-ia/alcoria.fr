@@ -3,6 +3,10 @@ import './plonge.js';
 import './ui.js';
 import './pied.js';
 import './compagnon.js';
+
+// the contact form becomes interactive (React) only when its section comes near
+const ile = document.querySelector('[data-ile]');
+if (ile) new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { o.disconnect(); import('./contact.js'); } }, { rootMargin: '900px 0px' }).observe(ile);
 // studio scenes); desktops get the live three.js scenes, loaded only then (app3d.js).
 // iOS notes: each video is fetched whole and played from a blob: URL (Safari will not play mp4 from a
 // server that ignores Range requests), attributes are set before the source, and if autoplay is refused
@@ -49,8 +53,7 @@ if (coarse) {
   // the hero video shows first; the live hero scene is then built in the background and takes over
   // (the dive zooms a lot on the star: a video frame blurs, real geometry stays sharp)
   if (!reduced && document.querySelector('[data-plein]')) {
-    const go = () => setTimeout(() => { window.heroSeul = true; import('./scenes3d.js'); }, 600);
-    if (document.readyState === 'complete') go(); else addEventListener('load', go, { once: true });
+    window.heroSeul = true; import('./scenes3d.js');
   }
 } else {
   import('./scenes3d.js');
