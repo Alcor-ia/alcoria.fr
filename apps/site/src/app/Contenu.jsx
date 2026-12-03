@@ -40,7 +40,7 @@ function Fiche({ type, c, offre }) {
     : type === 'exemples' ? [['Pour qui', c.pour]] : [];
   if (!lignes.length) return null;
   return (
-    <dl className="fiche">
+    <dl className="faits">
       {lignes.filter(([, v]) => v).map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
       {type === 'formations' && c.objectifs?.length > 0 && (
         <div><dt>Vous saurez</dt><dd><ul>{c.objectifs.map(o => <li key={o}>{o}</li>)}</ul></dd></div>

@@ -306,14 +306,14 @@ p { text-wrap: pretty; }
 .nav.fond:not(.clair) { background: rgba(14,23,51,.82); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
 
 /* v1.15 content pages: fact sheet (formations, examples), tasks table (métiers), links under the text, hubs */
-.fiche { margin: clamp(32px, 4vw, 52px) 0 0; border-top: 1px solid var(--trait); }
-.fiche > div { display: grid; grid-template-columns: minmax(7em, 11em) 1fr; gap: .3em 1.5em; padding: .9em 0; border-bottom: 1px solid var(--trait); }
-.fiche dt { font: 600 .9rem/1.5 var(--f-texte); color: var(--gris); padding-top: .1em; }
-.fiche dd { margin: 0; line-height: 1.55; }
-.fiche ul { margin: 0; padding-left: 1.1em; }
-.fiche li + li { margin-top: .3em; }
-.fiche li::marker { color: var(--orfonce); }
-@media (max-width: 560px) { .fiche > div { grid-template-columns: 1fr; } }
+.faits { margin: clamp(32px, 4vw, 52px) 0 0; border-top: 1px solid var(--trait); }
+.faits > div { display: grid; grid-template-columns: minmax(7em, 11em) 1fr; gap: .3em 1.5em; padding: .9em 0; border-bottom: 1px solid var(--trait); }
+.faits dt { font: 600 .9rem/1.5 var(--f-texte); color: var(--gris); padding-top: .1em; }
+.faits dd { margin: 0; line-height: 1.55; }
+.faits ul { margin: 0; padding-left: 1.1em; }
+.faits li + li { margin-top: .3em; }
+.faits li::marker { color: var(--orfonce); }
+@media (max-width: 560px) { .faits > div { grid-template-columns: 1fr; } }
 .prose table.taches { font-size: .88em; line-height: 1.45; }
 .prose .taches th, .prose .taches td { vertical-align: top; min-width: 9em; }
 .prose .taches thead th { font: 600 .85rem/1.3 var(--f-texte); color: var(--gris); border-bottom-color: var(--encre); }
