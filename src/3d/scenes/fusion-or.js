@@ -62,6 +62,16 @@ export function setup({ stage, camera, scene, ancre }) {
   }
 
   const poolColor = pool.material.color.clone();
+  // the light of the star, in front of the symbol: it stays over the page and only leaves the frame when the
+  // camera flies past it (normal blending, so it tints the papier instead of burning it to white)
+  const halo = (() => {
+    const n = 128, c = document.createElement('canvas'); c.width = c.height = n;
+    const g = c.getContext('2d'), r = g.createRadialGradient(n / 2, n / 2, 0, n / 2, n / 2, n / 2);
+    r.addColorStop(0, '#fff'); r.addColorStop(0.35, 'rgba(255,255,255,.55)'); r.addColorStop(1, 'rgba(255,255,255,0)');
+    g.fillStyle = r; g.fillRect(0, 0, n, n);
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ color: palette.orPale, map: new THREE.CanvasTexture(c), transparent: true, opacity: 0, depthWrite: false, toneMapped: false }));
+    m.renderOrder = 5; m.position.z = 0.16; scene.add(m); return m;
+  })();
   const hero = ancre ? stage.canvas.closest('.hero') : null;
 
   return {
@@ -92,7 +102,12 @@ export function setup({ stage, camera, scene, ancre }) {
       pool.scale.setScalar(1 + 3 * flot * flot);
       pool.material.color.copy(poolColor).multiplyScalar((1 + 0.8 * flot) * (1 - smooth(seg(pl, 0.43, 0.52))));   // fades as the papier comes in, never adds up to white
       // once the gold covers the whole screen, what shows through the star is the papier of the next section
-      if (hero) { const papier = pl > 0.48; if (papier !== hero.classList.contains('fond-papier')) hero.classList.toggle('fond-papier', papier); }
+      // once the gold covers the screen, the hero's navy goes: the star now opens onto the page itself
+      if (hero) { const ouvert = pl > 0.48; if (ouvert !== hero.classList.contains('ouvert')) hero.classList.toggle('ouvert', ouvert); }
+      const devant = cz2 - halo.position.z;
+      halo.scale.setScalar(0.9 + 0.5 * flot);
+      halo.position.y = rig.position.y;
+      halo.material.opacity = (0.22 + 0.5 * smooth(seg(pl, 0.2, 0.6))) * smooth(seg(devant, 0.02, 0.5));
     },
   };
 }

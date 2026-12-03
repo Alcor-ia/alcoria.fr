@@ -10,7 +10,7 @@ if (box && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const hero = box.querySelector('.hero'), sym = box.querySelector('.hero-sym'), suite = box.nextElementSibling;
   // the screen height, guarded against a host that sizes the page's frame to its content
   const V = () => Math.min(innerHeight, screen.height || innerHeight);
-  const COURSE = 1.4;   // screens of scroll for the dive
+  const COURSE = 1.2;   // screens of scroll for the dive
   let attente = false;
   const maj = () => {
     attente = false;
