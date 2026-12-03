@@ -293,6 +293,9 @@ p { text-wrap: pretty; }
 /* phones and tablets (video): the symbol box slides to the centre and grows; then a hole opens from the star
    and shows the page under the hero */
 .plonge.actif .hero:not(.plein-3d) .hero-sym { transform: translate(calc(var(--cx, 0px) * clamp(0, (var(--p, 0) - .1) * 3, 1)), calc(var(--cy, 0px) * clamp(0, (var(--p, 0) - .1) * 3, 1))) scale(calc(1 + pow(var(--p, 0), 2.6) * 26)); will-change: transform; }
+/* an mp4 frame enlarged that much shows its compression noise: the video fades before the zoom gets close
+   (phones normally get the live scene before this point, see main.js) */
+.plonge.actif .hero:not(.plein-3d) .hero-sym .vid.on { opacity: clamp(0, calc((.55 - var(--p, 0)) * 10), 1); }
 .plonge.actif .hero:not(.plein-3d) .hero-txt { opacity: clamp(0, calc(1 - var(--p, 0) * 6), 1); }
 .plonge.actif .hero:not(.plein-3d) { --r: calc(pow(clamp(0, (var(--p, 0) - .5) * 2.86, 1), 2) * 130vmax - 24vmin);
   -webkit-mask-image: radial-gradient(circle at 50% 50%, transparent var(--r), #000 calc(var(--r) + 24vmin)); mask-image: radial-gradient(circle at 50% 50%, transparent var(--r), #000 calc(var(--r) + 24vmin)); }

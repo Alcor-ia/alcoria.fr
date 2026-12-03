@@ -112,9 +112,11 @@ class Slot {
     const r = this.stage.renderer, d = r.getPixelRatio();
     if (d > 1) { r.setPixelRatio(Math.max(1, d * 0.8)); this.resize(); this.stage.render(); }
   }
-  // phones: switch from the video to the live scene, only while the dive has not started
+  // phones: switch from the video to the live scene while the dive has not started, or once it is over
+  // (the hero is hidden then), never in the middle of it
   relais() {
-    if (window.plonge > 0.02) return false;
+    const p = window.plonge || 0;
+    if (p > 0.02 && p < 1) return false;
     this.hero.classList.add('plein-3d'); this.relaye = true;
     this.resize();
     return true;
