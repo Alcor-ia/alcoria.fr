@@ -11,9 +11,9 @@ Le gabarit, les champs, la liste des métiers et les règles bloquantes sont dan
 Une page métier ne vaut que par ce qu'elle dit de ce métier-là. Si on remplace « courtier » par « architecte » et que la page reste vraie, elle n'existe pas. Le gabarit donne la structure, jamais les phrases.
 
 ## Étapes
-1. **Choisis le métier** dans la liste de `programmatique.md`, dans l'ordre des priorités. Vérifie qu'aucune page ni aucun article ne vise déjà la même requête.
+1. **Choisis le métier** parmi ceux que Tom ou Gabriel connaissent (page de questions, `met-1`), puis dans l'ordre de `programmatique.md`. Vérifie qu'aucune page ni aucun article ne vise déjà la même requête.
 2. **Cherche avant d'écrire** (30 minutes de lecture minimum par métier) : fédération ou chambre du métier, texte réglementaire qui encadre ses documents, presse métier, offres d'emploi (elles listent les vraies tâches), forums de la profession. Note chaque source avec son URL et sa date.
-3. **Liste les documents réels** du métier (devis, lettre de devoir de conseil, CCTP, compte rendu de chantier…) et les tâches qui les produisent. Pour chaque tâche : comment elle se fait aujourd'hui, ce que l'IA reprend, ce qui reste à la personne, la sensibilité des données. N'écris pas une tâche que tu ne peux pas rattacher à un document ou une source.
+3. **Liste les documents réels** du métier (devis, lettre de devoir de conseil, CCTP, compte rendu de chantier…) et les tâches qui les produisent. Pour chaque tâche : comment elle se fait aujourd'hui, ce que l'IA reprend, ce qui reste à la personne, la sensibilité des données. N'écris pas une tâche que tu ne peux pas rattacher à un document ou une source. Ce qu'Alcoria propose à ce métier vient des réponses de Tom ou Gabriel (`faits:`), jamais du gabarit.
 4. **Écris le frontmatter puis le corps** dans `apps/site/content/metiers/<slug>.md`, avec `brouillon: true` et `verifie: false`. Lie `formation` (obligatoire) et `exemple` aux slugs existants de `formations/` et `exemples/`.
 5. **Passe le texte** par `write-copy`, `humanizer`, `avoid-ai-writing`.
 6. **Contrôle** : `bun test`. Le test bloque les champs manquants, les liens morts vers formations ou voisins, un corps de moins de 350 mots, un chiffre sans lien et deux pages trop proches (Jaccard > 0,25). Corrige le texte, jamais le test.

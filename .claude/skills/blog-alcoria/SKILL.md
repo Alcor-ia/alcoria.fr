@@ -8,20 +8,21 @@ description: Écrire ou retravailler un article du blog Alcoria (depuis un post 
 Lire d'abord `.claude/product-marketing.md` (faits, interdits, ton), `.claude/rules/copy.md`, `.claude/rules/contenu.md` et `docs/audience.md`. Le sujet vient de `docs/seo/calendrier.md` ou de `docs/seo/mots-cles.md`.
 
 ## Les sources
-- **Posts X de Tom** : archive publique `frontend/data/social/posts.json` du dépôt github.com/Seeyko/tomandrieu.com (et ses articles `blog/articles/<slug>/index.fr.md`). Ignorer les réponses, regrouper les fils par `thread.id`.
-- **Posts LinkedIn et manifeste de Gabriel** : fournis par Gabriel dans le dossier partagé du projet. Sans eux, on n'écrit aucune anecdote ni opinion nouvelle en son nom.
-- Un post de développeur se réécrit pour un dirigeant : on garde ce que l'IA a fait ou raté, on retire le jargon, on vouvoie le lecteur. Le vécu reste à la première personne de l'auteur.
-- Chaque fait personnel repris d'une source est listé dans la PR pour validation par l'auteur.
+Règles complètes : `.claude/rules/contenu.md`, section Sources.
+- **Les réponses de Tom et Gabriel** dans la page de questions du projet : la seule source pour tout ce qui concerne Alcoria. L'article est signé par l'auteur des réponses utilisées.
+- **Posts X et blog de Tom, posts LinkedIn de Gabriel** : seulement ceux que l'auteur a désignés. Sans désignation, on n'en reprend rien.
+- Un post de développeur se réécrit pour un dirigeant : on garde ce que l'IA a fait ou raté, on retire le jargon, on vouvoie le lecteur. Le vécu reste celui de l'auteur, mot pour mot sur le fond.
+- Chaque paragraphe se rattache à une réponse (id dans `faits:`) ou à un lien public. Ce qui ne se rattache à rien est supprimé.
 
 ## Étapes
 
 1. **Choisir la question.** Un article répond à une question qu'un dirigeant du Vaucluse taperait dans Google ou poserait à ChatGPT. Le titre reprend ses mots (« Combien coûte un audit IA pour une PME ? »), pas un slogan.
-2. **Partir de la source.** Post LinkedIn, passage du manifeste, note de Tom ou Gabriel. Ne rien ajouter qui ne soit pas dans la source ou dans `.claude/product-marketing.md`. Un chiffre sans source vérifiable ne passe pas.
+2. **Partir des réponses.** Rassemble les réponses de l'auteur sur le sujet. Il en manque : ajoute la question dans la page de questions et arrête-toi là. Ne rien ajouter qui ne soit pas dans une réponse, une source désignée ou un fait public lié.
 3. **Écrire le fichier** `apps/site/content/blog/<slug>.md` à partir de `apps/site/content/blog/_exemple.md` :
-   - frontmatter `titre`, `description` (150 caractères environ), `date`, `auteur` (`tom` ou `gabriel`), `tags`, `brouillon: true` tant que l'auteur n'a pas relu ;
+   - frontmatter `titre`, `description` (150 caractères environ), `date`, `auteur` (`tom` ou `gabriel`), `tags`, `faits` (ids des réponses utilisées), `brouillon: true` tant que l'auteur n'a pas relu ;
    - premier paragraphe : la réponse directe, 40 à 60 mots, compréhensible seule ;
    - un `##` par sous-question, chaque section commence par sa réponse en une ou deux phrases ;
-   - un exemple réel par section (un métier, une tâche, une durée constatée) ;
+   - un exemple par section, tiré d'une réponse ou d'une source publique, jamais imaginé ;
    - 3 à 10 liens internes avec des ancres descriptives : vers `/#audit`, `/#prestations`, et vers d'autres articles (voir `references/internal-linking.md`) ;
    - si des questions reviennent, une section `## Questions fréquentes` avec des `### Question ?`. Le build en tire les données FAQ.
 4. **Passe anti-IA.** `write-copy`, `humanizer`, `avoid-ai-writing` (et `unslop-seo` adapté au français), puis relire contre les règles de `.claude/product-marketing.md`. Supprimer les triades, les formules d'ouverture, les « ce n'est pas X, c'est Y », le vocabulaire gonflé (« révolutionner », « incontournable », « véritable »).

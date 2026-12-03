@@ -15,7 +15,7 @@ Site d'Alcoria (conseil et formation IA, Avignon). Monorepo bun, dépôt destin�
 ## Règles fermes
 - **bun seulement.** Jamais npm, npx, yarn ni pnpm. Outillage minimal : pas de dépendance sans raison écrite dans la PR.
 - **Aucun secret, aucune donnée personnelle** dans le dépôt : variables dans `.env` (modèle `.env.example`), jamais de clé, d'IP, d'e-mail privé, de nom de client.
-- **Aucun fait inventé.** Pas de client (aucun n'a signé), pas de chiffre sans source liée et datée, pas de prix hors de la grille de Gabriel (`site.config.json`). Dans le doute, retire.
+- **Aucun fait inventé.** Ce qu'Alcoria fait, pense, enseigne ou construit vient d'une réponse écrite de Tom ou de Gabriel, jamais d'une déduction. Un fait public porte son lien et sa date. Pas de client (aucun n'a signé), pas de prix hors de la grille (`site.config.json`), pas de vécu ni de citation prêtés à un associé, pas de document interne cité. Il manque un fait : pose la question, n'écris pas. Raison : la PR #2 en a inventé des centaines (audit du 3 décembre 2026).
 - **Tout texte visible** suit `.claude/rules/copy.md`, même une ligne.
 - **Le contenu naît en brouillon** (`brouillon: true`). Seul l'auteur nommé retire la ligne, après relecture.
 - `bun test` vert avant chaque PR : il vérifie aussi le contenu (`apps/site/tools/contenu.test.js`). Ne contourne jamais un test : corrige le texte.

@@ -24,6 +24,9 @@ Nom de fichier = adresse : minuscules, sans accents, tirets. Les fichiers `_*.md
 Premier paragraphe : la réponse à la question du titre, 40 à 60 mots, compréhensible seule. Un `##` par sous-question, qui commence par sa réponse. `## Questions fréquentes` avec des `### Question ?` (le build en tire le FAQPage). 3 à 10 liens internes à ancre descriptive, tous vérifiés.
 
 ## Sources
-- Un article part d'une source : post LinkedIn de Gabriel, post X de Tom, note d'un associé, ou un fait public vérifié. Les sources brutes vivent hors du dépôt (dossier projet partagé) ; le frontmatter peut citer `source:` par un lien public.
-- Une statistique porte son lien et sa date dans le texte. Un outil (Claude, Le Chat, Mistral, ChatGPT…) se vérifie en ligne le jour de l'écriture : ils changent chaque mois.
+- **Alcoria** (offre, méthode, formations, outils, avis) : seulement ce que Tom ou Gabriel ont écrit, dans la page de questions du projet (`reponses`, une réponse = un auteur) ou un texte qu'ils ont fourni. Le frontmatter liste ces réponses dans `faits:` ; `bun test` refuse une page publiée sans. Une réponse marquée privée ne sort jamais.
+- **L'auteur** d'une page est celui dont viennent les réponses. On ne prête à personne une anecdote, une citation, un « je » ou un avis qu'il n'a pas écrit, et on ne fusionne pas les avis de Tom et de Gabriel.
+- **Le blog et les posts X de Tom** ne sont pas la position d'Alcoria : on n'en reprend que ce que Tom a désigné. Les documents internes (stratégie, grille de travail) ne se citent pas.
+- **Faits publics** (loi, chiffre, outil) : lien et date dans le paragraphe. Un outil se vérifie en ligne le jour de l'écriture.
+- Il manque un fait : ajoute une question dans la page de questions et laisse la section vide. Un article sans matière ne s'écrit pas.
 - Publier : l'auteur relit et retire `brouillon: true`. Sur le site d'abord, puis une version adaptée sur LinkedIn avec le lien, jamais une copie intégrale.
