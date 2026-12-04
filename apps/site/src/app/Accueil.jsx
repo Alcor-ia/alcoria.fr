@@ -54,7 +54,7 @@ export function Accueil({ B, contact }) {
       <section className="audit donnees" id="donnees">
         <div className="audit-grid">
           <div className="audit-sym" aria-hidden="true">
-            <Scene B={B} nom="modeles-locaux" poster="modeles-locaux.webp" dpr="1.5" zoom="0.85" />
+            <Scene B={B} nom="modeles-locaux" poster="modeles-locaux.webp" dpr="1.5" zoom="1.2" />
           </div>
           <div className="audit-txt">
             <h2 className="h2">Vous savez ce qui peut sortir de chez&nbsp;vous</h2>
