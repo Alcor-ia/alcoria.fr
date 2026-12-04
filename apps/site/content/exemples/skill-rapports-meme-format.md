@@ -5,26 +5,27 @@ pour: "Cabinets de conseil, bureaux d'études, courtiers, conseillers en patrimo
 famille: dossier
 outil: skill
 offre: skill-pilote
+faits: ["base:skill-definition-tom", "base:skill-search-console-tom", "base:construire-cocreation-gabriel", "base:construire-iterer-tom", "base:outils-recommandes"]
 brouillon: true
 ---
 
-Un exemple de ce qu'on peut fabriquer chez vous. Cet outil n'a pas encore été livré à une entreprise.
+Ce skill fait écrire chaque rapport du cabinet avec le même plan et les mêmes contrôles, quel que soit l'auteur. Un skill est une compétence métier expliquée par écrit, pour que l'IA la reproduise. C'est un exemple de ce qu'on peut fabriquer chez vous. Il n'a pas encore été livré à une entreprise.
 
-Quand plusieurs personnes écrivent les rapports, le plan et les formules de réserve peuvent changer d'un auteur à l'autre. Ce skill fixe la forme pour tout le monde.
+Quand plusieurs personnes écrivent les rapports, le plan et les formules de réserve changent d'un auteur à l'autre. Ce skill fixe la forme pour tout le monde.
 
 ## Ce que fait l'outil
 
-Un skill est un fichier de consignes que l'outil d'IA du cabinet suit chaque fois qu'on lui demande ce type de rapport.
+L'outil d'IA du cabinet suit le skill chaque fois qu'on lui demande ce type de rapport.
 
 1. Le collaborateur donne ses notes, ses pièces et le type de rapport.
 2. Le skill impose le plan du cabinet, et ce que chaque partie doit contenir.
-3. Il applique vos règles d'écriture : le ton, les formules de réserve, les mentions obligatoires, la façon de citer une pièce.
-4. Avant de rendre le texte, il cherche les parties manquantes, les chiffres qui changent d'une page à l'autre et les pièces citées mais absentes du dossier.
+3. Il applique vos règles d'écriture : le ton, les formules de réserve, les mentions obligatoires, la citation des pièces.
+4. Avant de rendre le texte, il cherche les parties manquantes et les chiffres qui changent d'une page à l'autre. Il signale aussi les pièces citées mais absentes du dossier.
 5. Le collaborateur relit, corrige et signe comme avant.
 
 ## Où il tourne et où vont les données
 
-Le skill fonctionne dans votre environnement : Claude, ChatGPT, Copilot ou un modèle européen. Les données vont là où cet outil les envoie, ni plus ni moins. Le skill vous appartient et marche sans nous.
+Le skill fonctionne dans votre outil d'IA, par exemple Claude, ChatGPT ou un modèle européen. Les données vont là où cet outil les envoie. Le skill vous appartient et marche sans nous. Le [guide IA et données confidentielles](/guides/ia-donnees-confidentielles/) compare ces outils.
 
 ## Ce qu'il ne fait pas
 
@@ -32,7 +33,11 @@ Les conclusions et la relecture restent à la personne qui signe. Le skill ne va
 
 ## Comment on le construit avec vous
 
-On part de vos rapports, les bons comme les moins bons, pour en tirer la structure, les règles d'écriture et les contrôles que personne n'a jamais écrits. On teste le skill sur un dossier réel et on corrige. Puis on le confie à l'équipe, et on décide qui le fait évoluer quand vos gabarits changent.
+Au départ, on convient avec vous des objectifs et de la façon de mesurer la réussite. Gabriel tient à cette cocréation : le cabinet donne aussi de son temps, pour dire ce qu'il attend.
+
+On part ensuite de vos rapports, les bons comme les moins bons. On en tire la structure, les règles d'écriture et les contrôles que personne n'a jamais écrits. Tom tient à itérer vite : un outil se construit en une demi-journée à quelques jours. Vous testez le skill sur un dossier réel presque le jour même, et on corrige avec vous. Puis on le confie à l'équipe, et on décide qui le fait évoluer quand vos gabarits changent.
+
+Tom écrit ses propres skills de la même façon. Chaque lundi, un skill analyse les mots-clés de sa Search Console et planifie ses articles. Tom y a écrit la tâche telle qu'il la fait, avec des rapports déjà écrits en exemple. Puis il a corrigé jusqu'au bon rendu.
 
 ## Questions fréquentes
 
@@ -47,3 +52,6 @@ Le skill continue de marcher, mais un nouveau modèle peut demander des retouche
 
 ### Pouvons-nous l'écrire nous-mêmes ?
 Oui, c'est l'objet de la formation [« Écrire ses propres skills »](/formations/ecrire-ses-skills/).
+
+### Et pour savoir quel rapport traiter en premier ?
+C'est l'objet de [l'audit](/#audit) : il dit quoi confier à l'IA, et dans quel ordre. Un autre exemple d'outil met vos [comptes rendus de réunion](/exemples/synthese-comptes-rendus-reunion/) au même format.

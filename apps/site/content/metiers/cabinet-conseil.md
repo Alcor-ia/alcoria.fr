@@ -67,39 +67,42 @@ questions:
   - "Peut-on mettre les comptes rendus d'entretiens dans ChatGPT ?"
   - "Le client doit-il savoir que le livrable a été préparé avec l'IA ?"
   - "L'IA peut-elle écrire nos propositions commerciales ?"
+faits: ["base:outils-cocreation-gabriel", "base:audit-methode-gabriel", "base:confidentialite", "base:formation-claude-tom"]
 auteur: gabriel
 verifie: false
 date: 2026-12-03
 brouillon: true
 ---
 
-Dans un cabinet de conseil, l'IA reprend d'abord la proposition commerciale. Elle la construit point par point sur le cahier des charges, à partir de vos propositions gagnées. Elle range aussi vingt entretiens de diagnostic dans une grille par thème. Les recommandations, leur ordre et la façon de les dire au client restent le travail du consultant.
+> **Question pour Tom et Gabriel :** cette page parle d'un métier que vous n'avez pas cité. Qui la relit avec une personne du métier ?
+
+Dans un cabinet de conseil, l'IA reprend d'abord la proposition commerciale. Elle la construit point par point sur le cahier des charges, à partir de vos propositions gagnées. Elle range aussi vingt entretiens de diagnostic dans une grille par thème. Les recommandations, leur ordre et la façon de les dire au client restent au consultant.
 
 ## Ce que l'IA peut reprendre chez un cabinet de conseil
 
-Dans un petit cabinet, l'associé écrit la proposition le soir, entre deux missions. Une [offre de consultant à Marseille](https://candidat.francetravail.fr/offres/recherche/detail/5598540) range d'ailleurs « appels d'offres, propositions commerciales » dans les tâches courantes du poste. Un outil qui connaît vos propositions gagnées produit le premier jet : contexte reformulé, démarche, livrables, calendrier. Le chiffrage en jours et ce que vous avez compris du client restent à vous.
+Elle reprend les écrits qui encadrent une mission, avant et après les entretiens. Dans un petit cabinet, l'associé écrit souvent la proposition le soir, entre deux missions. Une [offre de consultant à Marseille](https://candidat.francetravail.fr/offres/recherche/detail/5598540) range « appels d'offres, propositions commerciales » dans les tâches courantes du poste. Un outil qui connaît vos propositions gagnées produit le premier jet : contexte reformulé, démarche, livrables, calendrier. Le chiffrage en jours et ce que vous avez compris du client restent à vous.
 
 Après une vague d'entretiens, l'IA classe les constats par thème et note quels entretiens les portent. Vous voyez vite qu'un sujet revient dans douze entretiens sur vingt, ou qu'un seul service le soulève.
 
-Pour le rapport de diagnostic, le junior écrit et l'associé réécrit. Un skill, c'est-à-dire un fichier de consignes que l'IA suit, peut porter le plan et le ton du cabinet. Le premier jet du junior se rapproche alors de ce que l'associé attend. Les comptes rendus de comité sortent le jour même, au même format, avec les décisions et leurs porteurs.
+Pour le rapport de diagnostic, le junior écrit et l'associé réécrit. Un skill, c'est-à-dire un fichier de consignes que l'IA suit, peut porter le plan et le ton du cabinet. Le premier jet du junior se rapproche alors de ce que l'associé attend. Les comptes rendus de comité sortent le jour même, avec les décisions et leurs porteurs.
 
 ## Ce qui ne doit pas sortir du cabinet
 
-Un compte rendu d'entretien contient ce qu'un salarié a dit de son chef, sous promesse d'anonymat. C'est une donnée personnelle, confiée pour une mission précise. La [CNIL](https://cnil.fr/fr/les-questions-reponses-de-la-cnil-sur-lutilisation-dun-systeme-dia-generative) déconseille d'en mettre dans un service grand public, et demande un contrat de sous-traitance avec le fournisseur d'un outil en ligne.
+Un compte rendu d'entretien contient ce qu'un salarié a dit de son chef, sous promesse d'anonymat. Cette donnée personnelle a été confiée pour une mission précise. La [CNIL](https://cnil.fr/fr/les-questions-reponses-de-la-cnil-sur-lutilisation-dun-systeme-dia-generative) déconseille d'en mettre dans un service grand public. Avec un outil en ligne, elle demande un contrat de sous-traitance.
 
-L'[étude de la fédération Cinov](https://pressclub.fr/wp-content/uploads/2025/02/CP_20250221_Etude-IAG_Federation-Cinov.pdf) du 21 février 2025 porte sur le conseil, l'ingénierie et le numérique. Elle montre que 57 % des salariés y travaillent sans cadre fixé par l'entreprise, et que 86 % ont appris seuls. On anonymise donc les entretiens avant l'outil, ou on garde l'outil chez vous. Les livrables d'un client ne servent pas de modèle pour un autre sans son accord.
+L'[étude de la fédération Cinov](https://pressclub.fr/wp-content/uploads/2025/02/CP_20250221_Etude-IAG_Federation-Cinov.pdf) du 21 février 2025 porte sur le conseil, l'ingénierie et le numérique. Dans ces métiers, 57 % des salariés travaillent sans cadre fixé par l'entreprise, et 86 % ont appris seuls. Anonymisez donc les entretiens avant l'outil, ou gardez l'outil chez vous. Les livrables d'un client ne servent pas de modèle pour un autre sans son accord.
 
 ## Ce qu'elle fait mal
 
-Elle lisse les désaccords. Une synthèse d'entretiens faite par l'IA tend vers le consensus et gomme la phrase isolée qui pointe le vrai problème. Relisez les verbatims bruts.
+Elle lisse les désaccords. Une synthèse d'entretiens faite par l'IA tend vers le consensus. Elle gomme la phrase isolée qui pointe le vrai problème, alors relisez les verbatims bruts.
 
-Elle trie mal l'information. Selon le [baromètre Conseil et IA de l'emlyon](https://www.consultor.fr/articles/lia-beneficie-plus-aux-consultants-qua-leurs-clients-selon-le-premier-barometre-conseil-et-ia-de-lemlyon), présenté par Consultor le 15 juillet 2026, l'IA aide à produire des options, beaucoup moins à les classer. Hiérarchiser dix recommandations reste votre métier.
+Le tri de l'information lui résiste aussi. Consultor a présenté le [baromètre Conseil et IA de l'emlyon](https://www.consultor.fr/articles/lia-beneficie-plus-aux-consultants-qua-leurs-clients-selon-le-premier-barometre-conseil-et-ia-de-lemlyon) le 15 juillet 2026. Selon lui, l'IA aide à produire des options, beaucoup moins à les classer. Hiérarchiser dix recommandations reste votre métier.
 
-Sans vos propositions comme modèle, elle écrit celle que vos concurrents reçoivent aussi.
+Sans vos propositions comme modèle, l'outil écrit celle que vos concurrents reçoivent aussi.
 
 ## Par où commencer
 
-Choisissez le document que l'associé réécrit le plus souvent, en général la proposition ou le rapport de diagnostic. L'[exemple de skill pour les comptes rendus de réunion](/exemples/synthese-comptes-rendus-reunion/) montre ensuite un premier outil simple. Ce qu'Alcoria propose est décrit sur la page des [formations](/formations/) et dans la section [audit](/#audit).
+Choisissez le document que l'associé réécrit le plus souvent, la proposition ou le rapport de diagnostic. Gabriel fixe d'abord avec vous ce que l'outil doit améliorer, par exemple le nombre de réécritures d'une proposition. L'outil se construit ensuite avec l'associé, qui donne de son temps pour dire ce qu'il attend. Après l'essai, Gabriel redemande le temps que prend la même proposition, et si l'équipe le vit mieux. Un accord de confidentialité est signé dès le départ, ce qui compte quand les entretiens citent des noms. Dans la [formation Claude pour l'équipe](/formations/claude-pour-equipe/), chacun écrit le skill de ses propres tâches. L'[exemple pour les comptes rendus de réunion](/exemples/synthese-comptes-rendus-reunion/) montre un premier outil simple. La démarche est décrite dans [l'audit](/#audit).
 
 ## Questions fréquentes
 

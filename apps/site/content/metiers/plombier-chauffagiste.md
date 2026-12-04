@@ -63,25 +63,28 @@ questions:
   - "L'IA peut-elle remplir l'attestation d'entretien à ma place ?"
   - "Un client m'envoie une photo de fuite : l'IA peut-elle dire ce que c'est ?"
   - "Peut-on mettre mon fichier de contrats d'entretien dans ChatGPT ?"
+faits: ["base:audit-methode-gabriel", "base:confidentialite", "base:formation-initiale"]
 auteur: tom
 verifie: false
 date: 2026-12-03
 brouillon: true
 ---
 
-Chez un plombier chauffagiste, l'IA peut mettre au propre l'attestation d'entretien de chaudière et préparer les rappels de contrats avant l'hiver. Elle trie aussi les messages de dépannage arrivés pendant que vous étiez sous un évier. Les mesures, le diagnostic et le prix restent à vous.
+> **Question pour Tom et Gabriel :** cette page parle d'un métier que vous n'avez pas cité. Qui la relit avec une personne du métier ?
+
+Chez un plombier chauffagiste, l'IA peut mettre au propre l'attestation d'entretien de chaudière. Elle prépare les rappels de contrats avant l'hiver. Elle trie aussi les messages de dépannage arrivés pendant que vous étiez sous un évier. Les mesures, le diagnostic et le prix restent à vous.
 
 ## Ce que l'IA peut reprendre chez un plombier chauffagiste
 
-À l'automne, tout le monde veut son entretien et les premières pannes tombent. Le reste de l'année, ce sont les fuites, les chauffe-eau et les remplacements.
+Elle reprend surtout la paperasse de la saison de chauffe. À l'automne, tout le monde veut son entretien et les premières pannes tombent. Le reste de l'année, ce sont les fuites, les chauffe-eau et les remplacements.
 
 Le client doit recevoir son attestation d'entretien dans les 15 jours après la visite. Elle porte le rendement, les émissions et des conseils d'usage ([service-public.fr](https://www.service-public.gouv.fr/particuliers/vosdroits/F20760)). Devant la chaudière, vous dictez vos relevés et vos remarques : « vase d'expansion à regonfler, conduit à surveiller ». L'outil rédige l'attestation dans votre modèle. Vous relisez les chiffres avant qu'elle parte.
 
-En août, l'outil lit votre fichier de contrats, sort les entretiens à refaire et prépare un message par client. Il les groupe par commune pour que les tournées tiennent. Les clients âgés que vous préférez appeler, vous les gardez.
+En août, l'outil lit votre fichier de contrats et sort les entretiens à refaire. Il prépare un message par client et les groupe par commune, pour que les tournées tiennent. Les clients âgés que vous préférez appeler, vous les gardez.
 
-Un SMS avec la photo d'un raccord qui goutte, un vocal paniqué, un mail d'agence immobilière : l'outil résume chaque demande et la classe par urgence. Il propose les questions à poser avant de partir, comme l'emplacement du robinet d'arrêt ou l'âge du ballon.
+Un SMS montre un raccord qui goutte, un vocal paniqué suit, puis un mail d'agence immobilière. L'outil résume chaque demande et la classe par urgence. Il propose les questions à poser avant de partir, comme l'emplacement du robinet d'arrêt ou l'âge du ballon.
 
-Pour un remplacement de chaudière, il rédige le devis en deux options à partir de vos notes et des fiches techniques. Il ajoute un paragraphe simple sur ce qui change pour le client, la place, le bruit et l'entretien.
+Pour un remplacement de chaudière, il rédige le devis en deux options, d'après vos notes et les fiches techniques. Il ajoute un paragraphe simple sur ce qui change pour le client : la place, le bruit, l'entretien.
 
 ## Ce qui ne doit pas sortir de l'entreprise
 
@@ -91,11 +94,11 @@ Le devis de dépannage suit l'arrêté du 24 janvier 2017, rappelé sur [service
 
 ## Ce qu'elle fait mal
 
-Elle ne sent pas l'odeur de gaz et n'entend pas le brûleur qui claque. Sur une photo, elle peut confondre condensation et raccord fendu. Elle ne connaît pas les aides du mois, et un montant faux dans un devis vous engage. Si on lui donne l'attestation de l'an dernier, elle peut en recopier une mesure. Les valeurs se tapent le jour même.
+Elle ne sent pas l'odeur de gaz et n'entend pas le brûleur qui claque. Sur une photo, elle peut confondre condensation et raccord fendu. Les aides du mois lui échappent, et un montant faux dans un devis vous engage. Si on lui donne l'attestation de l'an dernier, l'outil peut en recopier une mesure. Les valeurs se tapent le jour même.
 
 ## Par où commencer
 
-Commencez par les attestations : elles tombent toutes à l'automne et se ressemblent d'une chaudière à l'autre. Ce qu'Alcoria propose est décrit sur la page des [formations](/formations/) et dans la section [audit](/#audit).
+Commencez par les attestations : elles tombent toutes à l'automne et se ressemblent d'une chaudière à l'autre. Pour Gabriel, une tâche plus rapide mais plus pénible pour le technicien est une mauvaise solution. Après l'essai, on lui demande donc le temps passé sur une attestation, et aussi ce qu'il en pense. Le document remis dit où votre fichier d'entretiens peut aller, et où il reste. Le [guide sur les données confidentielles](/guides/ia-donnees-confidentielles/) compare ces options. La [formation devis, factures et relances](/formations/ia-devis-factures-mails/) se fait sur vos propres attestations et devis. Pour les tableaux et les attestations de conformité, voyez la page [électricien](/ia-pour/electricien/). La démarche est décrite sur [la page d'accueil](/#audit).
 
 ## Questions fréquentes
 

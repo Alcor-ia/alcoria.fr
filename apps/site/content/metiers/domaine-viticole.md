@@ -68,39 +68,42 @@ questions:
   - "L'IA peut-elle faire ma DRM ?"
   - "Une traduction par IA suffit-elle pour un importateur ?"
   - "Peut-on mettre nos tarifs export dans ChatGPT ?"
+faits: ["base:premiere-conversation-gabriel", "base:formation-initiale"]
 auteur: tom
 verifie: false
 date: 2026-12-03
 brouillon: true
 ---
 
-Au bureau d'un domaine viticole, l'IA peut reprendre la fiche technique de chaque cuvée et sa traduction, ainsi que les mails de suivi aux importateurs après un salon. Elle met aussi en forme les commandes des cavistes. Les chiffres de cave, les prix et la déclaration aux douanes restent entre vos mains.
+> **Question pour Tom et Gabriel :** cette page parle d'un métier que vous n'avez pas cité. Qui la relit avec une personne du métier ?
+
+Au bureau d'un domaine viticole, l'IA peut reprendre la fiche technique de chaque cuvée et sa traduction. Elle écrit les mails de suivi aux importateurs après un salon. Elle met aussi en forme les commandes des cavistes. Les chiffres de cave, les prix et la déclaration aux douanes restent entre vos mains.
 
 ## Ce que l'IA peut reprendre dans un domaine viticole
 
-L'agriculture est le secteur qui utilise le moins l'IA : 18 % des entreprises, selon le baromètre France Num 2026 ([ActuIA, 1er octobre 2026](https://www.actuia.com/actualite/40-des-tpe-pme-utilisent-lia-mais-19seulement-la-paient/)).
+Elle reprend ce qui s'écrit au bureau, loin de la vigne. L'agriculture est le secteur qui s'en sert le moins, selon le baromètre France Num 2026. Seules 18 % des entreprises l'utilisent ([ActuIA, 1er octobre 2026](https://www.actuia.com/actualite/40-des-tpe-pme-utilisent-lia-mais-19seulement-la-paient/)).
 
-Chaque millésime oblige à refaire les fiches techniques, de l'assemblage aux accords. Vous dictez vos notes au chai, et l'outil rédige la fiche au format du domaine, puis la traduit pour l'importateur allemand ou le caviste de Londres. Le degré et les cépages se vérifient sur vos analyses, pas sur la fiche de l'an dernier.
+Chaque millésime oblige à refaire les fiches techniques, de l'assemblage aux accords. Vous dictez vos notes au chai, et l'outil rédige la fiche au format du domaine. Il la traduit ensuite pour l'importateur allemand ou le caviste de Londres. Le degré et les cépages se vérifient sur vos analyses, pas sur la fiche de l'an dernier.
 
 Après un salon, il reste des cartes de visite et des notes griffonnées. L'outil écrit à chaque contact un mail dans sa langue, qui rappelle les vins goûtés sur le stand. Vous ajoutez le tarif et les conditions.
 
-Les commandes arrivent par mail, SMS ou téléphone. L'IA les met en forme pour le logiciel ou le bon de préparation, et signale le doute : « six cartons de rouge » quand vous avez deux rouges en vente.
+Les commandes arrivent par mail, SMS ou téléphone. L'IA les met en forme pour le logiciel ou le bon de préparation. Elle signale le doute, par exemple « six cartons de rouge » quand vous avez deux rouges en vente.
 
-Depuis le 8 décembre 2023, la liste des ingrédients et la déclaration nutritionnelle doivent accompagner le vin, et peuvent passer par un QR code ([Commission européenne](https://agriculture.ec.europa.eu/media/news/new-rules-wine-labelling-enter-application-2023-12-07_en)). L'IA prépare le texte de chaque page à partir des intrants que vous lui donnez. La conformité se vérifie avec votre œnologue ou votre interprofession.
+Depuis le 8 décembre 2023, la liste des ingrédients et la déclaration nutritionnelle accompagnent le vin. Elles peuvent passer par un QR code ([Commission européenne](https://agriculture.ec.europa.eu/media/news/new-rules-wine-labelling-enter-application-2023-12-07_en)). L'IA prépare le texte de chaque page à partir des intrants que vous lui donnez. La conformité se vérifie avec votre œnologue ou votre interprofession.
 
-Une responsable de cave coopérative du Var utilise l'IA pour ses mails, courriers et procédures, et dit vérifier tout ce qu'elle lui fait écrire ([Réussir Vigne, 7 février 2026](https://www.reussir.fr/cave-cooperative-de-vinification-dans-le-var-lia-me-procure-un-gain-de-temps-formidable)).
+Une responsable de cave coopérative du Var utilise l'IA pour ses mails, ses courriers et ses procédures. Elle dit vérifier tout ce qu'elle lui fait écrire ([Réussir Vigne, 7 février 2026](https://www.reussir.fr/cave-cooperative-de-vinification-dans-le-var-lia-me-procure-un-gain-de-temps-formidable)).
 
 ## Ce qui ne doit pas sortir du domaine
 
-Les stocks, les volumes vendus par catégorie et les prix accordés à chaque importateur racontent l'économie du domaine. Avant la DRM, l'outil peut rassembler les sorties du mois depuis vos factures et vos bons d'enlèvement, mais la déclaration se saisit sur le site des douanes ([obligations du récoltant, douane.gouv.fr](https://www.douane.gouv.fr/professionnels/viticulture/vous-produisez-du-vin-partir-de-la-recolte-de-votre-exploitation)). Ces chiffres restent dans votre logiciel de cave, ou passent par un outil sous contrat hébergé en Europe.
+Les stocks, les volumes vendus par catégorie et les prix accordés à chaque importateur racontent l'économie du domaine. Avant la DRM, l'outil peut rassembler les sorties du mois depuis vos factures et vos bons d'enlèvement. La déclaration, elle, se saisit sur le site des douanes ([obligations du récoltant, douane.gouv.fr](https://www.douane.gouv.fr/professionnels/viticulture/vous-produisez-du-vin-partir-de-la-recolte-de-votre-exploitation)). Ces chiffres restent dans votre logiciel de cave, ou passent par un outil sous contrat hébergé en Europe.
 
 ## Ce qu'elle fait mal
 
-Ses notes de dégustation se ressemblent toutes, « fruits rouges, belle longueur », et un acheteur le voit. Gardez vos mots. Elle traduit bien la phrase et mal le vocabulaire du vin : une « vendange en vert » ou une appellation peuvent ressortir faux. Elle confond aussi les règles d'étiquetage d'un pays à l'autre, alors qu'un vin pour les États-Unis ne suit pas les règles européennes.
+Ses notes de dégustation se ressemblent toutes, « fruits rouges, belle longueur », et un acheteur le voit. Gardez vos mots. L'outil traduit bien la phrase et mal le vocabulaire du vin. Une « vendange en vert » ou une appellation peuvent ressortir faux. Il confond aussi les règles d'étiquetage d'un pays à l'autre, alors qu'un vin pour les États-Unis suit d'autres règles.
 
 ## Par où commencer
 
-Commencez par les fiches techniques avant les prochains salons, puis les mails de suivi. Ce qu'Alcoria propose est décrit sur la page des [formations](/formations/) et dans la section [audit](/#audit).
+Commencez par les fiches techniques avant les prochains salons, puis les mails de suivi. Gabriel met de côté le travail physique, où l'IA n'intervient pas encore. La taille et les vendanges restent hors du document. Le regard porte sur le bureau, ses fiches, ses mails d'export et ses commandes. La [formation d'initiation pour toute l'équipe](/formations/initiation-ia-equipe/) commence par le fonctionnement de l'IA et ses failles. Ensuite, chacun choisit une tâche, une fiche technique par exemple, et va au bout avec notre aide. Le [guide sur les données confidentielles](/guides/ia-donnees-confidentielles/) aide à décider où vont vos tarifs export. Le planning saisonnier d'un [paysagiste](/ia-pour/paysagiste/) pose des questions voisines. La visite est décrite sur [la page d'accueil](/#audit).
 
 ## Questions fréquentes
 

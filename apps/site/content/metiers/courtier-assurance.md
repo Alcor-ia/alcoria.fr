@@ -70,19 +70,22 @@ questions:
   - "Peut-on mettre un questionnaire de santé dans ChatGPT ?"
   - "L'IA peut-elle comparer les offres de plusieurs assureurs ?"
   - "Faut-il prévenir les clients que le cabinet utilise l'IA ?"
+faits: ["base:premiere-conversation-gabriel", "base:confidentialite", "base:preuves-fondateurs", "base:formation-initiale"]
 auteur: gabriel
 verifie: false
 date: 2026-12-03
 brouillon: true
 ---
 
-Chez un courtier, l'IA peut écrire le premier jet des motifs de la lettre de conseil à partir du recueil des besoins. Elle peut aussi aligner dans un tableau les garanties de trois propositions d'assureurs. Le choix du contrat et la signature restent au courtier. Les questionnaires de santé, eux, ne passent pas dans un outil grand public.
+> **Question pour Tom et Gabriel :** cette page parle d'un métier que vous n'avez pas cité. Qui la relit avec une personne du métier ?
+
+Chez un courtier, l'IA peut écrire le premier jet des motifs de la lettre de conseil. Elle part du recueil des besoins. Elle aligne aussi dans un tableau les garanties de trois propositions d'assureurs. Le choix du contrat et la signature restent au courtier. Les questionnaires de santé ne passent pas dans un outil grand public.
 
 ## Ce que l'IA peut reprendre chez un courtier en assurance
 
-Depuis la [recommandation 2024-R-02 de l'ACPR](https://acpr.banque-france.fr/sites/default/files/media/2024/11/22/20241121_recommandation_acpr_devoir_de_conseil.pdf), publiée le 21 novembre 2024, les motifs du conseil s'écrivent pour chaque client, et les phrases toutes faites ne suffisent plus. L'IA rédige un brouillon où chaque motif renvoie à une réponse du questionnaire. Le [Club Patrimoine](https://www.clubpatrimoine.com/faq/faq-contenus/utiliser-ia-generative-conseil), dans sa mise à jour du 18 novembre 2026, en tire une règle simple. Une phrase qu'on ne relie à aucune pièce du dossier sort de la lettre.
+Elle reprend surtout ce qui s'écrit après un rendez-vous client. La [recommandation 2024-R-02 de l'ACPR](https://acpr.banque-france.fr/sites/default/files/media/2024/11/22/20241121_recommandation_acpr_devoir_de_conseil.pdf) a été publiée le 21 novembre 2024. Depuis, les motifs du conseil s'écrivent pour chaque client, et les phrases toutes faites ne suffisent plus. L'IA rédige un brouillon où chaque motif renvoie à une réponse du questionnaire. Le [Club Patrimoine](https://www.clubpatrimoine.com/faq/faq-contenus/utiliser-ia-generative-conseil) en tire une règle simple dans sa mise à jour du 18 novembre 2026. Une phrase qu'on ne relie à aucune pièce du dossier sort de la lettre.
 
-Pour une flotte de véhicules ou une multirisque de PME, vous recevez trois propositions aux formats différents. L'IA les lit et remplit le même tableau (plafonds, franchises, exclusions) en notant la page d'où vient chaque ligne, pour que vous vérifiiez vite.
+Pour une flotte de véhicules ou une multirisque de PME, vous recevez trois propositions aux formats différents. L'IA les lit et remplit le même tableau : plafonds, franchises, exclusions. Elle note la page d'où vient chaque ligne, pour que vous vérifiiez vite.
 
 Vous dictez vos notes en sortant de chez le client. L'outil en tire un compte rendu et prépare les réponses du recueil des besoins, que vous corrigez avant l'envoi.
 
@@ -90,23 +93,21 @@ L'ACPR demande aussi de repérer les réponses incohérentes ou incomplètes et 
 
 ## Ce qui ne doit pas sortir du cabinet
 
-Un questionnaire de santé de prévoyance ou d'assurance emprunteur contient des données de santé. La [fiche de la CNIL sur la minimisation dans l'assurance](https://www.cnil.fr/fr/le-principe-de-minimisation-et-les-traitements-du-nir-et-des-donnees-de-sante-dans-le-secteur-de) rappelle que leur traitement est en principe interdit, sauf dérogation. Hors protection sociale, il faut le consentement explicite du client.
+Un questionnaire de santé de prévoyance ou d'assurance emprunteur reste au cabinet. La [fiche de la CNIL sur la minimisation dans l'assurance](https://www.cnil.fr/fr/le-principe-de-minimisation-et-les-traitements-du-nir-et-des-donnees-de-sante-dans-le-secteur-de) rappelle que leur traitement est en principe interdit, sauf dérogation. Hors protection sociale, il faut le consentement explicite du client.
 
-Coller ce questionnaire dans un compte ChatGPT personnel l'envoie chez un éditeur américain, qui peut réutiliser les saisies. La [CNIL](https://cnil.fr/fr/les-questions-reponses-de-la-cnil-sur-lutilisation-dun-systeme-dia-generative) déconseille d'y mettre des données personnelles et préfère un outil installé chez soi pour les documents sensibles. Les conditions particulières d'un client entreprise sont moins délicates, mais restent couvertes par vos engagements de confidentialité.
-
-Un comparatif de garanties anonymisé et un questionnaire médical n'ont pas la même sensibilité : le second relève des données de santé (voir la CNIL, plus haut).
+Collé dans un compte ChatGPT personnel, ce questionnaire part chez un éditeur américain qui peut réutiliser les saisies. La [CNIL](https://cnil.fr/fr/les-questions-reponses-de-la-cnil-sur-lutilisation-dun-systeme-dia-generative) déconseille d'y mettre des données personnelles. Pour les documents sensibles, elle préfère un outil installé chez soi. Les conditions particulières d'un client entreprise sont moins délicates, mais vos engagements de confidentialité les couvrent.
 
 ## Ce qu'elle fait mal
 
 Elle confond deux versions d'un même contrat. Donnez-lui les conditions générales de 2023 et l'avenant de 2025, et elle peut mélanger les plafonds. Chaque chiffre se contrôle dans le document de l'assureur.
 
-Elle ne connaît pas la souscription. Elle ignore qu'un assureur refuse telle activité dans votre département, ou qu'un autre a durci ses exclusions ce trimestre. Ce savoir reste le vôtre.
+La souscription lui échappe. Elle ignore qu'un assureur refuse telle activité dans votre département, ou qu'un autre a durci ses exclusions ce trimestre. Ce savoir reste le vôtre.
 
-Sans consigne, elle écrit des motifs vrais pour n'importe quel client, exactement ce que l'ACPR ne veut plus lire.
+Sans consigne, l'outil écrit des motifs vrais pour n'importe quel client, exactement ce que l'ACPR ne veut plus lire.
 
 ## Par où commencer
 
-Commencez par une seule lettre de conseil, sur un type de contrat que vous placez souvent. Ce qu'Alcoria propose est décrit sur la page des [formations](/formations/) et dans la section [audit](/#audit).
+Commencez par une seule lettre de conseil, sur un type de contrat que vous placez souvent. Gabriel trie d'abord ce qui relève d'une règle et ce qui se vérifie par programme. Le devoir de conseil et les données de santé tombent dans le premier groupe. Un plafond recopié du document de l'assureur tombe dans le second. Le document qu'il remet dit quelles pièces du dossier peuvent quitter le cabinet. Tom et Gabriel ont déjà déployé des modèles qui gardent les données en interne. Le [guide sur les données confidentielles](/guides/ia-donnees-confidentielles/) compare les choix possibles. La [formation à la rédaction de rapports](/formations/ia-redaction-rapports/) se fait sur vos propres lettres. Si vous conseillez aussi en placement, voyez la page [conseiller en gestion de patrimoine](/ia-pour/conseiller-gestion-patrimoine/). La visite est décrite dans [l'audit](/#audit).
 
 ## Questions fréquentes
 
@@ -117,7 +118,7 @@ Le premier jet, oui, si chaque motif renvoie au dossier du client. Le texte fina
 Non, ce sont des données de santé. Il leur faut un outil qui ne garde pas les saisies, idéalement installé chez vous.
 
 ### L'IA peut-elle comparer les offres de plusieurs assureurs ?
-Elle remplit un tableau depuis les documents que vous lui donnez, sans aller chercher les offres, et se trompe parfois de version. Vérifiez chaque ligne.
+Elle remplit un tableau depuis les documents que vous lui donnez, sans aller chercher les offres. Elle se trompe parfois de version : vérifiez chaque ligne.
 
 ### Faut-il prévenir les clients que le cabinet utilise l'IA ?
 Posez la question à votre syndicat professionnel, qui suit les textes du courtage.

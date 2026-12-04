@@ -68,23 +68,26 @@ questions:
   - "L'IA peut-elle remplir l'attestation de conformité ?"
   - "Peut-elle calculer une section de câble ou choisir un disjoncteur ?"
   - "Je peux envoyer le schéma d'un client à ChatGPT ?"
+faits: ["base:audit-approche-tom", "base:outils-iterer-tom", "base:confidentialite", "base:formation-initiale"]
 auteur: tom
 verifie: false
 date: 2026-12-03
 brouillon: true
 ---
 
+> **Question pour Tom et Gabriel :** cette page parle d'un métier que vous n'avez pas cité. Qui la relit avec une personne du métier ?
+
 Chez un électricien, l'IA peut rédiger le devis de rénovation à partir du relevé pièce par pièce. Elle met aussi au propre le rapport d'intervention et la liste des circuits du dossier d'attestation. Elle ne calcule ni une section ni une protection. Le choix technique et la signature restent à vous.
 
 ## Ce que l'IA peut reprendre chez un électricien
 
-Une rénovation se chiffre au relevé. Trois prises et deux points lumineux dans la chambre, un circuit spécialisé pour le four, le tableau à remplacer. Vous dictez ce relevé en faisant le tour de la maison, et l'outil rédige le devis pièce par pièce avec vos ouvrages et vos prix.
+Elle reprend les écrits qui suivent la visite ou le chantier. Une rénovation se chiffre au relevé. Dans la chambre, trois prises et deux points lumineux. Puis un circuit spécialisé pour le four et le tableau à remplacer. Vous dictez ce relevé en faisant le tour de la maison. L'outil rédige le devis pièce par pièce avec vos ouvrages et vos prix.
 
-Une installation neuve ou entièrement rénovée demande une attestation de conformité visée avant la mise sous tension ([ministère de la Transition écologique](https://www.ecologie.gouv.fr/politiques-publiques/securite-installations-electriques-gaz)). Le dossier oblige à recopier la liste des circuits et le repérage du tableau. L'IA les prépare depuis vos notes de chantier. Vous les reportez sur le schéma, vous vérifiez et vous signez.
+Une installation neuve ou entièrement rénovée demande une attestation de conformité visée avant la mise sous tension. Le [ministère de la Transition écologique](https://www.ecologie.gouv.fr/politiques-publiques/securite-installations-electriques-gaz) le rappelle. Le dossier oblige à recopier la liste des circuits et le repérage du tableau. L'IA les prépare depuis vos notes de chantier. Vous les reportez sur le schéma, vous vérifiez et vous signez.
 
-Le technicien peut aussi dicter son rapport d'intervention en partant : « différentiel 30 mA qui déclenche, défaut d'isolement sur le circuit extérieur, câble à reprendre ». L'outil en tire un rapport clair pour le particulier ou le syndic, avec ce qui reste à prévoir.
+Le technicien peut aussi dicter son rapport d'intervention en partant. Par exemple : « différentiel 30 mA qui déclenche, défaut d'isolement sur le circuit extérieur, câble à reprendre ». L'outil en tire un rapport clair pour le particulier ou le syndic, avec ce qui reste à prévoir.
 
-Reste le planning. Une offre d'assistant en entreprise d'électricité décrit le poste : rendez-vous, planning de l'équipe, ajustements selon l'urgence ([France Travail, mars 2025](https://candidat.francetravail.fr/offres/recherche/detail/3522691)). L'outil propose un planning qui regroupe les interventions par secteur, et prévient quand deux chantiers tombent sur le même technicien.
+Reste le planning. Une [offre d'assistant en entreprise d'électricité](https://candidat.francetravail.fr/offres/recherche/detail/3522691) publiée sur France Travail en mars 2025 décrit le poste. On y lit rendez-vous, planning de l'équipe, ajustements selon l'urgence. L'outil regroupe les interventions par secteur, et prévient quand deux chantiers tombent sur le même technicien.
 
 ## Ce qui ne doit pas sortir de l'atelier
 
@@ -92,11 +95,11 @@ Un schéma électrique et des photos de tableau montrent où sont l'alarme, les 
 
 ## Ce qu'elle fait mal
 
-Elle répond avec aplomb à des questions de norme, et se trompe. Une section de câble, un pouvoir de coupure ou une règle de salle de bain se vérifient dans la norme, jamais dans une réponse de ChatGPT. Sur la photo d'un tableau chargé, elle confond les repères. Pour une borne de recharge, elle ne sait pas si l'abonnement suffit tant que vous ne lui donnez pas la facture d'électricité.
+Elle répond avec aplomb à des questions de norme, et se trompe. Une section de câble ou un pouvoir de coupure se vérifient dans la norme, jamais dans ChatGPT. Sur la photo d'un tableau chargé, l'outil confond les repères. Pour une borne de recharge, il ignore si l'abonnement suffit, sauf si vous lui donnez la facture d'électricité.
 
 ## Par où commencer
 
-Commencez par le rapport d'intervention ou le devis de rénovation. Vous les écrivez souvent, et une erreur s'y voit tout de suite à la relecture. Ce qu'Alcoria propose est décrit sur la page des [formations](/formations/) et dans la section [audit](/#audit).
+Commencez par le rapport d'intervention ou le devis de rénovation. Vous les écrivez souvent, et une erreur s'y voit vite à la relecture. Tom demande aussi quelle tâche vous pèse le plus, pas seulement laquelle prend du temps. Si c'est le dossier d'attestation tapé après le chantier, l'outil commence par là. Il se fabrique avec vous, et vous l'essayez sur le relevé d'un vrai chantier presque le jour même. Le document remis dit aussi quels schémas et quelles photos peuvent quitter l'atelier. Le [guide sur les données confidentielles](/guides/ia-donnees-confidentielles/) explique ces choix. La [formation devis, factures et relances](/formations/ia-devis-factures-mails/) se fait sur vos propres devis. Les dépannages de chauffage sont traités sur la page [plombier chauffagiste](/ia-pour/plombier-chauffagiste/).
 
 ## Questions fréquentes
 

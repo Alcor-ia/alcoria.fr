@@ -72,27 +72,28 @@ questions:
   - "Peut-on mettre les plans d'un client dans ChatGPT ?"
   - "L'IA connaît-elle les DTU et les Eurocodes ?"
   - "Nos ingénieurs utilisent déjà ChatGPT. Que faire ?"
+faits: ["base:audit-approche-tom", "base:premiere-conversation-gabriel", "base:metiers-connus-gabriel", "base:outils-iterer-tom"]
 auteur: tom
 verifie: false
 date: 2026-12-03
 brouillon: true
 ---
 
-Dans un bureau d'études, l'IA prépare surtout des textes. Elle repère dans un CCTP recopié les articles qui ne collent plus au projet. Elle écrit le premier jet d'un mémoire technique sur les critères du règlement de consultation. Les calculs, le dimensionnement et la signature restent à l'ingénieur, avec la responsabilité décennale qui va avec.
+Dans un bureau d'études, l'IA prépare surtout des textes. Elle repère dans un CCTP recopié les articles qui ne collent plus au projet. Elle écrit le premier jet d'un mémoire technique sur les critères du règlement de consultation. Les calculs, le dimensionnement et la signature restent à l'ingénieur, avec sa responsabilité décennale.
 
 ## Ce que l'IA peut reprendre chez un bureau d'études techniques
 
-Un CCTP de lot CVC repart souvent de l'opération précédente, avec ses chaudières qui n'existent plus dans le nouveau programme. Une [offre d'ingénieur fluides à Marseille](https://candidat.francetravail.fr/offres/recherche/detail/5349525) place cette rédaction au cœur du poste. L'IA compare le CCTP au programme et à l'APD, puis liste les articles à reprendre. L'ingénieur tranche.
+Elle reprend les pièces écrites qui repartent d'une opération précédente. Un CCTP de lot CVC garde souvent les chaudières d'un ancien programme. Une [offre d'ingénieur fluides à Marseille](https://candidat.francetravail.fr/offres/recherche/detail/5349525) place cette rédaction au cœur du poste. L'IA compare le CCTP au programme et à l'APD, puis liste les articles à reprendre. L'ingénieur tranche.
 
 Pour le mémoire technique d'un marché public, l'outil lit le règlement de consultation et bâtit le plan sur ses critères. Il reprend vos références et vos moyens déjà décrits. La méthodologie propre au site, les contraintes d'accès ou de phasage, c'est à vous de les écrire.
 
-Après une réunion de synthèse, l'IA remet vos notes au format du bureau, avec les actions classées par lot et par entreprise. En phase VISA ou ACT, elle aligne les postes de trois entreprises et signale un poste absent ou une quantité qui s'écarte du métré.
+Après une réunion de synthèse, l'IA remet vos notes au format du bureau. Elle classe les actions par lot et par entreprise. En phase VISA ou ACT, elle aligne les postes de trois entreprises. Elle signale un poste absent ou une quantité qui s'écarte du métré.
 
 ## Ce qui ne doit pas sortir du bureau
 
-Un rapport d'incident, une note de conception ou un plan de réseau n'ont rien à faire dans un compte gratuit. [Techniques de l'Ingénieur](https://www.techniques-ingenieur.fr/actualite/articles/quand-les-ingenieurs-automatisent-leur-travail-sans-le-dire-161507/) les citait en exemple le 21 septembre 2026, en reprenant l'étude ADESATT. Parmi les ingénieurs qui utilisent l'IA, 39 % disent que leur hiérarchie le sait, et 57 % n'ont aucun cadre dans leur entreprise.
+Les rapports d'incident, les notes de conception et les plans de réseau restent au bureau. [Techniques de l'Ingénieur](https://www.techniques-ingenieur.fr/actualite/articles/quand-les-ingenieurs-automatisent-leur-travail-sans-le-dire-161507/) les citait en exemple le 21 septembre 2026, d'après l'étude ADESATT. Parmi les ingénieurs qui utilisent l'IA, 39 % disent que leur hiérarchie le sait. Et 57 % n'ont aucun cadre dans leur entreprise.
 
-Le [manifeste de Syntec-Ingénierie](https://www.syntec-ingenierie.fr/app/uploads/2025/10/SYNTEC-INGENIERIE_MANIFESTE-IA.pdf) d'octobre 2025 engage la branche sur la confidentialité des données confiées et une supervision humaine qualifiée. Dans un bureau de quinze personnes, on liste les marchés qui portent une clause de confidentialité. Leurs pièces restent sur un outil hébergé en Europe, voire installé au bureau.
+Le [manifeste de Syntec-Ingénierie](https://www.syntec-ingenierie.fr/app/uploads/2025/10/SYNTEC-INGENIERIE_MANIFESTE-IA.pdf) d'octobre 2025 engage la branche sur la confidentialité des données confiées. Il demande aussi une supervision humaine qualifiée. Dans un bureau de quinze personnes, on liste les marchés qui portent une clause de confidentialité. Leurs pièces restent sur un outil hébergé en Europe, voire installé au bureau.
 
 ## Ce qu'elle fait mal
 
@@ -100,11 +101,11 @@ Elle calcule mal, et avec aplomb. Une perte de charge sortie d'un assistant gén
 
 Ses renvois aux normes sont approximatifs : un DTU remplacé, un article d'Eurocode qui n'existe pas. Chaque référence se vérifie dans la version en vigueur.
 
-Elle ne voit pas le site. Un CCTP propre sur le papier peut ignorer une gaine trop étroite ou une toiture inaccessible. Le diagnostic sur place reste le vôtre, comme le [devoir de conseil du maître d'œuvre](https://qualiteconstruction.com/wp-content/uploads/2024/05/Plaquette-Responsabilites-Maitrise-Oeuvre-AQC.pdf).
+Surtout, l'outil ne voit pas le site. Un CCTP propre sur le papier peut ignorer une gaine trop étroite ou une toiture inaccessible. Le diagnostic sur place reste le vôtre, comme le [devoir de conseil du maître d'œuvre](https://qualiteconstruction.com/wp-content/uploads/2024/05/Plaquette-Responsabilites-Maitrise-Oeuvre-AQC.pdf).
 
 ## Par où commencer
 
-Prenez un livrable que le bureau produit chaque semaine, le compte rendu ou le CCTP d'un lot. L'[exemple de skill qui met les rapports au même format](/exemples/skill-rapports-meme-format/) montre l'outil qu'on peut construire ensuite. Ce qu'Alcoria propose est décrit sur la page des [formations](/formations/) et dans la section [audit](/#audit).
+Prenez un livrable que le bureau produit chaque semaine, le compte rendu ou le CCTP d'un lot. Tom s'assoit d'abord à côté du chargé d'affaires qui le rédige, et le regarde faire sans intervenir. Il voit où partent les allers-retours entre le CCTP, le programme et l'APD. Gabriel, qui cite l'ingénierie parmi les métiers qu'il connaît, isole ce qui se vérifie par programme. Une quantité comparée au métré en fait partie. L'outil se construit ensuite avec vous, et vous l'essayez sur un CCTP en cours. L'[exemple d'outil qui met les rapports au même format](/exemples/skill-rapports-meme-format/) montre à quoi il ressemble. Pour former l'équipe d'abord, voyez la [formation à la rédaction de rapports](/formations/ia-redaction-rapports/). Le déroulé de la visite est sur [la page d'accueil](/#audit).
 
 ## Questions fréquentes
 
@@ -118,4 +119,4 @@ Regardez d'abord le contrat du maître d'ouvrage. Ensuite, prenez un outil qui n
 Par morceaux, parfois périmés. Pour qu'elle cite juste, donnez-lui vos textes de référence et vérifiez chaque renvoi.
 
 ### Nos ingénieurs utilisent déjà ChatGPT. Que faire ?
-Ne l'interdisez pas sans proposer mieux. Faites l'inventaire des usages, fixez ce qui peut sortir, puis donnez à l'équipe un outil commun.
+Demandez-leur d'abord à quoi ils s'en servent. Fixez ensuite ce qui peut sortir du bureau, et donnez à l'équipe un outil commun.

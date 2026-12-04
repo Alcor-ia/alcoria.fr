@@ -25,8 +25,8 @@ export function Accueil({ B, contact }) {
       <section className="pourqui">
         <div className="wrap">
           <div className="deux">
+            <p className="fort">Vos journées passent à écrire des dossiers et des&nbsp;rapports.</p>
             <p className="fort">Vous travaillez de vos mains, et le soir il reste les devis et les&nbsp;factures.</p>
-            <p className="fort">Vous passez vos journées à écrire des dossiers et des&nbsp;rapports.</p>
           </div>
         </div>
       </section>
@@ -35,8 +35,9 @@ export function Accueil({ B, contact }) {
       <section className="audit" id="audit">
         <div className="audit-grid">
           <div className="audit-txt">
-            <h2 className="h2">L'audit dure un ou deux jours, sur&nbsp;place</h2>
-            <p className="grand">On vous remet ensuite un document qui dit quoi confier à l'IA, et dans quel&nbsp;ordre.</p>
+            <h2 className="h2">Pour l'audit, on vient chez&nbsp;vous</h2>
+            <p className="grand">On regarde vos équipes travailler, et chacun nous raconte sa&nbsp;journée.</p>
+            <p>Ensuite, on vous remet un document qui dit quoi confier à l'IA, et dans quel ordre.</p>
           </div>
           <div className="audit-sym" aria-hidden="true">
             <Scene B={B} nom="marque-conseil-audit" poster="marque-conseil-audit.jpg" dpr="1.5" />
@@ -53,9 +54,9 @@ export function Accueil({ B, contact }) {
           <div className="presta-txt">
             <h2 className="h2">Avant ou après l'audit</h2>
             <ol className="liste">
-              <li><div><h3>Une formation.</h3><p>Une initiation pour toute l'équipe, ou de la pratique sur Claude, Claude Code ou Vibe, l'assistant de&nbsp;Mistral.</p></div></li>
-              <li><div><h3>Un outil.</h3><p>Si vous savez déjà ce qu'il vous faut, on le fabrique.</p></div></li>
-              <li><div><h3>Un suivi.</h3><p>Quand une nouveauté touche votre métier, on met vos outils à jour.</p></div></li>
+              <li><div><h3>Une formation.</h3><p>On vous montre d'abord comment l'IA fonctionne et où elle se trompe. Puis chacun mène une de ses tâches au bout, sur Claude, Claude&nbsp;Code ou Vibe, l'assistant de&nbsp;Mistral.</p></div></li>
+              <li><div><h3>Un outil.</h3><p>On le fabrique avec vous, à partir de vos propres dossiers. Vous l'essayez presque le jour&nbsp;même.</p></div></li>
+              <li><div><h3>Un suivi.</h3><p>Chaque mois, on vous dit ce qui change dans l'IA pour votre métier. Si une nouveauté le vaut, on met vos outils à&nbsp;jour.</p></div></li>
             </ol>
           </div>
         </div>
@@ -66,7 +67,8 @@ export function Accueil({ B, contact }) {
         <div className="wrap">
           <h2 className="h2">À la fin, votre équipe se passe de&nbsp;nous</h2>
           <div className="nous-txt">
-            <p className="fort">On reste jusqu'à ce que chacun sache se servir de ses outils. Si vos données ne doivent pas sortir de l'entreprise, on choisit des outils qui les gardent chez&nbsp;vous.</p>
+            <p className="fort">On reste jusqu'à ce que chacun sache se servir de ses outils. L'IA prépare, et quelqu'un de chez vous relit avant que ça&nbsp;parte.</p>
+            <p>Tom et Gabriel ont formé plus de 100 personnes chez un éditeur de logiciels de santé. Ils y ont mis en production des applications d'IA, sur des modèles qui gardent les données en&nbsp;interne. Si vos dossiers ne doivent pas sortir, on fait pareil chez&nbsp;vous.</p>
           </div>
         </div>
       </section>

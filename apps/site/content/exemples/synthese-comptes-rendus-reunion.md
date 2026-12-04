@@ -5,24 +5,27 @@ pour: "Bureaux d'études, maîtres d'œuvre, cabinets, et toute équipe qui tien
 famille: tous
 outil: skill
 offre: skill-pilote
+faits: ["base:skill-definition-tom", "base:formation-profils-tom", "base:construire-cocreation-gabriel", "base:construire-iterer-tom", "base:outils-recommandes"]
 brouillon: true
 ---
 
-Un exemple de ce qu'on peut fabriquer chez vous. Cet outil n'a pas encore été livré à une entreprise.
+Ce skill transforme vos notes de réunion en compte rendu au format de l'entreprise, avec décisions et actions. Un skill est une compétence métier expliquée par écrit, pour que l'IA la reproduise. C'est un exemple de ce qu'on peut fabriquer chez vous. Il n'a pas encore été livré à une entreprise.
 
-La réunion dure une heure, et le compte rendu en prend une autre, souvent le lendemain, quand les notes ne veulent plus rien dire. Chacun le rédige à sa façon. Les décisions se perdent dans le texte, et la liste de qui fait quoi manque souvent.
+La réunion dure une heure, et le compte rendu en prend une autre. Souvent, on l'écrit le lendemain, quand les notes ne veulent plus rien dire. Chacun le rédige à sa façon. Les décisions se perdent dans le texte, et la liste de qui fait quoi manque souvent.
 
 ## Ce que fait l'outil
 
-Le skill, un fichier de consignes que votre outil d'IA suit, écrit chaque compte rendu au format de l'entreprise.
+Votre outil d'IA suit le skill et écrit chaque compte rendu au format de l'entreprise.
 
-1. Vous donnez à votre outil d'IA vos notes, ou la transcription de l'enregistrement si les participants l'ont accepté.
+1. Vous lui donnez vos notes, ou la transcription de l'enregistrement si les participants l'ont accepté.
 2. Le skill applique votre modèle de compte rendu : en-tête, participants, points traités, décisions, actions.
 3. Vous relisez, corrigez et diffusez comme d'habitude.
 
+Le compte rendu de sprint fait partie des exemples que Tom prend avec les développeurs, dans la [formation d'initiation](/formations/initiation-ia-equipe/).
+
 ## Où il tourne et où vont les données
 
-Le skill fonctionne dans votre environnement : Claude, ChatGPT, Copilot ou un modèle européen. Les notes vont là où cet outil les envoie. Le skill vous appartient.
+Le skill fonctionne dans votre outil d'IA, par exemple Claude, ChatGPT ou un modèle européen. Les notes vont là où cet outil les envoie. Le skill vous appartient. Le [guide IA et données confidentielles](/guides/ia-donnees-confidentielles/) dit ce qui peut sortir de chez vous.
 
 ## Ce qu'il ne fait pas
 
@@ -30,7 +33,9 @@ Il n'enregistre pas la réunion. Quand un point reste flou dans les notes, il le
 
 ## Comment on le construit avec vous
 
-On part de vos meilleurs comptes rendus et de votre modèle s'il existe. On écrit le skill, on le teste sur une réunion réelle. Une fois corrigé, on l'installe pour l'équipe.
+Au départ, on convient avec vous des objectifs et de la façon de mesurer la réussite. Pour Gabriel, l'équipe donne aussi de son temps, pour dire ce qu'elle attend du compte rendu.
+
+On part de vos meilleurs comptes rendus et de votre modèle s'il existe. Tom tient à itérer vite : un outil se construit en une demi-journée à quelques jours. Vous testez le skill sur une réunion réelle presque le jour même, et on le corrige avec vous. Puis on l'installe pour l'équipe.
 
 ## Questions fréquentes
 
@@ -44,4 +49,7 @@ Non, des notes prises à la main suffisent. Pour enregistrer, il faut l'accord d
 Oui. Chaque format de plus est un autre skill, construit de la même façon.
 
 ### Et si l'équipe utilise des outils différents ?
-Le skill fonctionne dans Claude, ChatGPT, Copilot ou un modèle européen.
+Le skill fonctionne dans Claude, ChatGPT ou un modèle européen, s'il lit ce format.
+
+### Pouvons-nous l'écrire nous-mêmes ?
+Oui, c'est l'objet de la formation [« Écrire ses propres skills »](/formations/ecrire-ses-skills/). L'autre exemple d'outil met vos [rapports au même format](/exemples/skill-rapports-meme-format/).

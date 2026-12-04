@@ -77,39 +77,42 @@ questions:
   - "Ça remplace mon logiciel de devis et de facturation ?"
   - "Peut-on mettre l'adresse d'un client dans ChatGPT ?"
   - "Et pour la facture électronique ?"
+faits: ["base:audit-methode-gabriel", "base:outils-iterer-tom", "base:formation-initiale"]
 auteur: tom
 verifie: false
 date: 2026-12-03
 brouillon: true
 ---
 
+> **Question pour Tom et Gabriel :** cette page parle d'un métier que vous n'avez pas cité. Qui la relit avec une personne du métier ?
+
 Dans une entreprise du bâtiment, l'IA peut écrire le premier jet de la paperasse du soir. Elle tire le devis de la note de visite et prépare la situation de travaux de fin de mois. Elle rédige aussi la relance d'une facture en retard. Vous vérifiez les quantités et les prix avant que quoi que ce soit parte.
 
 ## Ce que l'IA peut reprendre chez une entreprise du bâtiment
 
-Le soir, il reste les devis. Chez les artisans du BTP et du paysage interrogés par la CAPEB, 77 % disent que le travail empiète sur leur vie privée, et 48 % travaillent régulièrement le week-end ([baromètre Artisanté, CAPEB, 26 mai 2026](https://www.capeb.fr/actualites/barometre-artisante-2025-la-capeb-alerte)). L'administratif figure parmi les causes de stress citées.
+Elle reprend les écrits du bureau, du devis au compte rendu de chantier. Le soir, il reste les devis. La CAPEB a interrogé des artisans du BTP et du paysage pour son [baromètre Artisanté du 26 mai 2026](https://www.capeb.fr/actualites/barometre-artisante-2025-la-capeb-alerte). Parmi eux, 77 % disent que le travail empiète sur leur vie privée. Et 48 % travaillent régulièrement le week-end, l'administratif figurant parmi les causes de stress citées.
 
-En sortant de chez le client, vous dictez vos relevés : « cuisine, dépose carrelage sol, quatorze mètres carrés, ragréage, pose grès fourni ». L'outil en tire les lignes du devis avec vos ouvrages et vos prix. Les mentions de l'arrêté du 24 janvier 2017, rappelées sur [service-public.fr](https://entreprendre.service-public.gouv.fr/vosdroits/F31144?profil=societe), vont dans le modèle une fois pour toutes.
+En sortant de chez le client, vous dictez vos relevés. Par exemple : « cuisine, dépose carrelage sol, quatorze mètres carrés, ragréage, pose grès fourni ». L'outil en tire les lignes du devis avec vos ouvrages et vos prix. Les mentions de l'arrêté du 24 janvier 2017, rappelées sur [service-public.fr](https://entreprendre.service-public.gouv.fr/vosdroits/F31144?profil=societe), vont dans le modèle une fois pour toutes.
 
 Sur un chantier de plusieurs mois, chaque fin de mois demande l'avancement lot par lot. L'IA reprend vos comptes rendus de la période et pré-remplit le tableau de la situation. Vous corrigez le pourcentage du gros œuvre que vous avez vu sur place.
 
-Pour les impayés, l'outil lit les échéances dans votre logiciel et prépare une relance par client en retard, au ton de l'entreprise. Il vous la soumet avant l'envoi. Le client avec qui vous êtes en litige, vous l'appelez vous-même.
+Pour les impayés, l'outil lit les échéances dans votre logiciel. Il prépare une relance par client en retard, au ton de l'entreprise, et vous la soumet avant l'envoi. Le client avec qui vous êtes en litige, vous l'appelez vous-même.
 
-Le compte rendu de chantier, lui, part des photos et des notes vocales, et liste les réserves à lever avant la réception.
+Le compte rendu de chantier part des photos et des notes vocales. Il liste les réserves à lever avant la réception.
 
 ## Ce qui ne doit pas sortir du chantier
 
-Les données des particuliers restent chez vous : adresse, téléphone, code du portail, dates d'absence. Vos prix et vos marges aussi. Un compte gratuit de ChatGPT peut garder ce que vous y tapez. Prenez un abonnement professionnel qui l'interdit par contrat, avec des serveurs en Europe.
+Les données des particuliers restent chez vous : adresse, téléphone, code du portail, dates d'absence. Vos prix unitaires et vos marges aussi, puisqu'un concurrent chiffrerait avec. Un ChatGPT gratuit peut garder le devis qu'un salarié y tape. Prenez un abonnement professionnel qui l'interdit par contrat, avec des serveurs en Europe.
 
-Pour les factures, le calendrier est fixé. Depuis le 1er septembre 2026, toute entreprise doit pouvoir recevoir ses factures par une plateforme agréée, et les TPE et PME émettront au plus tard le 1er septembre 2027 ([impots.gouv.fr](https://www.impots.gouv.fr/foire-aux-questions-je-decouvre-la-facturation-electronique)). L'IA prépare le texte, mais la facture part de votre logiciel.
+Pour les factures, le calendrier est fixé. Depuis le 1er septembre 2026, toute entreprise doit pouvoir recevoir ses factures par une plateforme agréée. Les TPE et PME émettront au plus tard le 1er septembre 2027 ([impots.gouv.fr](https://www.impots.gouv.fr/foire-aux-questions-je-decouvre-la-facturation-electronique)). L'IA prépare le texte, mais la facture part de votre logiciel.
 
 ## Ce qu'elle fait mal
 
-Elle ne voit pas le chantier. Si la note oublie qu'il faut un échafaudage côté rue, le devis l'oubliera aussi. Un métré tiré d'une photo sera faux dès qu'il y a un mur de biais ou une trémie. Elle ne connaît ni les délais réels d'un fournisseur ni l'humeur d'un maître d'ouvrage.
+Elle ne voit pas le chantier. Si la note oublie l'échafaudage côté rue, le devis l'oubliera aussi. Un métré tiré d'une photo sera faux dès qu'il y a un mur de biais ou une trémie. Les délais réels d'un fournisseur et l'humeur d'un maître d'ouvrage lui échappent aussi.
 
 ## Par où commencer
 
-Commencez par le document qui vous prend le plus de soirées, souvent le devis. Ce qu'Alcoria propose est décrit sur la page des [formations](/formations/) et dans la section [audit](/#audit).
+Commencez par le document qui vous prend le plus de soirées, souvent le devis. Avec la méthode de Gabriel, le conducteur de travaux et la personne du bureau racontent leur journée. Chacun dit ce qu'il reçoit, ce qu'il produit, et le temps estimé de chaque tâche. Le devis du soir ou la situation de fin de mois ressortent alors avec leur vrai poids. On fabrique ensuite l'outil, et vous l'essayez sur la note de visite d'un vrai chantier. La [formation devis, factures et relances](/formations/ia-devis-factures-mails/) apprend à l'équipe à s'en servir. Le prix est affiché sur [nos tarifs](/#prix), et la démarche sur [la page d'accueil](/#audit).
 
 ## Questions fréquentes
 

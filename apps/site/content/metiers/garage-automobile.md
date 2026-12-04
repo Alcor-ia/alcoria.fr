@@ -60,42 +60,45 @@ questions:
   - "L'IA peut-elle diagnostiquer une panne ?"
   - "Un client arrive avec un diagnostic de ChatGPT : que faire ?"
   - "Peut-on mettre une plaque d'immatriculation dans ChatGPT ?"
+faits: ["base:premiere-conversation", "base:premiere-conversation-tom", "base:confidentialite", "base:formation-initiale"]
 auteur: tom
 verifie: false
 date: 2026-12-03
 brouillon: true
 ---
 
-Dans un garage, l'IA peut reprendre ce qui s'écrit autour de la réparation. Elle traduit un devis en mots que le client comprend et prépare la demande d'accord quand le démontage révèle autre chose. Elle rédige aussi les réponses aux avis et les relances. Le diagnostic reste à l'atelier.
+> **Question pour Tom et Gabriel :** cette page parle d'un métier que vous n'avez pas cité. Qui la relit avec une personne du métier ?
+
+Dans un garage, l'IA peut reprendre ce qui s'écrit autour de la réparation. Elle traduit un devis en mots que le client comprend. Elle prépare la demande d'accord quand le démontage révèle autre chose, et rédige les réponses aux avis et les relances. Le diagnostic reste à l'atelier.
 
 ## Ce que l'IA peut reprendre dans un garage automobile
 
-Peu de garages s'en servent pour l'instant. Selon l'observatoire de la branche, 6 % environ des entreprises des services de l'automobile utilisent l'IA, et 4 % chez celles de 1 à 5 salariés ([ANFA, Autofocus n° 119, décembre 2025](https://www.anfa-auto.fr/sites/default/files/2025-12/Autofocus%20119%20-%20Enjeux%20et%20usages%20de%20l%27intelligence%20artificielle.pdf)). Le même document note que beaucoup d'outils vendus « avec IA » à l'atelier n'en contiennent pas.
+Elle reprend les messages au client et les écrits du secrétariat. Peu de garages s'en servent pour l'instant. Environ 6 % des entreprises des services de l'automobile utilisent l'IA. Chez celles de 1 à 5 salariés, c'est 4 %. Le chiffre vient de l'observatoire de la branche ([ANFA, Autofocus n° 119, décembre 2025](https://www.anfa-auto.fr/sites/default/files/2025-12/Autofocus%20119%20-%20Enjeux%20et%20usages%20de%20l%27intelligence%20artificielle.pdf)). Le même document note que beaucoup d'outils vendus « avec IA » à l'atelier n'en contiennent pas.
 
-Un devis de garage aligne des références et des temps barème, alors que le client veut savoir si ça presse. L'outil ajoute trois lignes : les plaquettes sont à la limite, les disques tiennent encore un entretien, la courroie est à faire avant l'été. Vous relisez avant l'envoi.
+Un devis de garage aligne des références et des temps barème, alors que le client veut savoir si ça presse. L'outil ajoute quelques lignes claires. Les plaquettes sont à la limite, les disques tiennent encore un entretien, la courroie se fait avant l'été. Vous relisez avant l'envoi.
 
-Avant un travail non prévu, le garagiste doit obtenir l'accord du client. Il doit aussi lui proposer des pièces issues de l'économie circulaire, sauf exceptions ([INC](https://www.inc-conso.fr/content/les-garagistes-en-20-questions-reponses)). Le mécanicien photographie le silent-bloc fendu, et l'outil prépare le message avec la photo, le travail et les deux prix, en pièce neuve et en réemploi. Le client répond par écrit, l'accord reste au dossier, et la voiture n'attend pas sur le pont qu'il rappelle.
+Avant un travail non prévu, le garagiste doit obtenir l'accord du client. Il doit aussi lui proposer des pièces issues de l'économie circulaire, sauf exceptions ([INC](https://www.inc-conso.fr/content/les-garagistes-en-20-questions-reponses)). Le mécanicien photographie le silent-bloc fendu. L'outil prépare le message avec la photo, le travail et les deux prix, en pièce neuve et en réemploi. Le client répond par écrit, l'accord reste au dossier, et la voiture n'attend pas sur le pont.
 
-Quand un client met une étoile pour un délai de pièce, l'IA rédige une réponse calme qui reprend les faits : commande le lundi, livraison le jeudi, client prévenu. Vous décidez de ce que vous reconnaissez.
+Un client met une étoile pour un délai de pièce. L'IA rédige une réponse calme qui reprend les faits : commande le lundi, livraison le jeudi, client prévenu. Vous décidez de ce que vous reconnaissez.
 
-Les offres d'emploi de secrétaire de garage listent la facturation, les rendez-vous, le planning et les commandes de pièces ([France Travail, avril 2025](https://candidat.francetravail.fr/offres/recherche/detail/5450913)). L'outil peut sortir du logiciel les factures en retard des clients professionnels, et préparer les rappels de vidange ou de contrôle technique à partir de l'historique.
+Les [offres d'emploi de secrétaire de garage](https://candidat.francetravail.fr/offres/recherche/detail/5450913) publiées en avril 2025 listent la facturation et les commandes de pièces. L'outil sort du logiciel les factures en retard des clients professionnels. Il prépare aussi les rappels de vidange ou de contrôle technique à partir de l'historique.
 
 ## Ce qui ne doit pas sortir du garage
 
-La plaque, le numéro de série, le kilométrage et le nom du propriétaire forment une fiche complète sur une personne. Vos remises fournisseurs intéressent aussi vos concurrents. Rien de tout ça ne va dans un compte gratuit.
+La plaque, le numéro de série, le kilométrage et le nom du propriétaire forment une fiche complète sur une personne. Vos remises fournisseurs intéressent aussi le garage d'en face. Ni l'un ni l'autre ne va dans un compte gratuit.
 
 ## Ce qu'elle fait mal
 
-Elle ne diagnostique pas. Elle peut proposer une piste à partir d'un bruit décrit au téléphone, mais elle se trompe souvent, et le défaut intermittent ne se trouve qu'à l'atelier. L'ANFA rapporte aussi des clients qui arrivent avec un diagnostic d'IA contredisant le technicien. En carrosserie, un test de la branche a donné une estimation fiable pour l'extérieur, aveugle aux dégâts internes et aux réglages de géométrie (même source).
+Elle ne diagnostique pas. Elle propose une piste à partir d'un bruit décrit au téléphone, et se trompe souvent. Le défaut intermittent ne se trouve qu'à l'atelier. L'ANFA rapporte aussi des clients qui arrivent avec un diagnostic d'IA contredisant le technicien. En carrosserie, un test de la branche a donné une estimation fiable pour l'extérieur. Elle restait aveugle aux dégâts internes et aux réglages de géométrie (même source).
 
 ## Par où commencer
 
-Commencez par la demande d'accord pour les travaux en plus. Ce qu'Alcoria propose est décrit sur la page des [formations](/formations/) et dans la section [audit](/#audit).
+Commencez par la demande d'accord pour les travaux en plus. La première conversation part de ce que vous pensez de l'IA, méfiant ou curieux. Avec un garagiste méfiant, Tom montre d'abord l'outil sur cette seule demande d'accord. Chaque message passe par vous avant de partir chez le client. Le document remis dit ce que la plaque, le kilométrage et vos remises peuvent ou non quitter le garage. Le [guide sur les données confidentielles](/guides/ia-donnees-confidentielles/) détaille les options. La [formation devis, factures et relances](/formations/ia-devis-factures-mails/) se fait sur vos propres devis d'atelier. Le déroulé de la visite est sur [la page d'accueil](/#audit).
 
 ## Questions fréquentes
 
 ### L'IA peut-elle diagnostiquer une panne ?
-Non. Elle aide à formuler des questions ou à lire un code défaut, mais le diagnostic se fait sur le véhicule, par le mécanicien.
+Non. Elle aide à formuler des questions ou à lire un code défaut. Le diagnostic se fait sur le véhicule, par le mécanicien.
 
 ### Un client arrive avec un diagnostic de ChatGPT : que faire ?
 Écoutez-le, puis montrez ce que vous avez trouvé, photo à l'appui.

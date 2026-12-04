@@ -7,10 +7,19 @@ duree: "À la journée"
 format: "Dans vos locaux"
 objectifs: []
 offre: formation-intra
+faits: ["base:outils-recommandes"]
 brouillon: true
 ---
 
-Une formation pratique sur Vibe, l'assistant de Mistral qui a pris la suite de Le Chat en mai 2026. Elle se fait dans vos locaux, sur vos propres cas.
+Vibe est l'assistant de Mistral qui a pris la suite de Le Chat en mai 2026. Tom et Gabriel le conseillent pour les tâches qui demandent plus de souveraineté et moins de complexité. Pour un travail intellectuel poussé, ils recommandent plutôt Claude. La formation se fait dans vos locaux, sur vos propres cas.
+
+## Quand choisir Vibe
+
+Pour Tom, le mieux reste des outils sur mesure avec des modèles locaux, ou des modèles Mistral hébergés en France. Pour le travail intellectuel poussé, Tom et Gabriel préfèrent les modèles d'Anthropic : la [journée Claude](/formations/claude-pour-equipe/) s'appuie sur eux.
+
+## Le programme
+
+> **Question pour Tom et Gabriel :** quel programme pour une journée Vibe, et sur quelles tâches ?
 
 ## Questions fréquentes
 
@@ -25,3 +34,6 @@ Par défaut, les utilisateurs de Vibe entraînent les modèles et peuvent le cou
 
 ### Nos données restent-elles en Europe ?
 Mistral héberge par défaut vos données dans l'Espace économique européen. Selon les fonctions utilisées, des données peuvent partir un temps hors de l'UE, chez des sous-traitants. Les clients Enterprise peuvent couper ces transferts ([Mistral, où sont stockées mes données](https://help.mistral.ai/en/articles/347629-where-do-you-store-my-data-or-my-organization-s-data)).
+
+### Où en savoir plus sur les données ?
+Le [guide IA et données confidentielles](/guides/ia-donnees-confidentielles/) compare Vibe, Claude et ChatGPT.

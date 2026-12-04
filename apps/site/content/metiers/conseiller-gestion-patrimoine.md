@@ -67,19 +67,22 @@ questions:
   - "Un CGP peut-il utiliser l'IA pour rédiger une lettre de conseil ?"
   - "Peut-on mettre un bilan patrimonial dans ChatGPT ?"
   - "L'IA peut-elle faire la veille fiscale du cabinet ?"
+faits: ["base:premiere-conversation-tom", "base:premiere-conversation-gabriel", "base:offre-coaching"]
 auteur: gabriel
 verifie: false
 date: 2026-12-03
 brouillon: true
 ---
 
-Chez un conseiller en gestion de patrimoine, l'IA peut écrire le premier jet du rapport d'adéquation, en reliant chaque motif au profil du client. Elle commente aussi les pages d'un bilan patrimonial à partir des chiffres du logiciel. La préconisation, le contrôle des frais et la signature restent au conseiller, qui répond de son conseil.
+> **Question pour Tom et Gabriel :** cette page parle d'un métier que vous n'avez pas cité. Qui la relit avec une personne du métier ?
+
+Chez un conseiller en gestion de patrimoine, l'IA peut écrire le premier jet du rapport d'adéquation. Elle relie chaque motif au profil du client. Elle commente aussi les pages d'un bilan patrimonial à partir des chiffres du logiciel. La préconisation, le contrôle des frais et la signature restent au conseiller, qui répond de son conseil.
 
 ## Ce que l'IA peut reprendre chez un conseiller en gestion de patrimoine
 
-La [FAQ du Club Patrimoine](https://www.clubpatrimoine.com/faq/faq-contenus/utiliser-ia-generative-conseil), mise à jour le 18 novembre 2026, admet l'IA pour rédiger la lettre de conseil, à condition que le texte final reste celui du conseiller. Elle renvoie à la recommandation ACPR 2024-R-02, qui exige des motifs propres à chaque client. Un outil bien réglé écrit donc chaque motif à partir d'une réponse du questionnaire : l'horizon de placement, la tolérance aux pertes, les préférences de durabilité.
+Elle reprend les écrits qui justifient le conseil. La [FAQ du Club Patrimoine](https://www.clubpatrimoine.com/faq/faq-contenus/utiliser-ia-generative-conseil) a été mise à jour le 18 novembre 2026. Elle admet l'IA pour rédiger la lettre de conseil, si le texte final reste celui du conseiller. Elle renvoie à la recommandation ACPR 2024-R-02, qui exige des motifs propres à chaque client. Un outil bien réglé écrit donc chaque motif à partir d'une réponse du questionnaire. L'horizon de placement, la tolérance aux pertes et les préférences de durabilité en font partie.
 
-Pour le bilan patrimonial, le logiciel produit les tableaux, mais les commentaires prennent des heures. L'IA rédige le paragraphe sous chaque tableau, sur la transmission ou la fiscalité des revenus fonciers, dans le ton du cabinet. Vous corrigez et vous ajoutez la stratégie.
+Pour le bilan patrimonial, le logiciel produit les tableaux, mais les commentaires prennent des heures. L'IA rédige le paragraphe sous chaque tableau, sur la transmission ou les revenus fonciers. Elle suit le ton du cabinet, puis vous corrigez et ajoutez la stratégie.
 
 La [recommandation de l'ACPR](https://acpr.banque-france.fr/sites/default/files/media/2024/11/22/20241121_recommandation_acpr_devoir_de_conseil.pdf) demande de reprendre contact quand un contrat d'assurance-vie reste longtemps sans opération. L'IA prépare pour ce rendez-vous une fiche avec ce qui a changé et les questions du profil à reposer.
 
@@ -87,21 +90,21 @@ Après une loi de finances, elle résume les mesures et indique quels clients so
 
 ## Ce qui ne doit pas sortir du cabinet
 
-Un dossier de CGP rassemble ce qu'un client ne dit pas à son banquier : revenus, donations, régime matrimonial, parfois un enfant en difficulté. Le [guide IA de la CNCGP](https://cncgp.fr/uploads/accueil/Guide-IA-2025.pdf) demande de ne partager aucune donnée confidentielle ou privée sur les plateformes publiques comme ChatGPT.
+Un dossier de CGP rassemble ce qu'un client ne dit pas à son banquier. Revenus, donations et régime matrimonial y figurent, parfois un enfant en difficulté. Le [guide IA de la CNCGP](https://cncgp.fr/uploads/accueil/Guide-IA-2025.pdf) demande de ne partager aucune donnée confidentielle sur les plateformes publiques comme ChatGPT.
 
-L'association conseille plutôt des abonnements professionnels pour l'équipe et une charte d'usage interne. Pour un cabinet de trois personnes, cette charte tient en une page : quels outils, pour quels documents, et qui relit.
+L'association conseille plutôt des abonnements professionnels pour l'équipe et une charte d'usage interne. Pour un cabinet de trois personnes, cette charte tient en une page. Elle nomme les outils permis, les documents qu'on y met et la personne qui relit.
 
 ## Ce qu'elle fait mal
 
-Elle se trompe sur les frais, en mélangeant ceux de deux unités de compte ou en reprenant une ancienne version du document d'informations clés. Vérifiez chaque chiffre dans la documentation contractuelle.
+Elle se trompe sur les frais. Elle mélange ceux de deux unités de compte, ou reprend une ancienne version du document d'informations clés. Vérifiez chaque chiffre dans la documentation contractuelle.
 
-Elle raisonne en moyenne. Une stratégie de transmission dépend d'un pacte Dutreil, d'une clause bénéficiaire ou d'un démembrement déjà en place, et l'IA propose la solution classique quand votre client est l'exception.
+Son raisonnement suit la moyenne. Une transmission dépend d'un pacte Dutreil, d'une clause bénéficiaire ou d'un démembrement déjà en place. L'IA propose la solution classique quand votre client est l'exception.
 
 Les barèmes fiscaux changent chaque année. Un outil qui ne lit pas les textes à jour vous donnera l'abattement de l'an dernier.
 
 ## Par où commencer
 
-L'[exemple de skill qui met tous les rapports au même format](/exemples/skill-rapports-meme-format/) s'applique au rapport d'adéquation. Si vous placez aussi de la prévoyance, la page sur les [courtiers en assurance](/ia-pour/courtier-assurance/) traite des questionnaires de santé. Ce qu'Alcoria propose est décrit sur la page des [formations](/formations/) et dans la section [audit](/#audit).
+Partez du rapport d'adéquation, que vous écrivez pour chaque client. Si l'IA vous rend méfiant, Tom commence par un document simple, la fiche de revue d'un contrat dormant. Vous validez chaque étape, et l'outil ne décide de rien. Gabriel vous demande aussi quel rapport vous avez à votre métier, avant de proposer un changement. Le [coaching individuel](/formations/coaching-ia-individuel/) convient au conseiller seul comme à l'associé référent. L'[exemple d'outil qui met les rapports au même format](/exemples/skill-rapports-meme-format/) s'applique au rapport d'adéquation. Si vous placez aussi de la prévoyance, la page sur les [courtiers en assurance](/ia-pour/courtier-assurance/) traite des questionnaires de santé. Le déroulé de la visite est dans [l'audit](/#audit).
 
 ## Questions fréquentes
 

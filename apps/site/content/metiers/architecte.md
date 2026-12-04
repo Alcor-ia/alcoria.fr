@@ -64,17 +64,20 @@ questions:
   - "Un architecte peut-il utiliser l'IA pour un dossier de permis ?"
   - "Peut-on envoyer les plans d'un client dans un outil d'IA ?"
   - "Qui est responsable si une image générée ressemble à un projet existant ?"
+faits: ["base:audit-approche-tom", "base:document-remis-tom", "base:formation-initiale"]
 auteur: tom
 verifie: false
 date: 2026-12-03
 brouillon: true
 ---
 
-Dans une agence d'architecture, l'IA prépare les textes qui entourent le projet. Elle écrit le premier jet de la notice du permis de construire et met au propre le compte rendu de chantier. Elle aligne aussi les offres des entreprises. La conception et le devoir de conseil restent à l'architecte, comme l'Ordre l'a rappelé en 2026.
+> **Question pour Tom et Gabriel :** cette page parle d'un métier que vous n'avez pas cité. Qui la relit avec une personne du métier ?
+
+Dans une agence d'architecture, l'IA prépare les textes qui entourent le projet. Elle écrit le premier jet de la notice du permis de construire. Elle met au propre le compte rendu de chantier et aligne les offres des entreprises. La conception et le devoir de conseil restent à l'architecte, comme l'Ordre l'a rappelé en 2026.
 
 ## Ce que l'IA peut reprendre chez un architecte
 
-L'[article R431-8 du code de l'urbanisme](https://www.doctrine.fr/l/texts/codes/LEGITEXT000006074075/articles/LEGIARTI000006820085) fixe ce que décrit la notice du permis : le terrain, l'insertion du projet, les matériaux, les accès. L'IA suit ces rubriques à partir de vos notes de visite et du parti retenu. Vous relisez pour que la notice dise la même chose que les plans.
+Elle reprend les pièces écrites du dossier, une fois le parti arrêté. L'[article R431-8 du code de l'urbanisme](https://www.doctrine.fr/l/texts/codes/LEGITEXT000006074075/articles/LEGIARTI000006820085) fixe le contenu de la notice du permis. Elle décrit le terrain, l'insertion du projet, les matériaux et les accès. L'IA suit ces rubriques à partir de vos notes de visite et du parti retenu. Vous relisez pour que la notice dise la même chose que les plans.
 
 Chaque semaine, le compte rendu de chantier reprend les observations par entreprise, avec leurs dates. L'outil part du compte rendu précédent et de vos notes du jour, et garde les réserves encore ouvertes. Les constats, vous les faites sur place.
 
@@ -84,21 +87,21 @@ Un règlement de PLU ou un rapport de sol se résume en une page, avec le renvoi
 
 ## Ce qui ne doit pas sortir de l'agence
 
-Les plans d'une maison, son adresse et le budget du client sont confidentiels. Dans son rapport, dont [Économie Matin](https://www.economiematin.fr/?p=228752) a rendu compte le 23 juillet 2026, l'Ordre situe le risque dans les plans envoyés à des services mal sécurisés. Il vise aussi les outils gratuits dont on ignore les conditions de réutilisation.
+Les plans d'une maison, son adresse et le budget du client restent à l'agence. [Économie Matin](https://www.economiematin.fr/?p=228752) a rendu compte du rapport de l'Ordre le 23 juillet 2026. L'Ordre y situe le risque dans les plans envoyés à des services mal sécurisés. Il vise aussi les outils gratuits dont on ignore les conditions de réutilisation.
 
 Le rapport demande à chaque agence de fixer les outils autorisés, les données utilisables et les validations exigées. Dans une agence de six personnes, cela tient en une page. On y écrit par exemple que les plans clients ne vont que dans l'outil choisi par l'agence, hébergé en Europe.
 
 ## Ce qu'elle fait mal
 
-Elle ne connaît pas votre parcelle, et propose la même notice pour un terrain en pente, en zone inondable ou près d'un monument historique. Les contraintes du site viennent de vous.
+Elle ne connaît pas votre parcelle. Elle propose la même notice pour un terrain en pente, inondable ou voisin d'un monument historique. Les contraintes du site viennent de vous.
 
-Ses images ressemblent parfois à des projets existants. Le rapport de l'Ordre recommande d'archiver les instructions données à l'outil, sans que cela dispense de vérifier les ressemblances. Une image générée ne se présente jamais comme un projet réalisé.
+Ses images ressemblent parfois à des projets existants. Le rapport de l'Ordre recommande d'archiver les instructions données à l'outil. Cela ne dispense pas de vérifier les ressemblances, et une image générée ne se présente jamais comme un projet réalisé.
 
-Sans consigne, elle confond une observation de DET et une réserve de réception. Le format de l'agence doit le lui imposer.
+Sans consigne, l'outil confond une observation de DET et une réserve de réception. Le format de l'agence doit le lui imposer.
 
 ## Par où commencer
 
-Partez du compte rendu de chantier, que vous écrivez chaque semaine. L'[exemple de skill pour les comptes rendus de réunion](/exemples/synthese-comptes-rendus-reunion/) montre l'outil qu'on peut installer ensuite. Si vous travaillez avec un [bureau d'études](/ia-pour/bureau-etudes/), les mêmes règles de partage des plans valent des deux côtés. Ce qu'Alcoria propose est décrit sur la page des [formations](/formations/) et dans la section [audit](/#audit).
+Partez du compte rendu de chantier, que vous écrivez chaque semaine. Tom regarde d'abord l'agence travailler : qui prend les notes en réunion, et qui les met au propre. Ensuite seulement, il en parle avec l'architecte qui dirige l'agence, pour vérifier que l'image correspond. Le document remis dessine ce circuit, puis le même avec l'IA, en plusieurs versions. L'[exemple d'outil pour les comptes rendus de réunion](/exemples/synthese-comptes-rendus-reunion/) montre ce qu'on peut installer ensuite. Dans la [formation à la rédaction de rapports](/formations/ia-redaction-rapports/), chacun part de ses propres comptes rendus. Si vous travaillez avec un [bureau d'études](/ia-pour/bureau-etudes/), les mêmes règles de partage des plans valent des deux côtés. La démarche complète est sur [la page d'accueil](/#audit).
 
 ## Questions fréquentes
 

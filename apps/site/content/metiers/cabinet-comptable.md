@@ -66,41 +66,42 @@ questions:
   - "Un collaborateur peut-il mettre un bilan dans ChatGPT ?"
   - "L'IA peut-elle répondre aux questions fiscales des clients ?"
   - "Que répondre au client qui demande quoi faire avec l'IA ?"
+faits: ["base:metiers-connus-gabriel", "base:audit-methode-gabriel", "base:document-remis-gabriel", "base:confidentialite", "base:formation-initiale"]
 auteur: gabriel
 verifie: false
 date: 2026-12-03
 brouillon: true
 ---
 
-Dans un cabinet comptable, l'IA prend en charge l'écrit autour des comptes. Elle rédige les relances de pièces manquantes, client par client, et le premier jet des réponses aux questions courantes. La révision, le traitement fiscal et le conseil au dirigeant restent au collaborateur. Tout ce qu'elle touche relève du secret professionnel.
+Dans un cabinet comptable, l'IA prend l'écrit qui entoure les comptes. Elle rédige les relances de pièces manquantes, client par client. Elle prépare aussi le premier jet des réponses aux questions courantes et de la note de synthèse annuelle. La révision, le traitement fiscal et le conseil au dirigeant restent au collaborateur, sous le secret professionnel.
 
 ## Ce que l'IA peut reprendre chez un cabinet comptable
 
-En période de bilan, le collaborateur écrit des dizaines de fois le même mail avec une liste différente. Un outil relié au logiciel prépare chaque relance : relevés de mars absents, factures d'immobilisations, contrat de prêt. Vous relisez et vous envoyez.
+Elle reprend les textes que le collaborateur réécrit pour chaque dossier. En période de bilan, le même mail part des dizaines de fois avec une liste différente. Un outil relié au logiciel prépare chaque relance : relevés de mars absents, factures d'immobilisations, contrat de prêt. Le collaborateur relit, puis envoie.
 
-« Je peux passer ce repas en frais ? » « Comment j'embauche un apprenti ? » Un assistant qui lit les notes internes du cabinet propose une réponse et cite la note d'où elle vient. Le collaborateur la corrige et la signe.
+Un client écrit : « Je peux passer ce repas en frais ? » Un autre veut embaucher un apprenti. Un assistant branché sur les notes internes du cabinet propose une réponse. Il cite la note d'où elle vient, et le collaborateur corrige puis signe.
 
-Une fois les comptes validés, l'IA commente les variations poste par poste dans la note de synthèse : marge, charges de personnel, trésorerie. Vous ajoutez l'analyse et ce que vous direz au dirigeant.
+Une fois les comptes validés, l'IA commente la note de synthèse poste par poste. Elle décrit l'évolution de la marge, des charges de personnel et de la trésorerie. Vous ajoutez l'analyse et ce que vous direz au dirigeant au rendez-vous.
 
-Depuis septembre 2026, toutes les entreprises doivent pouvoir recevoir des factures électroniques, selon le [ministère de l'Économie](https://economie.gouv.fr/actualites/facturation-electronique-entre-entreprises-coup-denvoi-de-la-reforme). Vos clients posent tous la même question, chacun avec son logiciel. L'IA adapte votre note d'information à chaque catégorie de client.
+Depuis septembre 2026, toutes les entreprises doivent pouvoir recevoir des factures électroniques, selon le [ministère de l'Économie](https://economie.gouv.fr/actualites/facturation-electronique-entre-entreprises-coup-denvoi-de-la-reforme). Vos clients posent tous la même question, chacun avec son logiciel. L'IA adapte votre note d'information au commerçant comme à la SCI.
 
 ## Ce qui ne doit pas sortir du cabinet
 
-Les comptes d'un client, ses bulletins de paie et ses questions personnelles relèvent du secret professionnel prévu à l'article 21 de l'ordonnance du 19 septembre 1945. Un collaborateur qui colle un grand livre dans son compte ChatGPT personnel sort ces données du cabinet sans contrat.
+Les comptes d'un client, ses bulletins de paie et ses questions restent au cabinet. Ils relèvent du secret professionnel prévu à l'article 21 de l'ordonnance du 19 septembre 1945. Un grand livre collé dans un compte ChatGPT personnel quitte le cabinet sans contrat.
 
-Selon le [baromètre du Groupe SVP relayé par L'Essentiel de l'Éco](https://lessentieldeleco.fr/8452-experts-comptables-lia-avance-plus-vite-que-les-cabinets/) le 17 septembre 2026, 54 % des cabinets laissent l'IA s'installer sans cadre. La [CNIL](https://cnil.fr/fr/les-questions-reponses-de-la-cnil-sur-lutilisation-dun-systeme-dia-generative) recommande des comptes professionnels, la réutilisation des données désactivée, et un outil installé en interne pour les documents sensibles.
+L'Essentiel de l'Éco a relayé le [baromètre du Groupe SVP](https://lessentieldeleco.fr/8452-experts-comptables-lia-avance-plus-vite-que-les-cabinets/) le 17 septembre 2026. Selon lui, 54 % des cabinets laissent l'IA s'installer sans cadre. La [CNIL](https://cnil.fr/fr/les-questions-reponses-de-la-cnil-sur-lutilisation-dun-systeme-dia-generative) recommande des comptes professionnels, avec la réutilisation des données désactivée. Pour les documents sensibles, elle préfère un outil installé en interne.
 
 ## Ce qu'elle fait mal
 
-Elle invente des règles fiscales. Un taux, un plafond ou une date de dépôt tirés de sa mémoire peuvent dater de deux ans. Elle doit répondre depuis vos notes et le texte.
+Elle invente des règles fiscales. Un plafond ou une date de dépôt tirés de sa mémoire peuvent dater de deux ans. Faites-la répondre depuis vos notes et le texte officiel.
 
-Rapprocher un compte d'attente ou justifier un écart de TVA demande vos logiciels et votre jugement. La révision ne se délègue pas à l'IA.
+Rapprocher un compte d'attente ou justifier un écart de TVA demande vos logiciels et votre jugement. La révision reste au collaborateur.
 
-Elle ignore enfin que tel dirigeant préfère le téléphone, ou que tel autre traverse un contrôle. Le ton de la relance se règle avec vous.
+L'outil ignore aussi que tel dirigeant préfère le téléphone, ou que tel autre traverse un contrôle fiscal. Le ton de chaque relance se règle avec vous.
 
 ## Par où commencer
 
-Commencez par les relances de pièces, le texte le plus répétitif du cabinet. Ce qu'Alcoria propose est décrit sur la page des [formations](/formations/) et dans la section [audit](/#audit). Et si vos clients vous parlent d'IA, la page sur les [cabinets de conseil](/ia-pour/cabinet-conseil/) montre ce qu'en font d'autres métiers du dossier.
+Commencez par les relances de pièces, le texte le plus répétitif du cabinet. Gabriel cite la comptabilité parmi les métiers qu'il connaît. Sa méthode part de la journée de chaque collaborateur, racontée par lui. Il dit les mails reçus, les pièces attendues et le temps de chaque tâche. Le document remis classe ces tâches, en tête celles qui se confient facilement et pèsent le plus. Il dit aussi quelles données peuvent quitter le cabinet. Le déroulé est sur [ce qu'on regarde chez vous](/#audit), et le [guide sur les données confidentielles](/guides/ia-donnees-confidentielles/) détaille les choix d'outil. Pendant la [formation d'initiation pour toute l'équipe](/formations/initiation-ia-equipe/), chacun choisit une tâche, une relance par exemple. On l'aide à aller au bout.
 
 ## Questions fréquentes
 
@@ -111,4 +112,4 @@ Pas dans son compte personnel. Le cabinet choisit un outil sous contrat, sans r�
 Elle prépare un brouillon depuis vos notes et les textes. Le collaborateur vérifie et signe chaque réponse, comme aujourd'hui.
 
 ### Que répondre au client qui demande quoi faire avec l'IA ?
-Commencez par ce que vous faites au cabinet.
+Montrez-lui ce que le cabinet fait déjà, vos relances de pièces par exemple. S'il veut aller plus loin chez lui, la page [ce qu'on regarde chez vous](/#audit) décrit la démarche.
