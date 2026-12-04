@@ -45,9 +45,13 @@ export function setup({ stage, camera, scene, ancre }) {
 
   // la lumière derrière l'étoile : une petite nappe chaude en retrait, gardée dans l'axe caméra → étoile
   const pool = lightPool({ color: palette.orPale, size: 1.15, power: 1.35 }); pool.position.z = POOL; scene.add(pool);
-  // on a transparent canvas, plain additive blending also adds alpha and draws the black square of the
-  // pool plane over the page: add colour only, keep the destination alpha
-  Object.assign(pool.material, { blending: THREE.CustomBlending, blendEquation: THREE.AddEquation, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor });
+  // On a transparent canvas, plain additive blending also adds the texture's alpha and draws the black square of
+  // the pool plane over the page. The pool adds its colour, and writes alpha equal to its brightest channel: a
+  // pixel with colour but no alpha is not valid on the canvas, and iPhone Safari drew those as random magenta,
+  // cyan and green dots during the dive.
+  Object.assign(pool.material, { blending: THREE.CustomBlending, blendEquation: THREE.AddEquation, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor, blendSrcAlpha: THREE.OneFactor, blendDstAlpha: THREE.OneFactor });
+  pool.material.onBeforeCompile = sh => { sh.fragmentShader = sh.fragmentShader.replace('#include <colorspace_fragment>', '#include <colorspace_fragment>\n\tgl_FragColor.a = min(1.0, max(gl_FragColor.r, max(gl_FragColor.g, gl_FragColor.b)));'); };
+  pool.material.customProgramCacheKey = () => 'pool-alpha';
 
   // the symbol turns toward the pointer (anywhere on the page, eased), on top of its own slow sway
   const vise = { x: 0, y: 0 }, cible = { x: 0, y: 0 };
@@ -64,12 +68,19 @@ export function setup({ stage, camera, scene, ancre }) {
   const poolColor = pool.material.color.clone();
   // the light of the star, in front of the symbol: it stays over the page and only leaves the frame when the
   // camera flies past it (normal blending, so it tints the papier instead of burning it to white)
+  // The texture is computed pixel by pixel, not drawn with a 2D canvas gradient: Safari dithers canvas
+  // gradients, and once uploaded to WebGL the faint edge turns into random magenta, cyan and green pixels.
+  // The camera flies through this plane, so on iPhone those pixels showed as big coloured dots over the page.
   const halo = (() => {
-    const n = 128, c = document.createElement('canvas'); c.width = c.height = n;
-    const g = c.getContext('2d'), r = g.createRadialGradient(n / 2, n / 2, 0, n / 2, n / 2, n / 2);
-    r.addColorStop(0, '#fff'); r.addColorStop(0.35, 'rgba(255,255,255,.55)'); r.addColorStop(1, 'rgba(255,255,255,0)');
-    g.fillStyle = r; g.fillRect(0, 0, n, n);
-    const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ color: palette.orPale, map: new THREE.CanvasTexture(c), transparent: true, opacity: 0, depthWrite: false, toneMapped: false }));
+    const n = 128, px = new Uint8Array(n * n * 4);
+    for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+      const d = Math.min(1, Math.hypot(x - n / 2 + .5, y - n / 2 + .5) / (n / 2)), i = (y * n + x) * 4;
+      const a = d < 0.35 ? 1 - 0.45 * d / 0.35 : 0.55 * (1 - (d - 0.35) / 0.65);
+      px[i] = px[i + 1] = px[i + 2] = 255; px[i + 3] = Math.round(255 * a);
+    }
+    const tex = new THREE.DataTexture(px, n, n, THREE.RGBAFormat);
+    tex.magFilter = tex.minFilter = THREE.LinearFilter; tex.needsUpdate = true;
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ color: palette.orPale, map: tex, transparent: true, opacity: 0, depthWrite: false, toneMapped: false }));
     m.renderOrder = 5; m.position.z = 0.16; scene.add(m); return m;
   })();
   const hero = ancre ? stage.canvas.closest('.hero') : null;

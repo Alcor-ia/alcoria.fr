@@ -113,10 +113,20 @@ class Slot {
     if (d > 1) { r.setPixelRatio(Math.max(1, d * 0.8)); this.resize(); this.stage.render(); }
   }
   // phones: switch from the video to the live scene while the dive has not started, or once it is over
-  // (the hero is hidden then), never in the middle of it
+  // (the hero is hidden then), never in the middle of it.
+  // The scene box grows to the whole hero then. The video is pinned to the symbol box first, or it would grow
+  // with it and show the symbol a second time, bigger, while the canvas fades in. The live clock starts at the
+  // video's time (both are the same 8 s loop), so the canvas fades in over the same pose.
   relais() {
     const p = window.plonge || 0;
     if (p > 0.02 && p < 1) return false;
+    const v = this.el.querySelector('.vid');
+    if (v) {
+      const hr = this.hero.getBoundingClientRect(), ar = this.ancre.getBoundingClientRect();
+      Object.assign(v.style, { inset: 'auto', left: `${ar.left - hr.left}px`, top: `${ar.top - hr.top}px`, width: `${ar.width}px`, height: `${ar.height}px` });
+      if (v.classList.contains('on') && v.currentTime > 0) this.t = v.currentTime % this.meta.duration;
+    }
+    this.ancre.style.backgroundImage = this.el.style.backgroundImage;   // the poster, same place and size, under both
     this.hero.classList.add('plein-3d'); this.relaye = true;
     this.resize();
     return true;
