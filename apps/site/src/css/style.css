@@ -356,3 +356,22 @@ p { text-wrap: pretty; }
 .fiche .fermer { all: unset; cursor: pointer; margin-top: .8em; display: inline-flex; align-items: center; min-height: 44px; padding: 0 1.2em; border: 1px solid var(--trait); border-radius: 999px; font: 600 .95rem/1 var(--f-titre); color: var(--encre); }
 .fiche .fermer:hover { background: var(--encre); color: var(--papier); }
 .fiche .fermer:focus-visible { outline: 2px solid var(--orfonce); outline-offset: 3px; border-radius: 4px; }
+
+/* the training figure and its swarm (one symbol per person trained), inside the dark services block */
+.chiffres { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: clamp(32px, 5vw, 96px); padding-top: clamp(48px, 6vw, 96px); padding-bottom: var(--sec); border-top: 1px solid var(--traitn); }
+.chiffres-txt { display: grid; gap: clamp(20px, 3vw, 40px); }
+.chiffre { display: grid; gap: 10px; }
+.chiffre strong { font: 800 clamp(2.6rem, 5.6vw, 5.6rem)/.92 var(--f-titre); letter-spacing: -.05em; color: var(--or); font-variant-numeric: tabular-nums; }
+.chiffre span { font: 500 clamp(1.1rem, 1.5vw, 1.45rem)/1.3 var(--f-titre); color: var(--texten); }
+.chiffres-source { font-size: .95rem; line-height: 1.5; color: var(--texten); max-width: 30em; }
+.essaim { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: clamp(6px, 1vw, 14px); --lg: var(--or); }
+.essaim svg { display: block; width: 100%; height: auto; aspect-ratio: 1; opacity: .14; transform: scale(.62) rotate(var(--r, 0deg)); transition: opacity .5s ease, transform .7s var(--ease); transition-delay: calc(var(--i, 0) * 45ms); }
+.essaim.vu svg { opacity: 1; transform: none; }
+.essaim.pret svg { transition: transform .9s var(--ease), opacity .5s ease; transition-delay: 0s; }
+@media (max-width: 900px) { .chiffres { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .essaim svg { transition: none !important; } }
+
+/* the landing as a path (December 2026): a line after the two profiles, a note under the steps */
+.pourqui .suite { margin-top: clamp(40px, 5vw, 72px); font: 500 clamp(1.15rem, 1.7vw, 1.6rem)/1.35 var(--f-titre); color: var(--texte2); max-width: 30em; }
+.liste li > div:only-child { grid-column: 1 / -1; }
+.liste-note { margin-top: clamp(24px, 3vw, 40px); color: var(--texten); font-size: clamp(.98rem, 1.15vw, 1.1rem); max-width: 30em; }

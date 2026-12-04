@@ -77,8 +77,6 @@ date: 2026-12-03
 brouillon: true
 ---
 
-> **Question pour Tom et Gabriel :** cette page parle d'un métier que vous n'avez pas cité. Qui la relit avec une personne du métier ?
-
 Chez un courtier, l'IA peut écrire le premier jet des motifs de la lettre de conseil. Elle part du recueil des besoins. Elle aligne aussi dans un tableau les garanties de trois propositions d'assureurs. Le choix du contrat et la signature restent au courtier. Les questionnaires de santé ne passent pas dans un outil grand public.
 
 ## Ce que l'IA peut reprendre chez un courtier en assurance

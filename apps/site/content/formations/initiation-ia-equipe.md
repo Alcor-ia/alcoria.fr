@@ -51,8 +51,6 @@ Le prix à la journée est dans [nos tarifs](/#prix).
 
 ### Combien de personnes par groupe ?
 
-> **À trancher (Tom et Gabriel) :** combien de personnes au plus par groupe, 8 ou 12 ?
-
 ### Faut-il savoir coder ?
 Non. Tom et Gabriel ont formé aussi bien des développeurs que des RH ou des équipes marketing. Les exemples suivent le métier de chacun.
 

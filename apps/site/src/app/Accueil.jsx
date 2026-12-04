@@ -1,6 +1,9 @@
 import { Button } from './ui/button.jsx';
 import { Scene } from './Scene.jsx';
 
+// The landing reads as a path: who it is for, then the four steps of the work (audit, training, tools,
+// follow-up), the proof, how we work, the prices and the contact. Every fact comes from Tom's or Gabriel's
+// written answers (Base Alcoria, 3 December 2026) or from .claude/rules/copy.md.
 export function Accueil({ B, contact }) {
   return (
     <main id="top">
@@ -10,7 +13,7 @@ export function Accueil({ B, contact }) {
           <div className="wrap hero-grid">
             <div className="hero-txt">
               <h1>On regarde avec vous où l'IA peut vous faire gagner du&nbsp;temps</h1>
-              <p className="sous">Conseil et formation IA, près d'Avignon.</p>
+              <p className="sous">Conseil et formation IA, près d'Avignon. On vient chez vous et on travaille sur vos propres&nbsp;dossiers.</p>
               <p><Button asChild><a href="#contact">Écrire à Tom et Gabriel <span className="fl" aria-hidden="true">→</span></a></Button></p>
             </div>
             <div className="hero-sym" aria-hidden="true">
@@ -21,23 +24,25 @@ export function Accueil({ B, contact }) {
         </section>
       </div>
 
-      {/* 2. who it is for */}
+      {/* 2. the reader recognises himself: an office that writes, or a trade that works with its hands */}
       <section className="pourqui">
         <div className="wrap">
           <div className="deux">
             <p className="fort">Vos journées passent à écrire des dossiers et des&nbsp;rapports.</p>
             <p className="fort">Vous travaillez de vos mains, et le soir il reste les devis et les&nbsp;factures.</p>
           </div>
+          <p className="suite">Dirigeant ou salarié, on part des tâches qui vous prennent du&nbsp;temps.</p>
         </div>
       </section>
 
-      {/* 3. the audit */}
+      {/* 3. step 1, the audit (Gabriel's method and Tom's field approach, Base Alcoria) */}
       <section className="audit" id="audit">
         <div className="audit-grid">
           <div className="audit-txt">
-            <h2 className="h2">Pour l'audit, on vient chez&nbsp;vous</h2>
-            <p className="grand">On regarde vos équipes travailler, et chacun nous raconte sa&nbsp;journée.</p>
-            <p>Ensuite, on vous remet un document qui dit quoi confier à l'IA, et dans quel ordre.</p>
+            <h2 className="h2">D'abord, on vient voir comment vous&nbsp;travaillez</h2>
+            <p className="grand">On passe du temps avec vos équipes. Chacun nous raconte ses tâches et le temps qu'elles&nbsp;prennent.</p>
+            <p>On vous demande aussi ce que vous pensez de l'IA, que vous soyez méfiant ou pressé. Et on signe un accord de confidentialité dès le&nbsp;départ.</p>
+            <p>Vous recevez ensuite un document. Il montre qui fait quoi aujourd'hui, et quelles tâches confier à l'IA, dans quel&nbsp;ordre.</p>
           </div>
           <div className="audit-sym" aria-hidden="true">
             <Scene B={B} nom="marque-conseil-audit" poster="marque-conseil-audit.jpg" dpr="1.5" />
@@ -45,30 +50,39 @@ export function Accueil({ B, contact }) {
         </div>
       </section>
 
-      {/* 4. the other services */}
+      {/* 4. steps 2 to 4: training, tools, follow-up; then the proof (one symbol per person trained) */}
       <section className="presta" id="prestations">
         <div className="presta-grid">
           <div className="presta-sym" aria-hidden="true">
             <Scene B={B} nom="marque-conseil-formation" poster="marque-conseil-formation.webp" dpr="1.5" />
           </div>
           <div className="presta-txt">
-            <h2 className="h2">Avant ou après l'audit</h2>
+            <h2 className="h2">Ensuite, on passe à vos&nbsp;tâches</h2>
             <ol className="liste">
-              <li><div><h3>Une formation.</h3><p>On vous montre d'abord comment l'IA fonctionne et où elle se trompe. Puis chacun mène une de ses tâches au bout, sur Claude, Claude&nbsp;Code ou Vibe, l'assistant de&nbsp;Mistral.</p></div></li>
-              <li><div><h3>Un outil.</h3><p>On le fabrique avec vous, à partir de vos propres dossiers. Vous l'essayez presque le jour&nbsp;même.</p></div></li>
-              <li><div><h3>Un suivi.</h3><p>Chaque mois, on vous dit ce qui change dans l'IA pour votre métier. Si une nouveauté le vaut, on met vos outils à&nbsp;jour.</p></div></li>
+              <li><div><h3>On forme vos équipes.</h3><p>On vous montre où l'IA se trompe et comment la guider. Puis chacun mène une de ses tâches au bout, avec nous. Un développeur y prépare ses tickets, une personne des RH ses&nbsp;mails.</p></div></li>
+              <li><div><h3>On fabrique vos outils.</h3><p>On écrit votre façon de faire un rapport ou un devis, pour que l'IA la refasse comme vous. On appelle ça une «&nbsp;skill&nbsp;». Vous l'essayez presque le jour même, et elle est à&nbsp;vous.</p></div></li>
+              <li><div><h3>On suit ce qui change.</h3><p>Les IA changent tous les mois. On vous dit ce qui compte pour votre métier, et on met vos outils à jour quand ça vaut le&nbsp;coup.</p></div></li>
             </ol>
+            <p className="liste-note">Chaque étape peut aussi se prendre seule. On travaille sur Claude, Claude&nbsp;Code ou Vibe, l'assistant de&nbsp;Mistral.</p>
           </div>
+        </div>
+        {/* one symbol per person trained (js/essaim.js); the figure is the one allowed by .claude/rules/copy.md */}
+        <div className="wrap chiffres">
+          <div className="chiffres-txt">
+            <p className="chiffre"><strong>Plus de 100</strong><span>personnes formées à l'IA par Tom et&nbsp;Gabriel</span></p>
+            <p className="chiffres-source">Chez un éditeur de logiciels de santé, des développeurs aux RH et au&nbsp;marketing.</p>
+          </div>
+          <div className="essaim" aria-hidden="true" data-essaim="100" />
         </div>
       </section>
 
-      {/* 5. what stays afterwards */}
+      {/* 5. how we work: the team ends up on its own, a person checks, the data stays where it must */}
       <section className="nous" id="apres">
         <div className="wrap">
           <h2 className="h2">À la fin, votre équipe se passe de&nbsp;nous</h2>
           <div className="nous-txt">
-            <p className="fort">On reste jusqu'à ce que chacun sache se servir de ses outils. L'IA prépare, et quelqu'un de chez vous relit avant que ça&nbsp;parte.</p>
-            <p>Tom et Gabriel ont formé plus de 100 personnes chez un éditeur de logiciels de santé. Ils y ont mis en production des applications d'IA, sur des modèles qui gardent les données en&nbsp;interne. Si vos dossiers ne doivent pas sortir, on fait pareil chez&nbsp;vous.</p>
+            <p className="fort">On construit avec vous, et on reste jusqu'à ce que chacun soit à l'aise avec ses&nbsp;outils.</p>
+            <p>L'IA prépare, et quelqu'un de chez vous relit avant que ça parte. Si vos dossiers ne doivent pas sortir, on choisit des modèles qui les gardent chez vous. Tom et Gabriel en ont déjà&nbsp;déployé.</p>
           </div>
         </div>
       </section>
@@ -96,6 +110,7 @@ export function Accueil({ B, contact }) {
         <div className="wrap">
           <h2 className="h2">Dites-nous ce qui vous prend du temps</h2>
           <div className="w-full" data-ile="contact" data-action={contact} />
+          <p className="relais">Vous connaissez une entreprise qui se pose des questions sur l'IA&nbsp;? Envoyez-lui cette&nbsp;page.</p>
         </div>
       </section>
     </main>

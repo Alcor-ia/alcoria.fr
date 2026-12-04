@@ -44,11 +44,7 @@ Un prix à la journée, affiché dans [nos tarifs](/#prix). Les abonnements Clau
 
 ### Combien de personnes par groupe ?
 
-> **À trancher (Tom et Gabriel) :** combien de personnes au plus par groupe, 8 ou 12 ?
-
 ### Faut-il avoir suivi l'initiation avant ?
-> **Question pour Tom :** la journée Claude demande-t-elle d'avoir suivi l'[initiation](/formations/initiation-ia-equipe/), ou se suit-elle seule ?
-
 ### Une prise en charge par l'OPCO est-elle possible ?
 Pas directement : Alcoria n'est pas certifiée Qualiopi, et l'OPCO l'exige de l'organisme de formation. Posez-nous la question au moment du devis.
 

@@ -97,8 +97,6 @@ Le salarié paie une participation forfaitaire, sauf si l'employeur ajoute des f
 
 Alcoria prévoit de demander la certification Qualiopi, mais ne l'a pas encore. Aujourd'hui, l'OPCO ne prend donc pas ses formations en charge directement. Une entreprise peut payer la formation sur son propre budget.
 
-> **À trancher (Tom et Gabriel) :** à quelle date Alcoria lance-t-elle sa démarche Qualiopi, et peut-on l'écrire ?
-
 Les formations sont décrites sur la page [formations](/formations/), l'audit dans la section [audit](/#audit), et les prix dans [nos tarifs](/#prix). Pour un financement complet, regardez d'abord « Mon assistant IA » et votre OPCO.
 
 ## Comment on a vérifié

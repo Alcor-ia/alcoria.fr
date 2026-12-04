@@ -19,8 +19,6 @@ Pour un plombier qui finit ses devis le dimanche, ou une entreprise du bâtiment
 
 ## Le programme
 
-> **Question pour Tom et Gabriel :** quel programme pour cette journée, et sur quel outil (Claude, Vibe, ChatGPT) ?
-
 ## Vos documents restent confidentiels
 
 Un accord de confidentialité est signé dès le départ (Gabriel). Le [guide IA et données confidentielles](/guides/ia-donnees-confidentielles/) dit ce qui peut sortir de chez vous.

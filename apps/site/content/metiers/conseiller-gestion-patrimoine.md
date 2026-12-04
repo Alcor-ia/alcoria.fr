@@ -74,8 +74,6 @@ date: 2026-12-03
 brouillon: true
 ---
 
-> **Question pour Tom et Gabriel :** cette page parle d'un métier que vous n'avez pas cité. Qui la relit avec une personne du métier ?
-
 Chez un conseiller en gestion de patrimoine, l'IA peut écrire le premier jet du rapport d'adéquation. Elle relie chaque motif au profil du client. Elle commente aussi les pages d'un bilan patrimonial à partir des chiffres du logiciel. La préconisation, le contrôle des frais et la signature restent au conseiller, qui répond de son conseil.
 
 ## Ce que l'IA peut reprendre chez un conseiller en gestion de patrimoine

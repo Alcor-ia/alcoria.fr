@@ -100,8 +100,6 @@ Tom et Gabriel ont déjà donné une formation en deux parties chez un éditeur 
 
 Le contenu change selon le poste, ce que demande aussi la Commission. Un développeur travaille sur ses tickets et ses comptes rendus de sprint. Une personne des RH rédige ses mails et planifie ses réunions dans Outlook. Les formations sont décrites sur la page [formations](/formations/), dont l'[initiation pour toute l'équipe](/formations/initiation-ia-equipe/).
 
-> **Question pour Gabriel :** après une formation, Alcoria remet-elle un document que l'entreprise peut verser à son registre (date, participants, contenu, durée) ?
-
 Pour la méthode pas à pas, lisez [par où commencer avec l'IA dans une PME](/guides/ia-pme-par-ou-commencer/). Nous ne donnons pas de conseil juridique. Pour un cas à haut risque ou un doute sur le texte, adressez-vous à un avocat ou à votre organisation professionnelle.
 
 ## Comment on a vérifié

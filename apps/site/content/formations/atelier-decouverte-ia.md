@@ -15,8 +15,6 @@ L'atelier dure trois heures, dans vos locaux. Il s'adresse à une équipe qui é
 
 ## Le contenu des trois heures
 
-> **Question pour Tom et Gabriel :** que montre l'atelier, dans quel ordre, et que garde l'équipe à la fin des trois heures ?
-
 ## Et ensuite
 
 Pour former toute l'équipe, il existe une [journée d'initiation](/formations/initiation-ia-equipe/) et une [formation pour rédiger vos rapports](/formations/ia-redaction-rapports/). L'[exemple du skill qui met les rapports au même format](/exemples/skill-rapports-meme-format/) montre un outil qu'on peut fabriquer chez vous.

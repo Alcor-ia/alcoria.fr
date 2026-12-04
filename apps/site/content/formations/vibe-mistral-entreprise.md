@@ -19,8 +19,6 @@ Pour Tom, le mieux reste des outils sur mesure avec des modèles locaux, ou des 
 
 ## Le programme
 
-> **Question pour Tom et Gabriel :** quel programme pour une journée Vibe, et sur quelles tâches ?
-
 ## Questions fréquentes
 
 ### Combien coûte la formation ?

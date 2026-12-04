@@ -24,8 +24,6 @@ Dans l'initiation, Tom adapte les exemples aux développeurs :
 
 Un skill est une compétence métier expliquée par écrit, pour que l'IA la reproduise. La journée [écrire ses propres skills](/formations/ecrire-ses-skills/) va plus loin sur ce point.
 
-> **Question pour Tom :** faut-il une journée dédiée à Claude Code, et que contiendrait-elle ?
-
 ## Questions fréquentes
 
 ### Combien coûte la formation ?

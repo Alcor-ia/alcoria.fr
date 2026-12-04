@@ -70,8 +70,6 @@ date: 2026-12-03
 brouillon: true
 ---
 
-> **Question pour Tom et Gabriel :** cette page parle d'un métier que vous n'avez pas cité. Qui la relit avec une personne du métier ?
-
 Chez un paysagiste, l'IA peut reprendre le devis d'aménagement tiré de la visite et préparer les contrats d'entretien de l'année. Elle aide aussi à recaler le planning quand la pluie ou la chaleur bouscule la semaine. Le choix des plantes, le projet et les prix restent les vôtres.
 
 ## Ce que l'IA peut reprendre chez un paysagiste

@@ -27,8 +27,6 @@ Chaque lundi, Tom analyse les mots-clés de sa Search Console. Cet outil de Goog
 4. Il fait jouer la tâche et corrige jusqu'à ce que le rendu soit bon.
 5. Il enregistre le skill.
 
-> **Question pour Tom :** la journée suit-elle ces étapes, sur une tâche choisie par chaque participant ?
-
 ## Plusieurs skills peuvent s'enchaîner
 
 Tom enchaîne ainsi plusieurs skills : trier les idées, faire les corrections rapides, proposer des articles, écrire ceux qu'il choisit. Il valide à chaque étape. Son travail devient de vérifier les idées de l'IA, d'en suggérer et de valider avant publication.
@@ -41,16 +39,12 @@ Les skills se rangent dans un dossier commun qui garde l'historique des versions
 
 Pour Tom, un profil technique sait, après formation, créer des skills et automatiser son propre travail. Les [deux exemples d'outils](/exemples/skill-rapports-meme-format/) montrent ce qu'un skill peut faire, comme mettre vos [comptes rendus de réunion](/exemples/synthese-comptes-rendus-reunion/) au même format.
 
-> **Question pour Tom :** cette journée s'adresse-t-elle aussi aux profils non techniques, et faut-il avoir suivi l'[initiation](/formations/initiation-ia-equipe/) ou la [journée Claude](/formations/claude-pour-equipe/) avant ?
-
 ## Questions fréquentes
 
 ### Combien coûte la formation ?
 Le prix à la journée est dans [nos tarifs](/#prix).
 
 ### Combien de personnes par groupe ?
-
-> **À trancher (Tom et Gabriel) :** combien de personnes au plus par groupe, 8 ou 12 ?
 
 ### Préférez-vous qu'on écrive le skill pour vous ?
 C'est possible : on fabrique aussi des skills sur mesure, au prix affiché dans [nos tarifs](/#prix).

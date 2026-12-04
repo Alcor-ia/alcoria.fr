@@ -75,8 +75,6 @@ date: 2026-12-03
 brouillon: true
 ---
 
-> **Question pour Tom et Gabriel :** cette page parle d'un métier que vous n'avez pas cité. Qui la relit avec une personne du métier ?
-
 Chez un électricien, l'IA peut rédiger le devis de rénovation à partir du relevé pièce par pièce. Elle met aussi au propre le rapport d'intervention et la liste des circuits du dossier d'attestation. Elle ne calcule ni une section ni une protection. Le choix technique et la signature restent à vous.
 
 ## Ce que l'IA peut reprendre chez un électricien

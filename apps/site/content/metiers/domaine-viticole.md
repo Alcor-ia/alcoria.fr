@@ -75,8 +75,6 @@ date: 2026-12-03
 brouillon: true
 ---
 
-> **Question pour Tom et Gabriel :** cette page parle d'un métier que vous n'avez pas cité. Qui la relit avec une personne du métier ?
-
 Au bureau d'un domaine viticole, l'IA peut reprendre la fiche technique de chaque cuvée et sa traduction. Elle écrit les mails de suivi aux importateurs après un salon. Elle met aussi en forme les commandes des cavistes. Les chiffres de cave, les prix et la déclaration aux douanes restent entre vos mains.
 
 ## Ce que l'IA peut reprendre dans un domaine viticole

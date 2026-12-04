@@ -19,8 +19,6 @@ Tom a vu ce travail chez un professeur des écoles, pour les appréciations des 
 
 ## Le programme
 
-> **Question pour Tom et Gabriel :** quel programme pour cette journée, et quel rôle pour les référents internes ?
-
 ## Pour qui
 
 Pour un bureau d'études qui rend des rapports de visite, ou un cabinet de conseil qui rédige des recommandations. Les pages [bureau d'études](/ia-pour/bureau-etudes/) et [cabinet de conseil](/ia-pour/cabinet-conseil/) détaillent ces tâches.

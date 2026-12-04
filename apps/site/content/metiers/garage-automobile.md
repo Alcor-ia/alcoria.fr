@@ -67,8 +67,6 @@ date: 2026-12-03
 brouillon: true
 ---
 
-> **Question pour Tom et Gabriel :** cette page parle d'un métier que vous n'avez pas cité. Qui la relit avec une personne du métier ?
-
 Dans un garage, l'IA peut reprendre ce qui s'écrit autour de la réparation. Elle traduit un devis en mots que le client comprend. Elle prépare la demande d'accord quand le démontage révèle autre chose, et rédige les réponses aux avis et les relances. Le diagnostic reste à l'atelier.
 
 ## Ce que l'IA peut reprendre dans un garage automobile

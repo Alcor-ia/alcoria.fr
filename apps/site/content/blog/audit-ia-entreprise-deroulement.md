@@ -52,8 +52,6 @@ Ce que devient le temps gagné reste votre décision. Pour Gabriel, c'est au dir
 
 Pour Gabriel, cela dépend de la taille de l'entreprise et de la complexité de son activité. Un cabinet de cinq personnes ne demande pas le même temps qu'une entreprise de quarante salariés sur trois sites.
 
-> **À trancher (Tom et Gabriel) :** l'audit dure-t-il un ou deux jours sur place, ou prend-il la forme d'un diagnostic de trois jours ?
-
 ## Et après l'audit ?
 
 Si vous voulez construire la suite avec Alcoria, Gabriel travaille en cocréation. Vous fixez ensemble, au départ, les objectifs et les mesures de réussite. Puis l'outil se construit avec vous. Cela demande aussi de votre temps, pour dire clairement ce que vous attendez.

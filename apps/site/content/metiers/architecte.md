@@ -71,8 +71,6 @@ date: 2026-12-03
 brouillon: true
 ---
 
-> **Question pour Tom et Gabriel :** cette page parle d'un métier que vous n'avez pas cité. Qui la relit avec une personne du métier ?
-
 Dans une agence d'architecture, l'IA prépare les textes qui entourent le projet. Elle écrit le premier jet de la notice du permis de construire. Elle met au propre le compte rendu de chantier et aligne les offres des entreprises. La conception et le devoir de conseil restent à l'architecte, comme l'Ordre l'a rappelé en 2026.
 
 ## Ce que l'IA peut reprendre chez un architecte
