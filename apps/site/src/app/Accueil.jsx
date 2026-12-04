@@ -9,7 +9,7 @@ export function Accueil({ B, contact }) {
         <section className="hero">
           <div className="wrap hero-grid">
             <div className="hero-txt">
-              <h1>On vient chez vous voir ce que l'IA peut reprendre dans votre&nbsp;travail</h1>
+              <h1>On regarde avec vous où l'IA peut vous faire gagner du&nbsp;temps</h1>
               <p className="sous">Conseil et formation IA, près d'Avignon.</p>
               <p><Button asChild><a href="#contact">Écrire à Tom et Gabriel <span className="fl" aria-hidden="true">→</span></a></Button></p>
             </div>
@@ -53,7 +53,7 @@ export function Accueil({ B, contact }) {
           <div className="presta-txt">
             <h2 className="h2">Avant ou après l'audit</h2>
             <ol className="liste">
-              <li><div><h3>Une formation.</h3><p>Initiation pour toute l'équipe, ou pratique sur Vibe (Mistral), Claude, Claude&nbsp;Code.</p></div></li>
+              <li><div><h3>Une formation.</h3><p>Une initiation pour toute l'équipe, ou de la pratique sur Claude, Claude Code ou Vibe, l'assistant de&nbsp;Mistral.</p></div></li>
               <li><div><h3>Un outil.</h3><p>Si vous savez déjà ce qu'il vous faut, on le fabrique.</p></div></li>
               <li><div><h3>Un suivi.</h3><p>Quand une nouveauté touche votre métier, on met vos outils à jour.</p></div></li>
             </ol>
@@ -71,7 +71,7 @@ export function Accueil({ B, contact }) {
         </div>
       </section>
 
-      {/* 6. prices (Gabriel's grid, December 2026) */}
+      {/* 6. prices (Gabriel's grid, December 2026; skills, suivi and assistant updated 3 December 2026) */}
       <section className="prix" id="prix">
         <div className="wrap">
           <h2 className="h2">Les prix</h2>
@@ -79,8 +79,11 @@ export function Accueil({ B, contact }) {
             <li><div><h3>L'audit</h3><p>Déduit du projet si vous le lancez dans les trois mois.</p></div><span className="montant">2&nbsp;400&nbsp;€</span></li>
             <li><div><h3>Un atelier de découverte</h3><p>Trois heures, sur vos cas.</p></div><span className="montant">990&nbsp;€</span></li>
             <li><div><h3>Une journée de formation</h3><p>Chez vous, par groupes de huit au plus.</p></div><span className="montant">1&nbsp;000&nbsp;€</span></li>
-            <li><div><h3>Un premier outil</h3><p>Construit sur vos dossiers, et il est à vous.</p></div><span className="montant">1&nbsp;500&nbsp;€</span></li>
-            <li><div><h3>Le suivi</h3><p>Vos outils à jour quand les modèles changent.</p></div><span className="montant">150&nbsp;€<small>/mois</small></span></li>
+            <li><div><h3>Un premier outil</h3><p>Un assistant construit sur vos dossiers pour une tâche précise. On l'appelle une «&nbsp;skill&nbsp;», et il est à vous.</p></div><span className="montant">1&nbsp;500&nbsp;€</span></li>
+            <li><div><h3>Chaque outil en plus</h3><p>Sur le même principe, pour une autre tâche.</p></div><span className="montant">800&nbsp;€</span></li>
+            <li><div><h3>Le suivi</h3><p>Vos outils restent à jour quand les modèles changent.</p></div><span className="montant">300&nbsp;€<small>/mois</small></span></li>
+            <li><div><h3>Un assistant au quotidien</h3><p>Il tourne tous les jours pour votre équipe. On l'héberge et on l'entretient. Pour une PME, 490&nbsp;€ par mois.</p></div><span className="montant"><small>à partir de </small>390&nbsp;€<small>/mois</small></span></li>
+            <li><div><h3>Une application sur mesure</h3><p>On la chiffre après avoir regardé le besoin avec vous.</p></div><span className="montant">sur devis</span></li>
           </ul>
           <p className="tarifs-note">Prix hors taxes. Un projet plus large est chiffré après l'audit.</p>
         </div>

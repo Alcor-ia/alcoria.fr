@@ -337,3 +337,22 @@ p { text-wrap: pretty; }
   .tarifs { grid-column: 2; max-width: none; }
   .tarifs-note { grid-column: 2; }
 }
+
+/* legal notice and privacy (footer popovers) and the line under the form */
+.legal-liens { display: flex; flex-wrap: wrap; gap: 6px 22px; }
+.legal-liens button { all: unset; cursor: pointer; color: rgba(239,237,232,.72); transition: color .2s ease; }
+.legal-liens button:hover { color: var(--or); }
+.legal-liens button:focus-visible, .rgpd button:focus-visible { outline: 2px solid var(--or); outline-offset: 3px; border-radius: 4px; }
+.rgpd { font-size: .88rem; color: var(--texten); }
+.rgpd button { all: unset; cursor: pointer; color: var(--papier); text-decoration: underline; text-decoration-color: var(--traitn); text-underline-offset: 4px; }
+.rgpd button:hover { color: var(--or); }
+.fiche { border: 0; padding: clamp(28px, 4vw, 56px); width: min(42rem, calc(100vw - 32px)); max-height: min(82vh, 46rem); overflow: auto; background: var(--papier); color: var(--encre); border-radius: 18px; font-size: 1rem; line-height: 1.6; text-align: left; }
+.fiche::backdrop { background: rgba(14,23,51,.78); }
+.fiche h2 { font-weight: 800; font-size: clamp(1.6rem, 2.6vw, 2.2rem); line-height: 1; letter-spacing: -.035em; margin-bottom: .9em; }
+.fiche p { color: var(--texte2); margin-bottom: .8em; }
+/* links in the white sheet stay dark: the footer's light link colour made them invisible */
+.fiche a, .fiche a:hover { color: var(--encre); }
+.fiche a { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--or); text-decoration-thickness: 2px; }
+.fiche .fermer { all: unset; cursor: pointer; margin-top: .8em; display: inline-flex; align-items: center; min-height: 44px; padding: 0 1.2em; border: 1px solid var(--trait); border-radius: 999px; font: 600 .95rem/1 var(--f-titre); color: var(--encre); }
+.fiche .fermer:hover { background: var(--encre); color: var(--papier); }
+.fiche .fermer:focus-visible { outline: 2px solid var(--orfonce); outline-offset: 3px; border-radius: 4px; }

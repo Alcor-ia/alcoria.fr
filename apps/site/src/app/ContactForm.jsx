@@ -44,6 +44,7 @@ export function ContactForm({ action }) {
         <a className="text-muted-foreground underline-offset-4 hover:text-foreground" href={`mailto:${ADRESSE}`}>ou écrire à {ADRESSE}</a>
       </div>
       {etat === 'erreur' && <p className="text-sm text-destructive" role="alert">L'envoi n'a pas marché. Votre messagerie s'ouvre avec le message.</p>}
+      <p className="rgpd">Vos informations servent seulement à vous répondre. Voir <button type="button" popoverTarget="f-donnees">Données personnelles</button>.</p>
     </form>
   );
 }
