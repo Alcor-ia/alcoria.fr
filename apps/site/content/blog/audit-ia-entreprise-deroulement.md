@@ -34,7 +34,7 @@ Une tâche fréquente, simple à décrire et facile à vérifier passe devant. L
 
 Gabriel construit une solution et la soumet à l'équipe. Il redemande ensuite combien de temps prend la même tâche avec la nouvelle façon de faire. Le retour sur investissement se calcule à partir de cet écart.
 
-Il mesure aussi la satisfaction, par questionnaire. Pour lui, une tâche plus rapide mais plus pénible pour les gens n'est pas une bonne solution. Si l'assistante d'un cabinet comptable va plus vite mais déteste le nouvel outil, la solution est à revoir.
+Il mesure aussi la satisfaction, par questionnaire. Pour lui, une tâche plus rapide mais plus pénible pour les gens n'est pas une bonne solution.
 
 ## Que contient le document remis ?
 

@@ -41,7 +41,7 @@ export function Accueil({ B, contact }) {
           <div className="audit-txt">
             <h2 className="h2">D'abord, on vient voir comment vous&nbsp;travaillez</h2>
             <p className="grand">On passe du temps avec vos équipes. Chacun nous raconte ses tâches et le temps qu'elles&nbsp;prennent.</p>
-            <p>On vous demande aussi ce que vous pensez de l'IA, que vous soyez méfiant ou pressé. Et on signe un accord de confidentialité dès le&nbsp;départ.</p>
+            <p>On vous demande aussi ce que vous pensez de l'IA, que vous soyez méfiant ou pressé. Et on signe un accord de confidentialité dès le&nbsp;départ. La durée de l'audit dépend de la taille de votre&nbsp;entreprise.</p>
             <p>Vous recevez ensuite un document. Il montre qui fait quoi aujourd'hui, et quelles tâches confier à l'IA, dans quel&nbsp;ordre.</p>
           </div>
           <div className="audit-sym" aria-hidden="true">
@@ -63,7 +63,7 @@ export function Accueil({ B, contact }) {
               <li><div><h3>On fabrique vos outils.</h3><p>On écrit votre façon de faire un rapport ou un devis, pour que l'IA la refasse comme vous. On appelle ça une «&nbsp;skill&nbsp;». Vous l'essayez presque le jour même, et elle est à&nbsp;vous.</p></div></li>
               <li><div><h3>On suit ce qui change.</h3><p>Les IA changent tous les mois. On vous dit ce qui compte pour votre métier, et on met vos outils à jour quand ça vaut le&nbsp;coup.</p></div></li>
             </ol>
-            <p className="liste-note">Chaque étape peut aussi se prendre seule. On travaille sur Claude, Claude&nbsp;Code ou Vibe, l'assistant de&nbsp;Mistral.</p>
+            <p className="liste-note">Chaque étape peut aussi se prendre seule. L'outil se choisit après l'audit&nbsp;: Claude, ChatGPT, Mistral ou un modèle installé chez&nbsp;vous.</p>
           </div>
         </div>
         {/* one symbol per person trained (js/essaim.js); the figure is the one allowed by .claude/rules/copy.md */}
@@ -71,6 +71,7 @@ export function Accueil({ B, contact }) {
           <div className="chiffres-txt">
             <p className="chiffre"><strong>Plus de 150</strong><span>personnes formées à l'IA par Tom et&nbsp;Gabriel</span></p>
             <p className="chiffres-source">Des développeurs aux RH et au&nbsp;marketing, sur leurs propres tâches.</p>
+            <p className="chiffre"><strong>4,81/5</strong><span>note moyenne au questionnaire de fin de&nbsp;formation</span></p>
           </div>
           <div className="essaim" aria-hidden="true" data-essaim="150" />
         </div>
@@ -110,6 +111,7 @@ export function Accueil({ B, contact }) {
         <div className="wrap">
           <h2 className="h2">Dites-nous ce qui vous prend du temps</h2>
           <div className="w-full" data-ile="contact" data-action={contact} />
+          <p className="relais">On vous répond sous deux jours&nbsp;ouvrés.</p>
           <p className="relais">Vous connaissez une entreprise qui se pose des questions sur l'IA&nbsp;? Envoyez-lui cette&nbsp;page.</p>
         </div>
       </section>
