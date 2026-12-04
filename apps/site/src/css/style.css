@@ -118,7 +118,7 @@ p { text-wrap: pretty; }
 .contact .wrap { display: grid; justify-items: center; gap: clamp(22px, 3vw, 36px); }
 .contact .grand { color: var(--texten); max-width: 22em; }
 .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 8px; }
-.relais { color: rgba(239,237,232,.55); font-size: .95rem; max-width: 30em; margin-top: clamp(16px, 3vw, 40px); }
+.relais { color: rgba(239,237,232,.55); font-size: .95rem; max-width: 30em; margin-top: -8px; }
 
 
 /* tablets and phones */
@@ -375,3 +375,9 @@ p { text-wrap: pretty; }
 .pourqui .suite { margin-top: clamp(40px, 5vw, 72px); font: 500 clamp(1.15rem, 1.7vw, 1.6rem)/1.35 var(--f-titre); color: var(--texte2); max-width: 30em; }
 .liste li > div:only-child { grid-column: 1 / -1; }
 .liste-note { margin-top: clamp(24px, 3vw, 40px); color: var(--texten); font-size: clamp(.98rem, 1.15vw, 1.1rem); max-width: 30em; }
+
+/* v1.6: governance section, scene on the left (Tom, 4 December 2026) */
+.donnees { background: var(--papier); }
+.donnees .audit-txt { padding: var(--sec) var(--gr) var(--sec) clamp(24px, 4vw, 72px); }
+.donnees .audit-txt a { color: inherit; text-decoration: underline; text-decoration-color: var(--or); text-underline-offset: 4px; }
+@media (max-width: 900px) { .donnees .audit-txt { padding: 8px var(--gr) var(--sec) var(--gl); } }

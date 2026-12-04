@@ -31,7 +31,6 @@ export function Accueil({ B, contact }) {
             <p className="fort">Vos journées passent à écrire des dossiers et des&nbsp;rapports.</p>
             <p className="fort">Vous travaillez de vos mains, et le soir il reste les devis et les&nbsp;factures.</p>
           </div>
-          <p className="suite">Dirigeant ou salarié, on part des tâches qui vous prennent du&nbsp;temps.</p>
         </div>
       </section>
 
@@ -40,8 +39,8 @@ export function Accueil({ B, contact }) {
         <div className="audit-grid">
           <div className="audit-txt">
             <h2 className="h2">D'abord, on vient voir comment vous&nbsp;travaillez</h2>
-            <p className="grand">On passe du temps avec vos équipes. Chacun nous raconte ses tâches et le temps qu'elles&nbsp;prennent.</p>
-            <p>On vous demande aussi ce que vous pensez de l'IA, que vous soyez méfiant ou pressé. Et on signe un accord de confidentialité dès le&nbsp;départ. La durée de l'audit dépend de la taille de votre&nbsp;entreprise.</p>
+            <p className="grand">On passe du temps avec vos équipes. Chacun nous raconte ses tâches, le temps qu'elles prennent, et ce qu'il pense de&nbsp;l'IA.</p>
+            <p>La durée de l'audit dépend de la taille de votre&nbsp;entreprise.</p>
             <p>Vous recevez ensuite un document. Il montre qui fait quoi aujourd'hui, et quelles tâches confier à l'IA, dans quel&nbsp;ordre.</p>
           </div>
           <div className="audit-sym" aria-hidden="true">
@@ -50,7 +49,24 @@ export function Accueil({ B, contact }) {
         </div>
       </section>
 
-      {/* 4. steps 2 to 4: training, tools, follow-up; then the proof (one symbol per person trained) */}
+      {/* 4. governance and local models (Tom and Gabriel, Base Alcoria: classification, NDA, local models,
+          anonymisation, providers hosted in Europe; AI Act training duty from Gabriel) */}
+      <section className="audit donnees" id="donnees">
+        <div className="audit-grid">
+          <div className="audit-sym" aria-hidden="true">
+            <Scene B={B} nom="modeles-locaux" poster="modeles-locaux.webp" dpr="1.5" zoom="0.85" />
+          </div>
+          <div className="audit-txt">
+            <h2 className="h2">Vous savez ce qui peut sortir de chez&nbsp;vous</h2>
+            <p className="grand">Avant de choisir un outil, on regarde avec vous ce qui est confidentiel, document par&nbsp;document.</p>
+            <p>On suit vos règles internes et les lois qui s'appliquent, comme le RGPD, ou HDS pour les données de&nbsp;santé. L'accord de confidentialité est signé dès le&nbsp;départ.</p>
+            <p>Les dossiers qui ne doivent pas sortir restent sur une IA installée chez vous. On peut aussi anonymiser un document avant qu'il&nbsp;parte.</p>
+            <p>Pour le reste, on prend Mistral, ou Claude et ChatGPT hébergés en Europe, qui ne s'entraînent pas sur vos&nbsp;données.</p>
+          </div>
+        </div>
+      </section>
+
+      {/* 5. steps 2 to 4: training, tools, follow-up; then the proof (one symbol per person trained) */}
       <section className="presta" id="prestations">
         <div className="presta-grid">
           <div className="presta-sym" aria-hidden="true">
@@ -59,36 +75,34 @@ export function Accueil({ B, contact }) {
           <div className="presta-txt">
             <h2 className="h2">Ensuite, on passe à vos&nbsp;tâches</h2>
             <ol className="liste">
-              <li><div><h3>On forme vos équipes.</h3><p>On vous montre où l'IA se trompe et comment la guider. Puis chacun mène une de ses tâches au bout, avec nous. Un développeur y prépare ses tickets, une personne des RH ses&nbsp;mails.</p></div></li>
+              <li><div><h3>On forme vos équipes.</h3><p>On vous montre où l'IA se trompe et comment la guider. Puis chacun mène une de ses tâches au bout, avec nous. L'AI Act vous demande d'ailleurs de former vos&nbsp;équipes.</p></div></li>
               <li><div><h3>On fabrique vos outils.</h3><p>On écrit votre façon de faire un rapport ou un devis, pour que l'IA la refasse comme vous. On appelle ça une «&nbsp;skill&nbsp;». Vous l'essayez presque le jour même, et elle est à&nbsp;vous.</p></div></li>
               <li><div><h3>On suit ce qui change.</h3><p>Les IA changent tous les mois. On vous dit ce qui compte pour votre métier, et on met vos outils à jour quand ça vaut le&nbsp;coup.</p></div></li>
             </ol>
-            <p className="liste-note">Chaque étape peut aussi se prendre seule. L'outil se choisit après l'audit&nbsp;: Claude, ChatGPT, Mistral ou un modèle installé chez&nbsp;vous.</p>
           </div>
         </div>
         {/* one symbol per person trained (js/essaim.js); the figure is the one allowed by .claude/rules/copy.md */}
         <div className="wrap chiffres">
           <div className="chiffres-txt">
-            <p className="chiffre"><strong>Plus de 150</strong><span>personnes formées à l'IA par Tom et&nbsp;Gabriel</span></p>
-            <p className="chiffres-source">Des développeurs aux RH et au&nbsp;marketing, sur leurs propres tâches.</p>
+            <p className="chiffre"><strong>Plus de 150</strong><span>personnes formées à l'IA par Tom et Gabriel, des développeurs aux&nbsp;RH</span></p>
             <p className="chiffre"><strong>4,81/5</strong><span>note moyenne au questionnaire de fin de&nbsp;formation</span></p>
           </div>
           <div className="essaim" aria-hidden="true" data-essaim="150" />
         </div>
       </section>
 
-      {/* 5. how we work: the team ends up on its own, a person checks, the data stays where it must */}
+      {/* 6. how we work: the team ends up on its own, a person checks, the data stays where it must */}
       <section className="nous" id="apres">
         <div className="wrap">
           <h2 className="h2">À la fin, votre équipe se passe de&nbsp;nous</h2>
           <div className="nous-txt">
-            <p className="fort">On construit avec vous, et on reste jusqu'à ce que chacun soit à l'aise avec ses&nbsp;outils.</p>
-            <p>L'IA prépare, et quelqu'un de chez vous relit avant que ça parte. Si vos dossiers ne doivent pas sortir, on choisit des modèles qui les gardent chez vous. Tom et Gabriel en ont déjà&nbsp;déployé.</p>
+            <p className="fort">On reste jusqu'à ce que chacun soit à l'aise avec ses&nbsp;outils.</p>
+            <p>L'IA prépare, et quelqu'un de chez vous relit avant que ça&nbsp;parte.</p>
           </div>
         </div>
       </section>
 
-      {/* 6. prices (Gabriel's grid, December 2026; skills, suivi and assistant updated 3 December 2026) */}
+      {/* 7. prices (Gabriel's grid, December 2026; skills, suivi and assistant updated 3 December 2026) */}
       <section className="prix" id="prix">
         <div className="wrap">
           <h2 className="h2">Les prix</h2>
@@ -106,13 +120,12 @@ export function Accueil({ B, contact }) {
         </div>
       </section>
 
-      {/* 7. contact: the form is filled in by the build (pre-rendered island, see build.js) */}
+      {/* 8. contact: the form is filled in by the build (pre-rendered island, see build.js) */}
       <section className="contact" id="contact">
         <div className="wrap">
           <h2 className="h2">Dites-nous ce qui vous prend du temps</h2>
           <div className="w-full" data-ile="contact" data-action={contact} />
-          <p className="relais">On vous répond sous deux jours&nbsp;ouvrés.</p>
-          <p className="relais">Vous connaissez une entreprise qui se pose des questions sur l'IA&nbsp;? Envoyez-lui cette&nbsp;page.</p>
+          <p className="relais">On vous répond sous deux jours ouvrés. Vous connaissez une entreprise qui se pose des questions sur l'IA&nbsp;? Envoyez-lui cette&nbsp;page.</p>
         </div>
       </section>
     </main>
