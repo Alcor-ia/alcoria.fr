@@ -69,10 +69,10 @@ export function Accueil({ B, contact }) {
         {/* one symbol per person trained (js/essaim.js); the figure is the one allowed by .claude/rules/copy.md */}
         <div className="wrap chiffres">
           <div className="chiffres-txt">
-            <p className="chiffre"><strong>Plus de 100</strong><span>personnes formées à l'IA par Tom et&nbsp;Gabriel</span></p>
-            <p className="chiffres-source">Chez un éditeur de logiciels de santé, des développeurs aux RH et au&nbsp;marketing.</p>
+            <p className="chiffre"><strong>Plus de 150</strong><span>personnes formées à l'IA par Tom et&nbsp;Gabriel</span></p>
+            <p className="chiffres-source">Des développeurs aux RH et au&nbsp;marketing, sur leurs propres tâches.</p>
           </div>
-          <div className="essaim" aria-hidden="true" data-essaim="100" />
+          <div className="essaim" aria-hidden="true" data-essaim="150" />
         </div>
       </section>
 

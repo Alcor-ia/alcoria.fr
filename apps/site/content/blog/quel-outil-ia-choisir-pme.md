@@ -38,7 +38,7 @@ Les mails et les relances d'une entreprise du bâtiment sont des tâches de ce t
 
 Pour Tom, le mieux reste des outils faits sur mesure, avec des modèles installés chez vous ou des modèles Mistral hébergés en France. Les documents ne partent alors chez aucun éditeur.
 
-Chez un éditeur de logiciels de santé, Gabriel a déployé des modèles qui gardent les données en interne. Tom y a construit les outils branchés dessus. Ce choix demande un serveur, une installation et un suivi. Il se justifie pour des documents qui ne doivent jamais sortir, comme des dossiers de santé.
+Gabriel a déjà déployé des modèles qui gardent les données en interne. Tom a construit les outils branchés dessus. Ce choix demande un serveur, une installation et un suivi. Il se justifie pour des documents qui ne doivent jamais sortir, comme des dossiers de santé.
 
 ## Copilot : pourquoi Gabriel le déconseille
 

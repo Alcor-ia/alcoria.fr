@@ -88,7 +88,7 @@ Un modèle à poids ouverts s'installe sur un serveur que vous contrôlez, dans 
 
 Il convient aux documents rouges. Un bureau d'études sous accord de confidentialité peut ainsi interroger ses dossiers sans rien envoyer à un éditeur.
 
-Chez un éditeur de logiciels de santé, Gabriel a déployé des modèles qui gardent les données en interne, avec des chaînes d'anonymisation. Tom y a construit les outils branchés sur ces modèles. Les données traitées étaient des données de santé, soumises à HDS.
+Gabriel a déjà déployé des modèles qui gardent les données en interne, avec des chaînes d'anonymisation. Tom a construit les outils branchés sur ces modèles. Ils ont travaillé sur des données de santé, soumises à HDS.
 
 Il faut un serveur ou un hébergement, une installation, puis des mises à jour. Ces modèles sont en général moins puissants que les plus gros modèles des éditeurs. Pour chercher dans des dossiers ou résumer, ils suffisent souvent.
 

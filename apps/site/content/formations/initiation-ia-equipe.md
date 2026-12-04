@@ -14,7 +14,7 @@ faits: ["base:formation-initiale", "base:formation-profils-tom", "base:formation
 brouillon: true
 ---
 
-La formation se fait dans vos locaux, en deux parties. D'abord, on explique comment marche un modèle de langue, ses biais et ses failles. Ensuite, chacun prend Claude en main sur une tâche de son propre travail, et on l'aide à aller au bout. Tom et Gabriel l'ont déjà donnée chez un éditeur de logiciels de santé.
+La formation se fait dans vos locaux, en deux parties. D'abord, on explique comment marche un modèle de langue, ses biais et ses failles. Ensuite, chacun prend Claude en main sur une tâche de son propre travail, et on l'aide à aller au bout. Tom et Gabriel l'ont déjà donnée, des développeurs aux RH et au marketing.
 
 ## D'abord, comment marche un modèle de langue
 

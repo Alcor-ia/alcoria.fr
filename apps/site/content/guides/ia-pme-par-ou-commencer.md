@@ -83,7 +83,7 @@ Nos pages par métier détaillent les cas courants, par exemple [l'IA pour une e
 
 ## Comment Gabriel mène un audit
 
-Vous pouvez suivre la méthode ci-dessus seul. Elle demande du temps de dirigeant, surtout aux étapes 1 et 2. Si vous voulez de l'aide, voici comment Gabriel Desbouis s'y prend. Il a déjà pratiqué cette méthode chez un éditeur de logiciels de santé, pour faire entrer l'IA dans des équipes internes.
+Vous pouvez suivre la méthode ci-dessus seul. Elle demande du temps de dirigeant, surtout aux étapes 1 et 2. Si vous voulez de l'aide, voici comment Gabriel Desbouis s'y prend. Il a déjà pratiqué cette méthode en entreprise, pour faire entrer l'IA dans des équipes.
 
 1. Il demande à chacun de raconter sa journée : ses responsabilités, ce qu'il reçoit et ce qu'il produit, avec qui il travaille. Chacun estime la durée et la fréquence de chaque tâche.
 2. Il classe les tâches : d'abord ce qui se met en place facilement et rapporte le plus.

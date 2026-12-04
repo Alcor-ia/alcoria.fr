@@ -93,7 +93,7 @@ La liste des usages sert aussi au RGPD si des données personnelles passent dans
 
 Pour Gabriel Desbouis, l'AI Act demande d'abord aux entreprises une chose : former leurs équipes à l'IA. C'est aussi la mesure que le registre de l'article 4 permet de prouver.
 
-Tom et Gabriel ont déjà donné une formation en deux parties chez un éditeur de logiciels de santé. Plus de 100 personnes y ont été formées, des développeurs aux RH et au marketing.
+Tom et Gabriel ont déjà formé plus de 150 personnes à l'IA, des développeurs aux RH et au marketing.
 
 - **La théorie.** Comment marche un modèle de langue, ce qu'il sait faire, ses biais et ses failles. Puis les leviers dont vous disposez pour obtenir la réponse voulue. Elle s'appuie sur le « framework 4D » proposé par Anthropic pour travailler avec l'IA.
 - **La pratique.** Une prise en main accompagnée de Claude. Chacun choisit une tâche à confier à l'IA, et on l'aide à aller au bout. Parfois ça ne marche pas. Parfois la personne repart avec un usage qu'elle garde.
