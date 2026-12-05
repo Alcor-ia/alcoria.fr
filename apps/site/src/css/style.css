@@ -200,8 +200,6 @@ p { text-wrap: pretty; }
    scene replaces it, scenes3d.js, relais and frame.) */
 .hero-sym .scene { background-size: 196%; -webkit-mask-image: radial-gradient(closest-side, #000 78%, transparent); mask-image: radial-gradient(closest-side, #000 78%, transparent); }
 .hero-sym .scene .vid { transform: scale(1.105); }
-/* desktop: the live hero scene fades in over the poster of the same pose; a short fade keeps any small gap unseen */
-.hero-sym .scene canvas { transition-duration: .35s; }
 
 /* v1.7 blog: article pages and index. Reading column ~68ch, same type and palette as the landing. */
 .nav-droite { display: flex; align-items: center; gap: clamp(14px, 2.4vw, 28px); }

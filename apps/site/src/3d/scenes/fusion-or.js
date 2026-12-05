@@ -91,7 +91,7 @@ export function setup({ stage, camera, scene, ancre }) {
       // the star dive (scroll, 0..1): the symbol faces the camera, which flies through the star into the light
       const pl = ctx.plonge || 0, face = smooth(seg(pl, 0, 0.35)), libre = 1 - face;
       const s = seg(pl, 0.06, 0.97), vol = s < 0.5 ? 2 * s * s : 1 - 2 * (1 - s) * (1 - s);
-      vise.x += (cible.x - vise.x) * 0.05; vise.y += (cible.y - vise.y) * 0.05;
+      if (!ctx.fige) { vise.x += (cible.x - vise.x) * 0.05; vise.y += (cible.y - vise.y) * 0.05; }
       const ampl = (1 - 0.6 * Math.min(1, Math.hypot(vise.x, vise.y))) * libre;   // its own sway quiets down while it watches
       rig.rotation.set((0.07 * ampl * Math.sin(a + 0.4) + 0.38 * vise.y * libre), 0.44 * ampl * Math.sin(a) + 0.62 * vise.x * libre, (0.02 * Math.sin(2 * a) - 0.08 * vise.x) * libre + 0.5 * vol);
       rig.position.y = 0.025 * Math.sin(a + 1) * libre;
