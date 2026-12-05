@@ -36,7 +36,7 @@ const YR = Y0 + TRACK + DT / 2;                       // centre d'un document po
 const PX = -3.3, PZ = 0.15, RIM = Y0 + 0.12;         // la pile et le rebord de son bac
 const YT = RIM + 4 * DT + DT / 2;                     // centre du document du dessus
 const SWX = -1.55, Z1 = 1.0, Z2 = -0.78;              // aiguillage ; rails 1 (devant) et 2 (fond)
-const XS = 0.05, XL = 1.05, XW = 1.75;                // station, IA locale, muret de droite (face extérieure)
+const XS = 0.05, XL = 1.05, XW = 2.3;                 // station, IA locale, muret de droite (face extérieure)
 const XG = 1.12, ZO = -2.45;                          // porte dans le muret du fond ; fin du rail 2, dehors
 const CLOUD = new THREE.Vector3(1.05, 2.15, -3.55);
 const LIGHT = '#f3f0e9', DARK = '#5a554d', INK = '#4f4c47', PALE_INK = '#cdc6b9', ERASED = '#d6d1c7';
