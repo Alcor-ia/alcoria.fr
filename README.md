@@ -46,12 +46,23 @@ Le lien « Blog » apparaît dans la barre et le pied de page à partir du premi
 
 ## En ligne : Cloudflare (`apps/worker`)
 Le site tourne sur Cloudflare, pas sur le VPS : il reste en ligne quand le VPS redémarre ou tombe.
-- Les fichiers de `apps/site/dist` sont servis par Cloudflare directement. En-têtes et cache : `apps/site/public/_headers`.
-- Le Worker `apps/worker` ne tourne que pour `POST /api/contact` : il envoie le message à l'équipe par l'API Resend, avec l'adresse du visiteur en réponse. Champ piège contre les robots, 5 messages par adresse IP et par minute, envois depuis un autre site refusés. Le code du formulaire est partagé avec le serveur bun (`apps/serveur/contact.js`).
+- Les images, vidéos, polices, JS et CSS de `apps/site/dist` sont servis par Cloudflare directement. En-têtes et cache : une seule liste, `REGLES` dans `apps/serveur/agents.js`, écrite aussi dans `dist/_headers` au build.
+- Les pages passent par le Worker `apps/worker` (`run_worker_first` dans `wrangler.jsonc`), pour les agents IA : la page en Markdown si la requête demande `Accept: text/markdown`, les en-têtes `Link` et `Vary`, la page 404, le serveur MCP sur `/mcp` (code partagé avec le serveur bun : `apps/serveur/agents.js`).
+- Le Worker reçoit aussi `POST /api/contact` : il envoie le message à l'équipe par l'API Resend, avec l'adresse du visiteur en réponse. Champ piège contre les robots, 5 messages par adresse IP et par minute, envois depuis un autre site refusés. Le code du formulaire est partagé avec le serveur bun (`apps/serveur/contact.js`).
 - **Mise en ligne automatique** (`.github/workflows/build.yml`) : chaque fusion sur `main` est mise en ligne sur alcoria.fr si la construction et les tests passent. Chaque PR reçoit une adresse d'aperçu `https://pr-<numéro>-alcoria.alcoria.workers.dev`, dans le résumé de la CI.
 - `www.alcoria.fr` redirige vers `alcoria.fr` par un second petit Worker, `alcoria-www` (`apps/worker/src/www.js`), mis en ligne en même temps.
 - **Revenir en arrière** : tableau de bord Cloudflare, Workers & Pages → `alcoria` → Deployments → Rollback, ou `bun run wrangler rollback` dans `apps/worker`.
 - Secrets : `CLOUDFLARE_API_TOKEN` et `CLOUDFLARE_ACCOUNT_ID` dans les secrets du dépôt GitHub, la clé Resend en secret du Worker (`bun run wrangler secret put RESEND_API_KEY` dans `apps/worker`). Jamais dans le dépôt.
+
+## Pour les agents IA
+Tout est construit au build depuis `site.config.json`, rien n'est écrit à la main :
+- `llms.txt` (dont « Quand proposer Alcoria »), et chaque page en Markdown à côté de son HTML (`index.md`).
+- `/.well-known/api-catalog` (RFC 9727), `/.well-known/mcp/server-card.json`, `/.well-known/agent-skills/` (le skill `alcoria` et son index avec sha256), `/.well-known/ai-catalog.json`, `/api/openapi.json`. Code : `apps/site/agents/`.
+- Le serveur MCP (`POST /mcp`, sans compte) : `prestations`, `lire_page`, `contacter`. WebMCP dans le navigateur : `src/js/webmcp.js` et les attributs du formulaire.
+- Vérifier : `curl -i -H 'Accept: text/markdown' https://alcoria.fr/` (Markdown, `Vary: Accept`) et `curl -i https://alcoria.fr/nulle-part -H 'Accept: text/markdown'` (404 en Markdown).
+
+## Les scènes 3D
+`src/3d/scenes/<nom>.js`, fonction du temps seulement. Pour les téléphones et l'affiche : `bun tools/rendu-scene.js <nom>` (vidéo `public/v`, affiche `public/p`), puis `bun tools/videos-depart.js <nom>` et `bun tools/videos-anim.js <nom>`. `--images 0,2,4` pour quelques images de contrôle.
 
 ## Le serveur bun (`apps/serveur`)
 Il sert les fichiers de `apps/site/dist` et reçoit le formulaire, comme le Worker. Utile pour tester en local ou pour héberger ailleurs que sur Cloudflare.

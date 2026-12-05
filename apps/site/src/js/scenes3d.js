@@ -11,9 +11,10 @@ import * as offreFormation from '../3d/scenes/offre-formation.js';
 import * as offreOutils from '../3d/scenes/offre-outils.js';
 import * as offreSuivi from '../3d/scenes/offre-suivi.js';
 import * as offreDonnees from '../3d/scenes/offre-donnees.js';
+import * as introuvable from '../3d/scenes/introuvable.js';
 
 const SCENES = { 'fusion-or': fusionOr, 'marque-conseil-formation': formation, 'marque-conseil-audit': audit, 'modeles-locaux': modelesLocaux, 'audit-carte': auditCarte, 'agent-logiciels': agentLogiciels,
-  'offre-formation': offreFormation, 'offre-outils': offreOutils, 'offre-suivi': offreSuivi, 'offre-donnees': offreDonnees };
+  'offre-formation': offreFormation, 'offre-outils': offreOutils, 'offre-suivi': offreSuivi, 'offre-donnees': offreDonnees, introuvable };
 
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));

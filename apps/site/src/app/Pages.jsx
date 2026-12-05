@@ -35,7 +35,7 @@ export function APropos({ B, cfg }) {
           <p><a href={gabriel.linkedin} rel="noopener">Gabriel sur LinkedIn</a></p>
           <h2>L'entreprise</h2>
           <p>Alcoria est une SAS en cours d'immatriculation, dans le Vaucluse. Elle intervient dans le Vaucluse, les Bouches-du-Rhône et le&nbsp;Gard.</p>
-          <p>Les prix sont sur <a href={`${B}#prix`}>la page d'accueil</a>. Les mentions légales et la façon dont on traite vos données sont sur <a href={`${B}confidentialite/`}>cette page</a>.</p>
+          <p>Voir aussi <a href={`${B}#prix`}>les prix</a>, et <a href={`${B}confidentialite/`}>vos données et nos mentions légales</a>.</p>
         </div>
         <Ecrire B={B} />
       </article>
@@ -44,15 +44,20 @@ export function APropos({ B, cfg }) {
 }
 
 export function Contact({ B, cfg }) {
+  // the form sits on the night background, as on the home page (its styles are made for it)
   return (
-    <main className="article-page">
-      <article className="wrap article">
+    <main className="article-page contact-p">
+      <div className="wrap article">
         <Fil B={B} />
         <header className="article-tete"><h1>Nous écrire</h1></header>
         <div className="prose">
           <p>Dites-nous ce qui vous prend du temps. On vous répond par e-mail sous deux jours&nbsp;ouvrés.</p>
         </div>
-        <div className="contact-page" data-ile="contact" data-action={`${B}api/contact`} />
+      </div>
+      <section className="contact contact-p-form">
+        <div className="wrap"><div className="w-full" data-ile="contact" data-action={`${B}api/contact`} /></div>
+      </section>
+      <div className="wrap article">
         <div className="prose">
           <h2>Autres moyens</h2>
           <ul>
@@ -67,7 +72,7 @@ export function Contact({ B, cfg }) {
           <h2>Si un assistant IA écrit pour vous</h2>
           <p>Il peut nous envoyer votre message par notre serveur MCP ou notre API. Tout est décrit dans <a href={`${B}llms.txt`}>llms.txt</a>.</p>
         </div>
-      </article>
+      </div>
     </main>
   );
 }
@@ -96,7 +101,6 @@ export function Introuvable({ B }) {
       <section className="audit-p-tete">
         <div className="audit-p-tete-grid">
           <div className="audit-p-tete-txt">
-            <p className="introuvable-code">404</p>
             <h1>Cette page n'existe&nbsp;pas</h1>
             <p className="grand">On a cherché dans tout le fichier. Elle a peut-être changé d'adresse.</p>
             <ul className="audit-p-liens">
