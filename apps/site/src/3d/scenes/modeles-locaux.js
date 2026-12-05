@@ -4,7 +4,8 @@
 // sortent jamais. Rail 2 : les autres passent sous la station d'anonymisation (un patin descend, les
 // lignes de texte ressortent effacées), franchissent le muret par une porte et montent dans le nuage,
 // au loin. Lecture de gauche à droite, sans texte.
-// Pas de symbole : la page d'accueil le montre déjà à trois endroits (règle du site).
+// L'IA locale porte le symbole Alcoria floqué en or sur le dessus (Tom, 5 décembre 2026) ; le nuage, non :
+// c'est l'IA d'un autre.
 //
 // Boucle parfaite : un document quitte la pile toutes les 1,6 s, suivant un motif de 5 (2
 // confidentiels) ; la durée vaut 5 départs. L'état de chaque document dépend seulement de son âge.
@@ -17,6 +18,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { seg, smooth, smoother, TAU } from '../core/ease.js';
 import { look, cyclorama } from '../core/decor.js';
 import { finish, blockGeometry, softShadows, DEG } from './_marque-conseil-kit.js';
+import { flocage } from '../core/flocage.js';
 
 const P = 1.6, PATTERN = [0, 1, 0, 0, 1];             // un départ toutes les P secondes ; 1 = confidentiel
 const V = 0.95, A0 = 0.45, DWELL = 0.8;               // vitesse, mise en route, arrêt sous la station
@@ -186,6 +188,8 @@ export function setup(ctx) {
   // --- l'IA locale : un bloc laqué noir, une fente à hauteur des documents
   const ia = add(blockGeometry(0.84, 0.64, 0.84, { r: 0.045, joints: [0.8], gap: 0.014, inset: 0.02 }), finish.laque({ roughness: 0.4 }));
   ia.position.set(XL, Y0 + 0.32, Z1);
+  const logo = flocage({ size: 0.29, material: finish.or({ color: '#d9b25a', roughness: 0.3, metalness: 0.85, envMapIntensity: 1.3, emissive: '#e9c46a', emissiveIntensity: 0.22 }), turn: Math.atan2(CAM.off[0], CAM.off[2]) });
+  logo.position.y = 0.32 - 0.001; ia.add(logo);
   const slot = add(new THREE.BoxGeometry(0.012, DT + 0.03, DW + 0.08), new THREE.MeshStandardMaterial({ color: '#030303', roughness: 1 }), { cast: false });
   slot.position.set(XL - 0.42 - 0.002, Y0 + TRACK + (DT + 0.03) / 2, Z1);
 

@@ -8,7 +8,7 @@
 // lignes) et monte sur le bureau d'une personne assise face à l'agent. La personne baisse la tête, tamponne :
 // une marque d'or apparaît. La fiche validée repasse par l'agent, qui l'exécute, puis retourne dans son
 // logiciel. L'IA exécute, l'humain valide (commentaires de Tom, 5 décembre 2026, n° 9 et 20).
-// Pas de symbole : la page en montre déjà assez (règle du site).
+// L'agent porte le symbole Alcoria floqué sur le dessus, en or : l'IA, c'est celle d'Alcoria (Tom, 5 décembre 2026).
 //
 // Boucle parfaite : une fiche part toutes les P secondes, d'un logiciel après l'autre ; la durée vaut
 // cinq départs. L'état de chaque fiche ne dépend que de son âge. Finition studio, comme modeles-locaux.
@@ -17,6 +17,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { seg, smooth, smoother, TAU } from '../core/ease.js';
 import { look, cyclorama } from '../core/decor.js';
 import { finish, blockGeometry, softShadows, DEG } from './_marque-conseil-kit.js';
+import { flocage } from '../core/flocage.js';
 
 const P = 1.6, N = 5;
 export const meta = {
@@ -157,7 +158,7 @@ export function setup(ctx) {
   // --- le plateau
   add(at(disc(R0, Y0), CX, 0, CZ), finish.platre('#e4e0d8'));
 
-  // --- l'agent : cylindre laqué aux arêtes arrondies, un filet d'or et une pastille d'or qui s'allument
+  // --- l'agent : cylindre laqué aux arêtes arrondies, un filet d'or et le symbole floqué qui s'allument
   const prof = [v3(0, 0, 0)];
   for (let i = 0; i <= 8; i++) { const a = -Math.PI / 2 + i / 8 * Math.PI / 2; prof.push(v3(AR - 0.03 + 0.03 * Math.cos(a), 0.03 + 0.03 * Math.sin(a), 0)); }
   for (let i = 0; i <= 10; i++) { const a = i / 10 * Math.PI / 2; prof.push(v3(AR - 0.07 + 0.07 * Math.cos(a), AH - 0.07 + 0.07 * Math.sin(a), 0)); }
@@ -167,7 +168,8 @@ export function setup(ctx) {
   const glow = or({ emissive: '#e9c46a', emissiveIntensity: 0 });
   const band = new THREE.TorusGeometry(AR + 0.004, 0.011, 12, 128); band.rotateX(Math.PI / 2);
   add(at(band, 0, Y0 + AH * 0.74, 0), glow, { cast: false });
-  add(at(new THREE.CylinderGeometry(0.17, 0.17, 0.008, 64), 0, Y0 + AH + 0.003, 0), glow, { cast: false });
+  const logo = flocage({ size: 0.31, material: glow, turn: Math.atan2(CAM.off[0], CAM.off[2]) });
+  logo.position.y = Y0 + AH - 0.001; scene.add(logo);
 
   // --- les chemins des fiches : de chaque logiciel jusqu'au cœur de l'agent ; de l'agent au bureau
   const railMat = finish.platre('#d1ccc2');
@@ -242,7 +244,9 @@ export function setup(ctx) {
     update(time) {
       const T = meta.duration, t = ((time % T) + T) % T;
       const w = TAU * t / T, cx = 0.16 * Math.sin(w), cy = 0.06 * Math.sin(2 * w);
-      camera.position.set(CAM.look[0] + CAM.off[0] + cx, CAM.look[1] + CAM.off[1] + cy, CAM.look[2] + CAM.off[2]);
+      // cadre étroit (colonne de droite de l'en-tête) : la caméra recule, les socles des bords restent entiers
+      const f = camera.aspect < 16 / 9 ? Math.pow(16 / 9 / camera.aspect, 0.22) : 1;
+      camera.position.set(CAM.look[0] + CAM.off[0] * f + cx, CAM.look[1] + CAM.off[1] * f + cy, CAM.look[2] + CAM.off[2] * f);
       camera.lookAt(CAM.look[0] + cx * 0.4, CAM.look[1], CAM.look[2]);
 
       let pulse = 0, nod = 0, stamp = 0;
