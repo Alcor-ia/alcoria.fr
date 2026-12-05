@@ -4,7 +4,7 @@
 //   bun run build --drafts     also builds articles marked `brouillon: true`
 // Bun only (no npm, no esbuild): Bun.build bundles the JS, Bun.YAML reads the article front matter.
 // Pages are React components (src/app), rendered to plain HTML here; only the contact form is made
-// interactive in the browser (js/contact.js). src/app/Accueil.jsx -> /index.html ; src/app/{Formation,Outils,Agent,Suivi,Donnees}.jsx -> one offer page each ; content/blog/*.md -> /blog/<slug>/index.html,
+// interactive in the browser (js/contact.js). src/app/Accueil.jsx -> /index.html ; src/app/{Formation,Outils,Agent,Suivi,Donnees,Regard}.jsx -> one page each ; content/blog/*.md -> /blog/<slug>/index.html,
 // /blog/index.html, /blog/rss.xml. SEO files: sitemap.xml, robots.txt, llms.txt, JSON-LD on every page.
 // All internal links are relative (B = path back to the root), so dist/ also works from a sub-folder.
 // CSS: style.css (the house design system) + ui.css (Tailwind, for the shadcn components) -> one file.
@@ -23,6 +23,7 @@ import * as formationIa from './src/app/Formation.jsx';
 import * as outilsSurMesure from './src/app/Outils.jsx';
 import * as suiviIa from './src/app/Suivi.jsx';
 import * as donneesIa from './src/app/Donnees.jsx';
+import * as regardGabriel from './src/app/Regard.jsx';
 import { TYPES, PageContenu, Hub, Taches } from './src/app/Contenu.jsx';
 import { ContactForm } from './src/app/ContactForm.jsx';
 
@@ -144,7 +145,7 @@ const descriptionsHub = {
 const urlDe = c => `${TYPES[c.type].url}/${c.slug}/`;
 // offer pages written as React components (src/app), outside content/: same draft rule as the Markdown pages
 // each module exports `page` (chemin, titre, fil, description, brouillon, prix for JSON-LD) and `Page`
-const MODULES = [formationIa, outilsSurMesure, agentIa, suiviIa, donneesIa];
+const MODULES = [formationIa, outilsSurMesure, agentIa, suiviIa, donneesIa, regardGabriel];
 const offres = MODULES.map(m => ({ ...m.page, Page: m.Page })).filter(o => !o.brouillon || DRAFTS);
 const publies = l => l.filter(c => !c.brouillon);
 
@@ -256,7 +257,9 @@ async function pages() {
       extraHead: o.brouillon ? '<meta name="robots" content="noindex">\n' : '',
       corps: B => <o.Page B={B} pages={pagesBuilt} />,
       ld: [...ldBase,
-        { '@type': 'Service', '@id': `${url}#service`, name: o.fil, description: o.description, url, provider: { '@id': ORG_ID }, areaServed: cfg.zones.map(z => ({ '@type': 'AdministrativeArea', name: z })), ...prix },
+        o.auteur  // a signed page (Regard.jsx): an Article by its author, not a Service
+          ? { '@type': 'Article', '@id': `${url}#article`, headline: o.titre, description: o.description, inLanguage: cfg.langue, mainEntityOfPage: url, publisher: { '@id': ORG_ID }, image: `${URL0}/og.png`, author: { '@id': `${URL0}/#${o.auteur}` }, ...(o.essai ? { isBasedOn: o.essai } : {}) }
+          : { '@type': 'Service', '@id': `${url}#service`, name: o.fil, description: o.description, url, provider: { '@id': ORG_ID }, areaServed: cfg.zones.map(z => ({ '@type': 'AdministrativeArea', name: z })), ...prix },
         { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Accueil', item: `${URL0}/` }, { '@type': 'ListItem', position: 2, name: o.fil, item: url }] }] }));
   }
   const fil = (type, c) => ({ '@type': 'BreadcrumbList', itemListElement: [

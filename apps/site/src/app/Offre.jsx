@@ -10,8 +10,8 @@ export const Contact = ({ B, children = 'Écrire à Tom et Gabriel' }) => (
   <Button asChild><a href={`${B}#contact`}>{children} <span className="fl" aria-hidden="true">→</span></a></Button>
 );
 
-/** header: breadcrumb, h1, one paragraph, the contact button; the scene on the right */
-export function Tete({ B, fil, titre, intro, scene }) {
+/** header: breadcrumb, h1, one paragraph, the contact button (contact={false} drops it); the scene on the right */
+export function Tete({ B, fil, titre, intro, scene, contact = true }) {
   return (
     <section className="audit-p-tete">
       <div className="audit-p-tete-grid">
@@ -19,7 +19,7 @@ export function Tete({ B, fil, titre, intro, scene }) {
           <nav className="fil" aria-label="Fil d'Ariane"><a href={B || './'}>Accueil</a> / {fil}</nav>
           <h1>{titre}</h1>
           {intro && <p className="grand">{intro}</p>}
-          <p><Contact B={B} /></p>
+          {contact && <p><Contact B={B} /></p>}
         </div>
         <div className="audit-p-sym" aria-hidden="true">
           <Scene B={B} dpr="1.5" {...scene} />
