@@ -444,3 +444,6 @@ p { text-wrap: pretty; }
 @media (max-width: 700px) { .nous-accord .nous-suite { grid-template-columns: 1fr; } }
 .equipe-intro { font-size: clamp(1.05rem, 1.35vw, 1.3rem); color: var(--texte2); max-width: 30em; margin: calc(-1 * clamp(20px, 3vw, 48px)) 0 clamp(32px, 4vw, 64px); }
 .tarifs h3 a { color: inherit; text-decoration: underline; text-decoration-color: var(--or); text-underline-offset: 4px; }
+/* the offer list is tighter: six links now (Tom, 5 December 2026) */
+.offre-liste a { padding-block: clamp(12px, 1.4vw, 18px); }
+.offre-liste h3 { font-size: clamp(1.3rem, 2vw, 2rem); margin-bottom: 6px; }
