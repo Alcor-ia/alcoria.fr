@@ -1,0 +1,10 @@
+// Redirects www.alcoria.fr to alcoria.fr. Deployed by .github/workflows/build.yml with the main Worker.
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "alcoria-www",
+  "main": "src/www.js",
+  "compatibility_date": "2026-12-01",
+  "routes": [{ "pattern": "www.alcoria.fr/*", "zone_name": "alcoria.fr" }],
+  "workers_dev": false,
+  "preview_urls": false
+}

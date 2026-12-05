@@ -5,7 +5,8 @@ Site d'Alcoria (conseil et formation IA, Avignon). Monorepo bun, dépôt destin�
 ## Carte
 - `apps/site/` : générateur statique (`build.js`), pages en React (`src/app/*.jsx`), données SEO (`site.config.json`).
 - `apps/site/content/` : `blog/`, `guides/`, `formations/`, `exemples/`, `metiers/`. Markdown + frontmatter YAML. Formats : `.claude/rules/contenu.md`.
-- `apps/serveur/` : serveur bun qui sert `apps/site/dist` et reçoit le formulaire de contact.
+- `apps/worker/` : le site en ligne sur Cloudflare (fichiers statiques + formulaire de contact). Mise en ligne par la CI à chaque fusion sur `main`.
+- `apps/serveur/` : serveur bun (local ou autre hébergeur) ; `contact.js`, le formulaire, est partagé avec le Worker.
 - `docs/` : `audience.md` (pour qui on écrit), `seo/` (stratégie, mots-clés, programmatique, suivi AEO, calendrier).
 - `.claude/` : `product-marketing.md` (faits et interdits), `rules/`, `skills/`, `agents/`.
 
@@ -21,8 +22,8 @@ Site d'Alcoria (conseil et formation IA, Avignon). Monorepo bun, dépôt destin�
 - `bun test` vert avant chaque PR : il vérifie aussi le contenu (`apps/site/tools/contenu.test.js`). Ne contourne jamais un test : corrige le texte.
 
 ## Travailler à deux
-- Une branche et une PR par sujet. Jamais de commit direct sur `main`. Titre de PR lisible par un non-développeur, captures pour tout changement visible.
-- Avant de commencer : `git fetch`, lis les PR ouvertes. Si une PR touche les mêmes fichiers, travaille dessus ou attends sa fusion.
+- Push direct sur `main` autorisé : c'est le site vitrine, la CI le met en ligne seulement si la construction et les tests passent, et un retour en arrière prend un clic (README, « En ligne : Cloudflare »). Raison : décision de Tom du 3 décembre 2026. Une PR reste utile pour avoir une adresse d'aperçu avant la mise en ligne. Son titre doit alors être lisible par un non-développeur, avec des captures pour tout changement visible.
+- Avant de commencer : `git pull`, lis les PR ouvertes. Si une PR touche les mêmes fichiers, travaille dessus ou attends sa fusion.
 - Qui relit : un article ou un post est validé par son auteur (`auteur:`). Les prix, l'offre et `product-marketing.md` par Gabriel. Le design, le code et l'outillage par Tom. Un changement de ces règles par les deux.
-- Une PR de code verte et petite peut être fusionnée par son auteur. Une PR qui publie du contenu, change un prix, la CI ou ces règles attend l'accord de l'autre associé.
+- Le code, le design, la CI et l'outillage ne demandent l'accord de personne. Ce qui publie du contenu ou change un prix ou l'offre attend l'accord de son relecteur (ci-dessus).
 - Une décision prise en relecture devient une règle ici ou dans `.claude/rules/`, dans la même PR, avec sa raison.

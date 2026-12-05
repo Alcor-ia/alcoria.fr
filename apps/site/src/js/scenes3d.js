@@ -51,7 +51,7 @@ class Slot {
       this.ctx = { THREE, stage: this.stage, scene: this.stage.scene, camera: this.stage.camera, renderer: this.stage.renderer, params: {}, meta: this.meta, ancre: this.ancre, plonge: 0 };
       const inst = (await this.mod.setup(this.ctx)) || {};
       this.update = inst.update || (() => {});
-      this.active = true; this.lastT = -1; this.fresh = true;
+      this.active = true; this.lastT = -1; this.fresh = true; this.rendus = 0;
       this.resize();
     } catch (e) {
       console.warn('scene', this.name, e); this.failed = true; this.canvas?.remove();
@@ -114,10 +114,20 @@ class Slot {
     if (d > 1) { r.setPixelRatio(Math.max(1, d * 0.8)); this.resize(); this.stage.render(); }
   }
   // phones: switch from the video to the live scene while the dive has not started, or once it is over
-  // (the hero is hidden then), never in the middle of it
+  // (the hero is hidden then), never in the middle of it.
+  // The scene box grows to the whole hero then. The video is pinned to the symbol box first, or it would grow
+  // with it and show the symbol a second time, bigger, while the canvas fades in. The live clock starts at the
+  // video's time (both are the same 8 s loop), so the canvas takes over on the same pose (see frame).
   relais() {
     const p = window.plonge || 0;
     if (p > 0.02 && p < 1) return false;
+    const v = this.el.querySelector('.vid');
+    if (v) {
+      const hr = this.hero.getBoundingClientRect(), ar = this.ancre.getBoundingClientRect();
+      Object.assign(v.style, { inset: 'auto', left: `${ar.left - hr.left}px`, top: `${ar.top - hr.top}px`, width: `${ar.width}px`, height: `${ar.height}px` });
+      if (v.classList.contains('on') && v.currentTime > 0) this.t = v.currentTime % this.meta.duration;
+    }
+    this.ancre.style.backgroundImage = this.el.style.backgroundImage;   // the poster, same place and size, under both
     this.hero.classList.add('plein-3d'); this.relaye = true;
     this.resize();
     return true;
@@ -135,7 +145,15 @@ class Slot {
     if (t === this.lastT && !bouge) return;
     this.lastT = t;
     this.update(t, this.ctx); this.stage.render(); this.mesure(dt);
-    if (this.fresh) { this.fresh = false; requestAnimationFrame(() => { this.canvas?.classList.add('on'); if (this.ancre) setTimeout(() => { if (this.active) this.ancre.style.backgroundImage = 'none'; this.el.querySelector('.vid')?.remove(); }, 800); }); }
+    if (this.fresh && ++this.rendus >= 2) {
+      this.fresh = false;
+      if (SEUL && this.ancre) {
+        // phones: the canvas replaces the video at once, no fade. The video and the live scene are two renders of
+        // the same loop, close but not identical: seen through each other during a fade, the symbol looked doubled.
+        const c = this.canvas; c.style.transition = 'none'; c.classList.add('on');
+        requestAnimationFrame(() => requestAnimationFrame(() => { this.el.querySelector('.vid')?.remove(); if (this.active) this.ancre.style.backgroundImage = 'none'; }));
+      } else requestAnimationFrame(() => { this.canvas?.classList.add('on'); if (this.ancre) setTimeout(() => { if (this.active) this.ancre.style.backgroundImage = 'none'; this.el.querySelector('.vid')?.remove(); }, 800); });
+    }
   }
 }
 
