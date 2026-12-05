@@ -317,6 +317,23 @@ async function assets() {
 }
 await assets();
 
+// Versioned URLs: /js and /css are cached 7 days under fixed names (public/_headers), so a phone kept the old
+// main.js after a release (Gabriel's iPhone, 5 December 2026: the PR 8 fix did not reach it). Each file now
+// gets ?v=<hash of its content>: main.js for scenes3d.js and contact.js, every page for main.js and style.css.
+async function versions() {
+  const h = async f => new Bun.CryptoHasher('sha256').update(await readFile(f)).digest('hex').slice(0, 10);
+  let main = await readFile('dist/js/main.js', 'utf8');
+  for (const n of ['scenes3d', 'contact']) main = main.replaceAll(`./${n}.js`, `./${n}.js?v=${await h(`dist/js/${n}.js`)}`);
+  await writeFile('dist/js/main.js', main);
+  const vJs = await h('dist/js/main.js'), vCss = await h('dist/css/style.css');
+  const pagesHtml = async dir => (await readdir(dir, { withFileTypes: true, recursive: true })).filter(e => e.isFile() && e.name.endsWith('.html')).map(e => path.join(e.parentPath ?? e.path, e.name));
+  for (const f of await pagesHtml('dist')) {
+    const t = await readFile(f, 'utf8');
+    await writeFile(f, t.replace(/(href="[^"]*css\/style\.css)"/g, `$1?v=${vCss}"`).replace(/(src="[^"]*js\/main\.js)"/g, `$1?v=${vJs}"`));
+  }
+}
+if (!WATCH) await versions();
+
 if (WATCH) {
   const refaire = f => () => f().catch(e => console.error(e.message));
   fsWatch('src/js', { recursive: true }, refaire(assets));
