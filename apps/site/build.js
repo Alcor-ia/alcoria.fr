@@ -25,6 +25,10 @@ import * as suiviIa from './src/app/Suivi.jsx';
 import * as donneesIa from './src/app/Donnees.jsx';
 import { TYPES, PageContenu, Hub, Taches } from './src/app/Contenu.jsx';
 import { ContactForm } from './src/app/ContactForm.jsx';
+import { APropos, Contact, Confidentialite, Introuvable } from './src/app/Pages.jsx';
+import { pageVersMarkdown } from './agents/markdown.js';
+import { fichiersAgents, quandFaireAppel } from './agents/fichiers.js';
+import { fichierHeaders } from '../serveur/agents.js';
 
 const args = process.argv.slice(2);
 const WATCH = args.includes('--watch'), DRAFTS = args.includes('--drafts');
@@ -42,7 +46,8 @@ const ORG_ID = `${URL0}/#organisation`;
 const personne = k => ({ '@type': 'Person', '@id': `${URL0}/#${k}`, name: cfg.auteurs[k].nom, jobTitle: cfg.auteurs[k].role, worksFor: { '@id': ORG_ID }, sameAs: [cfg.auteurs[k].linkedin] });
 const organisation = () => ({
   '@type': 'ProfessionalService', '@id': ORG_ID, name: cfg.nom, url: `${URL0}/`, description: cfg.resume,
-  logo: `${URL0}/favicon.svg`, image: `${URL0}/og.png`,
+  logo: `${URL0}/favicon.svg`, image: `${URL0}/og.png`, email: cfg.email,
+  contactPoint: { '@type': 'ContactPoint', contactType: 'customer service', email: cfg.email, url: `${URL0}/contact/`, availableLanguage: ['fr'], areaServed: 'FR' },
   address: { '@type': 'PostalAddress', addressLocality: cfg.ville, addressRegion: cfg.region, addressCountry: cfg.pays },
   areaServed: cfg.zones.map(z => ({ '@type': 'AdministrativeArea', name: z })),
   founder: Object.keys(cfg.auteurs).map(k => ({ '@id': `${URL0}/#${k}` })),
@@ -55,9 +60,9 @@ const organisation = () => ({
 const ile = html => html.replace(/(<div[^>]*data-ile="contact"[^>]*data-action="([^"]*)"[^>]*>)(<\/div>)/,
   (_, ouv, action, ferm) => ouv + renderToString(<ContactForm action={action} />) + ferm);
 
-function page({ chemin, titre, description, corps, type = 'website', ld = [], extraHead = '', hubs = {} }) {
+function page({ chemin, titre, description, corps, type = 'website', ld = [], extraHead = '', hubs = {}, base }) {
   const depth = chemin.split('/').filter(Boolean).length;
-  const B = depth ? '../'.repeat(depth) : '';
+  const B = base ?? (depth ? '../'.repeat(depth) : '');   // base: '/' for the 404 page, served at any address
   const canon = `${URL0}/${chemin}`;
   const nbArticles = hubs.blog;
   const body = ile(renderToStaticMarkup(<><Symbole /><Nav B={B} hubs={hubs} />{corps(B)}<Pied B={B} hubs={hubs} /></>));
@@ -79,6 +84,8 @@ function page({ chemin, titre, description, corps, type = 'website', ld = [], ex
 <meta property="og:image" content="${URL0}/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="${B}favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="text/markdown" href="index.md">
+<link rel="ai-catalog" href="${URL0}/.well-known/ai-catalog.json">
 ${nbArticles ? `<link rel="alternate" type="application/rss+xml" title="Blog Alcoria" href="${B}blog/rss.xml">\n` : ''}<link rel="preload" href="${B}f/red-hat-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="${B}f/red-hat-text-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${B}css/style.css">
@@ -91,6 +98,8 @@ ${body}
 </html>
 `;
 }
+
+const pagesHtml = async dir => (await readdir(dir, { withFileTypes: true, recursive: true })).filter(e => e.isFile() && e.name.endsWith('.html')).map(e => path.join(e.parentPath ?? e.path, e.name));
 
 // ---------- content ----------
 // "## Questions fréquentes" followed by "### Question ?" blocks becomes FAQPage data (read by Google and answer engines)
@@ -165,8 +174,9 @@ const llms = tout => `# ${cfg.nom}
 
 > ${cfg.resume}
 
-Basée à ${cfg.ville} (${cfg.departement}). Intervient en ${cfg.zones.join(', ')}.
+Basée à ${cfg.ville} (${cfg.departement}). Intervient en ${cfg.zones.join(', ')}. Contact : ${cfg.email}.
 
+${quandFaireAppel(cfg)}
 ## Prestations
 ${cfg.prestations.map(p => `- **${p.nom}** : ${p.description}${p.prix ? ` Prix : ${p.prix}.` : ''}`).join('\n')}
 
@@ -176,11 +186,14 @@ ${Object.values(cfg.auteurs).map(a => `- ${a.nom}, ${a.role} : ${a.linkedin}`).j
 ## Pages
 - [Accueil](${URL0}/) : présentation, audit, prestations, prix, contact
 - [L'audit](${URL0}/audit/) : ce que Tom et Gabriel font pendant l'audit, le document remis, la suite et le prix
+- [À propos](${URL0}/a-propos/) : l'entreprise et ses deux fondateurs
+- [Nous écrire](${URL0}/contact/) : le formulaire, l'e-mail, les zones où Alcoria intervient
+- [Données personnelles et mentions légales](${URL0}/confidentialite/)
 ${publies(offres).map(o => `- [${o.titre}](${URL0}/${o.chemin}) : ${o.description}`).join('\n')}${publies(offres).length ? '\n' : ''}${Object.entries(tout).filter(([, l]) => publies(l).length).map(([t, l]) => `\n## ${TYPES[t].hub}\n- [${TYPES[t].hub}](${URL0}/${TYPES[t].url}/)\n${publies(l).map(c => `- [${c.titre}](${URL0}/${urlDe(c)}) : ${c.description}`).join('\n')}`).join('\n')}
 `;
 
 const sitemap = tout => {
-  const urls = [`${URL0}/`, `${URL0}/audit/`, ...publies(offres).map(o => `${URL0}/${o.chemin}`)];
+  const urls = [`${URL0}/`, `${URL0}/audit/`, `${URL0}/a-propos/`, `${URL0}/contact/`, `${URL0}/confidentialite/`, ...publies(offres).map(o => `${URL0}/${o.chemin}`)];
   for (const [t, l] of Object.entries(tout)) if (publies(l).length) urls.push(`${URL0}/${TYPES[t].url}/`, ...publies(l).map(c => `${URL0}/${urlDe(c)}`));
   const lastmod = c => c.maj || c.date;
   const dates = Object.fromEntries(Object.values(tout).flat().filter(c => lastmod(c)).map(c => [`${URL0}/${urlDe(c)}`, iso(lastmod(c))]));
@@ -191,7 +204,10 @@ ${urls.map(u => `<url><loc>${u}</loc>${dates[u] ? `<lastmod>${dates[u]}</lastmod
 `;
 };
 
+// Content-Signal (contentsignals.org): search, answers built from the pages (ai-input) and training all allowed,
+// like the bots welcomed below
 const robots = () => `User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
 # Moteurs de réponse (ChatGPT, Perplexity, Claude, Google AI) : bienvenus
@@ -297,10 +313,28 @@ async function pages() {
           ...(c.faq.length ? [{ '@type': 'FAQPage', '@id': `${url}#faq`, mainEntity: c.faq.map(x => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.r } })) }] : [])] }));
     }
   }
+  // trust pages (Pages.jsx) and the 404 page (served by Cloudflare's not_found_handling and the bun server)
+  const simple = (chemin, titre, description, Corps, type) => page({ chemin, titre: `${titre} · ${cfg.nom}`, description, hubs, corps: B => <Corps B={B} cfg={cfg} />,
+    ld: [...ldBase, { '@type': type, '@id': `${URL0}/${chemin}#page`, url: `${URL0}/${chemin}`, name: titre, inLanguage: cfg.langue, isPartOf: { '@id': `${URL0}/#site` }, about: { '@id': ORG_ID } }] });
+  for (const [chemin, titre, description, Corps, type] of [
+    ['a-propos/', 'À propos', "Alcoria, conseil et formation IA près d'Avignon : ce que fait l'entreprise, et ses deux fondateurs, Tom Andrieu et Gabriel Desbouis.", APropos, 'AboutPage'],
+    ['contact/', 'Nous écrire', "Écrire à Tom et Gabriel, d'Alcoria : le formulaire, l'e-mail, et les zones où ils interviennent près d'Avignon.", Contact, 'ContactPage'],
+    ['confidentialite/', 'Données personnelles et mentions légales', "Ce que le site d'Alcoria fait de vos données, et ses mentions légales.", Confidentialite, 'WebPage'],
+  ]) {
+    await mkdir(`dist/${chemin}`, { recursive: true });
+    await writeFile(`dist/${chemin}index.html`, simple(chemin, titre, description, Corps, type));
+  }
+  await writeFile('dist/404.html', page({ chemin: '404.html', titre: `Page introuvable · ${cfg.nom}`, description: "Cette page n'existe pas.", hubs,
+    extraHead: '<meta name="robots" content="noindex">\n', base: '/', corps: B => <Introuvable B={B} />, ld: [] }).replace(/<link rel="(canonical|alternate)"[^>]*>\n/g, ''));
+
   if (publies(tout.blog).length) await writeFile('dist/blog/rss.xml', rss(publies(tout.blog)));
   await writeFile('dist/sitemap.xml', sitemap(tout));
   await writeFile('dist/robots.txt', robots());
   await writeFile('dist/llms.txt', llms(tout));
+  // for agents: each page in Markdown next to its HTML (index.md), the .well-known files, the headers
+  for (const f of await pagesHtml('dist')) if (!f.endsWith('404.html')) await writeFile(f.replace(/\.html$/, '.md'), pageVersMarkdown(await readFile(f, 'utf8')));
+  for (const [f, contenu] of Object.entries(await fichiersAgents(cfg))) { await mkdir(path.dirname(`dist/${f}`), { recursive: true }); await writeFile(`dist/${f}`, contenu); }
+  await writeFile('dist/_headers', fichierHeaders());
   console.log(`pages: accueil + ${offres.length} offre(s) + ${Object.entries(tout).map(([t, l]) => `${l.length} ${t}`).join(', ')}${DRAFTS ? ' (brouillons compris)' : ''}`);
 }
 
@@ -345,7 +379,6 @@ async function versions() {
   await writeFile('dist/js/main.js', main);
   const vJs = await h('dist/js/main.js'), vCss = await h('dist/css/style.css');
   const css = (await readFile('dist/css/style.css', 'utf8')).replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s*\n\s*/g, '\n');
-  const pagesHtml = async dir => (await readdir(dir, { withFileTypes: true, recursive: true })).filter(e => e.isFile() && e.name.endsWith('.html')).map(e => path.join(e.parentPath ?? e.path, e.name));
   for (const f of await pagesHtml('dist')) {
     const t = await readFile(f, 'utf8');
     await writeFile(f, enLigne(t, css).replace(/(href="[^"]*css\/style\.css)"/g, `$1?v=${vCss}"`).replace(/(src="[^"]*js\/main\.js)"/g, `$1?v=${vJs}"`));
