@@ -9,13 +9,11 @@ if (pied) {
   const reduit = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // time in Avignon
-  const h = pied.querySelector('[data-heure]'), m = pied.querySelector('[data-moment]');
+  const h = pied.querySelector('[data-heure]');
   const fmt = new Intl.DateTimeFormat('fr-FR', { timeZone: 'Europe/Paris', hour: '2-digit', minute: '2-digit' });
   const tic = () => {
     const [hh, mm] = fmt.format(new Date()).split(':');
     h.innerHTML = `${hh}<span class="sep">:</span>${mm}`;
-    const n = +hh;
-    m.textContent = n < 7 || n >= 21 ? 'à Avignon. Il fait nuit, les étoiles sont là.' : 'à Avignon. On est sans doute chez un client.';
   };
   tic(); setInterval(tic, 15000);
 

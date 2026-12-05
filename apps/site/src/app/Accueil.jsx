@@ -189,10 +189,8 @@ export function Accueil({ B, contact }) {
           <div className="deux">
             <div>
               <h3 className="fort">Tom Andrieu</h3>
-              <p>Directeur général. Il a appris à monter une entreprise avec son application,&nbsp;RideMyPark.</p>
-              <p>Il a mis l'IA dans ses process comme dans ce qu'il fabrique. Le marketing de RideMyPark se crée et se publie seul, avec des outils construits avec Claude&nbsp;Code.</p>
-              <p>Pour lancer Alcoria, l'IA l'a aidé sur le juridique, l'administratif et le&nbsp;site.</p>
-              <p>Chez Alcoria, il est sur le terrain et fabrique les outils et les&nbsp;applications.</p>
+              <p>Directeur général. Il a refait toute son application, RideMyPark, avec des agents IA. Elle est plus sûre et évolue&nbsp;facilement.</p>
+              <p>L'IA y modère les contenus et aide chacun à créer ses fiches. Son outil relay publie seul sur les réseaux. Ses applis Ciboulot et Marmotti intègrent aussi l'IA, jusqu'à une voix pour&nbsp;Marmotti.</p>
               <p><a href="https://www.linkedin.com/in/andrieu-tom/" rel="noopener">Tom sur LinkedIn <span aria-hidden="true">↗</span></a></p>
             </div>
             <div>

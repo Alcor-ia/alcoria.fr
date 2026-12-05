@@ -457,3 +457,13 @@ p { text-wrap: pretty; }
 .presta .liste li, .presta .liste li:last-child { border: 0; padding-block: clamp(10px, 1.2vw, 16px); }
 .presta .liste h3 { font-size: clamp(1.3rem, 2vw, 1.9rem); margin-bottom: 6px; }
 .chiffres { border-top: 0; padding-top: clamp(16px, 2vw, 32px); padding-bottom: clamp(56px, 7vw, 104px); }
+/* footer v2: four sections (offer, reading, contact, clock), the clock on the right (Tom, 5 December 2026) */
+.pied-haut { grid-template-columns: repeat(3, minmax(0, 1fr)) auto; }
+.pied-titre { font: 700 1rem/1.4 var(--f-titre); color: var(--papier); margin-bottom: 4px; }
+.pied .heure { justify-items: end; text-align: right; gap: 18px; }
+.pied .heure p { display: flex; align-items: baseline; gap: .5em; }
+.heure-lieu { font-size: .95rem; color: rgba(239,237,232,.6); }
+@media (max-width: 900px) {
+  .pied-haut { grid-template-columns: 1fr 1fr; }
+  .pied .heure { grid-row: auto; grid-column: 1 / -1; justify-items: start; text-align: left; }
+}
