@@ -424,3 +424,7 @@ p { text-wrap: pretty; }
   .offre-grid, .outils-grid { grid-template-columns: 1fr; }
 }
 .offre .liste p { color: rgba(239,237,232,.66); }
+/* 150 symbols: 15 columns, so the swarm fits in about 80% of a screen (Tom, 5 December 2026) */
+.chiffres { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); }
+.essaim { grid-template-columns: repeat(15, minmax(0, 1fr)); gap: clamp(4px, .7vw, 10px); }
+@media (max-width: 900px) { .chiffres { grid-template-columns: 1fr; } }
