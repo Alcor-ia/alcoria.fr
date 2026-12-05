@@ -120,9 +120,7 @@ export function Accueil({ B, contact }) {
             <div className="outils-txt">
               <p className="grand">Tom et Gabriel ont déjà mis en production des applications d'IA complexes. Ils peuvent repenser tous vos logiciels internes autour de l'IA, jusqu'à votre CRM ou votre&nbsp;ERP.</p>
               <p>L'IA fait le travail d'exécution. Vos équipes gardent le savoir du métier, jugent ce qu'elle produit et en portent la&nbsp;responsabilité.</p>
-              <p>On passe une journée avec chaque équipe pour fabriquer des outils faits pour sa façon de&nbsp;travailler.</p>
-              <p>Ces outils se parlent entre eux, donc ce qu'une équipe transmet à une autre n'est plus recopié à la&nbsp;main.</p>
-              <p>Vous testez chaque outil presque le jour même, et on l'ajuste. Quelqu'un de chez vous relit chaque document préparé par l'IA avant qu'il&nbsp;parte.</p>
+              <p>On passe une journée avec chaque équipe pour fabriquer des outils faits pour sa façon de&nbsp;travailler. Ces outils se parlent entre eux, donc ce qu'une équipe transmet à une autre n'est plus recopié à la main. Vous testez chaque outil presque le jour même, et on l'ajuste. Quelqu'un de chez vous relit chaque document préparé par l'IA avant qu'il&nbsp;parte.</p>
             </div>
             <ul className="outils-liste">
               <li><h3>Un skill</h3><p>Votre façon de faire une tâche (un rapport, un devis, une présentation…), écrite pour que l'IA la refasse comme&nbsp;vous.</p></li>
