@@ -193,7 +193,7 @@ export function Accueil({ B, contact, pages }) {
             <div>
               <h3 className="fort">Tom Andrieu</h3>
               <p>Directeur général. Il a refait toute son application, RideMyPark, avec des agents IA. Elle est plus sûre et évolue&nbsp;facilement.</p>
-              <p>L'IA y modère les contenus et aide chacun à créer ses fiches. Son outil relay publie seul sur les réseaux. Ses applis Ciboulot et Marmotti intègrent aussi l'IA, jusqu'à une voix pour&nbsp;Marmotti.</p>
+              <p>Il expérimente et met en production des systèmes d'agents qui modèrent des contenus ou passent des&nbsp;appels.</p>
               <p><a href="https://www.linkedin.com/in/andrieu-tom/" rel="noopener">Tom sur LinkedIn <span aria-hidden="true">↗</span></a></p>
             </div>
             <div>

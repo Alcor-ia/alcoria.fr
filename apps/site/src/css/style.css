@@ -200,8 +200,6 @@ p { text-wrap: pretty; }
    scene replaces it, scenes3d.js, relais and frame.) */
 .hero-sym .scene { background-size: 196%; -webkit-mask-image: radial-gradient(closest-side, #000 78%, transparent); mask-image: radial-gradient(closest-side, #000 78%, transparent); }
 .hero-sym .scene .vid { transform: scale(1.105); }
-/* desktop: the live hero scene fades in over the poster of the same pose; a short fade keeps any small gap unseen */
-.hero-sym .scene canvas { transition-duration: .35s; }
 
 /* v1.7 blog: article pages and index. Reading column ~68ch, same type and palette as the landing. */
 .nav-droite { display: flex; align-items: center; gap: clamp(14px, 2.4vw, 28px); }
@@ -538,4 +536,4 @@ p { text-wrap: pretty; }
   .agent-p-scene { max-width: none; margin-inline: calc(-1 * var(--gl)) calc(-1 * var(--gr)); }
 }
 .lien-detail a, .outils-liste h3 a { color: inherit; text-decoration: underline; text-decoration-color: var(--or); text-underline-offset: 4px; }
-.lien-detail { font: 600 1.05rem/1.4 var(--f-titre); }
+.lien-detail { font: 600 1.05rem/1.4 var(--f-titre); margin-top: 1.5rem; }

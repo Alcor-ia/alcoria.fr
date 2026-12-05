@@ -146,20 +146,28 @@ class Slot {
     let t;
     if (this.scrub) t = this.from + (this.to - this.from) * scrubProgress(this.scrub);
     else if (REDUCED) t = this.meta.poster || 0;
+    else if (this.fresh) {   // the first frames keep the pose of the poster (or of the video on phones), so the swap is invisible
+      const v = SEUL && this.ancre && this.el.querySelector('.vid');
+      if (v && v.classList.contains('on') && v.currentTime > 0) this.t = v.currentTime % this.meta.duration;   // the video kept playing meanwhile
+      t = this.t;
+    }
     else { this.t = (this.t + dt) % this.meta.duration; t = this.t; }
     const bouge = this.ancre ? this.cadre() : false;
     if (this.ancre && window.plonge >= 1 && this.lastT >= 0) return;   // the dive is over: only papier shows
-    if (t === this.lastT && !bouge) return;
+    if (t === this.lastT && !bouge && !this.fresh) return;
     this.lastT = t;
+    this.ctx.fige = this.fresh;   // the scene does not follow the pointer yet (the poster was drawn facing ahead)
     this.update(t, this.ctx); this.stage.render(); this.mesure(dt);
     if (this.fresh && ++this.rendus >= 2) {
       this.fresh = false;
-      if (SEUL && this.ancre) {
-        // phones: the canvas replaces the video at once, no fade. The video and the live scene are two renders of
-        // the same loop, close but not identical: seen through each other during a fade, the symbol looked doubled.
-        const c = this.canvas; c.style.transition = 'none'; c.classList.add('on');
-        requestAnimationFrame(() => requestAnimationFrame(() => { this.el.querySelector('.vid')?.remove(); if (this.active) this.ancre.style.backgroundImage = 'none'; }));
-      } else requestAnimationFrame(() => { this.canvas?.classList.add('on'); if (this.ancre) setTimeout(() => { if (this.active) this.ancre.style.backgroundImage = 'none'; this.el.querySelector('.vid')?.remove(); }, 800); });
+      const c = this.canvas;
+      if (this.ancre) {
+        // the hero: the canvas replaces the poster (or the phone video) at once, on the same pose. A fade showed the
+        // two renders through each other for a moment, and the symbol looked doubled (Gabriel, 4 and 5 December 2026).
+        // Everything changes in this same task, right after the render, so no frame paints both.
+        c.style.transition = 'none'; c.classList.add('on');
+        this.el.querySelector('.vid')?.remove(); this.ancre.style.backgroundImage = 'none';
+      } else requestAnimationFrame(() => c?.classList.add('on'));
     }
   }
 }
