@@ -16,14 +16,13 @@ import { Tete, Bloc, Liens, Fin, lien } from './Offre.jsx';
 // (XIII à XV), les relations avec les IA (VI à VIII), le coût d'un poste face à l'IA et les inégalités (IV, X,
 // XVII, XVIII). Raison : .claude/rules/copy.md, règle 4 (pas de peur) et le lecteur, un dirigeant de PME.
 //
-// Brouillon : construite seulement avec --drafts, en noindex, hors du sitemap et de llms.txt. Gabriel passe
-// `brouillon` à false après relecture (CLAUDE.md, « Le contenu naît en brouillon »).
+// Publiée : Gabriel, auteur, a relu les captures de la PR 14 et validé le 5 décembre 2026 (« Ok vasy merge »).
 export const page = {
   chemin: 'regard-gabriel/',
   titre: "Ce que je pense de l'IA, par Gabriel Desbouis",
   fil: 'Le regard de Gabriel',
   description: "Gabriel Desbouis, cofondateur d'Alcoria, reprend quatre idées de son essai personnel sur ce que l'IA change pour nous.",
-  brouillon: true,
+  brouillon: false,
   auteur: 'gabriel',
   essai: 'https://www.fellow.news/essai',
 };
