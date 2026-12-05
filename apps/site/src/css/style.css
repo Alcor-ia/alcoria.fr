@@ -538,4 +538,4 @@ p { text-wrap: pretty; }
   .agent-p-scene { max-width: none; margin-inline: calc(-1 * var(--gl)) calc(-1 * var(--gr)); }
 }
 .lien-detail a, .outils-liste h3 a { color: inherit; text-decoration: underline; text-decoration-color: var(--or); text-underline-offset: 4px; }
-.lien-detail { font: 600 1.05rem/1.4 var(--f-titre); }
+.lien-detail { font: 600 1.05rem/1.4 var(--f-titre); margin-top: 1.5rem; }
