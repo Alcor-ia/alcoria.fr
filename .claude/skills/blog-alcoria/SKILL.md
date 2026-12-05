@@ -23,7 +23,7 @@ Règles complètes : `.claude/rules/contenu.md`, section Sources.
    - premier paragraphe : la réponse directe, 40 à 60 mots, compréhensible seule ;
    - un `##` par sous-question, chaque section commence par sa réponse en une ou deux phrases ;
    - un exemple par section, tiré d'une réponse ou d'une source publique, jamais imaginé ;
-   - 3 à 10 liens internes avec des ancres descriptives : vers `/#audit`, `/#prestations`, et vers d'autres articles (voir `references/internal-linking.md`) ;
+   - 3 à 10 liens internes avec des ancres descriptives : vers `/#audit`, `/#formation`, `/#outils`, et vers d'autres articles (voir `references/internal-linking.md`) ;
    - si des questions reviennent, une section `## Questions fréquentes` avec des `### Question ?`. Le build en tire les données FAQ.
 4. **Passe anti-IA.** `write-copy`, `humanizer`, `avoid-ai-writing` (et `unslop-seo` adapté au français), puis relire contre les règles de `.claude/product-marketing.md`. Supprimer les triades, les formules d'ouverture, les « ce n'est pas X, c'est Y », le vocabulaire gonflé (« révolutionner », « incontournable », « véritable »).
 5. **Vérifier.** `bun test` (il bloque les mots interdits, les chiffres sans lien, les champs manquants), `bun run build --drafts`, ouvrir la page, contrôler que le titre fait moins de 65 caractères, la description moins de 160, et que l'auteur est le bon (signaux E-E-A-T : voir `references/eeat-signals.md`).

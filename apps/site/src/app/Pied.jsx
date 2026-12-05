@@ -4,9 +4,10 @@ export function Pied({ B, hubs = {} }) {
       <div className="wrap pied-haut">
         <nav className="pied-col" aria-label="Pied de page">
           <a href={`${B}#audit`}>L'audit</a>
-          <a href={`${B}#prestations`}>Formation, outils, suivi</a>
+          <a href={`${B}#formation`}>La formation</a>
+          <a href={`${B}#outils`}>Les outils sur mesure</a>
           <a href={`${B}#donnees`}>Vos données</a>
-          <a href={`${B}#apres`}>Notre façon de travailler</a>
+          <a href={`${B}#pourquoi`}>Pourquoi on fait ce travail</a>
           <a href={`${B}#prix`}>Les prix</a>
           {hubs.formations > 0 && <a href={`${B}formations/`}>Formations</a>}
           {hubs.metiers > 0 && <a href={`${B}ia-pour/`}>L'IA par métier</a>}
