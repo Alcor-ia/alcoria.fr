@@ -141,20 +141,22 @@ class Slot {
     let t;
     if (this.scrub) t = this.from + (this.to - this.from) * scrubProgress(this.scrub);
     else if (REDUCED) t = this.meta.poster || 0;
+    else if (this.fresh) t = this.t;   // the first frames keep the pose of the poster (or of the video on phones), so the swap is invisible
     else { this.t = (this.t + dt) % this.meta.duration; t = this.t; }
     const bouge = this.ancre ? this.cadre() : false;
     if (this.ancre && window.plonge >= 1 && this.lastT >= 0) return;   // the dive is over: only papier shows
-    if (t === this.lastT && !bouge) return;
+    if (t === this.lastT && !bouge && !this.fresh) return;
     this.lastT = t;
     this.update(t, this.ctx); this.stage.render(); this.mesure(dt);
     if (this.fresh && ++this.rendus >= 2) {
       this.fresh = false;
-      if (SEUL && this.ancre) {
-        // phones: the canvas replaces the video at once, no fade. The video and the live scene are two renders of
-        // the same loop, close but not identical: seen through each other during a fade, the symbol looked doubled.
-        const c = this.canvas; c.style.transition = 'none'; c.classList.add('on');
+      const c = this.canvas;
+      if (this.ancre) {
+        // the hero: the canvas replaces the poster (or the phone video) at once, on the same pose. A fade showed the
+        // two renders through each other for a moment, and the symbol looked doubled (Gabriel, 4 and 5 December 2026).
+        c.style.transition = 'none'; c.classList.add('on');
         requestAnimationFrame(() => requestAnimationFrame(() => { this.el.querySelector('.vid')?.remove(); if (this.active) this.ancre.style.backgroundImage = 'none'; }));
-      } else requestAnimationFrame(() => { this.canvas?.classList.add('on'); if (this.ancre) setTimeout(() => { if (this.active) this.ancre.style.backgroundImage = 'none'; this.el.querySelector('.vid')?.remove(); }, 800); });
+      } else requestAnimationFrame(() => c?.classList.add('on'));
     }
   }
 }
