@@ -29,7 +29,8 @@ test('garde un an les fichiers versionnés, compresse le texte', async () => {
   expect(await r.text()).toContain('accueil');
   mkdirSync(path.join(dist, 'js')); writeFileSync(path.join(dist, 'js', 'main.js'), 'x()');
   expect((await fetch(U + '/js/main.js?v=abc')).headers.get('cache-control')).toContain('immutable');
-  expect((await fetch(U + '/js/main.js')).headers.get('cache-control')).toBe('public, max-age=3600');
+  // same rules as Cloudflare (REGLES in agents.js): every link to js/ carries ?v=, so js/ is kept a year
+  expect((await fetch(U + '/js/main.js')).headers.get('cache-control')).toContain('immutable');
 });
 
 test('ne sort pas du dossier du site', async () => {

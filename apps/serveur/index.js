@@ -1,9 +1,11 @@
 // Alcoria's web server, for the VPS: serves the built site (apps/site/dist) and receives the contact
-// form (POST /api/contact), which it mails to the team through Resend.
+// form (POST /api/contact), which it mails to the team through Resend, and answers agents like the Worker
+// (Markdown on request, MCP on /mcp: agents.js).
 // Configured by environment variables only (see .env.example at the repo root): no secret in the repo.
 import path from 'node:path';
 import { envoyerParResend } from './mail.js';
 import { lireMessage, traiterContact, ENTETES as entetes } from './contact.js';
+import { servirSite, traiterMcp } from './agents.js';
 
 const FENETRE = 10 * 60_000, MAX_ENVOIS = 5;   // per address: 5 messages every 10 minutes
 const TYPES_LONGS = /\.(woff2|webp|jpg|png|svg|mp4|avif)$/;
@@ -33,6 +35,8 @@ export function creerServeur({ dist, envoyer, faireConfianceAuProxy = false, por
     if (!(await file.exists())) {
       // /blog -> /blog/
       if (!path.extname(f) && await Bun.file(path.join(f, 'index.html')).exists()) return Response.redirect(pathname + '/', 301);
+      const page404 = Bun.file(path.join(racine, '404.html'));
+      if (await page404.exists()) return new Response(page404, { status: 404, headers: { ...entetes, 'content-type': 'text/html; charset=utf-8' } });
       return new Response('Page introuvable', { status: 404, headers: { ...entetes, 'content-type': 'text/plain; charset=utf-8' } });
     }
     const cache = f.endsWith('.html') ? 'no-cache' : versionne ? 'public, max-age=31536000, immutable'
@@ -46,13 +50,17 @@ export function creerServeur({ dist, envoyer, faireConfianceAuProxy = false, por
     port,
     async fetch(req, server) {
       const url = new URL(req.url);
+      const ip = (faireConfianceAuProxy && req.headers.get('x-forwarded-for')?.split(',')[0].trim()) || server.requestIP(req)?.address || '?';
       if (url.pathname === '/api/contact') {
         if (req.method !== 'POST') return new Response('', { status: 405, headers: { allow: 'POST' } });
-        const ip = (faireConfianceAuProxy && req.headers.get('x-forwarded-for')?.split(',')[0].trim()) || server.requestIP(req)?.address || '?';
         return traiterContact(req, { envoyer, depasse: async () => trop(ip) });
       }
+      if (url.pathname === '/api/status') return Response.json({ status: 'ok', version: '1' }, { headers: { 'cache-control': 'no-store' } });
+      // the MCP server and Markdown for agents: apps/serveur/agents.js, shared with the Worker
+      if (url.pathname === '/mcp') return traiterMcp(req, { lirePage: fichier, envoyer, depasse: async () => trop(ip) });
       if (req.method !== 'GET' && req.method !== 'HEAD') return new Response('', { status: 405 });
-      return fichier(url.pathname, url.searchParams.has('v'), /\bgzip\b/.test(req.headers.get('accept-encoding') || ''));
+      const gzip = /gzip/.test(req.headers.get('accept-encoding') || '');
+      return servirSite(req, chemin => fichier(chemin, url.searchParams.has('v'), gzip));
     },
   });
 }

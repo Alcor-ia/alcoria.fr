@@ -552,3 +552,7 @@ p { text-wrap: pretty; }
 
 /* v1.17 the title always paints above the scene box, whose navy background hid the top of its letters */
 .hero-txt { position: relative; z-index: 1; }
+/* 404 (Pages.jsx, Introuvable) */
+.introuvable .audit-p-liens { margin-top: 8px; }
+/* /contact/: the form band, night background as on the home page */
+.contact-p-form { margin-block: clamp(36px, 5vw, 64px); }

@@ -5,7 +5,11 @@ const bon = { nom: 'Camille', email: 'camille@example.com', message: 'Bonjour' }
 const env = (opts = {}) => {
   let n = 0;
   return {
-    ASSETS: { fetch: async () => new Response('site') },
+    ASSETS: { fetch: async r => {
+      const p = new URL(r.url).pathname;
+      if (p === '/index.md') return new Response('# Accueil\n');
+      return p === '/' ? new Response('site', { headers: { 'content-type': 'text/html' } }) : new Response('<h1>404</h1>', { status: 404, headers: { 'content-type': 'text/html' } });
+    } },
     LIMITE: { limit: async () => ({ success: ++n <= (opts.max ?? 99) }) },
     CONTACT_TO: 'equipe@example.com', CONTACT_FROM: 'Site <site@example.com>', RESEND_API_KEY: opts.cle,
   };
@@ -38,4 +42,24 @@ test('envoie par Resend puis limite les envois', async () => {
     expect(JSON.parse(appels[0].body).to).toEqual(['equipe@example.com']);
     expect((await poster(e)).status).toBe(429);
   } finally { globalThis.fetch = vrai; }
+});
+
+test('Markdown pour les agents, HTML pour les navigateurs, 404 en Markdown', async () => {
+  const md = await worker.fetch(new Request('https://alcoria.fr/', { headers: { accept: 'text/markdown' } }), env());
+  expect(md.headers.get('content-type')).toBe('text/markdown; charset=utf-8');
+  expect(md.headers.get('vary')).toBe('Accept');
+  expect(await md.text()).toBe('# Accueil\n');
+  const html = await worker.fetch(new Request('https://alcoria.fr/', { headers: { accept: 'text/html' } }), env());
+  expect(html.headers.get('vary')).toContain('Accept');
+  expect(html.headers.get('link')).toContain('rel="api-catalog"');
+  const absent = await worker.fetch(new Request('https://alcoria.fr/nulle-part', { headers: { accept: 'text/markdown' } }), env());
+  expect(absent.status).toBe(404);
+  expect(await absent.text()).toContain('llms.txt');
+  expect((await worker.fetch(new Request('https://alcoria.fr/nulle-part'), env())).status).toBe(404);
+});
+
+test('état du service et serveur MCP', async () => {
+  expect(await (await worker.fetch(new Request('https://alcoria.fr/api/status'), env())).json()).toEqual({ status: 'ok', version: '1' });
+  const r = await worker.fetch(new Request('https://alcoria.fr/mcp', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/list' }) }), env());
+  expect((await r.json()).result.tools.length).toBe(3);
 });

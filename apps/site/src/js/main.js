@@ -1,5 +1,6 @@
 import { activerPlonge } from './plonge.js';
 import './ui.js';
+import './webmcp.js';
 
 // the contact form becomes interactive (React) only when its section comes near
 const ile = document.querySelector('[data-ile]');

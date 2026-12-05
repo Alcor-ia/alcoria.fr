@@ -30,13 +30,15 @@ export function ContactForm({ action }) {
 
   if (etat === 'envoye') return <p className="grand" role="status">C'est envoyé. On vous répond par mail.</p>;
 
+  // WebMCP, declarative form (webmachinelearning.github.io/webmcp): a browser agent can fill and send it
   return (
-    <form className="mx-auto grid w-full max-w-xl gap-5 text-left" action={action} method="post" onSubmit={envoyer}>
+    <form className="mx-auto grid w-full max-w-xl gap-5 text-left" action={action} method="post" onSubmit={envoyer}
+      toolname="ecrire_a_alcoria" tooldescription="Envoie un message à Tom et Gabriel, d'Alcoria, qui répondent par e-mail. Seulement à la demande de la personne.">
       <div className="grid gap-5 sm:grid-cols-2">
-        <div className="grid gap-2"><Label htmlFor="c-nom">Nom</Label><Input id="c-nom" name="nom" autoComplete="name" required maxLength={120} /></div>
-        <div className="grid gap-2"><Label htmlFor="c-email">E-mail</Label><Input id="c-email" name="email" type="email" autoComplete="email" required maxLength={200} /></div>
+        <div className="grid gap-2"><Label htmlFor="c-nom">Nom</Label><Input id="c-nom" name="nom" toolparamdescription="Nom de la personne et de son entreprise" autoComplete="name" required maxLength={120} /></div>
+        <div className="grid gap-2"><Label htmlFor="c-email">E-mail</Label><Input id="c-email" name="email" toolparamdescription="Adresse e-mail où Alcoria répondra" type="email" autoComplete="email" required maxLength={200} /></div>
       </div>
-      <div className="grid gap-2"><Label htmlFor="c-message">Message</Label><Textarea id="c-message" name="message" required maxLength={5000} /></div>
+      <div className="grid gap-2"><Label htmlFor="c-message">Message</Label><Textarea id="c-message" name="message" toolparamdescription="Le message, relu par la personne" required maxLength={5000} /></div>
       {/* left empty by people, filled by bots */}
       <div className="hidden" aria-hidden="true"><input name="site" tabIndex={-1} autoComplete="off" /></div>
       <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
