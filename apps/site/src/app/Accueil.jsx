@@ -38,7 +38,6 @@ export function Accueil({ B, contact }) {
               <h2 className="fort">Vous utilisez déjà ChatGPT&nbsp;?</h2>
               <p>Vous lui posez une question, puis vous recopiez sa réponse ailleurs. Une IA peut aussi faire le travail elle-même, puis vous demander de&nbsp;valider.</p>
               <p>Vous vous demandez si elle va vous remplacer. Vos tâches vont changer, et votre travail sera de la guider, de juger ce qu'elle produit et d'en&nbsp;répondre.</p>
-              <p>Si votre entreprise ou celle d'un ami s'y intéresse, envoyez-leur cette&nbsp;page.</p>
             </div>
           </div>
         </div>
