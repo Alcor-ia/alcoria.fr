@@ -57,7 +57,7 @@ export function Accueil({ B, contact }) {
             <li><a href="#outils"><h3>Les outils sur mesure</h3><p>Un outil pour une tâche précise, ou tous vos logiciels internes repensés avec&nbsp;l'IA.</p></a></li>
             <li><a href="#suivi"><h3>Le suivi</h3><p>Chaque mois, ce qui a changé dans l'IA et ce que ça change chez&nbsp;vous.</p></a></li>
             <li><a href="#donnees"><h3>Vos données</h3><p>Ce qui est confidentiel reste chez vous. Le reste part anonymisé, ou chez un hébergeur&nbsp;européen.</p></a></li>
-            <li><a href="#pourquoi"><h3>Ce que ça change pour vos salariés</h3><p>On en parle avec vous dès l'audit, et on vous aide à conduire le<p>On réfléchit avec vous à ce que l'IA change pour vos salariés et votre&nbsp;activité.</p>nbsp;changement.</p></a></li>
+            <li><a href="#pourquoi"><h3>Ce que ça change pour vos salariés</h3><p>On en parle avec vous dès l'audit, et on vous aide à conduire le&nbsp;changement.</p></a></li>
           </ol>
         </div>
       </section>

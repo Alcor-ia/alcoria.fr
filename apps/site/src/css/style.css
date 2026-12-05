@@ -450,3 +450,10 @@ p { text-wrap: pretty; }
 .nous-accord { border-top: 0; padding-top: 0; margin-top: clamp(28px, 3.5vw, 56px); }
 .nous-accord .nous-suite { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: clamp(16px, 2vw, 32px); }
 @media (max-width: 900px) { .nous-accord .nous-suite { grid-template-columns: 1fr; } }
+/* training: shorter section, no dividers between the four levels (Tom, 5 December 2026) */
+.presta-grid { min-height: 0; }
+.presta-txt { padding-block: clamp(56px, 7vw, 104px); }
+.presta .h2 { margin-bottom: clamp(20px, 2.5vw, 36px); }
+.presta .liste li, .presta .liste li:last-child { border: 0; padding-block: clamp(10px, 1.2vw, 16px); }
+.presta .liste h3 { font-size: clamp(1.3rem, 2vw, 1.9rem); margin-bottom: 6px; }
+.chiffres { border-top: 0; padding-top: clamp(16px, 2vw, 32px); padding-bottom: clamp(56px, 7vw, 104px); }
