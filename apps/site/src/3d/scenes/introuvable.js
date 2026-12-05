@@ -1,146 +1,164 @@
-// LA PAGE INTROUVABLE (page 404). Un fichier à fiches de plâtre clair, le symbole d'or floqué sur sa face
-// avant : un des petits outils d'Alcoria. Une vague parcourt les fiches, comme un doigt qui les feuillette ;
-// elle s'arrête sur une place vide, la fiche qui manque. Les deux voisines se penchent vers le trou, le
-// symbole s'allume. Alors toutes les fiches s'envolent en tourbillon au-dessus du bac, cherchent encore,
-// tournent, puis retombent une à une à leur place. La place reste vide : la page n'existe pas.
-// Règles du site (.claude/rules/site.md) : outils tangibles en plâtre, symbole floqué en or, ni boîte
-// noire, ni humain. Tom, 5 décembre 2026 : « sur la 404 fais une animation de fou ».
+// LA PAGE INTROUVABLE (page 404) — un endroit perdu. Une plaine de papier vide, à perte de vue. Au milieu,
+// un seul poteau indicateur de plâtre : ses trois flèches, sans rien d'écrit, tournent lentement chacune de
+// son côté et ne montrent jamais la même direction. Autour, un petit classeur de plâtre, floqué du symbole
+// d'or sur ses deux faces (un document d'Alcoria sorti de sa bibliothèque), tourne en rond : il avance,
+// ralentit, regarde à gauche puis à droite, repart. Derrière lui, sa trace en pointillés fait presque le
+// tour du poteau et s'efface avant qu'il ne la rejoigne : il repasse toujours au même endroit.
 //
-// Boucle parfaite : chaque fiche ne dépend que de t ; au début comme à la fin, toutes sont à leur place.
-// Les fiches et leurs onglets sont 2 InstancedMesh.
+// Demande de Tom, 5 décembre 2026 : « sur la 404 fais une animation de fou », puis, sur la première version
+// (un fichier dont les fiches s'envolaient) : « l'animation 3D est bizarre, y'a du clipping entre les
+// documents [...] le but de la 404 c'est de montrer un endroit PERDU donc quand l'utilisateur arrive il doit
+// voir une frame d'un truc "PERDU" comme lui qui arrive sur cette page. Y'a pas de rangement ni rien vu
+// qu'il est perdu ? ». Donc : rien de rangé, peu d'objets, très espacés, et dès la première image on lit
+// « perdu » (le poteau aux flèches qui se contredisent, le classeur seul, la trace en rond).
+// Règles du site (.claude/rules/site.md) : outil tangible en plâtre clair, symbole floqué en or (l'or ne
+// sert qu'à lui), ni boîte noire, ni centre unique, ni humain ; pas de texte.
+//
+// Rien ne se traverse, par construction :
+// - le classeur reste à plus de 0,9 du poteau, et il est plus bas (0,42) que la flèche la plus basse (1,05) ;
+// - les trois flèches tournent chacune à sa hauteur, sur sa propre bague, séparées par une entretoise ;
+// - un pointillé n'apparaît que loin derrière le classeur (plus de 0,3) et disparaît bien avant son retour ;
+// - le chemin est une courbe fermée simple (il ne se croise pas).
+//
+// Boucle parfaite de 12 s : un tour du classeur, un tour de deux flèches ; tout est fonction de t.
 import * as THREE from 'three';
-import { seg, smooth, smoother, outBack, TAU } from '../core/ease.js';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { seg, smooth, TAU } from '../core/ease.js';
 import { look, cyclorama } from '../core/decor.js';
 import { flocage } from '../core/flocage.js';
 import { finish, blockGeometry, softShadows } from './_marque-conseil-kit.js';
 
 export const meta = {
-  title: 'La page introuvable : le fichier cherche la fiche qui manque',
+  title: 'La page introuvable : un classeur perdu tourne en rond',
   section: '404',
-  duration: 8,
+  duration: 12,
   loop: true,
-  poster: 4.6,                                          // les fiches tournent au-dessus du bac
-  stage: { ...look('papier', { fogNear: 30, fogFar: 70 }), fov: 20, exposure: 0.95, envIntensity: 0.5,
-    post: { ao: { radius: 0.45, intensity: 1.05 }, vignette: 0.2, grain: 0.028 } },
+  poster: 0,                                            // la toute première image : le classeur à l'arrêt, de face, regarde de côté ; les flèches se contredisent
+  stage: { ...look('papier', { fogNear: 20, fogFar: 64 }), fov: 17, exposure: 0.95, envIntensity: 0.5,
+    post: { ao: { radius: 0.5, intensity: 1.05 }, vignette: 0.24, grain: 0.028 } },
 };
 
-const N = 25, G = 16;                                   // fiches (places : N + 1, la place G est vide)
-const PAS = 0.082, W = (N + 1) * PAS + 0.16;            // pas entre fiches, longueur du bac
-const D = 0.66, H = 0.3, T = 0.045, Y0 = 0.045;         // bac : profondeur, hauteur des parois, épaisseur, fond
-const FT = 0.012, FH = 0.46, FD = D - 2 * T - 0.05;     // fiche : épaisseur, hauteur, largeur
-const R = 1.25, YT = 0.95;                               // le tourbillon : rayon, hauteur du bas
-const or = (o = {}) => finish.or({ color: '#d9b25a', roughness: 0.3, metalness: 0.85, envMapIntensity: 1.3, emissive: '#e9c46a', emissiveIntensity: 0.22, ...o });
-const bump = (x, c, w) => { const u = (x - c) / w; return Math.abs(u) < 1 ? 0.5 + 0.5 * Math.cos(Math.PI * u) : 0; };
+// --- le chemin : une courbe fermée simple autour du poteau, un peu cabossée (il ne marche pas droit)
+const R0 = 1.42, OVALE = 0.84, TH0 = 0.95;
+export function chemin(s, out = new THREE.Vector3()) {
+  const th = TH0 + TAU * s, r = R0 * (1 + 0.12 * Math.sin(2 * th + 0.6) + 0.07 * Math.sin(3 * th - 1.1));
+  return out.set(r * Math.cos(th), 0, r * Math.sin(th) * OVALE);
+}
+// l'avancée du classeur : trois ralentis par tour (presque à l'arrêt), où il regarde autour de lui
+const ARRETS = [0, 1 / 3, 2 / 3], REGARD = [0.95, -0.8, 0.85], FENETRE = 0.09;
+export const avance = u => u - 0.93 * Math.sin(TAU * 3 * u) / (TAU * 3);
+export function regard(u) {
+  let a = 0;
+  ARRETS.forEach((c, j) => {
+    let x = u - c; x -= Math.round(x); x /= FENETRE;
+    if (Math.abs(x) < 1) a += REGARD[j] * Math.sin(Math.PI * x) * Math.cos(Math.PI * x / 2) ** 2;
+  });
+  return a;
+}
+// la trace : N places de pointillé ; chacune se voit quand le classeur l'a dépassée de AGE[0]..AGE[3] de tour
+export const NT = 56, AGE = [0.045, 0.075, 0.72, 0.8];
+export const trace = (sCarte, i) => { const a = (((sCarte - i / NT) % 1) + 1) % 1; return smooth(seg(a, AGE[0], AGE[1])) * (1 - smooth(seg(a, AGE[2], AGE[3]))); };
+
+// le classeur : épaisseur, hauteur, longueur (il avance le dos en avant)
+export const CW = 0.12, CH = 0.42, CD = 0.32;
+// le poteau : hauteurs des trois bagues tournantes, longueur de chaque flèche
+const PR = 0.045, HUB = 0.24, BAGUES = [1.05, 1.34, 1.63], LONG = [0.8, 0.66, 0.74], FH = 0.19, FT = 0.036;
+const or = (o = {}) => finish.or({ color: '#d9b25a', roughness: 0.3, metalness: 0.85, envMapIntensity: 1.3, emissive: '#e9c46a', emissiveIntensity: 0.24, ...o });
+
+const at = (g, x, y, z) => { g.translate(x, y, z); return g; };
+const merge = gs => mergeGeometries(gs.map(g => { const h = g.index ? g.toNonIndexed() : g; h.deleteAttribute('uv'); return h; }));
+
+/** une flèche de poteau indicateur (pointe en +x, queue fendue), avec sa bague ; origine au bas de la bague */
+function fleche(L) {
+  const h = FH / 2, s = new THREE.Shape();
+  s.moveTo(-0.2, -h); s.lineTo(L - 0.2, -h); s.lineTo(L, 0); s.lineTo(L - 0.2, h); s.lineTo(-0.2, h); s.lineTo(-0.13, 0); s.closePath();
+  const b = 0.008, g = new THREE.ExtrudeGeometry(s, { depth: FT - 2 * b, bevelEnabled: true, bevelThickness: b, bevelSize: b, bevelSegments: 2 });
+  at(g, 0, HUB / 2, -(FT - 2 * b) / 2);
+  const bague = at(new THREE.CylinderGeometry(PR + 0.018, PR + 0.018, HUB, 40), 0, HUB / 2, 0);
+  return merge([g, bague]);
+}
+
+// cadre large (vidéo 16:9 du téléphone) ; cadre étroit (colonne de droite) : la caméra monte et recule
+const CAM = { look: [0.12, 0.62, 0.0], off: [2.9, 3.7, 11.4], lookHaut: [0.05, 0.55, -0.1], haut: [2.6, 7.6, 13.6] };
 
 export function setup(ctx) {
   const { scene, camera } = ctx;
-  scene.add(cyclorama({ tone: 'papier', color: '#ebe8e1', floorY: 0, wallZ: -9, radius: 6, width: 140 }));
+  // la plaine : un sol qui file très loin et se fond dans le fond (pas de mur visible)
+  scene.add(cyclorama({ tone: 'papier', color: '#ebe8e1', floorY: 0, wallZ: -70, front: 40, radius: 24, width: 320, height: 60 }));
 
-  // lumière : clé chaude haute, ciel doux, contre-jour froid, un reflet bas sur l'or
-  const key = new THREE.DirectionalLight('#fff1dd', 3.1);
-  key.position.set(-5.5, 10, 3.5); key.target.position.set(0, 0.6, 0);
+  // lumière : une clé chaude assez basse (les ombres s'allongent sur la plaine), ciel doux, contre-jour froid
+  const key = new THREE.DirectionalLight('#fff1dd', 3.2);
+  key.position.set(-8.5, 6.2, 3.4); key.target.position.set(0.4, 0, 0);
   key.castShadow = true; key.shadow.bias = -0.0006; key.shadow.normalBias = 0.03;
-  Object.assign(key.shadow.camera, { left: -4, right: 4, top: 4, bottom: -4, near: 1, far: 30 });
-  key.shadow.camera.updateProjectionMatrix(); softShadows(ctx, key, { radius: 3.2, mapSize: 2048 });
-  const sky = new THREE.HemisphereLight('#ffffff', '#d9d2c4', 0.38);
-  const rim = new THREE.DirectionalLight('#f1f4ff', 0.55); rim.position.set(5, 3.5, -6);
-  const glint = new THREE.SpotLight('#ffffff', 0.45, 0, 0.5, 1, 0);
-  glint.position.set(2.5, 1.2, 6.5); glint.target.position.set(0, 0.2, D / 2);
+  Object.assign(key.shadow.camera, { left: -6, right: 6, top: 6, bottom: -6, near: 1, far: 36 });
+  key.shadow.camera.updateProjectionMatrix(); softShadows(ctx, key, { radius: 3.4, mapSize: 2048 });
+  const sky = new THREE.HemisphereLight('#ffffff', '#d9d2c4', 0.4);
+  const rim = new THREE.DirectionalLight('#f1f4ff', 0.5); rim.position.set(6, 3.5, -7);
+  const glint = new THREE.SpotLight('#ffffff', 0.4, 0, 0.5, 1, 0);
+  glint.position.set(3.5, 1.4, 8); glint.target.position.set(0, 0.25, 0);
   scene.add(key, key.target, sky, rim, glint, glint.target);
 
-  const add = (geo, mat) => { const m = new THREE.Mesh(geo, mat); m.castShadow = m.receiveShadow = true; scene.add(m); return m; };
-  const at = (g, x, y, z) => { g.translate(x, y, z); return g; };
+  const add = (geo, mat, parent = scene) => { const m = new THREE.Mesh(geo, mat); m.castShadow = m.receiveShadow = true; parent.add(m); return m; };
 
-  // le bac : un fond et quatre parois, et un petit socle
-  const platre = finish.platre('#d8d1c5', { roughness: 0.8 });
-  add(at(blockGeometry(W, Y0, D, { r: 0.018 }), 0, Y0 / 2, 0), platre);
-  add(at(blockGeometry(W, H, T, { r: 0.016 }), 0, H / 2, D / 2 - T / 2), platre);
-  add(at(blockGeometry(W, H, T, { r: 0.016 }), 0, H / 2, -D / 2 + T / 2), platre);
-  add(at(blockGeometry(T, H, D, { r: 0.016 }), W / 2 - T / 2, H / 2, 0), platre);
-  add(at(blockGeometry(T, H, D, { r: 0.016 }), -W / 2 + T / 2, H / 2, 0), platre);
-  add(at(blockGeometry(W + 0.5, 0.025, D + 0.5, { r: 0.012 }), 0, -0.0125 + 0.001, 0), finish.platre('#e4e0d8', { roughness: 0.85 }));
+  // --- le poteau : un socle, un fût, puis trois bagues tournantes séparées par des entretoises, un chapeau
+  const platre = finish.platre('#d9d3c8', { roughness: 0.8 });
+  const JEU = 0.004;
+  const fut = [at(new THREE.CylinderGeometry(0.2, 0.23, 0.05, 56), 0, 0.025, 0),
+    at(new THREE.CylinderGeometry(PR, PR, BAGUES[0] - JEU - 0.05, 32), 0, (BAGUES[0] - JEU + 0.05) / 2, 0)];
+  for (let i = 0; i < 2; i++) { const a = BAGUES[i] + HUB + JEU, b = BAGUES[i + 1] - JEU; fut.push(at(new THREE.CylinderGeometry(PR, PR, b - a, 32), 0, (a + b) / 2, 0)); }
+  { const a = BAGUES[2] + HUB + JEU; fut.push(at(new THREE.CylinderGeometry(PR + 0.012, PR + 0.012, 0.05, 32), 0, a + 0.025, 0), at(new THREE.SphereGeometry(0.05, 28, 14), 0, a + 0.05 + 0.05, 0)); }
+  add(merge(fut), platre);
+  const fleches = BAGUES.map((y, i) => { const m = add(fleche(LONG[i]), finish.platre(['#e6e1d8', '#dcd6cb', '#e2ddd3'][i], { roughness: 0.78 })); m.position.y = y; return m; });
 
-  // le symbole d'or floqué sur la face avant
+  // --- le classeur : dos rond à l'avant (étiquette, œillet), le symbole d'or floqué sur ses deux faces
+  const carte = new THREE.Group(); scene.add(carte);
+  add(at(blockGeometry(CW, CH, CD, { r: 0.016, seg: 3 }), 0, CH / 2, 0), finish.platre('#e4dfd5', { roughness: 0.76 }), carte);
+  { const tag = at(new THREE.BoxGeometry(CW * 0.6, 0.085, 0.008), 0, CH * 0.68, CD / 2 + 0.004);
+    const oeil = new THREE.CylinderGeometry(0.02, 0.02, 0.01, 20); oeil.rotateX(Math.PI / 2); at(oeil, 0, CH * 0.3, CD / 2 + 0.005);
+    add(merge([tag, oeil]), finish.platre('#f7f4ee', { roughness: 0.7 }), carte).castShadow = false; }
   const orMat = or();
-  const logo = flocage({ size: 0.11, material: orMat });
-  logo.rotation.x = Math.PI / 2; logo.position.set(0, H * 0.5, D / 2); scene.add(logo);
+  [1, -1].forEach(c => { const f = flocage({ size: 0.085, material: orMat }); f.rotation.z = -c * Math.PI / 2; f.position.set(c * CW / 2, CH * 0.52, 0); carte.add(f); });
 
-  // les fiches et leurs onglets
-  const papier = new THREE.MeshPhysicalMaterial({ color: '#f5f2eb', roughness: 0.72, sheen: 0.25, sheenRoughness: 0.9 });
-  const fiches = new THREE.InstancedMesh(blockGeometry(FT, FH, FD, { r: 0.004, seg: 1 }), papier, N);
-  const onglets = new THREE.InstancedMesh(blockGeometry(FT * 1.02, 0.06, 0.13, { r: 0.004, seg: 1 }), finish.platre('#cfc7b9', { roughness: 0.74 }), N);
-  for (const m of [fiches, onglets]) { m.castShadow = m.receiveShadow = true; m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); scene.add(m); }
+  // --- la trace : des pointillés posés sur le sol, le long du chemin
+  const pt = new THREE.InstancedMesh(at(blockGeometry(0.1, 0.008, 0.044, { r: 0.004, seg: 1 }), 0, 0.0045, 0), finish.platre('#aaa293', { roughness: 0.9 }), NT);
+  pt.castShadow = false; pt.receiveShadow = true; pt.frustumCulled = false; pt.instanceMatrix.setUsage(THREE.DynamicDrawUsage); scene.add(pt);
+  const P = new THREE.Vector3(), P2 = new THREE.Vector3(), M = new THREE.Matrix4(), Q = new THREE.Quaternion(), S = new THREE.Vector3(), E = new THREE.Euler();
+  const cap = s => { chemin(s - 0.002, P); chemin(s + 0.002, P2); return Math.atan2(P2.x - P.x, P2.z - P.z); };   // angle y qui met +z dans le sens de la marche
+  const places = [...Array(NT).keys()].map(i => ({ p: chemin(i / NT).clone(), q: new THREE.Quaternion().setFromEuler(new THREE.Euler(0, cap(i / NT) - Math.PI / 2, 0)) }));
 
-  // chaque fiche : sa place (on saute la place G), son onglet, sa place dans le tourbillon
-  const places = [...Array(N + 1).keys()].filter(k => k !== G);
-  const cards = places.map((k, i) => ({
-    i, k, x: -W / 2 + 0.08 + PAS / 2 + k * PAS,
-    tab: [-0.17, 0, 0.17][(k * 2) % 3], h: FH,
-    th0: (i / N) * TAU * 1.35, yh: YT + 0.95 * (i / (N - 1)),
-    up: 3.05 + 0.025 * i, down: 5.5 + 0.05 * i,
-  }));
-  const ext = cards.length;
-
-  const M = new THREE.Matrix4(), Mt = new THREE.Matrix4(), P = new THREE.Vector3(), Pr = new THREE.Vector3(), Ph = new THREE.Vector3();
-  const Qr = new THREE.Quaternion(), Qh = new THREE.Quaternion(), Qx = new THREE.Quaternion(), E = new THREE.Euler(), S = new THREE.Vector3(1, 1, 1);
-  const TAB = new THREE.Matrix4();
-  const Tn = meta.duration;
+  // la boucle commence une demi-seconde après un ralenti : l'image 0 (celle de l'affiche) est déjà le classeur qui cherche
+  const T = meta.duration, PHASE = 0.5;
 
   return {
     update(time) {
-      const t = ((time % Tn) + Tn) % Tn;
+      const t = (((time + PHASE) % T) + T) % T, u = t / T, w = TAU * u;
 
-      // caméra : trois quarts face, un lent balancement ; elle recule et monte pendant le tourbillon
-      const vol = smooth(seg(t, 2.9, 3.8)) * (1 - smooth(seg(t, 5.9, 7.4)));
-      const narrow = smooth(seg(16 / 9 - camera.aspect, 0, 0.9));
-      const a = 0.34 + 0.1 * Math.sin(TAU * t / Tn), dist = 5.9 + 2.3 * vol + 3.6 * narrow;
-      camera.position.set(dist * Math.sin(a), 1.9 + 1.0 * vol + 1.0 * narrow, dist * Math.cos(a));
-      camera.lookAt(0, 0.3 + 1.0 * vol, 0);
+      // caméra : un lent balancement autour de la plaine
+      const k = smooth(seg(16 / 9 - camera.aspect, 0, 0.85));
+      const off = [0, 1, 2].map(j => CAM.off[j] + (CAM.haut[j] - CAM.off[j]) * k), L = [0, 1, 2].map(j => CAM.look[j] + (CAM.lookHaut[j] - CAM.look[j]) * k);
+      const a = 0.07 * Math.sin(w), ca = Math.cos(a), sa = Math.sin(a);
+      camera.position.set(L[0] + off[0] * ca + off[2] * sa, L[1] + off[1] + 0.12 * Math.sin(2 * w), L[2] - off[0] * sa + off[2] * ca);
+      camera.lookAt(L[0], L[1], L[2]);
 
-      // la vague : un front qui parcourt les places de 0 à G, de plus en plus lent, puis s'arrête au trou
-      const front = G * (1 - Math.pow(1 - smooth(seg(t, 0.25, 2.35)), 1.6));
-      const trouve = smooth(seg(t, 2.2, 2.55)) * (1 - smooth(seg(t, 2.95, 3.2)));
-      orMat.emissiveIntensity = 0.22 + 0.9 * bump(t, 2.6, 0.45) + 0.5 * vol * (0.5 + 0.5 * Math.sin(t * 9));
+      // les flèches : deux font un tour en sens contraires, la troisième hésite
+      fleches[0].rotation.y = 0.55 + w + 0.25 * Math.sin(2 * w);
+      fleches[1].rotation.y = 2.75 - w + 0.3 * Math.sin(3 * w + 1);
+      fleches[2].rotation.y = -1.95 + 0.95 * Math.sin(2 * w + 0.8);
 
-      for (const c of cards) {
-        // au repos dans le bac
-        let lean = 0;
-        if (t < 3.2) {
-          lean = -0.85 * bump(c.k, front, 3.2) * (1 - smooth(seg(t, 2.3, 2.6)));              // la vague les couche vers la gauche
-          if (c.k === G - 1) lean += 0.34 * trouve + 0.03 * Math.sin(t * 38) * trouve;           // les voisines se penchent vers le trou
-          if (c.k === G + 1) lean -= 0.34 * trouve + 0.03 * Math.sin(t * 41) * trouve;
-          if (Math.abs(c.k - G) === 2) lean += Math.sign(G - c.k) * 0.12 * trouve;
-        }
-        // pivot au pied de la fiche : la fiche penche autour de son arête basse
-        Pr.set(c.x - Math.sin(lean) * c.h / 2, Y0 + Math.cos(lean) * c.h / 2, 0);
-        Qr.setFromEuler(E.set(0, 0, lean));
+      // le classeur : il suit le chemin, ralentit, regarde autour de lui
+      const s = avance(u);
+      chemin(s, P);
+      carte.position.set(P.x, 0.002, P.z);
+      carte.rotation.y = cap(s) + regard(u);
+      orMat.emissiveIntensity = 0.24 + 0.2 * Math.abs(regard(u));
 
-        // dans le tourbillon
-        const u = smoother(seg(t, c.up, c.up + 0.75)), v = smoother(seg(t, c.down, c.down + 0.7));
-        const e = u * (1 - v);
-        if (e > 0) {
-          const tv = t - 3.0;
-          const th = c.th0 + 1.9 * tv + 0.35 * tv * tv * (1 - smooth(seg(t, 5.0, 6.5)));
-          const r = R * (0.75 + 0.25 * Math.sin(c.i * 1.7 + t * 2.2));
-          Ph.set(r * Math.cos(th), c.yh + 0.12 * Math.sin(t * 3.1 + c.i), r * Math.sin(th) * 0.8);
-          Qh.setFromEuler(E.set(0.35 * Math.sin(t * 2.6 + c.i), -th + Math.PI / 2, 0.25 * Math.cos(t * 3.3 + c.i * 0.7)));
-          Qx.setFromAxisAngle(new THREE.Vector3(0, 0, 1), TAU * smoother(seg(t, c.up + 0.2, c.up + 1.6)));   // un tour sur elle-même
-          Qh.multiply(Qx);
-          P.lerpVectors(Pr, Ph, e); P.y += 0.55 * Math.sin(Math.PI * e) * (u < 1 ? 1 : 0.4);
-          Qr.slerp(Qh, e);
-          // en retombant, un petit rebond dans le bac
-        } else P.copy(Pr);
-        const land = v > 0 && v < 1 ? 0 : bump(t, c.down + 0.74, 0.12);
-        S.set(1 + 0.04 * land, 1 - 0.08 * land, 1);
-        if (land) P.y -= 0.04 * land * c.h;
-        M.compose(P, Qr, S);
-        fiches.setMatrixAt(c.i, M);
-        TAB.makeTranslation(0, c.h / 2 + 0.03, c.tab);
-        Mt.multiplyMatrices(M, TAB);
-        onglets.setMatrixAt(c.i, Mt);
+      // la trace
+      for (let i = 0; i < NT; i++) {
+        const v = trace(s, i);
+        M.compose(places[i].p, places[i].q, S.set(Math.max(1e-4, v), 1, Math.max(1e-4, v)));
+        pt.setMatrixAt(i, M);
       }
-      fiches.count = onglets.count = ext;
-      fiches.instanceMatrix.needsUpdate = onglets.instanceMatrix.needsUpdate = true;
+      pt.instanceMatrix.needsUpdate = true;
     },
   };
 }
