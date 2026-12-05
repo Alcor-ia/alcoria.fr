@@ -119,7 +119,7 @@ export function Accueil({ B, contact }) {
           <h2 className="h2">Puis on fabrique vos&nbsp;outils</h2>
           <div className="outils-grid">
             <div className="outils-txt">
-              <p className="grand">Tom et Gabriel ont déjà mis en production des applications d'IA complexes. Chez vous, ils peuvent repenser tous vos logiciels internes autour de&nbsp;l'IA.</p>
+              <p className="grand">Tom et Gabriel ont déjà mis en production des applications d'IA complexes. Chez vous, ils peuvent repenser tous vos logiciels internes autour de l'IA, jusqu'à votre CRM ou votre&nbsp;ERP.</p>
               <p>L'IA fait le travail d'exécution. Vos équipes gardent le savoir du métier, jugent ce qu'elle produit et en portent la&nbsp;responsabilité.</p>
               <p>On passe une journée avec chaque équipe pour fabriquer des outils faits pour sa façon de&nbsp;travailler.</p>
               <p>Ces outils se parlent entre eux, donc ce qu'une équipe transmet à une autre n'est plus recopié à la&nbsp;main.</p>
@@ -129,6 +129,7 @@ export function Accueil({ B, contact }) {
               <li><h3>Une skill</h3><p>Votre façon de faire une tâche (un rapport, un devis, une présentation…), écrite pour que l'IA la refasse comme&nbsp;vous.</p></li>
               <li><h3>Un assistant sur vos documents</h3><p>Il est branché sur tous vos documents et peut vous rendre indépendant de Microsoft. Il tourne sur votre serveur ou chez un hébergeur&nbsp;européen.</p></li>
               <li><h3>Des applications sur mesure</h3><p>Selon le besoin, on fabrique un outil ou plusieurs, et des agents les relient aux logiciels que vous&nbsp;gardez.</p></li>
+              <li><h3>Un agent au quotidien</h3><p>Branché sur vos logiciels, il prend en charge des tâches complexes, comme répondre au support, suivre les commandes ou&nbsp;prospecter.</p></li>
             </ul>
           </div>
         </div>
@@ -194,40 +195,39 @@ export function Accueil({ B, contact }) {
         </div>
       </section>
 
-      {/* 9. who they are (Base Alcoria, « Tom Andrieu » and « Gabriel Desbouis ») */}
+      {/* 9. who they are (Base Alcoria, « Tom Andrieu » and « Gabriel Desbouis »; Tom's comments of 5 December 2026: only what supports the mission, both run the audits) */}
       <section className="equipe" id="equipe">
         <div className="wrap">
           <h2 className="h2">Tom et&nbsp;Gabriel</h2>
+          <p className="equipe-intro">Ils mènent les audits ensemble et suivent tous les deux ce qui sort en&nbsp;IA.</p>
           <div className="deux">
             <div>
               <h3 className="fort">Tom Andrieu</h3>
-              <p>Directeur général. Il code depuis ses premiers plugins Minecraft. Il a travaillé sur l'architecture d'un logiciel en ligne chez Itesoft, et créé l'application&nbsp;RideMyPark.</p>
+              <p>Directeur général. Chez Itesoft, il a travaillé sur l'architecture d'un logiciel en ligne. Avec l'application RideMyPark, il a appris à monter une&nbsp;entreprise.</p>
+              <p>Il fabrique avec l'IA des applications iOS et FAKT, un logiciel libre de devis et de factures. Le marketing de RideMyPark tourne avec des outils qu'il a construits avec Claude&nbsp;Code.</p>
               <p>Chez Alcoria, il est sur le terrain et fabrique les outils et les&nbsp;applications.</p>
               <p><a href="https://www.linkedin.com/in/andrieu-tom/" rel="noopener">Tom sur LinkedIn <span aria-hidden="true">↗</span></a></p>
             </div>
             <div>
               <h3 className="fort">Gabriel Desbouis</h3>
               <p>Président. Passionné de sciences et de philosophie, il a choisi l'informatique parce qu'elle ouvre sur tout le reste. Il s'est tourné vers l'IA juste avant la sortie de&nbsp;ChatGPT.</p>
-              <p>Chez Alcoria, il suit de près ce qui sort en IA et mène les&nbsp;audits.</p>
+              <p>Il connaît en profondeur le fonctionnement des modèles, les systèmes d'agents et leur déploiement. Il réfléchit aussi à ce que l'IA change pour l'avenir des&nbsp;entreprises.</p>
               <p><a href="https://www.linkedin.com/in/gabriel-desbouis/" rel="noopener">Gabriel sur LinkedIn <span aria-hidden="true">↗</span></a></p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 10. prices (Gabriel's grid, December 2026; skills, suivi and assistant updated 3 December 2026) */}
+      {/* 10. prices (Gabriel's grid, December 2026; training, tools, audit and agent reworded by Tom on 5 December 2026, to be approved by Gabriel) */}
       <section className="prix" id="prix">
         <div className="wrap">
           <h2 className="h2">Les prix</h2>
           <ul className="tarifs">
-            <li><div><h3>L'audit</h3><p>Déduit du projet si vous le lancez dans les trois mois.</p></div><span className="montant">2&nbsp;400&nbsp;€</span></li>
-            <li><div><h3>Un atelier de découverte</h3><p>Trois heures, sur vos cas.</p></div><span className="montant">990&nbsp;€</span></li>
-            <li><div><h3>Une journée de formation</h3><p>Chez vous, par groupes de huit au plus.</p></div><span className="montant">1&nbsp;000&nbsp;€</span></li>
-            <li><div><h3>Un premier outil</h3><p>Un assistant construit sur vos dossiers pour une tâche précise. On l'appelle une «&nbsp;skill&nbsp;», et il est à vous.</p></div><span className="montant">1&nbsp;500&nbsp;€</span></li>
-            <li><div><h3>Chaque outil en plus</h3><p>Sur le même principe, pour une autre tâche.</p></div><span className="montant">800&nbsp;€</span></li>
-            <li><div><h3>Le suivi</h3><p>Vos outils restent à jour quand les modèles changent.</p></div><span className="montant">300&nbsp;€<small>/mois</small></span></li>
-            <li><div><h3>Un assistant au quotidien</h3><p>Il tourne tous les jours pour votre équipe. On l'héberge et on l'entretient. Pour une PME, 490&nbsp;€ par mois.</p></div><span className="montant"><small>à partir de </small>390&nbsp;€<small>/mois</small></span></li>
-            <li><div><h3>Une application sur mesure</h3><p>On la chiffre après avoir regardé le besoin avec vous.</p></div><span className="montant">sur devis</span></li>
+            <li><div><h3>L'audit</h3><p>Il peut être déduit du prix si vous nous confiez ensuite vos outils sur&nbsp;mesure.</p></div><span className="montant">2&nbsp;400&nbsp;€</span></li>
+            <li><div><h3><a href="#formation">La formation</a></h3><p>Une demi-journée pour découvrir l'IA, 500&nbsp;€. Une journée pour aller plus loin, 1&nbsp;000&nbsp;€. Par groupes de huit au&nbsp;plus.</p></div><span className="montant"><small>à partir de </small>500&nbsp;€</span></li>
+            <li><div><h3><a href="#outils">Les outils sur mesure</a></h3><p>D'une skill pour une tâche jusqu'à la refonte de votre CRM ou de votre ERP autour de l'IA. On les chiffre avec&nbsp;vous.</p></div><span className="montant"><small>à partir de </small>1&nbsp;500&nbsp;€</span></li>
+            <li><div><h3>Un agent au quotidien</h3><p>Il est branché sur vos logiciels et automatise des tâches complexes, comme répondre au support ou suivre les commandes. Pour une PME, 490&nbsp;€ par&nbsp;mois.</p></div><span className="montant"><small>à partir de </small>390&nbsp;€<small>/mois</small></span></li>
+            <li><div><h3><a href="#suivi">Le suivi</a></h3><p>Vos outils restent à jour quand les modèles&nbsp;changent.</p></div><span className="montant">300&nbsp;€<small>/mois</small></span></li>
           </ul>
           <p className="tarifs-note">Prix hors taxes. Un projet plus large est chiffré après l'audit.</p>
         </div>

@@ -19,19 +19,19 @@
     {
       "nom": "Audit d'entreprise",
       "description": "Un ou deux jours sur place, puis un document qui dit quoi automatiser avec l'IA et dans quel ordre.",
-      "prix": "2 400 € HT, déduit de la mise en place si elle est signée dans les 3 mois",
+      "prix": "2 400 € HT, peut être déduit si des outils sur mesure suivent",
       "prixMin": 2400
     },
     {
       "nom": "Formation IA",
       "description": "Initiation pour toute l'équipe, ou pratique sur Claude, Claude Code ou Vibe, l'assistant de Mistral.",
-      "prix": "atelier de découverte de 3 h : 990 € HT ; journée de formation (groupes de 8 personnes au plus) : 1 000 € HT",
-      "prixMin": 990
+      "prix": "demi-journée de découverte : 500 € HT ; journée de formation (groupes de 8 personnes au plus) : 1 000 € HT",
+      "prixMin": 500
     },
     {
       "nom": "Outils sur mesure",
       "description": "Fabrication de l'outil IA dont l'entreprise a besoin.",
-      "prix": "premier outil (skill) : 1 500 € HT ; chaque outil en plus : 800 € HT ; application sur mesure sur devis",
+      "prix": "à partir de 1 500 € HT (une skill), jusqu'à la refonte d'un CRM ou d'un ERP sur devis",
       "prixMin": 1500
     },
     {
@@ -72,8 +72,8 @@
       "prix": "1 000 € HT la journée, 8 personnes au plus"
     },
     "atelier-decouverte": {
-      "nom": "Atelier découverte (3 h)",
-      "prix": "990 € HT"
+      "nom": "Demi-journée de découverte",
+      "prix": "500 € HT"
     },
     "coaching": {
       "nom": "Coaching IA individuel (2 h)",
