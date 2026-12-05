@@ -1,32 +1,46 @@
-// AGENT ET LOGICIELS — un agent au quotidien (page /agent-ia/). Au centre, l'agent : un cylindre laqué
-// noir, cerclé d'or. Autour, cinq logiciels de l'entreprise, chacun sur son socle de plâtre, reconnaissables
-// sans texte : le support (une pile d'enveloppes), les commandes (des colis), les fournisseurs (un camion),
-// la prospection (une loupe) et le marketing (un porte-voix). Un rail relie chaque logiciel à l'agent.
-// Les tâches de Tom (5 décembre 2026) : support, commandes, fournisseurs, prospection, marketing.
+// AGENT ET LOGICIELS — un agent au quotidien, dirigé par une personne (page /agent-ia/). Au centre,
+// l'agent : un cylindre laqué noir, cerclé d'or, qui porte le symbole Alcoria floqué sur le dessus, en or :
+// l'IA, c'est celle d'Alcoria (Tom, 5 décembre 2026). Autour, cinq logiciels de l'entreprise, chacun sur
+// son socle de plâtre, reconnaissables sans texte : le support (une pile d'enveloppes), les commandes (des
+// colis), les fournisseurs (un camion), la prospection (une loupe) et le marketing (un porte-voix). Un rail
+// relie chaque logiciel à l'agent. Les tâches de Tom (5 décembre 2026) : support, commandes, fournisseurs,
+// prospection, marketing.
 //
-// Une fiche part d'un logiciel (une demande : deux lignes), entre dans l'agent, ressort préparée (cinq
-// lignes) et monte sur le bureau d'une personne assise face à l'agent (la figurine commune de
-// core/personne.js). La personne baisse la tête, tamponne : une marque d'or apparaît. La fiche validée repasse par l'agent, qui l'exécute, puis retourne dans son
-// logiciel. L'IA exécute, l'humain valide (commentaires de Tom, 5 décembre 2026, n° 9 et 20).
-// L'agent porte le symbole Alcoria floqué sur le dessus, en or : l'IA, c'est celle d'Alcoria (Tom, 5 décembre 2026).
+// À droite, une personne assise (la figurine commune de core/personne.js) dirige et fait le travail
+// humain. Retour de Tom du 5 décembre 2026 : « Dans la majorité des vidéos, l'humain c'est juste un mec
+// qui tamponne. [...] ils n'ont pas envie d'être juste des gens qui tamponnent. » ; son choix : « Il dirige
+// et fait le travail humain ». Donc, plus de tampon ni de bureau :
+//  1. elle donne le cap : sur une petite table de pilotage reliée à l'agent par un rail, elle relève un
+//     jalon couché et le plante dans une cible cerclée d'or ; une perle d'or file sur le rail jusqu'à
+//     l'agent, le symbole s'allume, et les fiches partent des logiciels ;
+//  2. pendant que l'agent travaille, elle pivote sur son tabouret vers une deuxième personne assise en face
+//     d'elle à une petite table ronde (deux tasses) : bustes tournés l'un vers l'autre, l'un parle avec les
+//     mains, l'autre hoche la tête, tour à tour ;
+//  3. la validation reste discrète : chaque fiche (une demande : deux lignes) entre dans l'agent, ressort
+//     préparée (cinq lignes) et retourne dans son logiciel ; deux d'entre elles passent d'abord par la table
+//     de pilotage, elle y jette un coup d'œil sans quitter la conversation, une pastille d'or apparaît.
+// À la fin, elle reprend le jalon et le couche : la journée suivante commence quand elle le replante.
+// L'IA exécute ; l'humain donne la direction, juge, garde la responsabilité et passe son temps sur ce qui a
+// le plus de valeur humaine (Tom, 5 décembre 2026). Pas de texte.
 //
-// Boucle parfaite : une fiche part toutes les P secondes, d'un logiciel après l'autre ; la durée vaut
-// cinq départs. L'état de chaque fiche ne dépend que de son âge. Finition studio, comme modeles-locaux.
+// Boucle parfaite de 9,6 s : sept fiches partent, une toutes les 0,75 s, d'un logiciel après l'autre ;
+// l'état de chaque fiche ne dépend que de son âge, et toutes sont rentrées avant la fin. Finition studio,
+// comme modeles-locaux.
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { seg, smooth, smoother, TAU } from '../core/ease.js';
+import { seg, smooth, smoother, outBack, TAU } from '../core/ease.js';
 import { look, cyclorama } from '../core/decor.js';
 import { finish, blockGeometry, softShadows, DEG } from './_marque-conseil-kit.js';
 import { flocage } from '../core/flocage.js';
 import { personne } from '../core/personne.js';
 
-const P = 1.6, N = 5;
+const N = 5;
 export const meta = {
   title: 'Un agent au quotidien — l\'agent et vos logiciels',
   section: 'un agent branché sur vos logiciels',
-  duration: P * N,
+  duration: 9.6,
   loop: true,
-  poster: 2.95,                                       // la première fiche vient d'être validée sur le bureau
+  poster: 4.95,                                       // elle parle ; la fiche qu'elle vient de regarder porte son or
   stage: { ...look('papier', { fogNear: 34, fogFar: 80 }), fov: 17, exposure: 0.94, envIntensity: 0.5,
     post: { ao: { radius: 0.5, intensity: 1.1 }, vignette: 0.2, grain: 0.028 } },
 };
@@ -38,7 +52,9 @@ const LANE = 0.13, RW = 0.6;                          // décalage de voie (on r
 const AR = 0.5, AH = 0.62, PR = 0.5, PH = 0.16;       // agent : rayon, hauteur ; socle d'un logiciel
 const CX = 0, CZ = 0.25, R0 = 4.45;                   // plateau rond (l'entreprise)
 const STATIONS = [[-3.3, 0.55], [-2.55, -1.6], [-0.55, -2.75], [1.65, -2.45], [3.35, -0.85]];
-const DESK = [1.75, 2.2], DESK_H = 0.53;              // le bureau : position, hauteur (les genoux passent dessous)
+const PILOTE = [2.5, 2.05], LH = 0.53;                // la table de pilotage : position, hauteur du plateau
+const ELLE = [2.95, 1.45], LUI = [1.95, 0.68];          // elle (qui dirige) et la personne en face, assises
+const TAILLE = 1.36, TH = 0.53;                       // taille des personnes ; hauteur de la table ronde
 const or = (o = {}) => new THREE.MeshPhysicalMaterial({ color: '#d9b25a', roughness: 0.3, metalness: 0.85, envMapIntensity: 1.3, ...o });
 
 const v3 = (x, y, z) => new THREE.Vector3(x, y, z);
@@ -96,6 +112,7 @@ function disc(r, h, bevel = 0.02) {
 const at = (g, x, y, z) => { g.translate(x, y, z); return g; };
 const nonIdx = g => (g.index ? g.toNonIndexed() : g);
 const merge = gs => mergeGeometries(gs.map(g => { const h = nonIdx(g); h.deleteAttribute('uv'); return h; }));
+const bump = (a, c, w) => { const x = (a - c) / w; return Math.abs(x) < 1 ? 0.5 + 0.5 * Math.cos(Math.PI * x) : 0; };
 
 // --- les cinq logiciels, en objets de plâtre posés sur leur socle (origine : dessus du socle)
 const OBJETS = [
@@ -136,7 +153,32 @@ const OBJETS = [
 ];
 const TONS = ['#ddd8cf', '#d4cdc1', '#d9d3c9', '#d1cbbf', '#dbd5ca'];
 
-const CAM = { look: [0.1, 0.35, 0.2], off: [0.6, 10.2, 13.3] };
+// le jalon (temps de la boucle ; négatif : avant la fin de la boucle précédente)
+const J = { turn: -1.25, grab: -0.95, lay: [-0.7, -0.2], plant: [0.15, 0.75], free: 0.85, back: 1.0 };
+const T_PLANT = J.plant[1];
+// les fiches : une toutes les 0,75 s, d'un logiciel après l'autre ; deux passent par la table de pilotage
+const DEPARTS = Array.from({ length: 7 }, (_, k) => ({ t0: 1.3 + 0.75 * k, m: k % N, rest: k === 0 ? 1.4 : k === 3 ? 1.0 : 0 }));
+// âge d'une fiche : entrée dans l'agent, sortie préparée ; vers la table, pause, retour ; retour au logiciel
+const T_IN = 1.25, T_A1 = 1.65, T_FRONT = 0.85, T_BACKF = 0.8, T_AGENT = 0.35, T_OUT = 1.15, T_LOOK = 0.15;
+// la conversation : qui parle (A : elle, B : l'autre), et quand
+const PAROLE = [['A', 1.5, 2.9], ['B', 3.0, 4.45], ['A', 4.55, 5.95], ['B', 6.05, 8.0]];
+
+const CAM = { look: [0.25, 0.35, 0.2], off: [0.6, 10.2, 13.3] };
+
+/** le jalon : une tête ronde sur une tige, un pied ; origine au centre de la tête, tige vers -y */
+const JH = 0.24;
+function jalonGeo() {
+  const tige = at(new THREE.CylinderGeometry(0.013, 0.016, JH - 0.035, 16), 0, -(JH - 0.035) / 2 - 0.019, 0);
+  const pied = at(new THREE.CylinderGeometry(0.036, 0.04, 0.016, 28), 0, -JH + 0.008, 0);
+  return [merge([tige, pied]), new THREE.SphereGeometry(0.032, 24, 16)];
+}
+/** une tasse sur sa soucoupe (origine : sous la soucoupe) ; l'anse vers +x */
+function tasseGeo() {
+  const s = at(new THREE.CylinderGeometry(0.046, 0.04, 0.009, 28), 0, 0.0045, 0);
+  const c = at(new THREE.CylinderGeometry(0.031, 0.025, 0.052, 24), 0, 0.009 + 0.026, 0);
+  const a = new THREE.TorusGeometry(0.015, 0.005, 8, 20, Math.PI * 1.2); a.rotateZ(-Math.PI * 0.6); at(a, 0.032, 0.038, 0);
+  return merge([s, c, a]);
+}
 
 export function setup(ctx) {
   const { scene, camera } = ctx;
@@ -172,7 +214,7 @@ export function setup(ctx) {
   const logo = flocage({ size: 0.31, material: glow, turn: Math.atan2(CAM.off[0], CAM.off[2]) });
   logo.position.y = Y0 + AH - 0.001; scene.add(logo);
 
-  // --- les chemins des fiches : de chaque logiciel jusqu'au cœur de l'agent ; de l'agent au bureau
+  // --- les chemins des fiches : de chaque logiciel jusqu'au cœur de l'agent ; de l'agent à la table de pilotage
   const railMat = finish.platre('#d1ccc2');
   const IN = STATIONS.map(([x, z]) => {
     const d = v3(x, 0, z).normalize(), S = v3(x, YR, z);
@@ -184,19 +226,19 @@ export function setup(ctx) {
     const pts = []; for (let i = 0; i <= 20; i++) pts.push(a.clone().lerp(b, i / 20));
     add(sweep(pts, RW, { top: () => Y0 + TRACK, bot: 0, bevel: 0.004 }), railMat, { cast: false });
   });
-  const dF = v3(DESK[0], 0, DESK[1]).normalize();
-  const th = Math.atan2(dF.x, dF.z);
-  const E = v3(DESK[0], YR, DESK[1]).addScaledVector(dF, -0.62);         // fin du rail, au pied du bureau
-  const DT_Y = Y0 + DESK_H + 0.03 + DT / 2;                               // la fiche posée sur le plateau du bureau
-  const REST = v3(DESK[0], DT_Y, DESK[1]).addScaledVector(dF, 0.07);
+  const dF = v3(PILOTE[0], 0, PILOTE[1]).normalize(), distF = Math.hypot(PILOTE[0], PILOTE[1]);
+  const E = v3(PILOTE[0], YR, PILOTE[1]).addScaledVector(dF, -0.78);         // fin du rail, au pied de la table
+  const DT_Y = Y0 + LH + DT / 2;                                             // la fiche posée sur le plateau
+  const REST = v3(PILOTE[0], DT_Y, PILOTE[1]).addScaledVector(dF, 0.02);
   const FRONT = path([line(v3(0, YR, 0).addScaledVector(dF, 0.18), E),
-    cubic(E, E.clone().addScaledVector(dF, 0.18), REST.clone().addScaledVector(dF, -0.4).setY(DT_Y + 0.12), REST.clone().addScaledVector(dF, -0.12)),
-    line(REST.clone().addScaledVector(dF, -0.12), REST)]);
+    cubic(E, E.clone().addScaledVector(dF, 0.24), REST.clone().addScaledVector(dF, -0.55).setY(DT_Y + 0.2), REST.clone().addScaledVector(dF, -0.26).setY(DT_Y + 0.05)),
+    line(REST.clone().addScaledVector(dF, -0.26).setY(DT_Y + 0.05), REST)]);
   {
-    const a = v3(0, Y0, 0).addScaledVector(dF, AR - 0.02), b = E.clone().setY(Y0).addScaledVector(dF, 0.08);
+    const a = v3(0, Y0, 0).addScaledVector(dF, AR - 0.02), b = v3(PILOTE[0], Y0, PILOTE[1]).addScaledVector(dF, -0.42);
     const pts = []; for (let i = 0; i <= 20; i++) pts.push(a.clone().lerp(b, i / 20));
     add(sweep(pts, RW, { top: () => Y0 + TRACK, bot: 0, bevel: 0.004 }), railMat, { cast: false });
   }
+  const L_END = 0.15;                                  // voie d'arrivée : la fiche se pose côté -x de la table
 
   // --- les socles et leurs objets
   const objs = STATIONS.map(([x, z], m) => {
@@ -208,95 +250,175 @@ export function setup(ctx) {
     scene.add(g); return g;
   });
 
-  // --- le bureau et la personne qui valide, tournés vers l'agent (repère local : +z s'éloigne de l'agent)
-  const desk = new THREE.Group(); desk.position.set(DESK[0], Y0, DESK[1]); desk.rotation.y = th; scene.add(desk);
-  // un plateau sur deux flancs et un voile de fond, un sous-main ; la personne assise sur un tabouret
-  add(merge([at(blockGeometry(0.86, 0.05, 0.52, { r: 0.02 }), 0, DESK_H - 0.025, 0),
-    ...[-1, 1].map(sx => at(blockGeometry(0.05, DESK_H - 0.05, 0.48, { r: 0.015 }), sx * 0.395, (DESK_H - 0.05) / 2, 0)),
-    at(blockGeometry(0.74, 0.22, 0.03, { r: 0.01 }), 0, DESK_H - 0.16, -0.21)]), finish.platre('#d8d2c7'), { parent: desk });
-  add(at(blockGeometry(0.36, 0.03, 0.3, { r: 0.008, seg: 2 }), 0, DESK_H + 0.015, 0.06), finish.platre('#cbc4b8'), { parent: desk });
-  const PZD = 0.38;                                   // la personne : recul (ses genoux sous le plateau)
-  const pers = personne({ assise: true, taille: 1.36, materiau: finish.platre('#e6e1d8', { roughness: 0.76, sheen: 0.3, sheenRoughness: 0.8 }) });
-  pers.groupe.position.set(0, 0, PZD); desk.add(pers.groupe);
-  add(at(blockGeometry(0.3, pers.siege.hauteur, 0.3, { r: 0.04 }), 0, pers.siege.hauteur / 2, PZD + pers.siege.z), finish.platre('#cfc9be'), { parent: desk });
-  // le tampon : un manche de plâtre, une semelle d'or ; il reste droit, la main droite posée sur son manche
-  const tampon = new THREE.Group(); desk.add(tampon);
-  const T_H = 0.13;
-  add(at(new THREE.CylinderGeometry(0.02, 0.028, 0.1, 20), 0, -0.05, 0), finish.platre('#8f897f'), { parent: tampon });
-  add(at(new THREE.CylinderGeometry(0.046, 0.046, 0.024, 32), 0, -0.118, 0), or(), { parent: tampon });
-  // la marque d'or sur la fiche posée (repère du bureau : +z vers la personne, la fiche arrive dans ce sens)
-  const PAD = v3(0.055, DESK_H + 0.03 + DT, 0.07 - 0.095);
-  const COUDE = v3(1, -0.35, 0.4), HAND = v3();
+  // --- la table de pilotage, tournée vers l'agent (repère local : -z regarde l'agent, elle est côté +x) :
+  // un plateau sur une colonne ; une cible cerclée d'or où se plante le jalon ; la fiche vue se pose côté -x
+  const pilote = new THREE.Group(); pilote.position.set(PILOTE[0], Y0, PILOTE[1]); pilote.rotation.y = Math.atan2(dF.x, dF.z); scene.add(pilote);
+  add(merge([at(blockGeometry(0.36, 0.03, 0.3, { r: 0.012, seg: 2 }), 0, 0.015, 0), at(blockGeometry(0.1, LH - 0.06, 0.1, { r: 0.03 }), 0, (LH - 0.06) / 2 + 0.03, 0)]), finish.platre('#cfc9be'), { parent: pilote });
+  add(at(blockGeometry(0.74, 0.045, 0.5, { r: 0.016, seg: 2 }), 0, LH - 0.0225, 0), finish.platre('#d8d2c7'), { parent: pilote });
+  const CIBLE = v3(0.2, LH, -0.08), COUCHE = v3(0.3, LH + 0.04, 0.15);
+  const ringMat = or({ emissive: '#e9c46a', emissiveIntensity: 0.1 });
+  const ring = new THREE.TorusGeometry(0.05, 0.007, 10, 40); ring.rotateX(Math.PI / 2);
+  add(at(ring, CIBLE.x, LH + 0.002, CIBLE.z), ringMat, { parent: pilote, cast: false });
+  add(at(new THREE.CylinderGeometry(0.043, 0.043, 0.003, 28), CIBLE.x, LH + 0.0005, CIBLE.z), finish.platre('#bdb6aa'), { parent: pilote, cast: false });
+  const jalon = new THREE.Group(); pilote.add(jalon);
+  const [jg1, jg2] = jalonGeo();
+  add(jg1, finish.platre('#6f695f', { roughness: 0.7 }), { parent: jalon }); add(jg2, finish.platre('#4f4b45', { roughness: 0.6 }), { parent: jalon });
+  pilote.updateMatrixWorld(true);
 
-  // --- les fiches : 4 InstancedMesh (feuille, deux lignes de demande, cinq lignes préparées, marque d'or)
+  // --- la perle d'or qui file de la table de pilotage à l'agent quand le jalon est planté
+  const perle = add(new THREE.CapsuleGeometry(0.03, 0.07, 6, 16).rotateZ(Math.PI / 2), or({ emissive: '#e9c46a', emissiveIntensity: 0.6 }), { cast: false });
+  perle.rotation.y = Math.atan2(-dF.z, dF.x);
+
+  // --- les deux personnes, assises sur des tabourets ronds de part et d'autre d'une petite table ronde
+  const matA = finish.platre('#e6e1d8', { roughness: 0.76, sheen: 0.3, sheenRoughness: 0.8 });
+  const matB = finish.platre('#ddd6cb', { roughness: 0.76, sheen: 0.3, sheenRoughness: 0.8 });
+  const A = personne({ assise: true, taille: TAILLE, materiau: matA }), B = personne({ assise: true, taille: TAILLE * 1.03, materiau: matB });
+  const SA = v3(ELLE[0], Y0, ELLE[1]), SB = v3(LUI[0], Y0, LUI[1]);
+  const thA = Math.atan2(-(SB.x - SA.x), -(SB.z - SA.z)), thB = thA + Math.PI;
+  A.groupe.position.copy(SA); B.groupe.position.copy(SB); scene.add(A.groupe, B.groupe);
+  const tabouret = finish.platre('#cfc9be');
+  [[A, SA], [B, SB]].forEach(([p, S]) => {
+    const h = p.siege.hauteur;
+    add(merge([at(new THREE.CylinderGeometry(0.15, 0.15, 0.04, 32), 0, h - 0.02, 0), at(new THREE.CylinderGeometry(0.035, 0.035, h - 0.06, 16), 0, (h - 0.06) / 2 + 0.02, 0), at(disc(0.13, 0.02, 0.008), 0, 0, 0)]), tabouret).position.copy(S);
+  });
+  const TC = SA.clone().lerp(SB, 0.5);
+  add(merge([at(disc(0.08, 0.016, 0.006), 0, 0, 0), at(new THREE.CylinderGeometry(0.024, 0.028, TH - 0.04, 16), 0, (TH - 0.04) / 2, 0), at(disc(0.24, 0.04, 0.014), 0, TH - 0.04, 0)]),
+    finish.platre('#d8d2c7')).position.copy(TC);
+  const tasse = tasseGeo(), porcelaine = finish.platre('#f4f1ea', { roughness: 0.5 });
+  const fAB = SB.clone().sub(SA).normalize(), sAB = v3(-fAB.z, 0, fAB.x);
+  [[-0.1, 0.06, thA], [0.1, -0.06, thB]].forEach(([a, b, th]) => {
+    const m = add(tasse, porcelaine); m.position.copy(TC).addScaledVector(fAB, a).addScaledVector(sAB, b).setY(Y0 + TH); m.rotation.y = th + Math.PI;
+  });
+
+  // les angles : vers la cible, vers la fiche posée (repère de chaque personne)
+  const wrap = a => Math.atan2(Math.sin(a), Math.cos(a));
+  const yawTo = (p, S, th) => wrap(Math.atan2(-(p.x - S.x), -(p.z - S.z)) - th);
+  const W_CIBLE = pilote.localToWorld(CIBLE.clone()), W_FICHE = pilote.localToWorld(v3(-0.15, LH, 0.02));
+  const aCible = yawTo(W_CIBLE, SA, thA), aFiche = yawTo(W_FICHE, SA, thA), bCible = yawTo(W_CIBLE, SB, thB);
+
+  // --- les fiches : 4 InstancedMesh (feuille, deux lignes de demande, cinq lignes préparées, pastille d'or)
   const NI = 8;
   const lineSet = (xs, w0) => mergeGeometries(xs.map((x, k) => { const w = k === xs.length - 1 ? w0 * 0.6 : w0 - 0.025 * (k % 2); const g = new THREE.BoxGeometry(0.016, 0.005, w); return at(g, x, DT / 2 + 0.002, -(w0 - w) / 2 + 0.02); }));
   const inst = (geo, mat, cast) => { const m = new THREE.InstancedMesh(geo, mat, NI); m.castShadow = cast; m.receiveShadow = true; m.frustumCulled = false; m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); scene.add(m); return m; };
   const cards = inst(blockGeometry(DL, DT, DW, { r: 0.008, seg: 2 }), finish.platre('#ffffff', { roughness: 0.74, sheen: 0.25, sheenRoughness: 0.9 }), true);
   const ask = inst(lineSet([0.09, 0.05], 0.15), finish.platre('#4f4c47', { roughness: 0.9 }), false);
   const done = inst(lineSet([0.1, 0.065, 0.03, -0.005, -0.04], 0.15), finish.platre('#4f4c47', { roughness: 0.9 }), false);
-  const mark = inst(at(new THREE.CylinderGeometry(0.035, 0.035, 0.006, 32), -0.095, DT / 2 + 0.003, -0.055), or(), false);
+  const MX = -0.095, MZ = -0.055;                     // la pastille, sur la feuille
+  const mark = inst(at(new THREE.CylinderGeometry(0.035, 0.035, 0.006, 32), MX, DT / 2 + 0.003, MZ), or({ emissive: '#e9c46a', emissiveIntensity: 0.2 }), false);
+  const ALL = [cards, ask, done, mark];
 
-  const M = new THREE.Matrix4(), Z0 = new THREE.Matrix4().makeScale(0, 0, 0);
+  const M = new THREE.Matrix4(), Z0 = new THREE.Matrix4().makeScale(0, 0, 0), MK = new THREE.Matrix4(), MS = new THREE.Matrix4();
   const Xa = v3(), Za = v3(), Ya = v3(), S3 = v3(), o = { p: v3(), t: v3() };
-  const bump = (a, c, w) => { const x = (a - c) / w; return Math.abs(x) < 1 ? 0.5 + 0.5 * Math.cos(Math.PI * x) : 0; };
-  // âge -> où est la fiche (les fenêtres du commentaire en tête)
-  const T_IN = 1.25, T_A1 = 1.65, T_DESK = 2.5, T_STAMP = 2.85, T_OFF = 3.3, T_A2 = 4.1, T_OUT = 4.45, T_END = 5.6;
+
+  // --- le temps : fenêtres cycliques (a peut être négatif : avant la fin de la boucle précédente)
+  const T = meta.duration;
+  const cyc = (t, a, b, r1, r2 = r1) => Math.max(...[-T, 0, T].map(dt => { const x = t + dt; return smooth(seg(x, a - r1, a)) * (1 - smooth(seg(x, b, b + r2))); }));
+  const centre = t => (t > T / 2 ? t - T : t);
+  const parle = (t, qui) => PAROLE.reduce((s, [q, a, b]) => (q === qui ? Math.max(s, smooth(seg(t, a, a + 0.35)) * (1 - smooth(seg(t, b - 0.35, b)))) : s), 0);
+  // les hochements de celui qui écoute : deux petits signes de tête au milieu de ce que dit l'autre
+  const hoche = (t, qui) => PAROLE.reduce((s, [q, a, b]) => (q !== qui ? s + bump(t, a + 0.35 * (b - a), 0.2) + bump(t, a + 0.47 * (b - a), 0.2) + 0.7 * bump(t, a + 0.8 * (b - a), 0.22) : s), 0);
+  const geste = (p, sx, t, ph, out) => out.set(sx * (0.11 + 0.025 * Math.sin(TAU * 0.9 * t + ph)), 0.2 + 0.03 * Math.sin(TAU * 1.3 * t + 2 * ph), -0.19 - 0.025 * Math.sin(TAU * 0.7 * t + ph)).applyMatrix4(p.buste.matrixWorld);
+  const RD = v3(), RG = v3(), HD = v3(), HG = v3(), JW = v3();
+  const PAUME = 0.57;                                  // mains posées sur les cuisses (comme la pose de repos)
 
   return {
     update(time) {
-      const T = meta.duration, t = ((time % T) + T) % T;
+      const t = ((time % T) + T) % T, tc = centre(t);
       const w = TAU * t / T, cx = 0.16 * Math.sin(w), cy = 0.06 * Math.sin(2 * w);
       // cadre étroit (colonne de droite de l'en-tête) : la caméra recule, les socles des bords restent entiers
       const f = camera.aspect < 16 / 9 ? Math.pow(16 / 9 / camera.aspect, 0.22) : 1;
       camera.position.set(CAM.look[0] + CAM.off[0] * f + cx, CAM.look[1] + CAM.off[1] * f + cy, CAM.look[2] + CAM.off[2] * f);
       camera.lookAt(CAM.look[0] + cx * 0.4, CAM.look[1], CAM.look[2]);
 
-      let pulse = 0, nod = 0, stamp = 0;
+      let pulse = 0;
       const sq = new Array(N).fill(0);
-      const kNow = Math.floor(t / P);
-      for (let i = 0; i < NI; i++) [cards, ask, done, mark].forEach(im => im.setMatrixAt(i, Z0));
-      for (let k = kNow - 4; k <= kNow + 1; k++) {
-        const a = t - k * P, m = ((k % N) + N) % N, i = ((k % NI) + NI) % NI;
-        if (a < 0 || a >= T_END) { [cards, ask, done, mark].forEach(im => im.setMatrixAt(i, Z0)); continue; }
-        pulse += bump(a, (T_IN + T_A1) / 2, 0.35) + bump(a, (T_A2 + T_OUT) / 2, 0.3);
-        nod = Math.max(nod, bump(a, T_STAMP - 0.05, 0.4));
-        stamp = Math.max(stamp, smooth(seg(a, T_STAMP - 0.25, T_STAMP)) * (1 - smooth(seg(a, T_STAMP + 0.08, T_STAMP + 0.35))));
-        sq[m] = Math.max(sq[m], bump(a, 0.05, 0.22), bump(a, T_END - 0.05, 0.22));
+
+      // --- le jalon : couché (u = 0) ou planté dans la cible (u = 1) ; entre les deux, porté par sa main
+      const u = tc < 0 ? 1 - smoother(seg(tc, J.lay[0], J.lay[1])) : smoother(seg(tc, J.plant[0], J.plant[1]));
+      {
+        const P0 = COUCHE, P3 = v3(CIBLE.x, LH + JH, CIBLE.z);
+        const a = 1 - u, b = u;
+        jalon.position.set(
+          a * a * a * P0.x + 3 * a * a * b * P0.x + 3 * a * b * b * P3.x + b * b * b * P3.x,
+          a * a * a * P0.y + 3 * a * a * b * (P0.y + 0.2) + 3 * a * b * b * (P3.y + 0.12) + b * b * b * P3.y,
+          a * a * a * P0.z + 3 * a * a * b * P0.z + 3 * a * b * b * P3.z + b * b * b * P3.z);
+        jalon.rotation.set(0, 0, -Math.PI / 2 * (1 - smooth(seg(u, 0.04, 0.5))));
+      }
+      ringMat.emissiveIntensity = 0.1 + 0.25 * smooth(seg(u, 0.95, 1)) + 0.8 * bump(t, T_PLANT + 0.04, 0.3);
+      // la perle file du pied de la table à l'agent ; le symbole s'allume, les fiches partent
+      {
+        const k = seg(t, T_PLANT + 0.05, T_PLANT + 0.55), r0 = distF - 0.5, r = r0 + (AR - r0) * smoother(k);
+        const sc = smooth(seg(k, 0, 0.12)) * (1 - smooth(seg(k, 0.88, 1)));
+        perle.position.set(dF.x * r, Y0 + TRACK + 0.03, dF.z * r); perle.scale.setScalar(Math.max(1e-4, sc)); perle.visible = sc > 0.001;
+        pulse += 1.2 * bump(t, T_PLANT + 0.6, 0.3);
+      }
+      const actif = cyc(t, T_PLANT + 0.55, J.lay[0] + T, 0.3, 0.6);
+
+      // --- les fiches
+      let vue = 0;
+      DEPARTS.forEach(({ t0, m, rest }, i) => {
+        const a = t - t0;
+        const tArr = T_A1 + T_FRONT, tl = tArr + T_LOOK;
+        if (rest) vue = Math.max(vue, smooth(seg(a, tl, tl + 0.28)) * (1 - smooth(seg(a, tl + 0.62, tl + 0.95))));
+        const tBack = rest ? tArr + rest + T_BACKF + T_AGENT : T_A1, tEnd = tBack + T_OUT;
+        if (a < 0 || a >= tEnd) { ALL.forEach(im => im.setMatrixAt(i, Z0)); return; }
+        pulse += bump(a, (T_IN + T_A1) / 2, 0.35) + bump(a, tBack - 0.1, 0.3);
+        sq[m] = Math.max(sq[m], bump(a, 0.05, 0.22), bump(a, tEnd - 0.05, 0.22));
         let pa = null, s = 0, scale = 1, keepRight = 1;
         if (a < T_IN) { pa = IN[m]; s = pa.L * smoother(seg(a, 0, T_IN)); scale = smooth(seg(a, 0, 0.22)); }
         else if (a < T_A1) pa = null;
-        else if (a < T_DESK) { pa = FRONT; s = pa.L * smoother(seg(a, T_A1, T_DESK)); }
-        else if (a < T_OFF) { pa = FRONT; s = pa.L; }
-        else if (a < T_A2) { pa = FRONT; s = pa.L * (1 - smoother(seg(a, T_OFF, T_A2))); keepRight = -1; }
-        else if (a < T_OUT) pa = null;
-        else { pa = IN[m]; s = pa.L * (1 - smoother(seg(a, T_OUT, T_END))); keepRight = -1; scale = 1 - smooth(seg(a, T_END - 0.22, T_END)); }
-        if (!pa || scale <= 0.001) { [cards, ask, done, mark].forEach(im => im.setMatrixAt(i, Z0)); continue; }
+        else if (rest && a < tArr) { pa = FRONT; s = pa.L * smoother(seg(a, T_A1, tArr)); }
+        else if (rest && a < tArr + rest) { pa = FRONT; s = pa.L; }
+        else if (rest && a < tArr + rest + T_BACKF) { pa = FRONT; s = pa.L * (1 - smoother(seg(a, tArr + rest, tArr + rest + T_BACKF))); keepRight = -1; }
+        else if (a < tBack) pa = null;
+        else { pa = IN[m]; s = pa.L * (1 - smoother(seg(a, tBack, tEnd))); keepRight = -1; scale = 1 - smooth(seg(a, tEnd - 0.22, tEnd)); }
+        if (!pa || scale <= 0.001) { ALL.forEach(im => im.setMatrixAt(i, Z0)); return; }
         pa.at(s, o);
         Xa.copy(o.t).multiplyScalar(keepRight); Za.crossVectors(Xa, UP).normalize(); Ya.crossVectors(Za, Xa);
-        // on roule à droite sur les rails ; la voie se resserre au bureau, où la fiche se pose au centre
-        const lane = LANE * (pa === FRONT ? 1 - smooth(seg(s, pa.L - 0.9, pa.L - 0.35)) : 1);
+        // on roule à droite sur les rails ; à la table, la fiche se pose de son côté, loin du jalon
+        let lane = LANE;
+        if (pa === FRONT) { const kk = smooth(seg(s, pa.L - 1.0, pa.L - 0.4)); lane = (LANE * (1 - kk) + L_END * kk) * keepRight; }
         o.p.addScaledVector(Za, lane);
         M.makeBasis(Xa, Ya, Za); M.scale(S3.set(scale, scale, scale)); M.setPosition(o.p);
-        const prepared = a >= T_A1, validated = a >= T_STAMP;
+        const prepared = a >= T_A1;
         cards.setMatrixAt(i, M);
         ask.setMatrixAt(i, prepared ? Z0 : M);
         done.setMatrixAt(i, prepared ? M : Z0);
-        mark.setMatrixAt(i, validated ? M : Z0);
-      }
-      glow.emissiveIntensity = 0.15 + 0.85 * Math.min(1, pulse);
-      // la personne : elle regarde la fiche, se penche un peu, tamponne ; le tampon reste droit
-      pers.repos();
-      pers.buste.rotation.x = -0.14 - 0.08 * nod + 0.01 * Math.sin(2 * w);
-      pers.tete.rotation.x = -0.28 - 0.25 * nod;
-      const lift = 0.1 * (1 - stamp);
-      tampon.position.set(PAD.x + 0.03 * (1 - stamp), PAD.y + T_H + lift, PAD.z + 0.06 * (1 - stamp));
-      desk.localToWorld(HAND.copy(tampon.position).setY(tampon.position.y + 0.012));
-      pers.atteindre('D', HAND, { paume: 1, coude: COUDE });
-      desk.localToWorld(HAND.set(-0.2, DESK_H + 0.016, 0.16));
-      pers.atteindre('G', HAND, { paume: 1 });
+        // la pastille d'or grandit sur place quand elle regarde la fiche
+        const gold = rest ? smooth(seg(a, tl + 0.2, tl + 0.42)) : 0;
+        if (gold > 0.001) { const g = outBack(gold, 1.6); MK.makeTranslation(MX, 0, MZ).multiply(MS.makeScale(g, 1, g)).multiply(new THREE.Matrix4().makeTranslation(-MX, 0, -MZ)); mark.setMatrixAt(i, M.clone().multiply(MK)); }
+        else mark.setMatrixAt(i, Z0);
+      });
+      for (const im of ALL) im.instanceMatrix.needsUpdate = true;
+      glow.emissiveIntensity = 0.06 + 0.12 * actif + 0.85 * Math.min(1, pulse);
       objs.forEach((g, m) => { g.scale.set(1 + 0.03 * sq[m], 1 + 0.08 * sq[m], 1 + 0.03 * sq[m]); });
-      for (const im of [cards, ask, done, mark]) im.instanceMatrix.needsUpdate = true;
+
+      // --- elle : elle pivote sur son tabouret vers la table de pilotage pour le jalon, sinon vers l'autre
+      const tourne = cyc(t, J.grab, J.free, J.grab - J.turn, J.back - J.free + 0.3);
+      const tient = cyc(t, J.grab, J.free, 0.3, 0.25);
+      const pA = parle(t, 'A') * (1 - tourne), pB = parle(t, 'B');
+      const nA = hoche(t, 'A') * (1 - tourne), nB = hoche(t, 'B');
+      A.repos();
+      A.groupe.rotation.y = thA + 0.55 * tourne * aCible + 0.1 * vue * aFiche;
+      A.buste.rotation.set(0.03 - 0.2 * tourne - 0.06 * vue - 0.04 * pA + 0.01 * Math.sin(2 * w), 0.25 * tourne * aCible + 0.2 * vue * aFiche, 0.03 * pA * Math.sin(TAU * 0.6 * t));
+      A.tete.rotation.set(-0.06 - 0.3 * tourne - 0.45 * vue - 0.13 * nA + 0.04 * pA * Math.sin(TAU * 1.1 * t), 0.2 * tourne * aCible + 0.6 * vue * aFiche, 0.05 * pA * Math.sin(TAU * 0.5 * t + 1));
+      A.groupe.updateMatrixWorld(true);
+      A.mainD.getWorldPosition(RD); A.mainG.getWorldPosition(RG);
+      pilote.localToWorld(JW.copy(jalon.position)).y += 0.042;
+      // la main gauche (côté caméra) parle, puis prend le jalon ; la droite reste posée sur la cuisse
+      geste(A, -1, t, 0.4, HG); HG.lerpVectors(RG, HG, pA).lerp(JW, tient);
+      A.atteindre('G', HG, { paume: PAUME * (1 - pA) * (1 - tient) + tient - 0.25 * pA });
+      A.atteindre('D', RD, { paume: PAUME });
+
+      // --- l'autre : face à elle ; il suit son geste des yeux, parle avec la main droite, hoche la tête
+      B.repos();
+      B.groupe.rotation.y = thB + 0.1 * tourne * bCible;
+      B.buste.rotation.set(0.0 - 0.04 * pB + 0.01 * Math.sin(2 * w + 1), 0.2 * tourne * bCible, 0.03 * pB * Math.sin(TAU * 0.7 * t + 2));
+      B.tete.rotation.set(-0.06 - 0.22 * tourne - 0.13 * nB + 0.04 * pB * Math.sin(TAU * 1.2 * t + 0.5), 0.35 * tourne * bCible, -0.05 * pB * Math.sin(TAU * 0.45 * t));
+      B.groupe.updateMatrixWorld(true);
+      B.mainD.getWorldPosition(RD); B.mainG.getWorldPosition(RG);
+      geste(B, 1, t, 1.7, HD); B.atteindre('D', HD.lerpVectors(RD, HD, pB), { paume: PAUME * (1 - pB) - 0.25 * pB });
+      B.atteindre('G', RG, { paume: PAUME });
     },
   };
 }
