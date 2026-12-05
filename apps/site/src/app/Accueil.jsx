@@ -1,11 +1,13 @@
 import { Button } from './ui/button.jsx';
 import { Scene } from './Scene.jsx';
+import { lien } from './Offre.jsx';
 
 // The landing as a path (Tom, 5 December 2026): the hook, two readers (the manager, then anyone who uses
 // ChatGPT), what Alcoria sets up, one section per offer (audit, training, tools, data), why they do it,
 // who they are, then the prices and the contact. Facts: Tom's and Gabriel's written answers (Base Alcoria,
 // 3 December 2026, and Tom's messages of 4 and 5 December 2026) and .claude/rules/copy.md.
-export function Accueil({ B, contact }) {
+export function Accueil({ B, contact, pages }) {
+  const L = (chemin, ancre) => lien(B, pages, chemin, ancre);
   return (
     <main id="top">
       {/* 1. hero: scrolling down dives into the star of the symbol and comes out in the light (next section) */}
@@ -52,11 +54,11 @@ export function Accueil({ B, contact }) {
             <p>Vous pouvez tout nous confier, ou une seule&nbsp;étape.</p>
           </div>
           <ol className="liste offre-liste">
-            <li><a href="#audit"><h3>L'audit</h3><p>On regarde vos équipes travailler et on repère où l'IA peut les&nbsp;aider.</p></a></li>
-            <li><a href="#formation"><h3>La formation</h3><p>De la première découverte à la pratique sur les outils que vous aurez&nbsp;choisis.</p></a></li>
-            <li><a href="#outils"><h3>Les outils sur mesure</h3><p>Un outil pour une tâche précise, ou tous vos logiciels internes repensés avec&nbsp;l'IA.</p></a></li>
-            <li><a href="#suivi"><h3>Le suivi</h3><p>Chaque mois, ce qui a changé dans l'IA et ce que ça change chez&nbsp;vous.</p></a></li>
-            <li><a href="#donnees"><h3>Vos données</h3><p>Ce qui est confidentiel reste chez vous. Le reste part anonymisé, ou chez un hébergeur&nbsp;européen.</p></a></li>
+            <li><a href={L('audit/', 'audit')}><h3>L'audit</h3><p>On regarde vos équipes travailler et on repère où l'IA peut les&nbsp;aider.</p></a></li>
+            <li><a href={L('formation-ia/', 'formation')}><h3>La formation</h3><p>De la première découverte à la pratique sur les outils que vous aurez&nbsp;choisis.</p></a></li>
+            <li><a href={L('outils-sur-mesure/', 'outils')}><h3>Les outils sur mesure</h3><p>Un outil pour une tâche précise, ou tous vos logiciels internes repensés avec&nbsp;l'IA.</p></a></li>
+            <li><a href={L('suivi-ia/', 'suivi')}><h3>Le suivi</h3><p>Chaque mois, ce qui a changé dans l'IA et ce que ça change chez&nbsp;vous.</p></a></li>
+            <li><a href={L('donnees-ia/', 'donnees')}><h3>Vos données</h3><p>Ce qui est confidentiel reste chez vous. Le reste part anonymisé, ou chez un hébergeur&nbsp;européen.</p></a></li>
             <li><a href="#pourquoi"><h3>Ce que ça change pour vos salariés</h3><p>Dès l'audit, on vous aide à conduire le&nbsp;changement.</p></a></li>
           </ol>
         </div>
@@ -127,7 +129,7 @@ export function Accueil({ B, contact }) {
               <li><h3>Un skill</h3><p>Votre façon de faire une tâche (un rapport, un devis, une présentation…), écrite pour que l'IA la refasse comme&nbsp;vous.</p></li>
               <li><h3>Un assistant sur vos documents</h3><p>Il peut vous rendre indépendant de Microsoft. Il tourne sur votre serveur ou chez un hébergeur&nbsp;européen.</p></li>
               <li><h3>Des applications sur mesure</h3><p>On en fabrique une ou plusieurs, que des agents relient aux logiciels que vous&nbsp;gardez.</p></li>
-              <li><h3><a href={`${B}agent-ia/`}>Un agent au quotidien</a></h3><p>Branché sur vos logiciels actuels, sans rien redévelopper, il répond au support, suit les commandes, relance les fournisseurs ou&nbsp;prospecte.</p></li>
+              <li><h3><a href={L('agent-ia/', 'outils')}>Un agent au quotidien</a></h3><p>Branché sur vos logiciels actuels, sans rien redévelopper, il répond au support, suit les commandes, relance les fournisseurs ou&nbsp;prospecte.</p></li>
             </ul>
           </div>
         </div>
@@ -210,10 +212,10 @@ export function Accueil({ B, contact }) {
           <h2 className="h2">Les prix</h2>
           <ul className="tarifs">
             <li><div><h3><a href={`${B}audit/`}>L'audit</a></h3><p>Il peut être déduit du prix si vous nous confiez ensuite vos outils sur&nbsp;mesure.</p></div><span className="montant">2&nbsp;400&nbsp;€</span></li>
-            <li><div><h3><a href="#formation">La formation</a></h3><p>Une demi-journée pour découvrir l'IA, 500&nbsp;€. Une journée pour aller plus loin, 1&nbsp;000&nbsp;€. Par groupes de huit au&nbsp;plus.</p></div><span className="montant"><small>à partir de </small>500&nbsp;€</span></li>
-            <li><div><h3><a href="#outils">Les outils sur mesure</a></h3><p>D'un skill pour une tâche jusqu'à la refonte de votre CRM ou de votre ERP autour de l'IA. On les chiffre avec&nbsp;vous.</p></div><span className="montant"><small>à partir de </small>1&nbsp;500&nbsp;€</span></li>
-            <li><div><h3><a href={`${B}agent-ia/`}>Un agent au quotidien</a></h3><p>Il est branché sur vos logiciels et automatise des tâches complexes, comme répondre au support ou suivre les commandes.</p></div><span className="montant"><small>à partir de </small>390&nbsp;€<small>/mois</small></span></li>
-            <li><div><h3><a href="#suivi">Le suivi</a></h3><p>On suit les nouveautés de l'IA pour vous et on vous propose de faire évoluer ce qu'on a mis en place. Les petits ajustements sont&nbsp;compris.</p></div><span className="montant">300&nbsp;€<small>/mois</small></span></li>
+            <li><div><h3><a href={L('formation-ia/', 'formation')}>La formation</a></h3><p>Une demi-journée pour découvrir l'IA, 500&nbsp;€. Une journée pour aller plus loin, 1&nbsp;000&nbsp;€. Par groupes de huit au&nbsp;plus.</p></div><span className="montant"><small>à partir de </small>500&nbsp;€</span></li>
+            <li><div><h3><a href={L('outils-sur-mesure/', 'outils')}>Les outils sur mesure</a></h3><p>D'un skill pour une tâche jusqu'à la refonte de votre CRM ou de votre ERP autour de l'IA. On les chiffre avec&nbsp;vous.</p></div><span className="montant"><small>à partir de </small>1&nbsp;500&nbsp;€</span></li>
+            <li><div><h3><a href={L('agent-ia/', 'outils')}>Un agent au quotidien</a></h3><p>Il est branché sur vos logiciels et automatise des tâches complexes, comme répondre au support ou suivre les commandes.</p></div><span className="montant"><small>à partir de </small>390&nbsp;€<small>/mois</small></span></li>
+            <li><div><h3><a href={L('suivi-ia/', 'suivi')}>Le suivi</a></h3><p>On suit les nouveautés de l'IA pour vous et on vous propose de faire évoluer ce qu'on a mis en place. Les petits ajustements sont&nbsp;compris.</p></div><span className="montant">300&nbsp;€<small>/mois</small></span></li>
           </ul>
           <p className="tarifs-note">Prix hors taxes. Un projet plus large est chiffré après l'audit.</p>
         </div>

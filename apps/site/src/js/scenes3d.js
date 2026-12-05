@@ -7,8 +7,13 @@ import * as audit from '../3d/scenes/marque-conseil-audit.js';
 import * as modelesLocaux from '../3d/scenes/modeles-locaux.js';
 import * as auditCarte from '../3d/scenes/audit-carte.js';
 import * as agentLogiciels from '../3d/scenes/agent-logiciels.js';
+import * as offreFormation from '../3d/scenes/offre-formation.js';
+import * as offreOutils from '../3d/scenes/offre-outils.js';
+import * as offreSuivi from '../3d/scenes/offre-suivi.js';
+import * as offreDonnees from '../3d/scenes/offre-donnees.js';
 
-const SCENES = { 'fusion-or': fusionOr, 'marque-conseil-formation': formation, 'marque-conseil-audit': audit, 'modeles-locaux': modelesLocaux, 'audit-carte': auditCarte, 'agent-logiciels': agentLogiciels };
+const SCENES = { 'fusion-or': fusionOr, 'marque-conseil-formation': formation, 'marque-conseil-audit': audit, 'modeles-locaux': modelesLocaux, 'audit-carte': auditCarte, 'agent-logiciels': agentLogiciels,
+  'offre-formation': offreFormation, 'offre-outils': offreOutils, 'offre-suivi': offreSuivi, 'offre-donnees': offreDonnees };
 
 // phones (main.js sets window.heroSeul): only the hero scene runs live, and it takes over from the video
 // at the top of the page, so the dive zooms on real geometry instead of an enlarged video frame
