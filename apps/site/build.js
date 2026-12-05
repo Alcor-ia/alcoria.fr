@@ -17,6 +17,7 @@ import { Symbole } from './src/app/Symbole.jsx';
 import { Nav } from './src/app/Nav.jsx';
 import { Pied } from './src/app/Pied.jsx';
 import { Accueil } from './src/app/Accueil.jsx';
+import { Audit } from './src/app/Audit.jsx';
 import { TYPES, PageContenu, Hub, Taches } from './src/app/Contenu.jsx';
 import { ContactForm } from './src/app/ContactForm.jsx';
 
@@ -165,11 +166,12 @@ ${Object.values(cfg.auteurs).map(a => `- ${a.nom}, ${a.role} : ${a.linkedin}`).j
 
 ## Pages
 - [Accueil](${URL0}/) : présentation, audit, prestations, prix, contact
+- [L'audit](${URL0}/audit/) : ce que Tom et Gabriel font pendant l'audit, le document remis, la suite et le prix
 ${Object.entries(tout).filter(([, l]) => publies(l).length).map(([t, l]) => `\n## ${TYPES[t].hub}\n- [${TYPES[t].hub}](${URL0}/${TYPES[t].url}/)\n${publies(l).map(c => `- [${c.titre}](${URL0}/${urlDe(c)}) : ${c.description}`).join('\n')}`).join('\n')}
 `;
 
 const sitemap = tout => {
-  const urls = [`${URL0}/`];
+  const urls = [`${URL0}/`, `${URL0}/audit/`];
   for (const [t, l] of Object.entries(tout)) if (publies(l).length) urls.push(`${URL0}/${TYPES[t].url}/`, ...publies(l).map(c => `${URL0}/${urlDe(c)}`));
   const lastmod = c => c.maj || c.date;
   const dates = Object.fromEntries(Object.values(tout).flat().filter(c => lastmod(c)).map(c => [`${URL0}/${urlDe(c)}`, iso(lastmod(c))]));
@@ -210,7 +212,7 @@ Sitemap: ${URL0}/sitemap.xml
 function liensDe(c, tout, existe) {
   const lien = (type, slug, titre) => { const x = tout[type]?.find(y => y.slug === slug); return x && existe(x) ? { href: `../../${urlDe(x)}`, titre: titre || x.titre } : null; };
   if (c.type === 'metiers') return [
-    { href: '../../#audit', titre: "L'audit, un ou deux jours chez vous" },
+    { href: '../../audit/', titre: "Comment se passe l'audit" },
     lien('formations', c.formation), lien('exemples', c.exemple),
     ...(c.voisins || []).map(v => lien('metiers', v)),
     lien('guides', 'ia-donnees-confidentielles'),
@@ -226,6 +228,15 @@ async function pages() {
   const existe = () => true;   // everything read is built (drafts too, with --drafts)
   const ldBase = [organisation(), ...Object.keys(cfg.auteurs).map(personne), { '@type': 'WebSite', '@id': `${URL0}/#site`, url: `${URL0}/`, name: cfg.nom, inLanguage: cfg.langue, publisher: { '@id': ORG_ID } }];
   await writeFile('dist/index.html', page({ chemin: '', titre: cfg.titre, description: cfg.description, corps: B => <Accueil B={B} contact={`${B}api/contact`} />, ld: ldBase, hubs }));
+  // /audit/: the audit page (src/app/Audit.jsx), with the audit as a Service and its price from the grid
+  const audit = cfg.prestations.find(p => p.nom === "Audit d'entreprise");
+  await mkdir('dist/audit', { recursive: true });
+  await writeFile('dist/audit/index.html', page({ chemin: 'audit/', titre: `Comment se passe l'audit IA · ${cfg.nom}`, hubs,
+    description: "Ce que Tom et Gabriel font pendant l'audit, dans vos locaux et avec vos équipes, le document qu'ils vous remettent, puis la suite.",
+    corps: B => <Audit B={B} />,
+    ld: [...ldBase, { '@type': 'Service', '@id': `${URL0}/audit/#service`, name: audit.nom, url: `${URL0}/audit/`, provider: { '@id': ORG_ID }, areaServed: cfg.zones.map(z => ({ '@type': 'AdministrativeArea', name: z })),
+      offers: { '@type': 'Offer', price: audit.prixMin, priceCurrency: 'EUR', priceSpecification: { '@type': 'PriceSpecification', price: audit.prixMin, priceCurrency: 'EUR', valueAddedTaxIncluded: false }, description: audit.prix } },
+      { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Accueil', item: `${URL0}/` }, { '@type': 'ListItem', position: 2, name: "L'audit", item: `${URL0}/audit/` }] }] }));
   const fil = (type, c) => ({ '@type': 'BreadcrumbList', itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Accueil', item: `${URL0}/` },
     { '@type': 'ListItem', position: 2, name: TYPES[type].hub, item: `${URL0}/${TYPES[type].url}/` },

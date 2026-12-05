@@ -39,7 +39,7 @@ if (coarse) {
     v.setAttribute('loop', ''); v.loop = true;
     v.setAttribute('autoplay', '');
     v.setAttribute('preload', 'auto'); v.disablePictureInPicture = true;
-    v.dataset.src = `v/${el.dataset.scene}.mp4`;
+    v.dataset.src = el.dataset.video || `v/${el.dataset.scene}.mp4`;
     v.className = 'vid';
     v.addEventListener('playing', () => v.classList.add('on'));
     v.addEventListener('canplay', () => { if (visible.has(v)) tryPlay(v); });
