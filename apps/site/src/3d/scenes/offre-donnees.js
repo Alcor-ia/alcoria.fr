@@ -1,28 +1,35 @@
 // VOS DONNÉES — le tri, vu de près (page /donnees-ia/). Un établi de plâtre, une pile de dossiers blancs à
 // gauche. Un à un, ils traversent lentement une arche de classement ; au passage, l'onglet et une bande
 // du dossier prennent une couleur, trois niveaux sans texte (noir : confidentiel ; gris : interne ; gris
-// clair : courant). Les dossiers marqués de noir continuent tout droit jusqu'au
-// caisson de laque noire qui ferme l'établi, floqué du symbole d'or sur sa face : l'IA installée chez
-// vous. La trappe s'ouvre, le dossier y descend, la trappe se referme. Les autres s'arrêtent sur un
-// plateau tournant qui les envoie vers le fond : ils passent sous une lame qui efface leurs lignes une à
-// une (la marque reste), puis montent une rampe jusqu'à une petite plateforme lointaine, un modèle
-// hébergé ailleurs, en Europe.
-// Source : Tom, 4 décembre 2026 (deux rails : le confidentiel vers une IA en local, le reste anonymisé
-// avant le cloud) ; Gabriel (respect de la classification des documents) ; Tom, 5 décembre 2026 (l'IA
-// représentée par le symbole d'Alcoria, floqué sur l'objet). La scène modeles-locaux de l'accueil montre
-// les deux rails de loin ; celle-ci s'arrête sur le moment du tri.
+// clair : courant). Les dossiers marqués de noir continuent tout droit jusqu'à l'armoire serveur posée au
+// bout de l'établi : l'IA installée chez vous, en plâtre clair, grilles d'aération, diodes, le petit
+// symbole d'or floqué sur sa porte. Ils entrent par une fente sur le côté et, derrière la porte vitrée, on
+// les voit se poser sur une étagère ; le rayonnage monte d'un cran, les diodes s'allument. Les autres
+// s'arrêtent sur un plateau tournant qui les envoie vers le fond : ils passent sous le rouleau d'une
+// machine à effacer, floquée elle aussi, qui efface leurs lignes une à une (la marque reste), puis montent
+// une rampe jusqu'à une petite plateforme lointaine, un modèle hébergé ailleurs, en Europe (sans symbole :
+// ce n'est pas l'IA d'Alcoria).
+// Sources : Tom, 4 décembre 2026 (deux rails : le confidentiel vers une IA en local, le reste anonymisé
+// avant le cloud) ; Gabriel (respect de la classification des documents) ; Tom, 5 décembre 2026, deux
+// messages : « Vire les humains sur toutes les animations. Fais juste des systèmes agentiques, des
+// systèmes avec versus sans l'IA, des systèmes d'anonymisation. Un truc clean, sans humains. » et « Je
+// n'aime pas que ce soit tout le temps Alcoria représenté par une boîte noire […] Je préfère qu'on voie
+// qu'on met plusieurs petits outils en place, et que le logo soit floqué sur des trucs qui existent. »
+// D'où l'armoire et l'effaceuse (_armoire-kit.js) à la place du caisson de laque noire. La scène
+// modeles-locaux de l'accueil montre les deux rails de loin ; celle-ci s'arrête sur le moment du tri.
 //
 // Boucle parfaite : un dossier quitte la pile toutes les P secondes suivant un motif de 5 (deux
-// confidentiels) ; la durée vaut 5 départs. L'état de chaque dossier ne dépend que de son âge.
-// Finition studio, comme modeles-locaux et agent-logiciels : cyclorama papier, une clé fixe à ombres
-// douces, plâtre mat, laque et or. Les dossiers, leurs marques, leurs lignes et les lignes effacées sont
-// 4 InstancedMesh.
+// confidentiels) ; la durée vaut 5 départs. L'état de chaque dossier ne dépend que de son âge ; sa hauteur
+// dans l'armoire, du nombre de dossiers confidentiels rangés après lui ; le rouleau tourne d'un nombre
+// entier de nervures par passage.
+// Finition studio : cyclorama papier, une clé fixe à ombres douces, plâtre mat et or. Les dossiers, leurs
+// marques, leurs lignes et les lignes effacées sont 4 InstancedMesh.
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { seg, smooth, smoother, outBack, TAU } from '../core/ease.js';
 import { look, cyclorama } from '../core/decor.js';
-import { flocage } from '../core/flocage.js';
 import { finish, blockGeometry, softShadows, DEG } from './_marque-conseil-kit.js';
+import { armoire, effaceuse, merge } from './_armoire-kit.js';
 
 const P = 1.8, LEVELS = [2, 3, 1, 3, 2];              // un départ toutes les P secondes ; 3 = confidentiel
 export const meta = {
@@ -30,7 +37,7 @@ export const meta = {
   section: 'le confidentiel reste chez vous',
   duration: P * LEVELS.length,
   loop: true,
-  poster: 5.45,                                       // un dossier confidentiel descend dans le caisson
+  poster: 5.45,                                       // un dossier confidentiel vient de se poser dans l'armoire
   stage: { ...look('papier', { fogNear: 34, fogFar: 80 }), fov: 17, exposure: 0.94, envIntensity: 0.5,
     post: { ao: { radius: 0.5, intensity: 1.1 }, vignette: 0.2, grain: 0.028 } },
 };
@@ -38,11 +45,11 @@ export const meta = {
 const Y0 = 0.56, TRACK = 0.012;                        // dessus de l'établi, épaisseur du chemin de roulement
 const DL = 0.56, DW = 0.38, DT = 0.036;               // dossier : longueur (sens de la marche), largeur, épaisseur
 const YR = Y0 + TRACK + DT / 2;                       // centre d'un dossier posé
-const PX = -2.5, XA = -1.15, XT = 0.2, XC = 1.5;      // pile, arche, plateau tournant, caisson
+const PX = -2.5, XA = -1.15, XT = 0.2, XC = 1.5;      // pile, arche, plateau tournant, armoire
 const RIM = Y0 + 0.11, YT = RIM + 4 * DT + DT / 2;    // rebord du bac, dossier du dessus
-const ZBL = -0.66, ZE = -1.05;                        // la lame ; le bord arrière de l'établi
+const ZBL = -0.66, ZE = -1.05;                        // le rouleau de l'effaceuse ; le bord arrière de l'établi
 const YP = 1.2, ZP = -3.75;                           // la plateforme lointaine (dessus), le fond de sa caisse
-const OL = 0.74, OW = 0.48, WELL = 0.36;              // ouverture de la trappe (longueur, largeur), profondeur du puits
+const PITCH = 0.2, LV = 3;                            // pas du rayonnage de l'armoire, niveaux visibles derrière la vitre
 const MARK = { 1: '#cbc4b7', 2: '#8d877d', 3: '#1d1c1a' };
 const INK = '#4f4c47', FADED = '#e4dfd6';
 const or = (o = {}) => finish.or({ color: '#d9b25a', roughness: 0.3, metalness: 0.85, envMapIntensity: 1.3, emissive: '#e9c46a', emissiveIntensity: 0.22, ...o });
@@ -123,7 +130,7 @@ export function setup(ctx) {
   const sky = new THREE.HemisphereLight('#ffffff', '#d9d2c4', 0.32);
   const rim = new THREE.DirectionalLight('#f1f4ff', 0.5); rim.position.set(6, 3.5, 8);
   const glint = new THREE.SpotLight('#ffffff', 0.35, 0, 0.5, 1, 0);
-  glint.position.set(6.5, 1.2, 8.5); glint.target.position.set(XC, 0.3, 0.8);
+  glint.position.set(6.5, 1.2, 8.5); glint.target.position.set(XC, 0.9, 0.3);
   scene.add(key, key.target, sky, rim, glint, glint.target);
 
   const add = (geo, mat, { cast = true, parent = scene } = {}) => { const m = new THREE.Mesh(geo, mat); m.castShadow = cast; m.receiveShadow = true; parent.add(m); return m; };
@@ -145,7 +152,7 @@ export function setup(ctx) {
   const S_BL = OUT.sAt(p => p.z <= ZBL);
 
   // --- l'établi (l'entreprise) : un long bloc de plâtre, fermé à droite par le caisson
-  const XE = XC - 0.56;
+  const XE = XC - 0.545;
   add(slab(roundRect(new THREE.Shape(), -3.1, XE, ZE, 0.75, 0.12), Y0), finish.platre('#e4e0d8'));
   // chemin de roulement : un lit à peine plus sombre, de la rampe de la pile jusqu'au caisson, et vers le fond
   const railMat = finish.platre('#d6d1c7');
@@ -174,32 +181,10 @@ export function setup(ctx) {
   add(at(new THREE.CylinderGeometry(0.44, 0.44, 0.03, 96), 0, 0.003, 0), finish.platre('#d0cabf'), { parent: tt, cast: false });
   add(merge([-1, 1].map(sz => at(blockGeometry(0.62, 0.02, 0.03, { r: 0.008, seg: 2 }), 0, 0.028, sz * (DW / 2 + 0.05)))), finish.platre('#bfb8ac'), { parent: tt });
 
-  // --- le caisson (l'IA chez vous) : laque noire, un couvercle percé d'une trappe, le symbole d'or floqué en façade
-  const YC = Y0 + TRACK, CZ0 = -0.62, CZ1 = 0.86, CX0 = XC - 0.55, CX1 = XC + 0.55;
-  const laque = finish.laque({ roughness: 0.4 });
-  add(at(new THREE.BoxGeometry(OL + 0.02, 0.02, OW + 0.02), XC, YC - WELL + 0.01, 0), laque, { cast: false });   // le fond du puits
-  const lid = roundRect(new THREE.Shape(), CX0, CX1, CZ0, CZ1, 0.06);
-  const hl = OL / 2 + 0.03, hw = OW / 2 + 0.03;          // le congé du couvercle resserre l'ouverture de 3 cm
-  const hole = new THREE.Path(); hole.moveTo(XC - hl, -hw); hole.lineTo(XC - hl, hw); hole.lineTo(XC + hl, hw); hole.lineTo(XC + hl, -hw); hole.closePath();
-  lid.holes.push(hole);
-  const collar = slab(lid, YC, 0.03);
-  add(collar, laque);
-  // deux vantaux, charnières sur les grands côtés de l'ouverture
-  const leaves = [1, -1].map(sz => {
-    const g = new THREE.Group(); g.position.set(XC, YC - 0.012, sz * OW / 2); scene.add(g);
-    add(at(blockGeometry(OL - 0.012, 0.022, OW / 2 - 0.008, { r: 0.006, seg: 2 }), 0, 0.001, -sz * (OW / 4)), finish.laque({ roughness: 0.34 }), { parent: g });
-    return { g, sz };
-  });
-  const gold = or();
-  const fl = flocage({ size: 0.19, material: gold });
-  fl.rotation.x = Math.PI / 2; fl.position.set(XC, YC * 0.47, CZ1 + 0.03);
-  scene.add(fl);
-
-  // --- la lame : un portique de plâtre, une lame d'acier inclinée qui rase le dessus des dossiers
-  const ZL = ZBL;
-  add(merge([-1, 1].map(sx => at(blockGeometry(0.1, 0.34, 0.1, { r: 0.025 }), XT + sx * 0.42, Y0 + 0.17, ZL - 0.13)).concat([at(blockGeometry(0.94, 0.09, 0.12, { r: 0.03 }), XT, Y0 + 0.32, ZL - 0.13)])), finish.platre('#cbc5ba'));
-  const blade = new THREE.Group(); blade.position.set(XT, YR + DT / 2 + 0.012, ZL); blade.rotation.x = -28 * DEG; scene.add(blade);
-  add(at(blockGeometry(0.6, 0.29, 0.014, { r: 0.004, seg: 2 }), 0, 0.145, 0), new THREE.MeshPhysicalMaterial({ color: '#8f8d88', roughness: 0.38, metalness: 0.55, envMapIntensity: 0.7, clearcoat: 0.4 }), { parent: blade });
+  // --- l'armoire serveur (l'IA installée chez vous) : plâtre clair, porte vitrée, le symbole floqué
+  const cab = armoire(scene, { x: XC, z: 0, w: 1.06, d: 0.6, h: 1.62, yIn: Y0 + TRACK, pitch: PITCH, lv: LV, slotW: DW + 0.12, slotH: 0.1, logo: 0.13 });
+  // --- la machine à effacer : un rouleau sous un capot floqué, sur le chemin du fond
+  const eff = effaceuse(scene, { x: XT, z: ZBL, y: Y0 + TRACK, turn: Math.PI / 2, wd: DW, top: Y0 + TRACK + DT + 0.006, camTurn: Math.atan2(CAM.off[0], CAM.off[2]) });
 
   // --- la rampe vers la plateforme lointaine, et la plateforme (un modèle hébergé ailleurs)
   const rampPts = OUT.pts.filter(p => p.z < ZE + 0.01 && p.z > ZR1 - 0.02);
@@ -212,7 +197,7 @@ export function setup(ctx) {
   add(at(new THREE.BoxGeometry(DW + 0.08, DT + 0.04, 0.012), XT, YP + TRACK + (DT + 0.04) / 2, ZP + 0.5 + 0.002), new THREE.MeshStandardMaterial({ color: '#2a2825', roughness: 1 }), { cast: false });
 
   // --- les dossiers : feuille + onglet, marque (onglet + bande, en couleur), lignes, lignes effacées
-  const NI = 12, NL = 5;
+  const NI = 20, NL = 5;
   const LX = [0.215, 0.16, 0.105, 0.05, -0.005], W0 = 0.27;
   const LW = LX.map((_, k) => (k === NL - 1 ? 0.15 : W0 - 0.03 * (k % 2)));
   const TAB = [-DL / 2 - 0.03, DW / 2 - 0.1];             // centre de l'onglet (x, z), à l'arrière du dossier
@@ -235,7 +220,10 @@ export function setup(ctx) {
   // âge -> étape (secondes depuis le départ de la pile)
   const A_ARCH = 0.9, A_GO = 2.0, CREEP = DL / 2 + 0.08;                // l'arche : on approche, on la traverse lentement
   const A_TT = 2.65, A_TURN = 3.1, A_OUT = 3.15, V = 1.15, ACC = 0.4;   // les autres : arrêt, quart de tour, départ
-  const A_SAFE = 3.4, T_OPEN = [3.45, 3.67], T_DROP = [3.57, 3.91], T_SHUT = [4.1, 4.4];
+  const A_SAFE = 3.4, RISE = [3.6, 4.3];                               // le confidentiel : dans l'armoire, puis le rayonnage monte
+  const rise = a => smoother(seg(a, RISE[0], RISE[1]));
+  // le rouleau tourne de la distance parcourue sous lui ; un passage complet vaut un nombre entier de nervures
+  const LS = eff.r * eff.RIB * Math.round((DL + 0.2) / (eff.r * eff.RIB));
   const sOut = a => a <= 0 ? 0 : a < ACC ? V * a * a / (2 * ACC) : V * (a - ACC / 2);
   // l'âge où la bande de marque passe sous l'arche (la traversée est monotone : une recherche par dichotomie)
   const markAge = sm => { let lo = A_ARCH, hi = A_GO; for (let n = 0; n < 30; n++) { const mid = (lo + hi) / 2, u = seg(mid, A_ARCH + 0.05, A_GO);
@@ -249,15 +237,19 @@ export function setup(ctx) {
   return {
     update(time) {
       const T = meta.duration, t = ((time % T) + T) % T;
+      // en colonne étroite, le regard glisse un peu vers l'armoire pour garder une marge à droite
+      const narrow = Math.min(1, Math.max(0, (16 / 9 - camera.aspect) / 0.9)), lx = CAM.look[0] + 0.22 * narrow;
       const w = TAU * t / T, cx = 0.16 * Math.sin(w), cy = 0.06 * Math.sin(2 * w);
-      camera.position.set(CAM.look[0] + CAM.off[0] + cx, CAM.look[1] + CAM.off[1] + cy, CAM.look[2] + CAM.off[2]);
-      camera.lookAt(CAM.look[0] + cx * 0.4, CAM.look[1], CAM.look[2]);
+      camera.position.set(lx + CAM.off[0] + cx, CAM.look[1] + CAM.off[1] + cy, CAM.look[2] + CAM.off[2]);
+      camera.lookAt(lx + cx * 0.4, CAM.look[1], CAM.look[2]);
 
-      let turn = 0, open = 0, pulse = 0;
-      const kNow = Math.floor(t / P);
-      for (let k = kNow - 5; k <= kNow + 6; k++) {
+      let turn = 0, pulse = 0, act = 0, angle = 0, racked = 0;
+      const kNow = Math.floor(t / P), K0 = kNow - NI + 7;
+      for (let k = K0; k <= kNow; k++) if (lvl(k) === 3) racked += rise(t - k * P);
+      let above = racked;                                    // montées du rayonnage depuis le dossier k (inclus)
+      for (let k = K0; k <= kNow + 6; k++) {
         const i = ((k % NI) + NI) % NI, a = t - k * P, L = lvl(k), m = ((k % NPAT) + NPAT) % NPAT, safe = L === 3;
-        let hide = false, marked = 0, eraseFrom = Infinity, drop = 0, rot = 0, pa = FEED, s = 0;
+        let hide = false, marked = 0, eraseFrom = Infinity, lift = -1, rot = 0, pa = FEED, s = 0;
         if (a < 0) {
           // dans la pile : le niveau descend d'un cran quand le dossier du dessus est parti
           const u = -a / P, n = Math.floor(u), fr = u - n;
@@ -283,13 +275,16 @@ export function setup(ctx) {
             if (pa === OUT) {
               turn = Math.max(turn, 1 - smoother(seg(a, A_OUT + 0.72, A_OUT + 1.2)));
               eraseFrom = S_BL - s;                                     // lignes dont x local >= eraseFrom : effacées
+              const u = s - (S_BL - LS / 2);
+              angle += Math.min(LS, Math.max(0, u)) / eff.r;
+              if (u > 0 && u < LS) act = Math.max(act, Math.sin(Math.PI * u / LS));
               if (s >= OUT.L - 0.01) hide = true;
             }
           } else {
-            open = Math.max(open, smooth(seg(a, T_OPEN[0], T_OPEN[1])) * (1 - smooth(seg(a, T_SHUT[0], T_SHUT[1]))));
-            drop = (WELL - 0.03) * Math.pow(seg(a, T_DROP[0], T_DROP[1]), 2);
-            pulse = Math.max(pulse, Math.sin(Math.PI * seg(a, T_DROP[1] - 0.1, T_SHUT[1] + 0.3)));
-            if (a > T_SHUT[1]) hide = true;
+            // dans l'armoire : posé sur l'étagère d'entrée, il monte d'un cran à chaque dossier rangé après lui
+            if (a >= A_SAFE) { lift = above; if (lift > LV + 0.6) hide = true; }
+            pulse = Math.max(pulse, Math.sin(Math.PI * seg(a, A_SAFE - 0.25, RISE[1] + 0.2)));
+            above -= rise(a);
           }
           pa.at(Math.min(s, pa.L), o);
           if (pa === OUT) { Xa.copy(o.t); } else { Xa.set(Math.cos(rot), 0, -Math.sin(rot)); }
@@ -298,7 +293,7 @@ export function setup(ctx) {
           M.makeBasis(Xa, Ya, Za);
           const [jx, jz, jy] = JIT[m], f = 1 - smooth(seg(a, 0, 0.45));
           if (f > 0) { Ry.makeRotationY(jy * f); M.premultiply(Ry); o.p.x += jx * f; o.p.z += jz * f; }
-          o.p.y -= drop;
+          if (lift >= 0) { o.p.set(XC, YR + PITCH * lift, 0); M.makeBasis(Xa.set(1, 0, 0), Ya.set(0, 1, 0), Za.set(0, 0, 1)); }
           M.setPosition(o.p);
         }
         docs.setMatrixAt(i, hide ? Z0 : M);
@@ -316,14 +311,11 @@ export function setup(ctx) {
         }
       }
       tt.rotation.y = turn * Math.PI / 2;
-      leaves.forEach(({ g, sz }) => { g.rotation.x = -sz * open * 84 * DEG; });
-      gold.emissiveIntensity = 0.22 + 0.35 * pulse;      // le symbole s'éclaire un instant quand le caisson reçoit
+      cab.update(racked % 1, pulse);                     // diodes et symbole s'éclairent quand un dossier se range
+      eff.update(angle, act);                            // le symbole de l'effaceuse, quand elle travaille
       for (const im of [docs, marks, lines, faded]) im.instanceMatrix.needsUpdate = true;
       marks.instanceColor.needsUpdate = true;
     },
   };
 }
 
-function merge(gs) {
-  return mergeGeometries(gs.map(g => { const h = g.index ? g.toNonIndexed() : g; if (h.hasAttribute('uv')) h.deleteAttribute('uv'); return h; }));
-}

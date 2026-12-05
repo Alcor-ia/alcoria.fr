@@ -1,5 +1,6 @@
 // The Alcoria symbol "floqué" (inlaid) on the top of an object: a thin gold plate cut to the exact
-// symbol, lying flat, star hollow. In the scenes the AI is a black lacquered object; the inlay says
+// symbol, lying flat, star hollow. In the scenes the AI is a set of small real tools in light plaster
+// (library, card file, printer, server cabinet), never a black box; the inlay says
 // the AI is Alcoria's (Tom, 5 December 2026: « représenter l'IA par le logo Alcoria, incrusté dedans,
 // comme si c'était floqué »). Gold: someone who already works with AI (rule of the site).
 //   const f = flocage({ size: 0.3, material });  f.position.y = topOfObject;  object.add(f)
