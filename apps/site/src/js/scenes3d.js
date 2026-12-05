@@ -6,8 +6,9 @@ import * as formation from '../3d/scenes/marque-conseil-formation.js';
 import * as audit from '../3d/scenes/marque-conseil-audit.js';
 import * as modelesLocaux from '../3d/scenes/modeles-locaux.js';
 import * as auditCarte from '../3d/scenes/audit-carte.js';
+import * as agentLogiciels from '../3d/scenes/agent-logiciels.js';
 
-const SCENES = { 'fusion-or': fusionOr, 'marque-conseil-formation': formation, 'marque-conseil-audit': audit, 'modeles-locaux': modelesLocaux, 'audit-carte': auditCarte };
+const SCENES = { 'fusion-or': fusionOr, 'marque-conseil-formation': formation, 'marque-conseil-audit': audit, 'modeles-locaux': modelesLocaux, 'audit-carte': auditCarte, 'agent-logiciels': agentLogiciels };
 
 // phones (main.js sets window.heroSeul): only the hero scene runs live, and it takes over from the video
 // at the top of the page, so the dive zooms on real geometry instead of an enlarged video frame
