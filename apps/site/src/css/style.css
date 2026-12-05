@@ -428,8 +428,7 @@ p { text-wrap: pretty; }
 .chiffres { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); }
 .essaim { grid-template-columns: repeat(15, minmax(0, 1fr)); gap: clamp(4px, .7vw, 10px); }
 @media (max-width: 900px) { .chiffres { grid-template-columns: 1fr; } }
-/* v1.8: the monthly follow-up gets its own section, and « Ce qu'on pense de l'IA » shows each partner's view
-   side by side, then what they agree on (Tom's comments, 5 December 2026) */
+/* v1.8: the monthly follow-up gets its own section, and « Ce qu'on pense de l'IA » is restructured (Tom's comments, 5 December 2026) */
 .suivi .outils-txt { align-content: start; }
 .suivi .h2 { margin-bottom: clamp(8px, 1vw, 16px); }
 .suivi-liste p { color: var(--encre); font-size: clamp(1.05rem, 1.35vw, 1.3rem); }
@@ -447,3 +446,7 @@ p { text-wrap: pretty; }
 /* the offer list is tighter: six links now (Tom, 5 December 2026) */
 .offre-liste a { padding-block: clamp(12px, 1.4vw, 18px); }
 .offre-liste h3 { font-size: clamp(1.3rem, 2vw, 2rem); margin-bottom: 6px; }
+/* « Ce qu'on pense de l'IA »: one shared view, then three short paragraphs side by side (Tom, 5 December 2026) */
+.nous-accord { border-top: 0; padding-top: 0; margin-top: clamp(28px, 3.5vw, 56px); }
+.nous-accord .nous-suite { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: clamp(16px, 2vw, 32px); }
+@media (max-width: 900px) { .nous-accord .nous-suite { grid-template-columns: 1fr; } }

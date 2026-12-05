@@ -37,8 +37,7 @@ export function Accueil({ B, contact }) {
             <div>
               <h2 className="fort">Vous utilisez déjà ChatGPT&nbsp;?</h2>
               <p>Vous lui posez une question, puis vous recopiez sa réponse ailleurs. Une IA peut aussi faire le travail elle-même, puis vous demander de&nbsp;valider.</p>
-              <p>Vous vous demandez peut-être si elle va vous remplacer. Vos tâches vont&nbsp;changer.</p>
-              <p>Pour nous, votre travail sera de guider l'IA et de répondre de ce qu'elle&nbsp;produit.</p>
+              <p>Vous vous demandez si elle va vous remplacer. Vos tâches vont changer, et votre travail sera de la guider, de juger ce qu'elle produit et d'en&nbsp;répondre.</p>
               <p>Si votre entreprise ou celle d'un ami s'y intéresse, envoyez-leur cette&nbsp;page.</p>
             </div>
           </div>
@@ -50,7 +49,7 @@ export function Accueil({ B, contact }) {
         <div className="wrap offre-grid">
           <div className="offre-txt">
             <h2 className="h2">Ce qu'on met en place chez&nbsp;vous</h2>
-            <p className="grand">Pour Gabriel, l'IA va restructurer l'économie. Pour Tom, les entreprises qui la mettent en place proprement en tireront le&nbsp;plus.</p>
+            <p className="grand">On pense que les entreprises qui mettent l'IA en place proprement en tireront le&nbsp;plus.</p>
             <p>Vous pouvez tout nous confier, ou une seule&nbsp;étape.</p>
           </div>
           <ol className="liste offre-liste">
@@ -59,7 +58,7 @@ export function Accueil({ B, contact }) {
             <li><a href="#outils"><h3>Les outils sur mesure</h3><p>Un outil pour une tâche précise, ou tous vos logiciels internes repensés avec&nbsp;l'IA.</p></a></li>
             <li><a href="#suivi"><h3>Le suivi</h3><p>Chaque mois, ce qui a changé dans l'IA et ce que ça change chez&nbsp;vous.</p></a></li>
             <li><a href="#donnees"><h3>Vos données</h3><p>Ce qui est confidentiel reste chez vous. Le reste part anonymisé, ou chez un hébergeur&nbsp;européen.</p></a></li>
-            <li><a href="#pourquoi"><h3>Votre équipe</h3><p>On réfléchit avec vous à ce que l'IA change pour vos salariés et votre&nbsp;activité.</p></a></li>
+            <li><a href="#pourquoi"><h3>Ce que ça change pour vos salariés</h3><p>On en parle avec vous dès l'audit, et on vous aide à conduire le<p>On réfléchit avec vous à ce que l'IA change pour vos salariés et votre&nbsp;activité.</p>nbsp;changement.</p></a></li>
           </ol>
         </div>
       </section>
@@ -99,7 +98,7 @@ export function Accueil({ B, contact }) {
             <ol className="liste">
               <li><div><h3>Pour mettre un pied dans l'IA.</h3><p>Une formation courte pour comprendre comment elle marche, ses forces et ses&nbsp;failles.</p></div></li>
               <li><div><h3>Pour choisir vos outils.</h3><p>On essaie avec vous les outils&nbsp;disponibles.</p></div></li>
-              <li><div><h3>Pour s'en servir tous les jours.</h3><p>Théorie et pratique sur l'outil choisi. Chacun mène une de ses tâches au bout avec&nbsp;l'IA.</p></div></li>
+              <li><div><h3>Pour travailler avec l'IA tous les jours.</h3><p>Théorie et pratique sur l'outil choisi. Chacun mène une de ses tâches au bout avec&nbsp;l'IA.</p></div></li>
               <li><div><h3>Pour vos outils sur mesure.</h3><p>Chaque personne qui s'en sert est formée, ou des référents qui aideront les&nbsp;autres.</p></div></li>
             </ol>
           </div>
@@ -127,10 +126,10 @@ export function Accueil({ B, contact }) {
               <p>Vous testez chaque outil presque le jour même, et on l'ajuste. Quelqu'un de chez vous relit chaque document préparé par l'IA avant qu'il&nbsp;parte.</p>
             </div>
             <ul className="outils-liste">
-              <li><h3>Une skill</h3><p>Votre façon de faire une tâche (un rapport, un devis, une présentation…), écrite pour que l'IA la refasse comme&nbsp;vous.</p></li>
+              <li><h3>Un skill</h3><p>Votre façon de faire une tâche (un rapport, un devis, une présentation…), écrite pour que l'IA la refasse comme&nbsp;vous.</p></li>
               <li><h3>Un assistant sur vos documents</h3><p>Il peut vous rendre indépendant de Microsoft, et tourne sur votre serveur ou chez un hébergeur&nbsp;européen.</p></li>
-              <li><h3>Des applications sur mesure</h3><p>On en fabrique une ou plusieurs, et des agents les relient aux logiciels que vous&nbsp;gardez.</p></li>
-              <li><h3>Un agent au quotidien</h3><p>Branché sur vos logiciels, il prend en charge des tâches complexes, comme répondre au support, suivre les commandes ou&nbsp;prospecter.</p></li>
+              <li><h3>Des applications sur mesure</h3><p>On en fabrique une ou plusieurs, que des agents relient aux logiciels que vous&nbsp;gardez.</p></li>
+              <li><h3>Un agent au quotidien</h3><p>Branché sur vos logiciels actuels, sans rien redévelopper, il répond au support, suit les commandes, relance les fournisseurs ou&nbsp;prospecte.</p></li>
             </ul>
           </div>
         </div>
@@ -141,13 +140,13 @@ export function Accueil({ B, contact }) {
         <div className="wrap outils-grid">
           <div className="outils-txt">
             <h2 className="h2">Et chaque mois, on vous dit ce qui&nbsp;change</h2>
-            <p className="grand">Vous recevez un point sur ce qui a changé dans l'IA, et sur ce que ça change pour votre&nbsp;activité.</p>
+            <p className="grand">L'IA bouge très vite. On suit ses nouveautés pour vous, et on regarde ce qu'elles changent à ce qu'on a mis en place&nbsp;ensemble.</p>
           </div>
           <ul className="outils-liste suivi-liste">
-            <li><p>Les nouveaux outils et les skills qui peuvent vous&nbsp;servir.</p></li>
-            <li><p>S'il faut former vos équipes à une&nbsp;nouveauté.</p></li>
-            <li><p>Ce qu'on peut ajouter à vos outils et à vos façons de&nbsp;travailler.</p></li>
-            <li><p>Une proposition de mission, quand une nouveauté en vaut la&nbsp;peine.</p></li>
+            <li><p>Une newsletter chaque mois sur ce qui sort en&nbsp;IA.</p></li>
+            <li><p>Un point fait pour votre entreprise&nbsp;: faut-il faire évoluer vos outils, vos façons de travailler ou vos&nbsp;équipes&nbsp;?</p></li>
+            <li><p>Les petits ajustements de vos outils sont compris dans le&nbsp;prix.</p></li>
+            <li><p>Pour un changement plus important, une nouvelle formation ou un outil à faire évoluer, on vous fait une&nbsp;proposition.</p></li>
           </ul>
         </div>
       </section>
@@ -169,23 +168,13 @@ export function Accueil({ B, contact }) {
         </div>
       </section>
 
-      {/* 8. what they think: where Tom and Gabriel differ, then where they agree (Base Alcoria, « Ce qu'ils pensent »
-          and « Là où ils divergent »). Each view stays with its author. */}
+      {/* 8. what they think, together (Base Alcoria, « Ce qu'ils pensent »: work, support, the time saved). Tom asked on
+          5 December 2026 to drop the separate views of each partner. */}
       <section className="nous" id="pourquoi">
         <div className="wrap">
           <h2 className="h2">Ce qu'on pense de&nbsp;l'IA</h2>
-          <div className="deux nous-avis">
-            <div>
-              <h3 className="fort">Gabriel</h3>
-              <p>Pour lui, le plus grand nombre doit comprendre ce que l'IA va&nbsp;changer.</p>
-            </div>
-            <div>
-              <h3 className="fort">Tom</h3>
-              <p>Il pense qu'elle arrive de toute façon, et que la société va la prendre de plein&nbsp;fouet.</p>
-            </div>
-          </div>
           <div className="nous-accord">
-            <p className="grand">Tous deux pensent qu'elle va reprendre une grande partie du travail&nbsp;salarié.</p>
+            <p className="grand">Elle va reprendre une grande partie du travail&nbsp;salarié.</p>
             <div className="nous-suite">
               <p>Mise en place sans accompagnement, elle remplace des gens et laisse des outils&nbsp;fragiles.</p>
               <p>Vous choisissez quoi faire du temps gagné, par exemple soigner le travail ou chercher de nouveaux&nbsp;marchés.</p>
@@ -203,8 +192,9 @@ export function Accueil({ B, contact }) {
           <div className="deux">
             <div>
               <h3 className="fort">Tom Andrieu</h3>
-              <p>Directeur général. Chez Itesoft, il a travaillé sur l'architecture d'un logiciel en ligne. Avec l'application RideMyPark, il a appris à monter une&nbsp;entreprise.</p>
-              <p>Il fabrique avec l'IA des applications iOS et FAKT, un logiciel libre de devis et de factures. Le marketing de RideMyPark tourne avec des outils qu'il a construits avec Claude&nbsp;Code.</p>
+              <p>Directeur général. Il a appris à monter une entreprise avec son application,&nbsp;RideMyPark.</p>
+              <p>Il a mis l'IA dans ses process comme dans ce qu'il fabrique. Le marketing de RideMyPark se crée et se publie seul, avec des outils construits avec Claude&nbsp;Code.</p>
+              <p>Pour lancer Alcoria, l'IA l'a aidé sur le juridique, l'administratif et le&nbsp;site.</p>
               <p>Chez Alcoria, il est sur le terrain et fabrique les outils et les&nbsp;applications.</p>
               <p><a href="https://www.linkedin.com/in/andrieu-tom/" rel="noopener">Tom sur LinkedIn <span aria-hidden="true">↗</span></a></p>
             </div>
@@ -225,9 +215,9 @@ export function Accueil({ B, contact }) {
           <ul className="tarifs">
             <li><div><h3>L'audit</h3><p>Il peut être déduit du prix si vous nous confiez ensuite vos outils sur&nbsp;mesure.</p></div><span className="montant">2&nbsp;400&nbsp;€</span></li>
             <li><div><h3><a href="#formation">La formation</a></h3><p>Une demi-journée pour découvrir l'IA, 500&nbsp;€. Une journée pour aller plus loin, 1&nbsp;000&nbsp;€. Par groupes de huit au&nbsp;plus.</p></div><span className="montant"><small>à partir de </small>500&nbsp;€</span></li>
-            <li><div><h3><a href="#outils">Les outils sur mesure</a></h3><p>D'une skill pour une tâche jusqu'à la refonte de votre CRM ou de votre ERP autour de l'IA. On les chiffre avec&nbsp;vous.</p></div><span className="montant"><small>à partir de </small>1&nbsp;500&nbsp;€</span></li>
-            <li><div><h3>Un agent au quotidien</h3><p>Il est branché sur vos logiciels et automatise des tâches complexes, comme répondre au support ou suivre les commandes. Pour une PME, 490&nbsp;€ par&nbsp;mois.</p></div><span className="montant"><small>à partir de </small>390&nbsp;€<small>/mois</small></span></li>
-            <li><div><h3><a href="#suivi">Le suivi</a></h3><p>Vos outils restent à jour quand les modèles&nbsp;changent.</p></div><span className="montant">300&nbsp;€<small>/mois</small></span></li>
+            <li><div><h3><a href="#outils">Les outils sur mesure</a></h3><p>D'un skill pour une tâche jusqu'à la refonte de votre CRM ou de votre ERP autour de l'IA. On les chiffre avec&nbsp;vous.</p></div><span className="montant"><small>à partir de </small>1&nbsp;500&nbsp;€</span></li>
+            <li><div><h3>Un agent au quotidien</h3><p>Il est branché sur vos logiciels et automatise des tâches complexes, comme répondre au support ou suivre les commandes.</p></div><span className="montant"><small>à partir de </small>390&nbsp;€<small>/mois</small></span></li>
+            <li><div><h3><a href="#suivi">Le suivi</a></h3><p>On suit les nouveautés de l'IA pour vous et on vous propose de faire évoluer ce qu'on a mis en place. Les petits ajustements sont&nbsp;compris.</p></div><span className="montant">300&nbsp;€<small>/mois</small></span></li>
           </ul>
           <p className="tarifs-note">Prix hors taxes. Un projet plus large est chiffré après l'audit.</p>
         </div>

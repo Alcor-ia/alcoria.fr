@@ -17,3 +17,4 @@ Règles de Tom. Elles gagnent sur toute recette SEO ou marketing.
 6. Faits sur les fondateurs, seuls autorisés : applications IA mises en production, modèles déployés qui gardent les données en interne, plus de 150 personnes formées, note moyenne de 4,81/5 au questionnaire de fin de formation. On ne nomme ni ne décrit l'entreprise où ces faits ont eu lieu (pas « un éditeur de logiciels de santé ») : le lecteur ne doit pas croire qu'il n'y en a eu qu'une. Raison : Tom, 4 décembre 2026.
 7. Formations : groupes de 8 personnes au plus.
 8. Texte relu par deux regards neufs en parallèle (agents `copy-cutter` et `story-reviewer`) pour une page ou un parcours entier. Tu arbitres.
+9. « Un skill », au masculin (Tom, 5 décembre 2026).

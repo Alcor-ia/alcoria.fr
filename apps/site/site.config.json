@@ -31,12 +31,12 @@
     {
       "nom": "Outils sur mesure",
       "description": "Fabrication de l'outil IA dont l'entreprise a besoin.",
-      "prix": "à partir de 1 500 € HT (une skill), jusqu'à la refonte d'un CRM ou d'un ERP sur devis",
+      "prix": "à partir de 1 500 € HT (un skill), jusqu'à la refonte d'un CRM ou d'un ERP sur devis",
       "prixMin": 1500
     },
     {
       "nom": "Suivi",
-      "description": "Mise à jour des outils quand une nouveauté touche le métier du client.",
+      "description": "Veille sur les nouveautés de l'IA, newsletter mensuelle et propositions pour faire évoluer ce qui a été mis en place ; petits ajustements compris.",
       "prix": "à partir de 300 € HT par mois",
       "prixMin": 300
     }
