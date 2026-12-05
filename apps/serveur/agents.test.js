@@ -69,7 +69,8 @@ test('les fichiers .well-known ont leur type et sont lisibles de partout', async
   expect(r.headers.get('content-type')).toStartWith('application/linkset+json');
   expect(r.headers.get('access-control-allow-origin')).toBe('*');
   expect(entetesPour('/.well-known/ai-catalog.json')['Access-Control-Allow-Origin']).toBe('*');
-  expect(entetesPour('/f/x.woff2')['Cache-Control']).toBe('public, max-age=604800');
+  expect(entetesPour('/f/x.woff2')['Cache-Control']).toBe('public, max-age=31536000, immutable');
+  expect(entetesPour('/css/style.css')['Cache-Control']).toBe('public, max-age=604800');
   expect(fichierHeaders()).toContain('/.well-known/api-catalog\n  Content-Type: application/linkset+json');
 });
 

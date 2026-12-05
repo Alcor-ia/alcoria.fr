@@ -24,7 +24,11 @@ export const REGLES = [
     'X-Frame-Options': 'SAMEORIGIN',
     'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
   }],
-  ...['/f/*', '/p/*', '/v/*', '/a/*', '/css/*', '/js/*', '/favicon.svg'].map(m => [m, { 'Cache-Control': 'public, max-age=604800' }]),
+  // fonts, images, videos and scripts are linked with ?v=<hash of the file> (build.js, tools/vitesse.js): a new file
+  // gets a new address, so they are kept a year (PageSpeed: "Use efficient cache lifetimes")
+  ...['/f/*', '/p/*', '/v/*', '/a/*', '/js/*', '/favicon.svg'].map(m => [m, { 'Cache-Control': 'public, max-age=31536000, immutable' }]),
+  // style.css is written into each page; the file itself (no-JavaScript contact reply, preview) keeps a week
+  ['/css/*', { 'Cache-Control': 'public, max-age=604800' }],
   // the machine-readable files: any site or agent may read them
   ['/.well-known/*', { 'Access-Control-Allow-Origin': '*', 'Cache-Control': 'public, max-age=3600' }],
   ['/.well-known/api-catalog', { 'Content-Type': 'application/linkset+json; profile="https://www.rfc-editor.org/info/rfc9727"' }],

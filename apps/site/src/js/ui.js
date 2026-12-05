@@ -13,4 +13,8 @@ function maj() {
 addEventListener('scroll', maj, { passive: true });
 addEventListener('resize', maj);
 addEventListener('plonge', maj);
+// the first state is set without a transition: on a page without a dark hero the nav would otherwise fade to
+// papier on load (PageSpeed: "Avoid non-composited animations", 5 December 2026)
+nav.classList.add('fige');
 maj();
+requestAnimationFrame(() => requestAnimationFrame(() => nav.classList.remove('fige')));
