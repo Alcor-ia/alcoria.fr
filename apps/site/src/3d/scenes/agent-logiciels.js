@@ -244,7 +244,9 @@ export function setup(ctx) {
     update(time) {
       const T = meta.duration, t = ((time % T) + T) % T;
       const w = TAU * t / T, cx = 0.16 * Math.sin(w), cy = 0.06 * Math.sin(2 * w);
-      camera.position.set(CAM.look[0] + CAM.off[0] + cx, CAM.look[1] + CAM.off[1] + cy, CAM.look[2] + CAM.off[2]);
+      // cadre étroit (colonne de droite de l'en-tête) : la caméra recule, les socles des bords restent entiers
+      const f = camera.aspect < 16 / 9 ? Math.pow(16 / 9 / camera.aspect, 0.22) : 1;
+      camera.position.set(CAM.look[0] + CAM.off[0] * f + cx, CAM.look[1] + CAM.off[1] * f + cy, CAM.look[2] + CAM.off[2] * f);
       camera.lookAt(CAM.look[0] + cx * 0.4, CAM.look[1], CAM.look[2]);
 
       let pulse = 0, nod = 0, stamp = 0;
