@@ -3,7 +3,8 @@
 // sens. D'abord la carte telle qu'on la trouve : des échanges qui se croisent d'un bout à l'autre.
 // Puis les fils se rétractent, un bloc laqué noir (l'IA, comme dans modeles-locaux) monte du sol au
 // centre, et chaque personne n'a plus qu'un fil, vers lui. C'est le document de l'audit : la carte
-// d'aujourd'hui, puis la même carte avec l'IA. Sans texte, sans symbole (le site le montre déjà assez).
+// d'aujourd'hui, puis la même carte avec l'IA. Sans texte ; le bloc porte le symbole Alcoria floqué en or
+// sur sa face avant (Tom, 5 décembre 2026 : l'IA est représentée par le logo, incrusté dans l'objet).
 //
 // Boucle parfaite de 10 s. Les documents partent toutes les 2,5 s sur chaque fil (4 périodes par
 // boucle) ; tout dépend seulement de t. Finition studio comme marque-conseil-audit : cyclorama papier,
@@ -13,6 +14,7 @@ import * as THREE from 'three';
 import { seg, smooth, smoother, TAU } from '../core/ease.js';
 import { look, cyclorama } from '../core/decor.js';
 import { finish, blockGeometry, softShadows } from './_marque-conseil-kit.js';
+import { flocage } from '../core/flocage.js';
 
 const T = 10, PD = 2.5;                                   // boucle, période d'un document sur un fil
 // fenêtres : carte d'aujourd'hui, passage, carte avec l'IA, retour
@@ -87,6 +89,9 @@ export function setup(ctx) {
   const hub = add(blockGeometry(HW, HH, HW, { r: 0.05, joints: [0.82], gap: 0.014, inset: 0.022 }), finish.laque({ roughness: 0.4 }));
   hub.position.set(HUB.x, -HH / 2, HUB.z);
   const hubTop = v3(HUB.x, HH, HUB.z);
+  const logo = flocage({ size: 0.25, material: finish.or({ color: '#d9b25a', roughness: 0.3, metalness: 0.85, envMapIntensity: 1.3, emissive: '#e9c46a', emissiveIntensity: 0.22 }) });
+  // sur la face avant : le dessus reçoit les fils
+  logo.rotation.x = Math.PI / 2; logo.position.set(0, -0.08, HW / 2 - 0.001); hub.add(logo);
 
   // --- les fils
   const wireMat = finish.platre('#aaa397', { roughness: 0.7 });
