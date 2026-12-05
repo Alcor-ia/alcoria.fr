@@ -97,7 +97,7 @@ export function Accueil({ B, contact }) {
             <ol className="liste">
               <li><div><h3>Pour mettre un pied dans l'IA.</h3><p>Une formation courte pour comprendre comment elle marche, ses forces et ses&nbsp;failles.</p></div></li>
               <li><div><h3>Pour choisir vos outils.</h3><p>On essaie avec vous les outils disponibles, et on voit lesquels conviennent à votre&nbsp;entreprise.</p></div></li>
-              <li><div><h3>Pour s'en servir tous les jours.</h3><p>Une fois l'outil choisi, théorie et pratique. Chacun mène une de ses propres tâches au bout, avec&nbsp;nous.</p></div></li>
+              <li><div><h3>Pour s'en servir tous les jours.</h3><p>Une fois l'outil choisi, théorie et pratique. Chacun mène une de ses propres tâches au bout avec l'IA, et on l'aide à y&nbsp;arriver.</p></div></li>
               <li><div><h3>Pour vos outils sur mesure.</h3><p>Chaque personne qui s'en sert est formée, ou des référents qui aideront les&nbsp;autres.</p></div></li>
             </ol>
           </div>
