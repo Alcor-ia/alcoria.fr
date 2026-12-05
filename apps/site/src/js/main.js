@@ -1,4 +1,4 @@
-import './plonge.js';
+import { activerPlonge } from './plonge.js';
 import './ui.js';
 
 // the contact form becomes interactive (React) only when its section comes near
@@ -51,10 +51,24 @@ function videos() {
   if (reduced || !slots.length) return;
   const visible = new Set(), vids = [];
   const parked = v => v.parentElement.hasAttribute('data-layer') && !v.parentElement.classList.contains('now');
+  // iOS refuses to start any video without a tap in Low Power Mode (Tom's iPhone, 5 December 2026: everything
+  // stayed still). The slot then gets the same loop as an animated AVIF, which iOS 16+ and the other browsers
+  // play on their own in every mode. It also starts on the poster's pose (tools/videos-depart.js).
+  const anime = v => {
+    if (v.dataset.anim === 'oui' || !v.isConnected) return; v.dataset.anim = 'oui';
+    const img = new Image(); img.className = 'vid'; img.alt = ''; img.decoding = 'async';
+    img.src = v.dataset.animSrc;
+    img.decode().then(() => {
+      if (!v.isConnected) return;
+      v.parentElement.appendChild(img); visible.delete(v); v.pause(); v.removeAttribute('src'); v.load(); v.remove();
+      requestAnimationFrame(() => img.classList.add('on'));
+    }).catch(() => {});   // no animated AVIF (older iOS): the poster stays, a tap starts the video
+  };
   const tryPlay = v => {
-    if (!v.src || document.hidden) return;
+    if (!v.src || !v.isConnected || document.hidden) return;
     if (parked(v)) { v.pause(); return; }
-    const p = v.play(); if (p && p.catch) p.catch(() => {});
+    const p = v.play();
+    if (p && p.catch) p.catch(e => { if (e && e.name === 'NotAllowedError') anime(v); });
   };
   // shown on the first frame actually painted (requestVideoFrameCallback), or a moment after 'playing' where it is missing
   const montre = v => {
@@ -64,10 +78,13 @@ function videos() {
     else setTimeout(on, 60);
   };
   // the file itself first (it streams, and Cloudflare answers Range requests); if the browser refuses it (a host
-  // that ignores Range, which Safari needs), the whole file is fetched and played from a blob: URL
+  // that ignores Range, which Safari needs), the whole file is fetched and played from a blob: URL.
+  // play() is called right away: iOS loads nothing more than the metadata until it is asked to play, so waiting
+  // for 'canplay' left every video still on iPhone.
   const load = v => {
     if (v.dataset.etat) return; v.dataset.etat = 'direct';
     v.src = v.dataset.src; v.load();
+    if (visible.has(v)) tryPlay(v);
   };
   const repli = v => {
     if (v.dataset.etat !== 'direct') return; v.dataset.etat = 'blob';
@@ -90,15 +107,16 @@ function videos() {
     v.setAttribute('preload', 'auto'); v.disablePictureInPicture = true;
     v.setAttribute('disableremoteplayback', ''); v.setAttribute('aria-hidden', 'true'); v.tabIndex = -1;
     v.dataset.src = el.dataset.video || `v/${el.dataset.scene}.mp4`;
+    v.dataset.animSrc = el.dataset.anim || `a/${el.dataset.scene}.avif`;
     v.className = 'vid';
     v.addEventListener('playing', () => montre(v));
-    v.addEventListener('canplay', () => { if (visible.has(v)) tryPlay(v); });
+    for (const ev of ['loadedmetadata', 'canplay']) v.addEventListener(ev, () => { if (visible.has(v) && v.paused) tryPlay(v); });
     v.addEventListener('error', () => repli(v));
     el.appendChild(v); vids.push(v);
     near.observe(v); seen.observe(v);
   }
-  // autoplay refused (iOS Low Power Mode): the poster stays, and the first touch starts what is on screen
-  const kick = () => visible.forEach(tryPlay);
+  // a tap also starts what is on screen (a browser that refused autoplay for another reason)
+  const kick = () => visible.forEach(v => { if (v.paused) tryPlay(v); });
   for (const ev of ['touchend', 'click', 'scroll']) addEventListener(ev, kick, { passive: true });
   addEventListener('couche', () => vids.forEach(v => visible.has(v) ? tryPlay(v) : v.pause()));
   document.addEventListener('visibilitychange', () => document.hidden ? vids.forEach(v => v.pause()) : kick());
@@ -111,6 +129,8 @@ apresChargement(() => import('./essaim.js').then(() => apresChargement(() => imp
 // light mode is known at once on phones; elsewhere the GPU check waits for the page to have loaded
 // ?3d=1 or ?3d=0 forces one mode, to check either on any machine
 const force = new URLSearchParams(location.search).get('3d');
-if (force === '1') apresChargement(() => import('./scenes3d.js'));
+// the star dive comes with the live 3D only
+const enDirect = () => { activerPlonge(); import('./scenes3d.js'); };
+if (force === '1') apresChargement(enDirect);
 else if (force === '0' || coarse || modeste()) apresChargement(videos);
-else apresChargement(() => { if (sansGPU()) videos(); else import('./scenes3d.js'); });
+else apresChargement(() => { if (sansGPU()) videos(); else enDirect(); });

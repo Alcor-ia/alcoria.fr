@@ -1,10 +1,13 @@
 // The star dive: the hero stays pinned while you scroll; the text leaves, the camera flies all the way
-// through the star of the symbol (desktop, scenes3d.js reads window.plonge) or the video zooms into it
-// (phones), and what is behind the star is the papier of the next section. Only then does the next text
-// show, already high on the screen (the next section overlaps the end of the pinned hero).
+// through the star of the symbol (scenes3d.js reads window.plonge), and what is behind the star is the papier
+// of the next section. Only then does the next text show, already high on the screen (the next section overlaps
+// the end of the pinned hero).
+// Desktops with the live 3D only (main.js calls activerPlonge): on phones and machines without a GPU the hero
+// simply plays its video and the sections follow, with no big scroll animation (Tom, 5 December 2026).
 // Off with reduced motion.
-const box = document.querySelector('[data-plonge]');
-if (box && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+export function activerPlonge() {
+  const box = document.querySelector('[data-plonge]');
+  if (!box || box.classList.contains('actif') || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   box.classList.add('actif');
   window.plonge = 0;
   const hero = box.querySelector('.hero'), sym = box.querySelector('.hero-sym'), suite = box.nextElementSibling;
