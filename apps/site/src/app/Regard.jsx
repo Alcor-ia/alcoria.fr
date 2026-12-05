@@ -1,0 +1,74 @@
+import { Tete, Bloc, Liens, Fin, lien } from './Offre.jsx';
+
+// Ce que Gabriel pense de l'IA, page /regard-gabriel/ (Gabriel, 5 décembre 2026 : « Pour remplir un peu plus le
+// site, tu peux t'inspirer de mon manifeste, lisible ici : https://www.fellow.news/essai »).
+// Source unique : son essai « Ce que l'IA révèle de notre condition humaine » (fellow.news/essai, 2026), qu'il a
+// désigné. Page signée Gabriel, à la première personne : ce sont ses idées, pas la position d'Alcoria ni celle
+// de Tom (.claude/rules/contenu.md, « on ne fusionne pas les avis de Tom et de Gabriel »). Chaque bloc renvoie
+// à une partie de l'essai :
+// - j'avais tort sur mon métier : Préambule, II (les ingénieurs qui délèguent leur code), IV et X (tâches plus
+//   simples que nous le pensions). Le chiffre METR de l'essai (II) est laissé de côté : sans lien dans l'essai.
+// - locataire ou propriétaire : XVI (modèles ouverts, auditables, réentraînables ; les biais d'un modèle chinois).
+// - apprendre : IX (l'erreur, le jugement) et XX (personne n'a la réponse).
+// - à nous de choisir : XIX et XX.
+// Laissé de côté aussi « ingénieur en data science » (copy.md, règle 6 : faits autorisés sur les fondateurs).
+// Laissé de côté (à Gabriel de dire s'il le veut) : le pouvoir et l'alignement (XI, XII), la géopolitique
+// (XIII à XV), les relations avec les IA (VI à VIII), le coût d'un poste face à l'IA et les inégalités (IV, X,
+// XVII, XVIII). Raison : .claude/rules/copy.md, règle 4 (pas de peur) et le lecteur, un dirigeant de PME.
+//
+// Publiée : Gabriel, auteur, a relu les captures de la PR 14 et validé le 5 décembre 2026 (« Ok vasy merge »).
+export const page = {
+  chemin: 'regard-gabriel/',
+  titre: "Ce que je pense de l'IA, par Gabriel Desbouis",
+  fil: 'Le regard de Gabriel',
+  description: "Gabriel Desbouis, cofondateur d'Alcoria, reprend quatre idées de son essai personnel sur ce que l'IA change pour nous.",
+  brouillon: false,
+  auteur: 'gabriel',
+  essai: 'https://www.fellow.news/essai',
+};
+
+export function Page({ B, pages }) {
+  return (
+    <main id="top" className="audit-p">
+      {/* no contact button up top: the reader has read nothing yet (copy-cutter and story-reviewer, 5 December 2026) */}
+      <Tete B={B} fil={page.fil} titre={<>Ce que je pense de&nbsp;l'IA</>} contact={false}
+        intro={<>Je suis Gabriel, cofondateur d'Alcoria. En 2026, j'ai écrit un essai personnel sur ce que l'IA change pour nous. Cette page en reprend quatre&nbsp;idées.</>}
+        scene={{ nom: 'modeles-locaux', poster: 'modeles-locaux.webp' }} />
+
+      {/* essai : préambule (« j'admets que j'ai eu tort »), II (les ingénieurs qui délèguent leur code, 2025),
+          IV §4 (tâches plus simples que nous le pensions), X §3 (textes rédigés selon des conventions, analyses
+          selon des méthodologies codifiables : « exactement ce que les systèmes d'IA font de mieux ») */}
+      <Bloc id="metier" titre="J'avais tort sur mon propre&nbsp;métier">
+        <p>Mon métier, c'est concevoir des modèles d'IA et écrire du code. Je croyais ce travail hors de portée des&nbsp;machines.</p>
+        <p>En 2025, certains des meilleurs ingénieurs que je connais confiaient déjà presque tout leur code à&nbsp;l'IA.</p>
+        <p>La plupart de nos tâches intellectuelles sont peut-être plus simples que nous le pensions. Rédiger selon des conventions ou analyser selon une méthode, c'est ce que l'IA fait le&nbsp;mieux.</p>
+      </Bloc>
+
+      {/* essai, XVI §2, §4 et §5 (« le risque ne disparaît pas, il devient gérable » ; « Je ne dis pas que c'est
+          simple. Cela suppose des compétences, des infrastructures ») */}
+      <Bloc id="proprietaire" titre="Louer une IA ou la&nbsp;posséder" fond>
+        <p>Avec une IA fermée, vous envoyez vos demandes à une machine que vous ne voyez pas. Le fournisseur peut changer ses prix ou ses réponses, ou vous couper l'accès. Vous êtes&nbsp;locataire.</p>
+        <p>Une IA ouverte se télécharge. Elle tourne sur vos propres serveurs, et vous pouvez l'inspecter et la corriger. Vous devenez propriétaire de ce que vous&nbsp;installez.</p>
+        <p>Elle garde les biais de ceux qui l'ont entraînée. Mais vous pouvez les voir et les corriger, et le risque devient gérable. Je ne dis pas que c'est simple. Il faut des compétences et des&nbsp;serveurs.</p>
+        <Liens liens={[[lien(B, pages, 'donnees-ia/', 'donnees'), "Vos données et l'IA"]]} />
+      </Bloc>
+
+      {/* essai, IX §1 et §3 ; XX (« Je n'ai pas les réponses. Personne ne les a, et il faut se méfier de ceux qui
+          prétendent le contraire. ») */}
+      <Bloc id="apprendre" titre="Apprendre demande encore un&nbsp;effort">
+        <p>On comprend en se trompant. Si l'IA donne toutes les réponses, comment former son propre&nbsp;jugement&nbsp;?</p>
+        <p>Je n'ai pas la réponse. Personne ne l'a, et il faut se méfier de ceux qui prétendent le&nbsp;contraire.</p>
+      </Bloc>
+
+      {/* essai, XIX §3 et §4, XX ; l'essai complet : 6 663 mots, environ 30 minutes à 230 mots par minute */}
+      <Bloc id="choix" titre="À nous de&nbsp;choisir" fond>
+        <p>L'IA peut nous libérer de tâches ingrates et répétitives. Elle peut aussi nous rendre&nbsp;passifs.</p>
+        <p>Tout dépendra des choix que nous ferons, ou que nous laisserons&nbsp;faire.</p>
+        <p>L'essai va plus loin, jusqu'au pouvoir et à ce qui nous rend&nbsp;humains.</p>
+        <p><a href={page.essai} rel="noopener">Lire l'essai complet, 30&nbsp;minutes <span aria-hidden="true">↗</span></a></p>
+      </Bloc>
+
+      <Fin B={B} titre="Parlons de votre&nbsp;entreprise" />
+    </main>
+  );
+}
