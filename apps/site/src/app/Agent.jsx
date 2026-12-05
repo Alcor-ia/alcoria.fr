@@ -21,7 +21,7 @@ export const page = {
   chemin: 'agent-ia/',
   titre: 'Un agent au quotidien, branché sur vos logiciels',
   description: "Un agent d'IA trie et répond au support, gère commandes et fournisseurs, prospecte. Il travaille dans vos logiciels, vous validez.",
-  brouillon: true,
+  brouillon: false,
 };
 
 export function Agent({ B }) {

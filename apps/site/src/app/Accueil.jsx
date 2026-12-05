@@ -78,6 +78,7 @@ export function Accueil({ B, contact }) {
                 <li>Ce que l'IA pourrait changer dans votre activité ces prochaines années, jusqu'à votre modèle&nbsp;économique.</li>
                 <li>Une proposition de travaux pour la&nbsp;suite.</li>
               </ul>
+              <p className="lien-detail"><a href={`${B}audit/`}>Le détail de l'audit <span aria-hidden="true">→</span></a></p>
             </div>
           </div>
           <div className="audit-sym" aria-hidden="true">
@@ -126,7 +127,7 @@ export function Accueil({ B, contact }) {
               <li><h3>Un skill</h3><p>Votre façon de faire une tâche (un rapport, un devis, une présentation…), écrite pour que l'IA la refasse comme&nbsp;vous.</p></li>
               <li><h3>Un assistant sur vos documents</h3><p>Il peut vous rendre indépendant de Microsoft, et tourne sur votre serveur ou chez un hébergeur&nbsp;européen.</p></li>
               <li><h3>Des applications sur mesure</h3><p>On en fabrique une ou plusieurs, que des agents relient aux logiciels que vous&nbsp;gardez.</p></li>
-              <li><h3>Un agent au quotidien</h3><p>Branché sur vos logiciels actuels, sans rien redévelopper, il répond au support, suit les commandes, relance les fournisseurs ou&nbsp;prospecte.</p></li>
+              <li><h3><a href={`${B}agent-ia/`}>Un agent au quotidien</a></h3><p>Branché sur vos logiciels actuels, sans rien redévelopper, il répond au support, suit les commandes, relance les fournisseurs ou&nbsp;prospecte.</p></li>
             </ul>
           </div>
         </div>
@@ -208,10 +209,10 @@ export function Accueil({ B, contact }) {
         <div className="wrap">
           <h2 className="h2">Les prix</h2>
           <ul className="tarifs">
-            <li><div><h3>L'audit</h3><p>Il peut être déduit du prix si vous nous confiez ensuite vos outils sur&nbsp;mesure.</p></div><span className="montant">2&nbsp;400&nbsp;€</span></li>
+            <li><div><h3><a href={`${B}audit/`}>L'audit</a></h3><p>Il peut être déduit du prix si vous nous confiez ensuite vos outils sur&nbsp;mesure.</p></div><span className="montant">2&nbsp;400&nbsp;€</span></li>
             <li><div><h3><a href="#formation">La formation</a></h3><p>Une demi-journée pour découvrir l'IA, 500&nbsp;€. Une journée pour aller plus loin, 1&nbsp;000&nbsp;€. Par groupes de huit au&nbsp;plus.</p></div><span className="montant"><small>à partir de </small>500&nbsp;€</span></li>
             <li><div><h3><a href="#outils">Les outils sur mesure</a></h3><p>D'un skill pour une tâche jusqu'à la refonte de votre CRM ou de votre ERP autour de l'IA. On les chiffre avec&nbsp;vous.</p></div><span className="montant"><small>à partir de </small>1&nbsp;500&nbsp;€</span></li>
-            <li><div><h3>Un agent au quotidien</h3><p>Il est branché sur vos logiciels et automatise des tâches complexes, comme répondre au support ou suivre les commandes.</p></div><span className="montant"><small>à partir de </small>390&nbsp;€<small>/mois</small></span></li>
+            <li><div><h3><a href={`${B}agent-ia/`}>Un agent au quotidien</a></h3><p>Il est branché sur vos logiciels et automatise des tâches complexes, comme répondre au support ou suivre les commandes.</p></div><span className="montant"><small>à partir de </small>390&nbsp;€<small>/mois</small></span></li>
             <li><div><h3><a href="#suivi">Le suivi</a></h3><p>On suit les nouveautés de l'IA pour vous et on vous propose de faire évoluer ce qu'on a mis en place. Les petits ajustements sont&nbsp;compris.</p></div><span className="montant">300&nbsp;€<small>/mois</small></span></li>
           </ul>
           <p className="tarifs-note">Prix hors taxes. Un projet plus large est chiffré après l'audit.</p>
