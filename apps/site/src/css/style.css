@@ -42,6 +42,10 @@ p { text-wrap: pretty; }
 .scene { position: relative; overflow: hidden; background-size: cover; background-position: center; }
 .scene canvas, .scene .vid { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity .8s ease; }
 .scene .vid { object-fit: cover; transition: none; }   /* the video starts on the poster's pose: it replaces it at once (main.js) */
+/* the video sits half a pixel inside the poster on every side (0.25% smaller, invisible): the browser then keeps
+   the poster, preloaded with the page, as the largest image of the first screen, instead of the video that
+   main.js adds later (PageSpeed: "LCP request discovery", 5 December 2026) */
+.scene .vid { inset: .5px; width: calc(100% - 1px); height: calc(100% - 1px); }
 .scene canvas.on, .scene .vid.on { opacity: 1; }
 
 /* buttons */
@@ -60,6 +64,7 @@ p { text-wrap: pretty; }
 .nav-in { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 68px; }
 .lockup { display: inline-flex; align-items: center; gap: .42em; font: 500 1.35rem/1 var(--f-marque); letter-spacing: -.025em; text-decoration: none; --lg: var(--or); min-height: 44px; }
 .lockup svg { width: 1.18em; height: 1.18em; flex: none; }
+.nav.fige, .nav.fige * { transition: none !important; }
 .nav.clair { background: rgba(239,237,232,.9); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); color: var(--encre); }
 .nav.clair .lockup { --lg: var(--orfonce); }
 .nav.clair .btn.petit { border-color: var(--trait); color: var(--encre); }

@@ -25,6 +25,7 @@ import * as suiviIa from './src/app/Suivi.jsx';
 import * as donneesIa from './src/app/Donnees.jsx';
 import { TYPES, PageContenu, Hub, Taches } from './src/app/Contenu.jsx';
 import { ContactForm } from './src/app/ContactForm.jsx';
+import { minifier, elaguer, motsDe, versionner } from './tools/vitesse.js';
 
 const args = process.argv.slice(2);
 const WATCH = args.includes('--watch'), DRAFTS = args.includes('--drafts');
@@ -326,29 +327,32 @@ async function assets() {
 await assets();
 
 // Speed (Lighthouse and field Core Web Vitals, 5 December 2026): the stylesheet is written into each page (one
-// round trip less before the first paint, about 12 kB compressed), and the poster of the first scene, the
-// largest image of the first screen, is preloaded with a high priority. The CSS file stays in dist/ for the
-// preview and for anyone who links it.
+// round trip less before the first paint), minified and cut down to the rules that page can use
+// (tools/vitesse.js), and the poster of the first scene, the largest image of the first screen, is preloaded
+// with a high priority. The CSS file stays in dist/ for the preview and for anyone who links it.
 function enLigne(html, css) {
   html = html.replace(/<link rel="stylesheet" href="([^"]*)css\/style\.css">/, (_, B) => `<style>${css.replace(/url\(\.\.\//g, `url(${B}`)}</style>`);
   const poster = html.match(/class="scene"[^>]*style="background-image:url\(([^)]+)\)"/)?.[1];
   return poster ? html.replace('<link rel="preload"', `<link rel="preload" href="${poster}" as="image" fetchpriority="high">\n<link rel="preload"`) : html;
 }
 
-// Versioned URLs: /js and /css are cached 7 days under fixed names (public/_headers), so a phone kept the old
-// main.js after a release (Gabriel's iPhone, 5 December 2026: the PR 8 fix did not reach it). Each file now
-// gets ?v=<hash of its content>: main.js for scenes3d.js and contact.js, every page for main.js and style.css.
+// Versioned URLs: every font, image, video and script is linked with ?v=<hash of its content>
+// (tools/vitesse.js), so public/_headers can cache them for a year: a phone never keeps an old file after a
+// release (Gabriel's iPhone, 5 December 2026: the PR 8 fix did not reach it under a fixed name).
 async function versions() {
   const h = async f => new Bun.CryptoHasher('sha256').update(await readFile(f)).digest('hex').slice(0, 10);
   let main = await readFile('dist/js/main.js', 'utf8');
   for (const n of ['scenes3d', 'contact']) main = main.replaceAll(`./${n}.js`, `./${n}.js?v=${await h(`dist/js/${n}.js`)}`);
   await writeFile('dist/js/main.js', main);
-  const vJs = await h('dist/js/main.js'), vCss = await h('dist/css/style.css');
-  const css = (await readFile('dist/css/style.css', 'utf8')).replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s*\n\s*/g, '\n');
+  const css = await versionner(await minifier('dist/css/style.css'), 'dist');
+  await writeFile('dist/css/style.css', css);
+  const vCss = await h('dist/css/style.css');
+  const scripts = await Promise.all(['main', 'scenes3d', 'contact'].map(n => readFile(`dist/js/${n}.js`, 'utf8')));
   const pagesHtml = async dir => (await readdir(dir, { withFileTypes: true, recursive: true })).filter(e => e.isFile() && e.name.endsWith('.html')).map(e => path.join(e.parentPath ?? e.path, e.name));
   for (const f of await pagesHtml('dist')) {
     const t = await readFile(f, 'utf8');
-    await writeFile(f, enLigne(t, css).replace(/(href="[^"]*css\/style\.css)"/g, `$1?v=${vCss}"`).replace(/(src="[^"]*js\/main\.js)"/g, `$1?v=${vJs}"`));
+    const page = enLigne(t, elaguer(css, motsDe(t, ...scripts))).replace(/(href="[^"]*css\/style\.css)"/g, `$1?v=${vCss}"`);
+    await writeFile(f, await versionner(page, 'dist'));
   }
 }
 if (!WATCH) await versions();

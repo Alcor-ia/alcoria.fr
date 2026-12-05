@@ -6,7 +6,8 @@ import { envoyerParResend } from './mail.js';
 import { lireMessage, traiterContact, ENTETES as entetes } from './contact.js';
 
 const FENETRE = 10 * 60_000, MAX_ENVOIS = 5;   // per address: 5 messages every 10 minutes
-const TYPES_LONGS = /\.(woff2|webp|jpg|png|svg|mp4)$/;
+const TYPES_LONGS = /\.(woff2|webp|jpg|png|svg|mp4|avif)$/;
+const TEXTES = /\.(html|css|js|svg|txt|xml|json)$/;   // compressed when the browser accepts gzip
 
 export { lireMessage };
 
@@ -22,7 +23,8 @@ export function creerServeur({ dist, envoyer, faireConfianceAuProxy = false, por
     return false;
   };
 
-  async function fichier(pathname) {
+  // versioned: a link with ?v=<hash> (build.js) never changes, so it is kept a year, like on Cloudflare (_headers)
+  async function fichier(pathname, versionne = false, gzip = false) {
     let p = decodeURIComponent(pathname);
     if (p.endsWith('/')) p += 'index.html';
     const f = path.resolve(racine, '.' + p);
@@ -33,8 +35,11 @@ export function creerServeur({ dist, envoyer, faireConfianceAuProxy = false, por
       if (!path.extname(f) && await Bun.file(path.join(f, 'index.html')).exists()) return Response.redirect(pathname + '/', 301);
       return new Response('Page introuvable', { status: 404, headers: { ...entetes, 'content-type': 'text/plain; charset=utf-8' } });
     }
-    const cache = f.endsWith('.html') ? 'no-cache' : TYPES_LONGS.test(f) ? 'public, max-age=604800' : 'public, max-age=3600';
-    return new Response(file, { headers: { ...entetes, 'cache-control': cache } });
+    const cache = f.endsWith('.html') ? 'no-cache' : versionne ? 'public, max-age=31536000, immutable'
+      : TYPES_LONGS.test(f) ? 'public, max-age=604800' : 'public, max-age=3600';
+    const h = { ...entetes, 'cache-control': cache, 'content-type': file.type };
+    if (gzip && TEXTES.test(f)) return new Response(Bun.gzipSync(await file.bytes()), { headers: { ...h, 'content-encoding': 'gzip', vary: 'accept-encoding' } });
+    return new Response(file, { headers: h });
   }
 
   return Bun.serve({
@@ -47,7 +52,7 @@ export function creerServeur({ dist, envoyer, faireConfianceAuProxy = false, por
         return traiterContact(req, { envoyer, depasse: async () => trop(ip) });
       }
       if (req.method !== 'GET' && req.method !== 'HEAD') return new Response('', { status: 405 });
-      return fichier(url.pathname);
+      return fichier(url.pathname, url.searchParams.has('v'), /\bgzip\b/.test(req.headers.get('accept-encoding') || ''));
     },
   });
 }

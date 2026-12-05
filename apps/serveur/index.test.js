@@ -23,6 +23,15 @@ test('sert la page et le blog', async () => {
   expect((await fetch(U + '/blog/')).status).toBe(200);
 });
 
+test('garde un an les fichiers versionnés, compresse le texte', async () => {
+  const r = await fetch(U + '/?v=abc', { headers: { 'accept-encoding': 'gzip' } });
+  expect(r.headers.get('cache-control')).toBe('no-cache');
+  expect(await r.text()).toContain('accueil');
+  mkdirSync(path.join(dist, 'js')); writeFileSync(path.join(dist, 'js', 'main.js'), 'x()');
+  expect((await fetch(U + '/js/main.js?v=abc')).headers.get('cache-control')).toContain('immutable');
+  expect((await fetch(U + '/js/main.js')).headers.get('cache-control')).toBe('public, max-age=3600');
+});
+
 test('ne sort pas du dossier du site', async () => {
   expect((await fetch(U + '/..%2f..%2fetc%2fpasswd')).status).toBe(404);
   expect((await fetch(U + '/nope.html')).status).toBe(404);
