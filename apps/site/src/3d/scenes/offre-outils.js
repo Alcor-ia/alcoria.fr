@@ -5,7 +5,7 @@
 // plus en plus grands viennent se brancher autour, chacun relié au cœur par un rail fin : une application
 // (un petit écran), un fichier à fiches (le CRM), des rayonnages chargés de boîtes (l'ERP). Des fiches
 // circulent sur les rails : les outils se parlent par le cœur. Devant, une personne de plâtre debout à un
-// pupitre reçoit une fiche, la regarde, la tamponne d'or et la renvoie. La construction se défait dans
+// pupitre (la figurine commune de core/personne.js) reçoit une fiche, la regarde, la tamponne d'or et la renvoie. La construction se défait dans
 // l'ordre inverse, les modules se retirent, et tout recommence.
 // Source : Tom, 4 et 5 décembre 2026 (« ça peut être un skill mais aussi des applications ultra
 // complexes jusqu'à la refonte d'un CRM ou ERP » ; l'IA comme exécutant central, l'humain superviseur, qui
@@ -20,6 +20,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { seg, smooth, smoother, outBack, TAU } from '../core/ease.js';
 import { look, cyclorama } from '../core/decor.js';
 import { flocage } from '../core/flocage.js';
+import { personne } from '../core/personne.js';
 import { finish, blockGeometry, softShadows, DEG } from './_marque-conseil-kit.js';
 
 export const meta = {
@@ -37,7 +38,7 @@ const DL = 0.3, DW = 0.22, DT = 0.022, LANE = 0.075;  // fiche : longueur (sens 
 const YR = Y0 + TRACK + DT / 2;
 const CW = 0.9, CH = 0.8, CD = 0.9;                   // le cœur
 const R0 = 2.72, PZ = -0.3;                          // plateau rond
-const LECT = [1.62, 0.55], LH = 0.6;                  // le pupitre : position, hauteur du plateau
+const LECT = [1.62, 0.55], LH = 0.74;                 // le pupitre : position, hauteur du plateau
 const or = (o = {}) => finish.or({ color: '#d9b25a', roughness: 0.3, metalness: 0.85, envMapIntensity: 1.3, emissive: '#e9c46a', emissiveIntensity: 0.22, ...o });
 
 const v3 = (x, y, z) => new THREE.Vector3(x, y, z);
@@ -202,31 +203,24 @@ export function setup(ctx) {
   const lect = new THREE.Group(); lect.position.set(LECT[0], Y0, LECT[1]); lect.rotation.y = thL; scene.add(lect);
   add(merge([at(blockGeometry(0.36, 0.03, 0.3, { r: 0.012, seg: 2 }), 0, 0.015, 0), at(blockGeometry(0.12, LH - 0.06, 0.12, { r: 0.03 }), 0, (LH - 0.06) / 2 + 0.03, 0)]), finish.platre('#cfc9be'), { parent: lect });
   add(at(blockGeometry(0.5, 0.04, 0.34, { r: 0.012, seg: 2 }), 0, LH - 0.02, 0), finish.platre('#d8d2c7'), { parent: lect });
-  const peau = finish.platre('#e8e3da', { roughness: 0.7, sheen: 0.3, sheenRoughness: 0.8 });
-  const habit = finish.platre('#bfb7aa', { roughness: 0.8 });
-  const PZL = 0.4, SH = 0.94;                          // la personne : recul derrière le pupitre, hauteur des épaules
-  add(at(new THREE.CapsuleGeometry(0.17, 0.68, 8, 24), 0, 0.51, PZL), habit, { parent: lect });
-  const tete = new THREE.Group(); tete.position.set(0, 1.06, PZL); lect.add(tete);
-  add(at(new THREE.SphereGeometry(0.13, 40, 28), 0, 0.12, 0), peau, { parent: tete });
-  const ARM = 0.38;
-  const bras = [-1, 1].map(sx => {
-    const y = new THREE.Group(); y.position.set(sx * 0.2, SH, PZL - 0.02); y.rotation.y = sx * 0.37; lect.add(y);   // les bras rentrent vers le milieu du pupitre
-    const b = new THREE.Group(); y.add(b);
-    add(at(new THREE.CapsuleGeometry(0.045, ARM - 0.09, 6, 16), 0, -ARM / 2 + 0.02, 0), habit, { parent: b });
-    add(at(new THREE.SphereGeometry(0.052, 20, 14), 0, -ARM, 0), peau, { parent: b });
-    return b;
-  });
-  // le tampon, tenu droit dans la main droite : un manche de plâtre, une semelle d'or
-  const tampon = new THREE.Group(); tampon.position.set(0, -ARM, 0); bras[1].add(tampon);
-  add(at(new THREE.CylinderGeometry(0.022, 0.03, 0.1, 20), 0, -0.06, 0), finish.platre('#8f897f'), { parent: tampon });
-  add(at(new THREE.CylinderGeometry(0.048, 0.048, 0.024, 32), 0, -0.122, 0), or(), { parent: tampon });
-  const A_UP = 1.62, A_PRESS = 1.12;                  // angle du bras droit : levé, posé (le tampon reste droit)
+  // la personne, debout derrière le pupitre ; le tampon (manche de plâtre, semelle d'or) reste droit dans
+  // sa main droite : on le place à la main, puis on pose la main sur son manche
+  const PZL = 0.36, TAILLE = 1.28;
+  const pers = personne({ taille: TAILLE, materiau: finish.platre('#e6e1d8', { roughness: 0.76, sheen: 0.3, sheenRoughness: 0.8 }) });
+  pers.groupe.position.set(0, 0, PZL); lect.add(pers.groupe);
+  const tampon = new THREE.Group(); lect.add(tampon);
+  const T_H = 0.13;                                    // du haut du manche à la semelle
+  add(at(new THREE.CylinderGeometry(0.02, 0.028, 0.1, 20), 0, -0.05, 0), finish.platre('#8f897f'), { parent: tampon });
+  add(at(new THREE.CylinderGeometry(0.046, 0.046, 0.024, 32), 0, -0.118, 0), or(), { parent: tampon });
+  const PAD = v3(0.07, 0, 0.02);                       // où tombe le tampon sur la fiche (repère du pupitre)
+  const HAND = v3(), HAND2 = v3();
+  const COUDE = v3(1, 0.05, 0.4);                      // le coude droit sort sur le côté : la main descend sur le tampon
 
   // le chemin vers le pupitre : sur le rail jusqu'au pied, puis une courbe qui monte sur le plateau du pupitre
   const rL = exitR(dL), distL = Math.hypot(LECT[0], LECT[1]);
   const E = v3(0, YR, 0).addScaledVector(dL, distL - 0.5);
   const TOPY = Y0 + LH + DT / 2;
-  const REST = v3(LECT[0], TOPY, LECT[1]).addScaledVector(dL, -0.03);
+  const REST = v3(LECT[0], TOPY, LECT[1]).addScaledVector(dL, 0.02);
   const TOLECT = path([new THREE.LineCurve3(v3(0, YR, 0).addScaledVector(dL, rL + 0.02), E),
     new THREE.CubicBezierCurve3(E, E.clone().addScaledVector(dL, 0.2), REST.clone().addScaledVector(dL, -0.32).setY(TOPY + 0.1), REST.clone().addScaledVector(dL, -0.1)),
     new THREE.LineCurve3(REST.clone().addScaledVector(dL, -0.1), REST)]);
@@ -328,11 +322,16 @@ export function setup(ctx) {
       for (let i = slot; i < NI; i++) ALL.forEach(im => im.setMatrixAt(i, Z0));
       ALL.forEach(im => { im.instanceMatrix.needsUpdate = true; });
 
-      // la personne : elle baisse la tête vers la fiche et tamponne ; le tampon reste droit
-      tete.rotation.x = -0.34 * nod;
-      const ar = A_UP + (A_PRESS - A_UP) * stamp;
-      bras[1].rotation.x = ar; tampon.rotation.x = -ar;
-      bras[0].rotation.x = 0.85;
+      // la personne : elle regarde la fiche, se penche un peu, tamponne ; le tampon reste droit
+      pers.repos();
+      pers.buste.rotation.x = -0.05 - 0.07 * nod + 0.01 * Math.sin(w * 2);
+      pers.tete.rotation.x = -0.3 - 0.22 * nod;
+      const lift = 0.1 * (1 - stamp);
+      tampon.position.set(PAD.x + 0.01 * (1 - stamp), LH + DT + T_H + lift, PAD.z + 0.05 * (1 - stamp));
+      lect.localToWorld(HAND.copy(tampon.position).add(HAND2.set(0, 0.012, 0)));
+      pers.atteindre('D', HAND, { paume: 1, coude: COUDE });
+      lect.localToWorld(HAND.set(-0.19, LH + 0.016, 0.11));
+      pers.atteindre('G', HAND, { paume: 1 });
       orFloc.emissiveIntensity = 0.22 + 0.5 * Math.min(1, pulse);
     },
   };

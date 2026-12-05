@@ -5,8 +5,8 @@
 // Les tâches de Tom (5 décembre 2026) : support, commandes, fournisseurs, prospection, marketing.
 //
 // Une fiche part d'un logiciel (une demande : deux lignes), entre dans l'agent, ressort préparée (cinq
-// lignes) et monte sur le bureau d'une personne assise face à l'agent. La personne baisse la tête, tamponne :
-// une marque d'or apparaît. La fiche validée repasse par l'agent, qui l'exécute, puis retourne dans son
+// lignes) et monte sur le bureau d'une personne assise face à l'agent (la figurine commune de
+// core/personne.js). La personne baisse la tête, tamponne : une marque d'or apparaît. La fiche validée repasse par l'agent, qui l'exécute, puis retourne dans son
 // logiciel. L'IA exécute, l'humain valide (commentaires de Tom, 5 décembre 2026, n° 9 et 20).
 // L'agent porte le symbole Alcoria floqué sur le dessus, en or : l'IA, c'est celle d'Alcoria (Tom, 5 décembre 2026).
 //
@@ -18,6 +18,7 @@ import { seg, smooth, smoother, TAU } from '../core/ease.js';
 import { look, cyclorama } from '../core/decor.js';
 import { finish, blockGeometry, softShadows, DEG } from './_marque-conseil-kit.js';
 import { flocage } from '../core/flocage.js';
+import { personne } from '../core/personne.js';
 
 const P = 1.6, N = 5;
 export const meta = {
@@ -37,7 +38,7 @@ const LANE = 0.13, RW = 0.6;                          // décalage de voie (on r
 const AR = 0.5, AH = 0.62, PR = 0.5, PH = 0.16;       // agent : rayon, hauteur ; socle d'un logiciel
 const CX = 0, CZ = 0.25, R0 = 4.45;                   // plateau rond (l'entreprise)
 const STATIONS = [[-3.3, 0.55], [-2.55, -1.6], [-0.55, -2.75], [1.65, -2.45], [3.35, -0.85]];
-const DESK = [1.75, 2.2], DESK_H = 0.42;
+const DESK = [1.75, 2.2], DESK_H = 0.53;              // le bureau : position, hauteur (les genoux passent dessous)
 const or = (o = {}) => new THREE.MeshPhysicalMaterial({ color: '#d9b25a', roughness: 0.3, metalness: 0.85, envMapIntensity: 1.3, ...o });
 
 const v3 = (x, y, z) => new THREE.Vector3(x, y, z);
@@ -187,7 +188,7 @@ export function setup(ctx) {
   const th = Math.atan2(dF.x, dF.z);
   const E = v3(DESK[0], YR, DESK[1]).addScaledVector(dF, -0.62);         // fin du rail, au pied du bureau
   const DT_Y = Y0 + DESK_H + 0.03 + DT / 2;                               // la fiche posée sur le plateau du bureau
-  const REST = v3(DESK[0], DT_Y, DESK[1]).addScaledVector(dF, -0.04);
+  const REST = v3(DESK[0], DT_Y, DESK[1]).addScaledVector(dF, 0.07);
   const FRONT = path([line(v3(0, YR, 0).addScaledVector(dF, 0.18), E),
     cubic(E, E.clone().addScaledVector(dF, 0.18), REST.clone().addScaledVector(dF, -0.4).setY(DT_Y + 0.12), REST.clone().addScaledVector(dF, -0.12)),
     line(REST.clone().addScaledVector(dF, -0.12), REST)]);
@@ -209,21 +210,23 @@ export function setup(ctx) {
 
   // --- le bureau et la personne qui valide, tournés vers l'agent (repère local : +z s'éloigne de l'agent)
   const desk = new THREE.Group(); desk.position.set(DESK[0], Y0, DESK[1]); desk.rotation.y = th; scene.add(desk);
-  add(at(blockGeometry(0.86, DESK_H, 0.52, { r: 0.03, joints: [0.86], gap: 0.012, inset: 0.02 }), 0, DESK_H / 2, 0), finish.platre('#d8d2c7'), { parent: desk });
-  add(at(blockGeometry(0.36, 0.03, 0.3, { r: 0.008, seg: 2 }), 0, DESK_H + 0.015, -0.04), finish.platre('#cbc4b8'), { parent: desk });
-  add(at(blockGeometry(0.3, 0.38, 0.3, { r: 0.04 }), 0, 0.19, 0.5), finish.platre('#cfc9be'), { parent: desk });
-  const peau = finish.platre('#e8e3da', { roughness: 0.7, sheen: 0.3, sheenRoughness: 0.8 });
-  const habit = finish.platre('#bfb7aa', { roughness: 0.8 });
-  add(at(new THREE.CapsuleGeometry(0.17, 0.3, 8, 24), 0, 0.38 + 0.32, 0.47), habit, { parent: desk });
-  const tete = new THREE.Group(); tete.position.set(0, 1.0, 0.46); desk.add(tete);
-  add(at(new THREE.SphereGeometry(0.13, 40, 28), 0, 0.15, 0), peau, { parent: tete });
-  const bras = [-1, 1].map(sx => {
-    const b = new THREE.Group(); b.position.set(sx * 0.19, 0.9, 0.42); desk.add(b);
-    add(at(new THREE.CapsuleGeometry(0.045, 0.36, 6, 16), 0, -0.22, 0), habit, { parent: b });
-    add(at(new THREE.SphereGeometry(0.055, 20, 14), 0, -0.44, 0), peau, { parent: b });
-    return b;
-  });
-  const ARM_REST = 0.95, ARM_STAMP = 0.62;
+  // un plateau sur deux flancs et un voile de fond, un sous-main ; la personne assise sur un tabouret
+  add(merge([at(blockGeometry(0.86, 0.05, 0.52, { r: 0.02 }), 0, DESK_H - 0.025, 0),
+    ...[-1, 1].map(sx => at(blockGeometry(0.05, DESK_H - 0.05, 0.48, { r: 0.015 }), sx * 0.395, (DESK_H - 0.05) / 2, 0)),
+    at(blockGeometry(0.74, 0.22, 0.03, { r: 0.01 }), 0, DESK_H - 0.16, -0.21)]), finish.platre('#d8d2c7'), { parent: desk });
+  add(at(blockGeometry(0.36, 0.03, 0.3, { r: 0.008, seg: 2 }), 0, DESK_H + 0.015, 0.06), finish.platre('#cbc4b8'), { parent: desk });
+  const PZD = 0.38;                                   // la personne : recul (ses genoux sous le plateau)
+  const pers = personne({ assise: true, taille: 1.36, materiau: finish.platre('#e6e1d8', { roughness: 0.76, sheen: 0.3, sheenRoughness: 0.8 }) });
+  pers.groupe.position.set(0, 0, PZD); desk.add(pers.groupe);
+  add(at(blockGeometry(0.3, pers.siege.hauteur, 0.3, { r: 0.04 }), 0, pers.siege.hauteur / 2, PZD + pers.siege.z), finish.platre('#cfc9be'), { parent: desk });
+  // le tampon : un manche de plâtre, une semelle d'or ; il reste droit, la main droite posée sur son manche
+  const tampon = new THREE.Group(); desk.add(tampon);
+  const T_H = 0.13;
+  add(at(new THREE.CylinderGeometry(0.02, 0.028, 0.1, 20), 0, -0.05, 0), finish.platre('#8f897f'), { parent: tampon });
+  add(at(new THREE.CylinderGeometry(0.046, 0.046, 0.024, 32), 0, -0.118, 0), or(), { parent: tampon });
+  // la marque d'or sur la fiche posée (repère du bureau : +z vers la personne, la fiche arrive dans ce sens)
+  const PAD = v3(0.055, DESK_H + 0.03 + DT, 0.07 - 0.095);
+  const COUDE = v3(1, -0.35, 0.4), HAND = v3();
 
   // --- les fiches : 4 InstancedMesh (feuille, deux lignes de demande, cinq lignes préparées, marque d'or)
   const NI = 8;
@@ -282,9 +285,16 @@ export function setup(ctx) {
         mark.setMatrixAt(i, validated ? M : Z0);
       }
       glow.emissiveIntensity = 0.15 + 0.85 * Math.min(1, pulse);
-      tete.rotation.x = -0.32 * nod;
-      bras[1].rotation.x = ARM_REST + (ARM_STAMP - ARM_REST) * stamp;
-      bras[0].rotation.x = ARM_REST - 0.12;
+      // la personne : elle regarde la fiche, se penche un peu, tamponne ; le tampon reste droit
+      pers.repos();
+      pers.buste.rotation.x = -0.14 - 0.08 * nod + 0.01 * Math.sin(2 * w);
+      pers.tete.rotation.x = -0.28 - 0.25 * nod;
+      const lift = 0.1 * (1 - stamp);
+      tampon.position.set(PAD.x + 0.03 * (1 - stamp), PAD.y + T_H + lift, PAD.z + 0.06 * (1 - stamp));
+      desk.localToWorld(HAND.copy(tampon.position).setY(tampon.position.y + 0.012));
+      pers.atteindre('D', HAND, { paume: 1, coude: COUDE });
+      desk.localToWorld(HAND.set(-0.2, DESK_H + 0.016, 0.16));
+      pers.atteindre('G', HAND, { paume: 1 });
       objs.forEach((g, m) => { g.scale.set(1 + 0.03 * sq[m], 1 + 0.08 * sq[m], 1 + 0.03 * sq[m]); });
       for (const im of [cards, ask, done, mark]) im.instanceMatrix.needsUpdate = true;
     },
