@@ -105,7 +105,7 @@ export function Accueil({ B, contact }) {
         {/* one symbol per person trained (js/essaim.js); the figures are the ones allowed by .claude/rules/copy.md */}
         <div className="wrap chiffres">
           <div className="chiffres-txt">
-            <p className="chiffre"><strong>Plus de 150</strong><span>personnes formées à l'IA par Tom et Gabriel, des développeurs aux&nbsp;RH</span></p>
+            <p className="chiffre"><strong>Plus de 150</strong><span>personnes formées à l'IA par Tom et Gabriel, dans des métiers très différents, du développement aux RH en passant par le&nbsp;marketing</span></p>
             <p className="chiffre"><strong>4,81/5</strong><span>note moyenne au questionnaire de fin de&nbsp;formation</span></p>
           </div>
           <div className="essaim" aria-hidden="true" data-essaim="150" />
