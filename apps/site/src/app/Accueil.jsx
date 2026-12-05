@@ -37,7 +37,7 @@ export function Accueil({ B, contact }) {
               <h2 className="fort">Vous utilisez déjà ChatGPT&nbsp;?</h2>
               <p>Vous lui posez une question, il répond, et vous recopiez la réponse ailleurs. Une IA peut aussi faire le travail elle-même, puis vous demander de&nbsp;valider.</p>
               <p>Vous vous demandez peut-être si elle va vous remplacer. Vos tâches vont changer, c'est&nbsp;vrai.</p>
-              <p>Pour nous, le travail humain sera de donner une direction à l'IA et de juger ce qu'elle produit. Et c'est vous qui en&nbsp;répondrez.</p>
+              <p>Pour nous, votre travail sera de guider l'IA et de répondre de ce qu'elle&nbsp;produit.</p>
               <p>Si votre entreprise ou celle d'un ami s'y intéresse, envoyez-leur cette&nbsp;page.</p>
             </div>
           </div>
@@ -53,7 +53,7 @@ export function Accueil({ B, contact }) {
             <p>Vous pouvez tout nous confier, ou une seule&nbsp;étape.</p>
           </div>
           <ol className="liste offre-liste">
-            <li><a href="#audit"><h3>L'audit</h3><p>On regarde comment vos équipes travaillent vraiment, et où l'IA a sa&nbsp;place.</p></a></li>
+            <li><a href="#audit"><h3>L'audit</h3><p>On regarde vos équipes travailler, et on repère où l'IA peut les&nbsp;aider.</p></a></li>
             <li><a href="#formation"><h3>La formation</h3><p>De la première découverte à la pratique sur les outils que vous aurez&nbsp;choisis.</p></a></li>
             <li><a href="#outils"><h3>Les outils sur mesure</h3><p>Un outil pour une tâche précise, ou tous vos logiciels internes repensés avec&nbsp;l'IA.</p></a></li>
             <li><a href="#donnees"><h3>Vos données</h3><p>Ce qui est confidentiel reste chez vous. Le reste part anonymisé, ou chez un hébergeur&nbsp;européen.</p></a></li>
@@ -67,8 +67,8 @@ export function Accueil({ B, contact }) {
         <div className="audit-grid">
           <div className="audit-txt">
             <h2 className="h2">D'abord, on passe du temps avec vos&nbsp;équipes</h2>
-            <p className="grand">Dans vos locaux, on regarde chacun travailler pendant des heures. Au moins une personne par&nbsp;service.</p>
-            <p>Chacun nous raconte sa journée. Ce qu'il reçoit, ce qu'il transmet, à qui, et combien de temps ça&nbsp;prend.</p>
+            <p className="grand">Dans vos locaux, on regarde travailler au moins une personne par service, pendant des&nbsp;heures.</p>
+            <p>Chacun nous raconte sa journée&nbsp;: ce qu'il reçoit, ce qu'il transmet à qui, et le temps que ça&nbsp;prend.</p>
             <p>On vous demande ce que vous pensez de l'IA. Puis on regarde si ce qui compte pour la direction compte aussi pour les&nbsp;équipes.</p>
             <div className="cr">
               <h3>Ce que vous recevez ensuite</h3>
@@ -121,13 +121,13 @@ export function Accueil({ B, contact }) {
               <p className="grand">Tom et Gabriel ont déjà mis en production des applications d'IA complexes. Ils peuvent repenser tous vos logiciels internes, avec l'IA entre chaque&nbsp;étape.</p>
               <p>On passe une journée avec chaque équipe. On lui fabrique des outils faits pour sa façon de travailler, qui pourront&nbsp;évoluer.</p>
               <p>Ces outils se parlent entre eux. Ce qu'une équipe transmet à l'autre n'a plus besoin d'être recopié d'un logiciel à&nbsp;l'autre.</p>
-              <p>Vous testez chaque outil presque le jour même, et on l'ajuste avec vous. Avant qu'un document parte, une personne de chez vous le relit. C'est elle qui en&nbsp;répond.</p>
+              <p>Vous testez chaque outil presque le jour même, et on l'ajuste avec vous. Quelqu'un de chez vous relit chaque document préparé par l'IA avant qu'il&nbsp;parte.</p>
             </div>
             <ul className="outils-liste">
-              <li><h3>Une skill</h3><p>Votre façon de faire un rapport ou un devis, écrite pour que l'IA la refasse comme&nbsp;vous.</p></li>
-              <li><h3>Un assistant sur vos documents</h3><p>Il connaît tous vos dossiers. Il tourne sur votre serveur, ou chez nous si vous&nbsp;préférez.</p></li>
+              <li><h3>Une skill</h3><p>Votre façon de faire une tâche (un rapport, un devis, une présentation…), écrite pour que l'IA la refasse comme&nbsp;vous.</p></li>
+              <li><h3>Un assistant sur vos documents</h3><p>Il est branché sur tous vos documents et peut vous rendre indépendant de Microsoft. Il tourne sur votre serveur ou chez un hébergeur&nbsp;européen.</p></li>
               <li><h3>Des applications sur mesure</h3><p>Pour une équipe ou pour toute l'entreprise, avec l'IA dedans dès le&nbsp;départ.</p></li>
-              <li><h3>Un suivi chaque mois</h3><p>Ce qui change dans l'IA, ce que ça touche chez vous, et ce qu'on peut ajouter à vos&nbsp;outils.</p></li>
+              <li><h3>Un suivi chaque mois</h3><p>On vous dit ce qui a changé dans l'IA et ce qu'on peut ajouter à vos&nbsp;outils.</p></li>
             </ul>
           </div>
         </div>
@@ -153,12 +153,12 @@ export function Accueil({ B, contact }) {
       {/* 8. why: where Tom and Gabriel differ and agree (Base Alcoria, « Ce qu'ils pensent »), and the support offered */}
       <section className="nous" id="pourquoi">
         <div className="wrap">
-          <h2 className="h2">L'IA change le travail. On vous aide à choisir&nbsp;comment</h2>
+          <h2 className="h2">Ce que l'IA va changer pour vos&nbsp;salariés</h2>
           <div className="nous-txt">
             <p className="fort">Gabriel y voit un choix de société, qu'il faut éclairer. Tom pense qu'elle arrive de toute façon, et&nbsp;vite.</p>
             <div className="nous-suite">
-              <p>Tous deux pensent qu'elle va reprendre une grande partie du travail salarié. Mal mise en place, elle remplace des gens et laisse des outils fragiles. Bien accompagnée, elle aide une équipe à faire beaucoup&nbsp;plus.</p>
-              <p>Le temps gagné, c'est vous qui décidez quoi en faire, par exemple soigner le travail ou chercher de nouveaux&nbsp;marchés.</p>
+              <p>Tous deux pensent qu'elle va reprendre une grande partie du travail salarié. Mise en place sans accompagnement, elle remplace des gens et laisse des outils&nbsp;fragiles.</p>
+              <p>Avec une équipe formée, vous décidez quoi faire du temps gagné, par exemple soigner le travail ou chercher de nouveaux&nbsp;marchés.</p>
               <p>On en parle avec vous dès l'audit. Puis on vous aide à conduire ce changement avec votre&nbsp;équipe.</p>
             </div>
           </div>
