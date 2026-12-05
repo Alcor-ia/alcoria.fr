@@ -4,7 +4,7 @@
 //   bun run build --drafts     also builds articles marked `brouillon: true`
 // Bun only (no npm, no esbuild): Bun.build bundles the JS, Bun.YAML reads the article front matter.
 // Pages are React components (src/app), rendered to plain HTML here; only the contact form is made
-// interactive in the browser (js/contact.js). src/app/Accueil.jsx -> /index.html ; src/app/Agent.jsx -> /agent-ia/index.html (draft) ; content/blog/*.md -> /blog/<slug>/index.html,
+// interactive in the browser (js/contact.js). src/app/Accueil.jsx -> /index.html ; src/app/{Formation,Outils,Agent,Suivi,Donnees}.jsx -> one offer page each ; content/blog/*.md -> /blog/<slug>/index.html,
 // /blog/index.html, /blog/rss.xml. SEO files: sitemap.xml, robots.txt, llms.txt, JSON-LD on every page.
 // All internal links are relative (B = path back to the root), so dist/ also works from a sub-folder.
 // CSS: style.css (the house design system) + ui.css (Tailwind, for the shadcn components) -> one file.
@@ -18,7 +18,11 @@ import { Nav } from './src/app/Nav.jsx';
 import { Pied } from './src/app/Pied.jsx';
 import { Accueil } from './src/app/Accueil.jsx';
 import { Audit } from './src/app/Audit.jsx';
-import { Agent, page as pageAgent } from './src/app/Agent.jsx';
+import * as agentIa from './src/app/Agent.jsx';
+import * as formationIa from './src/app/Formation.jsx';
+import * as outilsSurMesure from './src/app/Outils.jsx';
+import * as suiviIa from './src/app/Suivi.jsx';
+import * as donneesIa from './src/app/Donnees.jsx';
 import { TYPES, PageContenu, Hub, Taches } from './src/app/Contenu.jsx';
 import { ContactForm } from './src/app/ContactForm.jsx';
 
@@ -139,7 +143,9 @@ const descriptionsHub = {
 
 const urlDe = c => `${TYPES[c.type].url}/${c.slug}/`;
 // offer pages written as React components (src/app), outside content/: same draft rule as the Markdown pages
-const offres = [pageAgent].filter(o => !o.brouillon || DRAFTS);
+// each module exports `page` (chemin, titre, fil, description, brouillon, prix for JSON-LD) and `Page`
+const MODULES = [formationIa, outilsSurMesure, agentIa, suiviIa, donneesIa];
+const offres = MODULES.map(m => ({ ...m.page, Page: m.Page })).filter(o => !o.brouillon || DRAFTS);
 const publies = l => l.filter(c => !c.brouillon);
 
 const rss = articles => `<?xml version="1.0" encoding="UTF-8"?>
@@ -229,27 +235,29 @@ async function pages() {
   const tout = Object.fromEntries(await Promise.all(Object.keys(TYPES).map(async t => [t, await lire(t)])));
   const hubs = Object.fromEntries(Object.entries(tout).map(([t, l]) => [t, l.length]));
   const existe = () => true;   // everything read is built (drafts too, with --drafts)
+  // offer pages present in this build (chemin -> true): pages link to them, or to the landing anchor when absent
+  const pagesBuilt = { 'audit/': true, ...Object.fromEntries(offres.map(o => [o.chemin, true])) };
   const ldBase = [organisation(), ...Object.keys(cfg.auteurs).map(personne), { '@type': 'WebSite', '@id': `${URL0}/#site`, url: `${URL0}/`, name: cfg.nom, inLanguage: cfg.langue, publisher: { '@id': ORG_ID } }];
-  await writeFile('dist/index.html', page({ chemin: '', titre: cfg.titre, description: cfg.description, corps: B => <Accueil B={B} contact={`${B}api/contact`} />, ld: ldBase, hubs }));
+  await writeFile('dist/index.html', page({ chemin: '', titre: cfg.titre, description: cfg.description, corps: B => <Accueil B={B} contact={`${B}api/contact`} pages={pagesBuilt} />, ld: ldBase, hubs }));
   // /audit/: the audit page (src/app/Audit.jsx), with the audit as a Service and its price from the grid
   const audit = cfg.prestations.find(p => p.nom === "Audit d'entreprise");
   await mkdir('dist/audit', { recursive: true });
   await writeFile('dist/audit/index.html', page({ chemin: 'audit/', titre: `Comment se passe l'audit IA · ${cfg.nom}`, hubs,
     description: "Ce que Tom et Gabriel font pendant l'audit, dans vos locaux et avec vos équipes, le document qu'ils vous remettent, puis la suite.",
-    corps: B => <Audit B={B} />,
+    corps: B => <Audit B={B} pages={pagesBuilt} />,
     ld: [...ldBase, { '@type': 'Service', '@id': `${URL0}/audit/#service`, name: audit.nom, url: `${URL0}/audit/`, provider: { '@id': ORG_ID }, areaServed: cfg.zones.map(z => ({ '@type': 'AdministrativeArea', name: z })),
       offers: { '@type': 'Offer', price: audit.prixMin, priceCurrency: 'EUR', priceSpecification: { '@type': 'PriceSpecification', price: audit.prixMin, priceCurrency: 'EUR', valueAddedTaxIncluded: false }, description: audit.prix } },
       { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Accueil', item: `${URL0}/` }, { '@type': 'ListItem', position: 2, name: "L'audit", item: `${URL0}/audit/` }] }] }));
-  if (offres.includes(pageAgent)) {
-    const url = `${URL0}/${pageAgent.chemin}`;
-    await mkdir(`dist/${pageAgent.chemin}`, { recursive: true });
-    await writeFile(`dist/${pageAgent.chemin}index.html`, page({ chemin: pageAgent.chemin, titre: `${pageAgent.titre} · ${cfg.nom}`, description: pageAgent.description, hubs,
-      extraHead: pageAgent.brouillon ? '<meta name="robots" content="noindex">\n' : '',
-      corps: B => <Agent B={B} />,
+  for (const o of offres) {
+    const url = `${URL0}/${o.chemin}`;
+    const prix = o.prix ? { offers: { '@type': 'Offer', priceSpecification: { '@type': o.prix.mois ? 'UnitPriceSpecification' : 'PriceSpecification', minPrice: o.prix.min, priceCurrency: 'EUR', valueAddedTaxIncluded: false, ...(o.prix.mois ? { unitText: 'mois' } : {}) } } } : {};
+    await mkdir(`dist/${o.chemin}`, { recursive: true });
+    await writeFile(`dist/${o.chemin}index.html`, page({ chemin: o.chemin, titre: `${o.titre} · ${cfg.nom}`, description: o.description, hubs,
+      extraHead: o.brouillon ? '<meta name="robots" content="noindex">\n' : '',
+      corps: B => <o.Page B={B} pages={pagesBuilt} />,
       ld: [...ldBase,
-        { '@type': 'Service', '@id': `${url}#service`, name: 'Un agent au quotidien', description: pageAgent.description, url, provider: { '@id': ORG_ID }, areaServed: cfg.zones.map(z => ({ '@type': 'AdministrativeArea', name: z })),
-          offers: { '@type': 'Offer', priceSpecification: { '@type': 'UnitPriceSpecification', minPrice: 390, priceCurrency: 'EUR', valueAddedTaxIncluded: false, unitText: 'mois' } } },
-        { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Accueil', item: `${URL0}/` }, { '@type': 'ListItem', position: 2, name: pageAgent.titre, item: url }] }] }));
+        { '@type': 'Service', '@id': `${url}#service`, name: o.fil, description: o.description, url, provider: { '@id': ORG_ID }, areaServed: cfg.zones.map(z => ({ '@type': 'AdministrativeArea', name: z })), ...prix },
+        { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Accueil', item: `${URL0}/` }, { '@type': 'ListItem', position: 2, name: o.fil, item: url }] }] }));
   }
   const fil = (type, c) => ({ '@type': 'BreadcrumbList', itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Accueil', item: `${URL0}/` },

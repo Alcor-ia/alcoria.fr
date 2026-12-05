@@ -1,5 +1,5 @@
 import { Button } from './ui/button.jsx';
-import { Scene } from './Scene.jsx';
+import { Tete } from './Offre.jsx';
 
 // « Un agent au quotidien », page /agent-ia/ (demandée par Tom le 5 décembre 2026).
 // Faits : le message de Tom du 5 décembre 2026 (« automatiser des tâches complexes : trier et répondre au
@@ -20,6 +20,8 @@ import { Scene } from './Scene.jsx';
 export const page = {
   chemin: 'agent-ia/',
   titre: 'Un agent au quotidien, branché sur vos logiciels',
+  fil: 'Un agent au quotidien',
+  prix: { min: 390, mois: true },
   description: "Un agent d'IA trie et répond au support, gère commandes et fournisseurs, prospecte. Il travaille dans vos logiciels, vous validez.",
   brouillon: false,
 };
@@ -27,18 +29,9 @@ export const page = {
 export function Agent({ B }) {
   return (
     <main id="top" className="agent-p">
-      <section className="agent-p-tete">
-        <div className="wrap">
-          <h1>Un agent au&nbsp;quotidien</h1>
-          <p className="grand agent-p-sous">Un agent d'IA fait des tâches complexes dans les logiciels que vous utilisez&nbsp;déjà.</p>
-          <p><Button asChild><a href={`${B}#contact`}>Écrire à Tom et Gabriel <span className="fl" aria-hidden="true">→</span></a></Button></p>
-        </div>
-        <div className="wrap">
-          <div className="agent-p-scene" aria-hidden="true">
-            <Scene B={B} nom="agent-logiciels" poster="agent-logiciels.webp" dpr="1.5" />
-          </div>
-        </div>
-      </section>
+      <Tete B={B} fil="Un agent au quotidien" titre={<>Un agent au&nbsp;quotidien</>}
+        intro={<>Un agent d'IA fait des tâches complexes dans les logiciels que vous utilisez&nbsp;déjà.</>}
+        scene={{ nom: 'agent-logiciels', poster: 'agent-logiciels.webp' }} />
 
       <section className="agent-p-bloc">
         <div className="wrap agent-p-grille">
@@ -108,3 +101,5 @@ export function Agent({ B }) {
     </main>
   );
 }
+
+export const Page = Agent;
