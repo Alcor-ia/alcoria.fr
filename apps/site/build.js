@@ -325,6 +325,16 @@ async function assets() {
 }
 await assets();
 
+// Speed (Lighthouse and field Core Web Vitals, 5 December 2026): the stylesheet is written into each page (one
+// round trip less before the first paint, about 12 kB compressed), and the poster of the first scene, the
+// largest image of the first screen, is preloaded with a high priority. The CSS file stays in dist/ for the
+// preview and for anyone who links it.
+function enLigne(html, css) {
+  html = html.replace(/<link rel="stylesheet" href="([^"]*)css\/style\.css">/, (_, B) => `<style>${css.replace(/url\(\.\.\//g, `url(${B}`)}</style>`);
+  const poster = html.match(/class="scene"[^>]*style="background-image:url\(([^)]+)\)"/)?.[1];
+  return poster ? html.replace('<link rel="preload"', `<link rel="preload" href="${poster}" as="image" fetchpriority="high">\n<link rel="preload"`) : html;
+}
+
 // Versioned URLs: /js and /css are cached 7 days under fixed names (public/_headers), so a phone kept the old
 // main.js after a release (Gabriel's iPhone, 5 December 2026: the PR 8 fix did not reach it). Each file now
 // gets ?v=<hash of its content>: main.js for scenes3d.js and contact.js, every page for main.js and style.css.
@@ -334,10 +344,11 @@ async function versions() {
   for (const n of ['scenes3d', 'contact']) main = main.replaceAll(`./${n}.js`, `./${n}.js?v=${await h(`dist/js/${n}.js`)}`);
   await writeFile('dist/js/main.js', main);
   const vJs = await h('dist/js/main.js'), vCss = await h('dist/css/style.css');
+  const css = (await readFile('dist/css/style.css', 'utf8')).replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s*\n\s*/g, '\n');
   const pagesHtml = async dir => (await readdir(dir, { withFileTypes: true, recursive: true })).filter(e => e.isFile() && e.name.endsWith('.html')).map(e => path.join(e.parentPath ?? e.path, e.name));
   for (const f of await pagesHtml('dist')) {
     const t = await readFile(f, 'utf8');
-    await writeFile(f, t.replace(/(href="[^"]*css\/style\.css)"/g, `$1?v=${vCss}"`).replace(/(src="[^"]*js\/main\.js)"/g, `$1?v=${vJs}"`));
+    await writeFile(f, enLigne(t, css).replace(/(href="[^"]*css\/style\.css)"/g, `$1?v=${vCss}"`).replace(/(src="[^"]*js\/main\.js)"/g, `$1?v=${vJs}"`));
   }
 }
 if (!WATCH) await versions();
