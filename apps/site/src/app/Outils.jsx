@@ -1,13 +1,36 @@
-import { Tete, Bloc, Fin } from './Offre.jsx';
+import { Tete, Bloc, Prix, Fin, lien } from './Offre.jsx';
 
 // Les outils sur mesure, page /outils-sur-mesure/ (Tom, 5 décembre 2026 : « une page dédiée pour CHAQUE truc que l'on fait, avec des animations dédiées »).
 // Brouillon : construite seulement avec --drafts, en noindex, hors du sitemap et de llms.txt. Tom ou Gabriel
 // passent `brouillon` à false après relecture (CLAUDE.md, « Le contenu naît en brouillon »).
+//
+// Faits, tous écrits par Tom ou Gabriel :
+// - la gamme, du skill aux applications complexes, jusqu'à la refonte d'un CRM, d'un ERP ou du système
+//   d'information autour de l'IA ; un seul outil ou plusieurs ; des agents qui relient ces outils à ceux qu'on garde ;
+//   l'IA exécute, l'humain supervise et garde le savoir, la responsabilité et le jugement (message de Tom du
+//   5 décembre 2026) ;
+// - un skill = une tâche (un rapport, un devis, une présentation) écrite pour que l'IA la refasse comme vous ;
+//   un assistant sur vos documents peut rendre indépendant de Microsoft (Base Alcoria, Accueil.jsx) ;
+// - hébergement : sur le serveur du client ou chez un hébergeur cloud européen qu'Alcoria met en place ; Alcoria
+//   n'héberge rien elle-même (Tom, 5 décembre 2026) ;
+// - applications d'IA mises en production, modèles déployés qui gardent les données en interne (.claude/rules/copy.md, règle 6) ;
+// - la relecture humaine avant envoi (Accueil.jsx, section des outils).
+// La façon de construire (cocréation, objectifs fixés ensemble, itérations rapides) est une intention non éprouvée
+// chez un client (consigne de Tom du 5 décembre 2026) : une phrase, sans délai ni étapes.
+// Prix : site.config.json, prestation « Outils sur mesure » (à partir de 1 500 € HT, sur devis au-delà).
+//
+// QUESTION: (Tom) qui maintient un outil après sa livraison ? La Base Alcoria dit qu'Alcoria ne prend pas la
+//   maintenance lourde ni l'astreinte, et l'accueil que les petits ajustements sont compris dans le suivi.
+//   Faut-il l'écrire ici, avec un lien vers /suivi-ia/ ?
+// QUESTION: (Tom) l'assistant sur vos documents remplace quoi chez Microsoft (Copilot, SharePoint, la recherche
+//   dans les fichiers) ? Un exemple rendrait la phrase plus parlante.
+// QUESTION: (Gabriel) faut-il afficher le skill supplémentaire à 800 € HT (site.config.json, offres) ? La page
+//   n'affiche que « à partir de 1 500 € HT ».
 export const page = {
   chemin: 'outils-sur-mesure/',
-  titre: "Des outils d'IA sur mesure",
+  titre: "Des outils d'IA sur mesure pour votre entreprise",
   fil: 'Les outils sur mesure',
-  description: "À écrire.",
+  description: "Tom et Gabriel fabriquent vos outils d'IA près d'Avignon, du skill pour une tâche à la refonte d'un CRM ou d'un ERP. À partir de 1 500 € HT.",
   brouillon: true,
   prix: { min: 1500 },
 };
@@ -15,12 +38,42 @@ export const page = {
 export function Page({ B, pages }) {
   return (
     <main id="top" className="audit-p">
-      <Tete B={B} fil={page.fil} titre={page.fil} intro={page.description}
+      <Tete B={B} fil={page.fil} titre={<>Des outils d'IA sur&nbsp;mesure</>}
+        intro={<>Tom et Gabriel fabriquent vos outils d'IA, du skill pour une seule tâche à la refonte de votre&nbsp;ERP.</>}
         scene={{ nom: 'offre-outils', poster: 'offre-outils.webp' }} />
-      <Bloc titre="À écrire">
-        <p>À écrire.</p>
+
+      {/* the range: Tom's message of 5 December 2026; the skill as defined on the landing page */}
+      <Bloc titre="Ce qu'on&nbsp;fabrique">
+        <p>Un skill décrit une de vos tâches, un rapport par exemple, pour que l'IA la refasse comme&nbsp;vous.</p>
+        <p>On fabrique aussi des applications complexes, jusqu'à repenser votre CRM, votre ERP ou tout votre système d'information autour de l'IA. Des agents font le lien entre ces outils et les logiciels que vous&nbsp;gardez.</p>
+        <p>Si vous ne voulez rien redévelopper, <a href={lien(B, pages, 'agent-ia/', 'outils')}>un agent au quotidien</a> se branche sur vos logiciels&nbsp;actuels.</p>
       </Bloc>
-      <Fin B={B} titre="Écrivez-nous" />
+
+      {/* the central idea (Tom, 5 December 2026); the human review before sending (Accueil.jsx) */}
+      <Bloc titre={<>Vos équipes supervisent&nbsp;l'IA</>} fond>
+        <p>On organise vos outils pour que l'IA fasse le travail d'exécution. La personne qui la supervise garde le savoir du métier, juge ce que l'IA produit et en porte la responsabilité. Par exemple, l'IA prépare un devis, et quelqu'un de chez vous le relit avant qu'il&nbsp;parte.</p>
+      </Bloc>
+
+      {/* hosting (Tom, 5 December 2026: Alcoria hosts nothing itself), the Microsoft line (Accueil.jsx), the
+          deployed models (.claude/rules/copy.md, rule 6) */}
+      <Bloc titre="Où tournent vos&nbsp;outils">
+        <p>On les installe sur votre serveur ou chez un hébergeur européen qu'on met en place. Le choix dépend de <a href={lien(B, pages, 'donnees-ia/', 'donnees')}>ce qui est confidentiel chez&nbsp;vous</a>.</p>
+        <p>Un assistant sur vos documents peut aussi vous rendre indépendant de&nbsp;Microsoft.</p>
+      </Bloc>
+
+      {/* applications in production (.claude/rules/copy.md, rule 6); the way of building is an untested intention
+          (Base Alcoria, « Les outils sur mesure »): one sentence, no delay promised */}
+      <Bloc titre="Comment on les&nbsp;construit">
+        <p>Tom et Gabriel ont déjà mis en production des applications d'IA. On commence par fixer ensemble les objectifs, puis vous essayez l'outil pendant qu'on le&nbsp;construit.</p>
+      </Bloc>
+
+      <Prix lignes={[[
+        'Les outils sur mesure',
+        <>Au-delà d'un skill, on vous fait un&nbsp;devis.</>,
+        <><small>à partir de </small>1&nbsp;500&nbsp;€<small>HT</small></>,
+      ]]} />
+
+      <Fin B={B} titre={<>Dites-nous quel outil vous&nbsp;manque</>} />
     </main>
   );
 }
