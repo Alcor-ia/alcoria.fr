@@ -428,3 +428,17 @@ p { text-wrap: pretty; }
 .chiffres { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); }
 .essaim { grid-template-columns: repeat(15, minmax(0, 1fr)); gap: clamp(4px, .7vw, 10px); }
 @media (max-width: 900px) { .chiffres { grid-template-columns: 1fr; } }
+/* v1.8: the monthly follow-up gets its own section, and « Ce qu'on pense de l'IA » shows each partner's view
+   side by side, then what they agree on (Tom's comments, 5 December 2026) */
+.suivi .outils-txt { align-content: start; }
+.suivi .h2 { margin-bottom: clamp(8px, 1vw, 16px); }
+.suivi-liste p { color: var(--encre); font-size: clamp(1.05rem, 1.35vw, 1.3rem); }
+.nous-avis { margin-top: clamp(32px, 4vw, 64px); }
+.nous-avis p:not(.fort) { font: 500 clamp(1.15rem, 1.7vw, 1.6rem)/1.35 var(--f-titre); color: var(--encre); max-width: 22em; }
+.nous-accord { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 96px); margin-top: clamp(40px, 5vw, 80px); padding-top: clamp(24px, 3vw, 40px); border-top: 1px solid var(--trait); }
+.nous-accord .nous-suite p { font-size: clamp(1.05rem, 1.35vw, 1.3rem); color: var(--texte2); max-width: 28em; }
+@media (max-width: 900px) { .nous-accord { grid-template-columns: 1fr; } }
+.nous-accord { grid-template-columns: 1fr; }
+.nous-accord .grand { max-width: 24em; }
+.nous-accord .nous-suite { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(32px, 5vw, 96px); row-gap: clamp(14px, 1.8vw, 24px); }
+@media (max-width: 700px) { .nous-accord .nous-suite { grid-template-columns: 1fr; } }
