@@ -39,6 +39,8 @@ export function Accueil({ B, contact, pages }) {
             <div>
               <h2 className="fort">Vous utilisez déjà ChatGPT&nbsp;?</h2>
               <p>Vous lui posez une question, puis vous recopiez sa réponse ailleurs. Une IA peut aussi faire le travail elle-même, puis vous demander de&nbsp;valider.</p>
+              {/* Gabriel's essay, X §3: texts written to conventions, analyses that follow a codifiable method, "exactement ce que les systèmes d'IA font de mieux" */}
+              <p>Elle réussit le mieux ce qui suit des règles, comme un courrier rédigé selon les usages ou une analyse qui reprend toujours la même&nbsp;méthode.</p>
               <p>Vous avez peut-être peur qu'elle vous remplace. Vos tâches vont changer, et votre travail sera de la guider, de juger ce qu'elle produit et d'en&nbsp;répondre.</p>
             </div>
           </div>
@@ -163,6 +165,8 @@ export function Accueil({ B, contact, pages }) {
             <p className="grand">Avant de choisir un outil, on repère ce qui est&nbsp;confidentiel.</p>
             <p>On suit vos règles internes et les lois qui s'appliquent, comme le RGPD, ou HDS pour les données de&nbsp;santé. L'accord de confidentialité est signé dès le&nbsp;départ.</p>
             <p>Les dossiers confidentiels restent sur une IA installée chez vous. Les autres peuvent être anonymisés avant de&nbsp;partir.</p>
+            {/* Gabriel's essay, XVI: an open model runs on your servers, "on passe de locataire à propriétaire du déploiement" */}
+            <p>Cette IA vous appartient. Personne ne peut en changer le prix ni vous en couper&nbsp;l'accès.</p>
             <p>Pour le reste, on prend Mistral, ou Claude et ChatGPT hébergés en Europe, qui ne s'entraînent pas sur vos&nbsp;données.</p>
           </div>
         </div>
@@ -180,6 +184,15 @@ export function Accueil({ B, contact, pages }) {
               <p>Vous choisissez quoi faire du temps gagné, par exemple soigner le travail ou chercher de nouveaux&nbsp;marchés.</p>
               <p>On en parle dès l'audit, puis on vous aide à conduire ce changement avec votre&nbsp;équipe.</p>
             </div>
+          </div>
+          {/* Gabriel's own view, attributed to him (contenu.md: never merge Tom's and Gabriel's views). Essay, préambule and
+              II (he thought his job out of reach; in 2025 some of the best engineers he knows handed almost all their code
+              to AI), XIX §3-4 (free us from thankless tasks or make us passive; "des choix que nous ferons, ou que nous
+              laisserons faire"). */}
+          <div className="nous-gabriel">
+            <p>Gabriel croyait son métier, écrire du code, hors de portée des machines. En 2025, certains des meilleurs ingénieurs qu'il connaît confiaient déjà presque tout leur code à&nbsp;l'IA.</p>
+            <p>Dans son essai, il écrit qu'elle peut nous libérer des tâches répétitives, ou nous rendre passifs. Tout dépendra des choix que nous ferons, ou que nous laisserons&nbsp;faire.</p>
+            {pages?.['regard-gabriel/'] && <p><a href={`${B}regard-gabriel/`}>Ce que pense Gabriel <span aria-hidden="true">→</span></a></p>}
           </div>
         </div>
       </section>

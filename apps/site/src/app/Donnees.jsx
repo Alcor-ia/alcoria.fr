@@ -48,6 +48,14 @@ export function Page({ B, pages }) {
         <p>Tom et Gabriel ont déjà déployé des modèles qui gardent les données dans l'entreprise, et des outils qui anonymisent les documents avant&nbsp;envoi.</p>
       </Bloc>
 
+      {/* Gabriel's essay, XVI (open models: downloadable, run on your servers, auditable and retrainable; "de locataire à
+          propriétaire du déploiement"; "Cela suppose des compétences, des infrastructures"), attributed to him */}
+      <Bloc titre="Louer une IA ou la&nbsp;posséder">
+        <p>Une IA en ligne se loue. Son fournisseur peut changer ses prix ou ses réponses, ou vous couper&nbsp;l'accès.</p>
+        <p>Une IA ouverte se télécharge et tourne sur vos serveurs. Vous pouvez l'inspecter et la corriger. Dans son essai, Gabriel dit que vous passez alors de locataire à&nbsp;propriétaire.</p>
+        <Liens liens={[[lien(B, pages, 'regard-gabriel/', 'equipe'), 'Ce que pense Gabriel']]} />
+      </Bloc>
+
       {/* Tom, 4 December 2026 and Base Alcoria: Mistral, Claude and ChatGPT through AWS or Azure in Europe, training off.
           Public facts, checked 5 December 2026: Claude on Amazon Bedrock in EU regions (https://aws.amazon.com/about-aws/whats-new/2025/04/anthropics-claude-3-7-sonnet-amazon-bedrock-europe),
           OpenAI models on Azure with EU data zones (https://azure.microsoft.com/en-us/blog/enterprise-trust-in-azure-openai-service-strengthened-with-data-zones). */}

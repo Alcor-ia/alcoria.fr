@@ -556,3 +556,9 @@ p { text-wrap: pretty; }
 .introuvable .audit-p-liens { margin-top: 8px; }
 /* /contact/: the form band, night background as on the home page */
 .contact-p-form { margin-block: clamp(36px, 5vw, 64px); }
+
+/* Gabriel's view on the landing, signed by him, under the shared one (essay ideas, December 2026) */
+.nous-gabriel { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: clamp(32px, 5vw, 96px); row-gap: clamp(14px, 1.8vw, 24px); margin-top: clamp(32px, 4vw, 64px); padding-top: clamp(20px, 2.5vw, 32px); border-top: 1px solid var(--traitn, var(--trait)); }
+.nous-gabriel p { font-size: clamp(1.05rem, 1.35vw, 1.3rem); color: var(--texte2); max-width: 28em; }
+.nous-gabriel p:last-child { align-self: end; }
+@media (max-width: 900px) { .nous-gabriel { grid-template-columns: 1fr; } }
