@@ -14,7 +14,7 @@ export function Accueil({ B, contact }) {
           <div className="wrap hero-grid">
             <div className="hero-txt">
               <h1>On vient voir avec vous où l'IA fait vraiment gagner du&nbsp;temps</h1>
-              <p className="sous">Conseil et formation IA, dans le Vaucluse et alentours. On commence par un audit avec vos équipes, puis on les forme et, si besoin, on fabrique vos&nbsp;outils.</p>
+              <p className="sous">Conseil et formation IA, dans le Vaucluse et alentours. On commence par un audit, puis on forme vos équipes et, si besoin, on fabrique vos&nbsp;outils.</p>
               <p><Button asChild><a href="#contact">Écrire à Tom et Gabriel <span className="fl" aria-hidden="true">→</span></a></Button></p>
             </div>
             <div className="hero-sym" aria-hidden="true">
@@ -37,7 +37,7 @@ export function Accueil({ B, contact }) {
             <div>
               <h2 className="fort">Vous utilisez déjà ChatGPT&nbsp;?</h2>
               <p>Vous lui posez une question, puis vous recopiez sa réponse ailleurs. Une IA peut aussi faire le travail elle-même, puis vous demander de&nbsp;valider.</p>
-              <p>Vous vous demandez si elle va vous remplacer. Vos tâches vont changer, et votre travail sera de la guider, de juger ce qu'elle produit et d'en&nbsp;répondre.</p>
+              <p>Vous avez peut-être peur qu'elle vous remplace. Vos tâches vont changer, et votre travail sera de la guider, de juger ce qu'elle produit et d'en&nbsp;répondre.</p>
             </div>
           </div>
         </div>
@@ -52,12 +52,12 @@ export function Accueil({ B, contact }) {
             <p>Vous pouvez tout nous confier, ou une seule&nbsp;étape.</p>
           </div>
           <ol className="liste offre-liste">
-            <li><a href="#audit"><h3>L'audit</h3><p>On regarde vos équipes travailler, et on repère où l'IA peut les&nbsp;aider.</p></a></li>
+            <li><a href="#audit"><h3>L'audit</h3><p>On regarde vos équipes travailler et on repère où l'IA peut les&nbsp;aider.</p></a></li>
             <li><a href="#formation"><h3>La formation</h3><p>De la première découverte à la pratique sur les outils que vous aurez&nbsp;choisis.</p></a></li>
             <li><a href="#outils"><h3>Les outils sur mesure</h3><p>Un outil pour une tâche précise, ou tous vos logiciels internes repensés avec&nbsp;l'IA.</p></a></li>
             <li><a href="#suivi"><h3>Le suivi</h3><p>Chaque mois, ce qui a changé dans l'IA et ce que ça change chez&nbsp;vous.</p></a></li>
             <li><a href="#donnees"><h3>Vos données</h3><p>Ce qui est confidentiel reste chez vous. Le reste part anonymisé, ou chez un hébergeur&nbsp;européen.</p></a></li>
-            <li><a href="#pourquoi"><h3>Ce que ça change pour vos salariés</h3><p>On en parle avec vous dès l'audit, et on vous aide à conduire le&nbsp;changement.</p></a></li>
+            <li><a href="#pourquoi"><h3>Ce que ça change pour vos salariés</h3><p>Dès l'audit, on vous aide à conduire le&nbsp;changement.</p></a></li>
           </ol>
         </div>
       </section>
@@ -67,7 +67,7 @@ export function Accueil({ B, contact }) {
         <div className="audit-grid">
           <div className="audit-txt">
             <h2 className="h2">D'abord, on passe du temps avec vos&nbsp;équipes</h2>
-            <p className="grand">Dans vos locaux, on regarde travailler au moins une personne par service, pendant des&nbsp;heures.</p>
+            <p className="grand">Dans vos locaux, on regarde travailler pendant des heures au moins une personne par&nbsp;service.</p>
             <p>Chacun nous dit ce qu'il reçoit, ce qu'il transmet à qui et le temps que ça&nbsp;prend.</p>
             <p>On vous demande ce que vous pensez de l'IA. Puis on regarde si ce qui compte pour la direction compte aussi pour les&nbsp;équipes.</p>
             <div className="cr">
@@ -99,7 +99,7 @@ export function Accueil({ B, contact }) {
               <li><div><h3>Pour mettre un pied dans l'IA.</h3><p>Une formation courte pour comprendre comment elle marche, ses forces et ses&nbsp;failles.</p></div></li>
               <li><div><h3>Pour choisir vos outils.</h3><p>On essaie avec vous les outils&nbsp;disponibles.</p></div></li>
               <li><div><h3>Pour travailler avec l'IA tous les jours.</h3><p>Théorie et pratique sur l'outil choisi. Chacun mène une de ses tâches au bout avec&nbsp;l'IA.</p></div></li>
-              <li><div><h3>Pour vos outils sur mesure.</h3><p>Chaque personne qui s'en sert est formée, ou des référents qui aideront les&nbsp;autres.</p></div></li>
+              <li><div><h3>Pour vos outils sur mesure.</h3><p>On forme chaque personne qui s'en sert, ou des référents qui aideront les&nbsp;autres.</p></div></li>
             </ol>
           </div>
         </div>
@@ -121,11 +121,11 @@ export function Accueil({ B, contact }) {
             <div className="outils-txt">
               <p className="grand">Tom et Gabriel ont déjà mis en production des applications d'IA complexes. Ils peuvent repenser tous vos logiciels internes autour de l'IA, jusqu'à votre CRM ou votre&nbsp;ERP.</p>
               <p>L'IA fait le travail d'exécution. Vos équipes gardent le savoir du métier, jugent ce qu'elle produit et en portent la&nbsp;responsabilité.</p>
-              <p>On passe une journée avec chaque équipe pour fabriquer des outils faits pour sa façon de&nbsp;travailler. Ces outils se parlent entre eux, donc ce qu'une équipe transmet à une autre n'est plus recopié à la main. Vous testez chaque outil presque le jour même, et on l'ajuste. Quelqu'un de chez vous relit chaque document préparé par l'IA avant qu'il&nbsp;parte.</p>
+              <p>On passe une journée avec chaque équipe pour fabriquer des outils faits pour sa façon de&nbsp;travailler. Ces outils se parlent entre eux, donc ce qu'une équipe transmet à une autre n'est plus recopié à la main. Vous testez chaque outil presque le jour même et on l'ajuste. Quelqu'un de chez vous relit chaque document préparé par l'IA avant qu'il&nbsp;parte.</p>
             </div>
             <ul className="outils-liste">
               <li><h3>Un skill</h3><p>Votre façon de faire une tâche (un rapport, un devis, une présentation…), écrite pour que l'IA la refasse comme&nbsp;vous.</p></li>
-              <li><h3>Un assistant sur vos documents</h3><p>Il peut vous rendre indépendant de Microsoft, et tourne sur votre serveur ou chez un hébergeur&nbsp;européen.</p></li>
+              <li><h3>Un assistant sur vos documents</h3><p>Il peut vous rendre indépendant de Microsoft. Il tourne sur votre serveur ou chez un hébergeur&nbsp;européen.</p></li>
               <li><h3>Des applications sur mesure</h3><p>On en fabrique une ou plusieurs, que des agents relient aux logiciels que vous&nbsp;gardez.</p></li>
               <li><h3><a href={`${B}agent-ia/`}>Un agent au quotidien</a></h3><p>Branché sur vos logiciels actuels, sans rien redévelopper, il répond au support, suit les commandes, relance les fournisseurs ou&nbsp;prospecte.</p></li>
             </ul>
@@ -138,11 +138,11 @@ export function Accueil({ B, contact }) {
         <div className="wrap outils-grid">
           <div className="outils-txt">
             <h2 className="h2">Et chaque mois, on vous dit ce qui&nbsp;change</h2>
-            <p className="grand">L'IA bouge très vite. On suit ses nouveautés pour vous, et on regarde ce qu'elles changent à ce qu'on a mis en place&nbsp;ensemble.</p>
+            <p className="grand">L'IA bouge très vite. On suit ses nouveautés et on regarde ce qu'elles changent à ce qu'on a mis en place&nbsp;ensemble.</p>
           </div>
           <ul className="outils-liste suivi-liste">
             <li><p>Une newsletter chaque mois sur ce qui sort en&nbsp;IA.</p></li>
-            <li><p>Un point fait pour votre entreprise&nbsp;: faut-il faire évoluer vos outils, vos façons de travailler ou vos&nbsp;équipes&nbsp;?</p></li>
+            <li><p>Un point fait pour votre entreprise&nbsp;: faut-il faire évoluer vos outils ou votre façon de&nbsp;travailler&nbsp;?</p></li>
             <li><p>Les petits ajustements de vos outils sont compris dans le&nbsp;prix.</p></li>
             <li><p>Pour un changement plus important, une nouvelle formation ou un outil à faire évoluer, on vous fait une&nbsp;proposition.</p></li>
           </ul>
@@ -158,7 +158,7 @@ export function Accueil({ B, contact }) {
           </div>
           <div className="audit-txt">
             <h2 className="h2">Vous savez ce qui peut sortir de chez&nbsp;vous</h2>
-            <p className="grand">Avant de choisir un outil, on regarde avec vous ce qui est&nbsp;confidentiel.</p>
+            <p className="grand">Avant de choisir un outil, on repère ce qui est&nbsp;confidentiel.</p>
             <p>On suit vos règles internes et les lois qui s'appliquent, comme le RGPD, ou HDS pour les données de&nbsp;santé. L'accord de confidentialité est signé dès le&nbsp;départ.</p>
             <p>Les dossiers confidentiels restent sur une IA installée chez vous. Les autres peuvent être anonymisés avant de&nbsp;partir.</p>
             <p>Pour le reste, on prend Mistral, ou Claude et ChatGPT hébergés en Europe, qui ne s'entraînent pas sur vos&nbsp;données.</p>

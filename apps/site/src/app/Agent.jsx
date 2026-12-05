@@ -59,7 +59,7 @@ export function Agent({ B }) {
         <div className="wrap agent-p-grille">
           <h2 className="agent-p-h2">Il se branche sur vos&nbsp;logiciels</h2>
           <div className="agent-p-corps">
-            <p className="grand">L'agent travaille dans les logiciels où la tâche se fait aujourd'hui. Vous les gardez tels qu'ils&nbsp;sont.</p>
+            <p className="grand">Vous gardez vos logiciels tels qu'ils&nbsp;sont.</p>
             <p>Il tourne sur votre serveur, ou chez un hébergeur cloud européen qu'on met en place pour&nbsp;vous.</p>
             <p>Avant de le brancher, on regarde avec vous <a href={`${B}#donnees`}>ce qui est confidentiel</a>.</p>
           </div>
@@ -70,10 +70,9 @@ export function Agent({ B }) {
         <div className="wrap agent-p-grille">
           <h2 className="agent-p-h2">Comment on le met en&nbsp;place</h2>
           <ol className="agent-p-liste agent-p-etapes">
-            <li>On regarde travailler la personne qui fait la tâche&nbsp;aujourd'hui.</li>
             <li>On écrit la tâche comme elle la fait, avec des exemples pris chez&nbsp;vous.</li>
             <li>On donne à l'agent l'accès aux logiciels dont il a&nbsp;besoin.</li>
-            <li>Vous le testez presque le jour même, sur de vrais cas. On le corrige jusqu'à ce que le résultat soit&nbsp;bon.</li>
+            <li>On le corrige jusqu'à ce que le résultat soit&nbsp;bon.</li>
           </ol>
         </div>
       </section>

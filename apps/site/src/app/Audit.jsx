@@ -14,11 +14,10 @@ const SECTIONS = [
   {
     id: 'dirigeant', titre: 'On commence par une conversation avec vous',
     textes: [
-      "Vous nous dites ce que vous pensez de l'IA, et on adapte notre discours à votre réponse.",
+      "Vous nous dites ce que vous pensez de l'IA et on adapte notre discours.",
       'Si vous êtes méfiant, on vous montre une IA sur une tâche simple. Vous validez chaque étape.',
       "Si vous êtes enthousiaste, on parle tout de suite de l'avenir de votre marché.",
-      "Vous nous parlez aussi de vos salariés, et de ce que vous êtes prêt à changer dans l'organisation.",
-      "L'accord de confidentialité est signé dès le départ.",
+      "Vous nous parlez aussi de vos salariés et de ce que vous êtes prêt à changer dans l'organisation.",
     ],
   },
   {
@@ -34,8 +33,8 @@ const SECTIONS = [
     textes: [
       "On met à part ce qu'un programme peut vérifier, par exemple un montant recopié d'un logiciel à l'autre.",
       "On repère aussi ce qu'encadre une règle ou un contrôle, comme les données de santé.",
-      "Le travail physique reste de côté, l'IA n'y intervient pas encore.",
-      'Les tâches sont ensuite classées. En tête viennent celles qui se mettent en place facilement et vous font gagner le plus.',
+      "On laisse de côté le travail physique, où l'IA n'intervient pas encore.",
+      'En tête, on place les tâches faciles à mettre en place qui vous font gagner le plus.',
     ],
   },
   {
@@ -43,7 +42,7 @@ const SECTIONS = [
     textes: [
       "On leur demande comment travaillent leurs équipes, et on compare avec ce qu'on a vu.",
       "On cherche aussi où les priorités de la direction s'écartent de celles des équipes. Là, vos équipes peuvent garder les tâches qu'elles aiment et laisser le rendement à l'IA.",
-      "Vous pouvez aussi confier à l'IA les procédures pénibles ajoutées pour limiter la casse.",
+      "Les procédures pénibles ajoutées pour limiter la casse peuvent revenir à l'IA.",
     ],
   },
 ];
@@ -100,10 +99,10 @@ export function Audit({ B }) {
         <div className="wrap audit-p-grid">
           <h2 className="audit-p-h2">Si vous continuez avec&nbsp;nous</h2>
           <div className="audit-p-txt">
-            <p>On fixe d'abord avec vous les objectifs, et ce qu'on mesurera pour savoir si l'outil&nbsp;marche.</p>
-            <p>L'outil se construit avec vous, et il vous faudra du temps pour nous dire ce que vous&nbsp;attendez.</p>
+            <p>On fixe d'abord avec vous les objectifs et ce qu'on mesurera pour savoir si l'outil&nbsp;marche.</p>
+            <p>On construit l'outil ensemble, et vous prenez le temps de nous dire ce que vous&nbsp;attendez.</p>
             <p>Un outil prend d'une demi-journée à quelques jours. Vous l'essayez presque le jour&nbsp;même.</p>
-            <p>Ensuite, on vous redemande combien de temps prend la même tâche. Une tâche plus rapide mais plus pénible n'est pas une réussite. Un questionnaire mesure donc aussi ce qu'en pensent vos&nbsp;équipes.</p>
+            <p>Ensuite, on vous redemande combien de temps prend la même tâche. Un questionnaire recueille l'avis de vos équipes, car une tâche plus rapide mais plus pénible n'est pas une&nbsp;réussite.</p>
             <ul className="audit-p-liens">
               <li><a href={`${B}#formation`}>La formation de vos équipes</a></li>
               <li><a href={`${B}#outils`}>Les outils sur mesure</a></li>
