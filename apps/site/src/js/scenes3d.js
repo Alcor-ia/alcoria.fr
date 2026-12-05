@@ -1,4 +1,4 @@
-// Live three.js scenes (desktop only). One WebGL context per visible slot, released off screen.
+// Live three.js scenes (desktops with a real GPU only, see main.js; phones get videos). One WebGL context per visible slot, released off screen.
 import * as THREE from 'three';
 import { createStage } from '../3d/core/stage.js';
 import * as fusionOr from '../3d/scenes/fusion-or.js';
@@ -15,9 +15,6 @@ import * as offreDonnees from '../3d/scenes/offre-donnees.js';
 const SCENES = { 'fusion-or': fusionOr, 'marque-conseil-formation': formation, 'marque-conseil-audit': audit, 'modeles-locaux': modelesLocaux, 'audit-carte': auditCarte, 'agent-logiciels': agentLogiciels,
   'offre-formation': offreFormation, 'offre-outils': offreOutils, 'offre-suivi': offreSuivi, 'offre-donnees': offreDonnees };
 
-// phones (main.js sets window.heroSeul): only the hero scene runs live, and it takes over from the video
-// at the top of the page, so the dive zooms on real geometry instead of an enlarged video frame
-const SEUL = !!window.heroSeul;
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const smooth = x => x * x * (3 - 2 * x);
@@ -46,7 +43,7 @@ class Slot {
     if (this.active || this.loading || this.failed) return;
     this.loading = true;
     try {
-      if (this.ancre && !SEUL) {
+      if (this.ancre) {
         // the poster stays on the anchor until the first frame
         this.ancre.style.backgroundImage = this.el.style.backgroundImage;
         this.hero.classList.add('plein-3d');
@@ -120,37 +117,13 @@ class Slot {
     const r = this.stage.renderer, d = r.getPixelRatio();
     if (d > 1) { r.setPixelRatio(Math.max(1, d * 0.8)); this.resize(); this.stage.render(); }
   }
-  // phones: switch from the video to the live scene while the dive has not started, or once it is over
-  // (the hero is hidden then), never in the middle of it.
-  // The scene box grows to the whole hero then. The video is pinned to the symbol box first, or it would grow
-  // with it and show the symbol a second time, bigger, while the canvas fades in. The live clock starts at the
-  // video's time (both are the same 8 s loop), so the canvas takes over on the same pose (see frame).
-  relais() {
-    const p = window.plonge || 0;
-    if (p > 0.02 && p < 1) return false;
-    const v = this.el.querySelector('.vid');
-    if (v) {
-      const hr = this.hero.getBoundingClientRect(), ar = this.ancre.getBoundingClientRect();
-      Object.assign(v.style, { inset: 'auto', left: `${ar.left - hr.left}px`, top: `${ar.top - hr.top}px`, width: `${ar.width}px`, height: `${ar.height}px` });
-      if (v.classList.contains('on') && v.currentTime > 0) this.t = v.currentTime % this.meta.duration;
-    }
-    this.ancre.style.backgroundImage = this.el.style.backgroundImage;   // the poster, same place and size, under both
-    this.hero.classList.add('plein-3d'); this.relaye = true;
-    this.resize();
-    return true;
-  }
   frame(dt) {
     if (!this.active || !this.visible) return;
-    if (SEUL && this.ancre && !this.relaye && !this.relais()) return;
     if (!this.ancre && window.plonge < 1) return;   // during the dive only the hero draws
     let t;
     if (this.scrub) t = this.from + (this.to - this.from) * scrubProgress(this.scrub);
     else if (REDUCED) t = this.meta.poster || 0;
-    else if (this.fresh) {   // the first frames keep the pose of the poster (or of the video on phones), so the swap is invisible
-      const v = SEUL && this.ancre && this.el.querySelector('.vid');
-      if (v && v.classList.contains('on') && v.currentTime > 0) this.t = v.currentTime % this.meta.duration;   // the video kept playing meanwhile
-      t = this.t;
-    }
+    else if (this.fresh) t = this.t;   // the first frames keep the pose of the poster, so the swap is invisible
     else { this.t = (this.t + dt) % this.meta.duration; t = this.t; }
     const bouge = this.ancre ? this.cadre() : false;
     if (this.ancre && window.plonge >= 1 && this.lastT >= 0) return;   // the dive is over: only papier shows
@@ -162,17 +135,17 @@ class Slot {
       this.fresh = false;
       const c = this.canvas;
       if (this.ancre) {
-        // the hero: the canvas replaces the poster (or the phone video) at once, on the same pose. A fade showed the
+        // the hero: the canvas replaces the poster at once, on the same pose. A fade showed the
         // two renders through each other for a moment, and the symbol looked doubled (Gabriel, 4 and 5 December 2026).
         // Everything changes in this same task, right after the render, so no frame paints both.
         c.style.transition = 'none'; c.classList.add('on');
-        this.el.querySelector('.vid')?.remove(); this.ancre.style.backgroundImage = 'none';
+        this.ancre.style.backgroundImage = 'none';
       } else requestAnimationFrame(() => c?.classList.add('on'));
     }
   }
 }
 
-const slots = [...document.querySelectorAll('[data-scene]')].filter(el => SCENES[el.dataset.scene] && (!SEUL || el.hasAttribute('data-plein'))).map(el => new Slot(el));
+const slots = [...document.querySelectorAll('[data-scene]')].filter(el => SCENES[el.dataset.scene]).map(el => new Slot(el));
 const byEl = new Map(slots.map(s => [s.el, s]));
 
 // stacked layers (offers stage): only the current one holds a WebGL context; the previous one is

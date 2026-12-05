@@ -84,7 +84,7 @@ export function Accueil({ B, contact, pages }) {
             </div>
           </div>
           <div className="audit-sym" aria-hidden="true">
-            <Scene B={B} nom="marque-conseil-audit" poster="marque-conseil-audit.jpg" dpr="1.5" />
+            <Scene B={B} nom="marque-conseil-audit" poster="marque-conseil-audit.webp" dpr="1.5" differe />
           </div>
         </div>
       </section>
@@ -93,7 +93,7 @@ export function Accueil({ B, contact, pages }) {
       <section className="presta" id="formation">
         <div className="presta-grid">
           <div className="presta-sym" aria-hidden="true">
-            <Scene B={B} nom="marque-conseil-formation" poster="marque-conseil-formation.webp" dpr="1.5" />
+            <Scene B={B} nom="marque-conseil-formation" poster="marque-conseil-formation.webp" dpr="1.5" differe />
           </div>
           <div className="presta-txt">
             <h2 className="h2">Ensuite, on forme vos&nbsp;équipes</h2>
@@ -156,7 +156,7 @@ export function Accueil({ B, contact, pages }) {
       <section className="audit donnees" id="donnees">
         <div className="audit-grid">
           <div className="audit-sym" aria-hidden="true">
-            <Scene B={B} nom="modeles-locaux" poster="modeles-locaux.webp" dpr="1.5" zoom="1.2" />
+            <Scene B={B} nom="modeles-locaux" poster="modeles-locaux.webp" dpr="1.5" zoom="1.2" differe />
           </div>
           <div className="audit-txt">
             <h2 className="h2">Vous savez ce qui peut sortir de chez&nbsp;vous</h2>
