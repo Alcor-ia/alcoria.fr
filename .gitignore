@@ -6,3 +6,5 @@ captures/
 !.env.example
 .DS_Store
 .claude/worktrees/
+.wrangler/
+.rendu/

@@ -1,3 +1,5 @@
+import { TexteMentions, TexteDonnees } from './Legal.jsx';
+
 export function Pied({ B, hubs = {} }) {
   return (
     <footer className="pied">
@@ -21,6 +23,7 @@ export function Pied({ B, hubs = {} }) {
           {hubs.exemples > 0 && <a href={`${B}exemples/`}>Exemples d'outils</a>}
           {hubs.guides > 0 && <a href={`${B}guides/`}>Guides</a>}
           {hubs.blog > 0 && <a href={`${B}blog/`}>Blog</a>}
+          <a href={`${B}a-propos/`}>À propos</a>
         </nav>
         <div className="pied-col">
           <h2 className="pied-titre">Nous écrire</h2>
@@ -42,22 +45,15 @@ export function Pied({ B, hubs = {} }) {
         </span>
         <span>Vaucluse, France</span>
       </div>
-      {/* legal notice and privacy: native popovers, no JavaScript. Facts from Gabriel (3 December 2026); host: Cloudflare since 4 December 2026 (cloudflare.com/privacypolicy, read 5 December 2026). */}
+      {/* legal notice and privacy: native popovers, no JavaScript; the texts are in Legal.jsx (also on /confidentialite/) */}
       <div className="fiche" id="f-mentions" popover="auto">
         <h2>Mentions légales</h2>
-        <p>Ce site est édité par Alcoria, SAS en cours d'immatriculation, dans le Vaucluse (France). Adresse du siège, capital et numéro SIREN seront ajoutés dès l'immatriculation.</p>
-        <p>Directeur de la publication : Gabriel Desbouis.</p>
-        <p>Contact : <a href="mailto:contact@alcoria.fr">contact@alcoria.fr</a>.</p>
-        <p>Hébergeur : Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, États-Unis. Téléphone : +1 650 319 8930.</p>
+        <TexteMentions />
         <button type="button" className="fermer" popoverTarget="f-mentions" popoverTargetAction="hide">Fermer</button>
       </div>
       <div className="fiche" id="f-donnees" popover="auto">
         <h2>Données personnelles</h2>
-        <p>Ce site ne dépose aucun cookie et ne mesure pas votre navigation.</p>
-        <p>Si vous nous écrivez, par le formulaire ou par e-mail, Alcoria utilise votre nom, votre adresse e-mail et votre message pour vous répondre, et pour rien d'autre. Les messages passent par Resend, notre prestataire d'e-mail, une société américaine.</p>
-        <p>Nous gardons ces échanges trois ans au plus après le dernier contact.</p>
-        <p>Le site est hébergé chez Cloudflare, une société américaine. Pour la sécurité, Cloudflare traite l'adresse IP des visiteurs dans ses journaux techniques.</p>
-        <p>Vous pouvez demander à consulter, corriger ou supprimer vos données en écrivant à <a href="mailto:contact@alcoria.fr">contact@alcoria.fr</a>. Si notre réponse ne vous convient pas, vous pouvez saisir la CNIL (cnil.fr).</p>
+        <TexteDonnees />
         <button type="button" className="fermer" popoverTarget="f-donnees" popoverTargetAction="hide">Fermer</button>
       </div>
     </footer>

@@ -1,5 +1,4 @@
-import { Button } from './ui/button.jsx';
-import { Scene } from './Scene.jsx';
+import { Tete, Bloc, Prix, Fin, lien } from './Offre.jsx';
 
 // « Un agent au quotidien », page /agent-ia/ (demandée par Tom le 5 décembre 2026).
 // Faits : le message de Tom du 5 décembre 2026 (« automatiser des tâches complexes : trier et répondre au
@@ -19,92 +18,60 @@ import { Scene } from './Scene.jsx';
 // QUESTION: (Tom) « vous le testez presque le jour même » (Base Alcoria, outils sur mesure) vaut-il aussi pour un agent ?
 export const page = {
   chemin: 'agent-ia/',
-  titre: 'Un agent au quotidien, branché sur vos logiciels',
-  description: "Un agent d'IA trie et répond au support, gère commandes et fournisseurs, prospecte. Il travaille dans vos logiciels, vous validez.",
+  titre: 'Agent IA au quotidien, branché sur vos logiciels',
+  fil: 'Un agent au quotidien',
+  prix: { min: 390, mois: true },
+  description: "Un agent d'IA branché sur vos logiciels trie le support et y répond, suit commandes et fournisseurs, prospecte. Vous validez son travail.",
   brouillon: false,
 };
 
-export function Agent({ B }) {
+// the tasks: Tom's message of 5 December 2026
+const TACHES = [
+  'Le tri des demandes de vos clients et les\u00a0réponses.',
+  'La gestion des\u00a0commandes.',
+  'Le suivi des\u00a0fournisseurs.',
+  'La\u00a0prospection.',
+  'Des tâches de\u00a0marketing.',
+];
+
+export function Agent({ B, pages }) {
   return (
     <main id="top" className="agent-p">
-      <section className="agent-p-tete">
-        <div className="wrap">
-          <h1>Un agent au&nbsp;quotidien</h1>
-          <p className="grand agent-p-sous">Un agent d'IA fait des tâches complexes dans les logiciels que vous utilisez&nbsp;déjà.</p>
-          <p><Button asChild><a href={`${B}#contact`}>Écrire à Tom et Gabriel <span className="fl" aria-hidden="true">→</span></a></Button></p>
-        </div>
-        <div className="wrap">
-          <div className="agent-p-scene" aria-hidden="true">
-            <Scene B={B} nom="agent-logiciels" poster="agent-logiciels.webp" dpr="1.5" />
-          </div>
-        </div>
-      </section>
+      <Tete B={B} fil="Un agent au quotidien" titre={<>Un agent au&nbsp;quotidien</>}
+        intro={<>Un agent d'IA reprend des tâches complexes dans les logiciels que vous utilisez&nbsp;déjà.</>}
+        scene={{ nom: 'agent-logiciels', poster: 'agent-logiciels.webp' }} />
 
-      <section className="agent-p-bloc">
-        <div className="wrap agent-p-grille">
-          <h2 className="agent-p-h2">Ce que vous pouvez lui&nbsp;confier</h2>
-          <div className="agent-p-corps">
-            <ul className="agent-p-liste">
-              <li>Trier les demandes du support et y&nbsp;répondre.</li>
-              <li>Gérer les commandes et les&nbsp;fournisseurs.</li>
-              <li>Prospecter.</li>
-              <li>Automatiser des tâches de&nbsp;marketing.</li>
-            </ul>
-            <p>Une tâche faite dans un logiciel, ou recopiée d'un outil à l'autre, peut lui revenir. <a href={`${B}audit/`}>L'audit</a> vous dit&nbsp;lesquelles.</p>
-          </div>
-        </div>
-      </section>
+      <Bloc id="taches" titre={<>Ce que vous pouvez lui&nbsp;confier</>}>
+        <ul className="audit-p-liste">{TACHES.map(t => <li key={t}><p>{t}</p></li>)}</ul>
+        <p><a href={lien(B, pages, 'audit/', 'audit')}>L'audit</a> repère les tâches qu'il peut reprendre chez&nbsp;vous.</p>
+      </Bloc>
 
-      <section className="agent-p-bloc">
-        <div className="wrap agent-p-grille">
-          <h2 className="agent-p-h2">Il se branche sur vos&nbsp;logiciels</h2>
-          <div className="agent-p-corps">
-            <p className="grand">Vous gardez vos logiciels tels qu'ils&nbsp;sont.</p>
-            <p>Il tourne sur votre serveur, ou chez un hébergeur cloud européen qu'on met en place pour&nbsp;vous.</p>
-            <p>Avant de le brancher, on regarde avec vous <a href={`${B}#donnees`}>ce qui est confidentiel</a>.</p>
-          </div>
-        </div>
-      </section>
+      {/* Tom, 5 December 2026: no redevelopment, the agent is plugged in the right places; it runs on the
+          client's server or at a European cloud host Alcoria sets up (Alcoria hosts nothing itself) */}
+      <Bloc id="logiciels" titre={<>Il se branche sur vos&nbsp;logiciels</>}>
+        <p>Il tourne sur votre serveur ou chez un hébergeur cloud européen qu'on met en&nbsp;place.</p>
+        <p>Avant de le brancher, on regarde avec vous <a href={lien(B, pages, 'donnees-ia/', 'donnees')}>ce qui est confidentiel</a>.</p>
+      </Bloc>
 
-      <section className="agent-p-bloc">
-        <div className="wrap agent-p-grille">
-          <h2 className="agent-p-h2">Comment on le met en&nbsp;place</h2>
-          <ol className="agent-p-liste agent-p-etapes">
-            <li>On écrit la tâche comme elle la fait, avec des exemples pris chez&nbsp;vous.</li>
-            <li>On donne à l'agent l'accès aux logiciels dont il a&nbsp;besoin.</li>
-            <li>On le corrige jusqu'à ce que le résultat soit&nbsp;bon.</li>
-          </ol>
-        </div>
-      </section>
+      {/* how Tom teaches a task to an agent (Base Alcoria): written here in broad strokes only, since no agent
+          has been set up at a client yet (Tom, 5 December 2026: hypotheses, do not freeze them) */}
+      <Bloc id="mise-en-place" titre={<>Comment on le met en&nbsp;place</>}>
+        <p>On lui apprend la tâche comme vous la faites, à partir de vos exemples. Puis on le corrige jusqu'à ce que le résultat vous&nbsp;convienne.</p>
+      </Bloc>
 
-      <section className="agent-p-bloc">
-        <div className="wrap agent-p-grille">
-          <h2 className="agent-p-h2">Vous validez ce qu'il&nbsp;prépare</h2>
-          <div className="agent-p-corps">
-            <p className="grand">L'agent fait le travail d'exécution. La personne qui le supervise juge son travail et en&nbsp;répond.</p>
-            <p>Il peut attendre son accord à chaque étape, par exemple avant d'envoyer une réponse à un&nbsp;client.</p>
-          </div>
-        </div>
-      </section>
+      {/* Tom's comments on the landing page (n° 9 and 20): the AI executes, the human supervises, judges and is responsible */}
+      <Bloc id="validation" titre={<>Vous validez ce qu'il&nbsp;prépare</>}>
+        <p>Une personne de votre équipe valide son travail et en porte la responsabilité. L'agent peut attendre son accord avant de répondre à un&nbsp;client.</p>
+      </Bloc>
 
       {/* QUESTION: (Gabriel) que comprend le prix mensuel (mise en place, hébergement, ajustements) ? Y a-t-il des frais
           de départ ? Rien n'est écrit tant qu'il n'a pas répondu. Le prix vient de l'accueil (#prix), à valider par Gabriel. */}
-      <section className="agent-p-bloc agent-p-prix">
-        <div className="wrap agent-p-grille">
-          <h2 className="agent-p-h2">Le prix</h2>
-          <div className="agent-p-corps">
-            <p className="agent-p-montant"><small>à partir de </small>390&nbsp;€<small> HT par mois</small></p>
-            <p><a href={`${B}#prix`}>Tous nos prix</a></p>
-          </div>
-        </div>
-      </section>
+      <Prix lignes={[["Un agent au quotidien", null, <><small>à partir de </small>390&nbsp;€<small> HT par mois</small></>]]}
+        note={<a href={`${B}#prix`}>Tous nos prix</a>} />
 
-      <section className="agent-p-fin">
-        <div className="wrap">
-          <h2 className="h2">Quelle tâche voulez-vous lui&nbsp;confier&nbsp;?</h2>
-          <p><Button asChild><a href={`${B}#contact`}>Écrire à Tom et Gabriel <span className="fl" aria-hidden="true">→</span></a></Button></p>
-        </div>
-      </section>
+      <Fin B={B} titre={<>Quelle tâche voulez-vous lui&nbsp;confier&nbsp;?</>} />
     </main>
   );
 }
+
+export const Page = Agent;

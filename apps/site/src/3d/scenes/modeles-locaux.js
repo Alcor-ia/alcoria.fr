@@ -1,31 +1,40 @@
 // MODÈLES LOCAUX — deux rails. Une pile de documents de l'entreprise, posée dans les locaux (un socle
-// et un muret bas). Un aiguillage les trie. Rail 1 : les documents confidentiels (teinte foncée)
-// partent vers l'IA locale, un bloc laqué noir posé à l'intérieur du muret, et y entrent ; ils ne
-// sortent jamais. Rail 2 : les autres passent sous la station d'anonymisation (un patin descend, les
-// lignes de texte ressortent effacées), franchissent le muret par une porte et montent dans le nuage,
-// au loin. Lecture de gauche à droite, sans texte.
-// Pas de symbole : la page d'accueil le montre déjà à trois endroits (règle du site).
+// et un muret bas). Un aiguillage les trie. Rail 1 : les documents confidentiels (teinte foncée) vont à
+// l'IA installée chez vous, une armoire serveur en plâtre clair posée à l'intérieur du muret (grilles
+// d'aération, diodes, le petit symbole d'or floqué sur sa porte) : ils entrent par une fente sur le côté
+// et, derrière la porte vitrée, on les voit se ranger sur les étagères, qui montent d'un cran à chaque
+// arrivée. Rail 2 : les autres passent sous le rouleau d'une machine à effacer, floquée elle aussi (leurs
+// lignes ressortent effacées), franchissent le muret par une porte et montent dans le nuage, au loin.
+// Le nuage n'a pas de symbole : c'est l'IA d'un autre. Lecture de gauche à droite, sans texte.
+// Sources : Tom, 4 décembre 2026 (les deux rails) ; Tom, 5 décembre 2026, deux messages : « Vire les
+// humains sur toutes les animations. Fais juste des systèmes agentiques, des systèmes avec versus sans
+// l'IA, des systèmes d'anonymisation. Un truc clean, sans humains. » et « Je n'aime pas que ce soit tout le
+// temps Alcoria représenté par une boîte noire […] Je préfère qu'on voie qu'on met plusieurs petits outils
+// en place, et que le logo soit floqué sur des trucs qui existent. » D'où l'armoire et l'effaceuse
+// (_armoire-kit.js) à la place du bloc laqué noir.
 //
 // Boucle parfaite : un document quitte la pile toutes les 1,6 s, suivant un motif de 5 (2
-// confidentiels) ; la durée vaut 5 départs. L'état de chaque document dépend seulement de son âge.
+// confidentiels) ; la durée vaut 5 départs. L'état de chaque document dépend seulement de son âge ; sa
+// hauteur dans l'armoire, du nombre de documents confidentiels rangés après lui ; le rouleau tourne d'un
+// nombre entier de nervures par passage.
 //
-// Finition studio (déc. 2026), comme marque-conseil-audit : cyclorama papier, une seule clé à ombres
-// douces fixe, plâtre mat aux vraies dimensions, laque pour l'IA locale et l'aiguillage. Les
-// documents, leurs lignes et leurs lignes effacées sont 3 InstancedMesh.
+// Finition studio (déc. 2026) : cyclorama papier, une seule clé à ombres douces fixe, plâtre mat aux
+// vraies dimensions, or. Les documents, leurs lignes et leurs lignes effacées sont 3 InstancedMesh.
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { seg, smooth, smoother, TAU } from '../core/ease.js';
 import { look, cyclorama } from '../core/decor.js';
 import { finish, blockGeometry, softShadows, DEG } from './_marque-conseil-kit.js';
+import { armoire, effaceuse } from './_armoire-kit.js';
 
 const P = 1.6, PATTERN = [0, 1, 0, 0, 1];             // un départ toutes les P secondes ; 1 = confidentiel
-const V = 0.95, A0 = 0.45, DWELL = 0.8;               // vitesse, mise en route, arrêt sous la station
+const V = 0.95, A0 = 0.45, DWELL = 0.5;               // vitesse, mise en route, ralenti sous le rouleau
 export const meta = {
   title: 'Modèles locaux — deux rails',
   section: 'vos données restent chez vous',
   duration: P * PATTERN.length,
   loop: true,
-  poster: 1.8,                                        // le patin remonte : le document sort effacé
+  poster: 7.0,                                        // un document confidentiel entre dans l'armoire, un autre sort effacé du rouleau
   stage: { ...look('papier', { fogNear: 34, fogFar: 80 }), fov: 17, exposure: 0.94, envIntensity: 0.5,
     post: { ao: { radius: 0.5, intensity: 1.1 }, vignette: 0.2, grain: 0.028 } },
 };
@@ -36,10 +45,11 @@ const YR = Y0 + TRACK + DT / 2;                       // centre d'un document po
 const PX = -3.3, PZ = 0.15, RIM = Y0 + 0.12;         // la pile et le rebord de son bac
 const YT = RIM + 4 * DT + DT / 2;                     // centre du document du dessus
 const SWX = -1.55, Z1 = 1.0, Z2 = -0.78;              // aiguillage ; rails 1 (devant) et 2 (fond)
-const XS = 0.05, XL = 1.05, XW = 2.3;                 // station, IA locale, muret de droite (face extérieure)
+const XS = 0.05, XL = 1.6, XW = 2.3;                  // rouleau de l'effaceuse, armoire (centre), muret de droite (face extérieure)
 const XG = 1.12, ZO = -2.45;                          // porte dans le muret du fond ; fin du rail 2, dehors
 const CLOUD = new THREE.Vector3(1.05, 2.15, -3.55);
-const LIGHT = '#f3f0e9', DARK = '#5a554d', INK = '#4f4c47', PALE_INK = '#cdc6b9', ERASED = '#d6d1c7';
+const LIGHT = '#f3f0e9', DARK = '#5a554d', INK = '#4f4c47', PALE_INK = '#cdc6b9', ERASED = '#dcd7ce';
+const PITCH = 0.26, LV = 3;                            // pas du rayonnage de l'armoire, niveaux visibles derrière la vitre
 
 const v3 = (x, y, z) => new THREE.Vector3(x, y, z);
 const line = (a, b) => new THREE.LineCurve3(a, b);
@@ -118,7 +128,7 @@ export function setup(ctx) {
   const sky = new THREE.HemisphereLight('#ffffff', '#d9d2c4', 0.32);
   const rim = new THREE.DirectionalLight('#f1f4ff', 0.5); rim.position.set(6, 3.5, 8);
   const glint = new THREE.SpotLight('#ffffff', 0.25, 0, 0.5, 1, 0);       // un reflet bas sur la laque
-  glint.position.set(5.0, 0.7, 7.5); glint.target.position.set(XL, 0.3, Z1);
+  glint.position.set(5.0, 0.7, 7.5); glint.target.position.set(XL, 0.5, Z1);
   scene.add(key, key.target, sky, rim, glint, glint.target);
 
   const add = (geo, mat, { cast = true } = {}) => { const m = new THREE.Mesh(geo, mat); m.castShadow = cast; m.receiveShadow = true; scene.add(m); return m; };
@@ -130,7 +140,7 @@ export function setup(ctx) {
     line(v3(PX + 1.12, YR, PZ), v3(SWX, YR, PZ)),
   ]);
   const branch = (z) => cubic(v3(SWX, YR, PZ), v3(SWX + 0.62, YR, PZ), v3(SWX + 0.72, YR, z), v3(SWX + 1.34, YR, z));
-  const B1 = path([branch(Z1), line(v3(SWX + 1.34, YR, Z1), v3(XL + 0.05, YR, Z1))]);
+  const B1 = path([branch(Z1), line(v3(SWX + 1.34, YR, Z1), v3(XL, YR, Z1))]);
   const XT = XG - 0.58, ZT = Z2 - 0.58;               // le rail 2 tourne vers la porte du fond
   const B2 = path([branch(Z2), line(v3(SWX + 1.34, YR, Z2), v3(XT, YR, Z2)),
     cubic(v3(XT, YR, Z2), v3(XT + 0.32, YR, Z2), v3(XG, YR, ZT + 0.32), v3(XG, YR, ZT)),
@@ -166,7 +176,7 @@ export function setup(ctx) {
   const railTop = () => Y0 + TRACK;
   const feedPts = FEED.pts.filter(p => p.x > PX + 0.3 && p.y < YR + 0.001 || p.x > PX + 1.0);
   add(sweep(feedPts, DW + 0.1, { top: railTop, bot: 0, bevel: 0.004 }), railMat, { cast: false });
-  add(sweep(B1.pts.filter(p => p.x < XL), DW + 0.1, { top: railTop, bot: 0, bevel: 0.004 }), railMat, { cast: false });
+  add(sweep(B1.pts.filter(p => p.x < XL - 0.4), DW + 0.1, { top: railTop, bot: 0, bevel: 0.004 }), railMat, { cast: false });
   add(sweep(B2.pts.filter(p => p.y < YR + 0.001 && p.z > ZO - 0.3), DW + 0.1, { top: railTop, bot: 0, bevel: 0.004 }), railMat, { cast: false });
   // la rampe qui descend de la pile : son dessus suit le dessous des documents
   add(sweep(FEED.pts.filter(p => p.x > PX + 0.36 && p.x < PX + 1.16), DW + 0.1, { top: p => p.y - DT / 2, bot: 0, bevel: 0.004 }), railMat);
@@ -183,21 +193,10 @@ export function setup(ctx) {
   const tongue = add((() => { const g = blockGeometry(0.62, 0.012, 0.07, { r: 0.006, seg: 2 }); g.translate(0.28, 0, 0); return g; })(), finish.laque({ roughness: 0.35 }), { cast: false });
   tongue.position.set(SWX - 0.2, Y0 + TRACK - 0.001, PZ);
 
-  // --- l'IA locale : un bloc laqué noir, une fente à hauteur des documents
-  const ia = add(blockGeometry(0.84, 0.64, 0.84, { r: 0.045, joints: [0.8], gap: 0.014, inset: 0.02 }), finish.laque({ roughness: 0.4 }));
-  ia.position.set(XL, Y0 + 0.32, Z1);
-  const slot = add(new THREE.BoxGeometry(0.012, DT + 0.03, DW + 0.08), new THREE.MeshStandardMaterial({ color: '#030303', roughness: 1 }), { cast: false });
-  slot.position.set(XL - 0.42 - 0.002, Y0 + TRACK + (DT + 0.03) / 2, Z1);
-
-  // --- la station d'anonymisation : un portique en plâtre, un patin clair qui descend sur le document
-  const ZP = Z2 - DW / 2 - 0.2;                         // potence côté fond : rien ne cache le patin
-  const stPost = blockGeometry(0.12, 0.98, 0.12, { r: 0.028 }); stPost.translate(XS, 0.49, ZP);
-  const stArm = blockGeometry(0.12, 0.09, Z2 - ZP + 0.12, { r: 0.028 }); stArm.translate(XS, 0.93, (ZP + Z2) / 2 + 0.03);
-  add(mergeGeometries([stPost, stArm]), finish.platre('#cbc5ba')).position.y = Y0;
-  const shaft = new THREE.CylinderGeometry(0.024, 0.024, 0.7, 24); shaft.translate(0, 0.06 + 0.35, 0); shaft.deleteAttribute('uv');
-  const pad = blockGeometry(DL + 0.06, 0.06, DW + 0.06, { r: 0.022 }); pad.translate(0, 0.03, 0); pad.deleteAttribute('uv');
-  const head = add(mergeGeometries([pad, shaft.toNonIndexed()].map(g => g.index ? g.toNonIndexed() : g)), finish.platre('#f6f4ef', { roughness: 0.6, sheen: 0.3, sheenRoughness: 0.8 }));
-  const HEAD_UP = 0.46, HEAD_DOWN = TRACK + DT + 0.004;
+  // --- l'IA installée chez vous : une armoire serveur claire, porte vitrée, le symbole floqué sur la porte
+  const cab = armoire(scene, { x: XL, z: Z1, y0: Y0, w: 0.8, d: 0.58, h: 1.16, yIn: Y0 + TRACK, pitch: PITCH, lv: LV, slotW: DW + 0.1, slotH: 0.1, logo: 0.12 });
+  // --- l'anonymisation : la machine à effacer, un rouleau sous un capot floqué, sur le rail 2
+  const eff = effaceuse(scene, { x: XS, z: Z2, y: Y0 + TRACK, wd: DW, top: Y0 + TRACK + DT + 0.006, camTurn: Math.atan2(CAM.off[0], CAM.off[2]) });
 
   // --- le nuage, au loin : des sphères de plâtre très clair, en suspens
   const puffs = [[0, 0, 0, 0.56], [-0.6, -0.14, 0.06, 0.4], [0.62, -0.12, 0, 0.42], [-0.22, 0.3, -0.06, 0.44], [0.28, 0.28, 0.04, 0.4], [-0.95, -0.24, 0, 0.26], [0.98, -0.22, 0.02, 0.27]];
@@ -206,21 +205,18 @@ export function setup(ctx) {
   cloud.scale.set(1, 0.86, 0.8);
 
   // --- les documents (3 InstancedMesh : feuilles, lignes, lignes effacées)
-  const NI = 18;
+  const NI = 24, NL = 6;
   const docGeo = blockGeometry(DL, DT, DW, { r: 0.012, seg: 2 });
   const LX = [0.17, 0.115, 0.06, 0.005, -0.05, -0.105];
-  const lineGeo = mergeGeometries(LX.map((x, k) => {
-    const w = k === LX.length - 1 ? 0.17 : 0.28 - 0.035 * (k % 2);
-    const g = new THREE.BoxGeometry(0.024, 0.006, w); g.translate(x, DT / 2 + 0.002, -(0.28 - w) / 2); return g;
-  }));
-  // après la station, le texte disparaît sous une plage floue, unie
-  const eraseGeo = blockGeometry(0.34, 0.005, 0.32, { r: 0.0024, seg: 2 }); eraseGeo.translate(0.032, DT / 2 + 0.0015, 0);
-  const inst = (geo, mat, cast) => { const m = new THREE.InstancedMesh(geo, mat, NI); m.castShadow = cast; m.receiveShadow = true; m.frustumCulled = false; m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); scene.add(m); return m; };
-  const docs = inst(docGeo, finish.platre('#ffffff', { roughness: 0.74, sheen: 0.25, sheenRoughness: 0.9 }), true);
-  const lines = inst(lineGeo, finish.platre('#ffffff', { roughness: 0.9 }), false);
-  const erased = inst(eraseGeo, finish.platre(ERASED, { roughness: 0.95 }), false);
+  const LW = LX.map((_, k) => (k === NL - 1 ? 0.17 : 0.28 - 0.035 * (k % 2)));
+  const inst = (geo, mat, n, cast) => { const m = new THREE.InstancedMesh(geo, mat, n); m.castShadow = cast; m.receiveShadow = true; m.frustumCulled = false; m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); scene.add(m); return m; };
+  const docs = inst(docGeo, finish.platre('#ffffff', { roughness: 0.74, sheen: 0.25, sheenRoughness: 0.9 }), NI, true);
+  const lines = inst(new THREE.BoxGeometry(0.024, 0.006, 1), finish.platre('#ffffff', { roughness: 0.9 }), NI * NL, false);
+  const faded = inst(new THREE.BoxGeometry(0.03, 0.004, 1), finish.platre(ERASED, { roughness: 0.95 }), NI * NL, false);
   const cLight = new THREE.Color(LIGHT), cDark = new THREE.Color(DARK), cInk = new THREE.Color(INK), cPale = new THREE.Color(PALE_INK);
-  for (let i = 0; i < NI; i++) { docs.setColorAt(i, cLight); lines.setColorAt(i, cInk); }
+  for (let i = 0; i < NI; i++) docs.setColorAt(i, cLight);
+  for (let j = 0; j < NI * NL; j++) lines.setColorAt(j, cInk);
+  const LM = LX.map((x, l) => new THREE.Matrix4().makeTranslation(x, DT / 2 + 0.003, -(0.28 - LW[l]) / 2).multiply(new THREE.Matrix4().makeScale(1, 1, LW[l])));
 
   // un léger désordre dans la pile, périodique sur le motif
   const JIT = PATTERN.map((_, m) => [Math.sin(m * 2.4) * 0.022, Math.cos(m * 3.1) * 0.018, Math.sin(m * 1.7 + 1) * 5 * DEG]);
@@ -230,8 +226,14 @@ export function setup(ctx) {
   const o = { p: v3(), t: v3() };
   const sOf = a => a <= 0 ? 0 : a < A0 ? V * a * a / (2 * A0) : V * (a - A0 / 2);
   const aOf = s => s / V + A0 / 2;                      // inverse, au-delà de la mise en route
-  const W2 = 1.9 * DWELL, AC = aOf(S_ST) + DWELL / 2;   // arrêt sous la station, centré sur AC
+  const W2 = 1.7, AC = aOf(S_ST) + DWELL / 2;          // ralenti sous le rouleau, centré sur AC
   const AT_SW = aOf(S_SW);
+  // rail 1 : le document freine et s'arrête au centre de l'armoire, puis le rayonnage monte d'un cran
+  const S_END = S_SW + B1.L, DEC = 0.4, A_DEC = aOf(S_END - DEC), A_STOP = A_DEC + 2 * DEC / V, RISE = [A_STOP + 0.15, A_STOP + 0.8];
+  const rise = a => smoother(seg(a, RISE[0], RISE[1]));
+  // le rouleau tourne de la distance parcourue sous lui ; un passage complet vaut un nombre entier de nervures
+  const LS = eff.r * eff.RIB * Math.round((DL + 0.2) / (eff.r * eff.RIB));
+  const Mj = new THREE.Matrix4();
   const NPAT = PATTERN.length, conf = k => PATTERN[((k % NPAT) + NPAT) % NPAT] === 1;
 
   return {
@@ -250,12 +252,14 @@ export function setup(ctx) {
       const ang = (c) => (c ? -1 : 1) * 13 * DEG;
       tongue.rotation.y = ang(prevC) + (ang(nextC) - ang(prevC)) * tw;
 
-      let press = 0;
-      const kNow = Math.floor(t / P);
-      for (let k = kNow - 7; k <= kNow + 9; k++) {
+      let act = 0, angle = 0, pulse = 0, racked = 0;
+      const kNow = Math.floor(t / P), K0 = kNow - NI + 10;
+      for (let k = K0; k <= kNow; k++) if (conf(k)) racked += rise(t - k * P);
+      let above = racked;                                    // montées du rayonnage depuis le document k (inclus)
+      for (let k = K0; k <= kNow + 9; k++) {
         const i = ((k % NI) + NI) % NI, a = t - k * P, c = conf(k), m = ((k % NPAT) + NPAT) % NPAT;
-        docs.setColorAt(i, c ? cDark : cLight); lines.setColorAt(i, c ? cPale : cInk);
-        let erasedNow = false, hide = false;
+        docs.setColorAt(i, c ? cDark : cLight);
+        let eraseFrom = Infinity, hide = false;
         if (a < 0) {
           // dans la pile : le niveau descend d'un cran quand le document du dessus est parti
           const u = -a / P, n = Math.floor(u), fr = u - n;
@@ -267,31 +271,45 @@ export function setup(ctx) {
           M.compose(POS, Qt, ONE);
         } else {
           let s = sOf(a), pa = FEED, ss = s;
-          if (!c) {                                     // rail 2 : arrêt sous la station
-            const ae = a - DWELL * smoother(seg(a, AC - W2 / 2, AC + W2 / 2));
-            s = sOf(ae);
-            press = Math.max(press, smooth(seg(a, AC - 0.42, AC - 0.12)) * (1 - smooth(seg(a, AC + 0.12, AC + 0.42))));
-            erasedNow = a >= AC;
-          }
+          if (!c) {                                     // rail 2 : ralenti sous le rouleau, les lignes s'effacent
+            s = sOf(a - DWELL * smoother(seg(a, AC - W2 / 2, AC + W2 / 2)));
+            eraseFrom = S_ST - s;                       // lignes dont x local >= eraseFrom : passées sous le rouleau
+            const u = s - (S_ST - LS / 2);
+            angle += Math.min(LS, Math.max(0, u)) / eff.r;
+            if (u > 0 && u < LS) act = Math.max(act, Math.sin(Math.PI * u / LS));
+          } else if (a > A_DEC) s = S_END - DEC * (1 - Math.min(1, (a - A_DEC) / (A_STOP - A_DEC))) ** 2;
           if (s > S_SW) { pa = c ? B1 : B2; ss = s - S_SW; }
-          if (ss >= pa.L - 1e-3 && pa !== FEED) hide = true;
-          pa.at(ss, o);
+          if (!c && ss >= pa.L - 1e-3) hide = true;
+          pa.at(Math.min(ss, pa.L), o);
           Xa.copy(o.t); Za.crossVectors(Xa, UP).normalize(); Ya.crossVectors(Za, Xa);
           M.makeBasis(Xa, Ya, Za);
           // au départ, le document se remet d'équerre
           const [jx, jz, jy] = JIT[m], f = 1 - smooth(seg(a, 0, 0.45));
           if (f > 0) { Qj.setFromAxisAngle(UP, jy * f); M.premultiply(new THREE.Matrix4().makeRotationFromQuaternion(Qj)); o.p.x += jx * f; o.p.z += jz * f; }
+          if (c) {
+            // dans l'armoire : il monte d'un cran à chaque document rangé après lui
+            if (a >= A_STOP) { o.p.y = YR + PITCH * above; if (above > LV + 0.6) hide = true; }
+            pulse = Math.max(pulse, Math.sin(Math.PI * seg(a, A_STOP - 0.3, RISE[1] + 0.2)));
+            above -= rise(a);
+          }
           // dans le nuage, il rapetisse un peu en y entrant
           const shrink = !c && s > S_OUT ? 1 - 0.35 * smooth(seg(ss, B2.L - 0.9, B2.L)) : 1;
           M.scale(POS.set(shrink, shrink, shrink));
           M.setPosition(o.p);
         }
         docs.setMatrixAt(i, hide ? Z0 : M);
-        lines.setMatrixAt(i, hide || erasedNow ? Z0 : M);
-        erased.setMatrixAt(i, hide || !erasedNow ? Z0 : M);
+        for (let l = 0; l < NL; l++) {
+          const j = i * NL + l;
+          if (hide) { lines.setMatrixAt(j, Z0); faded.setMatrixAt(j, Z0); continue; }
+          Mj.multiplyMatrices(M, LM[l]);
+          const gone = LX[l] + 0.012 >= eraseFrom;
+          lines.setMatrixAt(j, gone ? Z0 : Mj); faded.setMatrixAt(j, gone ? Mj : Z0);
+          if (!gone) lines.setColorAt(j, c ? cPale : cInk);
+        }
       }
-      head.position.set(XS, Y0 + HEAD_DOWN + (HEAD_UP - HEAD_DOWN) * (1 - press), Z2);
-      for (const im of [docs, lines, erased]) im.instanceMatrix.needsUpdate = true;
+      cab.update(racked % 1, pulse);                     // diodes et symbole s'éclairent quand un document se range
+      eff.update(angle, act);                            // le symbole de l'effaceuse, quand elle travaille
+      for (const im of [docs, lines, faded]) im.instanceMatrix.needsUpdate = true;
       docs.instanceColor.needsUpdate = lines.instanceColor.needsUpdate = true;
     },
   };

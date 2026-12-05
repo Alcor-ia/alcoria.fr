@@ -4,13 +4,15 @@
    no scroll-reveal on text. Sizes use clamp() and svh; tested from 320x568 to 2560x1440. */
 
 @font-face { font-family: "Red Hat Display"; src: url(../f/red-hat-display-latin-wght-normal.woff2) format("woff2"); font-weight: 300 900; font-style: normal; font-display: swap; }
-@font-face { font-family: "Red Hat Display"; src: url(../f/red-hat-display-latin-wght-italic.woff2) format("woff2"); font-weight: 300 900; font-style: italic; font-display: swap; }
+/* italic: weight 500 only (the only one used), 14 kB instead of 32; Instrument Sans: only the letters of the
+   wordmark « alcoria » (lockup, footer), 1.5 kB instead of 17. Both cut with fonttools on 5 December 2026. */
+@font-face { font-family: "Red Hat Display"; src: url(../f/red-hat-display-latin-500-italic.woff2) format("woff2"); font-weight: 500; font-style: italic; font-display: swap; }
 @font-face { font-family: "Red Hat Text"; src: url(../f/red-hat-text-latin-wght-normal.woff2) format("woff2"); font-weight: 300 700; font-style: normal; font-display: swap; }
 @font-face { font-family: "Red Hat Mono"; src: url(../f/red-hat-mono-latin-500-normal.woff2) format("woff2"); font-weight: 500; font-display: swap; }
 @font-face { font-family: "Instrument Sans"; src: url(../f/instrument-sans-latin-500-normal.woff2) format("woff2"); font-weight: 500; font-display: swap; }
 
 :root {
-  --papier: #efede8; --papier2: #f6f5f1; --encre: #151514; --gris: #7b7a74; --texte2: #4f4e48; --trait: rgba(21,21,20,.16);
+  --papier: #efede8; --papier2: #f6f5f1; --encre: #151514; --gris: #6b6a64; --texte2: #4f4e48; --trait: rgba(21,21,20,.16);
   --nuit: #0e1733; --or: #e9c46a; --orpale: #f6e7bd; --orfonce: #8f6a17; --traitn: rgba(239,237,232,.16); --texten: rgba(239,237,232,.74);
   --f-titre: "Red Hat Display", "Helvetica Neue", Arial, sans-serif;
   --f-texte: "Red Hat Text", "Helvetica Neue", Arial, sans-serif;
@@ -39,7 +41,7 @@ p { text-wrap: pretty; }
 /* 3D slots */
 .scene { position: relative; overflow: hidden; background-size: cover; background-position: center; }
 .scene canvas, .scene .vid { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity .8s ease; }
-.scene .vid { object-fit: cover; }
+.scene .vid { object-fit: cover; transition: none; }   /* the video starts on the poster's pose: it replaces it at once (main.js) */
 .scene canvas.on, .scene .vid.on { opacity: 1; }
 
 /* buttons */
@@ -124,7 +126,7 @@ p { text-wrap: pretty; }
 /* tablets and phones */
 @media (max-width: 900px) {
   .hero-grid { grid-template-columns: 1fr; align-content: start; padding-top: calc(env(safe-area-inset-top, 0px) + 72px); gap: 0; }
-  .hero-sym { order: -1; width: min(78vw, 46svh); margin-bottom: -2svh; }
+  .hero-sym { order: -1; width: min(78vw, 46svh); margin-bottom: clamp(8px, 2svh, 20px); }   /* the scene box (navy) no longer covers the top of the title (Tom, 5 December 2026) */
   .hero h1 { font-size: clamp(2.1rem, min(9.6vw, 6.4svh), 4.4rem); }
   .deux, .nous-txt { grid-template-columns: 1fr; }
   .deux > div, .deux > div + div { padding: 0; border: 0; }
@@ -186,7 +188,7 @@ p { text-wrap: pretty; }
 .haut:hover { border-color: var(--or); }
 .geant { position: relative; height: clamp(190px, 31vw, 560px); margin-top: clamp(8px, 2vw, 24px); }
 .geant-c { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: crosshair; touch-action: pan-y; }
-.pied-bas { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px 24px; padding-block: 18px 22px; font-size: .85rem; color: rgba(239,237,232,.45); border-top: 1px solid var(--traitn); position: relative; }
+.pied-bas { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px 24px; padding-block: 18px 22px; font-size: .85rem; color: rgba(239,237,232,.6); border-top: 1px solid var(--traitn); position: relative; }
 @media (max-width: 900px) {
   .pied-haut { grid-template-columns: 1fr 1fr; }
   .heure { grid-row: 1; grid-column: 1 / -1; }
@@ -200,8 +202,6 @@ p { text-wrap: pretty; }
    scene replaces it, scenes3d.js, relais and frame.) */
 .hero-sym .scene { background-size: 196%; -webkit-mask-image: radial-gradient(closest-side, #000 78%, transparent); mask-image: radial-gradient(closest-side, #000 78%, transparent); }
 .hero-sym .scene .vid { transform: scale(1.105); }
-/* desktop: the live hero scene fades in over the poster of the same pose; a short fade keeps any small gap unseen */
-.hero-sym .scene canvas { transition-duration: .35s; }
 
 /* v1.7 blog: article pages and index. Reading column ~68ch, same type and palette as the landing. */
 .nav-droite { display: flex; align-items: center; gap: clamp(14px, 2.4vw, 28px); }
@@ -300,7 +300,7 @@ p { text-wrap: pretty; }
    and shows the page under the hero */
 .plonge.actif .hero:not(.plein-3d) .hero-sym { transform: translate(calc(var(--cx, 0px) * clamp(0, (var(--p, 0) - .1) * 3, 1)), calc(var(--cy, 0px) * clamp(0, (var(--p, 0) - .1) * 3, 1))) scale(calc(1 + pow(var(--p, 0), 2.6) * 26)); will-change: transform; }
 /* an mp4 frame enlarged that much shows its compression noise: the video fades before the zoom gets close
-   (phones normally get the live scene before this point, see main.js) */
+   (phones and machines without a GPU, see main.js) */
 .plonge.actif .hero:not(.plein-3d) .hero-sym .vid.on { opacity: clamp(0, calc((.55 - var(--p, 0)) * 10), 1); }
 .plonge.actif .hero:not(.plein-3d) .hero-txt { opacity: clamp(0, calc(1 - var(--p, 0) * 6), 1); }
 .plonge.actif .hero:not(.plein-3d) { --r: calc(pow(clamp(0, (var(--p, 0) - .5) * 2.86, 1), 2) * 130vmax - 24vmin);
@@ -538,4 +538,16 @@ p { text-wrap: pretty; }
   .agent-p-scene { max-width: none; margin-inline: calc(-1 * var(--gl)) calc(-1 * var(--gr)); }
 }
 .lien-detail a, .outils-liste h3 a { color: inherit; text-decoration: underline; text-decoration-color: var(--or); text-underline-offset: 4px; }
-.lien-detail { font: 600 1.05rem/1.4 var(--f-titre); }
+.lien-detail { font: 600 1.05rem/1.4 var(--f-titre); margin-top: 1.5rem; }
+
+/* v1.16 hero video (phones, machines without a GPU): its edge fades into the page. Safari converts video colours
+   on its own, so the video's navy can differ from the CSS navy by a shade and show as a square around the
+   symbol. The symbol stays within 62% of the radius at every moment of the loop, so the fade never touches it. */
+.hero-sym .scene .vid { -webkit-mask-image: radial-gradient(closest-side, #000 74%, transparent 98%); mask-image: radial-gradient(closest-side, #000 74%, transparent 98%); }
+
+/* v1.17 the title always paints above the scene box, whose navy background hid the top of its letters */
+.hero-txt { position: relative; z-index: 1; }
+/* 404 (Pages.jsx, Introuvable) */
+.introuvable .audit-p-liens { margin-top: 8px; }
+/* /contact/: the form band, night background as on the home page */
+.contact-p-form { margin-block: clamp(36px, 5vw, 64px); }

@@ -166,7 +166,10 @@ if (pied) {
   pied.addEventListener('pointermove', ou);
   pied.addEventListener('pointerdown', ou);
   pied.addEventListener('pointerleave', () => { ptr = null; cible = [0, 0]; });
-  let attente; new ResizeObserver(() => { clearTimeout(attente); attente = setTimeout(construire, 120); }).observe(c);
+  // the star field is sampled only when the footer comes near (it read a 1400 px canvas pixel by pixel at page
+  // load, a long task Lighthouse counted), then again after each resize
+  let attente; const ro = new ResizeObserver(() => { clearTimeout(attente); attente = setTimeout(construire, 120); });
+  new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); ro.observe(c); } }, { rootMargin: '800px 0px' }).observe(c);
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(c);
   requestAnimationFrame(boucle);
 }
