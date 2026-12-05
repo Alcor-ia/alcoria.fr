@@ -67,7 +67,7 @@ export function Accueil({ B, contact }) {
         <div className="audit-grid">
           <div className="audit-txt">
             <h2 className="h2">D'abord, on passe du temps avec vos&nbsp;équipes</h2>
-            <p className="grand">Dans vos locaux, on regarde travailler pendant des heures au moins une personne par&nbsp;service.</p>
+            <p className="grand">Dans vos locaux, on passe des heures à regarder travailler au moins une personne par&nbsp;service.</p>
             <p>Chacun nous dit ce qu'il reçoit, ce qu'il transmet à qui et le temps que ça&nbsp;prend.</p>
             <p>On vous demande ce que vous pensez de l'IA. Puis on regarde si ce qui compte pour la direction compte aussi pour les&nbsp;équipes.</p>
             <div className="cr">
