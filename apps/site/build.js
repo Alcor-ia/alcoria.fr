@@ -4,7 +4,7 @@
 //   bun run build --drafts     also builds articles marked `brouillon: true`
 // Bun only (no npm, no esbuild): Bun.build bundles the JS, Bun.YAML reads the article front matter.
 // Pages are React components (src/app), rendered to plain HTML here; only the contact form is made
-// interactive in the browser (js/contact.js). src/app/Accueil.jsx -> /index.html ; content/blog/*.md -> /blog/<slug>/index.html,
+// interactive in the browser (js/contact.js). src/app/Accueil.jsx -> /index.html ; src/app/Agent.jsx -> /agent-ia/index.html (draft) ; content/blog/*.md -> /blog/<slug>/index.html,
 // /blog/index.html, /blog/rss.xml. SEO files: sitemap.xml, robots.txt, llms.txt, JSON-LD on every page.
 // All internal links are relative (B = path back to the root), so dist/ also works from a sub-folder.
 // CSS: style.css (the house design system) + ui.css (Tailwind, for the shadcn components) -> one file.
@@ -18,6 +18,7 @@ import { Nav } from './src/app/Nav.jsx';
 import { Pied } from './src/app/Pied.jsx';
 import { Accueil } from './src/app/Accueil.jsx';
 import { Audit } from './src/app/Audit.jsx';
+import { Agent, page as pageAgent } from './src/app/Agent.jsx';
 import { TYPES, PageContenu, Hub, Taches } from './src/app/Contenu.jsx';
 import { ContactForm } from './src/app/ContactForm.jsx';
 
@@ -137,6 +138,8 @@ const descriptionsHub = {
 };
 
 const urlDe = c => `${TYPES[c.type].url}/${c.slug}/`;
+// offer pages written as React components (src/app), outside content/: same draft rule as the Markdown pages
+const offres = [pageAgent].filter(o => !o.brouillon || DRAFTS);
 const publies = l => l.filter(c => !c.brouillon);
 
 const rss = articles => `<?xml version="1.0" encoding="UTF-8"?>
@@ -167,11 +170,11 @@ ${Object.values(cfg.auteurs).map(a => `- ${a.nom}, ${a.role} : ${a.linkedin}`).j
 ## Pages
 - [Accueil](${URL0}/) : présentation, audit, prestations, prix, contact
 - [L'audit](${URL0}/audit/) : ce que Tom et Gabriel font pendant l'audit, le document remis, la suite et le prix
-${Object.entries(tout).filter(([, l]) => publies(l).length).map(([t, l]) => `\n## ${TYPES[t].hub}\n- [${TYPES[t].hub}](${URL0}/${TYPES[t].url}/)\n${publies(l).map(c => `- [${c.titre}](${URL0}/${urlDe(c)}) : ${c.description}`).join('\n')}`).join('\n')}
+${publies(offres).map(o => `- [${o.titre}](${URL0}/${o.chemin}) : ${o.description}`).join('\n')}${publies(offres).length ? '\n' : ''}${Object.entries(tout).filter(([, l]) => publies(l).length).map(([t, l]) => `\n## ${TYPES[t].hub}\n- [${TYPES[t].hub}](${URL0}/${TYPES[t].url}/)\n${publies(l).map(c => `- [${c.titre}](${URL0}/${urlDe(c)}) : ${c.description}`).join('\n')}`).join('\n')}
 `;
 
 const sitemap = tout => {
-  const urls = [`${URL0}/`, `${URL0}/audit/`];
+  const urls = [`${URL0}/`, `${URL0}/audit/`, ...publies(offres).map(o => `${URL0}/${o.chemin}`)];
   for (const [t, l] of Object.entries(tout)) if (publies(l).length) urls.push(`${URL0}/${TYPES[t].url}/`, ...publies(l).map(c => `${URL0}/${urlDe(c)}`));
   const lastmod = c => c.maj || c.date;
   const dates = Object.fromEntries(Object.values(tout).flat().filter(c => lastmod(c)).map(c => [`${URL0}/${urlDe(c)}`, iso(lastmod(c))]));
@@ -237,6 +240,17 @@ async function pages() {
     ld: [...ldBase, { '@type': 'Service', '@id': `${URL0}/audit/#service`, name: audit.nom, url: `${URL0}/audit/`, provider: { '@id': ORG_ID }, areaServed: cfg.zones.map(z => ({ '@type': 'AdministrativeArea', name: z })),
       offers: { '@type': 'Offer', price: audit.prixMin, priceCurrency: 'EUR', priceSpecification: { '@type': 'PriceSpecification', price: audit.prixMin, priceCurrency: 'EUR', valueAddedTaxIncluded: false }, description: audit.prix } },
       { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Accueil', item: `${URL0}/` }, { '@type': 'ListItem', position: 2, name: "L'audit", item: `${URL0}/audit/` }] }] }));
+  if (offres.includes(pageAgent)) {
+    const url = `${URL0}/${pageAgent.chemin}`;
+    await mkdir(`dist/${pageAgent.chemin}`, { recursive: true });
+    await writeFile(`dist/${pageAgent.chemin}index.html`, page({ chemin: pageAgent.chemin, titre: `${pageAgent.titre} · ${cfg.nom}`, description: pageAgent.description, hubs,
+      extraHead: pageAgent.brouillon ? '<meta name="robots" content="noindex">\n' : '',
+      corps: B => <Agent B={B} />,
+      ld: [...ldBase,
+        { '@type': 'Service', '@id': `${url}#service`, name: 'Un agent au quotidien', description: pageAgent.description, url, provider: { '@id': ORG_ID }, areaServed: cfg.zones.map(z => ({ '@type': 'AdministrativeArea', name: z })),
+          offers: { '@type': 'Offer', priceSpecification: { '@type': 'UnitPriceSpecification', minPrice: 390, priceCurrency: 'EUR', valueAddedTaxIncluded: false, unitText: 'mois' } } },
+        { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Accueil', item: `${URL0}/` }, { '@type': 'ListItem', position: 2, name: pageAgent.titre, item: url }] }] }));
+  }
   const fil = (type, c) => ({ '@type': 'BreadcrumbList', itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Accueil', item: `${URL0}/` },
     { '@type': 'ListItem', position: 2, name: TYPES[type].hub, item: `${URL0}/${TYPES[type].url}/` },
@@ -279,7 +293,7 @@ async function pages() {
   await writeFile('dist/sitemap.xml', sitemap(tout));
   await writeFile('dist/robots.txt', robots());
   await writeFile('dist/llms.txt', llms(tout));
-  console.log(`pages: accueil + ${Object.entries(tout).map(([t, l]) => `${l.length} ${t}`).join(', ')}${DRAFTS ? ' (brouillons compris)' : ''}`);
+  console.log(`pages: accueil + ${offres.length} offre(s) + ${Object.entries(tout).map(([t, l]) => `${l.length} ${t}`).join(', ')}${DRAFTS ? ' (brouillons compris)' : ''}`);
 }
 
 // ---------- assets ----------
