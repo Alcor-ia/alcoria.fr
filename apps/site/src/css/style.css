@@ -126,7 +126,7 @@ p { text-wrap: pretty; }
 /* tablets and phones */
 @media (max-width: 900px) {
   .hero-grid { grid-template-columns: 1fr; align-content: start; padding-top: calc(env(safe-area-inset-top, 0px) + 72px); gap: 0; }
-  .hero-sym { order: -1; width: min(78vw, 46svh); margin-bottom: -2svh; }
+  .hero-sym { order: -1; width: min(78vw, 46svh); margin-bottom: clamp(8px, 2svh, 20px); }   /* the scene box (navy) no longer covers the top of the title (Tom, 5 December 2026) */
   .hero h1 { font-size: clamp(2.1rem, min(9.6vw, 6.4svh), 4.4rem); }
   .deux, .nous-txt { grid-template-columns: 1fr; }
   .deux > div, .deux > div + div { padding: 0; border: 0; }
@@ -544,3 +544,6 @@ p { text-wrap: pretty; }
    on its own, so the video's navy can differ from the CSS navy by a shade and show as a square around the
    symbol. The symbol stays within 62% of the radius at every moment of the loop, so the fade never touches it. */
 .hero-sym .scene .vid { -webkit-mask-image: radial-gradient(closest-side, #000 74%, transparent 98%); mask-image: radial-gradient(closest-side, #000 74%, transparent 98%); }
+
+/* v1.17 the title always paints above the scene box, whose navy background hid the top of its letters */
+.hero-txt { position: relative; z-index: 1; }
