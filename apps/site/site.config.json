@@ -5,7 +5,7 @@
   "langue": "fr-FR",
   "titre": "Alcoria · Conseil et formation IA près d'Avignon",
   "description": "Conseil et formation IA près d'Avignon. On regarde avec vous où l'IA peut vous faire gagner du temps, puis on forme votre équipe.",
-  "resume": "Alcoria est une société de conseil et de formation en intelligence artificielle installée près d'Avignon (Vaucluse). Elle fait des audits d'entreprise d'un ou deux jours sur place pour décider quoi automatiser avec l'IA et dans quel ordre, des formations (initiation, ou pratique sur Claude, Claude Code ou Vibe, l'assistant de Mistral), des outils sur mesure, et un suivi quand une nouveauté touche le métier du client.",
+  "resume": "Alcoria est une société de conseil et de formation en intelligence artificielle installée près d'Avignon (Vaucluse). Elle fait des audits d'entreprise sur place, avec les équipes, pour décider où l'IA a sa place et dans quel ordre, des formations (de la découverte à la pratique sur les outils choisis), des outils sur mesure (d'un skill à la refonte d'un CRM ou d'un ERP), des agents branchés sur les logiciels de l'entreprise, et un suivi mensuel des nouveautés de l'IA.",
   "ville": "Avignon",
   "departement": "Vaucluse",
   "region": "Provence-Alpes-Côte d'Azur",
@@ -18,7 +18,7 @@
   "prestations": [
     {
       "nom": "Audit d'entreprise",
-      "description": "Un ou deux jours sur place, puis un document qui dit quoi automatiser avec l'IA et dans quel ordre.",
+      "description": "Dans vos locaux, avec vos équipes, puis un document : la carte de qui fait quoi, la même avec l'IA, et une proposition de travaux.",
       "prix": "2 400 € HT, peut être déduit si des outils sur mesure suivent",
       "prixMin": 2400
     },
