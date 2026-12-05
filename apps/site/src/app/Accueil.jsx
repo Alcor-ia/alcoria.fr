@@ -35,9 +35,10 @@ export function Accueil({ B, contact }) {
             </div>
             <div>
               <h2 className="fort">Vous utilisez déjà ChatGPT&nbsp;?</h2>
-              <p>Vous posez une question, il répond, et vous recopiez la réponse ailleurs. C'est l'IA en mode&nbsp;discussion.</p>
-              <p>Une IA peut aussi faire le travail. Elle lit les mails, remplit le logiciel, prépare le document, puis vous demande de&nbsp;valider.</p>
-              <p>C'est ce qu'on installe dans les entreprises. Si la vôtre ou celle d'un ami s'y intéresse, envoyez-leur cette&nbsp;page.</p>
+              <p>Vous lui posez une question, il répond, et vous recopiez la réponse ailleurs. Une IA peut aussi faire le travail elle-même, puis vous demander de&nbsp;valider.</p>
+              <p>Vous vous demandez peut-être si elle va vous remplacer. Vos tâches vont changer, c'est&nbsp;vrai.</p>
+              <p>Pour nous, le travail humain sera de donner une direction à l'IA et de juger ce qu'elle produit. Et c'est vous qui en&nbsp;répondrez.</p>
+              <p>Si votre entreprise ou celle d'un ami s'y intéresse, envoyez-leur cette&nbsp;page.</p>
             </div>
           </div>
         </div>
