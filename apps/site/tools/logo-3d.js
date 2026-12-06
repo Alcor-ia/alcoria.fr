@@ -126,7 +126,13 @@ pg.on('pageerror', e => console.error('erreur de page :', e.message));
 await pg.goto(`http://127.0.0.1:${srv.port}/`);
 await pg.waitForFunction(() => window.__logo, null, { timeout: 120000 });
 const ecrire = (f, buf) => { mkdirSync(path.dirname(f), { recursive: true }); writeFileSync(f, buf); console.log(path.relative(process.cwd(), f), `${Math.round(buf.length / 1024)} ko`); };
-const logo = async (teinte, px, o) => Buffer.from((await pg.evaluate(([S, T, px, o]) => window.__logo(S, T, px, o), [REGLAGES, typeof teinte === 'string' ? TEINTES[teinte] : teinte, px, o || {}])).split(',')[1], 'base64');
+const logo = async (teinte, px, o) => { const T = typeof teinte === 'string' ? TEINTES[teinte] : teinte;   // a tint may carry its own settings (T.reglages)
+  return Buffer.from((await pg.evaluate(([S, T, px, o]) => window.__logo(S, T, px, o), [{ ...REGLAGES, ...T.reglages }, T, px, o || {}])).split(',')[1], 'base64'); };
+if (process.env.ESSAI_ENCRE) {
+  const V = JSON.parse(process.env.ESSAI_ENCRE);
+  for (const [i, v] of V.entries()) ecrire(`/tmp/encre/${i}.png`, await logo({ ...TEINTES['encre-blanc'], ...v }, 800, { taille: 104 }));
+  await browser.close(); srv.stop(true); process.exit(0);
+}
 if (essai) {
   const dossier = path.resolve(args[args.indexOf('--essai') + 2]);
   for (const c of essai) ecrire(path.join(dossier, `or-${c.slice(1)}.png`), await logo({ ...TEINTES['or-nuit'], logo: c }, 900));
