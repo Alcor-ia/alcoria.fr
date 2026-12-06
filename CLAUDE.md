@@ -20,6 +20,7 @@ Site d'Alcoria (conseil et formation IA, Avignon). Monorepo bun, dépôt destin�
 - **Tout texte visible** suit `.claude/rules/copy.md`, même une ligne.
 - **Le contenu naît en brouillon** (`brouillon: true`). Seul l'auteur nommé retire la ligne, après relecture.
 - **Logo, nom ou présentation qui change : partout à la fois.** Chaque endroit (dépôt, `Alcor-ia/.github`, LinkedIn, GitHub, Cloudflare, fichiers de marque) est listé dans `.claude/rules/marque.md` ; la PR les reprend tous. Raison : Tom, 6 décembre 2026.
+- **Aucun commentaire inutile dans le code.** Un commentaire ne dit que ce que le code ne peut pas dire (une contrainte, un pourquoi non évident) ; il ne raconte ni la demande, ni la date, ni qui l'a voulu : ça va dans le message de commit ou la PR. Avant une PR, relis le diff dans l'esprit du skill `no-comments` de pstack (poteto). Raison : Tom, 6 décembre 2026.
 - `bun test` vert avant chaque PR : il vérifie aussi le contenu (`apps/site/tools/contenu.test.js`). Ne contourne jamais un test : corrige le texte.
 
 ## Travailler à deux
