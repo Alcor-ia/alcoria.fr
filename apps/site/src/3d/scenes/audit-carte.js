@@ -67,7 +67,7 @@ const LINKS = [[0, 1], [1, 2]];                           // les outils se parle
 const NW = 0.46;                                          // côté d'un bloc-poste
 const v3 = (x, y, z) => new THREE.Vector3(x, y, z);
 const CAM = { look: [0.0, 0.45, -0.2], off: [0.45, 8.6, 12.6], haut: [0.3, 12.2, 8.4] };
-const OR = () => finish.or({ color: '#d9b25a', roughness: 0.3, metalness: 0.85, envMapIntensity: 1.3, emissive: '#e9c46a', emissiveIntensity: 0.22 });
+const OR = () => finish.or({ color: '#e9ae38', roughness: 0.3, metalness: 0.85, envMapIntensity: 1.3, emissive: '#fabb3c', emissiveIntensity: 0.22 });
 
 /** arc d'un point à un autre, plus haut quand il va plus loin */
 function arc(a, b, lift) {

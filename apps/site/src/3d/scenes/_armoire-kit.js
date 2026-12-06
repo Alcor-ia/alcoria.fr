@@ -13,7 +13,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { finish, blockGeometry } from './_marque-conseil-kit.js';
 import { flocage } from '../core/flocage.js';
 
-export const or = (o = {}) => finish.or({ color: '#d9b25a', roughness: 0.3, metalness: 0.85, envMapIntensity: 1.3, emissive: '#e9c46a', emissiveIntensity: 0.22, ...o });
+export const or = (o = {}) => finish.or({ color: '#e9ae38', roughness: 0.3, metalness: 0.85, envMapIntensity: 1.3, emissive: '#fabb3c', emissiveIntensity: 0.22, ...o });
 
 export function merge(gs) {
   return mergeGeometries(gs.map(g => { const h = g.index ? g.toNonIndexed() : g; if (h.hasAttribute('uv')) h.deleteAttribute('uv'); return h; }));

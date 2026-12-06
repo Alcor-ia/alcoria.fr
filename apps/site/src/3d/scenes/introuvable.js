@@ -63,7 +63,7 @@ export const trace = (sCarte, i) => { const a = (((sCarte - i / NT) % 1) + 1) % 
 export const CW = 0.12, CH = 0.42, CD = 0.32;
 // le poteau : hauteurs des trois bagues tournantes, longueur de chaque flèche
 const PR = 0.045, HUB = 0.24, BAGUES = [1.05, 1.34, 1.63], LONG = [0.8, 0.66, 0.74], FH = 0.19, FT = 0.036;
-const or = (o = {}) => finish.or({ color: '#d9b25a', roughness: 0.3, metalness: 0.85, envMapIntensity: 1.3, emissive: '#e9c46a', emissiveIntensity: 0.24, ...o });
+const or = (o = {}) => finish.or({ color: '#e9ae38', roughness: 0.3, metalness: 0.85, envMapIntensity: 1.3, emissive: '#fabb3c', emissiveIntensity: 0.24, ...o });
 
 const at = (g, x, y, z) => { g.translate(x, y, z); return g; };
 const merge = gs => mergeGeometries(gs.map(g => { const h = g.index ? g.toNonIndexed() : g; h.deleteAttribute('uv'); return h; }));

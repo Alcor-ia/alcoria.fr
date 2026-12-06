@@ -9,7 +9,7 @@
 // All internal links are relative (B = path back to the root), so dist/ also works from a sub-folder.
 // CSS: style.css (the house design system) + ui.css (Tailwind, for the shadcn components) -> one file.
 import { cp, rm, mkdir, readFile, writeFile, readdir } from 'node:fs/promises';
-import { watch as fsWatch } from 'node:fs';
+import { watch as fsWatch, existsSync } from 'node:fs';
 import path from 'node:path';
 import { marked } from 'marked';
 import { renderToStaticMarkup, renderToString } from 'react-dom/server';
@@ -48,7 +48,7 @@ const ORG_ID = `${URL0}/#organisation`;
 const personne = k => ({ '@type': 'Person', '@id': `${URL0}/#${k}`, name: cfg.auteurs[k].nom, jobTitle: cfg.auteurs[k].role, worksFor: { '@id': ORG_ID }, sameAs: [cfg.auteurs[k].linkedin] });
 const organisation = () => ({
   '@type': 'ProfessionalService', '@id': ORG_ID, name: cfg.nom, url: `${URL0}/`, description: cfg.resume,
-  logo: `${URL0}/favicon.svg`, image: `${URL0}/og.png`, email: cfg.email,
+  logo: `${URL0}/icone-512.png`, image: `${URL0}/og.png`, email: cfg.email, sameAs: cfg.profils,
   contactPoint: { '@type': 'ContactPoint', contactType: 'customer service', email: cfg.email, url: `${URL0}/contact/`, availableLanguage: ['fr'], areaServed: 'FR' },
   address: { '@type': 'PostalAddress', addressLocality: cfg.ville, addressRegion: cfg.region, addressCountry: cfg.pays },
   areaServed: cfg.zones.map(z => ({ '@type': 'AdministrativeArea', name: z })),
@@ -66,6 +66,9 @@ function page({ chemin, titre, description, corps, type = 'website', ld = [], ex
   const depth = chemin.split('/').filter(Boolean).length;
   const B = base ?? (depth ? '../'.repeat(depth) : '');   // base: '/' for the 404 page, served at any address
   const canon = `${URL0}/${chemin}`;
+  // the share image of the page, made by tools/logo-3d.js; the home page's one until it exists
+  const ogPage = `og/${chemin.replace(/\/$/, '').replaceAll('/', '--')}.png`;
+  const og = chemin && existsSync(`public/${ogPage}`) ? ogPage : 'og.png';
   const nbArticles = hubs.blog;
   const body = ile(renderToStaticMarkup(<><Symbole /><Nav B={B} hubs={hubs} />{corps(B)}<Pied B={B} hubs={hubs} /></>));
   return `<!doctype html>
@@ -83,12 +86,18 @@ function page({ chemin, titre, description, corps, type = 'website', ld = [], ex
 <meta property="og:title" content="${esc(titre)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${canon}">
-<meta property="og:image" content="${URL0}/og.png">
+<meta property="og:image" content="${URL0}/${og}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${esc(titre)}">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="${URL0}/${og}">
 <link rel="icon" href="${B}favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="${B}apple-touch-icon.png">
+<link rel="manifest" href="${B}site.webmanifest">
 <link rel="alternate" type="text/markdown" href="index.md">
 <link rel="ai-catalog" href="${URL0}/.well-known/ai-catalog.json">
-${nbArticles ? `<link rel="alternate" type="application/rss+xml" title="Blog Alcoria" href="${B}blog/rss.xml">\n` : ''}<link rel="preload" href="${B}f/red-hat-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+${nbArticles ? `<link rel="alternate" type="application/rss+xml" title="Blog Alcoria" href="${B}blog/rss.xml">\n` : ''}<link rel="preload" href="${B}f/sora-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="${B}f/red-hat-text-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${B}css/style.css">
 <script type="module" src="${B}js/main.js"></script>

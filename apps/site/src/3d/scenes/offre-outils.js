@@ -47,7 +47,7 @@ const Y0 = 0.08, TRACK = 0.012, RW = 0.32;            // dessus du plateau, épa
 const DL = 0.3, DW = 0.22, DT = 0.02;                 // fiche : longueur (sens de la marche), largeur, épaisseur
 const YR = Y0 + TRACK + DT / 2;
 const R0 = 2.5, PZ = -0.42, OVAL = 0.72;             // plateau ovale
-const or = (o = {}) => finish.or({ color: '#d9b25a', roughness: 0.3, metalness: 0.85, envMapIntensity: 1.3, emissive: '#e9c46a', emissiveIntensity: 0.22, ...o });
+const or = (o = {}) => finish.or({ color: '#e9ae38', roughness: 0.3, metalness: 0.85, envMapIntensity: 1.3, emissive: '#fabb3c', emissiveIntensity: 0.22, ...o });
 
 const v3 = (x, y, z) => new THREE.Vector3(x, y, z);
 const UP = v3(0, 1, 0);

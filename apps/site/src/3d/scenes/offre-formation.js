@@ -56,7 +56,7 @@ const LOGO = 0.09;                                    // demi-largeur du symbole
 // l'âge d'un poste -> ce qui se passe (secondes)
 const A_ON = [0.05, 0.45], A_UP = [0.15, 0.7], A_SWAP = 0.88, A_DOWN = [1.0, 1.5], A_LOGO = [1.35, 1.75];
 const FADE = 8.35, FADE_STEP = 0.12, FADE_D = 0.85;   // le retour au blanc, poste après poste
-const OR = { color: '#d9b25a', roughness: 0.3, metalness: 0.85, envMapIntensity: 1.3, emissive: '#e9c46a', emissiveIntensity: 0.22 };
+const OR = { color: '#e9ae38', roughness: 0.3, metalness: 0.85, envMapIntensity: 1.3, emissive: '#fabb3c', emissiveIntensity: 0.22 };
 
 // en cadre étroit, la caméra monte un peu : les trois rangs se lisent sans se cacher
 const CAM = { look: [0, 0.4, 0.3], off: [0.5, 6.2, 9.0], haut: [0.3, 7.0, 5.9] };
