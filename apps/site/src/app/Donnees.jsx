@@ -44,7 +44,8 @@ export function Page({ B, pages }) {
 
       {/* Tom, 4 December 2026: two rails; past facts from .claude/rules/copy.md rule 6 and sources §0 */}
       <Bloc titre="Le confidentiel reste chez&nbsp;vous">
-        <p>Ces dossiers passent par une IA installée chez vous. Les autres peuvent être anonymisés avant de partir vers une IA en&nbsp;ligne.</p>
+        {/* « qui vous appartient »: Gabriel's essay, XVI, not named here (Tom, 6 December 2026) */}
+        <p>Ces dossiers passent par une IA installée chez vous, qui vous appartient. Les autres peuvent être anonymisés avant de partir vers une IA en&nbsp;ligne.</p>
         <p>Tom et Gabriel ont déjà déployé des modèles qui gardent les données dans l'entreprise, et des outils qui anonymisent les documents avant&nbsp;envoi.</p>
       </Bloc>
 

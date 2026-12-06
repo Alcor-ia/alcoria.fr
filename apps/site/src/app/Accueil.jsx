@@ -162,7 +162,8 @@ export function Accueil({ B, contact, pages }) {
             <h2 className="h2">Vous savez ce qui peut sortir de chez&nbsp;vous</h2>
             <p className="grand">Avant de choisir un outil, on repère ce qui est&nbsp;confidentiel.</p>
             <p>On suit vos règles internes et les lois qui s'appliquent, comme le RGPD, ou HDS pour les données de&nbsp;santé. L'accord de confidentialité est signé dès le&nbsp;départ.</p>
-            <p>Les dossiers confidentiels restent sur une IA installée chez vous. Les autres peuvent être anonymisés avant de&nbsp;partir.</p>
+            {/* « qui vous appartient »: Gabriel's essay, XVI (a model on your own servers, "de locataire à propriétaire"); Tom, 6 December 2026: rework existing lines, add nothing, don't name the essay outside his bio */}
+            <p>Les dossiers confidentiels restent sur une IA installée chez vous, qui vous appartient. Les autres peuvent être anonymisés avant de&nbsp;partir.</p>
             <p>Pour le reste, on prend Mistral, ou Claude et ChatGPT hébergés en Europe, qui ne s'entraînent pas sur vos&nbsp;données.</p>
           </div>
         </div>
