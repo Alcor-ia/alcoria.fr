@@ -48,7 +48,7 @@ const ORG_ID = `${URL0}/#organisation`;
 const personne = k => ({ '@type': 'Person', '@id': `${URL0}/#${k}`, name: cfg.auteurs[k].nom, jobTitle: cfg.auteurs[k].role, worksFor: { '@id': ORG_ID }, sameAs: [cfg.auteurs[k].linkedin] });
 const organisation = () => ({
   '@type': 'ProfessionalService', '@id': ORG_ID, name: cfg.nom, url: `${URL0}/`, description: cfg.resume,
-  logo: `${URL0}/favicon.svg`, image: `${URL0}/og.png`, email: cfg.email,
+  logo: `${URL0}/favicon.svg`, image: `${URL0}/og.png`, email: cfg.email, sameAs: cfg.profils,
   contactPoint: { '@type': 'ContactPoint', contactType: 'customer service', email: cfg.email, url: `${URL0}/contact/`, availableLanguage: ['fr'], areaServed: 'FR' },
   address: { '@type': 'PostalAddress', addressLocality: cfg.ville, addressRegion: cfg.region, addressCountry: cfg.pays },
   areaServed: cfg.zones.map(z => ({ '@type': 'AdministrativeArea', name: z })),

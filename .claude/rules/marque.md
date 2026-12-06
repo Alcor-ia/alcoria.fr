@@ -27,14 +27,14 @@ Les images :
 - `apps/site/src/3d/scenes/` : toutes les scènes montrent le symbole, entier ou floqué sur les outils, et la bannière GitHub (`github-banniere.js`, PR #19). Après un changement, chaque scène se refait avec `apps/site/tools/rendu-scene.js`, puis `videos-depart.js` et `videos-anim.js` : vidéos `apps/site/public/v/`, affiches `apps/site/public/p/` et `apps/site/public/a/`.
 
 Les textes et les données :
-- `apps/site/site.config.json` : `nom`, `titre`, `description`, `resume`, `email`. `apps/site/build.js` en tire title, meta, Open Graph, le JSON-LD de l'organisation (`logo` pointe vers `favicon.svg`, `image` vers `og.png`), `llms.txt` et le flux RSS.
+- `apps/site/site.config.json` : `nom`, `titre`, `description`, `resume`, `email`, `profils` (page LinkedIn de l'entreprise et organisation GitHub, repris dans le `sameAs` du JSON-LD). `apps/site/build.js` en tire title, meta, Open Graph, le JSON-LD de l'organisation (`logo` pointe vers `favicon.svg`, `image` vers `og.png`), `llms.txt` et le flux RSS.
 - `apps/site/agents/fichiers.js` (le skill `alcoria`, les fichiers `.well-known`, l'OpenAPI) et `apps/serveur/agents.js` (serveur MCP, `ai-catalog.json`, en-têtes) : présentation reprise en partie à la main dans les descriptions.
 - `apps/site/src/js/webmcp.js`, `apps/site/src/app/ContactForm.jsx` (description de l'outil), `apps/site/src/app/Pages.jsx` (page À propos), `apps/serveur/contact.js` (titre de la page de réponse).
 - `apps/serveur/agents.js` et `apps/worker/wrangler.jsonc` nomment `/favicon.svg` et `/og.png` (cache, fichiers servis sans le Worker). Un fichier renommé ou ajouté (icône PNG, manifeste) s'ajoute aux deux.
 - `apps/worker/wrangler.jsonc` et `.env.example` : nom d'expéditeur des e-mails, « Site Alcoria ».
 - `README.md`, `.claude/rules/site.md` (code couleur du logo), `.claude/product-marketing.md`.
 
-Absents aujourd'hui, à créer avec le prochain logo : icône PNG (`apple-touch-icon`), manifeste web, lien vers la page LinkedIn de l'entreprise et l'organisation GitHub dans le `sameAs` du JSON-LD.
+Absents aujourd'hui, à créer avec le prochain logo : icône PNG (`apple-touch-icon`), manifeste web.
 
 ## 2. Hors du dépôt, joignables par un agent
 - Dépôt `Alcor-ia/.github` : `profile/README.md` (texte repris de l'accueil), `profile/images/` (bannière et quatre scènes en WebP animé), `source/avatar.png` (avatar de l'organisation), `source/titre.html` et `source/titre.js` (nom sur la bannière, Sora 500).
@@ -43,7 +43,7 @@ Absents aujourd'hui, à créer avec le prochain logo : icône PNG (`apple-touch-
 
 ## 3. Comptes externes, à changer à la main
 - GitHub, organisation `Alcor-ia` : avatar, description (« Conseil et formation IA près d'Avignon »), site web.
-- LinkedIn, page de l'entreprise (créée par Tom le 6 décembre 2026) : logo, bannière, slogan, « À propos », site web. Profils de Tom et de Gabriel : bannière s'ils reprennent la marque.
+- LinkedIn, page de l'entreprise (https://www.linkedin.com/company/alcoria/, créée par Tom le 6 décembre 2026) : logo, bannière, slogan, « À propos », site web. Profils de Tom et de Gabriel : bannière s'ils reprennent la marque.
 - Cloudflare : rien de visible hors du site aujourd'hui. Une page d'erreur ou d'accès personnalisée créée plus tard s'ajoute ici.
 - Resend : nom d'expéditeur des e-mails du formulaire.
 - Fiches Google Business Profile, Bing Places, Apple Business Connect (pas encore créées, README) : logo, photo de couverture, description.
