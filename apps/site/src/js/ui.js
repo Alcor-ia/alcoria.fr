@@ -18,3 +18,8 @@ addEventListener('plonge', maj);
 nav.classList.add('fige');
 maj();
 requestAnimationFrame(() => requestAnimationFrame(() => nav.classList.remove('fige')));
+
+// smooth scrolling for links inside the page, switched on only once the page has loaded: the jump to the #section
+// of a link coming from another page stays instant (style.css, html.lisse)
+const lisse = () => requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.add('lisse')));
+if (document.readyState === 'complete') lisse(); else addEventListener('load', lisse, { once: true });
