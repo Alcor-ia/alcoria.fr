@@ -25,7 +25,7 @@ export function Accueil({ B, contact, pages }) {
                     <span className="etoiles" aria-hidden="true">★★★★★</span>
                     <span><strong>4,8</strong><small>/5</small><span className="sr"> de note moyenne en fin de formation</span></span>
                   </span>
-                  <span className="preuve-nb"><strong>150+</strong><small>personnes&nbsp;formées</small></span>
+                  <span className="preuve-nb"><strong>+150</strong><small>personnes&nbsp;formées</small></span>
                 </a>
               </div>
             </div>
