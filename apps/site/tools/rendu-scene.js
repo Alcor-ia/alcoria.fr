@@ -24,6 +24,8 @@ const meta = { duration: 8, loop: true, poster: 0, stage: {}, ...mod.meta };
 const c = document.getElementById('c');
 const stage = createStage(c, { ...meta.stage, pixelRatio: 1 });
 stage.setSize(${W}, ${H});
+// a frame narrower than 16:9 gets the zoom of the live slot (src/js/scenes3d.js), so a still shows what the page shows
+if (${W / H} < 16 / 9) { stage.camera.zoom = Math.max(0.42, Math.pow(${W / H} / (16 / 9), 0.8)); stage.camera.updateProjectionMatrix(); }
 const ctx = { THREE, stage, scene: stage.scene, camera: stage.camera, renderer: stage.renderer, params: {}, meta };
 const inst = (await mod.setup(ctx)) || {};
 window.__rendu = { meta, at(t) { stage.time = t; inst.update?.(t, ctx); stage.render(); return true; } };
