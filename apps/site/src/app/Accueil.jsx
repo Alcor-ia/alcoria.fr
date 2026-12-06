@@ -1,18 +1,22 @@
 import { Button } from './ui/button.jsx';
 import { Scene } from './Scene.jsx';
 import { lien } from './Offre.jsx';
+import { ruche, sansLogo, fournisseurs, outilsIA } from './logos.js';
 
-// The landing as a path (Tom, 5 December 2026): the hook, two readers (the manager, then anyone who uses
-// ChatGPT), what Alcoria sets up, one section per offer (audit, training, tools, data), why they do it,
-// who they are, then the prices and the contact. Facts: Tom's and Gabriel's written answers (Base Alcoria,
-// 3 December 2026, and Tom's messages of 4 and 5 December 2026) and .claude/rules/copy.md.
+// The landing as a path: the hook, two readers (the manager, then anyone who uses ChatGPT), the software the AI
+// plugs into, what Alcoria sets up, one section per offer, an example from first meeting to follow-up, the data,
+// who they are, the prices and the contact. Each section names itself for the side index (data-sommaire,
+// js/sommaire.js). Facts: Base Alcoria and .claude/rules/copy.md.
 export function Accueil({ B, contact, pages }) {
   const L = (chemin, ancre) => lien(B, pages, chemin, ancre);
+  const Detail = ({ chemin, children }) => (chemin === 'audit/' || pages?.[chemin]) && (
+    <p className="lien-detail"><a href={`${B}${chemin}`}>{children} <span aria-hidden="true">→</span></a></p>
+  );
   return (
     <main id="top">
       {/* 1. hero: scrolling down dives into the star of the symbol and comes out in the light (next section) */}
       <div className="plonge" data-plonge="">
-        <section className="hero">
+        <section className="hero" data-sommaire="Accueil">
           <div className="wrap hero-grid">
             <div className="hero-txt">
               <h1>Trouvons ensemble où l'IA vous fait gagner du&nbsp;temps</h1>
@@ -33,18 +37,20 @@ export function Accueil({ B, contact, pages }) {
               <Scene B={B} nom="fusion-or" poster="fusion-or.webp" plein dpr="2" zoom="1.75" />
             </div>
           </div>
+          <a className="defile" href="#pour-vous"><span className="defile-txt">Défiler</span><span className="defile-trait" aria-hidden="true" /></a>
           <div className="plonge-voile" aria-hidden="true" />
         </section>
       </div>
 
       {/* 2. two readers: the manager (friction, the fear of missing out, the data), then anyone who uses ChatGPT */}
-      <section className="pourqui">
+      <section className="pourqui" id="pour-vous" data-sommaire="Pour vous">
         <div className="wrap">
           <div className="deux">
             <div>
               <h2 className="fort">Vous dirigez l'entreprise&nbsp;?</h2>
               <p>Vos équipes perdent des heures entre deux services. Un mail attend sa réponse, un fichier est recopié d'un logiciel à l'autre. </p>
-              <p>Tout le monde vous parle d'IA, et vous vous demandez ce que vos concurrents en font déjà. Vous voulez aussi savoir où partent vos données. Entre les effets de mode et le manque de temps pour tester, difficile de savoir par où&nbsp;commencer.</p>
+              <p>Certains de vos concurrents s'en servent déjà. Plus vous attendez, plus le retard sera dur à&nbsp;rattraper.</p>
+              <p>Vous voulez aussi savoir où partent vos données. Entre les effets de mode et le manque de temps pour tester, difficile de savoir par où&nbsp;commencer.</p>
             </div>
             <div>
               <h2 className="fort">Vous utilisez déjà ChatGPT&nbsp;?</h2>
@@ -55,8 +61,20 @@ export function Accueil({ B, contact, pages }) {
         </div>
       </section>
 
+      <section className="logiciels" id="logiciels" data-sommaire="Vos logiciels">
+        <div className="wrap">
+          <h2 className="h2">Nous branchons l'IA sur les logiciels que vous avez&nbsp;déjà</h2>
+        </div>
+        <Ruche B={B} />
+        <div className="wrap logiciels-ia">
+          <p className="grand">Nous connaissons les IA des grands fournisseurs, et leurs&nbsp;outils.</p>
+          <Bande B={B} nom="Fournisseurs d'IA" items={fournisseurs} />
+          <Bande B={B} nom="Outils d'IA" items={outilsIA} />
+        </div>
+      </section>
+
       {/* 3. what Alcoria sets up: the view of each partner (Base Alcoria), then one line per offer, each a link */}
-      <section className="offre" id="offre">
+      <section className="offre" id="offre" data-sommaire="Notre offre">
         <div className="wrap offre-grid">
           <div className="offre-txt">
             <h2 className="h2">Ce que nous mettons en place chez&nbsp;vous</h2>
@@ -64,24 +82,43 @@ export function Accueil({ B, contact, pages }) {
             <p>Vous pouvez tout nous confier, ou une seule&nbsp;étape.</p>
           </div>
           <ol className="liste offre-liste">
-            <li><a href={L('audit/', 'audit')}><h3>L'audit</h3><p>Nous regardons vos équipes travailler et repérons où l'IA peut les&nbsp;aider.</p></a></li>
-            <li><a href={L('formation-ia/', 'formation')}><h3>La formation</h3><p>De la première découverte à la pratique sur les outils que vous aurez&nbsp;choisis.</p></a></li>
-            <li><a href={L('outils-sur-mesure/', 'outils')}><h3>Les outils sur mesure</h3><p>Un outil pour une tâche précise, ou tous vos logiciels internes repensés avec&nbsp;l'IA.</p></a></li>
-            <li><a href={L('suivi-ia/', 'suivi')}><h3>Le suivi</h3><p>Chaque mois, ce qui a changé dans l'IA et ce que ça change chez&nbsp;vous.</p></a></li>
-            <li><a href={L('donnees-ia/', 'donnees')}><h3>Vos données</h3><p>Ce qui est confidentiel reste chez vous. Le reste part anonymisé, ou chez un hébergeur&nbsp;européen.</p></a></li>
-            <li><a href="#pourquoi"><h3>Ce que ça change pour vos salariés</h3><p>Dès l'audit, nous vous aidons à conduire le&nbsp;changement.</p></a></li>
+            <li><a href="#audit"><h3>L'audit</h3><p>Nous regardons vos équipes travailler et repérons où l'IA peut les&nbsp;aider.</p></a></li>
+            <li><a href="#formation"><h3>La formation</h3><p>De la première découverte à la pratique sur les outils que vous aurez&nbsp;choisis.</p></a></li>
+            <li><a href="#outils"><h3>Les outils sur mesure</h3><p>Un outil pour une tâche précise, ou tous vos logiciels internes repensés avec&nbsp;l'IA.</p></a></li>
+            <li><a href="#suivi"><h3>Le suivi</h3><p>Chaque mois, ce qui a changé dans l'IA et ce que ça change chez&nbsp;vous.</p></a></li>
+            <li><a href="#donnees"><h3>Vos données</h3><p>Nous décidons avec vous ce qui peut sortir de chez vous, et ce qui&nbsp;reste.</p></a></li>
+          </ol>
+        </div>
+      </section>
+
+      <section className="exemple" id="exemple" data-sommaire="Un exemple">
+        <div className="wrap exemple-grid">
+          <div className="exemple-txt">
+            <h2 className="h2">À quoi ça ressemble, sur un&nbsp;exemple</h2>
+            <p className="grand">Prenons un cabinet de conseil de 20 personnes. Ses consultants passent beaucoup de temps à mettre leurs rapports en&nbsp;forme.</p>
+            <p className="exemple-note">Ce n'est qu'un exemple, il n'y a pas d'entreprise type. Nous adaptons les étapes, leur ordre et leur durée à vos&nbsp;besoins.</p>
+          </div>
+          <ol className="frise">
+            <li><h3>Le premier rendez-vous</h3><p>Vous nous dites ce qui vous prend du temps. Nous vous demandons ce que vous pensez de&nbsp;l'IA.</p></li>
+            <li><h3>L'audit, dans vos locaux</h3><p>Nous passons des heures avec un consultant et l'assistante. Chacun nous montre ce qu'il reçoit, ce qu'il transmet et le temps que ça&nbsp;prend.</p></li>
+            <li><h3>Le document et sa présentation</h3><p>Vous voyez qui fait quoi aujourd'hui, puis avec l'IA. Ici, la priorité serait un skill qui met chaque rapport à la forme du cabinet. Vous choisissez ce que vous&nbsp;lancez.</p></li>
+            <li><h3>La formation</h3><p>Une demi-journée pour toute l'équipe, puis une journée de pratique par groupe de huit. Chacun mène une de ses tâches au bout avec&nbsp;l'IA.</p></li>
+            <li><h3>L'outil</h3><p>Nous fabriquons le skill des rapports avec les consultants, en une demi-journée à quelques jours. Chaque rapport sort à la forme du cabinet, et son consultant le relit avant qu'il&nbsp;parte.</p></li>
+            <li><h3>La mesure</h3><p>Nous redemandons à chacun le temps que prend la tâche, et s'il préfère la nouvelle façon de&nbsp;faire.</p></li>
+            <li><h3>Le suivi</h3><p>Chaque mois, nous vous disons ce qui sort en IA et ce que ça change pour vos&nbsp;outils.</p></li>
           </ol>
         </div>
       </section>
 
       {/* 4. the audit: on site, with the employees (Tom's and Gabriel's method), and the report (Base Alcoria) */}
-      <section className="audit" id="audit">
+      <section className="audit" id="audit" data-sommaire="L'audit">
         <div className="audit-grid">
           <div className="audit-txt">
             <h2 className="h2">D'abord, nous passons du temps avec vos&nbsp;équipes</h2>
             <p className="grand">Dans vos locaux, nous passons des heures à regarder travailler au moins une personne par&nbsp;service.</p>
             <p>Chacun nous dit ce qu'il reçoit, ce qu'il transmet à qui et le temps que ça&nbsp;prend.</p>
             <p>Nous vous demandons ce que vous pensez de l'IA. Puis nous regardons si ce qui compte pour la direction compte aussi pour les&nbsp;équipes.</p>
+            <p>Nous parlons aussi de ce que l'IA change pour vos salariés, et vous aidons à conduire ce changement avec&nbsp;eux.</p>
             <div className="cr">
               <h3>Ce que vous recevez ensuite</h3>
               <ul>
@@ -90,7 +127,7 @@ export function Accueil({ B, contact, pages }) {
                 <li>Ce que l'IA pourrait changer dans votre activité ces prochaines années, jusqu'à votre modèle&nbsp;économique.</li>
                 <li>Une proposition de travaux pour la&nbsp;suite.</li>
               </ul>
-              <p className="lien-detail"><a href={`${B}audit/`}>Le détail de l'audit <span aria-hidden="true">→</span></a></p>
+              <Detail chemin="audit/">Le détail de l'audit</Detail>
             </div>
           </div>
           <div className="audit-sym" aria-hidden="true">
@@ -100,7 +137,7 @@ export function Accueil({ B, contact, pages }) {
       </section>
 
       {/* 5. training: the levels Tom listed on 5 December 2026, then the proof (one symbol per person trained) */}
-      <section className="presta" id="formation">
+      <section className="presta" id="formation" data-sommaire="La formation">
         <div className="presta-grid">
           <div className="presta-sym" aria-hidden="true">
             <Scene B={B} nom="marque-conseil-formation" poster="marque-conseil-formation.webp" dpr="1.5" differe />
@@ -113,6 +150,7 @@ export function Accueil({ B, contact, pages }) {
               <li><div><h3>Pour travailler avec l'IA tous les jours.</h3><p>Théorie et pratique sur l'outil choisi. Chacun mène une de ses tâches au bout avec&nbsp;l'IA.</p></div></li>
               <li><div><h3>Pour vos outils sur mesure.</h3><p>Nous formons chaque personne qui s'en sert, ou des référents qui aideront les&nbsp;autres.</p></div></li>
             </ol>
+            <Detail chemin="formation-ia/">Le détail des formations</Detail>
           </div>
         </div>
         {/* one symbol per person trained (js/essaim.js); the figures are the ones allowed by .claude/rules/copy.md */}
@@ -126,7 +164,7 @@ export function Accueil({ B, contact, pages }) {
       </section>
 
       {/* 6. custom tools: Tom's message of 5 December 2026 and Base Alcoria (skills, quick iterations, document assistant) */}
-      <section className="outils" id="outils">
+      <section className="outils" id="outils" data-sommaire="Les outils">
         <div className="wrap">
           <h2 className="h2">Puis nous fabriquons vos&nbsp;outils</h2>
           <div className="outils-grid">
@@ -134,6 +172,7 @@ export function Accueil({ B, contact, pages }) {
               <p className="grand">Tom et Gabriel ont déjà mis en production des applications d'IA complexes. Ils peuvent repenser tous vos logiciels internes autour de l'IA, jusqu'à votre CRM ou votre&nbsp;ERP.</p>
               <p>L'IA fait le travail d'exécution. Vos équipes gardent le savoir du métier, jugent ce qu'elle produit et en portent la&nbsp;responsabilité.</p>
               <p>Nous passons une journée avec chaque équipe pour fabriquer des outils faits pour sa façon de&nbsp;travailler. Ces outils se parlent entre eux, donc ce qu'une équipe transmet à une autre n'est plus recopié à la main. Vous testez chaque outil presque le jour même et nous l'ajustons. Quelqu'un de chez vous relit chaque document préparé par l'IA avant qu'il&nbsp;parte.</p>
+              <Detail chemin="outils-sur-mesure/">Le détail des outils sur mesure</Detail>
             </div>
             <ul className="outils-liste">
               <li><h3>Un skill</h3><p>Votre façon de faire une tâche (un rapport, un devis, une présentation…), écrite pour que l'IA la refasse comme&nbsp;vous.</p></li>
@@ -146,11 +185,12 @@ export function Accueil({ B, contact, pages }) {
       </section>
 
       {/* 6b. the monthly follow-up (Base Alcoria, « Suivi mensuel »: Gabriel's letter, Tom's additions) */}
-      <section className="outils suivi" id="suivi">
+      <section className="outils suivi" id="suivi" data-sommaire="Le suivi">
         <div className="wrap outils-grid">
           <div className="outils-txt">
             <h2 className="h2">Et chaque mois, nous vous disons ce qui&nbsp;change</h2>
             <p className="grand">L'IA bouge très vite. Nous suivons ses nouveautés et regardons ce qu'elles changent à ce que nous avons mis en place&nbsp;ensemble.</p>
+            <Detail chemin="suivi-ia/">Le détail du suivi</Detail>
           </div>
           <ul className="outils-liste suivi-liste">
             <li><p>Une newsletter chaque mois sur ce qui sort en&nbsp;IA.</p></li>
@@ -161,41 +201,31 @@ export function Accueil({ B, contact, pages }) {
         </div>
       </section>
 
-      {/* 7. governance and local models (Tom and Gabriel, Base Alcoria: classification, NDA, local models,
-          anonymisation, providers hosted in Europe) */}
-      <section className="audit donnees" id="donnees">
+      <section className="audit donnees" id="donnees" data-sommaire="Vos données">
         <div className="audit-grid">
           <div className="audit-sym" aria-hidden="true">
             <Scene B={B} nom="modeles-locaux" poster="modeles-locaux.webp" dpr="1.5" zoom="1.2" differe />
           </div>
           <div className="audit-txt">
             <h2 className="h2">Vous savez ce qui peut sortir de chez&nbsp;vous</h2>
-            <p className="grand">Avant de choisir un outil, nous repérons ce qui est&nbsp;confidentiel.</p>
-            <p>Nous suivons vos règles internes et les lois qui s'appliquent, comme le RGPD, ou HDS pour les données de&nbsp;santé. L'accord de confidentialité est signé dès le&nbsp;départ.</p>
-            <p>Les dossiers confidentiels restent sur une IA installée chez vous. Les autres peuvent être anonymisés avant de&nbsp;partir.</p>
-            <p>Pour le reste, nous prenons Mistral, ou Claude et ChatGPT hébergés en Europe, qui ne s'entraînent pas sur vos&nbsp;données.</p>
-          </div>
-        </div>
-      </section>
-
-      {/* 8. what they think, together (Base Alcoria, « Ce qu'ils pensent »: work, support, the time saved). Tom asked on
-          5 December 2026 to drop the separate views of each partner. */}
-      <section className="nous" id="pourquoi">
-        <div className="wrap">
-          <h2 className="h2">Ce que nous pensons de&nbsp;l'IA</h2>
-          <div className="nous-accord">
-            <p className="grand">Elle va reprendre une grande partie du travail&nbsp;salarié.</p>
-            <div className="nous-suite">
-              <p>Mise en place sans accompagnement, elle remplace des gens et laisse des outils&nbsp;fragiles.</p>
-              <p>Vous choisissez quoi faire du temps gagné, par exemple soigner le travail ou chercher de nouveaux&nbsp;marchés.</p>
-              <p>Nous en parlons dès l'audit, puis vous aidons à conduire ce changement avec votre&nbsp;équipe.</p>
-            </div>
+            <p className="grand">Nous vous aidons à décider ce qui peut partir vers une IA en ligne, et ce qui reste chez&nbsp;vous.</p>
+            <p>Il n'y a pas de réponse unique. Tout dépend de ce que vous jugez confidentiel, des lois qui s'appliquent, de vos valeurs et de votre&nbsp;budget.</p>
+            <ul className="donnees-liste">
+              <li>Nous classons vos documents avec vous&nbsp;: ce qui peut partir, ce qui part anonymisé, ce qui ne sort&nbsp;jamais.</li>
+              <li>Nous suivons vos règles internes et les textes qui s'appliquent, comme le RGPD, HDS pour la santé ou ISO&nbsp;27001.</li>
+              <li>Nous montrons à vos équipes ce qu'elles peuvent confier à une IA en&nbsp;ligne.</li>
+              <li>Un agent n'a que les accès dont sa tâche a besoin. Il lit les mails du support, sans pouvoir en supprimer ni ouvrir les&nbsp;autres.</li>
+              <li>Les dossiers confidentiels restent sur une IA installée chez vous, qui vous&nbsp;appartient.</li>
+              <li>Pour le reste, nous prenons Mistral, ou Claude et ChatGPT hébergés en Europe. Vos données ne servent pas à les&nbsp;entraîner.</li>
+            </ul>
+            <p>L'accord de confidentialité est signé dès le départ. Tom et Gabriel ont déjà déployé des modèles qui gardent les données en&nbsp;interne.</p>
+            <Detail chemin="donnees-ia/">Le détail sur vos données</Detail>
           </div>
         </div>
       </section>
 
       {/* 9. who they are (Base Alcoria, « Tom Andrieu » and « Gabriel Desbouis »; Tom's comments of 5 December 2026: only what supports the mission, both run the audits) */}
-      <section className="equipe" id="equipe">
+      <section className="equipe" id="equipe" data-sommaire="Tom et Gabriel">
         <div className="wrap">
           <h2 className="h2">Tom et&nbsp;Gabriel</h2>
           <p className="equipe-intro">Nous menons les audits ensemble et suivons ce qui sort en&nbsp;IA.</p>
@@ -220,23 +250,22 @@ export function Accueil({ B, contact, pages }) {
         </div>
       </section>
 
-      {/* 10. prices (Gabriel's grid, December 2026; training, tools, audit and agent reworded by Tom on 5 December 2026, to be approved by Gabriel) */}
-      <section className="prix" id="prix">
+      <section className="prix" id="prix" data-sommaire="Les prix">
         <div className="wrap">
           <h2 className="h2">Les prix</h2>
+          <p className="prix-intro">Nous comptons le plus souvent en journées. Après l'audit, nous chiffrons le reste avec&nbsp;vous.</p>
           <ul className="tarifs">
-            <li><div><h3><a href={`${B}audit/`}>L'audit</a></h3><p>Il peut être déduit du prix si vous nous confiez ensuite vos outils sur&nbsp;mesure.</p></div><span className="montant">2&nbsp;400&nbsp;€</span></li>
-            <li><div><h3><a href={L('formation-ia/', 'formation')}>La formation</a></h3><p>Une demi-journée pour découvrir l'IA, 500&nbsp;€. Une journée pour aller plus loin, 1&nbsp;000&nbsp;€. Par groupes de huit au&nbsp;plus.</p></div><span className="montant"><small>à partir de </small>500&nbsp;€</span></li>
-            <li><div><h3><a href={L('outils-sur-mesure/', 'outils')}>Les outils sur mesure</a></h3><p>D'un skill pour une tâche jusqu'à la refonte de votre CRM ou de votre ERP autour de l'IA. Nous les chiffrons avec&nbsp;vous.</p></div><span className="montant"><small>à partir de </small>1&nbsp;500&nbsp;€</span></li>
-            <li><div><h3><a href={L('agent-ia/', 'outils')}>Un agent au quotidien</a></h3><p>Il est branché sur vos logiciels et automatise des tâches complexes, comme répondre au support ou suivre les commandes.</p></div><span className="montant"><small>à partir de </small>390&nbsp;€<small>/mois</small></span></li>
-            <li><div><h3><a href={L('suivi-ia/', 'suivi')}>Le suivi</a></h3><p>Nous suivons les nouveautés de l'IA pour vous et vous proposons de faire évoluer ce que nous avons mis en place. Les petits ajustements sont&nbsp;compris.</p></div><span className="montant">300&nbsp;€<small>/mois</small></span></li>
+            <li><div><h3>L'audit</h3><p>Déduit du prix de la mise en place si vous la signez dans les trois&nbsp;mois.</p></div><span className="montant">2&nbsp;400&nbsp;€</span></li>
+            <li><div><h3>La formation</h3><p>Par groupe de huit au plus. La demi-journée de découverte coûte 500&nbsp;€.</p></div><span className="montant">1&nbsp;000&nbsp;€<small>/jour</small></span></li>
+            <li><div><h3>Le conseil et la fabrication d'outils</h3><p>Décomptés à la&nbsp;demi-journée.</p></div><span className="montant">800&nbsp;€<small>/jour</small></span></li>
+            <li><div><h3>Le suivi</h3><p>Engagement de douze&nbsp;mois.</p></div><span className="montant">300&nbsp;€<small>/mois</small></span></li>
           </ul>
-          <p className="tarifs-note">Prix hors taxes. Un projet plus large est chiffré après l'audit.</p>
+          <p className="tarifs-note">Prix hors&nbsp;taxes.</p>
         </div>
       </section>
 
       {/* 11. contact: the form is filled in by the build (pre-rendered island, see build.js) */}
-      <section className="contact" id="contact">
+      <section className="contact" id="contact" data-sommaire="Nous écrire">
         <div className="wrap">
           <h2 className="h2">Dites-nous ce qui vous prend du temps</h2>
           <div className="w-full" data-ile="contact" data-action={contact} />
@@ -244,5 +273,43 @@ export function Accueil({ B, contact, pages }) {
         </div>
       </section>
     </main>
+  );
+}
+
+function Ruche({ B }) {
+  const tuiles = [...ruche.map(l => ({ ...l })), ...sansLogo.map(nom => ({ nom }))];
+  const rangs = [0, 1, 2].map(r => tuiles.filter((_, i) => i % 3 === r));
+  return (
+    <div className="ruche">
+      <ul className="sr">{tuiles.map(t => <li key={t.nom}>{t.nom}</li>)}</ul>
+      <div className="ruche-rangs" aria-hidden="true">
+        {rangs.map((rang, r) => (
+          <div className="ruche-rang" key={r}>
+            {[0, 1].map(copie => (
+              <div className="ruche-suite" key={copie}>
+                {rang.map(t => (
+                  <span className="alveole" key={t.nom} title={t.nom}>
+                    {t.id ? <svg viewBox="0 0 24 24"><use href={`${B}logos/outils.svg#${t.id}`} /></svg> : <span className="alveole-nom">{t.nom}</span>}
+                  </span>
+                ))}
+              </div>
+            ))}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function Bande({ B, nom, items }) {
+  return (
+    <ul className="bande" aria-label={nom}>
+      {items.map(t => (
+        <li key={t.nom}>
+          {t.id && <svg viewBox="0 0 24 24" aria-hidden="true"><use href={`${B}logos/outils.svg#${t.id}`} /></svg>}
+          <span>{t.nom}</span>
+        </li>
+      ))}
+    </ul>
   );
 }
