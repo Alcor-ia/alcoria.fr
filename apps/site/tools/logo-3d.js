@@ -183,6 +183,8 @@ if (exportDir) {
   for (const t of ['or-nuit', 'blanc-nuit', 'encre-papier']) ecrire(path.join(exportDir, `symbole-3d-${t.split('-')[0]}-transparent-2048.png`), await logo(t, 2048, { fond: false }));
   // avatars (GitHub organisation, LinkedIn), often shown in a circle: the symbol smaller, so that no corner is cut
   for (const t of ['encre-blanc', 'or-nuit']) for (const px of [1024, 400]) ecrire(path.join(exportDir, `avatar-${t}-${px}.png`), await logo(t, px, { taille: 104 }));
-  await planche(`<div class="lockup" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:150px"><img src="${seul}" alt="">Alcoria</div>`, 2256, 382, path.join(exportDir, 'banniere-linkedin-2256x382.png'));
+  // LinkedIn cover of the company page (shown at 1128 × 191): the page's logo covers the bottom left, so the title starts further right
+  await planche(`<div style="position:absolute;left:600px;width:1100px;top:50%;transform:translateY(-50%);font:700 76px/1.1 'Sora';letter-spacing:-.03em;text-wrap:balance">${esc(OG.titre)}</div>
+<img src="${grand}" alt="" style="position:absolute;right:150px;top:50%;width:400px;height:400px;transform:translateY(-50%)">`, 2256, 382, path.join(exportDir, 'banniere-linkedin-2256x382.png'));
 }
 await browser.close(); srv.stop(true);
