@@ -16,6 +16,9 @@ import { Tete, Bloc, Liens, Fin, lien } from './Offre.jsx';
 // (XIII à XV), les relations avec les IA (VI à VIII), le coût d'un poste face à l'IA et les inégalités (IV, X,
 // XVII, XVIII). Raison : .claude/rules/copy.md, règle 4 (pas de peur) et le lecteur, un dirigeant de PME.
 //
+// La scène de l'en-tête (src/3d/scenes/regard-gabriel.js, Tom, 6 décembre 2026) montre les quatre blocs dans l'ordre,
+// sans rien ajouter au texte : si un bloc change, sa part de la scène change aussi.
+//
 // Publiée : Gabriel, auteur, a relu les captures de la PR 14 et validé le 5 décembre 2026 (« Ok vasy merge »).
 export const page = {
   chemin: 'regard-gabriel/',
@@ -33,7 +36,7 @@ export function Page({ B, pages }) {
       {/* no contact button up top: the reader has read nothing yet (copy-cutter and story-reviewer, 5 December 2026) */}
       <Tete B={B} fil={page.fil} titre={<>Ce que je pense de&nbsp;l'IA</>} contact={false}
         intro={<>Je suis Gabriel, cofondateur d'Alcoria. En 2026, j'ai écrit un essai personnel sur ce que l'IA change pour nous. Cette page en reprend quatre&nbsp;idées.</>}
-        scene={{ nom: 'modeles-locaux', poster: 'modeles-locaux.webp' }} />
+        scene={{ nom: 'regard-gabriel', poster: 'regard-gabriel.webp' }} />
 
       {/* essai : préambule (« j'admets que j'ai eu tort »), II (les ingénieurs qui délèguent leur code, 2025),
           IV §4 (tâches plus simples que nous le pensions), X §3 (textes rédigés selon des conventions, analyses
