@@ -34,7 +34,7 @@ const PX = 2.05, PZ = -0.55, PR = 2.25, PS = 0.6, PH = 0.2;          // centre, 
 const SX = 2.0, SY = 1.88, SZ = -0.5, SS = 0.74;                     // symbole : position et échelle
 const top = PH;
 
-const orBase = (o = {}) => finish.or({ color: '#d9b25a', roughness: 0.3, metalness: 0.85, envMapIntensity: 1.3, emissive: '#e9c46a', emissiveIntensity: 0.25, ...o });
+const orBase = (o = {}) => finish.or({ color: '#e9ae38', roughness: 0.3, metalness: 0.85, envMapIntensity: 1.3, emissive: '#fabb3c', emissiveIntensity: 0.25, ...o });
 const platre = (c = '#ece8e0', o = {}) => finish.platre(c, { roughness: 0.8, envMapIntensity: 0.07, ...o });
 const mesh = (parent, geo, m, cast = true) => { const x = new THREE.Mesh(geo, m); x.castShadow = cast; x.receiveShadow = true; parent.add(x); return x; };
 
