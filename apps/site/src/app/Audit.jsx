@@ -55,10 +55,8 @@ export function Audit({ B, pages }) {
       {/* price: Gabriel's grid (site.config.json, « Audit d'entreprise »), wording asked by Tom on 5 December 2026 */}
       {/* QUESTION: Gabriel valide-t-il « 2 400 € HT, peut être déduit si des outils sur mesure suivent » ? La grille
           (offres.diagnostic-dirigeant) dit encore « déduit de la mise en place si elle est signée dans les 3 mois ». */}
-      {/* QUESTION: le prix est-il le même quelle que soit la taille de l'entreprise ? Gabriel dit que la durée en
-          dépend (Base Alcoria, point non tranché n° 2). */}
       <Prix lignes={[
-        ["L'audit", <>Il peut être déduit si des outils sur mesure&nbsp;suivent.</>, <>2&nbsp;400&nbsp;€<small>HT</small></>],
+        ["L'audit", <>Deux jours chez vous, à deux, pour une entreprise d'une dizaine de personnes. Il peut être déduit si des outils sur mesure&nbsp;suivent.</>, <>2&nbsp;400&nbsp;€<small>HT</small></>],
       ]} />
 
       <Fin B={B} titre={<>Vous voulez que nous venions chez&nbsp;vous&nbsp;?</>} />

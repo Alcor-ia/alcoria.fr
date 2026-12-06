@@ -95,12 +95,12 @@ export function Accueil({ B, contact, pages }) {
         <div className="wrap exemple-grid">
           <div className="exemple-txt">
             <h2 className="h2">À quoi ça ressemble, sur un&nbsp;exemple</h2>
-            <p className="grand">Prenons un cabinet de conseil de 20 personnes. Ses consultants passent beaucoup de temps à mettre leurs rapports en&nbsp;forme.</p>
+            <p className="grand">Prenons un cabinet de conseil d'une dizaine de personnes. Ses consultants passent beaucoup de temps à mettre leurs rapports en&nbsp;forme.</p>
             <p className="exemple-note">Ce n'est qu'un exemple, il n'y a pas d'entreprise type. Nous adaptons les étapes, leur ordre et leur durée à vos&nbsp;besoins.</p>
           </div>
           <ol className="frise">
             <li><h3>Le premier rendez-vous</h3><p>Vous nous dites ce qui vous prend du temps. Nous vous demandons ce que vous pensez de&nbsp;l'IA.</p></li>
-            <li><h3>L'audit, dans vos locaux</h3><p>Nous passons des heures avec un consultant et l'assistante. Chacun nous montre ce qu'il reçoit, ce qu'il transmet et le temps que ça&nbsp;prend.</p></li>
+            <li><h3>L'audit, dans vos locaux</h3><p>Pendant deux jours, nous passons des heures avec un consultant et l'assistante. Chacun nous montre ce qu'il reçoit, ce qu'il transmet et le temps que ça&nbsp;prend.</p></li>
             <li><h3>Le document et sa présentation</h3><p>Vous voyez qui fait quoi aujourd'hui, puis avec l'IA. Ici, la priorité serait un skill qui met chaque rapport à la forme du cabinet. Vous choisissez ce que vous&nbsp;lancez.</p></li>
             <li><h3>La formation</h3><p>Une demi-journée pour toute l'équipe, puis une journée de pratique par groupe de huit. Chacun mène une de ses tâches au bout avec&nbsp;l'IA.</p></li>
             <li><h3>L'outil</h3><p>Nous fabriquons le skill des rapports avec les consultants, en une demi-journée à quelques jours. Chaque rapport sort à la forme du cabinet, et son consultant le relit avant qu'il&nbsp;parte.</p></li>
@@ -255,7 +255,7 @@ export function Accueil({ B, contact, pages }) {
           <h2 className="h2">Les prix</h2>
           <p className="prix-intro">Nous comptons le plus souvent en journées. Après l'audit, nous chiffrons le reste avec&nbsp;vous.</p>
           <ul className="tarifs">
-            <li><div><h3>L'audit</h3><p>Déduit du prix de la mise en place si vous la signez dans les trois&nbsp;mois.</p></div><span className="montant">2&nbsp;400&nbsp;€</span></li>
+            <li><div><h3>L'audit</h3><p>Deux jours chez vous, à deux, pour une entreprise d'une dizaine de personnes. Il peut être déduit si des outils sur mesure&nbsp;suivent.</p></div><span className="montant">2&nbsp;400&nbsp;€</span></li>
             <li><div><h3>La formation</h3><p>Par groupe de huit au plus. La demi-journée de découverte coûte 500&nbsp;€.</p></div><span className="montant">1&nbsp;000&nbsp;€<small>/jour</small></span></li>
             <li><div><h3>Le conseil et la fabrication d'outils</h3><p>Décomptés à la&nbsp;demi-journée.</p></div><span className="montant">800&nbsp;€<small>/jour</small></span></li>
             <li><div><h3>Le suivi</h3><p>Engagement de douze&nbsp;mois.</p></div><span className="montant">300&nbsp;€<small>/mois</small></span></li>
