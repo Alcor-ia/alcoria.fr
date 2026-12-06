@@ -1,23 +1,22 @@
 /* Alcoria — landing.
-   Palette and lockup from the identity in use (encre, gris, papier, nuit, or). Red Hat Display / Text,
+   Palette and lockup from the identity in use (encre, gris, papier, nuit, or). Sora for titles and the name, Red Hat Text,
    self-hosted. Rules: no cards, no shadows, symbol in 3 places (nav, hero, prestations), 3 animations,
    no scroll-reveal on text. Sizes use clamp() and svh; tested from 320x568 to 2560x1440. */
 
-@font-face { font-family: "Red Hat Display"; src: url(../f/red-hat-display-latin-wght-normal.woff2) format("woff2"); font-weight: 300 900; font-style: normal; font-display: swap; }
-/* italic: weight 500 only (the only one used), 14 kB instead of 32; Instrument Sans: only the letters of the
-   wordmark « alcoria » (lockup, footer), 1.5 kB instead of 17. Both cut with fonttools on 5 December 2026. */
-@font-face { font-family: "Red Hat Display"; src: url(../f/red-hat-display-latin-500-italic.woff2) format("woff2"); font-weight: 500; font-style: italic; font-display: swap; }
+@font-face { font-family: "Sora"; src: url(../f/sora-latin-wght-normal.woff2) format("woff2"); font-weight: 100 800; font-style: normal; font-display: swap; }
+/* Sora (titles, and the name « Alcoria » at 500): Tom, 6 December 2026. Sora has no italic: the two italic lines
+   (« et », the footer's message) keep Red Hat Display italic 500, declared as the italic of the same family. */
+@font-face { font-family: "Sora"; src: url(../f/red-hat-display-latin-500-italic.woff2) format("woff2"); font-weight: 500; font-style: italic; font-display: swap; }
 @font-face { font-family: "Red Hat Text"; src: url(../f/red-hat-text-latin-wght-normal.woff2) format("woff2"); font-weight: 300 700; font-style: normal; font-display: swap; }
 @font-face { font-family: "Red Hat Mono"; src: url(../f/red-hat-mono-latin-500-normal.woff2) format("woff2"); font-weight: 500; font-display: swap; }
-@font-face { font-family: "Instrument Sans"; src: url(../f/instrument-sans-latin-500-normal.woff2) format("woff2"); font-weight: 500; font-display: swap; }
 
 :root {
   --papier: #efede8; --papier2: #f6f5f1; --encre: #151514; --gris: #6b6a64; --texte2: #4f4e48; --trait: rgba(21,21,20,.16);
-  --nuit: #0e1733; --or: #e9c46a; --orpale: #f6e7bd; --orfonce: #8f6a17; --traitn: rgba(239,237,232,.16); --texten: rgba(239,237,232,.74);
-  --f-titre: "Red Hat Display", "Helvetica Neue", Arial, sans-serif;
+  --nuit: #0e1733; --or: #fabb3c; --orpale: #f6e7bd; --orfonce: #8f6a17; --traitn: rgba(239,237,232,.16); --texten: rgba(239,237,232,.74);
+  --f-titre: "Sora", "Helvetica Neue", Arial, sans-serif;
   --f-texte: "Red Hat Text", "Helvetica Neue", Arial, sans-serif;
   --f-mono: "Red Hat Mono", ui-monospace, Menlo, monospace;
-  --f-marque: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+  --f-marque: "Sora", "Helvetica Neue", Arial, sans-serif;
   --g: clamp(20px, 4.5vw, 72px);
   --gl: max(var(--g), env(safe-area-inset-left, 0px)); --gr: max(var(--g), env(safe-area-inset-right, 0px));
   --sec: clamp(80px, 10.5vw, 160px);
@@ -34,7 +33,7 @@ h1, h2, h3, p { margin: 0; }
 h1, h2, h3 { font-family: var(--f-titre); text-wrap: balance; }
 p { text-wrap: pretty; }
 .wrap { width: 100%; max-width: 1600px; margin-inline: auto; padding-left: var(--gl); padding-right: var(--gr); }
-.h2 { font-weight: 800; font-size: clamp(2.3rem, 5.2vw, 5.4rem); line-height: .95; letter-spacing: -.045em; }
+.h2 { font-weight: 800; font-size: clamp(2.3rem, 5.2vw, 5.4rem); line-height: .95; letter-spacing: -.03em; }
 .grand { font: 500 clamp(1.25rem, 1.9vw, 1.9rem)/1.3 var(--f-titre); letter-spacing: -.015em; }
 .fort { font-weight: 700; }
 
@@ -62,7 +61,7 @@ p { text-wrap: pretty; }
 /* nav: transparent over the hero, papier once past it */
 .nav { position: fixed; z-index: 20; inset: 0 0 auto; padding-top: env(safe-area-inset-top, 0px); color: var(--papier); transition: background-color .4s ease, color .4s ease, box-shadow .4s ease; }
 .nav-in { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 68px; }
-.lockup { display: inline-flex; align-items: center; gap: .42em; font: 500 1.35rem/1 var(--f-marque); letter-spacing: -.025em; text-decoration: none; --lg: var(--or); min-height: 44px; }
+.lockup { display: inline-flex; align-items: center; gap: .42em; font: 500 1.35rem/1 var(--f-marque); letter-spacing: -.03em; text-decoration: none; --lg: var(--or); min-height: 44px; }
 .lockup svg { width: 1.18em; height: 1.18em; flex: none; }
 .nav.fige, .nav.fige * { transition: none !important; }
 .nav.clair { background: rgba(239,237,232,.9); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); color: var(--encre); }
@@ -74,7 +73,7 @@ p { text-wrap: pretty; }
 .hero { background: var(--nuit); color: var(--papier); min-height: 100vh; min-height: 100svh; display: flex; overflow: hidden; }
 .hero-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: center; gap: clamp(16px, 3vw, 56px); padding-top: calc(env(safe-area-inset-top, 0px) + 96px); padding-bottom: clamp(40px, 6svh, 80px); }
 .hero-txt { display: grid; gap: clamp(22px, 3.2svh, 36px); }
-.hero h1 { font-weight: 800; font-size: clamp(2.4rem, min(6.2vw, 10.5svh), 8.4rem); line-height: .94; letter-spacing: -.05em; max-width: 12.5em; }
+.hero h1 { font-weight: 800; font-size: clamp(2.4rem, min(5.6vw, 9.6svh), 7.6rem); line-height: .94; letter-spacing: -.03em; max-width: 12.5em; }
 .hero .sous { font: 500 clamp(1.1rem, 1.5vw, 1.45rem)/1.4 var(--f-titre); color: var(--texten); }
 .hero .sous span { color: var(--or); }
 .hero-sym { position: relative; aspect-ratio: 1; width: 100%; max-height: 74svh; max-width: 74svh; justify-self: center; }   /* stays square: poster, video and live scene then match (see v1.6) */
@@ -108,7 +107,7 @@ p { text-wrap: pretty; }
 .liste li { display: grid; grid-template-columns: 3.2rem minmax(0, 1fr); gap: 12px; padding-block: clamp(22px, 2.6vw, 36px); border-top: 1px solid var(--traitn); }
 .liste li:last-child { border-bottom: 1px solid var(--traitn); }
 .liste .n { font: 500 .8rem/2.4 var(--f-mono); letter-spacing: .1em; color: var(--or); }
-.liste h3 { font-weight: 800; font-size: clamp(1.6rem, 2.6vw, 2.6rem); line-height: 1; letter-spacing: -.04em; margin-bottom: 10px; }
+.liste h3 { font-weight: 800; font-size: clamp(1.6rem, 2.6vw, 2.6rem); line-height: 1; letter-spacing: -.028em; margin-bottom: 10px; }
 .liste p { color: var(--texten); font-size: clamp(1.02rem, 1.25vw, 1.2rem); max-width: 26em; }
 
 /* 5. us */
@@ -186,7 +185,7 @@ p { text-wrap: pretty; }
 .pied a:hover { color: var(--or); }
 .pied-col a { font: 500 clamp(1rem, 1.25vw, 1.2rem)/1.5 var(--f-titre); }
 .heure { color: rgba(239,237,232,.6); font-size: .95rem; }
-.heure-h { font: 700 clamp(2.4rem, 4vw, 3.8rem)/.9 var(--f-titre); letter-spacing: -.04em; color: var(--papier); font-variant-numeric: tabular-nums; }
+.heure-h { font: 700 clamp(2.4rem, 4vw, 3.8rem)/.9 var(--f-titre); letter-spacing: -.028em; color: var(--papier); font-variant-numeric: tabular-nums; }
 .heure-h .sep { animation: clignote 2s steps(1) infinite; }
 @keyframes clignote { 50% { opacity: .25; } }
 .haut { justify-self: end; font: 500 .95rem/1 var(--f-titre); display: inline-flex; gap: .5em; align-items: center; min-height: 44px; padding: 0 1.1em; border: 1px solid var(--traitn); border-radius: 999px; }
@@ -217,7 +216,7 @@ p { text-wrap: pretty; }
 .fil { font: 500 .88rem/1.4 var(--f-texte); color: var(--gris); margin-bottom: clamp(28px, 4vw, 48px); }
 .fil a { text-decoration: none; }
 .fil a:hover { color: var(--encre); }
-.article-tete h1 { font-weight: 800; font-size: clamp(2.1rem, 4.6vw, 4rem); line-height: 1; letter-spacing: -.04em; }
+.article-tete h1 { font-weight: 800; font-size: clamp(2.1rem, 4.6vw, 4rem); line-height: 1; letter-spacing: -.028em; }
 .article-meta { display: block; margin-top: 1.2em; font: 500 .9rem/1.5 var(--f-texte); color: var(--gris); }
 .article-meta a { text-decoration: none; color: var(--encre); }
 .prose { margin-top: clamp(36px, 5vw, 64px); font-size: clamp(1.05rem, 1.2vw, 1.18rem); line-height: 1.7; color: var(--encre); }
@@ -372,7 +371,7 @@ p { text-wrap: pretty; }
 .chiffres { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: clamp(32px, 5vw, 96px); padding-top: clamp(48px, 6vw, 96px); padding-bottom: var(--sec); border-top: 1px solid var(--traitn); }
 .chiffres-txt { display: grid; gap: clamp(20px, 3vw, 40px); }
 .chiffre { display: grid; gap: 10px; }
-.chiffre strong { font: 800 clamp(2.6rem, 5.6vw, 5.6rem)/.92 var(--f-titre); letter-spacing: -.05em; color: var(--or); font-variant-numeric: tabular-nums; }
+.chiffre strong { font: 800 clamp(2.6rem, 5.6vw, 5.6rem)/.92 var(--f-titre); letter-spacing: -.03em; color: var(--or); font-variant-numeric: tabular-nums; }
 .chiffre span { font: 500 clamp(1.1rem, 1.5vw, 1.45rem)/1.3 var(--f-titre); color: var(--texten); }
 .chiffres-source { font-size: .95rem; line-height: 1.5; color: var(--texten); max-width: 30em; }
 .essaim { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: clamp(6px, 1vw, 14px); --lg: var(--or); }
@@ -480,7 +479,7 @@ p { text-wrap: pretty; }
 .audit-p-tete-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: 92svh; max-width: 1600px; margin-inline: auto; }
 .audit-p-tete-txt { align-self: center; display: grid; gap: clamp(16px, 2vw, 26px); padding: calc(68px + env(safe-area-inset-top, 0px) + clamp(32px, 5vw, 80px)) clamp(24px, 4vw, 72px) var(--sec) var(--gl); }
 .audit-p-tete-txt .fil { margin-bottom: 0; }
-.audit-p-tete h1 { font-weight: 800; font-size: clamp(2.4rem, 5.4vw, 5.6rem); line-height: .95; letter-spacing: -.045em; max-width: 9em; }
+.audit-p-tete h1 { font-weight: 800; font-size: clamp(2.4rem, 5.4vw, 5.6rem); line-height: .95; letter-spacing: -.03em; max-width: 9em; }
 .audit-p-tete .grand { max-width: 22em; }
 .audit-p-tete-txt p:not(.grand) { margin-top: 8px; }
 .audit-p-sym { position: relative; min-height: 420px; }
@@ -488,7 +487,7 @@ p { text-wrap: pretty; }
 .audit-p-sec { padding-block: clamp(56px, 7vw, 112px); border-top: 1px solid var(--trait); }
 .audit-p-tete + .audit-p-sec { border-top: 0; }
 .audit-p-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); column-gap: clamp(36px, 5vw, 96px); row-gap: 24px; align-items: start; }
-.audit-p-h2 { font-weight: 800; font-size: clamp(1.9rem, 3.6vw, 3.6rem); line-height: 1; letter-spacing: -.04em; max-width: 11em; }
+.audit-p-h2 { font-weight: 800; font-size: clamp(1.9rem, 3.6vw, 3.6rem); line-height: 1; letter-spacing: -.028em; max-width: 11em; }
 @media (min-width: 901px) { .audit-p-h2 { position: sticky; top: 110px; } }
 .audit-p-txt { display: grid; gap: clamp(12px, 1.4vw, 18px); }
 .audit-p-txt > p { font-size: clamp(1.05rem, 1.35vw, 1.3rem); color: var(--texte2); max-width: 30em; }
@@ -515,14 +514,14 @@ p { text-wrap: pretty; }
    under the title, then one section per question: title on the left, text on the right. Lines, no cards. */
 .agent-p-tete { padding-top: calc(68px + env(safe-area-inset-top, 0px) + clamp(40px, 7vw, 110px)); }
 .agent-p-tete .wrap:first-child { display: grid; gap: clamp(20px, 2.6vw, 32px); justify-items: start; }
-.agent-p-tete h1 { font-weight: 800; font-size: clamp(2.6rem, 7vw, 7.2rem); line-height: .94; letter-spacing: -.05em; }
+.agent-p-tete h1 { font-weight: 800; font-size: clamp(2.6rem, 7vw, 7.2rem); line-height: .94; letter-spacing: -.03em; }
 .agent-p-sous { color: var(--texte2); max-width: 24em; }
 .agent-p-scene { position: relative; aspect-ratio: 16 / 9; max-width: min(100%, 136svh); margin: clamp(24px, 4vw, 56px) auto 0; }
 .agent-p-scene .scene { position: absolute; inset: 0; background-color: var(--papier);
   -webkit-mask-image: radial-gradient(closest-side, #000 74%, transparent); mask-image: radial-gradient(closest-side, #000 74%, transparent); }
 .agent-p-bloc { padding-block: clamp(56px, 7vw, 112px); border-top: 1px solid var(--trait); }
 .agent-p-grille { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: clamp(24px, 6vw, 120px); align-items: start; }
-.agent-p-h2 { font-weight: 800; font-size: clamp(1.9rem, 3.6vw, 3.6rem); line-height: 1; letter-spacing: -.04em; max-width: 11em; }
+.agent-p-h2 { font-weight: 800; font-size: clamp(1.9rem, 3.6vw, 3.6rem); line-height: 1; letter-spacing: -.028em; max-width: 11em; }
 .agent-p-corps { display: grid; gap: clamp(14px, 1.8vw, 22px); }
 .agent-p-corps > p:not(.grand) { color: var(--texte2); font-size: clamp(1.05rem, 1.35vw, 1.3rem); max-width: 30em; }
 .agent-p-corps a { color: var(--encre); text-decoration: underline; text-decoration-color: var(--or); text-decoration-thickness: 2px; text-underline-offset: 4px; }
@@ -532,7 +531,7 @@ p { text-wrap: pretty; }
 .agent-p-etapes { counter-reset: etape; }
 .agent-p-etapes li { counter-increment: etape; display: grid; grid-template-columns: 2.6rem minmax(0, 1fr); }
 .agent-p-etapes li::before { content: counter(etape, decimal-leading-zero); font: 500 .85rem/2.2 var(--f-mono); letter-spacing: .08em; color: var(--orfonce); }
-.agent-p-corps > p.agent-p-montant { color: var(--encre); font: 800 clamp(2.2rem, 4.4vw, 4.2rem)/1 var(--f-titre); letter-spacing: -.04em; }
+.agent-p-corps > p.agent-p-montant { color: var(--encre); font: 800 clamp(2.2rem, 4.4vw, 4.2rem)/1 var(--f-titre); letter-spacing: -.028em; }
 .agent-p-montant small { font-size: .38em; font-weight: 600; color: var(--gris); letter-spacing: 0; }
 .agent-p-prix { background: var(--papier2); }
 .agent-p-fin { background: var(--nuit); color: var(--papier); padding-block: var(--sec); }

@@ -57,7 +57,7 @@ const SPOT = 0.27;                                   // place de la fiche sur le
 const ANGLES = [-36, -108, 180, 108, 36].map(a => a * DEG);
 const ROT = [0.35, 0.5, -0.3, -0.45, -0.35];           // orientation de chaque objet, pour la caméra
 const OBJ = 1.3;                                      // échelle des objets
-const or = (o = {}) => finish.or({ color: '#d9b25a', roughness: 0.3, metalness: 0.85, envMapIntensity: 1.3, emissive: '#e9c46a', emissiveIntensity: 0.22, ...o });
+const or = (o = {}) => finish.or({ color: '#e9ae38', roughness: 0.3, metalness: 0.85, envMapIntensity: 1.3, emissive: '#fabb3c', emissiveIntensity: 0.22, ...o });
 
 const v3 = (x, y, z) => new THREE.Vector3(x, y, z);
 const UP = v3(0, 1, 0);

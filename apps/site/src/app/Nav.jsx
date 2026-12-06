@@ -5,7 +5,7 @@ export function Nav({ B, hubs = {} }) {
   return (
     <header className="nav">
       <div className="wrap nav-in">
-        <a className="lockup" href={`${B}#top`} aria-label="Alcoria, accueil"><svg aria-hidden="true"><use href="#alc" /></svg>alcoria</a>
+        <a className="lockup" href={`${B}#top`} aria-label="Alcoria, accueil"><svg aria-hidden="true"><use href="#alc" /></svg>Alcoria</a>
         <div className="nav-droite">
           {hubs.formations > 0 && <a className="nav-lien" href={`${B}formations/`}>Formations</a>}
           {hubs.metiers > 0 && <a className="nav-lien" href={`${B}ia-pour/`}>Métiers</a>}

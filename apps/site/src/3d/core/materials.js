@@ -1,5 +1,5 @@
 // Named materials in the Alcoria palette. mat('encre') returns a new material each call.
-// Override anything: mat('verre', { color: '#e9c46a', roughness: .3 }).
+// Override anything: mat('verre', { color: '#fabb3c', roughness: .3 }).
 import * as THREE from 'three';
 import { palette as P } from './brand.js';
 
@@ -37,7 +37,7 @@ export function mat(name, overrides = {}) {
 export const pairs = {
   papier: () => [mat('encre'), mat('gris')],       // logo on light ground (charte main)
   nuit:   () => [mat('papier'), mat('grisInv')],   // inverted logo on night
-  or:     () => [mat('or'), mat('orBrosse', { color: '#b8913f' })], // night-and-gold, two golds
+  or:     () => [mat('or'), mat('orBrosse', { color: '#c58f2c' })], // night-and-gold, two golds
   verre:  () => [mat('verre'), mat('verreDepoli')],
   chrome: () => [mat('chrome'), mat('encre')],
 };
