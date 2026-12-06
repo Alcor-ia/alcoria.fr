@@ -21,8 +21,11 @@ export function Accueil({ B, contact, pages }) {
                 <Button asChild><a href="#contact">Écrire à Tom et Gabriel <span className="fl" aria-hidden="true">→</span></a></Button>
                 {/* the proof, up from the training section (Tom, 6 December 2026): the two figures of .claude/rules/copy.md rule 6 */}
                 <a className="preuve" href="#formation">
-                  <span className="etoiles" aria-hidden="true">★★★★★</span>
-                  <span><strong>4,81/5</strong><span className="sr"> de note moyenne en fin de formation</span> · plus de 150 personnes&nbsp;formées</span>
+                  <span className="preuve-note">
+                    <span className="etoiles" aria-hidden="true">★★★★★</span>
+                    <span><strong>4,8</strong><small>/5</small><span className="sr"> de note moyenne en fin de formation</span></span>
+                  </span>
+                  <span className="preuve-nb"><strong>150+</strong><small>personnes&nbsp;formées</small></span>
                 </a>
               </div>
             </div>
