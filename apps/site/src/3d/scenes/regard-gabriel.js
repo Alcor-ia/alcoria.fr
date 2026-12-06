@@ -35,7 +35,7 @@ export const meta = {
 };
 
 const R = 2.3, DEHORS = 0.22, Y0 = 0.1;                             // le plateau : rayon, hauteur du dessus
-const OR = { color: '#d9b25a', roughness: 0.3, metalness: 0.85, envMapIntensity: 1.3, emissive: '#e9c46a', emissiveIntensity: 0.22 };
+const OR = { color: '#e9ae38', roughness: 0.3, metalness: 0.85, envMapIntensity: 1.3, emissive: '#fabb3c', emissiveIntensity: 0.22 };
 const at = (g, x, y, z) => { g.translate(x, y, z); return g; };
 const merge = gs => mergeGeometries(gs.map(g => { const h = g.index ? g.toNonIndexed() : g; if (h.hasAttribute('uv')) h.deleteAttribute('uv'); return h; }));
 /** bloc arrondi entre deux coins */
@@ -143,7 +143,7 @@ export function setup(ctx) {
   add(bx(-0.47, 0.47, 0, 0.6, -0.028, 0.028, 0.02), blanc, ecran);
   add(at(new THREE.BoxGeometry(0.86, 0.52, 0.006), 0, 0.3, 0.029), encre, ecran, false);
   add(merge([bx(-0.045, 0.045, 0, 0.26, 0.74, 0.78), bx(-0.19, 0.19, 0, 0.022, 0.66, 0.86, 0.01)]), blanc, q0);
-  const codeMat = new THREE.MeshStandardMaterial({ color: '#e2bd62', emissive: '#e9c46a', emissiveIntensity: 0.55, roughness: 0.5 });
+  const codeMat = new THREE.MeshStandardMaterial({ color: '#f2b63a', emissive: '#fabb3c', emissiveIntensity: 0.55, roughness: 0.5 });
   const LX = -0.36, LY = 0.47, LP = 0.068;
   const lignes = LIGNES.map(([L, ind], j) => { const m = add(at(new THREE.BoxGeometry(L, 0.028, 0.004), L / 2, 0, 0), codeMat, ecran, false); m.position.set(LX + ind, LY - j * LP, 0.034); return m; });
   const curseur = add(new THREE.BoxGeometry(0.02, 0.034, 0.004), new THREE.MeshStandardMaterial({ color: '#f4f1eb', emissive: '#ffffff', emissiveIntensity: 0.5 }), ecran, false);

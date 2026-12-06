@@ -127,7 +127,7 @@ export const finish = {
   // laque noire : encre de la charte sous un vernis tendu, reflets nets sur les congés
   laque: (o = {}) => new THREE.MeshPhysicalMaterial({ color: '#151514', roughness: 0.45, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.16, envMapIntensity: 1.5, ...o }),
   // or poli satiné (sur nuit)
-  or: (o = {}) => new THREE.MeshPhysicalMaterial({ color: '#e9c46a', roughness: 0.24, metalness: 1, envMapIntensity: 1.5, ...o }),
+  or: (o = {}) => new THREE.MeshPhysicalMaterial({ color: '#fabb3c', roughness: 0.24, metalness: 1, envMapIntensity: 1.5, ...o }),
   // céramique papier émaillée mate (les petits symboles sur nuit)
   ceramique: (o = {}) => new THREE.MeshPhysicalMaterial({ color: '#efede8', roughness: 0.5, metalness: 0, clearcoat: 0.5, clearcoatRoughness: 0.35, sheen: 0.3, sheenRoughness: 0.8, envMapIntensity: 0.9, ...o }),
   // plâtre / céramique mate des objets de décor

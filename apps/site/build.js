@@ -9,7 +9,7 @@
 // All internal links are relative (B = path back to the root), so dist/ also works from a sub-folder.
 // CSS: style.css (the house design system) + ui.css (Tailwind, for the shadcn components) -> one file.
 import { cp, rm, mkdir, readFile, writeFile, readdir } from 'node:fs/promises';
-import { watch as fsWatch } from 'node:fs';
+import { watch as fsWatch, existsSync } from 'node:fs';
 import path from 'node:path';
 import { marked } from 'marked';
 import { renderToStaticMarkup, renderToString } from 'react-dom/server';
@@ -66,6 +66,9 @@ function page({ chemin, titre, description, corps, type = 'website', ld = [], ex
   const depth = chemin.split('/').filter(Boolean).length;
   const B = base ?? (depth ? '../'.repeat(depth) : '');   // base: '/' for the 404 page, served at any address
   const canon = `${URL0}/${chemin}`;
+  // the share image of the page, made by tools/logo-3d.js; the home page's one until it exists
+  const ogPage = `og/${chemin.replace(/\/$/, '').replaceAll('/', '--')}.png`;
+  const og = chemin && existsSync(`public/${ogPage}`) ? ogPage : 'og.png';
   const nbArticles = hubs.blog;
   const body = ile(renderToStaticMarkup(<><Symbole /><Nav B={B} hubs={hubs} />{corps(B)}<Pied B={B} hubs={hubs} /></>));
   return `<!doctype html>
@@ -83,8 +86,12 @@ function page({ chemin, titre, description, corps, type = 'website', ld = [], ex
 <meta property="og:title" content="${esc(titre)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${canon}">
-<meta property="og:image" content="${URL0}/og.png">
+<meta property="og:image" content="${URL0}/${og}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${esc(titre)}">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="${URL0}/${og}">
 <link rel="icon" href="${B}favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="${B}apple-touch-icon.png">
 <link rel="manifest" href="${B}site.webmanifest">

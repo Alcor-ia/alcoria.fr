@@ -12,7 +12,7 @@
 
 :root {
   --papier: #efede8; --papier2: #f6f5f1; --encre: #151514; --gris: #6b6a64; --texte2: #4f4e48; --trait: rgba(21,21,20,.16);
-  --nuit: #0e1733; --or: #e9c46a; --orpale: #f6e7bd; --orfonce: #8f6a17; --traitn: rgba(239,237,232,.16); --texten: rgba(239,237,232,.74);
+  --nuit: #0e1733; --or: #fabb3c; --orpale: #f6e7bd; --orfonce: #8f6a17; --traitn: rgba(239,237,232,.16); --texten: rgba(239,237,232,.74);
   --f-titre: "Sora", "Helvetica Neue", Arial, sans-serif;
   --f-texte: "Red Hat Text", "Helvetica Neue", Arial, sans-serif;
   --f-mono: "Red Hat Mono", ui-monospace, Menlo, monospace;

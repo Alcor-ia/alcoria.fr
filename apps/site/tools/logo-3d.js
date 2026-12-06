@@ -5,7 +5,7 @@
 //   bun tools/logo-3d.js                       the four files above
 //   bun tools/logo-3d.js --export dossier      also the full set for outside accounts (avatars, banner, variants)
 // Chromium: CHROME_PATH, like tools/test-ecrans.js. Listed in .claude/rules/marque.md.
-import { mkdirSync, writeFileSync, rmSync, readFileSync } from 'node:fs';
+import { mkdirSync, writeFileSync, rmSync, readFileSync, existsSync } from 'node:fs';
 import path from 'node:path';
 import { chromium } from 'playwright';
 
@@ -13,11 +13,11 @@ import { chromium } from 'playwright';
 const REGLAGES = { rx: -8, ry: -6, rz: 0, taille: 145, haut: 5, ep: 10, biseau: 26, lum: 107, tranche: 0, deg: 37, oy: 4, flou: 9, force: 44 };
 const NUIT = ['#22346f', '#0e1733', '#080d20'], PAPIER = ['#fcfbf8', '#efede8', '#d9d6cd'];
 const TEINTES = {
-  'or-nuit':      { logo: '#efc968', tranche: '#a8600c', fond: NUIT,   ombre: '#01030a', gain: 1.08, rough: 0.48 },
+  'or-nuit':      { logo: '#fabb3c', tranche: '#a8600c', fond: NUIT,   ombre: '#01030a', gain: 1.08, rough: 0.48 },
   'blanc-nuit':   { logo: '#f6f4ee', tranche: '#5f70b0', fond: NUIT,   ombre: '#01030a', gain: 1.1,  rough: 0.6 },
   'encre-blanc':  { logo: '#2b2b29', tranche: '#000000', fond: ['#ffffff', '#ffffff', '#efeeea'], ombre: '#4a463c', gain: 0.85, rough: 0.45 },   // the everyday one (Tom: black on white for everything corporate, gold for special places and banners)
   'encre-papier': { logo: '#2b2b29', tranche: '#000000', fond: PAPIER, ombre: '#4a463c', gain: 0.85, rough: 0.45 },
-  'or-papier':    { logo: '#efc968', tranche: '#a8600c', fond: PAPIER, ombre: '#6b5a36', gain: 1.08, rough: 0.48 },
+  'or-papier':    { logo: '#fabb3c', tranche: '#a8600c', fond: PAPIER, ombre: '#6b5a36', gain: 1.08, rough: 0.48 },
 };
 const cfg = JSON.parse(readFileSync(path.resolve('site.config.json'), 'utf8'));
 const OG = { titre: 'On vient voir avec vous où l’IA fait vraiment gagner du temps', phrase: cfg.titre.split(' · ')[1] };   // the home page's h1, the short phrase
@@ -154,9 +154,25 @@ const seul = `data:image/png;base64,${(await logo('or-nuit', 512, { fond: false,
 ecrire(path.resolve('public/apple-touch-icon.png'), await logo('encre-blanc', 180));
 ecrire(path.resolve('public/icone-192.png'), await logo('encre-blanc', 192));
 ecrire(path.resolve('public/icone-512.png'), await logo('encre-blanc', 512));
-await planche(`<div class="lockup" style="position:absolute;left:80px;top:74px"><img src="${seul}" alt="">Alcoria</div>
-<div style="position:absolute;left:80px;right:90px;bottom:118px;font:700 64px/1.08 'Sora';letter-spacing:-.045em;text-wrap:balance">${OG.titre}</div>
-<div style="position:absolute;left:80px;bottom:42px;font:400 21px/1 'Red Hat Text';color:#9b9a95">${OG.phrase}</div>`, 1200, 630, path.resolve('public/og.png'));
+// the share image of a page (1200 × 630): the name, the page's title, the large symbol on the right
+const grand = `data:image/png;base64,${(await logo('or-nuit', 900, { fond: false, taille: 150, haut: 0 })).toString('base64')}`;
+const esc = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const partage = (titre, fichier) => planche(`<img src="${grand}" alt="" style="position:absolute;right:24px;top:50%;width:560px;height:560px;transform:translateY(-50%)">
+<div class="lockup" style="position:absolute;left:72px;top:64px;font-size:40px">Alcoria</div>
+<div style="position:absolute;left:72px;width:600px;bottom:112px;font:700 ${titre.length > 48 ? 50 : 60}px/1.1 'Sora';letter-spacing:-.03em;text-wrap:balance">${esc(titre)}</div>
+<div style="position:absolute;left:72px;bottom:56px;font:400 23px/1 'Red Hat Text';color:#a9a8a3">${esc(OG.phrase)}</div>`, 1200, 630, fichier);
+await partage(OG.titre, path.resolve('public/og.png'));
+// one per built page, named after its address (public/og/audit.png for /audit/); `bun run build` first
+if (existsSync('dist')) {
+  rmSync('public/og', { recursive: true, force: true });
+  for (const f of new Bun.Glob('**/index.html').scanSync('dist')) {
+    const chemin = path.dirname(f); if (chemin === '.') continue;
+    const t = (await Bun.file(path.join('dist', f)).text()).match(/<meta property="og:title" content="([^"]*)"/)?.[1];
+    if (!t) continue;
+    const titre = t.replace(/ · Alcoria$/, '').replace(/&amp;/g, '&').replace(/&#x27;|&#39;/g, '’').replace(/&quot;/g, '"').replace(/'/g, '’');
+    await partage(titre, path.resolve('public/og', `${chemin.replaceAll('/', '--')}.png`));
+  }
+}
 
 // ---------- the full set, for accounts outside the repo ----------
 if (exportDir) {

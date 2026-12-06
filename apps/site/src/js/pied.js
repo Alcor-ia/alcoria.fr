@@ -23,7 +23,7 @@ if (pied) {
   const LAMES = ['M16 16 L52.87 6.81 A38 38 0 0 1 25.2 52.87Z', 'M84 16 L93.19 52.87 A38 38 0 0 1 47.13 25.2Z',
     'M84 84 L47.13 93.19 A38 38 0 0 1 74.8 47.13Z', 'M16 84 L6.81 47.13 A38 38 0 0 1 52.87 74.8Z'];
   const TRAITS = [['dubhe', 'merak'], ['merak', 'phecda'], ['phecda', 'megrez'], ['megrez', 'dubhe'], ['megrez', 'alioth'], ['alioth', 'mizar'], ['mizar', 'alkaid']];
-  const COUL = { mot: [239, 237, 232], a: [233, 196, 106], b: [233, 196, 106] };   // the symbol in one gold (no two-tone logo)
+  const COUL = { mot: [239, 237, 232], a: [250, 187, 60], b: [250, 187, 60] };   // the symbol in one gold (no two-tone logo)
 
   let W = 0, H = 0, pts = [], ourse = {}, vise = [0, 0], cible = [0, 0], ptr = null, vu = 0, trouve = false, visible = false;
 
@@ -139,7 +139,7 @@ if (pied) {
     g.lineWidth = 1; g.lineCap = 'round';
     for (const [p, q] of TRAITS) {
       const chaud = Math.max(pres(p), pres(q));
-      g.globalAlpha = .16 + chaud * .4; g.strokeStyle = chaud > .05 ? '#e9c46a' : '#efede8';
+      g.globalAlpha = .16 + chaud * .4; g.strokeStyle = chaud > .05 ? '#fabb3c' : '#efede8';
       g.beginPath(); g.moveTo(O[p].X, O[p].Y); g.lineTo(O[q].X, O[q].Y); g.stroke();
     }
     g.globalAlpha = 1;
@@ -152,7 +152,7 @@ if (pied) {
     const mz = O.mizar, ax = mz.X + Math.max(7, W * .007), ay = mz.Y - Math.max(6, W * .006);
     const proche = ptr ? Math.max(0, 1 - Math.hypot(ptr[0] - mz.X, ptr[1] - mz.Y) / 120) : 0;
     vu += ((trouve ? 1 : proche) - vu) * .1;
-    if (vu > .02) { halo(ax, ay, 14 * vu, '233,196,106', .45 * vu); halo(ax, ay, 3, '246,231,189', vu); }
+    if (vu > .02) { halo(ax, ay, 14 * vu, '250,187,60', .45 * vu); halo(ax, ay, 3, '246,231,189', vu); }
     if (!trouve && proche > .8) { trouve = true; boite.classList.add('trouve'); }
     g.globalAlpha = 1;
   }

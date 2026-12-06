@@ -54,7 +54,7 @@ const K = 3;                                          // lettres dans le bac
 const CB = { z: -2.2, h: 0.4 }, SP = 0.55, NT = 12, NOW = 6;   // tapis : z, hauteur du socle ; pas, tuiles, case du mois
 const TS = 0.45, TH = 0.07;                           // tuile : côté, épaisseur
 const YT = CB.h + TH / 2;
-const OR = { color: '#d9b25a', roughness: 0.3, metalness: 0.85, envMapIntensity: 1.3, emissive: '#e9c46a', emissiveIntensity: 0.22 };
+const OR = { color: '#e9ae38', roughness: 0.3, metalness: 0.85, envMapIntensity: 1.3, emissive: '#fabb3c', emissiveIntensity: 0.22 };
 const or = (o = {}) => finish.or({ ...OR, ...o });
 
 // en colonne étroite, la caméra monte et s'approche ; le tapis se resserre pour tenir dans la largeur

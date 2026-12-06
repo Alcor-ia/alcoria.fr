@@ -52,7 +52,7 @@ const YP = 1.2, ZP = -3.75;                           // la plateforme lointaine
 const PITCH = 0.2, LV = 3;                            // pas du rayonnage de l'armoire, niveaux visibles derrière la vitre
 const MARK = { 1: '#cbc4b7', 2: '#8d877d', 3: '#1d1c1a' };
 const INK = '#4f4c47', FADED = '#e4dfd6';
-const or = (o = {}) => finish.or({ color: '#d9b25a', roughness: 0.3, metalness: 0.85, envMapIntensity: 1.3, emissive: '#e9c46a', emissiveIntensity: 0.22, ...o });
+const or = (o = {}) => finish.or({ color: '#e9ae38', roughness: 0.3, metalness: 0.85, envMapIntensity: 1.3, emissive: '#fabb3c', emissiveIntensity: 0.22, ...o });
 
 const v3 = (x, y, z) => new THREE.Vector3(x, y, z);
 const line = (a, b) => new THREE.LineCurve3(a, b);

@@ -8,7 +8,7 @@ export const palette = {
   grisInv: '#9b9a95', // grey used on dark grounds
   papier:  '#efede8', // paper: light background, blade colour on dark grounds
   nuit:    '#0e1733', // night: dark background
-  or:      '#e9c46a', // gold: symbol on night, one accent per screen
+  or:      '#fabb3c', // gold: symbol on night, one accent per screen
   orPale:  '#f6e7bd', // pale gold
 };
 
