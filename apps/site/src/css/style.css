@@ -554,6 +554,14 @@ p { text-wrap: pretty; }
 
 /* v1.17 the title always paints above the scene box, whose navy background hid the top of its letters */
 .hero-txt { position: relative; z-index: 1; }
+/* hero proof (Tom, 6 December 2026): the button, then the rating and the number of people trained on one quiet line.
+   The stars are gold up to 4,81/5 (96.2 %), the rest stays faint. Links to the figures in the training section. */
+.hero-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 16px clamp(20px, 2.4vw, 32px); }
+.preuve { display: inline-flex; align-items: center; gap: .7em; font: 500 .95rem/1.3 var(--f-texte); color: var(--texten); text-decoration: none; transition: color .25s ease; }
+.preuve:hover { color: var(--papier); }
+.preuve strong { font-weight: 700; color: var(--papier); }
+.preuve .etoiles { font-size: .9rem; letter-spacing: .08em; background: linear-gradient(90deg, var(--or) 96.2%, var(--traitn) 96.2%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 /* 404 (Pages.jsx, Introuvable) */
 .introuvable .audit-p-liens { margin-top: 8px; }
 /* /contact/: the form band, night background as on the home page */

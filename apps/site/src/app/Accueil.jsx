@@ -17,7 +17,14 @@ export function Accueil({ B, contact, pages }) {
             <div className="hero-txt">
               <h1>Trouvons ensemble où l'IA vous fait gagner du&nbsp;temps</h1>
               <p className="sous">Conseil et formation IA, dans le Vaucluse et alentours. Nous commençons par un audit, puis formons vos équipes et, si besoin, fabriquons vos&nbsp;outils.</p>
-              <p><Button asChild><a href="#contact">Écrire à Tom et Gabriel <span className="fl" aria-hidden="true">→</span></a></Button></p>
+              <div className="hero-cta">
+                <Button asChild><a href="#contact">Écrire à Tom et Gabriel <span className="fl" aria-hidden="true">→</span></a></Button>
+                {/* the proof, up from the training section (Tom, 6 December 2026): the two figures of .claude/rules/copy.md rule 6 */}
+                <a className="preuve" href="#formation">
+                  <span className="etoiles" aria-hidden="true">★★★★★</span>
+                  <span><strong>4,81/5</strong><span className="sr"> de note moyenne en fin de formation</span> · plus de 150 personnes&nbsp;formées</span>
+                </a>
+              </div>
             </div>
             <div className="hero-sym" aria-hidden="true">
               <Scene B={B} nom="fusion-or" poster="fusion-or.webp" plein dpr="2" zoom="1.75" />
