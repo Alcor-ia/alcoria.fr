@@ -1,4 +1,5 @@
-// The logo set in 3D (the exact symbol of core/fused.js, extruded, slightly tilted, gold on night), with
+// The logo set in 3D (the exact symbol of core/fused.js, extruded, slightly tilted; black on white for the
+// icons, gold on night for the share image and banners), with
 // the settings Tom chose in the "Studio logo 3D" on 6 December 2026. Writes the images the site serves:
 //   public/apple-touch-icon.png (180), public/icone-192.png, public/icone-512.png, public/og.png (1200×630)
 //   bun tools/logo-3d.js                       the four files above
@@ -14,6 +15,7 @@ const NUIT = ['#22346f', '#0e1733', '#080d20'], PAPIER = ['#fcfbf8', '#efede8', 
 const TEINTES = {
   'or-nuit':      { logo: '#efc968', tranche: '#a8600c', fond: NUIT,   ombre: '#01030a', gain: 1.08, rough: 0.48 },
   'blanc-nuit':   { logo: '#f6f4ee', tranche: '#5f70b0', fond: NUIT,   ombre: '#01030a', gain: 1.1,  rough: 0.6 },
+  'encre-blanc':  { logo: '#2b2b29', tranche: '#000000', fond: ['#ffffff', '#ffffff', '#efeeea'], ombre: '#4a463c', gain: 0.85, rough: 0.45 },   // the everyday one (Tom: black on white for everything corporate, gold for special places and banners)
   'encre-papier': { logo: '#2b2b29', tranche: '#000000', fond: PAPIER, ombre: '#4a463c', gain: 0.85, rough: 0.45 },
   'or-papier':    { logo: '#efc968', tranche: '#a8600c', fond: PAPIER, ombre: '#6b5a36', gain: 1.08, rough: 0.48 },
 };
@@ -21,6 +23,7 @@ const cfg = JSON.parse(readFileSync(path.resolve('site.config.json'), 'utf8'));
 const OG = { titre: 'On vient voir avec vous où l’IA fait vraiment gagner du temps', phrase: cfg.titre.split(' · ')[1] };   // the home page's h1, the short phrase
 
 const args = process.argv.slice(2);
+const essai = args.includes('--essai') ? args[args.indexOf('--essai') + 1].split(',') : null;   // --essai '#f5b53a,#ffb326' <dossier>: the gold-on-night logo in other golds
 const exportDir = args.includes('--export') ? path.resolve(args[args.indexOf('--export') + 1]) : null;
 
 const tmp = path.resolve('.rendu/logo-3d');   // inside the project, so 'three' resolves (git ignores .rendu/)
@@ -122,18 +125,22 @@ const pg = await browser.newPage({ viewport: { width: 1200, height: 630 } });
 pg.on('pageerror', e => console.error('erreur de page :', e.message));
 await pg.goto(`http://127.0.0.1:${srv.port}/`);
 await pg.waitForFunction(() => window.__logo, null, { timeout: 120000 });
-const logo = async (teinte, px, o) => Buffer.from((await pg.evaluate(([S, T, px, o]) => window.__logo(S, T, px, o), [REGLAGES, TEINTES[teinte], px, o || {}])).split(',')[1], 'base64');
 const ecrire = (f, buf) => { mkdirSync(path.dirname(f), { recursive: true }); writeFileSync(f, buf); console.log(path.relative(process.cwd(), f), `${Math.round(buf.length / 1024)} ko`); };
+const logo = async (teinte, px, o) => Buffer.from((await pg.evaluate(([S, T, px, o]) => window.__logo(S, T, px, o), [REGLAGES, typeof teinte === 'string' ? TEINTES[teinte] : teinte, px, o || {}])).split(',')[1], 'base64');
+if (essai) {
+  const dossier = path.resolve(args[args.indexOf('--essai') + 2]);
+  for (const c of essai) ecrire(path.join(dossier, `or-${c.slice(1)}.png`), await logo({ ...TEINTES['or-nuit'], logo: c }, 900));
+  await browser.close(); srv.stop(true); process.exit(0);
+}
 
 // a page of text and images, captured: the share image and the banner
 async function planche(html, w, h, fichier) {
   const p2 = await browser.newPage({ viewport: { width: w, height: h } });
   writeFileSync(path.join(tmp, 'planche.html'), `<!doctype html><meta charset="utf-8"><style>
-@font-face { font-family: "Red Hat Display"; src: url(f/red-hat-display-latin-wght-normal.woff2) format("woff2"); font-weight: 300 900; }
+@font-face { font-family: "Sora"; src: url(f/sora-latin-wght-normal.woff2) format("woff2"); font-weight: 100 800; }
 @font-face { font-family: "Red Hat Text"; src: url(f/red-hat-text-latin-wght-normal.woff2) format("woff2"); font-weight: 300 700; }
-@font-face { font-family: "Instrument Sans"; src: url(f/instrument-sans-latin-500-normal.woff2) format("woff2"); font-weight: 500; }
 html, body { margin: 0; } body { width: ${w}px; height: ${h}px; background: #0e1733; color: #efede8; position: relative; overflow: hidden; }
-.lockup { display: flex; align-items: center; gap: .3em; font: 500 44px/1 "Instrument Sans"; letter-spacing: -.025em; }
+.lockup { display: flex; align-items: center; gap: .3em; font: 500 44px/1 "Sora"; letter-spacing: -.035em; }
 .lockup img { width: 1.9em; height: 1.9em; margin: -.35em 0 -.35em -.3em; }
 </style>${html}`);
   await p2.goto(`http://127.0.0.1:${srv.port}/planche.html`, { waitUntil: 'load' });
@@ -144,11 +151,11 @@ html, body { margin: 0; } body { width: ${w}px; height: ${h}px; background: #0e1
 const seul = `data:image/png;base64,${(await logo('or-nuit', 512, { fond: false, taille: 150, haut: 0 })).toString('base64')}`;
 
 // ---------- the site ----------
-ecrire(path.resolve('public/apple-touch-icon.png'), await logo('or-nuit', 180));
-ecrire(path.resolve('public/icone-192.png'), await logo('or-nuit', 192));
-ecrire(path.resolve('public/icone-512.png'), await logo('or-nuit', 512));
-await planche(`<div class="lockup" style="position:absolute;left:80px;top:74px"><img src="${seul}" alt="">alcoria</div>
-<div style="position:absolute;left:80px;right:110px;bottom:118px;font:700 72px/1.04 'Red Hat Display';letter-spacing:-.035em;text-wrap:balance">${OG.titre}</div>
+ecrire(path.resolve('public/apple-touch-icon.png'), await logo('encre-blanc', 180));
+ecrire(path.resolve('public/icone-192.png'), await logo('encre-blanc', 192));
+ecrire(path.resolve('public/icone-512.png'), await logo('encre-blanc', 512));
+await planche(`<div class="lockup" style="position:absolute;left:80px;top:74px"><img src="${seul}" alt="">Alcoria</div>
+<div style="position:absolute;left:80px;right:90px;bottom:118px;font:700 64px/1.08 'Sora';letter-spacing:-.045em;text-wrap:balance">${OG.titre}</div>
 <div style="position:absolute;left:80px;bottom:42px;font:400 21px/1 'Red Hat Text';color:#9b9a95">${OG.phrase}</div>`, 1200, 630, path.resolve('public/og.png'));
 
 // ---------- the full set, for accounts outside the repo ----------
@@ -158,9 +165,8 @@ if (exportDir) {
     ecrire(path.join(exportDir, `logo-3d-${t}-arrondi-2048.png`), await logo(t, 2048, { carre: true }));
   }
   for (const t of ['or-nuit', 'blanc-nuit', 'encre-papier']) ecrire(path.join(exportDir, `symbole-3d-${t.split('-')[0]}-transparent-2048.png`), await logo(t, 2048, { fond: false }));
-  for (const px of [1024, 512, 400, 300]) ecrire(path.join(exportDir, `avatar-or-nuit-${px}.png`), await logo('or-nuit', px));
-  // avatars shown in a circle (GitHub organisation, LinkedIn): the symbol smaller, so that no corner is cut
-  for (const px of [1024, 400]) ecrire(path.join(exportDir, `avatar-rond-or-nuit-${px}.png`), await logo('or-nuit', px, { taille: 104 }));
-  await planche(`<div class="lockup" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:150px"><img src="${seul}" alt="">alcoria</div>`, 2256, 382, path.join(exportDir, 'banniere-linkedin-2256x382.png'));
+  // avatars (GitHub organisation, LinkedIn), often shown in a circle: the symbol smaller, so that no corner is cut
+  for (const t of ['encre-blanc', 'or-nuit']) for (const px of [1024, 400]) ecrire(path.join(exportDir, `avatar-${t}-${px}.png`), await logo(t, px, { taille: 104 }));
+  await planche(`<div class="lockup" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:150px"><img src="${seul}" alt="">Alcoria</div>`, 2256, 382, path.join(exportDir, 'banniere-linkedin-2256x382.png'));
 }
 await browser.close(); srv.stop(true);

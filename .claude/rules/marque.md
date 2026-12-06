@@ -6,9 +6,9 @@ Un changement du logo (forme, couleurs, police du nom), du nom ou de la phrase d
 
 ## La marque aujourd'hui
 - Symbole : quatre pales (quarts de disque de rayon 38, coins en 16 et 84, tournés de 14°), l'étoile creuse au centre. Une seule couleur par symbole (règle de `.claude/rules/site.md`).
-- Nom : « alcoria » en minuscules, Instrument Sans 500, interlettrage -0,025 em, symbole à 1,18 em à gauche.
+- Nom : « Alcoria » avec sa majuscule, Sora 500, interlettrage -0,035 em, symbole à 1,18 em à gauche. Les titres du site sont aussi en Sora. Raison : Tom, 6 décembre 2026 (« Sora pour les H1 », « le A est majuscule »).
 - Couleurs : encre #151514, gris #8A8984, papier #EFEDE8, nuit #0E1733, or #E9C46A, or pâle #F6E7BD.
-- Logo en 3D : le même symbole, épaissi et à peine incliné, or sur nuit, pour les icônes, les avatars et l'image de partage. Réglages choisis par Tom dans le studio logo 3D le 6 décembre 2026 (« ce logo partout, il est top »), gardés dans `apps/site/tools/logo-3d.js`. À plat et d'une seule couleur partout où il est petit ou change de couleur (barre du haut, favicon, flocage).
+- Logo en 3D : le même symbole, épaissi et à peine incliné. Noir sur fond blanc pour tout ce qui est courant (icônes, avatars, logo des comptes), or sur nuit pour les endroits à part et les bannières (image de partage, bannières). Raison : Tom, 6 décembre 2026 (« en noir sur fond blanc pour tous les trucs corpo, le or c'est pour les endroits un peu spéciaux ou en bannière »). Réglages choisis par Tom dans le studio logo 3D le 6 décembre 2026 (« ce logo partout, il est top »), gardés dans `apps/site/tools/logo-3d.js`. À plat et d'une seule couleur partout où il est petit ou change de couleur (barre du haut, favicon, flocage).
 - Phrase courte : « Conseil et formation IA près d'Avignon ». Présentation longue : `resume` dans `site.config.json`.
 
 ## 1. Dans ce dépôt
@@ -18,7 +18,7 @@ Les sources, à changer d'abord :
 - `apps/site/src/app/Symbole.jsx` : le tracé SVG du symbole (`#alc`), repris par la barre du haut, l'essaim et le compagnon.
 - `apps/site/public/favicon.svg` : le même tracé, en or.
 - `apps/site/src/css/style.css` : `--or`, `--orfonce`, `--lg`, `--f-marque`, `.lockup`, `.compagnon`, `.essaim`, le grand nom du pied.
-- `apps/site/public/f/instrument-sans-latin-500-normal.woff2` : la police du nom, coupée aux seules lettres de « alcoria ». À recouper si le nom ou la police change.
+- `apps/site/public/f/sora-latin-wght-normal.woff2` : la police du nom et des titres (Sora variable, 100 à 800, licence OFL). Sora n'a pas d'italique : les deux lignes en italique gardent Red Hat Display (`style.css`).
 
 Les pages et le navigateur :
 - `apps/site/src/app/Nav.jsx` (logo de la barre), `apps/site/src/app/Pied.jsx` (nom, ©), `apps/site/src/js/pied.js`, `apps/site/src/js/essaim.js`, `apps/site/src/js/compagnon.js`.

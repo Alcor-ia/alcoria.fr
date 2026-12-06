@@ -28,5 +28,5 @@ export const symbol = {
 };
 
 export const fonts = {
-  wordmark: 'Instrument Sans', // lowercase "alcoria", weight 500, letter-spacing -0.025em
+  wordmark: 'Sora', // "Alcoria" with a capital A, weight 500, letter-spacing -0.035em (Tom, 6 December 2026)
 };

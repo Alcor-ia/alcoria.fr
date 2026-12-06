@@ -90,7 +90,7 @@ function page({ chemin, titre, description, corps, type = 'website', ld = [], ex
 <link rel="manifest" href="${B}site.webmanifest">
 <link rel="alternate" type="text/markdown" href="index.md">
 <link rel="ai-catalog" href="${URL0}/.well-known/ai-catalog.json">
-${nbArticles ? `<link rel="alternate" type="application/rss+xml" title="Blog Alcoria" href="${B}blog/rss.xml">\n` : ''}<link rel="preload" href="${B}f/red-hat-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+${nbArticles ? `<link rel="alternate" type="application/rss+xml" title="Blog Alcoria" href="${B}blog/rss.xml">\n` : ''}<link rel="preload" href="${B}f/sora-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="${B}f/red-hat-text-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${B}css/style.css">
 <script type="module" src="${B}js/main.js"></script>
