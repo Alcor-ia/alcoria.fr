@@ -8,6 +8,10 @@
 export function activerPlonge() {
   const box = document.querySelector('[data-plonge]');
   if (!box || box.classList.contains('actif') || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  // the pinned hero gets taller once the page has loaded: a visitor already down the page (arrived on /#offre,
+  // or scrolled) stays on the same line, with no jump
+  const ancre = scrollY > 0 && ((location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)))) || box.nextElementSibling);
+  const avant = ancre && ancre.getBoundingClientRect().top;
   box.classList.add('actif');
   window.plonge = 0;
   const hero = box.querySelector('.hero'), sym = box.querySelector('.hero-sym'), suite = box.nextElementSibling;
@@ -41,5 +45,7 @@ export function activerPlonge() {
   const demande = () => { if (!attente) { attente = true; requestAnimationFrame(maj); } };
   addEventListener('scroll', demande, { passive: true });
   addEventListener('resize', () => { mesure(); demande(); });
-  mesure(); maj();
+  mesure();
+  if (ancre) scrollTo({ top: ancre.getBoundingClientRect().top + scrollY - avant, behavior: 'instant' });
+  maj();
 }
