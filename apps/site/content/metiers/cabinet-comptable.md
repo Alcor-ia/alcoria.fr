@@ -101,7 +101,7 @@ L'outil ignore aussi que tel dirigeant préfère le téléphone, ou que tel autr
 
 ## Par où commencer
 
-Commencez par les relances de pièces, le texte le plus répétitif du cabinet. Gabriel cite la comptabilité parmi les métiers qu'il connaît. Sa méthode part de la journée de chaque collaborateur, racontée par lui. Il dit les mails reçus, les pièces attendues et le temps de chaque tâche. Le document remis classe ces tâches, en tête celles qui se confient facilement et pèsent le plus. Il dit aussi quelles données peuvent quitter le cabinet. Le déroulé est sur [ce qu'on regarde chez vous](/#audit), et le [guide sur les données confidentielles](/guides/ia-donnees-confidentielles/) détaille les choix d'outil. Pendant la [formation d'initiation pour toute l'équipe](/formations/initiation-ia-equipe/), chacun choisit une tâche, une relance par exemple. On l'aide à aller au bout.
+Commencez par les relances de pièces, le texte le plus répétitif du cabinet. Gabriel cite la comptabilité parmi les métiers qu'il connaît. Sa méthode part de la journée de chaque collaborateur, racontée par lui. Il dit les mails reçus, les pièces attendues et le temps de chaque tâche. Le document remis classe ces tâches, en tête celles qui se confient facilement et pèsent le plus. Il dit aussi quelles données peuvent quitter le cabinet. Le déroulé est sur [ce que nous regardons chez vous](/#audit), et le [guide sur les données confidentielles](/guides/ia-donnees-confidentielles/) détaille les choix d'outil. Pendant la [formation d'initiation pour toute l'équipe](/formations/initiation-ia-equipe/), chacun choisit une tâche, une relance par exemple. Nous l'aidons à aller au bout.
 
 ## Questions fréquentes
 
@@ -112,4 +112,4 @@ Pas dans son compte personnel. Le cabinet choisit un outil sous contrat, sans r�
 Elle prépare un brouillon depuis vos notes et les textes. Le collaborateur vérifie et signe chaque réponse, comme aujourd'hui.
 
 ### Que répondre au client qui demande quoi faire avec l'IA ?
-Montrez-lui ce que le cabinet fait déjà, vos relances de pièces par exemple. S'il veut aller plus loin chez lui, la page [ce qu'on regarde chez vous](/#audit) décrit la démarche.
+Montrez-lui ce que le cabinet fait déjà, vos relances de pièces par exemple. S'il veut aller plus loin chez lui, la page [ce que nous regardons chez vous](/#audit) décrit la démarche.

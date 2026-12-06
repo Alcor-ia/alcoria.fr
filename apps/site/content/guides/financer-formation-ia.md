@@ -99,7 +99,7 @@ Alcoria prévoit de demander la certification Qualiopi, mais ne l'a pas encore. 
 
 Les formations sont décrites sur la page [formations](/formations/), l'audit dans la section [audit](/#audit), et les prix dans [nos tarifs](/#prix). Pour un financement complet, regardez d'abord « Mon assistant IA » et votre OPCO.
 
-## Comment on a vérifié
+## Comment nous avons vérifié
 
 Les fiches citées ont été lues le 3 décembre 2026 : Région Sud et Bpifrance (via Les-aides.fr), AKTO, la DREETS Provence-Alpes-Côte d'Azur, Service-public.fr, la fiche Move2Digital et la page de l'offre IA-tlas. Les pages d'Opco EP et de France Num ont été repérées le même jour, sans relecture complète. Les dispositifs changent souvent, et les enveloppes ferment en cours d'année. Avant de déposer un dossier, vérifiez auprès de l'organisme. Ce guide décrit les dispositifs et ne remplace pas leur règlement.
 

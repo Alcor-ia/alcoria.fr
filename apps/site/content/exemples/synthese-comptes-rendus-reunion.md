@@ -9,7 +9,7 @@ faits: ["base:skill-definition-tom", "base:formation-profils-tom", "base:constru
 brouillon: true
 ---
 
-Ce skill transforme vos notes de réunion en compte rendu au format de l'entreprise, avec décisions et actions. Un skill est une compétence métier expliquée par écrit, pour que l'IA la reproduise. C'est un exemple de ce qu'on peut fabriquer chez vous. Il n'a pas encore été livré à une entreprise.
+Ce skill transforme vos notes de réunion en compte rendu au format de l'entreprise, avec décisions et actions. Un skill est une compétence métier expliquée par écrit, pour que l'IA la reproduise. C'est un exemple de ce que nous pouvons fabriquer chez vous. Il n'a pas encore été livré à une entreprise.
 
 La réunion dure une heure, et le compte rendu en prend une autre. Souvent, on l'écrit le lendemain, quand les notes ne veulent plus rien dire. Chacun le rédige à sa façon. Les décisions se perdent dans le texte, et la liste de qui fait quoi manque souvent.
 
@@ -31,11 +31,11 @@ Le skill fonctionne dans votre outil d'IA, par exemple Claude, ChatGPT ou un mod
 
 Il n'enregistre pas la réunion. Quand un point reste flou dans les notes, il le signale au lieu de trancher, et il n'invente aucune décision. La diffusion reste à vous.
 
-## Comment on le construit avec vous
+## Comment nous le construisons avec vous
 
-Au départ, on convient avec vous des objectifs et de la façon de mesurer la réussite. Pour Gabriel, l'équipe donne aussi de son temps, pour dire ce qu'elle attend du compte rendu.
+Au départ, nous convenons avec vous des objectifs et de la façon de mesurer la réussite. Pour Gabriel, l'équipe donne aussi de son temps, pour dire ce qu'elle attend du compte rendu.
 
-On part de vos meilleurs comptes rendus et de votre modèle s'il existe. Tom tient à itérer vite : un outil se construit en une demi-journée à quelques jours. Vous testez le skill sur une réunion réelle presque le jour même, et on le corrige avec vous. Puis on l'installe pour l'équipe.
+Nous partons de vos meilleurs comptes rendus et de votre modèle s'il existe. Tom tient à itérer vite : un outil se construit en une demi-journée à quelques jours. Vous testez le skill sur une réunion réelle presque le jour même, et nous le corrigeons avec vous. Puis nous l'installons pour l'équipe.
 
 ## Questions fréquentes
 

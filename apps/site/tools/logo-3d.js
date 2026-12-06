@@ -13,15 +13,16 @@ import { chromium } from 'playwright';
 const REGLAGES = { rx: -8, ry: -6, rz: 0, taille: 145, haut: 5, ep: 10, biseau: 26, lum: 107, tranche: 0, deg: 37, oy: 4, flou: 9, force: 44 };
 const NUIT = ['#22346f', '#0e1733', '#080d20'], PAPIER = ['#fcfbf8', '#efede8', '#d9d6cd'];
 const TEINTES = {
-  'or-nuit':      { logo: '#fabb3c', tranche: '#a8600c', fond: NUIT,   ombre: '#01030a', gain: 1.08, rough: 0.48 },
+  // gold takes the black one's thickness, pose and light (Tom, 6 December 2026: « fais pareil sur le doré »)
+  'or-nuit':      { logo: '#fabb3c', tranche: '#a8600c', fond: NUIT,   ombre: '#01030a', gain: 1.08, rough: 0.48, reglages: { ep: 20, rx: -14, ry: -9, oy: 6, force: 55, lum: 125, deg: 55 } },
   'blanc-nuit':   { logo: '#f6f4ee', tranche: '#5f70b0', fond: NUIT,   ombre: '#01030a', gain: 1.1,  rough: 0.6 },
   // black is thicker, more tilted and lit harder than gold: with Tom's gold settings its relief vanished at avatar size (Tom, 6 December 2026: "un mix entre 2 et la lumière du 4")
   'encre-blanc':  { logo: '#45443f', tranche: '#000000', fond: ['#ffffff', '#ffffff', '#efeeea'], ombre: '#4a463c', gain: 0.85, rough: 0.35, reglages: { ep: 20, rx: -14, ry: -9, oy: 6, force: 55, lum: 125, deg: 55 } },   // the everyday one (Tom: black on white for everything corporate, gold for special places and banners)
   'encre-papier': { logo: '#45443f', tranche: '#000000', fond: PAPIER, ombre: '#4a463c', gain: 0.85, rough: 0.35, reglages: { ep: 20, rx: -14, ry: -9, oy: 6, force: 55, lum: 125, deg: 55 } },
-  'or-papier':    { logo: '#fabb3c', tranche: '#a8600c', fond: PAPIER, ombre: '#6b5a36', gain: 1.08, rough: 0.48 },
+  'or-papier':    { logo: '#fabb3c', tranche: '#a8600c', fond: PAPIER, ombre: '#6b5a36', gain: 1.08, rough: 0.48, reglages: { ep: 20, rx: -14, ry: -9, oy: 6, force: 55, lum: 125, deg: 55 } },
 };
 const cfg = JSON.parse(readFileSync(path.resolve('site.config.json'), 'utf8'));
-const OG = { titre: 'On vient voir avec vous où l’IA fait vraiment gagner du temps', phrase: cfg.titre.split(' · ')[1] };   // the home page's h1, the short phrase
+const OG = { titre: 'Trouvons ensemble où l’IA vous fait gagner du temps', phrase: cfg.titre.split(' · ')[1] };   // the home page's h1, the short phrase
 
 const args = process.argv.slice(2);
 const essai = args.includes('--essai') ? args[args.indexOf('--essai') + 1].split(',') : null;   // --essai '#f5b53a,#ffb326' <dossier>: the gold-on-night logo in other golds
@@ -187,7 +188,7 @@ if (exportDir) {
   for (const t of ['encre-blanc', 'or-nuit']) for (const px of [1024, 400]) ecrire(path.join(exportDir, `avatar-${t}-${px}.png`), await logo(t, px, { taille: 104 }));
   // LinkedIn cover of the company page (shown at 1128 × 191): the page's logo covers the bottom left, so the title starts further right.
   // The symbol is the cast-gold one of the home page (the fusion-or poster), which Tom prefers there to the thin 3D logo
-  await planche(`<div style="position:absolute;left:600px;width:1100px;top:50%;transform:translateY(-50%);font:700 76px/1.1 'Sora';letter-spacing:-.03em;text-wrap:balance">${esc(OG.titre)}</div>
-<img src="p/fusion-or.webp" alt="" style="position:absolute;right:40px;top:50%;height:580px;transform:translateY(-50%)">`, 2256, 382, path.join(exportDir, 'banniere-linkedin-2256x382.png'));
+  await planche(`<div style="position:absolute;left:480px;width:880px;top:50%;transform:translateY(-50%);font:700 68px/1.1 'Sora';letter-spacing:-.03em;text-wrap:balance">${esc(OG.titre)}</div>
+<img src="p/fusion-or.webp" alt="" style="position:absolute;right:30px;top:50%;height:580px;transform:translateY(-50%)">`, 2256, 382, path.join(exportDir, 'banniere-linkedin-2256x382.png'));
 }
 await browser.close(); srv.stop(true);

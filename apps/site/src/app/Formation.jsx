@@ -53,16 +53,16 @@ export function Page({ B, pages }) {
         intro={<>Tom et Gabriel ont formé plus de 150 personnes à l'IA, du développement aux RH en passant par le marketing. Les participants leur ont donné 4,81 sur 5 en moyenne au questionnaire de fin de&nbsp;formation.</>}
         scene={{ nom: 'offre-formation', poster: 'offre-formation.webp' }} />
 
-      <Bloc id="deja" titre={<>Une formation qu'on a déjà&nbsp;donnée</>}>
-        <p>La première partie expliquait comment marche l'IA, ce qu'elle fait bien et où elle se trompe. Chacun choisissait ensuite une de ses tâches et on l'aidait à la mener au bout avec&nbsp;l'IA.</p>
+      <Bloc id="deja" titre={<>Une formation que nous avons déjà&nbsp;donnée</>}>
+        <p>La première partie expliquait comment marche l'IA, ce qu'elle fait bien et où elle se trompe. Chacun choisissait ensuite une de ses tâches et nous l'aidions à la mener au bout avec&nbsp;l'IA.</p>
       </Bloc>
 
       <Bloc id="contenu" titre={<>Le contenu dépend de votre&nbsp;entreprise</>}>
-        <p>Souvent après <a href={`${B}audit/`}>l'audit</a>, on choisit avec vous le contenu et l'outil. On forme sur Claude, ChatGPT, Mistral ou sur un modèle installé chez&nbsp;vous.</p>
+        <p>Souvent après <a href={`${B}audit/`}>l'audit</a>, nous choisissons avec vous le contenu et l'outil. Nous formons sur Claude, ChatGPT, Mistral ou sur un modèle installé chez&nbsp;vous.</p>
       </Bloc>
 
       <Bloc id="niveaux" titre={<>De la découverte aux outils sur&nbsp;mesure</>}>
-        <p>Une équipe peut découvrir l'IA et ses failles, choisir ses outils avec nous ou apprendre à s'en servir chaque&nbsp;jour. Si on vous fabrique des <a href={lien(B, pages, 'outils-sur-mesure/', 'outils')}>outils sur mesure</a>, on forme ceux qui s'en servent, ou des référents qui aideront les&nbsp;autres.</p>
+        <p>Une équipe peut découvrir l'IA et ses failles, choisir ses outils avec nous ou apprendre à s'en servir chaque&nbsp;jour. Si nous vous fabriquons des <a href={lien(B, pages, 'outils-sur-mesure/', 'outils')}>outils sur mesure</a>, nous formons ceux qui s'en servent, ou des référents qui aideront les&nbsp;autres.</p>
       </Bloc>
 
       <Prix

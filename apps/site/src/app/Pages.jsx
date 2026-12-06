@@ -51,7 +51,7 @@ export function Contact({ B, cfg }) {
         <Fil B={B} />
         <header className="article-tete"><h1>Nous écrire</h1></header>
         <div className="prose">
-          <p>Dites-nous ce qui vous prend du temps. On vous répond par e-mail sous deux jours&nbsp;ouvrés.</p>
+          <p>Dites-nous ce qui vous prend du temps. Nous vous répondons par e-mail sous deux jours&nbsp;ouvrés.</p>
         </div>
       </div>
       <section className="contact contact-p-form">
@@ -66,9 +66,9 @@ export function Contact({ B, cfg }) {
             <li><a href={cfg.auteurs.gabriel.linkedin} rel="noopener">Gabriel sur LinkedIn</a></li>
           </ul>
           <h2>Par où commencer</h2>
-          <p>On commence par un audit, puis on forme vos équipes et, si besoin, on fabrique vos outils. Voir <a href={`${B}audit/`}>comment se passe l'audit</a> et <a href={`${B}#prix`}>les prix</a>.</p>
-          <h2>Où on intervient</h2>
-          <p>Alcoria est installée près d'Avignon. On vient dans vos locaux, dans le Vaucluse, les Bouches-du-Rhône et le&nbsp;Gard.</p>
+          <p>Nous commençons par un audit, puis formons vos équipes et, si besoin, fabriquons vos outils. Voir <a href={`${B}audit/`}>comment se passe l'audit</a> et <a href={`${B}#prix`}>les prix</a>.</p>
+          <h2>Où nous intervenons</h2>
+          <p>Alcoria est installée près d'Avignon. Nous venons dans vos locaux, dans le Vaucluse, les Bouches-du-Rhône et le&nbsp;Gard.</p>
           <h2>Si un assistant IA écrit pour vous</h2>
           <p>Il peut nous envoyer votre message par notre serveur MCP ou notre API. Tout est décrit dans <a href={`${B}llms.txt`}>llms.txt</a>.</p>
         </div>
@@ -102,7 +102,7 @@ export function Introuvable({ B }) {
         <div className="audit-p-tete-grid">
           <div className="audit-p-tete-txt">
             <h1>Cette page n'existe&nbsp;pas</h1>
-            <p className="grand">On a cherché dans tout le fichier. Elle a peut-être changé d'adresse.</p>
+            <p className="grand">Nous avons cherché dans tout le site. Elle a peut-être changé d'adresse.</p>
             <ul className="audit-p-liens">
               <li><a href={B}>L'accueil</a></li>
               <li><a href={`${B}audit/`}>L'audit</a></li>

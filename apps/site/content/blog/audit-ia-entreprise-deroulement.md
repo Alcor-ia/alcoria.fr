@@ -22,7 +22,7 @@ Il interroge aussi le dirigeant sur son rapport à son métier et à ses salari�
 
 Il demande à chaque personne de raconter sa journée. Elle décrit ses responsabilités, ce qu'elle reçoit et ce qu'elle produit, et avec qui elle travaille. Elle estime aussi la durée et la fréquence de chaque tâche.
 
-Gabriel a déjà pratiqué cette méthode en entreprise, pour faire entrer l'IA dans des équipes. Dans un cabinet de courtage, on poserait la question à la personne qui saisit les contrats. Combien par semaine, combien de temps chacun, transmis à qui ?
+Gabriel a déjà pratiqué cette méthode en entreprise, pour faire entrer l'IA dans des équipes. Dans un cabinet de courtage, nous poserions la question à la personne qui saisit les contrats. Combien par semaine, combien de temps chacun, transmis à qui ?
 
 ## Comment les tâches sont-elles classées ?
 

@@ -46,8 +46,8 @@ Le prix à la journée est dans [nos tarifs](/#prix).
 
 ### Combien de personnes par groupe ?
 
-### Préférez-vous qu'on écrive le skill pour vous ?
-C'est possible : on fabrique aussi des skills sur mesure, au prix affiché dans [nos tarifs](/#prix).
+### Préférez-vous que nous écrivions le skill pour vous ?
+C'est possible : nous fabriquons aussi des skills sur mesure, au prix affiché dans [nos tarifs](/#prix).
 
 ### Une prise en charge par l'OPCO est-elle possible ?
 Pas directement : Alcoria n'est pas certifiée Qualiopi, et l'OPCO l'exige de l'organisme de formation. Posez-nous la question au moment du devis.

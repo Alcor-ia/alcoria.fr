@@ -99,7 +99,7 @@ Sans consigne, l'outil confond une observation de DET et une réserve de récept
 
 ## Par où commencer
 
-Partez du compte rendu de chantier, que vous écrivez chaque semaine. Tom regarde d'abord l'agence travailler : qui prend les notes en réunion, et qui les met au propre. Ensuite seulement, il en parle avec l'architecte qui dirige l'agence, pour vérifier que l'image correspond. Le document remis dessine ce circuit, puis le même avec l'IA, en plusieurs versions. L'[exemple d'outil pour les comptes rendus de réunion](/exemples/synthese-comptes-rendus-reunion/) montre ce qu'on peut installer ensuite. Dans la [formation à la rédaction de rapports](/formations/ia-redaction-rapports/), chacun part de ses propres comptes rendus. Si vous travaillez avec un [bureau d'études](/ia-pour/bureau-etudes/), les mêmes règles de partage des plans valent des deux côtés. La démarche complète est sur [la page d'accueil](/#audit).
+Partez du compte rendu de chantier, que vous écrivez chaque semaine. Tom regarde d'abord l'agence travailler : qui prend les notes en réunion, et qui les met au propre. Ensuite seulement, il en parle avec l'architecte qui dirige l'agence, pour vérifier que l'image correspond. Le document remis dessine ce circuit, puis le même avec l'IA, en plusieurs versions. L'[exemple d'outil pour les comptes rendus de réunion](/exemples/synthese-comptes-rendus-reunion/) montre ce que nous pouvons installer ensuite. Dans la [formation à la rédaction de rapports](/formations/ia-redaction-rapports/), chacun part de ses propres comptes rendus. Si vous travaillez avec un [bureau d'études](/ia-pour/bureau-etudes/), les mêmes règles de partage des plans valent des deux côtés. La démarche complète est sur [la page d'accueil](/#audit).
 
 ## Questions fréquentes
 

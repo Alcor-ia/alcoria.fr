@@ -19,7 +19,7 @@ Site d'Alcoria (conseil et formation IA, Avignon). Monorepo bun, dépôt destin�
 - **Aucun fait inventé.** Ce qu'Alcoria fait, pense, enseigne ou construit vient d'une réponse écrite de Tom ou de Gabriel, jamais d'une déduction. Un fait public porte son lien et sa date. Pas de client (aucun n'a signé), pas de prix hors de la grille (`site.config.json`), pas de vécu ni de citation prêtés à un associé, pas de document interne cité. Il manque un fait : pose la question, n'écris pas. Raison : la PR #2 en a inventé des centaines (audit du 3 décembre 2026).
 - **Tout texte visible** suit `.claude/rules/copy.md`, même une ligne.
 - **Le contenu naît en brouillon** (`brouillon: true`). Seul l'auteur nommé retire la ligne, après relecture.
-- **Logo, nom ou présentation qui change : partout à la fois.** Chaque endroit (dépôt, `Alcor-ia/.github`, LinkedIn, GitHub, Cloudflare, fichiers de marque) est listé dans `.claude/rules/marque.md` ; la PR les reprend tous. Raison : Tom, 6 décembre 2026.
+- **Logo, nom, texte ou information de l'entreprise qui change : partout à la fois.** Cela vaut pour la marque, le wording (phrase d'accueil, ton, « nous ») et les faits sur l'entreprise (offre, prix, statut, associés). Chaque endroit (dépôt, `Alcor-ia/.github`, LinkedIn, GitHub, Cloudflare, fichiers de marque) est listé dans `.claude/rules/marque.md` ; la PR les reprend tous. Raison : Tom, 6 décembre 2026.
 - `bun test` vert avant chaque PR : il vérifie aussi le contenu (`apps/site/tools/contenu.test.js`). Ne contourne jamais un test : corrige le texte.
 
 ## Travailler à deux
