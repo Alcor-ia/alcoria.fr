@@ -109,7 +109,7 @@ Pour Tom, le temps gagné est l'objet même de l'audit. La direction choisit : f
 
 L'audit est décrit dans la section [audit](/#audit), les formations sur la page [formations](/formations/). En Région Sud, la Région peut aussi payer un conseil en IA : notre [guide pour financer une formation ou un accompagnement IA](/guides/financer-formation-ia/) détaille les conditions.
 
-## Comment on a vérifié
+## Comment nous avons vérifié
 
 Guide écrit le 3 décembre 2026, revu le 4 décembre. Le chiffre d'usage vient de l'Insee Première n° 2120 publié le 21 juillet 2026, consulté le 3 décembre 2026. Les engagements des éditeurs sur les données sont sourcés dans le guide dédié.
 

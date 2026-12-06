@@ -3,7 +3,7 @@
 
 export const MAX_CORPS = 20_000;   // bytes accepted for one form
 const EMAIL = /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/;
-const ENVOYE = 'C\'est envoyé. On vous répond par mail.';
+const ENVOYE = 'C\'est envoyé. Nous vous répondons par e-mail.';
 const ECHEC = 'L\'envoi n\'a pas marché. Écrivez-nous à contact@alcoria.fr.';
 
 export const ENTETES = { 'x-content-type-options': 'nosniff', 'referrer-policy': 'strict-origin-when-cross-origin' };

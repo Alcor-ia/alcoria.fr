@@ -1,6 +1,11 @@
-# La marque : tous les endroits où vivent le logo, les bannières et les présentations
+# La marque : tous les endroits où vivent le logo, les textes et les informations de l'entreprise
 
-Un changement du logo (forme, couleurs, police du nom), du nom ou de la phrase de présentation se fait partout, dans la même passe. La PR reprend chaque ligne de ce fichier, cochée ou marquée « sans objet ». Ce qui demande un compte externe va dans la liste « À faire par un agent qui a accès à tout » de la PR. Raison : Tom, 6 décembre 2026 (« si jamais on refait le logo, qu'on soit obligés de s'en rappeler et de les changer à tous les endroits »).
+Un changement se fait partout, dans la même passe, dès qu'il touche à la marque :
+- le logo (forme, couleurs, police du nom), le nom ;
+- le texte : la phrase d'accueil, la phrase courte, la présentation, le ton et la façon de parler (vouvoiement, « nous »), un mot qu'on décide de bannir ;
+- les informations de l'entreprise : statut, adresse, zone d'intervention, associés et leurs rôles, offre, prix, e-mail, liens des comptes.
+
+La PR reprend chaque ligne de ce fichier, cochée ou marquée « sans objet ». Ce qui demande un compte externe va dans la liste « À faire par un agent qui a accès à tout » de la PR. Raison : Tom, 6 décembre 2026 (« si jamais on refait le logo, qu'on soit obligés de s'en rappeler et de les changer à tous les endroits »), étendu au texte et aux informations de l'entreprise le même jour (« chaque fois qu'on va modifier quelques trucs, que ce soit le branding, le wording ou les trucs de l'entreprise, faudra le mettre à jour partout »).
 
 `apps/site/tools/marque.test.js` fait échouer `bun test` quand un fichier du dépôt utilise le symbole sans figurer ici, ou quand le favicon ne reprend plus le tracé de `Symbole.jsx`. Un nouvel endroit (une image, un compte, un document) s'ajoute à ce fichier dans la PR qui le crée.
 
@@ -8,7 +13,7 @@ Un changement du logo (forme, couleurs, police du nom), du nom ou de la phrase d
 - Symbole : quatre pales (quarts de disque de rayon 38, coins en 16 et 84, tournés de 14°), l'étoile creuse au centre. Une seule couleur par symbole (règle de `.claude/rules/site.md`).
 - Nom : « Alcoria » avec sa majuscule, Sora 500, interlettrage -0,035 em, symbole à 1,18 em à gauche. Les titres du site sont aussi en Sora. Raison : Tom, 6 décembre 2026 (« Sora pour les H1 », « le A est majuscule »).
 - Couleurs : encre #151514, gris #8A8984, papier #EFEDE8, nuit #0E1733, or #FABB3C, or pâle #F6E7BD.
-- Logo en 3D : le même symbole, épaissi et à peine incliné. Noir sur fond blanc pour tout ce qui est courant (icônes, avatars, logo des comptes), or sur nuit pour les endroits à part et les bannières (image de partage, bannières). Raison : Tom, 6 décembre 2026 (« en noir sur fond blanc pour tous les trucs corpo, le or c'est pour les endroits un peu spéciaux ou en bannière »). Réglages choisis par Tom dans le studio logo 3D le 6 décembre 2026 (« ce logo partout, il est top »), gardés dans `apps/site/tools/logo-3d.js`. À plat et d'une seule couleur partout où il est petit ou change de couleur (barre du haut, favicon, flocage).
+- Logo en 3D : le même symbole, épaissi et à peine incliné. Noir sur fond blanc pour tout ce qui est courant (icônes, avatars, logo des comptes), plus épais et plus éclairé pour que le relief se voie à la taille d'un avatar (Tom, 6 décembre 2026), or sur nuit pour les endroits à part et les bannières (image de partage, bannières). Raison : Tom, 6 décembre 2026 (« en noir sur fond blanc pour tous les trucs corpo, le or c'est pour les endroits un peu spéciaux ou en bannière »). Réglages choisis par Tom dans le studio logo 3D le 6 décembre 2026 (« ce logo partout, il est top »), gardés dans `apps/site/tools/logo-3d.js`. L'or a ensuite pris l'épaisseur, la pose et la lumière du noir (Tom, 6 décembre 2026 : « fais pareil sur le doré »). À plat et d'une seule couleur partout où il est petit ou change de couleur (barre du haut, favicon, flocage).
 - Phrase courte : « Conseil et formation IA près d'Avignon ». Présentation longue : `resume` dans `site.config.json`.
 
 ## 1. Dans ce dépôt
@@ -24,7 +29,7 @@ Les pages et le navigateur :
 - `apps/site/src/app/Nav.jsx` (logo de la barre), `apps/site/src/app/Pied.jsx` (nom, ©), `apps/site/src/js/pied.js`, `apps/site/src/js/essaim.js`, `apps/site/src/js/compagnon.js`.
 
 Les images :
-- `apps/site/tools/logo-3d.js` refait d'une commande les images du logo en 3D : `apps/site/public/og.png` (image de partage de l'accueil, 1200 × 630 : nom, titre de l'accueil, phrase courte, grand symbole or à droite ; le titre est écrit dans l'outil, à reprendre quand le h1 de l'accueil change), `apps/site/public/og/` (la même image pour chaque autre page, avec son titre ; à refaire après `bun run build` quand une page est ajoutée ou change de titre, sinon la page garde l'image de l'accueil), `apps/site/public/apple-touch-icon.png`, `apps/site/public/icone-192.png` et `apps/site/public/icone-512.png`, nommées par `apps/site/public/site.webmanifest`. Avec `--export <dossier>`, il sort aussi les avatars, la bannière LinkedIn et les variantes de couleur pour les comptes externes.
+- `apps/site/tools/logo-3d.js` refait d'une commande les images du logo en 3D : `apps/site/public/og.png` (image de partage de l'accueil, 1200 × 630 : nom, titre de l'accueil, phrase courte, grand symbole or à droite ; le titre est écrit dans l'outil, à reprendre quand le h1 de l'accueil change), `apps/site/public/og/` (la même image pour chaque autre page, avec son titre ; à refaire après `bun run build` quand une page est ajoutée ou change de titre, sinon la page garde l'image de l'accueil), `apps/site/public/apple-touch-icon.png`, `apps/site/public/icone-192.png` et `apps/site/public/icone-512.png`, nommées par `apps/site/public/site.webmanifest`. Avec `--export <dossier>`, il sort aussi les avatars, la bannière LinkedIn (titre de l'accueil et symbole en or coulé de l'accueil, l'affiche de la scène `fusion-or`) et les variantes de couleur pour les comptes externes.
 - `apps/site/src/3d/scenes/` : toutes les scènes montrent le symbole, entier ou floqué sur les outils, et la bannière GitHub (`github-banniere.js`, PR #19). Après un changement, chaque scène se refait avec `apps/site/tools/rendu-scene.js`, puis `videos-depart.js` et `videos-anim.js` : vidéos `apps/site/public/v/`, affiches `apps/site/public/p/` et `apps/site/public/a/`.
 
 Les textes et les données :
@@ -35,14 +40,23 @@ Les textes et les données :
 - `apps/worker/wrangler.jsonc` et `.env.example` : nom d'expéditeur des e-mails, « Site Alcoria ».
 - `README.md`, `.claude/rules/site.md` (code couleur du logo), `.claude/product-marketing.md`.
 
+### Les textes et les informations de l'entreprise, partout dans le dépôt
+Un changement de texte ou d'information se cherche dans tout le dépôt (`grep`), pas seulement dans la liste ci-dessus. Les endroits où il revient le plus :
+- `apps/site/src/app/` : toutes les pages, dont `Accueil.jsx` (phrase d'accueil, offre, prix affichés, associés), `Audit.jsx`, `Formation.jsx`, `Outils.jsx`, `Agent.jsx`, `Suivi.jsx`, `Donnees.jsx`, `Pages.jsx` (À propos, contact, 404), `Pied.jsx`, `Legal.jsx` (mentions légales), `ContactForm.jsx`.
+- `apps/site/site.config.json` (`titre`, `description`, `resume`, `offres`, `email`, `profils`) et les descriptions de rubriques dans `apps/site/build.js`.
+- `apps/site/content/` : chaque article, guide, formation, exemple et page métier, brouillons compris.
+- `apps/serveur/contact.js` (message après envoi), `apps/site/agents/fichiers.js` et `apps/serveur/agents.js` (textes lus par les agents IA).
+- `apps/site/tools/logo-3d.js` : la phrase d'accueil y est écrite en dur pour `og.png` et la bannière LinkedIn. Après un changement de titre, refaire les images (`og.png`, `og/`, bannière).
+- Les règles qui fixent le texte : `.claude/rules/copy.md`, `.claude/product-marketing.md`, `docs/audience.md`.
+
 ## 2. Hors du dépôt, joignables par un agent
-- Dépôt `Alcor-ia/.github` : `profile/README.md` (texte repris de l'accueil), `profile/images/` (bannière et quatre scènes en WebP animé), `source/avatar.png` (avatar de l'organisation), `source/titre.html` et `source/titre.js` (nom sur la bannière, Sora 500).
+- Dépôt `Alcor-ia/.github` : `profile/README.md` (texte repris mot pour mot de l'accueil : phrase d'accueil, offre, associés), `profile/images/` (bannière et quatre scènes en WebP animé), `source/avatar.png` (avatar de l'organisation), `source/titre.html` et `source/titre.js` (nom sur la bannière, Sora 500).
 - Dossier partagé du projet Claude de Tom : `studio-3d/` (copie du cœur 3D, `core/brand.js` à garder égal à celui du dépôt), `logo-3d-icone/` (le studio du logo 3D et, dans `export/`, la série sortie par `logo-3d.js --export`), `github-org/` (copies de la bannière et de l'avatar), `site-alcoria-final/`. `branding-alcoria/` contient la charte v1 du 15 novembre 2026, une ancienne identité : à ne plus utiliser.
 - Artefacts claude.ai : identité en usage, revue du logo, options de logotype, galerie du studio 3D, studio logo 3D, aperçu du site. Les liens sont dans la mémoire du projet Claude (note `marque-emplacements`).
 
 ## 3. Comptes externes, à changer à la main
 - GitHub, organisation `Alcor-ia` : avatar, description (« Conseil et formation IA près d'Avignon »), site web.
-- LinkedIn, page de l'entreprise (https://www.linkedin.com/company/alcoria/, créée par Tom le 6 décembre 2026) : logo, bannière, slogan, « À propos », site web. Profils de Tom et de Gabriel : bannière s'ils reprennent la marque.
+- LinkedIn, page de l'entreprise (https://www.linkedin.com/company/alcoria/, créée par Tom le 6 décembre 2026) : logo, bannière (porte la phrase d'accueil), slogan, « À propos » (repris de l'accueil, même ton), site web. Profils de Tom et de Gabriel : bannière s'ils reprennent la marque.
 - Cloudflare : rien de visible hors du site aujourd'hui. Une page d'erreur ou d'accès personnalisée créée plus tard s'ajoute ici.
 - Resend : nom d'expéditeur des e-mails du formulaire.
 - Fiches Google Business Profile, Bing Places, Apple Business Connect (pas encore créées, README) : logo, photo de couverture, description.

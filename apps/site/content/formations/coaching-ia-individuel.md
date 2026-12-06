@@ -11,7 +11,7 @@ faits: ["base:formation-apres-tom"]
 brouillon: true
 ---
 
-Le coaching dure deux heures, en individuel, pour un associé ou le référent IA de l'entreprise. On part de ses outils et de ses tâches à lui. Le référent est celui que ses collègues préviennent quand une tâche répétée sur un logiciel pourrait passer à l'IA.
+Le coaching dure deux heures, en individuel, pour un associé ou le référent IA de l'entreprise. Nous partons de ses outils et de ses tâches à lui. Le référent est celui que ses collègues préviennent quand une tâche répétée sur un logiciel pourrait passer à l'IA.
 
 ## Le contenu des deux heures
 

@@ -49,14 +49,14 @@ export function Agent({ B, pages }) {
       {/* Tom, 5 December 2026: no redevelopment, the agent is plugged in the right places; it runs on the
           client's server or at a European cloud host Alcoria sets up (Alcoria hosts nothing itself) */}
       <Bloc id="logiciels" titre={<>Il se branche sur vos&nbsp;logiciels</>}>
-        <p>Il tourne sur votre serveur ou chez un hébergeur cloud européen qu'on met en&nbsp;place.</p>
-        <p>Avant de le brancher, on regarde avec vous <a href={lien(B, pages, 'donnees-ia/', 'donnees')}>ce qui est confidentiel</a>.</p>
+        <p>Il tourne sur votre serveur ou chez un hébergeur cloud européen que nous mettons en&nbsp;place.</p>
+        <p>Avant de le brancher, nous regardons avec vous <a href={lien(B, pages, 'donnees-ia/', 'donnees')}>ce qui est confidentiel</a>.</p>
       </Bloc>
 
       {/* how Tom teaches a task to an agent (Base Alcoria): written here in broad strokes only, since no agent
           has been set up at a client yet (Tom, 5 December 2026: hypotheses, do not freeze them) */}
-      <Bloc id="mise-en-place" titre={<>Comment on le met en&nbsp;place</>}>
-        <p>On lui apprend la tâche comme vous la faites, à partir de vos exemples. Puis on le corrige jusqu'à ce que le résultat vous&nbsp;convienne.</p>
+      <Bloc id="mise-en-place" titre={<>Comment nous le mettons en&nbsp;place</>}>
+        <p>Nous lui apprenons la tâche comme vous la faites, à partir de vos exemples. Puis nous le corrigeons jusqu'à ce que le résultat vous&nbsp;convienne.</p>
       </Bloc>
 
       {/* Tom's comments on the landing page (n° 9 and 20): the AI executes, the human supervises, judges and is responsible */}

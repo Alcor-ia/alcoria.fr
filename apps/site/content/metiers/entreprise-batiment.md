@@ -110,7 +110,7 @@ Elle ne voit pas le chantier. Si la note oublie l'échafaudage côté rue, le de
 
 ## Par où commencer
 
-Commencez par le document qui vous prend le plus de soirées, souvent le devis. Avec la méthode de Gabriel, le conducteur de travaux et la personne du bureau racontent leur journée. Chacun dit ce qu'il reçoit, ce qu'il produit, et le temps estimé de chaque tâche. Le devis du soir ou la situation de fin de mois ressortent alors avec leur vrai poids. On fabrique ensuite l'outil, et vous l'essayez sur la note de visite d'un vrai chantier. La [formation devis, factures et relances](/formations/ia-devis-factures-mails/) apprend à l'équipe à s'en servir. Le prix est affiché sur [nos tarifs](/#prix), et la démarche sur [la page d'accueil](/#audit).
+Commencez par le document qui vous prend le plus de soirées, souvent le devis. Avec la méthode de Gabriel, le conducteur de travaux et la personne du bureau racontent leur journée. Chacun dit ce qu'il reçoit, ce qu'il produit, et le temps estimé de chaque tâche. Le devis du soir ou la situation de fin de mois ressortent alors avec leur vrai poids. Nous fabriquons ensuite l'outil, et vous l'essayez sur la note de visite d'un vrai chantier. La [formation devis, factures et relances](/formations/ia-devis-factures-mails/) apprend à l'équipe à s'en servir. Le prix est affiché sur [nos tarifs](/#prix), et la démarche sur [la page d'accueil](/#audit).
 
 ## Questions fréquentes
 

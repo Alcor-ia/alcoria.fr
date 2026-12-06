@@ -14,15 +14,15 @@ faits: ["base:formation-initiale", "base:formation-profils-tom", "base:formation
 brouillon: true
 ---
 
-La formation se fait dans vos locaux, en deux parties. D'abord, on explique comment marche un modèle de langue, ses biais et ses failles. Ensuite, chacun prend Claude en main sur une tâche de son propre travail, et on l'aide à aller au bout. Tom et Gabriel l'ont déjà donnée, des développeurs aux RH et au marketing.
+La formation se fait dans vos locaux, en deux parties. D'abord, nous expliquons comment marche un modèle de langue, ses biais et ses failles. Ensuite, chacun prend Claude en main sur une tâche de son propre travail, et nous l'aidons à aller au bout. Tom et Gabriel l'ont déjà donnée, des développeurs aux RH et au marketing.
 
 ## D'abord, comment marche un modèle de langue
 
-La première partie explique ce qu'un modèle de langue sait faire, ses biais et ses failles. On voit ensuite les leviers dont vous disposez pour obtenir la réponse voulue. On présente aussi le framework 4D, proposé par Anthropic pour travailler avec l'IA. Un commercial comprend ainsi pourquoi l'IA peut inventer un chiffre avec aplomb dans une proposition.
+La première partie explique ce qu'un modèle de langue sait faire, ses biais et ses failles. Nous voyons ensuite les leviers dont vous disposez pour obtenir la réponse voulue. Nous présentons aussi le framework 4D, proposé par Anthropic pour travailler avec l'IA. Un commercial comprend ainsi pourquoi l'IA peut inventer un chiffre avec aplomb dans une proposition.
 
 ## Ensuite, chacun mène une tâche au bout
 
-Dans la seconde partie, chacun choisit une tâche à automatiser ou à accélérer. On l'accompagne sur Claude jusqu'au bout. Ça ne marche pas à chaque fois. Parfois, la personne repart avec une tâche que Claude fait désormais avec elle.
+Dans la seconde partie, chacun choisit une tâche à automatiser ou à accélérer. Nous l'accompagnons sur Claude jusqu'au bout. Ça ne marche pas à chaque fois. Parfois, la personne repart avec une tâche que Claude fait désormais avec elle.
 
 ## Les exemples changent selon le métier
 

@@ -96,13 +96,13 @@ Pour Gabriel Desbouis, l'AI Act demande d'abord aux entreprises une chose : form
 Tom et Gabriel ont déjà formé plus de 150 personnes à l'IA, des développeurs aux RH et au marketing.
 
 - **La théorie.** Comment marche un modèle de langue, ce qu'il sait faire, ses biais et ses failles. Puis les leviers dont vous disposez pour obtenir la réponse voulue. Elle s'appuie sur le « framework 4D » proposé par Anthropic pour travailler avec l'IA.
-- **La pratique.** Une prise en main accompagnée de Claude. Chacun choisit une tâche à confier à l'IA, et on l'aide à aller au bout. Parfois ça ne marche pas. Parfois la personne repart avec un usage qu'elle garde.
+- **La pratique.** Une prise en main accompagnée de Claude. Chacun choisit une tâche à confier à l'IA, et nous l'aidons à aller au bout. Parfois ça ne marche pas. Parfois la personne repart avec un usage qu'elle garde.
 
 Le contenu change selon le poste, ce que demande aussi la Commission. Un développeur travaille sur ses tickets et ses comptes rendus de sprint. Une personne des RH rédige ses mails et planifie ses réunions dans Outlook. Les formations sont décrites sur la page [formations](/formations/), dont l'[initiation pour toute l'équipe](/formations/initiation-ia-equipe/).
 
 Pour la méthode pas à pas, lisez [par où commencer avec l'IA dans une PME](/guides/ia-pme-par-ou-commencer/). Nous ne donnons pas de conseil juridique. Pour un cas à haut risque ou un doute sur le texte, adressez-vous à un avocat ou à votre organisation professionnelle.
 
-## Comment on a vérifié
+## Comment nous avons vérifié
 
 Les articles cités du règlement 2024/1689 (3, 4, 5, 25, 26, 50, 99, 113 et annexe III) renvoient au texte de 2024 publié sur EUR-Lex. Le 3 décembre 2026, nous avons consulté la fiche EUR-Lex du règlement 2026/1744 (adopté le 8 juillet 2026, en vigueur le 27 juillet 2026). Nous n'avons pas pu ouvrir son texte intégral. La nouvelle rédaction de l'article 4 et les reports viennent donc de Cuatrecasas (24 juillet 2026) et du JDN (13 novembre 2026), qui concordent. Si l'omnibus modifie un autre article cité ici, ce guide ne le dit pas encore. Le schéma des autorités françaises vient de la page de la DGE. Les questions-réponses de la Commission ont été lues le même jour.
 

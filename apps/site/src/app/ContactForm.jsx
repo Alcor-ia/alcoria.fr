@@ -28,7 +28,7 @@ export function ContactForm({ action }) {
     }
   }
 
-  if (etat === 'envoye') return <p className="grand" role="status">C'est envoyé. On vous répond par mail.</p>;
+  if (etat === 'envoye') return <p className="grand" role="status">C'est envoyé. Nous vous répondons par e-mail.</p>;
 
   // WebMCP, declarative form (webmachinelearning.github.io/webmcp): a browser agent can fill and send it
   return (

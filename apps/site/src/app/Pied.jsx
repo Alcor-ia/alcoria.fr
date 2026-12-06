@@ -17,7 +17,7 @@ export function Pied({ B, hubs = {} }) {
         </nav>
         <nav className="pied-col" aria-labelledby="pied-lire">
           <h2 className="pied-titre" id="pied-lire">À lire</h2>
-          <a href={`${B}#pourquoi`}>Ce qu'on pense de l'IA</a>
+          <a href={`${B}#pourquoi`}>Ce que nous pensons de l'IA</a>
           {hubs.formations > 0 && <a href={`${B}formations/`}>Formations</a>}
           {hubs.metiers > 0 && <a href={`${B}ia-pour/`}>L'IA par métier</a>}
           {hubs.exemples > 0 && <a href={`${B}exemples/`}>Exemples d'outils</a>}
