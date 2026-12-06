@@ -29,6 +29,7 @@ Les pages et le navigateur :
 - `apps/site/src/app/Nav.jsx` (logo de la barre), `apps/site/src/app/Pied.jsx` (nom, ©), `apps/site/src/js/pied.js`, `apps/site/src/js/essaim.js`, `apps/site/src/js/compagnon.js`.
 
 Les images :
+- `apps/site/public/signature/` : images de la signature d'e-mail (logo noir en 3D, copie de `icone-192.png`, et symbole et nom à plat en PNG transparents, 3x), appelées par https://alcoria.fr/signature/ depuis les signatures. Sources et HTML dans le dossier partagé du projet Claude de Gabriel, `alcoria-signature/` (`source/assets.py` refait les PNG à plat). À refaire si le logo change, puis recoller la signature dans chaque boîte mail.
 - `apps/site/tools/logo-3d.js` refait d'une commande les images du logo en 3D : `apps/site/public/og.png` (image de partage de l'accueil, 1200 × 630 : nom, titre de l'accueil, phrase courte, grand symbole or à droite ; le titre est écrit dans l'outil, à reprendre quand le h1 de l'accueil change), `apps/site/public/og/` (la même image pour chaque autre page, avec son titre ; à refaire après `bun run build` quand une page est ajoutée ou change de titre, sinon la page garde l'image de l'accueil), `apps/site/public/apple-touch-icon.png`, `apps/site/public/icone-192.png` et `apps/site/public/icone-512.png`, nommées par `apps/site/public/site.webmanifest`. Avec `--export <dossier>`, il sort aussi les avatars, la bannière LinkedIn (titre de l'accueil et symbole en or coulé de l'accueil, l'affiche de la scène `fusion-or`) et les variantes de couleur pour les comptes externes.
 - `apps/site/src/3d/scenes/` : toutes les scènes montrent le symbole, entier ou floqué sur les outils, et la bannière GitHub (`github-banniere.js`, PR #19). Après un changement, chaque scène se refait avec `apps/site/tools/rendu-scene.js`, puis `videos-depart.js` et `videos-anim.js` : vidéos `apps/site/public/v/`, affiches `apps/site/public/p/` et `apps/site/public/a/`.
 
@@ -60,4 +61,4 @@ Un changement de texte ou d'information se cherche dans tout le dépôt (`grep`)
 - Cloudflare : rien de visible hors du site aujourd'hui. Une page d'erreur ou d'accès personnalisée créée plus tard s'ajoute ici.
 - Resend : nom d'expéditeur des e-mails du formulaire.
 - Fiches Google Business Profile, Bing Places, Apple Business Connect (pas encore créées, README) : logo, photo de couverture, description.
-- Imprimés et signatures (cartes de visite, signature d'e-mail) : à refaire, ceux de la charte v1 sont périmés.
+- Imprimés (cartes de visite) : à refaire, ceux de la charte v1 sont périmés. Signature d'e-mail : collée dans la boîte de Gabriel et de Tom, à recoller si le logo change.
