@@ -554,6 +554,24 @@ p { text-wrap: pretty; }
 
 /* v1.17 the title always paints above the scene box, whose navy background hid the top of its letters */
 .hero-txt { position: relative; z-index: 1; }
+/* hero proof (Tom, 6 December 2026): next to the button, the rating (4,8, Tom's rounding) and the number of people
+   trained, as plain text with gold figures. No border or fill: it must not look like a second button.
+   The stars are gold up to 4,81/5 (96.2 %). Links to the figures in the training section. */
+.hero-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 16px clamp(24px, 3vw, 40px); }
+.preuve { display: inline-flex; align-items: center; text-decoration: none; color: var(--papier); }
+.preuve > span { display: flex; align-items: center; gap: .5em; }
+.preuve-nb { border-left: 1px solid var(--traitn); margin-left: 1.1em; padding-left: 1.1em; }
+.preuve strong { font: 700 1.35rem/1 var(--f-titre); letter-spacing: -.02em; color: var(--or); }
+.preuve small { font: 500 .88rem/1.15 var(--f-texte); color: var(--texten); transition: color .25s ease; }
+.preuve:hover small { color: var(--papier); }
+.preuve-note small { margin-left: .12em; }
+.preuve .etoiles { font-size: .82rem; letter-spacing: .06em; background: linear-gradient(90deg, var(--or) 96.2%, var(--traitn) 96.2%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+@media (max-width: 600px) {
+  .preuve strong { font-size: 1.2rem; }
+  .preuve small { font-size: .82rem; }
+  .preuve .etoiles { font-size: .72rem; letter-spacing: .02em; }
+}
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 /* 404 (Pages.jsx, Introuvable) */
 .introuvable .audit-p-liens { margin-top: 8px; }
 /* /contact/: the form band, night background as on the home page */
