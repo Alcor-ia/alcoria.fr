@@ -67,7 +67,7 @@ export function Accueil({ B, contact, pages }) {
         </div>
         <Ruche B={B} />
         <div className="wrap logiciels-ia">
-          <p className="grand">Nous connaissons les IA des grands fournisseurs, et leurs&nbsp;outils.</p>
+          <p className="grand">Nous avons déjà travaillé avec ces IA et ces outils. S'ils sont chez vous, nous vous apprenons à en tirer le meilleur. Sinon, nous choisissons ensemble celui qui convient à votre&nbsp;entreprise.</p>
           <Bande B={B} nom="Fournisseurs d'IA" items={fournisseurs} />
           <Bande B={B} nom="Outils d'IA" items={outilsIA} />
         </div>

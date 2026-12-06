@@ -618,7 +618,7 @@ p { text-wrap: pretty; }
 .alveole-nom { font: 700 clamp(.8rem, .95vw, 1.05rem)/1 var(--f-titre); letter-spacing: -.02em; }
 @media (prefers-reduced-motion: reduce) { .ruche-rang { animation: none; } }
 .logiciels-ia { display: grid; gap: clamp(20px, 2.4vw, 32px); }
-.logiciels-ia .grand { max-width: 24em; }
+.logiciels-ia .grand { max-width: 30em; }
 .bande { list-style: none; margin: 0; padding: clamp(16px, 2vw, 24px) 0 0; border-top: 1px solid var(--trait); display: flex; flex-wrap: wrap; gap: 16px clamp(24px, 3.4vw, 52px); }
 .bande li { display: inline-flex; align-items: center; gap: .55em; font: 700 clamp(1.05rem, 1.4vw, 1.35rem)/1 var(--f-titre); letter-spacing: -.02em; }
 .bande svg { width: 1.2em; height: 1.2em; fill: currentColor; }
