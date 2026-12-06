@@ -15,8 +15,9 @@ const NUIT = ['#22346f', '#0e1733', '#080d20'], PAPIER = ['#fcfbf8', '#efede8', 
 const TEINTES = {
   'or-nuit':      { logo: '#fabb3c', tranche: '#a8600c', fond: NUIT,   ombre: '#01030a', gain: 1.08, rough: 0.48 },
   'blanc-nuit':   { logo: '#f6f4ee', tranche: '#5f70b0', fond: NUIT,   ombre: '#01030a', gain: 1.1,  rough: 0.6 },
-  'encre-blanc':  { logo: '#2b2b29', tranche: '#000000', fond: ['#ffffff', '#ffffff', '#efeeea'], ombre: '#4a463c', gain: 0.85, rough: 0.45 },   // the everyday one (Tom: black on white for everything corporate, gold for special places and banners)
-  'encre-papier': { logo: '#2b2b29', tranche: '#000000', fond: PAPIER, ombre: '#4a463c', gain: 0.85, rough: 0.45 },
+  // black is thicker, more tilted and lit harder than gold: with Tom's gold settings its relief vanished at avatar size (Tom, 6 December 2026: "un mix entre 2 et la lumière du 4")
+  'encre-blanc':  { logo: '#45443f', tranche: '#000000', fond: ['#ffffff', '#ffffff', '#efeeea'], ombre: '#4a463c', gain: 0.85, rough: 0.35, reglages: { ep: 20, rx: -14, ry: -9, oy: 6, force: 55, lum: 125, deg: 55 } },   // the everyday one (Tom: black on white for everything corporate, gold for special places and banners)
+  'encre-papier': { logo: '#45443f', tranche: '#000000', fond: PAPIER, ombre: '#4a463c', gain: 0.85, rough: 0.35, reglages: { ep: 20, rx: -14, ry: -9, oy: 6, force: 55, lum: 125, deg: 55 } },
   'or-papier':    { logo: '#fabb3c', tranche: '#a8600c', fond: PAPIER, ombre: '#6b5a36', gain: 1.08, rough: 0.48 },
 };
 const cfg = JSON.parse(readFileSync(path.resolve('site.config.json'), 'utf8'));
@@ -128,11 +129,6 @@ await pg.waitForFunction(() => window.__logo, null, { timeout: 120000 });
 const ecrire = (f, buf) => { mkdirSync(path.dirname(f), { recursive: true }); writeFileSync(f, buf); console.log(path.relative(process.cwd(), f), `${Math.round(buf.length / 1024)} ko`); };
 const logo = async (teinte, px, o) => { const T = typeof teinte === 'string' ? TEINTES[teinte] : teinte;   // a tint may carry its own settings (T.reglages)
   return Buffer.from((await pg.evaluate(([S, T, px, o]) => window.__logo(S, T, px, o), [{ ...REGLAGES, ...T.reglages }, T, px, o || {}])).split(',')[1], 'base64'); };
-if (process.env.ESSAI_ENCRE) {
-  const V = JSON.parse(process.env.ESSAI_ENCRE);
-  for (const [i, v] of V.entries()) ecrire(`/tmp/encre/${i}.png`, await logo({ ...TEINTES['encre-blanc'], ...v }, 800, { taille: 104 }));
-  await browser.close(); srv.stop(true); process.exit(0);
-}
 if (essai) {
   const dossier = path.resolve(args[args.indexOf('--essai') + 2]);
   for (const c of essai) ecrire(path.join(dossier, `or-${c.slice(1)}.png`), await logo({ ...TEINTES['or-nuit'], logo: c }, 900));
@@ -189,8 +185,9 @@ if (exportDir) {
   for (const t of ['or-nuit', 'blanc-nuit', 'encre-papier']) ecrire(path.join(exportDir, `symbole-3d-${t.split('-')[0]}-transparent-2048.png`), await logo(t, 2048, { fond: false }));
   // avatars (GitHub organisation, LinkedIn), often shown in a circle: the symbol smaller, so that no corner is cut
   for (const t of ['encre-blanc', 'or-nuit']) for (const px of [1024, 400]) ecrire(path.join(exportDir, `avatar-${t}-${px}.png`), await logo(t, px, { taille: 104 }));
-  // LinkedIn cover of the company page (shown at 1128 × 191): the page's logo covers the bottom left, so the title starts further right
+  // LinkedIn cover of the company page (shown at 1128 × 191): the page's logo covers the bottom left, so the title starts further right.
+  // The symbol is the cast-gold one of the home page (the fusion-or poster), which Tom prefers there to the thin 3D logo
   await planche(`<div style="position:absolute;left:600px;width:1100px;top:50%;transform:translateY(-50%);font:700 76px/1.1 'Sora';letter-spacing:-.03em;text-wrap:balance">${esc(OG.titre)}</div>
-<img src="${grand}" alt="" style="position:absolute;right:150px;top:50%;width:400px;height:400px;transform:translateY(-50%)">`, 2256, 382, path.join(exportDir, 'banniere-linkedin-2256x382.png'));
+<img src="p/fusion-or.webp" alt="" style="position:absolute;right:40px;top:50%;height:580px;transform:translateY(-50%)">`, 2256, 382, path.join(exportDir, 'banniere-linkedin-2256x382.png'));
 }
 await browser.close(); srv.stop(true);
