@@ -12,7 +12,7 @@ const couvert = f => listes.some(l => l === f || (l.endsWith('/') && f.startsWit
 
 // the symbol (core 3D modules, the SVG #alc), the favicon and share image, the lockup and the brand font
 const SIGNE = /core\/(logo|fused|solid|flocage|brand|fx|materials)\.js|#alc\b|favicon\.svg|og\.png|--f-marque|\.lockup\b/;
-const IGNORE = new Set(['node_modules', 'dist', 'lib', '.git']);
+const IGNORE = new Set(['node_modules', 'dist', 'lib', '.git', '.rendu']);   // .rendu: temporary pages of the render tools, ignored by git
 
 function fichiers(dir) {
   return readdirSync(dir).flatMap(n => {

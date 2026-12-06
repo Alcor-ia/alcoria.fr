@@ -48,7 +48,7 @@ const ORG_ID = `${URL0}/#organisation`;
 const personne = k => ({ '@type': 'Person', '@id': `${URL0}/#${k}`, name: cfg.auteurs[k].nom, jobTitle: cfg.auteurs[k].role, worksFor: { '@id': ORG_ID }, sameAs: [cfg.auteurs[k].linkedin] });
 const organisation = () => ({
   '@type': 'ProfessionalService', '@id': ORG_ID, name: cfg.nom, url: `${URL0}/`, description: cfg.resume,
-  logo: `${URL0}/favicon.svg`, image: `${URL0}/og.png`, email: cfg.email, sameAs: cfg.profils,
+  logo: `${URL0}/icone-512.png`, image: `${URL0}/og.png`, email: cfg.email, sameAs: cfg.profils,
   contactPoint: { '@type': 'ContactPoint', contactType: 'customer service', email: cfg.email, url: `${URL0}/contact/`, availableLanguage: ['fr'], areaServed: 'FR' },
   address: { '@type': 'PostalAddress', addressLocality: cfg.ville, addressRegion: cfg.region, addressCountry: cfg.pays },
   areaServed: cfg.zones.map(z => ({ '@type': 'AdministrativeArea', name: z })),
@@ -86,6 +86,8 @@ function page({ chemin, titre, description, corps, type = 'website', ld = [], ex
 <meta property="og:image" content="${URL0}/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="${B}favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="${B}apple-touch-icon.png">
+<link rel="manifest" href="${B}site.webmanifest">
 <link rel="alternate" type="text/markdown" href="index.md">
 <link rel="ai-catalog" href="${URL0}/.well-known/ai-catalog.json">
 ${nbArticles ? `<link rel="alternate" type="application/rss+xml" title="Blog Alcoria" href="${B}blog/rss.xml">\n` : ''}<link rel="preload" href="${B}f/red-hat-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>

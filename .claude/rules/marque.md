@@ -8,6 +8,7 @@ Un changement du logo (forme, couleurs, police du nom), du nom ou de la phrase d
 - Symbole : quatre pales (quarts de disque de rayon 38, coins en 16 et 84, tournés de 14°), l'étoile creuse au centre. Une seule couleur par symbole (règle de `.claude/rules/site.md`).
 - Nom : « alcoria » en minuscules, Instrument Sans 500, interlettrage -0,025 em, symbole à 1,18 em à gauche.
 - Couleurs : encre #151514, gris #8A8984, papier #EFEDE8, nuit #0E1733, or #E9C46A, or pâle #F6E7BD.
+- Logo en 3D : le même symbole, épaissi et à peine incliné, or sur nuit, pour les icônes, les avatars et l'image de partage. Réglages choisis par Tom dans le studio logo 3D le 6 décembre 2026 (« ce logo partout, il est top »), gardés dans `apps/site/tools/logo-3d.js`. À plat et d'une seule couleur partout où il est petit ou change de couleur (barre du haut, favicon, flocage).
 - Phrase courte : « Conseil et formation IA près d'Avignon ». Présentation longue : `resume` dans `site.config.json`.
 
 ## 1. Dans ce dépôt
@@ -23,22 +24,20 @@ Les pages et le navigateur :
 - `apps/site/src/app/Nav.jsx` (logo de la barre), `apps/site/src/app/Pied.jsx` (nom, ©), `apps/site/src/js/pied.js`, `apps/site/src/js/essaim.js`, `apps/site/src/js/compagnon.js`.
 
 Les images :
-- `apps/site/public/og.png` : image de partage 1200 × 630 (symbole, nom, titre de l'accueil, phrase courte). Aucun générateur dans le dépôt : elle se refait à la main.
+- `apps/site/tools/logo-3d.js` refait d'une commande les images du logo en 3D : `apps/site/public/og.png` (image de partage 1200 × 630 : symbole, nom, titre de l'accueil, phrase courte ; le titre est écrit dans l'outil, à reprendre quand le h1 de l'accueil change), `apps/site/public/apple-touch-icon.png`, `apps/site/public/icone-192.png` et `apps/site/public/icone-512.png`, nommées par `apps/site/public/site.webmanifest`. Avec `--export <dossier>`, il sort aussi les avatars, la bannière LinkedIn et les variantes de couleur pour les comptes externes.
 - `apps/site/src/3d/scenes/` : toutes les scènes montrent le symbole, entier ou floqué sur les outils, et la bannière GitHub (`github-banniere.js`, PR #19). Après un changement, chaque scène se refait avec `apps/site/tools/rendu-scene.js`, puis `videos-depart.js` et `videos-anim.js` : vidéos `apps/site/public/v/`, affiches `apps/site/public/p/` et `apps/site/public/a/`.
 
 Les textes et les données :
-- `apps/site/site.config.json` : `nom`, `titre`, `description`, `resume`, `email`, `profils` (page LinkedIn de l'entreprise et organisation GitHub, repris dans le `sameAs` du JSON-LD). `apps/site/build.js` en tire title, meta, Open Graph, le JSON-LD de l'organisation (`logo` pointe vers `favicon.svg`, `image` vers `og.png`), `llms.txt` et le flux RSS.
+- `apps/site/site.config.json` : `nom`, `titre`, `description`, `resume`, `email`, `profils` (page LinkedIn de l'entreprise et organisation GitHub, repris dans le `sameAs` du JSON-LD). `apps/site/build.js` en tire title, meta, Open Graph, le JSON-LD de l'organisation (`logo` pointe vers `icone-512.png`, `image` vers `og.png`), les liens `apple-touch-icon` et `manifest`, `llms.txt` et le flux RSS.
 - `apps/site/agents/fichiers.js` (le skill `alcoria`, les fichiers `.well-known`, l'OpenAPI) et `apps/serveur/agents.js` (serveur MCP, `ai-catalog.json`, en-têtes) : présentation reprise en partie à la main dans les descriptions.
 - `apps/site/src/js/webmcp.js`, `apps/site/src/app/ContactForm.jsx` (description de l'outil), `apps/site/src/app/Pages.jsx` (page À propos), `apps/serveur/contact.js` (titre de la page de réponse).
-- `apps/serveur/agents.js` et `apps/worker/wrangler.jsonc` nomment `/favicon.svg` et `/og.png` (cache, fichiers servis sans le Worker). Un fichier renommé ou ajouté (icône PNG, manifeste) s'ajoute aux deux.
+- `apps/worker/wrangler.jsonc` nomme `/favicon.svg`, `/og.png`, les trois icônes PNG et `/site.webmanifest` (fichiers servis sans le Worker) ; `apps/serveur/agents.js` nomme `/favicon.svg` (cache d'un an, son lien porte une empreinte). Un fichier renommé ou ajouté s'ajoute au premier.
 - `apps/worker/wrangler.jsonc` et `.env.example` : nom d'expéditeur des e-mails, « Site Alcoria ».
 - `README.md`, `.claude/rules/site.md` (code couleur du logo), `.claude/product-marketing.md`.
 
-Absents aujourd'hui, à créer avec le prochain logo : icône PNG (`apple-touch-icon`), manifeste web.
-
 ## 2. Hors du dépôt, joignables par un agent
 - Dépôt `Alcor-ia/.github` : `profile/README.md` (texte repris de l'accueil), `profile/images/` (bannière et quatre scènes en WebP animé), `source/avatar.png` (avatar de l'organisation), `source/titre.html` et `source/titre.js` (nom sur la bannière, Sora 500).
-- Dossier partagé du projet Claude de Tom : `studio-3d/` (copie du cœur 3D, `core/brand.js` à garder égal à celui du dépôt), `logo-3d-icone/` (icônes 3D et leur studio), `github-org/` (copies de la bannière et de l'avatar), `site-alcoria-final/`. `branding-alcoria/` contient la charte v1 du 15 novembre 2026, une ancienne identité : à ne plus utiliser.
+- Dossier partagé du projet Claude de Tom : `studio-3d/` (copie du cœur 3D, `core/brand.js` à garder égal à celui du dépôt), `logo-3d-icone/` (le studio du logo 3D et, dans `export/`, la série sortie par `logo-3d.js --export`), `github-org/` (copies de la bannière et de l'avatar), `site-alcoria-final/`. `branding-alcoria/` contient la charte v1 du 15 novembre 2026, une ancienne identité : à ne plus utiliser.
 - Artefacts claude.ai : identité en usage, revue du logo, options de logotype, galerie du studio 3D, studio logo 3D, aperçu du site. Les liens sont dans la mémoire du projet Claude (note `marque-emplacements`).
 
 ## 3. Comptes externes, à changer à la main
