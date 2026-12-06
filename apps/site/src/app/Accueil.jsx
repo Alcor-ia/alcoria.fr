@@ -50,7 +50,7 @@ export function Accueil({ B, contact, pages }) {
         <div className="wrap offre-grid">
           <div className="offre-txt">
             <h2 className="h2">Ce que nous mettons en place chez&nbsp;vous</h2>
-            <p className="grand">Nous pensons que les entreprises qui mettent l'IA en place proprement en tireront le&nbsp;plus.</p>
+            <p className="grand">Nous pensons que l'IA profite surtout aux entreprises qui prennent le temps de bien la mettre en&nbsp;place.</p>
             <p>Vous pouvez tout nous confier, ou une seule&nbsp;étape.</p>
           </div>
           <ol className="liste offre-liste">
