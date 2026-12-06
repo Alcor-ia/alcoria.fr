@@ -115,7 +115,7 @@ Le classement ne sert que si l'équipe le connaît. La CNIL recommande une chart
 
 Cette liste des usages vous sert aussi pour l'AI Act, qui demande de former les personnes qui utilisent l'IA : voir [ce que l'AI Act demande à une PME](/guides/ai-act-pme/).
 
-## Comment on a vérifié
+## Comment nous avons vérifié
 
 Le 3 décembre 2026, nous avons lu les pages officielles des éditeurs. OpenAI : données des entreprises. Anthropic : centre de confidentialité (mis à jour le 18 août 2026) et page régionale. Mistral : centre d'aide (entraînement, lieu de stockage) et documentation de l'API. Microsoft : documentation de Microsoft 365 Copilot (mise à jour le 3 novembre 2026). Nous avons aussi lu les questions-réponses de la CNIL. La page de l'Agence du numérique en santé sur HDS a été repérée, pas relue en détail. Vérifiez la page de l'éditeur avant de signer. Ce guide décrit des pratiques. Il ne remplace pas l'avis de votre délégué à la protection des données ou d'un avocat.
 

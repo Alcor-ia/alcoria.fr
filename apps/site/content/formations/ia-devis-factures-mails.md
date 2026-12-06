@@ -11,7 +11,7 @@ faits: ["base:formation-initiale", "base:confidentialite"]
 brouillon: true
 ---
 
-Cette formation se fait dans vos locaux, sur vos propres cas. Elle s'adresse aux métiers manuels noyés sous l'administratif, quand devis, factures et relances débordent sur le soir. On regarde avec vous ce que l'IA peut reprendre dans cette paperasse, sur vos documents à vous.
+Cette formation se fait dans vos locaux, sur vos propres cas. Elle s'adresse aux métiers manuels noyés sous l'administratif, quand devis, factures et relances débordent sur le soir. Nous regardons avec vous ce que l'IA peut reprendre dans cette paperasse, sur vos documents à vous.
 
 ## Pour qui
 

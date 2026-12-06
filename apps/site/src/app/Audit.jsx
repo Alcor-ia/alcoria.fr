@@ -19,7 +19,7 @@ const DOCUMENT = [
   ['La carte de votre entreprise', 'Chaque service, ses tâches et les échanges entre les personnes.'],
   ["La même carte avec l'IA", "Ce qu'elle peut reprendre, en commençant par ce qui est simple à mettre en place et vous fait gagner le plus."],
   ['Les années qui viennent', "Ce que l'IA pourrait changer dans votre organisation et dans votre marché."],
-  ['La suite', "Les travaux qu'on vous propose."],
+  ['La suite', "Les travaux que nous vous proposons."],
 ];
 
 export function Audit({ B, pages }) {
@@ -29,22 +29,22 @@ export function Audit({ B, pages }) {
         intro={<>Tom et Gabriel viennent dans vos locaux et passent du temps avec vos équipes. Ensuite, ils vous remettent la carte de votre entreprise et la même carte avec&nbsp;l'IA.</>}
         scene={{ nom: 'audit-carte', poster: 'audit-carte.webp', zoom: '1.1' }} />
 
-      <Bloc id="dirigeant" titre="On commence par une conversation avec vous">
-        <p>Vous nous dites ce que vous pensez de l'IA et ce que vous êtes prêt à changer dans votre organisation. Si vous êtes méfiant, on commence par vous montrer l'IA sur une tâche&nbsp;simple.</p>
+      <Bloc id="dirigeant" titre="Nous commençons par une conversation avec vous">
+        <p>Vous nous dites ce que vous pensez de l'IA et ce que vous êtes prêt à changer dans votre organisation. Si vous êtes méfiant, nous commençons par vous montrer l'IA sur une tâche&nbsp;simple.</p>
       </Bloc>
 
-      <Bloc id="equipes" titre="Puis on s'assoit à côté de vos équipes">
-        <p>On regarde vos salariés travailler. Chacun nous dit quelles tâches lui prennent du temps et lesquelles lui pèsent. Recopier un montant d'un logiciel à l'autre, par exemple, est une tâche que l'IA peut&nbsp;reprendre.</p>
-        <p>Avec vos responsables, on regarde si les priorités de la direction sont aussi celles des&nbsp;équipes.</p>
+      <Bloc id="equipes" titre="Puis nous nous asseyons à côté de vos équipes">
+        <p>Nous regardons vos salariés travailler. Chacun nous dit quelles tâches lui prennent du temps et lesquelles lui pèsent. Recopier un montant d'un logiciel à l'autre, par exemple, est une tâche que l'IA peut&nbsp;reprendre.</p>
+        <p>Avec vos responsables, nous regardons si les priorités de la direction sont aussi celles des&nbsp;équipes.</p>
       </Bloc>
 
-      <Bloc id="document" titre={<>Le document qu'on vous&nbsp;remet</>} fond>
+      <Bloc id="document" titre={<>Le document que nous vous&nbsp;remettons</>} fond>
         <Liste items={DOCUMENT} />
       </Bloc>
 
       {/* after the audit: objectives, measures and the teams' opinion (Gabriel), building fast with the client (Tom) */}
       <Bloc id="apres" titre={<>Si vous continuez avec&nbsp;nous</>}>
-        <p>On fixe d'abord avec vous les objectifs et ce qu'on mesurera. Vous essayez ensuite chaque outil pendant qu'on le&nbsp;construit.</p>
+        <p>Nous fixons d'abord avec vous les objectifs et ce que nous mesurerons. Vous essayez ensuite chaque outil pendant que nous le&nbsp;construisons.</p>
         <Liens liens={[
           [lien(B, pages, 'formation-ia/', 'formation'), 'La formation de vos équipes'],
           [lien(B, pages, 'outils-sur-mesure/', 'outils'), 'Les outils sur mesure'],
@@ -61,7 +61,7 @@ export function Audit({ B, pages }) {
         ["L'audit", <>Il peut être déduit si des outils sur mesure&nbsp;suivent.</>, <>2&nbsp;400&nbsp;€<small>HT</small></>],
       ]} />
 
-      <Fin B={B} titre={<>Vous voulez qu'on vienne chez&nbsp;vous&nbsp;?</>} />
+      <Fin B={B} titre={<>Vous voulez que nous venions chez&nbsp;vous&nbsp;?</>} />
     </main>
   );
 }

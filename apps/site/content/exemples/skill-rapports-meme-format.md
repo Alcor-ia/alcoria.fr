@@ -9,7 +9,7 @@ faits: ["base:skill-definition-tom", "base:skill-search-console-tom", "base:cons
 brouillon: true
 ---
 
-Ce skill fait écrire chaque rapport du cabinet avec le même plan et les mêmes contrôles, quel que soit l'auteur. Un skill est une compétence métier expliquée par écrit, pour que l'IA la reproduise. C'est un exemple de ce qu'on peut fabriquer chez vous. Il n'a pas encore été livré à une entreprise.
+Ce skill fait écrire chaque rapport du cabinet avec le même plan et les mêmes contrôles, quel que soit l'auteur. Un skill est une compétence métier expliquée par écrit, pour que l'IA la reproduise. C'est un exemple de ce que nous pouvons fabriquer chez vous. Il n'a pas encore été livré à une entreprise.
 
 Quand plusieurs personnes écrivent les rapports, le plan et les formules de réserve changent d'un auteur à l'autre. Ce skill fixe la forme pour tout le monde.
 
@@ -31,11 +31,11 @@ Le skill fonctionne dans votre outil d'IA, par exemple Claude, ChatGPT ou un mod
 
 Les conclusions et la relecture restent à la personne qui signe. Le skill ne va pas chercher les pièces dans vos dossiers, on les lui donne. Il couvre un seul type de rapport, et un autre livrable demande un autre skill.
 
-## Comment on le construit avec vous
+## Comment nous le construisons avec vous
 
-Au départ, on convient avec vous des objectifs et de la façon de mesurer la réussite. Gabriel tient à cette cocréation : le cabinet donne aussi de son temps, pour dire ce qu'il attend.
+Au départ, nous convenons avec vous des objectifs et de la façon de mesurer la réussite. Gabriel tient à cette cocréation : le cabinet donne aussi de son temps, pour dire ce qu'il attend.
 
-On part ensuite de vos rapports, les bons comme les moins bons. On en tire la structure, les règles d'écriture et les contrôles que personne n'a jamais écrits. Tom tient à itérer vite : un outil se construit en une demi-journée à quelques jours. Vous testez le skill sur un dossier réel presque le jour même, et on corrige avec vous. Puis on le confie à l'équipe, et on décide qui le fait évoluer quand vos gabarits changent.
+Nous partons ensuite de vos rapports, les bons comme les moins bons. Nous en tirons la structure, les règles d'écriture et les contrôles que personne n'a jamais écrits. Tom tient à itérer vite : un outil se construit en une demi-journée à quelques jours. Vous testez le skill sur un dossier réel presque le jour même, et nous le corrigeons avec vous. Puis nous le confions à l'équipe, et nous décidons qui le fait évoluer quand vos gabarits changent.
 
 Tom écrit ses propres skills de la même façon. Chaque lundi, un skill analyse les mots-clés de sa Search Console et planifie ses articles. Tom y a écrit la tâche telle qu'il la fait, avec des rapports déjà écrits en exemple. Puis il a corrigé jusqu'au bon rendu.
 

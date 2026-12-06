@@ -33,7 +33,7 @@ export function Page({ B, pages }) {
   return (
     <main id="top" className="audit-p">
       <Tete B={B} fil={page.fil} titre={<>Le suivi de l'IA chaque&nbsp;mois</>}
-        intro={<>On suit les nouveautés de l'IA et on regarde ce qu'elles changent aux outils mis en place chez&nbsp;vous.</>}
+        intro={<>Nous suivons les nouveautés de l'IA et regardons ce qu'elles changent aux outils mis en place chez&nbsp;vous.</>}
         scene={{ nom: 'offre-suivi', poster: 'offre-suivi.webp' }} />
 
       {/* newsletter: what changed in AI, useful skills (Gabriel) */}
@@ -43,12 +43,12 @@ export function Page({ B, pages }) {
 
       {/* the point made for the company: training needed? what to add to the tools in place (Tom) */}
       <Bloc id="point" titre="Un point sur vos&nbsp;outils">
-        <p>On vous dit si une équipe gagnerait à se former de nouveau, ou ce qu'on peut ajouter à vos&nbsp;outils.</p>
+        <p>Nous vous disons si une équipe gagnerait à se former de nouveau, ou ce que nous pouvons ajouter à vos&nbsp;outils.</p>
       </Bloc>
 
       {/* small adjustments included, bigger change = a proposal (Tom, 4 and 5 December 2026) */}
       <Bloc id="ajustements" titre="Les petits ajustements sont&nbsp;compris">
-        <p>Pour faire évoluer un outil ou reformer une équipe, on vous fait une&nbsp;proposition.</p>
+        <p>Pour faire évoluer un outil ou reformer une équipe, nous vous faisons une&nbsp;proposition.</p>
         <Liens liens={[
           [lien(B, pages, 'outils-sur-mesure/', 'outils'), 'Les outils sur mesure'],
           [lien(B, pages, 'formation-ia/', 'formation'), 'La formation de vos équipes'],
@@ -59,7 +59,7 @@ export function Page({ B, pages }) {
         ['Le suivi', null, <><small>à partir de </small>300&nbsp;€<small>HT/mois</small></>],
       ]} />
 
-      <Fin B={B} titre={<>Vous voulez qu'on suive vos outils&nbsp;?</>} />
+      <Fin B={B} titre={<>Vous voulez que nous suivions vos outils&nbsp;?</>} />
     </main>
   );
 }

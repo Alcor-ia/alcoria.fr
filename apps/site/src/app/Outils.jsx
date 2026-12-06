@@ -43,33 +43,33 @@ export function Page({ B, pages }) {
         scene={{ nom: 'offre-outils', poster: 'offre-outils.webp' }} />
 
       {/* the range: Tom's message of 5 December 2026; the skill as defined on the landing page */}
-      <Bloc titre="Ce qu'on&nbsp;fabrique">
+      <Bloc titre="Ce que nous&nbsp;fabriquons">
         <p>Un skill décrit une de vos tâches, un rapport par exemple, pour que l'IA la refasse comme&nbsp;vous.</p>
-        <p>On fabrique aussi des applications complexes, jusqu'à repenser votre CRM, votre ERP ou tout votre système d'information autour de l'IA. Des agents font le lien entre ces outils et les logiciels que vous&nbsp;gardez.</p>
+        <p>Nous fabriquons aussi des applications complexes, jusqu'à repenser votre CRM, votre ERP ou tout votre système d'information autour de l'IA. Des agents font le lien entre ces outils et les logiciels que vous&nbsp;gardez.</p>
         <p>Si vous ne voulez rien redévelopper, <a href={lien(B, pages, 'agent-ia/', 'outils')}>un agent au quotidien</a> se branche sur vos logiciels&nbsp;actuels.</p>
       </Bloc>
 
       {/* the central idea (Tom, 5 December 2026); the human review before sending (Accueil.jsx) */}
       <Bloc titre={<>Vos équipes supervisent&nbsp;l'IA</>} fond>
-        <p>On organise vos outils pour que l'IA fasse le travail d'exécution. La personne qui la supervise garde le savoir du métier, juge ce que l'IA produit et en porte la responsabilité. Par exemple, l'IA prépare un devis, et quelqu'un de chez vous le relit avant qu'il&nbsp;parte.</p>
+        <p>Nous organisons vos outils pour que l'IA fasse le travail d'exécution. La personne qui la supervise garde le savoir du métier, juge ce que l'IA produit et en porte la responsabilité. Par exemple, l'IA prépare un devis, et quelqu'un de chez vous le relit avant qu'il&nbsp;parte.</p>
       </Bloc>
 
       {/* hosting (Tom, 5 December 2026: Alcoria hosts nothing itself), the Microsoft line (Accueil.jsx), the
           deployed models (.claude/rules/copy.md, rule 6) */}
       <Bloc titre="Où tournent vos&nbsp;outils">
-        <p>On les installe sur votre serveur ou chez un hébergeur européen qu'on met en place. Le choix dépend de <a href={lien(B, pages, 'donnees-ia/', 'donnees')}>ce qui est confidentiel chez&nbsp;vous</a>.</p>
+        <p>Nous les installons sur votre serveur ou chez un hébergeur européen que nous mettons en place. Le choix dépend de <a href={lien(B, pages, 'donnees-ia/', 'donnees')}>ce qui est confidentiel chez&nbsp;vous</a>.</p>
         <p>Un assistant sur vos documents peut aussi vous rendre indépendant de&nbsp;Microsoft.</p>
       </Bloc>
 
       {/* applications in production (.claude/rules/copy.md, rule 6); the way of building is an untested intention
           (Base Alcoria, « Les outils sur mesure »): one sentence, no delay promised */}
-      <Bloc titre="Comment on les&nbsp;construit">
-        <p>Tom et Gabriel ont déjà mis en production des applications d'IA. On commence par fixer ensemble les objectifs, puis vous essayez l'outil pendant qu'on le&nbsp;construit.</p>
+      <Bloc titre="Comment nous les&nbsp;construisons">
+        <p>Tom et Gabriel ont déjà mis en production des applications d'IA. Nous commençons par fixer ensemble les objectifs, puis vous essayez l'outil pendant que nous le&nbsp;construisons.</p>
       </Bloc>
 
       <Prix lignes={[[
         'Les outils sur mesure',
-        <>Au-delà d'un skill, on vous fait un&nbsp;devis.</>,
+        <>Au-delà d'un skill, nous vous faisons un&nbsp;devis.</>,
         <><small>à partir de </small>1&nbsp;500&nbsp;€<small>HT</small></>,
       ]]} />
 

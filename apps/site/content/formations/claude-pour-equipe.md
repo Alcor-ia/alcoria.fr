@@ -14,14 +14,14 @@ faits: ["base:formation-claude-tom", "base:skill-definition-tom", "base:formatio
 brouillon: true
 ---
 
-La journée se passe dans vos locaux, sur Claude Desktop, l'application de Claude que chacun peut utiliser. On travaille avec vous dans des projets Claude. Chacun écrit le skill d'une de ses tâches, explore l'outil et y connecte ses logiciels. Si un logiciel n'a pas de connecteur, on le code pendant la journée.
+La journée se passe dans vos locaux, sur Claude Desktop, l'application de Claude que chacun peut utiliser. Nous travaillons avec vous dans des projets Claude. Chacun écrit le skill d'une de ses tâches, explore l'outil et y connecte ses logiciels. Si un logiciel n'a pas de connecteur, nous le codons pendant la journée.
 
 ## Le déroulé, tel que Tom le décrit
 
-1. On prend Claude en main avec vous, dans des projets Claude. Un projet regroupe les documents et les consignes d'un sujet.
+1. Nous prenons Claude en main avec vous, dans des projets Claude. Un projet regroupe les documents et les consignes d'un sujet.
 2. Chacun écrit un skill pour une de ses tâches. Un skill est une compétence métier expliquée par écrit, pour que Claude la reproduise.
 3. Chacun explore l'outil et connecte ses logiciels de travail, comme sa messagerie Outlook.
-4. Si besoin, on code un connecteur (MCP) qui relie Claude à un logiciel de votre entreprise.
+4. Si besoin, nous codons un connecteur (MCP) qui relie Claude à un logiciel de votre entreprise.
 
 Une RH peut ainsi planifier ses réunions depuis Claude, grâce au connecteur Outlook.
 

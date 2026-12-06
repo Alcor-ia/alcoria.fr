@@ -16,7 +16,7 @@ Les moteurs de réponse (ChatGPT, Perplexity, Google) citent surtout ce passage.
 
 ## Un intertitre par question
 
-Paragraphes courts. Un exemple réel par section : un métier, un chiffre vérifiable, ce qu'on a vu chez un client.
+Paragraphes courts. Un exemple réel par section : un métier, un chiffre vérifiable, ce que nous avons vu chez un client.
 
 ## Questions fréquentes
 

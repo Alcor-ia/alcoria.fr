@@ -25,7 +25,7 @@ export function Page({ B, pages }) {
   return (
     <main id="top" className="audit-p">
       <Tete B={B} fil={page.fil} titre="Vos données et l'IA"
-        intro={<>On vous dit quelles données peuvent sortir de chez vous et lesquelles doivent rester sur une IA installée dans votre&nbsp;entreprise.</>}
+        intro={<>Nous vous disons quelles données peuvent sortir de chez vous et lesquelles doivent rester sur une IA installée dans votre&nbsp;entreprise.</>}
         scene={{ nom: 'offre-donnees', poster: 'offre-donnees.webp' }} />
 
       {/* Tom, 4 December 2026: no single answer; the law named without legal detail (HDS: certified hosting for health data) */}
@@ -34,8 +34,8 @@ export function Page({ B, pages }) {
       </Bloc>
 
       {/* Gabriel, Base Alcoria: NDA from the start, the company's document classification followed */}
-      <Bloc titre="On repère d'abord ce qui est&nbsp;confidentiel">
-        <p>L'accord de confidentialité est signé dès le départ. Pendant l'audit, puis pour chaque outil, on repère avec vous les dossiers confidentiels. Si vos documents sont déjà classés, on suit votre&nbsp;classement.</p>
+      <Bloc titre="Nous repérons d'abord ce qui est&nbsp;confidentiel">
+        <p>L'accord de confidentialité est signé dès le départ. Pendant l'audit, puis pour chaque outil, nous repérons avec vous les dossiers confidentiels. Si vos documents sont déjà classés, nous suivons votre&nbsp;classement.</p>
         <Liens liens={[
           [lien(B, pages, 'audit/', 'audit'), "L'audit"],
           [lien(B, pages, 'outils-sur-mesure/', 'outils'), 'Les outils sur mesure'],
@@ -52,8 +52,8 @@ export function Page({ B, pages }) {
           Public facts, checked 5 December 2026: Claude on Amazon Bedrock in EU regions (https://aws.amazon.com/about-aws/whats-new/2025/04/anthropics-claude-3-7-sonnet-amazon-bedrock-europe),
           OpenAI models on Azure with EU data zones (https://azure.microsoft.com/en-us/blog/enterprise-trust-in-azure-openai-service-strengthened-with-data-zones). */}
       <Bloc titre="Pour le reste, des IA hébergées en&nbsp;Europe" fond>
-        <p>On peut prendre Mistral, une IA française. Les modèles d'Anthropic (Claude) et d'OpenAI (ChatGPT) sont aussi proposés en Europe, chez AWS ou&nbsp;Azure.</p>
-        <p>On choisit une offre où l'IA ne s'entraîne pas sur vos&nbsp;données.</p>
+        <p>Nous pouvons prendre Mistral, une IA française. Les modèles d'Anthropic (Claude) et d'OpenAI (ChatGPT) sont aussi proposés en Europe, chez AWS ou&nbsp;Azure.</p>
+        <p>Nous choisissons une offre où l'IA ne s'entraîne pas sur vos&nbsp;données.</p>
       </Bloc>
 
       <Fin B={B} titre={<>Vous voulez savoir ce qui peut sortir de chez&nbsp;vous&nbsp;?</>} />

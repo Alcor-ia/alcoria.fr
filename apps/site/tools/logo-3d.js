@@ -21,7 +21,7 @@ const TEINTES = {
   'or-papier':    { logo: '#fabb3c', tranche: '#a8600c', fond: PAPIER, ombre: '#6b5a36', gain: 1.08, rough: 0.48 },
 };
 const cfg = JSON.parse(readFileSync(path.resolve('site.config.json'), 'utf8'));
-const OG = { titre: 'On vient voir avec vous où l’IA fait vraiment gagner du temps', phrase: cfg.titre.split(' · ')[1] };   // the home page's h1, the short phrase
+const OG = { titre: 'Trouvons ensemble où l’IA vous fait gagner du temps', phrase: cfg.titre.split(' · ')[1] };   // the home page's h1, the short phrase
 
 const args = process.argv.slice(2);
 const essai = args.includes('--essai') ? args[args.indexOf('--essai') + 1].split(',') : null;   // --essai '#f5b53a,#ffb326' <dossier>: the gold-on-night logo in other golds

@@ -30,7 +30,7 @@ Un skill est une compétence métier expliquée par écrit, pour que l'IA la rep
 Un prix à la journée, affiché dans [nos tarifs](/#prix). Les abonnements et la consommation d'API sont en plus.
 
 ### Et la journée Claude ?
-La [journée Claude](/formations/claude-pour-equipe/) se fait sur Claude Desktop, pour toute l'équipe. On y code un connecteur si un logiciel de l'entreprise en a besoin.
+La [journée Claude](/formations/claude-pour-equipe/) se fait sur Claude Desktop, pour toute l'équipe. Nous y codons un connecteur si un logiciel de l'entreprise en a besoin.
 
 ### Une prise en charge par l'OPCO est-elle possible ?
 Pas directement : Alcoria n'est pas certifiée Qualiopi, et l'OPCO l'exige de l'organisme de formation. Posez-nous la question au moment du devis.
