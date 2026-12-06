@@ -1,4 +1,4 @@
-// Footer: live time in Avignon, and the giant "alcoria" drawn as a field of stars in 3D.
+// Footer: live time in Avignon, and the giant "Alcoria" drawn as a field of stars in 3D.
 // The word is sampled from the brand font into a few thousand points with a little depth. The "o" is
 // replaced by the symbol, sampled the same way in gold. The seven stars of the Big Dipper sit on the
 // letters themselves (top and foot of the l, the c, the arm of the r, the dot of the i, the a), and the
@@ -18,12 +18,12 @@ if (pied) {
   tic(); setInterval(tic, 15000);
 
   const boite = pied.querySelector('.geant'), c = boite.querySelector('canvas'), g = c.getContext('2d');
-  const FONTE = '"Instrument Sans", "Helvetica Neue", Arial, sans-serif';
+  const FONTE = '"Sora", "Helvetica Neue", Arial, sans-serif';
   // the symbol, as in the charte (viewBox 4.8 4.8 90.4 90.4); blade 1 is drawn again inside blade 4 (interlock)
   const LAMES = ['M16 16 L52.87 6.81 A38 38 0 0 1 25.2 52.87Z', 'M84 16 L93.19 52.87 A38 38 0 0 1 47.13 25.2Z',
     'M84 84 L47.13 93.19 A38 38 0 0 1 74.8 47.13Z', 'M16 84 L6.81 47.13 A38 38 0 0 1 52.87 74.8Z'];
   const TRAITS = [['dubhe', 'merak'], ['merak', 'phecda'], ['phecda', 'megrez'], ['megrez', 'dubhe'], ['megrez', 'alioth'], ['alioth', 'mizar'], ['mizar', 'alkaid']];
-  const COUL = { mot: [239, 237, 232], a: [233, 196, 106], b: [233, 196, 106] };   // the symbol in one gold (no two-tone logo)
+  const COUL = { mot: [239, 237, 232], a: [250, 187, 60], b: [250, 187, 60] };   // the symbol in one gold (no two-tone logo)
 
   let W = 0, H = 0, pts = [], ourse = {}, vise = [0, 0], cible = [0, 0], ptr = null, vu = 0, trouve = false, visible = false;
 
@@ -39,19 +39,19 @@ if (pied) {
     const police = () => { o.font = `500 ${fs}px ${FONTE}`; o.letterSpacing = '-0.05em'; };
     police();
     const largeur = s => o.measureText(s).width;
-    // layout: "alc", the symbol in place of the o (its own width, a small gap on each side), "ria"
+    // layout: "Alc", the symbol in place of the o (its own width, a small gap on each side), "ria"
     let xh, S, gap, wAlc, wRia, total;
     const mesure = () => {
       xh = o.measureText('o').actualBoundingBoxAscent; S = xh * 1.15; gap = xh * .1;
-      wAlc = largeur('alc'); wRia = largeur('ria'); total = wAlc + gap * 2 + S + wRia;
+      wAlc = largeur('Alc'); wRia = largeur('ria'); total = wAlc + gap * 2 + S + wRia;
     };
     mesure();
     if (total > ow * .96) { fs *= ow * .96 / total; police(); mesure(); }
     const x0 = (ow - total) / 2, base = oh * .86, xRia = x0 + wAlc + gap * 2 + S;
-    const bornes = { 0: [x0, x0 + largeur('a')], 1: [x0 + largeur('a'), x0 + largeur('al')], 2: [x0 + largeur('al'), x0 + wAlc],
+    const bornes = { 0: [x0, x0 + largeur('A')], 1: [x0 + largeur('A'), x0 + largeur('Al')], 2: [x0 + largeur('Al'), x0 + wAlc],
       3: [x0 + wAlc, xRia], 4: [xRia, xRia + largeur('r')], 5: [xRia + largeur('r'), xRia + largeur('ri')], 6: [xRia + largeur('ri'), xRia + wRia] };
     o.fillStyle = '#fff'; o.textBaseline = 'alphabetic';
-    o.fillText('alc', x0, base); o.fillText('ria', xRia, base);
+    o.fillText('Alc', x0, base); o.fillText('ria', xRia, base);
     const mot = o.getImageData(0, 0, ow, oh).data;
     // the symbol in the o's place, a little larger than the x-height, centred on it
     o.clearRect(0, 0, ow, oh);
@@ -139,7 +139,7 @@ if (pied) {
     g.lineWidth = 1; g.lineCap = 'round';
     for (const [p, q] of TRAITS) {
       const chaud = Math.max(pres(p), pres(q));
-      g.globalAlpha = .16 + chaud * .4; g.strokeStyle = chaud > .05 ? '#e9c46a' : '#efede8';
+      g.globalAlpha = .16 + chaud * .4; g.strokeStyle = chaud > .05 ? '#fabb3c' : '#efede8';
       g.beginPath(); g.moveTo(O[p].X, O[p].Y); g.lineTo(O[q].X, O[q].Y); g.stroke();
     }
     g.globalAlpha = 1;
@@ -152,7 +152,7 @@ if (pied) {
     const mz = O.mizar, ax = mz.X + Math.max(7, W * .007), ay = mz.Y - Math.max(6, W * .006);
     const proche = ptr ? Math.max(0, 1 - Math.hypot(ptr[0] - mz.X, ptr[1] - mz.Y) / 120) : 0;
     vu += ((trouve ? 1 : proche) - vu) * .1;
-    if (vu > .02) { halo(ax, ay, 14 * vu, '233,196,106', .45 * vu); halo(ax, ay, 3, '246,231,189', vu); }
+    if (vu > .02) { halo(ax, ay, 14 * vu, '250,187,60', .45 * vu); halo(ax, ay, 3, '246,231,189', vu); }
     if (!trouve && proche > .8) { trouve = true; boite.classList.add('trouve'); }
     g.globalAlpha = 1;
   }
