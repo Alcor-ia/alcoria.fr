@@ -1,0 +1,50 @@
+# La marque : tous les endroits où vivent le logo, les bannières et les présentations
+
+Un changement du logo (forme, couleurs, police du nom), du nom ou de la phrase de présentation se fait partout, dans la même passe. La PR reprend chaque ligne de ce fichier, cochée ou marquée « sans objet ». Ce qui demande un compte externe va dans la liste « À faire par un agent qui a accès à tout » de la PR. Raison : Tom, 6 décembre 2026 (« si jamais on refait le logo, qu'on soit obligés de s'en rappeler et de les changer à tous les endroits »).
+
+`apps/site/tools/marque.test.js` fait échouer `bun test` quand un fichier du dépôt utilise le symbole sans figurer ici, ou quand le favicon ne reprend plus le tracé de `Symbole.jsx`. Un nouvel endroit (une image, un compte, un document) s'ajoute à ce fichier dans la PR qui le crée.
+
+## La marque aujourd'hui
+- Symbole : quatre pales (quarts de disque de rayon 38, coins en 16 et 84, tournés de 14°), l'étoile creuse au centre. Une seule couleur par symbole (règle de `.claude/rules/site.md`).
+- Nom : « alcoria » en minuscules, Instrument Sans 500, interlettrage -0,025 em, symbole à 1,18 em à gauche.
+- Couleurs : encre #151514, gris #8A8984, papier #EFEDE8, nuit #0E1733, or #E9C46A, or pâle #F6E7BD.
+- Phrase courte : « Conseil et formation IA près d'Avignon ». Présentation longue : `resume` dans `site.config.json`.
+
+## 1. Dans ce dépôt
+Les sources, à changer d'abord :
+- `apps/site/src/3d/core/brand.js` : couleurs, géométrie du symbole, police du nom, pour toute la 3D.
+- `apps/site/src/3d/core/` : `logo.js`, `fused.js`, `solid.js`, `flocage.js`, `fx.js` (l'étoile seule), `materials.js` construisent le symbole depuis `brand.js`. À relire si la forme change.
+- `apps/site/src/app/Symbole.jsx` : le tracé SVG du symbole (`#alc`), repris par la barre du haut, l'essaim et le compagnon.
+- `apps/site/public/favicon.svg` : le même tracé, en or.
+- `apps/site/src/css/style.css` : `--or`, `--orfonce`, `--lg`, `--f-marque`, `.lockup`, `.compagnon`, `.essaim`, le grand nom du pied.
+- `apps/site/public/f/instrument-sans-latin-500-normal.woff2` : la police du nom, coupée aux seules lettres de « alcoria ». À recouper si le nom ou la police change.
+
+Les pages et le navigateur :
+- `apps/site/src/app/Nav.jsx` (logo de la barre), `apps/site/src/app/Pied.jsx` (nom, ©), `apps/site/src/js/pied.js`, `apps/site/src/js/essaim.js`, `apps/site/src/js/compagnon.js`.
+
+Les images :
+- `apps/site/public/og.png` : image de partage 1200 × 630 (symbole, nom, titre de l'accueil, phrase courte). Aucun générateur dans le dépôt : elle se refait à la main.
+- `apps/site/src/3d/scenes/` : toutes les scènes montrent le symbole, entier ou floqué sur les outils, et la bannière GitHub (`github-banniere.js`, PR #19). Après un changement, chaque scène se refait avec `apps/site/tools/rendu-scene.js`, puis `videos-depart.js` et `videos-anim.js` : vidéos `apps/site/public/v/`, affiches `apps/site/public/p/` et `apps/site/public/a/`.
+
+Les textes et les données :
+- `apps/site/site.config.json` : `nom`, `titre`, `description`, `resume`, `email`. `apps/site/build.js` en tire title, meta, Open Graph, le JSON-LD de l'organisation (`logo` pointe vers `favicon.svg`, `image` vers `og.png`), `llms.txt` et le flux RSS.
+- `apps/site/agents/fichiers.js` (le skill `alcoria`, les fichiers `.well-known`, l'OpenAPI) et `apps/serveur/agents.js` (serveur MCP, `ai-catalog.json`, en-têtes) : présentation reprise en partie à la main dans les descriptions.
+- `apps/site/src/js/webmcp.js`, `apps/site/src/app/ContactForm.jsx` (description de l'outil), `apps/site/src/app/Pages.jsx` (page À propos), `apps/serveur/contact.js` (titre de la page de réponse).
+- `apps/serveur/agents.js` et `apps/worker/wrangler.jsonc` nomment `/favicon.svg` et `/og.png` (cache, fichiers servis sans le Worker). Un fichier renommé ou ajouté (icône PNG, manifeste) s'ajoute aux deux.
+- `apps/worker/wrangler.jsonc` et `.env.example` : nom d'expéditeur des e-mails, « Site Alcoria ».
+- `README.md`, `.claude/rules/site.md` (code couleur du logo), `.claude/product-marketing.md`.
+
+Absents aujourd'hui, à créer avec le prochain logo : icône PNG (`apple-touch-icon`), manifeste web, lien vers la page LinkedIn de l'entreprise et l'organisation GitHub dans le `sameAs` du JSON-LD.
+
+## 2. Hors du dépôt, joignables par un agent
+- Dépôt `Alcor-ia/.github` : `profile/README.md` (texte repris de l'accueil), `profile/images/` (bannière et quatre scènes en WebP animé), `source/avatar.png` (avatar de l'organisation), `source/titre.html` et `source/titre.js` (nom sur la bannière, Sora 500).
+- Dossier partagé du projet Claude de Tom : `studio-3d/` (copie du cœur 3D, `core/brand.js` à garder égal à celui du dépôt), `logo-3d-icone/` (icônes 3D et leur studio), `github-org/` (copies de la bannière et de l'avatar), `site-alcoria-final/`. `branding-alcoria/` contient la charte v1 du 15 novembre 2026, une ancienne identité : à ne plus utiliser.
+- Artefacts claude.ai : identité en usage, revue du logo, options de logotype, galerie du studio 3D, studio logo 3D, aperçu du site. Les liens sont dans la mémoire du projet Claude (note `marque-emplacements`).
+
+## 3. Comptes externes, à changer à la main
+- GitHub, organisation `Alcor-ia` : avatar, description (« Conseil et formation IA près d'Avignon »), site web.
+- LinkedIn, page de l'entreprise (créée par Tom le 6 décembre 2026) : logo, bannière, slogan, « À propos », site web. Profils de Tom et de Gabriel : bannière s'ils reprennent la marque.
+- Cloudflare : rien de visible hors du site aujourd'hui. Une page d'erreur ou d'accès personnalisée créée plus tard s'ajoute ici.
+- Resend : nom d'expéditeur des e-mails du formulaire.
+- Fiches Google Business Profile, Bing Places, Apple Business Connect (pas encore créées, README) : logo, photo de couverture, description.
+- Imprimés et signatures (cartes de visite, signature d'e-mail) : à refaire, ceux de la charte v1 sont périmés.
