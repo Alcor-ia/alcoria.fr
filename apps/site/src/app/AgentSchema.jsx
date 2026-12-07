@@ -50,12 +50,20 @@ export function AnatomieAgent({ B = '' }) {
               {PAS.map(([t, p]) => <li key={t}><h3>{t}</h3><p>{p}</p></li>)}
             </ol>
             <div className="agent-valide">
-              <i className="agent-noeud" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5.6 12.9c1.5 1.2 2.700 2.600 3.700 4.200 2.200-4.300 5-7.600 8.900-10.400" /></svg></i>
+              <i className="agent-noeud" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2.8 12.2c2.300-3.900 5.500-5.900 9.200-5.900s6.900 2 9.200 5.900c-2.300 3.800-5.500 5.700-9.200 5.700s-6.900-1.900-9.200-5.700z" /><circle cx="12" cy="12.1" r="2.900" /></svg></i>
               <h3>Vous validez</h3>
               <p>Une personne de votre équipe relit la&nbsp;réponse.</p>
             </div>
-            <p className="agent-issue agent-oui"><b>C'est bon</b> La réponse part chez votre&nbsp;client.</p>
-            <p className="agent-issue agent-non"><b>Ce n'est pas bon</b> Elle dit&nbsp;pourquoi.</p>
+            <div className="agent-branche agent-oui">
+              <i className="agent-noeud" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5.6 12.9c1.5 1.2 2.700 2.600 3.700 4.200 2.200-4.300 5-7.600 8.900-10.400" /></svg></i>
+              <h3>C'est bon</h3>
+              <p>La réponse part chez votre client.</p>
+            </div>
+            <div className="agent-branche agent-non">
+              <i className="agent-noeud" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.800 6.900l10.300 10.200M17.200 6.700 6.900 17.100" /></svg></i>
+              <h3>Ce n'est pas bon</h3>
+              <p>Elle dit&nbsp;pourquoi.</p>
+            </div>
             <div className="agent-apprend">
               <i className="agent-noeud" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M18.6 9.3A7.1 7.1 0 1 0 19 13.6" /><path d="M19.300 4.600l-.5 5-4.800-.9" /></svg></i>
               <h3>Il apprend</h3>
