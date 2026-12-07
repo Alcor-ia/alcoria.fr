@@ -1,9 +1,18 @@
-// Renders a scene of src/3d/scenes frame by frame (headless Chromium, software WebGL) into what the site
-// needs for phones and the first paint: public/v/<scene>.mp4 (1280×720, 30 i/s, loop), public/p/<scene>.webp
-// (the poster, at meta.poster). Then run tools/videos-depart.js and tools/videos-anim.js for that scene.
-//   bun tools/rendu-scene.js introuvable                 video + poster
+// Renders a scene of src/3d/scenes frame by frame (headless Chromium, software WebGL), once, into lossless
+// frames (.rendu/<scene>/f/), then makes from them everything phones and the first paint need:
+//   public/v/<scene>.mp4   H.264 loop (phones, machines without a GPU)
+//   public/a/<scene>.webp  the same loop as an animated WebP, for when the browser refuses to start a video
+//                          (iPhone in Low Power Mode). Not AVIF: Safari shows animated AVIF as a still image
+//                          on some iPhones and decodes it slowly on others.
+//   public/p/<scene>.webp  the poster: frame 0 of the loop, so the video replaces it on the very same image
+// The loop starts at meta.poster. The film grain of the live scenes is left out: invisible at phone size, it
+// made every frame different and the encoder smeared the image to keep the weight down.
+// meta.video can set { w, h } (render size), recadre ('w:h', a centred crop for the video and the WebP, then
+// scaled to taille 'w:h') and fond (the colour of the page behind a transparent scene: a video has no alpha).
+//   bun tools/rendu-scene.js introuvable                 everything
 //   bun tools/rendu-scene.js introuvable --images 0,2.5,5 stills only, in .rendu/<scene>/ (quick check)
-// Needs ffmpeg. Chromium: CHROME_PATH, like tools/test-ecrans.js.
+//   bun tools/rendu-scene.js introuvable --encoder       encode again from the frames already rendered
+// Needs ffmpeg (libx264, libwebp). Chromium: CHROME_PATH, like tools/test-ecrans.js.
 import { mkdirSync, writeFileSync, rmSync } from 'node:fs';
 import path from 'node:path';
 import { chromium } from 'playwright';
@@ -11,16 +20,25 @@ import { chromium } from 'playwright';
 const [nom, ...args] = process.argv.slice(2);
 if (!nom) { console.log('bun tools/rendu-scene.js <scène> [--images a,b,c] [--w 1280 --h 720 --fps 30]'); process.exit(1); }
 const opt = (k, d) => { const i = args.indexOf('--' + k); return i < 0 ? d : args[i + 1]; };
-const W = +opt('w', 1280), H = +opt('h', 720), FPS = +opt('fps', 30), images = opt('images', null);
+const images = opt('images', null), encoder = args.includes('--encoder');
+const { meta: metaScene } = await import(path.resolve(`src/3d/scenes/${nom}.js`)).catch(() => ({ meta: {} }));
+const reglage = { w: 1280, h: 720, ...(metaScene?.video || {}) };
+const W = +opt('w', reglage.w), H = +opt('h', reglage.h), FPS = +opt('fps', 30);
 
 // a tiny page: the stage and the scene, driven by window.__rendu.at(t)
 const tmp = path.resolve(`.rendu/${nom}`);   // inside the project, so 'three' resolves (git ignores .rendu/)
+const dir = path.join(tmp, 'f');
+if (!encoder) await rendre();
+if (!images) encode();
+
+async function rendre() {
 rmSync(tmp, { recursive: true, force: true }); mkdirSync(tmp, { recursive: true });
 const entree = path.join(tmp, 'entree.js');
 writeFileSync(entree, `import * as THREE from 'three';
 import { createStage } from '${path.resolve('src/3d/core/stage.js')}';
 import * as mod from '${path.resolve(`src/3d/scenes/${nom}.js`)}';
 const meta = { duration: 8, loop: true, poster: 0, stage: {}, ...mod.meta };
+if (meta.stage.post) meta.stage = { ...meta.stage, post: { ...meta.stage.post, grain: 0 } };
 const c = document.getElementById('c');
 const stage = createStage(c, { ...meta.stage, pixelRatio: 1 });
 stage.setSize(${W}, ${H});
@@ -33,7 +51,7 @@ window.__rendu = { meta, at(t) { stage.time = t; inst.update?.(t, ctx); stage.re
 const r = await Bun.build({ entrypoints: [entree], outdir: tmp, naming: 'page.js', target: 'browser', format: 'esm' });
 if (!r.success) { for (const l of r.logs) console.error(l); process.exit(1); }
 writeFileSync(path.join(tmp, 'index.html'), `<!doctype html><body style="margin:0" data-render><canvas id="c" width="${W}" height="${H}"></canvas><script type="module" src="page.js"></script>`);
-const srv = Bun.serve({ port: 0, fetch: req => new Response(Bun.file(path.join(tmp, new URL(req.url).pathname.slice(1) || 'index.html'))) });
+const srv = Bun.serve({ port: 0, fetch: async req => { const f = Bun.file(path.join(tmp, new URL(req.url).pathname.slice(1) || 'index.html')); return await f.exists() ? new Response(f) : new Response('', { status: 404 }); } });
 
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || '/opt/pw-browsers/chromium', args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
 const page = await browser.newPage({ viewport: { width: W, height: H } });
@@ -47,19 +65,34 @@ if (images) {
   for (const t of images.split(',').map(Number)) { const f = path.join(tmp, `${nom}@${t.toFixed(2)}.png`); writeFileSync(f, await image(t)); console.log(f); }
 } else {
   const n = Math.round(meta.duration * FPS);   // a loop: frame n would be frame 0
-  const mp4 = path.resolve(`public/v/${nom}.mp4`);
-  const ff = Bun.spawn(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-i', '-',
-    '-c:v', 'libx264', '-profile:v', 'high', '-preset', 'veryslow', '-crf', '26', '-maxrate', '450k', '-bufsize', '900k', '-g', String(FPS * 2),
-    '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-movflags', '+faststart', mp4], { stdin: 'pipe' });
+  const k = Math.round((meta.poster || 0) * FPS);   // the loop starts on the poster's pose, so the swap shows no jump
+  mkdirSync(dir, { recursive: true });
   const t0 = Date.now();
   for (let i = 0; i < n; i++) {
-    ff.stdin.write(await image(i / FPS));
+    writeFileSync(path.join(dir, `${String(i).padStart(4, '0')}.png`), await image(((k + i) % n) / FPS));
     if (i % 30 === 0) process.stdout.write(`\r${nom} : ${i}/${n} images (${Math.round((Date.now() - t0) / 1000)} s)`);
   }
-  ff.stdin.end(); await ff.exited;
-  const png = path.join(tmp, 'poster.png');
-  writeFileSync(png, await image(meta.poster || 0));
-  Bun.spawnSync(['ffmpeg', '-y', '-loglevel', 'error', '-i', png, '-c:v', 'libwebp', '-quality', '82', path.resolve(`public/p/${nom}.webp`)]);
-  console.log(`\n${mp4}\npublic/p/${nom}.webp`);
+  console.log(`\n${dir}`);
 }
 await browser.close(); srv.stop(true);
+}
+
+function encode() {
+  const ff = (...a) => { const r = Bun.spawnSync(['ffmpeg', '-v', 'error', '-y', ...a], { stderr: 'pipe' }); if (!r.success) throw new Error(r.stderr.toString()); };
+  const entree = ['-framerate', String(FPS), '-i', path.join(dir, '%04d.png')];
+  const cadre = reglage.recadre ? `crop=${reglage.recadre},scale=${reglage.taille || reglage.recadre}:flags=lanczos` : `scale=${W > 1280 ? '1280:-2' : `${W}:${H}`}:flags=lanczos`;
+  // on a transparent scene the video and the WebP get the page's colour behind them (a WebP with transparency
+  // weighed twice as much)
+  const fond = reglage.fond ? `color=c=${reglage.fond}:s=${W}x${H}:r=${FPS}[f];[f][0:v]overlay=shortest=1,` : '';
+  const mp4 = `public/v/${nom}.mp4`;
+  ff(...entree, ...(fond ? ['-filter_complex', `${fond}${cadre}`] : ['-vf', cadre]),
+    '-c:v', 'libx264', '-profile:v', 'high', '-preset', 'veryslow', '-crf', '26', '-maxrate', '1600k', '-bufsize', '3200k', '-g', String(FPS * 2),
+    '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv', '-movflags', '+faststart', '-an', mp4);
+  // 15 images a second and 960 pixels wide: the WebP is decoded by the processor, not the video chip
+  const anim = `public/a/${nom}.webp`;
+  const petit = reglage.recadre ? `crop=${reglage.recadre},scale=720:-2:flags=lanczos` : 'scale=960:-2:flags=lanczos';
+  ff(...entree, '-filter_complex', `${fond}fps=15,${petit}`, '-c:v', 'libwebp_anim', '-lossless', '0', '-quality', '62', '-compression_level', '6', '-loop', '0', anim);
+  const poster = `public/p/${nom}.webp`;
+  ff('-i', path.join(dir, '0000.png'), '-c:v', 'libwebp', '-quality', '82', poster);
+  for (const f of [mp4, anim, poster]) console.log(`${f} (${Math.round(Bun.file(f).size / 1024)} ko)`);
+}
