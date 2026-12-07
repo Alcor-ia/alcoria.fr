@@ -6,7 +6,7 @@ En cas de conflit, les règles du projet (`CLAUDE.md`, `.claude/rules/`) gagnent
 | Skill | Rôle |
 |---|---|
 | `blog-alcoria` | Article du blog (depuis un post X de Tom, un post LinkedIn de Gabriel ou une idée) et sa version LinkedIn. Blog et guides en pause : à réactiver en retirant la rubrique de `enPause` (`site.config.json`) |
-| `pages-metiers` | Pages « L'IA pour [métier] » (SEO programmatique) |
+| `pages-metiers` | Pages « L'IA pour [métier] » (SEO programmatique). Rubrique en pause depuis le 7 décembre 2026 : à réactiver en retirant `metiers` de `enPause` |
 | `suivi-seo` | Relevé AEO mensuel, pas SEO de la semaine |
 
 ## Méthode de Tom (github.com/Seeyko/skills, MIT)

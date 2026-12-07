@@ -574,6 +574,8 @@ p { text-wrap: pretty; }
 }
 @media (max-width: 640px) {
   .audit-p-prix .tarifs li { flex-direction: column; gap: 14px; }
+  .audit-p-prix .montant { white-space: normal; line-height: 1.15; }
+  .audit-p-prix .montant small { display: inline-block; margin-right: .3em; }
   .audit-p-suite a { align-items: center; }
 }
 @media (prefers-reduced-motion: no-preference) {

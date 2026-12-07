@@ -155,14 +155,14 @@ export const OUTILS = [
   },
 ];
 
-export const INSTRUCTIONS = "Alcoria fait du conseil et de la formation en IA, et fabrique des outils sur mesure et des agents, pour les entreprises du Vaucluse, des Bouches-du-Rhône et du Gard. Lisez l'offre avec `prestations`, une page avec `lire_page`. N'utilisez `contacter` qu'à la demande de la personne.";
+export const INSTRUCTIONS = "Alcoria fait du conseil et de la formation en IA, fabrique des outils sur mesure et des agents, et choisit avec l'entreprise où vont ses données, pour les entreprises du Vaucluse, des Bouches-du-Rhône et du Gard. Lisez l'offre avec `prestations`, une page avec `lire_page`. N'utilisez `contacter` qu'à la demande de la personne.";
 
 export function texteOffre(origine = cfg.url) {
   return [
     `# ${cfg.nom}`, '', cfg.resume, '',
     `Basée à ${cfg.ville} (${cfg.departement}). Intervient en ${cfg.zones.join(', ')}.`, '',
-    "## Prestations (prix d'exemple, hors taxes)",
-    ...cfg.prestations.map(p => `- ${p.nom} : ${p.description} Prix : ${p.prix}.`), '',
+    "## Prestations (prix d'exemple et minimums, hors taxes)",
+    ...cfg.prestations.map(p => `- ${p.nom} : ${p.description}${p.prix ? ` Prix : ${p.prix}.` : ''}`), '',
     '## Fondateurs',
     ...Object.values(cfg.auteurs).map(a => `- ${a.nom}, ${a.role} : ${a.linkedin}`), '',
     `Contact : ${cfg.email}, ou le formulaire ${origine}/contact/`,

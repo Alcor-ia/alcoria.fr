@@ -26,7 +26,7 @@ bun run start              # lance le serveur (lit .env à la racine)
 - `src/css/style.css` : le design system maison (palette, typo, boutons, sections). `src/css/ui.css` : Tailwind, seulement pour les composants shadcn, avec les couleurs et les polices du site. Les deux sont fusionnés au build.
 - `src/js/` : le comportement dans le navigateur. `main.js` (léger) charge le reste à la demande : `scenes3d.js` (three.js), `contact.js` (React, seulement près du formulaire), plus la plongée dans l'étoile (`plonge.js`), la barre du haut et le pied de page.
 - `src/3d/` : les scènes du studio 3D, une par fichier dans `src/3d/scenes/` (`fusion-or` en haut de l'accueil, puis celles des pages d'offre et de la 404).
-- `content/` : formations, exemples, pages métiers, en Markdown (formats : `.claude/rules/contenu.md`). Le blog et les guides sont en pause. `public/` : polices, affiches et vidéos des scènes, image de partage, favicon, et `public/demo/` (la démo d'un outil sur mesure et l'exemple de document d'audit, copiés tels quels).
+- `content/` : exemples, formations, pages métiers, en Markdown (formats : `.claude/rules/contenu.md`). Seuls les exemples sont construits : le blog, les guides, les fiches de formation et les pages métiers sont en pause. `public/` : polices, affiches et vidéos des scènes, image de partage, favicon, et `public/demo/` (la démo d'un outil sur mesure et l'exemple de document d'audit, copiés tels quels).
 
 Sur téléphone, les scènes sont des vidéos en boucle ; celle du haut est remplacée par la vraie scène 3D dès qu'elle est prête, pour que la plongée reste nette.
 
@@ -37,7 +37,7 @@ cd apps/site && bunx shadcn@latest add <nom>
 Il arrive dans `src/app/ui/` et prend tout seul les couleurs du site (`src/css/ui.css`). Le bouton (`ui/button.jsx`) reprend les styles maison `.btn`.
 
 ### Écrire un article
-Le blog et les guides sont en pause depuis le 7 décembre 2026 : `"enPause": ["blog", "guides"]` dans `site.config.json`. Rien n'est construit ni lié, même avec `--drafts`, et le flux RSS n'est pas écrit. Pour réactiver une rubrique, retirer son nom de la liste. Les étapes ci-dessous valent à ce moment-là.
+Le blog, les guides, les fiches de formation et les pages métiers sont en pause depuis le 7 décembre 2026 : `"enPause": ["blog", "guides", "formations", "metiers"]` dans `site.config.json` (Tom : l'offre et les livrables d'abord, le SEO plus tard). Rien n'est construit ni lié, même avec `--drafts`, et le flux RSS n'est pas écrit. Pour réactiver une rubrique, retirer son nom de la liste. Les étapes ci-dessous valent à ce moment-là.
 
 1. Copier `apps/site/content/blog/_exemple.md` en `mon-sujet.md` (l'adresse sera `/blog/mon-sujet/`).
 2. Remplir `titre`, `description`, `date`, `auteur` (`tom` ou `gabriel`), `tags`. Garder `brouillon: true` jusqu'à la relecture.

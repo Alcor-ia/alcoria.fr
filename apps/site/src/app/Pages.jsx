@@ -1,6 +1,8 @@
 // The trust pages agents and visitors look for (/a-propos/, /contact/, /confidentialite/) and the 404 page.
 // Only texts already on the site: the lines of the offer (offres.js), the founders' section of the home page,
-// the form, the legal texts (Legal.jsx). Layout of the content pages (.article-page).
+// the form, the legal texts (Legal.jsx). One paragraph is the about page's own: independence from closed software
+// (Tom, 7 December 2026: rebuild the company around AI and free it from closed tools, said with tact, no publisher
+// named). Layout of the content pages (.article-page).
 // pages: the offer pages of this build, so that each link goes to the page or to its section of the landing.
 import { Button } from './ui/button.jsx';
 import { Scene } from './Scene.jsx';
@@ -31,8 +33,10 @@ export function APropos({ B, cfg, pages }) {
           <ul>
             {OFFRES.map(o => versPage(B, pages, o.chemin)).map(o => <li key={o.chemin}><a href={o.href}>{o.nom}</a>. {o.texte}</li>)}
           </ul>
-          <p>Nous branchons l'IA sur vos logiciels, ou les remplaçons par des outils à&nbsp;vous.</p>
           <p>Deux exemples, pour un cabinet inventé : <a href={`${B}demo/audit/`}>le document que nous remettons après l'audit</a> et <a href={`${B}demo/outil/`}>la démo d'un outil sur&nbsp;mesure</a>.</p>
+          <h2>Des outils qui vous appartiennent</h2>
+          <p>Nous savons brancher l'IA sur les logiciels que vous utilisez déjà. Nous voulons aller plus loin et organiser votre entreprise autour de l'IA, avec des outils faits pour&nbsp;vous.</p>
+          <p>Un logiciel fermé fixe seul ses prix et ce qu'il vous laisse faire. Quand vous en dépendez trop, nous pouvons le remplacer par <a href={versPage(B, pages, 'outils-sur-mesure/').href}>un outil à vous</a>. Vous gardez les logiciels qui vous&nbsp;conviennent.</p>
           <h2>Tom et Gabriel</h2>
           <p>Nous menons les audits ensemble et suivons ce qui sort en&nbsp;IA.</p>
           <Preuve />
@@ -80,6 +84,7 @@ export function Contact({ B, cfg, pages }) {
           </ul>
           <h2>Par où commencer</h2>
           <p>Nous commençons par <a href={`${B}audit/`}>un audit</a>. Le <a href={`${B}audit/#dirigeant`}>premier rendez-vous</a> porte sur votre vision de l'IA et sur la nôtre, avec des exemples pris chez&nbsp;vous.</p>
+          <p>Il dure deux heures au moins, et nous ne le facturons pas. Nous préférons venir vous voir, mais une visio est&nbsp;possible.</p>
           <p>Ensuite, nous <a href={L('formation-ia/')}>formons vos équipes</a> et <a href={L('outils-sur-mesure/')}>fabriquons vos outils</a>. Nous pouvons aussi installer <a href={L('agent-ia/')}>un agent</a>, assurer <a href={L('suivi-ia/')}>le suivi</a> chaque mois et décider avec vous <a href={L('donnees-ia/')}>où vont vos données</a>. Tous <a href={`${B}#prix`}>les prix</a> sont donnés en&nbsp;exemple.</p>
           <h2>Où nous intervenons</h2>
           <p>Alcoria est installée près d'Avignon. Nous venons dans vos locaux, dans le Vaucluse, les Bouches-du-Rhône et le&nbsp;Gard.</p>
@@ -100,9 +105,9 @@ export function Confidentialite({ B, pages }) {
         <div className="prose">
           <p>Cette page parle des données que ce site reçoit. Pour celles de votre entreprise, voyez <a href={versPage(B, pages, 'donnees-ia/').href}>Vos données et l'IA</a>.</p>
           <h2 id="donnees">Données personnelles</h2>
-          <TexteDonnees />
+          <TexteDonnees B={B} />
           <h2 id="mentions">Mentions légales</h2>
-          <TexteMentions />
+          <TexteMentions B={B} />
         </div>
       </article>
     </main>

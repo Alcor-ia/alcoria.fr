@@ -1,34 +1,22 @@
 import { Tete, Bloc, Liens, Voisins, Prix, Suite, Fin, lien } from './Offre.jsx';
 import { Marque } from './Marque.jsx';
 
-// Le suivi, page /suivi-ia/ (Tom, 5 décembre 2026 : « une page dédiée pour CHAQUE truc que l'on fait, avec des animations dédiées »).
-// Faits, tous écrits par Tom ou Gabriel :
-// - une des grandes propositions d'Alcoria ; l'IA bouge vite, ils suivent ce qui sort ; une newsletter chaque
-//   mois (jamais « lettre ») ; un point fait pour l'entreprise sur ce que ces nouveautés changent à ce qui a été
-//   mis en place ; petits ajustements compris ; reformer une équipe ou faire évoluer un outil = une proposition
-//   (messages et commentaires de Tom, 4 et 5 décembre 2026 ; section suivi de l'accueil).
-// - la newsletter : ce qui a changé dans l'IA, les skills utiles (Gabriel) ; le point : faut-il se former, que
-//   peut-on ajouter aux outils en place (Tom) (Base Alcoria, « Suivi mensuel », 3 décembre 2026).
-// - un skill = une tâche (un rapport, un devis) écrite pour que l'IA la refasse comme vous (Tom, 5 décembre 2026).
-// - le suivi dit ce qui change en IA et surtout ce que ça change pour l'entreprise, jusqu'à d'autres formations ;
-//   une frise donne l'exemple de plusieurs mois (Tom, 7 décembre 2026 : « et l'entreprise surtout, si ça implique
-//   d'autres formations etc... Donne des exemples ici de suivi genre mois 1, mois 2 »).
-// Consigne de Tom du 5 décembre 2026 : le contenu exact de la newsletter et du point n'est pas éprouvé. Donc ni
-// rubriques, ni fréquence de rendez-vous, ni livrable, ni durée.
-// Prix : site.config.json, offres.suivi (300 € HT par mois, prix d'exemple, comme l'accueil).
+// Le suivi, page /suivi-ia/. Brouillon : construite seulement avec --drafts, en noindex.
+// Faits, tous de Tom ou de Gabriel :
+// - le suivi est le suivi des nouveautés de l'IA : une newsletter chaque mois (jamais « lettre »), ce qui a changé
+//   et les skills utiles (Gabriel) ; quand une nouveauté compte pour l'entreprise, Alcoria donne son avis et propose
+//   de revenir former les équipes ou de mettre à jour les outils ; ce sont des suggestions, le dirigeant décide ;
+//   selon ce qui est convenu, cela peut être compris dans le prix (Tom, 7 décembre 2026) ;
+// - la maintenance d'un outil sur mesure n'est pas le suivi : Alcoria la fait à part (copy.md, règle 17) ;
+// - « une heure de formation » reste un exemple (Tom, 7 décembre 2026) ; la frise donne l'exemple de plusieurs mois.
+// Ni rubriques de la newsletter, ni fréquence de rendez-vous, ni durée : rien de cela n'est éprouvé.
 //
-// QUESTION: (Tom) le suivi est-il ouvert à une entreprise qui n'a encore rien mis en place avec Alcoria, ou
-//   seulement après une formation ou un outil ? La page laisse entendre la seconde réponse.
-// QUESTION: (Gabriel) la grille garde une ligne « Suivi des skills, 300 € HT par mois, engagement 12 mois »
-//   (offres.suivi-skills). L'engagement de 12 mois vaut-il pour ce suivi ? La page n'en parle pas.
-//
-// Brouillon : construite seulement avec --drafts, en noindex, hors du sitemap et de llms.txt. Tom ou Gabriel
-// passent `brouillon` à false après relecture (CLAUDE.md, « Le contenu naît en brouillon »).
+// QUESTION: (Tom) le suivi est-il ouvert à une entreprise qui n'a encore rien mis en place avec Alcoria ?
 export const page = {
   chemin: 'suivi-ia/',
   titre: "Le suivi de l'IA chaque mois",
   fil: 'Le suivi',
-  description: "Chaque mois, une newsletter sur les nouveautés de l'IA et un point sur ce qu'elles changent chez vous. Petits ajustements compris.",
+  description: "Chaque mois, une newsletter sur les nouveautés de l'IA. Quand l'une compte pour vous, nous proposons de former vos équipes ou de mettre à jour vos outils.",
   brouillon: true,
   offre: 'suivi',
 };
@@ -36,8 +24,8 @@ export const page = {
 export function Page({ B, pages }) {
   return (
     <main id="top" className="audit-p">
-      <Tete B={B} demande="suivi" bouton="Demander un suivi" fil={page.fil} titre={<>Le suivi de l'IA et de vos outils, chaque&nbsp;mois</>}
-        intro={<>Chaque mois, nous vous disons ce qui a changé dans l'IA et ce que ça change dans votre&nbsp;entreprise.</>}
+      <Tete B={B} demande="suivi" bouton="Demander un suivi" fil={page.fil} titre={<>Le suivi des nouveautés de l'IA, chaque&nbsp;mois</>}
+        intro={<>Nous suivons ce qui sort dans l'IA. Quand une nouveauté compte pour votre entreprise, nous vous le&nbsp;disons.</>}
         scene={{ nom: 'offre-suivi', poster: 'offre-suivi.webp' }} />
 
       {/* newsletter: what changed in AI, useful skills (Gabriel) */}
@@ -45,15 +33,14 @@ export function Page({ B, pages }) {
         <p>Elle fait le tour de ce qui a changé dans l'IA. Elle signale aussi les skills qui pourraient vous servir, ces tâches écrites pour que l'IA les refasse comme&nbsp;vous.</p>
       </Bloc>
 
-      {/* the point made for the company: its tools, its way of working, training needed? (Tom, 3 and 7 December 2026) */}
-      <Bloc id="point" nom="Le point" titre={<>Chaque mois, un point sur votre&nbsp;entreprise</>} fond>
-        <p>Nous regardons ce que chaque nouveauté change chez vous, dans vos outils comme dans votre façon de&nbsp;travailler.</p>
-        <p>Nous vous disons ce qu'il serait utile d'ajouter à vos outils, et si une équipe gagnerait à refaire une&nbsp;formation.</p>
+      <Bloc id="point" nom="Notre avis" titre={<>Notre avis quand une nouveauté compte pour&nbsp;vous</>} fond>
+        <p>Quand une nouveauté compte pour votre activité, nous vous donnons notre avis sur ce qu'elle change chez&nbsp;vous.</p>
+        <p>Nous vous proposons alors de revenir former vos équipes, ou de mettre à jour vos outils. Par exemple, une heure de formation sur un nouveau modèle. Vous&nbsp;décidez.</p>
       </Bloc>
 
-      {/* small adjustments included, bigger change = a proposal (Tom, 4 and 5 December 2026) */}
-      <Bloc id="ajustements" nom="Les ajustements" titre={<>Les petits ajustements sont compris dans le&nbsp;prix</>}>
-        <p>Quand une nouveauté vaut une formation ou un nouvel outil, nous vous faisons une&nbsp;proposition.</p>
+      <Bloc id="compris" nom="Ce qui est compris" titre={<>Ce que comprend le&nbsp;suivi</>}>
+        <p>Le suivi comprend la newsletter et notre avis. Selon ce que nous avons convenu, une formation ou une mise à jour peut être comprise dans son&nbsp;prix.</p>
+        <p>La maintenance de vos <a href={lien(B, pages, 'outils-sur-mesure/', 'outils')}>outils sur mesure</a> ne fait pas partie du suivi. Nous l'assurons à&nbsp;part.</p>
         <Liens liens={[
           [lien(B, pages, 'outils-sur-mesure/', 'outils'), 'Les outils sur mesure'],
           [lien(B, pages, 'formation-ia/', 'formation'), 'La formation de vos équipes'],
@@ -84,21 +71,21 @@ export function Page({ B, pages }) {
           <li><h3>GPT‑Live‑1</h3><p className="frise-duree">Mois 1</p><p><Marque B={B} nom="openai">OpenAI</Marque> a sorti une voix qui écoute et parle en même temps. Nous avons proposé au cabinet de l'essayer pour son accueil&nbsp;téléphonique.</p></li>
           <li><h3>Claude Opus 5.5</h3><p className="frise-duree">Mois 2</p><p>Anthropic a sorti un nouveau <Marque B={B} nom="claude">Claude</Marque>, qui rend des présentations plus lisibles que le précédent. Nous avons montré aux consultants comment lui confier les&nbsp;leurs.</p></li>
           <li><h3>Voxtral 3</h3><p className="frise-duree">Mois 3</p><p><Marque B={B} nom="mistral">Mistral</Marque> a sorti des modèles qui transcrivent une réunion et notent qui parle. Nous les avons proposés pour les comptes rendus clients, avec une heure de&nbsp;formation.</p></li>
-          <li><h3>GPT‑6.2 Astra</h3><p className="frise-duree">Mois 4</p><p><Marque B={B} nom="openai">OpenAI</Marque> a sorti un modèle 20&nbsp;% moins cher que le précédent. Nous l'avons essayé sur l'éditeur de rapports, puis branché dessus. Ce petit ajustement était&nbsp;compris.</p></li>
+          <li><h3>GPT‑6.2 Astra</h3><p className="frise-duree">Mois 4</p><p><Marque B={B} nom="openai">OpenAI</Marque> a sorti un modèle 20&nbsp;% moins cher que le précédent. Nous avons proposé de le brancher sur l'éditeur de rapports. Le dirigeant a&nbsp;accepté.</p></li>
           <li><h3>Grok Build</h3><p className="frise-duree">Mois 5</p><p><Marque B={B} nom="cursor">Cursor</Marque>, un outil pour les développeurs, a pris ce nom. Le cabinet n'écrit pas de code. Nous n'avons rien&nbsp;changé.</p></li>
-          <li><h3>Gemini 4 Live Translate</h3><p className="frise-duree">Mois 6</p><p>Google a sorti un modèle <Marque B={B} nom="gemini">Gemini</Marque> qui traduit une conversation en direct, dans plus de 70 langues. Nous avons proposé de l'essayer avec les clients&nbsp;étrangers.</p></li>
+          <li><h3>Gemini 4 Live Translate</h3><p className="frise-duree">Mois 6</p><p><Marque B={B} nom="google">Google</Marque> a sorti un modèle <Marque B={B} nom="gemini">Gemini</Marque> qui traduit une conversation en direct, dans plus de 70 langues. Nous avons proposé de l'essayer avec les clients&nbsp;étrangers.</p></li>
         </ol>
       </Bloc>
 
       <Voisins B={B} pages={pages} vers={['audit/', 'agent-ia/', 'outils-sur-mesure/', 'formation-ia/']} />
 
       <Prix B={B} demande="suivi" lignes={[
-        ['Le suivi', <>La newsletter, un point chaque mois sur vos outils et leurs petits&nbsp;ajustements.</>, 'suivi'],
+        ['Le suivi', <>La newsletter chaque mois, et notre avis quand une nouveauté compte pour&nbsp;vous.</>, 'suivi'],
       ]} />
 
       <Suite href={lien(B, pages, 'donnees-ia/', 'donnees')}>Nous décidons avec vous où vont vos&nbsp;données</Suite>
 
-      <Fin B={B} demande="suivi" bouton="Demander un suivi" titre={<>Vous souhaitez un suivi de vos outils&nbsp;?</>} />
+      <Fin B={B} demande="suivi" bouton="Demander un suivi" titre={<>Vous voulez savoir ce qui change dans l'IA&nbsp;?</>} />
     </main>
   );
 }

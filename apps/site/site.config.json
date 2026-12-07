@@ -7,11 +7,11 @@
     "https://github.com/Alcor-ia"
   ],
   "langue": "fr-FR",
-  "enPause": ["blog", "guides"],
-  "_enPause_note": "Rubriques ni construites ni liées, même avec --drafts. Leurs fichiers restent dans content/. Pour en réactiver une, retirer son nom de la liste (Tom, 7 décembre 2026).",
+  "enPause": ["blog", "guides", "formations", "metiers"],
+  "_enPause_note": "Rubriques ni construites ni liées, même avec --drafts. Leurs fichiers restent dans content/. Pour en réactiver une, retirer son nom de la liste et remettre son entrée dans RUBRIQUES (src/app/offres.js). Le blog et les guides attendent de vrais articles ; les fiches de formation et les pages métiers attendent que l'offre et les livrables soient en place, le SEO vient plus tard (Tom, 7 décembre 2026).",
   "titre": "Alcoria · Conseil et formation IA près d'Avignon",
   "description": "Conseil et formation IA près d'Avignon. Nous commençons par un audit, puis formons vos équipes et fabriquons vos outils.",
-  "resume": "Alcoria est une société de conseil et de formation en intelligence artificielle installée près d'Avignon (Vaucluse). Elle commence par un audit : un premier rendez-vous avec le dirigeant, puis du temps sur place avec les équipes, et un document qui dit où l'IA a sa place et dans quel ordre. Elle forme ensuite les équipes, de la découverte à la pratique sur les outils choisis ; chaque participant y fabrique un skill pour une de ses tâches, compris dans la formation. Elle fabrique des outils sur mesure : des logiciels simples à utiliser, où des agents d'IA font l'essentiel du travail, branchés sur les logiciels de l'entreprise ou à leur place, jusqu'à la refonte d'un CRM ou d'un ERP. Elle installe aussi des agents, du marché ou sur mesure, aide l'entreprise à décider quelles données peuvent partir vers une IA en ligne et lesquelles restent chez elle, et assure un suivi mensuel des nouveautés de l'IA.",
+  "resume": "Alcoria est une société de conseil et de formation en intelligence artificielle installée près d'Avignon (Vaucluse). Elle commence par un audit : un premier rendez-vous avec le dirigeant, puis du temps sur place avec les équipes, et un document qui dit où l'IA a sa place et dans quel ordre. Elle forme ensuite les équipes dans leurs bureaux, une journée par groupe de 8 personnes au plus ; chaque participant y fabrique un skill pour une de ses tâches, compris dans la formation. Elle fabrique des outils sur mesure et les maintient : des logiciels simples à utiliser, où des agents d'IA font l'essentiel du travail, branchés sur les logiciels de l'entreprise ou à leur place, jusqu'à la refonte d'un CRM ou d'un ERP. Elle installe aussi des agents, du marché ou sur mesure, choisit avec l'entreprise l'IA de chaque tâche selon la sensibilité de ses données, et suit pour elle les nouveautés de l'IA.",
   "ville": "Avignon",
   "departement": "Vaucluse",
   "region": "Provence-Alpes-Côte d'Azur",
@@ -25,37 +25,41 @@
     {
       "nom": "Audit d'entreprise",
       "offre": "diagnostic-dirigeant",
-      "description": "Un premier rendez-vous avec le dirigeant, puis deux jours dans vos locaux avec vos équipes. Ensuite un document : la carte de qui fait quoi, la même avec l'IA, et une proposition de travaux.",
-      "prix": "2 400 € HT, par exemple pour deux jours à deux dans une entreprise d'une dizaine de personnes, peut être déduit si des outils sur mesure suivent",
+      "description": "Un premier rendez-vous de deux heures au moins avec le dirigeant, non facturé, de préférence sur place. Puis du temps dans vos locaux avec vos équipes, et un document : la carte de qui fait quoi, la même avec l'IA, et une proposition de travaux.",
+      "prix": "à partir de 2 400 € HT, par exemple pour deux jours à deux dans une entreprise d'une dizaine de personnes ; le prix varie avec la taille de l'entreprise, et peut être déduit si des outils sur mesure suivent",
       "prixMin": 2400
     },
     {
       "nom": "Formation IA",
       "offre": "formation-intra",
-      "description": "De la découverte à la pratique sur l'outil choisi : Claude, ChatGPT, Mistral ou une IA installée dans l'entreprise. Pendant la pratique, chaque participant fabrique un skill pour une de ses tâches : c'est compris dans la formation.",
-      "prix": "1 000 € HT la journée, pour un groupe de 8 personnes au plus (prix d'exemple)",
+      "description": "Une journée par groupe de 8 personnes au plus, dans vos bureaux, sur l'outil choisi : Claude, ChatGPT, Mistral ou une IA installée dans l'entreprise. Chaque participant fabrique un skill pour une de ses tâches : c'est compris dans la formation.",
+      "prix": "à partir de 1 000 € HT la journée, pour un groupe de 8 personnes au plus, quel que soit le nombre de formateurs (prix d'exemple)",
       "prixMin": 1000
     },
     {
       "nom": "Outils sur mesure",
       "offre": "journee-conseil",
-      "description": "Un logiciel fait pour l'entreprise, simple à utiliser, où des agents d'IA font l'essentiel du travail. Il est branché sur ses autres logiciels, ou les remplace.",
-      "prix": "800 € HT par jour, au temps passé (prix d'exemple)",
+      "description": "Un logiciel fait pour l'entreprise, simple à utiliser, où des agents d'IA font l'essentiel du travail. Il est branché sur ses autres logiciels, ou les remplace. Alcoria le maintient après la livraison.",
+      "prix": "à partir de 800 € HT par jour et par personne qui développe, au temps passé (prix d'exemple)",
       "prixMin": 800
     },
     {
       "nom": "Agent au quotidien",
       "offre": "agent-quotidien",
-      "description": "Un agent d'IA qui fait certaines tâches dans les logiciels de l'entreprise, et qu'une personne de l'équipe valide. Un agent du marché, ou un agent construit sur mesure.",
-      "prix": "à partir de 390 € HT par mois (prix d'exemple)",
-      "prixMin": 390
+      "description": "Un agent d'IA qui fait certaines tâches dans les logiciels de l'entreprise, et qu'une personne de l'équipe valide. Un agent du marché, ou un agent construit sur mesure. Un agent demande de la maintenance, d'où un prix mensuel.",
+      "prix": "à partir de 400 € HT par mois (prix d'exemple)",
+      "prixMin": 400
     },
     {
       "nom": "Suivi",
       "offre": "suivi",
-      "description": "Veille sur les nouveautés de l'IA, newsletter mensuelle et propositions pour faire évoluer ce qui a été mis en place ; petits ajustements compris.",
-      "prix": "300 € HT par mois (prix d'exemple)",
+      "description": "Le suivi des nouveautés de l'IA, avec une newsletter chaque mois. Quand une nouveauté compte pour l'entreprise, Alcoria propose de revenir former les équipes ou de mettre à jour les outils ; le dirigeant décide.",
+      "prix": "à partir de 300 € HT par mois (prix d'exemple)",
       "prixMin": 300
+    },
+    {
+      "nom": "Vos données",
+      "description": "Alcoria signe un accord de confidentialité dès le départ et classe les documents avec l'entreprise. Un agent n'a que les accès dont sa tâche a besoin, anonymisés quand il doit travailler sur les vraies données sans les voir. L'IA se choisit tâche par tâche, selon la sensibilité des données : de petits modèles dédiés, au plus près des données de l'entreprise, quand la tâche le permet ; un grand modèle quand la tâche le demande, en contrôlant ce qui part chez le fournisseur, avec un hébergement en Europe si besoin. Compris dans l'audit et dans la fabrication des outils."
     }
   ],
   "auteurs": {
@@ -71,62 +75,42 @@
     }
   },
   "offres": {
-    "_note": "Grille de Gabriel, décembre 2026, revue d'après les décisions de Tom du 7 décembre 2026 : tous les prix sont des exemples, plus de demi-journée de découverte à 500 €, plus de « pilote : un skill » à 1 500 € (le skill se fabrique pendant la formation, c'est compris), plus de décompte à la demi-journée pour le conseil. Les contenus renvoient à une offre par son identifiant (champ offre) ; le prix ne s'écrit qu'ici. montant et par servent à l'affichage des pages d'offre et au JSON-LD.",
-    "_a_valider": "Gabriel n'a pas encore tranché : skill-supplementaire, suivi-skills (engagement 12 mois), coaching, la condition de déduction de l'audit (deux tournures : ici et dans prestations), assistant-documentaire, agent-quotidien (390 € repris de l'abonnement de l'assistant documentaire), direction-ia. Valeurs laissées telles quelles, avec la mention « prix d'exemple ».",
+    "_note": "Grille revue d'après les réponses de Tom du 7 décembre 2026. Tous les prix sont des exemples et des minimums (« à partir de »), adaptés à la complexité. Lignes retirées, à ne pas recréer : demi-journée (nous ne faisons que des journées), « pilote : un skill », skill supplémentaire hors formation, suivi des skills, coaching individuel, assistant documentaire, direction IA externalisée. Les contenus renvoient à une offre par son identifiant (champ offre) ; le prix ne s'écrit qu'ici. montant, par, personne et des servent à l'affichage des pages d'offre et au JSON-LD.",
     "formation-intra": {
       "nom": "La formation",
-      "prix": "1 000 € HT la journée, pour un groupe de 8 personnes au plus (prix d'exemple)",
+      "prix": "à partir de 1 000 € HT la journée, pour un groupe de 8 personnes au plus, quel que soit le nombre de formateurs (prix d'exemple)",
       "montant": 1000,
-      "par": "jour"
+      "par": "jour",
+      "des": true
     },
     "journee-conseil": {
-      "nom": "Conseil et fabrication d'outils",
-      "prix": "800 € HT par jour, au temps passé (prix d'exemple)",
+      "nom": "Fabrication d'outils sur mesure",
+      "prix": "à partir de 800 € HT par jour et par personne qui développe, au temps passé (prix d'exemple)",
       "montant": 800,
-      "par": "jour"
+      "par": "jour",
+      "personne": true,
+      "des": true
     },
     "diagnostic-dirigeant": {
       "nom": "Audit d'entreprise",
-      "prix": "2 400 € HT, par exemple pour deux jours à deux dans une entreprise d'une dizaine de personnes ; déduit de la mise en place si elle est signée dans les 3 mois",
-      "montant": 2400
+      "prix": "à partir de 2 400 € HT, par exemple pour deux jours à deux dans une entreprise d'une dizaine de personnes ; le prix varie avec la taille de l'entreprise, et peut être déduit si des outils sur mesure suivent",
+      "montant": 2400,
+      "des": true
     },
     "suivi": {
       "nom": "Le suivi",
-      "prix": "300 € HT par mois (prix d'exemple)",
+      "prix": "à partir de 300 € HT par mois (prix d'exemple)",
       "montant": 300,
-      "par": "mois"
-    },
-    "agent-quotidien": {
-      "nom": "Un agent au quotidien",
-      "prix": "à partir de 390 € HT par mois (prix d'exemple)",
-      "montant": 390,
       "par": "mois",
       "des": true
     },
-    "skill-supplementaire": {
-      "nom": "Skill supplémentaire, hors formation",
-      "prix": "800 € HT (prix d'exemple)"
-    },
-    "suivi-skills": {
-      "nom": "Suivi des skills",
-      "prix": "300 € HT par mois, engagement 12 mois (prix d'exemple)"
-    },
-    "coaching": {
-      "nom": "Coaching IA individuel (2 h)",
-      "prix": "190 € HT la séance (prix d'exemple)"
-    },
-    "assistant-documentaire": {
-      "nom": "Assistant documentaire",
-      "prix": "mise en place dès 12 000 € HT, abonnement dès 390 € HT par mois, 490 € HT pour une PME (prix d'exemple)"
-    },
-    "developpement": {
-      "nom": "Développement sur mesure",
-      "prix": "sur devis, après cadrage"
-    },
-    "direction-ia": {
-      "nom": "Direction IA externalisée",
-      "prix": "950, 1 800 ou 3 400 € HT par mois selon le rythme, engagement 6 mois (prix d'exemple)"
+    "agent-quotidien": {
+      "nom": "Un agent au quotidien",
+      "prix": "à partir de 400 € HT par mois (prix d'exemple)",
+      "montant": 400,
+      "par": "mois",
+      "des": true
     }
   },
-  "_prix_note": "Tous les prix sont des prix d'exemple (Tom, 6 et 7 décembre 2026) : chaque ligne le dit. Chaque prestation renvoie à sa ligne de la grille (offre) ; bun test vérifie que les montants sont les mêmes."
+  "_prix_note": "Tous les prix sont des prix d'exemple et des minimums (Tom, 6 et 7 décembre 2026) : chaque ligne le dit. Chaque prestation chiffrée renvoie à sa ligne de la grille (offre) ; bun test vérifie que les montants sont les mêmes. « Vos données » n'a pas de prix : elle fait partie de l'audit et des outils."
 }

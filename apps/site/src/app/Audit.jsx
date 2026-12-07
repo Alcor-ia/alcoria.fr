@@ -4,12 +4,15 @@ import { Tete, Bloc, Liste, Liens, Voisins, Prix, Suite, Fin, lien } from './Off
 // Facts, all from Tom's and Gabriel's written answers (Base Alcoria, « L'audit d'entreprise », « Les outils sur
 // mesure », 3 December 2026) and from the landing (Accueil.jsx, #audit and #exemple), the reference:
 // - the first meeting (Tom, 7 December 2026): how the manager sees AI in his company, then our view of a company
-//   that works with agents and what it would bring him, with examples taken from his own processes;
+//   that works with agents and what it would bring him, with examples taken from his own processes; two hours at
+//   least, not invoiced, on site by preference, by video call if needed;
 // - with the teams: hours with at least one person per service, what each receives, hands over to whom and the time
 //   it takes, what he likes and what weighs on him (landing); a figure copied from one software to another as a
 //   task a program can check (Gabriel's sorting); nothing forced on the teams for the sake of return (Tom,
 //   7 December 2026, in place of the line on shared priorities);
-// - two days, two of us, for a company of about ten people: an example, said as such (Tom, 6 December 2026);
+// - two days, two of us, for a company of about ten people: an example, said as such; the price varies with the
+//   size (more days, more processes to map) and can be deducted if custom tools follow, with no deadline (Tom,
+//   6 and 7 December 2026);
 // - the report (Tom and Gabriel): the agents placed on the map, for one person or for the team (Tom, 7 December 2026);
 // - then objectives and measures, fast iterations, time measured again and the teams' opinion (Gabriel, Tom).
 // The audit has never been run at a client (Tom, 5 December 2026): no detail of the sorting, no tool duration.
@@ -36,6 +39,7 @@ export function Audit({ B, pages }) {
       <Bloc id="dirigeant" nom="Avec vous" titre={<>Nous commençons par un rendez-vous avec&nbsp;vous</>}>
         <p>Vous nous dites comment vous voyez l'IA dans votre entreprise. Puis nous vous expliquons comment travaille une entreprise où des agents d'IA préparent une partie du&nbsp;travail.</p>
         <p>Nous prenons nos exemples chez vous, comme vos rapports ou vos relances clients. Vous voyez ainsi ce que l'IA vous&nbsp;apporterait.</p>
+        <p>Ce rendez-vous dure deux heures au moins, et nous ne le facturons pas. Nous préférons venir vous voir, mais une visio est&nbsp;possible.</p>
       </Bloc>
 
       <Bloc id="equipes" nom="Avec vos équipes" titre="Ensuite, nous passons du temps avec vos équipes">
@@ -68,13 +72,9 @@ export function Audit({ B, pages }) {
       </Bloc>
       </div>
 
-      {/* price: the grid (site.config.json, offres.diagnostic-dirigeant). Why a bigger company pays more: Tom,
-          7 December 2026 (« + de jours d'audit, + de process à mapper »). */}
-      {/* QUESTION: (Gabriel) « peut être déduit si des outils sur mesure suivent » ou, comme la grille, « déduit de la
-          mise en place si elle est signée dans les 3 mois » ? La tournure se décide avec lui (copy.md, règle 15). */}
-      <Voisins B={B} pages={pages} vers={['donnees-ia/', 'agent-ia/', 'demo/outil/', 'ia-pour/']} />
+      <Voisins B={B} pages={pages} vers={['donnees-ia/', 'agent-ia/', 'demo/outil/']} />
 
-      <Prix B={B} demande="audit" note={<>Une entreprise plus grande demande plus de jours d'audit, et plus de process à&nbsp;cartographier.</>} lignes={[
+      <Prix B={B} demande="audit" note={<>Le prix varie avec la taille de votre entreprise. Une entreprise plus grande demande plus de jours d'audit, et plus de process à&nbsp;cartographier.</>} lignes={[
         ["L'audit", <>Par exemple, deux jours chez vous, à deux, pour une entreprise d'une dizaine de personnes. Si des outils sur mesure suivent, l'audit peut être déduit de leur&nbsp;prix.</>, 'diagnostic-dirigeant'],
       ]} />
 

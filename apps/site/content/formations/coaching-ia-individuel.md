@@ -6,7 +6,7 @@ niveau: pratique
 duree: "2 h"
 format: "Individuel"
 objectifs: []
-offre: coaching
+offre:   # sans ligne dans la grille : le coaching individuel est retiré (Tom, 7 décembre 2026)
 faits: ["base:formation-apres-tom"]
 brouillon: true
 ---

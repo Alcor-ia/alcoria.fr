@@ -78,13 +78,13 @@ export const Liens = ({ liens }) => (
   <ul className="audit-p-liens">{liens.map(([href, t]) => <li key={href}><a href={href}>{t}</a></li>)}</ul>
 );
 
-/** an amount of the grid (site.config.json, offres.<cle>: montant, par, des), written as on the landing */
+/** an amount of the grid (site.config.json, offres.<cle>: montant, par, personne, des) */
 export function Montant({ cle }) {
   const o = cfg.offres[cle];
-  return <>{o.des && <small>à partir de </small>}{o.montant.toLocaleString('fr-FR').replace(/\s/g, '\u00a0')}&nbsp;€<small>HT{o.par ? `/${o.par}` : ''}</small></>;
+  return <>{o.des && <small>à partir de </small>}{o.montant.toLocaleString('fr-FR').replace(/\s/g, '\u00a0')}&nbsp;€<small>HT{o.par ? `/${o.par}` : ''}{o.personne ? ' et par personne' : ''}</small></>;
 }
 
-/** price block: every price is an example (Tom, 6 and 7 December 2026), so the landing's sentence always comes
+/** price block: every price is an example and a minimum (Tom, 6 and 7 December 2026), so the landing's sentence always comes
     first, then the page's own note, the lines [title, text, key of the grid] and the link to all the prices */
 export function Prix({ B, lignes, note, demande }) {
   return (
@@ -92,7 +92,7 @@ export function Prix({ B, lignes, note, demande }) {
       <div className="wrap audit-p-grid">
         <h2 className="audit-p-h2">Le prix</h2>
         <div className="audit-p-txt">
-          <p>Ce sont des prix d'exemple. Nous chiffrons le vôtre avec vous, selon votre taille et vos&nbsp;besoins.</p>
+          <p>Ce sont des prix d'exemple, et des minimums. Nous chiffrons le vôtre avec vous, selon votre taille et vos&nbsp;besoins.</p>
           {note && <p>{note}</p>}
           <ul className="tarifs">
             {lignes.map(([h, p, cle]) => <li key={h}><div><h3>{h}</h3>{p && <p>{p}</p>}</div><span className="montant"><Montant cle={cle} /></span></li>)}
@@ -106,7 +106,7 @@ export function Prix({ B, lignes, note, demande }) {
 }
 
 /** the neighbouring pages, one block on every offer page, before the price: the other offers that help here, the
-    hubs of content/ (formations, exemples, métiers) and the two demos. vers = chemins of offres.js, chosen by the
+    hubs of content/ that are not paused (exemples) and the two demos. vers = chemins of offres.js, chosen by the
     page; a hub without pages is skipped, a draft offer page gives its section of the landing.
     Reason: Tom, 7 December 2026 (« il y a plein de pages qui n'ont pas de lien interne »). Styles: .voisins */
 export function Voisins({ B, pages, vers }) {
