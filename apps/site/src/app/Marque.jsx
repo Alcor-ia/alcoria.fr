@@ -7,8 +7,8 @@ export function Marque({ B = '', nom, children }) {
 }
 
 const NOMS = {
-  'Claude Code': 'claude', 'Claude Cowork': 'claude', 'Claude Duet': 'claude', Claude: 'claude', 'Hermes Agent': 'hermes', OpenClaw: 'openclaw', Manus: 'manus', 'Grok Bot': 'grok', ChatGPT: 'openai', OpenAI: 'openai', 'Mistral AI': 'mistral', Mistral: 'mistral', Gemini: 'gemini', Codex: 'codex', Cursor: 'cursor', Ollama: 'ollama',
-  'Hugging Face': 'huggingface', Azure: 'azure', GitHub: 'github', Teams: 'teams', Outlook: 'outlook', Excel: 'excel', SharePoint: 'sharepoint', Gmail: 'gmail', Notion: 'notion', Slack: 'slack',
+  'Claude Code': 'claude', 'Claude Duet': 'claude', Claude: 'claude', 'Hermes Agent': 'hermes', OpenClaw: 'openclaw', Manus: 'manus', 'Grok Bot': 'grok', ChatGPT: 'openai', OpenAI: 'openai', 'Mistral AI': 'mistral', Mistral: 'mistral', Gemini: 'gemini', Codex: 'codex', Cursor: 'cursor', Ollama: 'ollama',
+  'Hugging Face': 'huggingface', Azure: 'azure', GitHub: 'github', Teams: 'teams', Outlook: 'outlook', Excel: 'excel', SharePoint: 'sharepoint', Gmail: 'gmail', Notion: 'notion', Slack: 'slack', WhatsApp: 'whatsapp', Telegram: 'telegram',
 };
 const RE = new RegExp(`(?<![\\p{L}\\p{N}])(${Object.keys(NOMS).join('|')})(?![\\p{L}\\p{N}])`, 'gu');
 
@@ -32,4 +32,15 @@ export function marquesHtml(html, B) {
       return `<span class="marque"><img src="${B}logos/${id}.webp" alt="" aria-hidden="true" width="${l}" height="${h}" loading="lazy" decoding="async">${nom}</span>`;
     });
   }).join('');
+}
+
+/** the same in a plain sentence of a React page: each brand named in texte gets its logo, once */
+export function Marques({ B = '', texte }) {
+  const vus = new Set();
+  return texte.split(RE).map((m, i) => {
+    const id = i % 2 ? NOMS[m] : null;
+    if (!id || vus.has(id)) return m;
+    vus.add(id);
+    return <Marque key={i} B={B} nom={id}>{m}</Marque>;
+  });
 }

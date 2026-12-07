@@ -19,8 +19,7 @@ import { AGENTS } from './agents-connus.js';
 // agents sur mesure, par exemple avec un Mistral hébergé chez le client, puis forme l'équipe). Les faits sur
 // chaque agent du marché sont dans agents-connus.js, avec leur source.
 //
-// Brouillon : construite seulement avec --drafts, en noindex, hors du sitemap et de llms.txt. Tom ou Gabriel
-// passent `brouillon` à false après relecture (CLAUDE.md, « Le contenu naît en brouillon »).
+// Publiée (`brouillon: false`).
 //
 // QUESTION: (Tom) que fait l'agent, concrètement, dans les commandes, les fournisseurs, la prospection et le
 //   marketing ? Un exemple de tâche par ligne rendrait la liste plus parlante.
@@ -47,7 +46,7 @@ const TACHES = [
 export function Agent({ B, pages }) {
   return (
     <main id="top" className="audit-p">
-      <Tete B={B} bouton="Parler de votre agent" fil="Un agent au quotidien" titre={<>Un agent au&nbsp;quotidien</>}
+      <Tete B={B} demande="agent" bouton="Demander un agent" fil="Un agent au quotidien" titre={<>Un agent au&nbsp;quotidien</>}
         intro={<>Un agent d'IA est un programme qui fait certaines de vos tâches, dans les logiciels que vous utilisez&nbsp;déjà.</>}
         scene={{ nom: 'agent-logiciels', poster: 'agent-logiciels.webp' }} />
 
@@ -78,10 +77,10 @@ export function Agent({ B, pages }) {
       {/* Tom, 7 December 2026 (custom agents, fitted to the need) and 2 December 2026 (a self-hosted Mistral
           when the data must stay in, then the team is trained) */}
       <Bloc id="sur-mesure" nom="Sur mesure" titre={<>Nous construisons aussi des agents sur&nbsp;mesure</>}>
-        <p>Les agents intégrés aux logiciels se résument souvent à une fenêtre de discussion. Nous pouvons construire un <a href={lien(B, pages, 'outils-sur-mesure/', 'outils')}>outil autour de l'IA</a>, avec une interface faite pour votre&nbsp;métier.</p>
+        <p>Les agents intégrés aux logiciels se résument souvent à une fenêtre de discussion. Nous pouvons construire un <a href={lien(B, pages, 'outils-sur-mesure/', 'outils')}>outil autour de l'IA</a>, avec une interface faite pour votre métier. Vous pouvez en <a href={`${B}demo/outil/`}>essayer un&nbsp;exemple</a>.</p>
         <p>Le choix dépend de votre budget et de ce que vous voulez faire construire pour&nbsp;vous.</p>
         <p>Si vos données doivent rester chez vous, il peut fonctionner avec un modèle <Marque B={B} nom="mistral">Mistral</Marque> installé sur votre&nbsp;serveur.</p>
-        <p>Ensuite, nous formons votre équipe à travailler avec&nbsp;lui.</p>
+        <p>Ensuite, nous <a href={lien(B, pages, 'formation-ia/', 'formation')}>formons votre équipe</a> à travailler avec&nbsp;lui.</p>
       </Bloc>
 
       {/* Tom, 5 December 2026: no redevelopment, the agent is plugged in the right places; it runs on the
@@ -108,11 +107,11 @@ export function Agent({ B, pages }) {
       {/* QUESTION: (Gabriel) que comprend le prix mensuel (mise en place, hébergement, ajustements) ? Y a-t-il des frais
           de départ ? Rien n'est écrit tant qu'il n'a pas répondu. 390 € est aussi l'abonnement de l'assistant documentaire
           de la grille : est-ce le bon prix d'exemple pour un agent ? */}
-      <Prix B={B} lignes={[["Un agent au quotidien", null, 'agent-quotidien']]} />
+      <Prix B={B} demande="agent" lignes={[["Un agent au quotidien", null, 'agent-quotidien']]} />
 
       <Suite href={lien(B, pages, 'suivi-ia/', 'suivi')}>Et chaque mois, nous vous disons ce qui&nbsp;change</Suite>
 
-      <Fin B={B} bouton="Décrire votre tâche" titre={<>Quelle tâche voulez-vous confier à un&nbsp;agent&nbsp;?</>} />
+      <Fin B={B} demande="agent" bouton="Parlons de votre tâche" titre={<>Quelle tâche voulez-vous confier à un&nbsp;agent&nbsp;?</>} />
     </main>
   );
 }

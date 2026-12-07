@@ -1,4 +1,5 @@
 import tailles from './logos-tailles.json';
+import { Marques } from './Marque.jsx';
 
 // The two figures of /agent-ia/ (Tom, 7 December 2026: « des diagrammes […] qui montrent comment se construit et
 // de quoi est fait un agent, qu'est-ce que l'agentivité », « les logos de tous les types d'agents »).
@@ -84,7 +85,7 @@ export function AgentsConnus({ B = '', items = [] }) {
           <li key={a.nom}>
             <span className="agent-connu-logo" aria-hidden="true">{tailles[a.logo] && <Logo B={B} id={a.logo} />}</span>
             <h3>{a.nom} <small>{a.editeur}</small></h3>
-            <p>{a.ce}</p>
+            <p><Marques B={B} texte={a.ce} /></p>
           </li>
         ))}
       </ul>

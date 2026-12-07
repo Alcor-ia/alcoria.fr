@@ -853,8 +853,8 @@ p { text-wrap: pretty; }
 /* /agent-ia/: what an agent is made of and the loop it runs (AnatomieAgent), the agents sold by others
    (AgentsConnus), in AgentSchema.jsx. The text is there from the start and never moves. js/agent-schema.js draws
    the gold lines by hand over it (.agent-main) and, with motion allowed (.agent-anim), lights the steps in turn.
-   Without the script the circles below stand alone. Under « Il apprend » the line forks: left, the loop back up
-   to the first step; right, the way to the memory. Narrow: the parts in a column, their line on the left, the
+   Without the script the circles below stand alone. « C'est bon » goes straight down. « Ce n'est pas bon »
+   turns right at once to « Il apprend », then the line climbs back up to the first step and to the memory. Narrow: the parts in a column, their line on the left, the
    way to the memory in a corridor kept on the right of the loop.
    Wide (the figure itself, not the screen): the four parts in a row, their lines flowing down into the loop. */
 .agent-schema { container-type: inline-size; position: relative; --n: 38px; overflow-x: clip; }
