@@ -1,52 +1,82 @@
-import { Tete, Bloc, Prix, Suite, Fin, lien } from './Offre.jsx';
+import { Tete, Bloc, Liste, Prix, Suite, Fin, lien } from './Offre.jsx';
 
 // Les outils sur mesure, page /outils-sur-mesure/ (Tom, 5 décembre 2026 : « une page dédiée pour CHAQUE truc que l'on fait, avec des animations dédiées »).
 // Brouillon : construite seulement avec --drafts, en noindex, hors du sitemap et de llms.txt. Tom ou Gabriel
 // passent `brouillon` à false après relecture (CLAUDE.md, « Le contenu naît en brouillon »).
 //
 // Faits, tous écrits par Tom ou Gabriel :
-// - la gamme, du skill aux applications complexes, jusqu'à la refonte d'un CRM, d'un ERP ou du système
-//   d'information autour de l'IA ; un seul outil ou plusieurs ; des agents qui relient ces outils à ceux qu'on garde ;
-//   l'IA exécute, l'humain supervise et garde le savoir, la responsabilité et le jugement (message de Tom du
-//   5 décembre 2026) ;
-// - un skill = une tâche (un rapport, un devis, une présentation) écrite pour que l'IA la refasse comme vous ;
-//   un assistant sur vos documents peut rendre indépendant de Microsoft (Base Alcoria, Accueil.jsx) ;
+// - ce qu'est un outil sur mesure (Tom, 7 décembre 2026) : un logiciel avec une interface simple et, derrière, des
+//   agents qui font l'essentiel du travail à partir des consignes données à l'écran ; un gros logiciel refait en
+//   plus simple ; des modèles faits ou entraînés par Alcoria, ou alimentés avec les documents de l'entreprise ;
+//   l'outil est branché sur les autres logiciels de l'entreprise ; il part du travail réel de chacun, pour que le
+//   temps de mise en forme et de suivi revienne au métier ;
+// - l'exemple de l'éditeur de rapports (Tom, 7 décembre 2026) : boutons « Mettre en page » et « Améliorer cette
+//   section », rapport écrit à partir des données recueillies chez le client et des comptes rendus de ce qui y a
+//   été fait, résumés et avancement des projets pour les responsables, rapports qui apprennent les uns des autres
+//   et enrichissent les données clients, partage sécurisé au client, suivi des signatures si besoin ;
+// - un skill n'est pas un outil : il sert aux tâches simples de tous les jours et se fabrique pendant la formation
+//   (Tom, 7 décembre 2026). Sa définition reprend celle de l'accueil ;
+// - jusqu'à la refonte d'un CRM, d'un ERP ou du système d'information autour de l'IA ; des agents qui relient ces
+//   outils à ceux qu'on garde ; l'IA exécute, l'humain supervise et garde le savoir, la responsabilité et le
+//   jugement (message de Tom du 5 décembre 2026) ;
+// - un assistant sur vos documents peut rendre indépendant de Microsoft (Base Alcoria, Accueil.jsx) ;
 // - hébergement : sur le serveur du client ou chez un hébergeur cloud européen qu'Alcoria met en place ; Alcoria
 //   n'héberge rien elle-même (Tom, 5 décembre 2026) ;
 // - applications d'IA mises en production, modèles déployés qui gardent les données en interne (.claude/rules/copy.md, règle 6) ;
 // - la relecture humaine avant envoi (Accueil.jsx, section des outils).
 // La façon de construire (cocréation, objectifs fixés ensemble, itérations rapides) est une intention non éprouvée
 // chez un client (consigne de Tom du 5 décembre 2026) : une phrase, sans délai ni étapes.
-// Prix : site.config.json, prestation « Outils sur mesure » (à partir de 1 500 € HT, sur devis au-delà).
+// Prix : site.config.json, prestation « Outils sur mesure » (800 € HT par jour et par personne, au temps passé).
 //
 // QUESTION: (Tom) qui maintient un outil après sa livraison ? La Base Alcoria dit qu'Alcoria ne prend pas la
 //   maintenance lourde ni l'astreinte, et l'accueil que les petits ajustements sont compris dans le suivi.
 //   Faut-il l'écrire ici, avec un lien vers /suivi-ia/ ?
-// QUESTION: (Tom) l'assistant sur vos documents remplace quoi chez Microsoft (Copilot, SharePoint, la recherche
-//   dans les fichiers) ? Un exemple rendrait la phrase plus parlante.
-// QUESTION: (Gabriel) faut-il afficher le skill supplémentaire à 800 € HT (site.config.json, offres) ? La page
-//   n'affiche que « à partir de 1 500 € HT ».
+// QUESTION: (Tom) combien de temps prend un outil comme l'éditeur de rapports ? « D'une demi-journée à quelques
+//   jours » (Base Alcoria) valait pour un skill ou un petit outil : la page ne donne aucun délai.
+// QUESTION: (Gabriel) la grille garde « Pilote : un skill, 1 500 € HT » et « Skill supplémentaire, 800 € HT »
+//   (site.config.json, offres). Un skill se fabrique maintenant pendant la formation : ces deux lignes
+//   restent-elles ? La page n'en affiche aucune.
 export const page = {
   chemin: 'outils-sur-mesure/',
   titre: "Des outils d'IA sur mesure pour votre entreprise",
   fil: 'Les outils sur mesure',
-  description: "Tom et Gabriel fabriquent vos outils d'IA près d'Avignon, du skill pour une tâche à la refonte d'un CRM ou d'un ERP. 800 € HT par jour.",
+  description: "Un logiciel fait pour votre métier, où des agents d'IA font l'essentiel du travail. Fabriqué près d'Avignon par Tom et Gabriel, 800 € HT par jour.",
   brouillon: true,
   prix: { min: 800 },
 };
+
+// the report editor, feature by feature (Tom, 7 December 2026)
+const EDITEUR = [
+  ['Il part des comptes rendus de mission', "Ils arrivent seuls dans l'éditeur. Le rapport s'écrit à partir d'eux et de ce qui a été relevé chez le client."],
+  ['Quelques boutons suffisent', "Le consultant clique sur « Mettre en page » ou « Améliorer cette section ». Il relit, corrige et signe."],
+  ['Les responsables suivent sans rien demander', "Ils reçoivent le résumé de chaque rapport et l'avancement des projets."],
+  ['Chaque rapport sert aux suivants', "Ce qu'un rapport contient complète la fiche du client. Les rapports suivants s'en servent."],
+  ['Le client reçoit son rapport', "Le cabinet le lui envoie par un partage sécurisé, et suit les signatures si besoin."],
+];
 
 export function Page({ B, pages }) {
   return (
     <main id="top" className="audit-p">
       <Tete B={B} bouton="Parler de votre projet" fil={page.fil} titre={<>Des outils d'IA sur&nbsp;mesure</>}
-        intro={<>Tom et Gabriel fabriquent vos outils d'IA. Cela va d'un outil pour une seule tâche, comme vos rapports, à la refonte de votre logiciel de gestion&nbsp;(ERP).</>}
+        intro={<>Un outil sur mesure est un logiciel fait pour votre métier. Vos salariés donnent leurs consignes sur un écran simple, et des agents d'IA font l'essentiel du&nbsp;travail.</>}
         scene={{ nom: 'offre-outils', poster: 'offre-outils.webp' }} />
 
-      {/* the range: Tom's message of 5 December 2026; the skill as defined on the landing page */}
-      <Bloc id="fabrication" nom="Ce que nous fabriquons" titre={<>Ce que nous&nbsp;fabriquons</>}>
-        <p>Le plus petit outil que nous fabriquons est un skill. Il décrit une de vos tâches, un rapport par exemple, pour que l'IA la fasse comme&nbsp;vous.</p>
-        <p>Nous fabriquons aussi des applications plus grandes, jusqu'à repenser votre CRM ou votre ERP autour de l'IA. Des agents d'IA relient ces nouveaux outils aux logiciels que vous&nbsp;gardez.</p>
-        <p>Pour garder vos logiciels tels qu'ils sont, <a href={lien(B, pages, 'agent-ia/', 'outils')}>un agent au quotidien</a> peut s'y&nbsp;brancher.</p>
+      {/* what a custom tool is (Tom, 7 December 2026); up to the CRM or the ERP, agents linking to the software kept (Tom, 5 December 2026) */}
+      <Bloc id="fabrication" nom="Ce que nous fabriquons" titre={<>Un logiciel simple, et des agents qui&nbsp;travaillent</>}>
+        <p>Nous reprenons ce que fait un gros logiciel et le refaisons en plus simple, pour votre façon de travailler. À l'écran, il reste quelques boutons. Derrière, des agents d'IA exécutent les consignes et préparent le&nbsp;travail.</p>
+        <p>L'outil est branché sur vos autres logiciels, donc personne ne recopie une information de l'un à l'autre. Nous pouvons aller jusqu'à repenser votre CRM ou votre ERP autour de&nbsp;l'IA.</p>
+      </Bloc>
+
+      {/* the example Tom gave on 7 December 2026; imagined, no client */}
+      <Bloc id="exemple" nom="Un exemple" titre={<>L'exemple d'un éditeur de&nbsp;rapports</>} fond>
+        <p>Imaginons un cabinet qui remet un rapport à son client après chaque&nbsp;mission.</p>
+        <Liste items={EDITEUR} />
+        <p>Nous construisons un outil comme celui-ci pour que le temps de mise en forme et de suivi revienne au métier de&nbsp;chacun.</p>
+      </Bloc>
+
+      {/* models built, trained or fed with the company's documents (Tom, 7 December 2026) */}
+      <Bloc id="modeles" nom="Les modèles d'IA" titre={<>Des modèles d'IA préparés pour votre&nbsp;entreprise</>}>
+        <p>Selon la tâche, nous construisons le modèle d'IA, l'entraînons, ou le faisons travailler sur vos documents. Il répond alors à partir de vos rapports et de vos règles, ce qu'un assistant généraliste ne peut pas&nbsp;faire.</p>
       </Bloc>
 
       {/* the central idea (Tom, 5 December 2026); the human review before sending (Accueil.jsx) */}
@@ -61,10 +91,17 @@ export function Page({ B, pages }) {
         <p>Installé ainsi, un assistant sur vos documents peut vous rendre indépendant de&nbsp;Microsoft.</p>
       </Bloc>
 
-      {/* applications in production (.claude/rules/copy.md, rule 6); the way of building is an untested intention
-          (Base Alcoria, « Les outils sur mesure »): one sentence, no delay promised */}
-      <Bloc id="construction" nom="La construction" titre={<>Comment nous construisons vos&nbsp;outils</>}>
-        <p>Tom et Gabriel ont déjà construit et mis en service des applications d'IA. Nous fixons d'abord les objectifs avec vous. Ensuite, vous essayez l'outil pendant que nous le&nbsp;construisons.</p>
+      {/* applications in production (.claude/rules/copy.md, rule 6); built from each person's real work (Tom,
+          7 December 2026); the way of building is an untested intention (Base Alcoria, « Les outils sur mesure »):
+          no delay promised */}
+      <Bloc id="construction" nom="La construction" titre={<>Comment nous construisons vos&nbsp;outils</>} fond>
+        <p>Tom et Gabriel ont déjà construit et mis en service des applications d'IA. Nous partons du travail réel de chacun et fixons les objectifs avec vous. Ensuite, vous essayez l'outil pendant que nous le&nbsp;construisons.</p>
+      </Bloc>
+
+      {/* a skill is not a tool: simple everyday tasks, built during the training (Tom, 7 December 2026) */}
+      <Bloc id="skill" nom="Sans outil" titre={<>Vous n'avez pas toujours besoin d'un&nbsp;outil</>}>
+        <p>Pour une tâche simple de tous les jours, un skill suffit. Il décrit votre façon de faire un devis ou un compte rendu, pour que l'IA la refasse comme vous. Nous le fabriquons avec vous pendant <a href={lien(B, pages, 'formation-ia/', 'formation')}>la&nbsp;formation</a>.</p>
+        <p>Pour garder vos logiciels tels qu'ils sont, <a href={lien(B, pages, 'agent-ia/', 'outils')}>un agent au quotidien</a> peut s'y&nbsp;brancher.</p>
       </Bloc>
 
       <Prix B={B} note={<>Prix d'exemple. Nous estimons le nombre de jours avec&nbsp;vous.</>} lignes={[[

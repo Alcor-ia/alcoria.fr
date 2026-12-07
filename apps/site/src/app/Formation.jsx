@@ -21,6 +21,9 @@ import cfg from '../../site.config.json';
 //   l'IA, choisir ses outils, travailler avec tous les jours, former les utilisateurs ou des référents des outils
 //   sur mesure), en un paragraphe et pas en fiches ; les skills : plutôt pour les profils techniques, mais on
 //   peut accompagner n'importe qui (Tom) ; la définition d'un skill reprend celle de l'accueil.
+// - « Chacun fabrique son skill » : Tom, 7 décembre 2026 (un skill se construit pendant la formation, c'est
+//   compris : fabrication et formation sur le skill le plus rentable pour l'employé ; un skill n'est pas un
+//   outil sur mesure, il sert aux tâches simples de tous les jours).
 // - Prix : lus dans site.config.json (grille de Gabriel : offres « atelier-decouverte » et « formation-intra »),
 //   groupes de 8 personnes au plus (copy.md règle 7). Rien sur Qualiopi, l'OPCO ou le CPF (copy.md règle 5).
 //
@@ -28,6 +31,9 @@ import cfg from '../../site.config.json';
 //   de veiller à la maîtrise de l'IA de leur personnel depuis le 2 février 2025. Le « Digital Omnibus » de la
 //   Commission (novembre 2025) proposait d'alléger cette obligation : où en est-il ? On ne l'écrit qu'avec un
 //   lien et une date sûrs.
+// QUESTION: (Gabriel) le skill fabriqué pendant la formation est compris dans le prix de la journée (Tom,
+//   7 décembre 2026). La grille garde « Pilote : un skill, 1 500 € HT » et « Skill supplémentaire, 800 € HT »
+//   (offres) : ces lignes restent-elles pour un skill fabriqué hors formation ?
 // QUESTION: (Tom) la formation se fait-elle toujours dans les locaux du client ? La grille dit « Formation dans
 //   vos locaux » (offres.formation-intra), la page ne l'écrit pas pour ne rien figer.
 // QUESTION: (Gabriel) le prix d'une journée s'entend-il par groupe de 8 personnes au plus ? La page dit
@@ -64,6 +70,10 @@ export function Page({ B, pages }) {
 
       <Bloc id="niveaux" nom="Les niveaux" titre={<>Du premier pas avec l'IA aux outils sur&nbsp;mesure</>}>
         <p>Votre équipe peut commencer par découvrir l'IA et voir où elle se trompe. Elle peut aussi choisir ses outils avec nous, ou apprendre à utiliser l'IA chaque jour dans son travail. Si nous fabriquons vos <a href={lien(B, pages, 'outils-sur-mesure/', 'outils')}>outils sur mesure</a>, nous formons ceux qui s'en serviront. Nous pouvons aussi former des référents, qui aideront ensuite les&nbsp;autres.</p>
+      </Bloc>
+
+      <Bloc id="skill" nom="Votre skill" fond titre={<>Chacun fabrique son skill pendant la&nbsp;formation</>}>
+        <p>Un skill décrit votre façon de faire une tâche, un devis ou un compte rendu, pour que l'IA la refasse comme vous. Pendant la formation, chacun fabrique avec nous celui qui lui servira le plus, puis apprend à s'en servir. C'est compris dans la&nbsp;formation.</p>
       </Bloc>
 
       <Prix B={B}

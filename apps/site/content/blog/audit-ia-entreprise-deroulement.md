@@ -56,7 +56,7 @@ Pour Gabriel, cela dépend de la taille de l'entreprise et de la complexité de 
 
 Si vous voulez construire la suite avec Alcoria, Gabriel travaille en cocréation. Vous fixez ensemble, au départ, les objectifs et les mesures de réussite. Puis l'outil se construit avec vous. Cela demande aussi de votre temps, pour dire clairement ce que vous attendez.
 
-L'outil peut être un skill, des consignes écrites que l'IA suit à chaque fois : voir [ce qu'est un skill IA](/blog/skill-ia-c-est-quoi/). Ce peut être aussi une formation de l'équipe, décrite sur la page [formations](/formations/).
+La suite peut commencer par un skill, des consignes écrites que l'IA suit à chaque fois : voir [ce qu'est un skill IA](/blog/skill-ia-c-est-quoi/). Ce peut être aussi une formation de l'équipe, décrite sur la page [formations](/formations/).
 
 L'audit est présenté dans la section [audit](/#audit). Pour mener la démarche seul, lisez [par où commencer avec l'IA dans une PME](/guides/ia-pme-par-ou-commencer/), où Tom décrit aussi sa propre façon de regarder le terrain.
 

@@ -158,7 +158,7 @@ const descriptionsHub = {
   blog: "Articles de Tom Andrieu et Gabriel Desbouis sur l'IA en entreprise.",
   guides: "Guides pour une PME qui démarre avec l'IA, écrits par Tom Andrieu et Gabriel Desbouis.",
   formations: "Formations IA dans vos locaux, près d'Avignon, par groupes de 8 personnes au plus.",
-  exemples: "Des outils d'IA que nous pouvons fabriquer pour une PME, montrés sur des données fictives.",
+  exemples: "Des skills et des outils d'IA que nous pouvons fabriquer pour une PME, montrés sur des données fictives.",
   metiers: "Ce que l'IA peut reprendre dans votre métier, des artisans aux cabinets.",
 };
 
