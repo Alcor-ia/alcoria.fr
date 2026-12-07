@@ -10,8 +10,11 @@ import { versPage } from './offres.js';
 // band. Each section names itself for the side index, as on the landing. Styles: .audit-p-* in style.css.
 
 // Button labels: .claude/rules/copy.md rule 14 (« Demander… », « Parlons de… » or an imperative, 2 to 4 words).
-export const Contact = ({ B, children = 'Parlons de votre projet' }) => (
-  <Button asChild><a href={`${B}#contact`}>{children} <span className="fl" aria-hidden="true">→</span></a></Button>
+// demande: the offer the button speaks of (a key of DEMANDES in ContactForm.jsx): the form then opens with a first
+// sentence about it, so « Demander une formation » does not land on an empty form (Tom, 7 December 2026: buttons
+// that fit where the reader is).
+export const Contact = ({ B, demande, children = 'Parlons de votre projet' }) => (
+  <Button asChild><a href={`${B}${demande ? `?demande=${demande}` : ''}#contact`}>{children} <span className="fl" aria-hidden="true">→</span></a></Button>
 );
 
 /** the proof of the landing's hero (Tom, 6 and 7 December 2026): the rating (4,8, Tom's rounding of 4,81) and the
@@ -32,7 +35,7 @@ export function Preuve({ href }) {
 
 /** header: breadcrumb, h1, one paragraph, the contact button (bouton = its label, contact={false} drops it) with
     the proof next to it when preuve is set; the scene on the right */
-export function Tete({ B, fil, titre, intro, scene, contact = true, bouton, preuve }) {
+export function Tete({ B, fil, titre, intro, scene, contact = true, bouton, preuve, demande }) {
   return (
     <section className="audit-p-tete" data-sommaire={fil}>
       <div className="audit-p-tete-grid">
@@ -40,7 +43,7 @@ export function Tete({ B, fil, titre, intro, scene, contact = true, bouton, preu
           <nav className="fil" aria-label="Fil d'Ariane"><a href={B || './'}>Accueil</a> / {fil}</nav>
           <h1>{titre}</h1>
           {intro && <p className="grand">{intro}</p>}
-          {contact && <div className="hero-cta"><Contact B={B}>{bouton}</Contact>{preuve && <Preuve />}</div>}
+          {contact && <div className="hero-cta"><Contact B={B} demande={demande}>{bouton}</Contact>{preuve && <Preuve />}</div>}
         </div>
         <div className="audit-p-sym" aria-hidden="true">
           <Scene B={B} dpr="1.5" {...scene} />
@@ -83,7 +86,7 @@ export function Montant({ cle }) {
 
 /** price block: every price is an example (Tom, 6 and 7 December 2026), so the landing's sentence always comes
     first, then the page's own note, the lines [title, text, key of the grid] and the link to all the prices */
-export function Prix({ B, lignes, note }) {
+export function Prix({ B, lignes, note, demande }) {
   return (
     <section className="audit-p-sec audit-p-prix" id="prix" data-sommaire="Le prix">
       <div className="wrap audit-p-grid">
@@ -95,7 +98,7 @@ export function Prix({ B, lignes, note }) {
             {lignes.map(([h, p, cle]) => <li key={h}><div><h3>{h}</h3>{p && <p>{p}</p>}</div><span className="montant"><Montant cle={cle} /></span></li>)}
           </ul>
           <p className="lien-detail"><a href={`${B}#prix`}>Tous nos prix <span aria-hidden="true">→</span></a></p>
-          <p className="prix-devis"><Contact B={B}>Demander un devis</Contact></p>
+          <p className="prix-devis"><Contact B={B} demande={demande}>Demander un devis</Contact></p>
         </div>
       </div>
     </section>
@@ -131,12 +134,12 @@ export const Suite = ({ href, children }) => (
 );
 
 /** the dark closing band with the contact button */
-export function Fin({ B, titre, bouton }) {
+export function Fin({ B, titre, bouton, demande }) {
   return (
     <section className="contact audit-p-fin" id="ecrire" data-sommaire="Nous écrire">
       <div className="wrap">
         <h2 className="h2">{titre}</h2>
-        <Contact B={B}>{bouton}</Contact>
+        <Contact B={B} demande={demande}>{bouton}</Contact>
         <p className="relais">Nous vous répondons sous deux jours&nbsp;ouvrés.</p>
       </div>
     </section>

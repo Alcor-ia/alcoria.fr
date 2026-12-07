@@ -1,7 +1,7 @@
 // The contact form. Rendered to HTML at build time, made interactive by js/contact.js once the
 // section comes near. It posts to api/contact (apps/worker on Cloudflare, which mails contact@alcoria.fr).
 // Without that server (the preview), it opens the visitor's mail app with the message filled in.
-import { useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Button } from './ui/button.jsx';
 import { Input } from './ui/input.jsx';
 import { Textarea } from './ui/textarea.jsx';
@@ -11,8 +11,24 @@ export const ADRESSE = 'contact@alcoria.fr';
 
 const mailto = d => `mailto:${ADRESSE}?subject=${encodeURIComponent(`Message de ${d.nom || 'votre site'}`)}&body=${encodeURIComponent(`${d.message || ''}\n\n${d.nom || ''}\n${d.email || ''}`)}`;
 
+// the first sentence of the message when the visitor comes from a button of an offer page (?demande=<key>, set by
+// Contact in Offre.jsx): the visitor's own words, which he completes or replaces
+export const DEMANDES = {
+  audit: 'Bonjour, je souhaite un audit de mon entreprise.',
+  formation: "Bonjour, je souhaite une formation à l'IA pour mon équipe.",
+  outils: 'Bonjour, je souhaite un outil sur mesure.',
+  agent: 'Bonjour, je souhaite confier une tâche à un agent.',
+  suivi: 'Bonjour, je souhaite un suivi chaque mois.',
+  donnees: "Bonjour, j'ai une question sur mes données et l'IA.",
+};
+
 export function ContactForm({ action }) {
   const [etat, setEtat] = useState('pret');   // pret | envoi | envoye | erreur
+  const message = useRef(null);
+  useEffect(() => {
+    const d = DEMANDES[new URLSearchParams(location.search).get('demande')];
+    if (d && message.current && !message.current.value) message.current.value = `${d}\n`;
+  }, []);
 
   async function envoyer(e) {
     e.preventDefault();
@@ -28,7 +44,7 @@ export function ContactForm({ action }) {
     }
   }
 
-  if (etat === 'envoye') return <p className="grand" role="status">C'est envoyé. Nous vous répondons par e-mail.</p>;
+  if (etat === 'envoye') return <p className="grand" role="status">C'est envoyé. Nous vous répondons sous deux jours&nbsp;ouvrés.</p>;
 
   // WebMCP, declarative form (webmachinelearning.github.io/webmcp): a browser agent can fill and send it
   return (
@@ -38,7 +54,7 @@ export function ContactForm({ action }) {
         <div className="grid gap-2"><Label htmlFor="c-nom">Nom</Label><Input id="c-nom" name="nom" toolparamdescription="Nom de la personne et de son entreprise" autoComplete="name" required maxLength={120} /></div>
         <div className="grid gap-2"><Label htmlFor="c-email">E-mail</Label><Input id="c-email" name="email" toolparamdescription="Adresse e-mail où Alcoria répondra" type="email" autoComplete="email" required maxLength={200} /></div>
       </div>
-      <div className="grid gap-2"><Label htmlFor="c-message">Message</Label><Textarea id="c-message" name="message" toolparamdescription="Le message, relu par la personne" required maxLength={5000} /></div>
+      <div className="grid gap-2"><Label htmlFor="c-message">Message</Label><Textarea ref={message} id="c-message" name="message" toolparamdescription="Le message, relu par la personne" required maxLength={5000} /></div>
       {/* left empty by people, filled by bots */}
       <div className="hidden" aria-hidden="true"><input name="site" tabIndex={-1} autoComplete="off" /></div>
       <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
