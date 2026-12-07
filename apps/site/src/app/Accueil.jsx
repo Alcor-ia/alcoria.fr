@@ -97,17 +97,17 @@ export function Accueil({ B, contact, pages }) {
         <div className="wrap exemple-grid">
           <div className="exemple-txt">
             <h2 className="h2">À quoi ça ressemble, sur un&nbsp;exemple</h2>
-            <p className="grand">Prenons un cabinet de conseil d'une dizaine de personnes. Ses consultants passent beaucoup de temps à mettre leurs rapports en&nbsp;forme.</p>
-            <p className="exemple-note">Ce n'est qu'un exemple, il n'y a pas d'entreprise type. Nous adaptons les étapes, leur ordre et leur durée à vos&nbsp;besoins.</p>
+            <p className="grand">Un cabinet de conseil d'une dizaine de personnes. Ses consultants passaient beaucoup de temps à mettre leurs rapports en&nbsp;forme.</p>
+            <p className="exemple-note">C'est un exemple imaginé. Nous adaptons les étapes, leur ordre et leur durée à chaque&nbsp;entreprise.</p>
           </div>
           <ol className="frise">
-            <li><h3>Le premier rendez-vous</h3><p>Vous nous dites ce qui vous prend du temps. Nous vous demandons ce que vous pensez de&nbsp;l'IA.</p></li>
-            <li><h3>L'audit, dans vos locaux</h3><p className="frise-duree">Deux jours, à deux</p><p>Pendant deux jours, nous passons des heures avec un consultant et l'assistante. Chacun nous montre ce qu'il reçoit, ce qu'il transmet et le temps que ça&nbsp;prend.</p></li>
-            <li><h3>Le document et sa présentation</h3><p>Vous voyez qui fait quoi aujourd'hui, puis avec l'IA. Ici, la priorité serait un skill qui met chaque rapport à la forme du cabinet. Vous choisissez ce que vous&nbsp;lancez.</p></li>
-            <li><h3>La formation</h3><p className="frise-duree">Une demi-journée, puis une journée par groupe</p><p>Une demi-journée pour toute l'équipe, puis une journée de pratique par groupe de huit. Chacun mène une de ses tâches au bout avec&nbsp;l'IA.</p></li>
-            <li><h3>L'outil</h3><p className="frise-duree">D'une demi-journée à quelques jours</p><p>Nous fabriquons le skill des rapports avec les consultants, en une demi-journée à quelques jours. Chaque rapport sort à la forme du cabinet, et son consultant le relit avant qu'il&nbsp;parte.</p></li>
-            <li><h3>La mesure</h3><p>Nous redemandons à chacun le temps que prend la tâche, et s'il préfère la nouvelle façon de&nbsp;faire.</p></li>
-            <li><h3>Le suivi</h3><p className="frise-duree">Chaque mois</p><p>Chaque mois, nous vous disons ce qui sort en IA et ce que ça change pour vos&nbsp;outils.</p></li>
+            <li><h3>Le premier rendez-vous</h3><p>Nous avons demandé au dirigeant ce qu'il pensait de l'IA. Puis nous lui avons montré ce que des agents pourraient préparer chez lui, comme les rapports, les comptes rendus de réunion ou les relances&nbsp;clients.</p></li>
+            <li><h3>L'audit, dans vos locaux</h3><p className="frise-duree">Deux jours, à deux</p><p>Nous avons passé plusieurs heures avec un consultant, puis avec l'assistante. Chacun nous a raconté sa journée, ce qu'il aimait faire et ce qui lui pesait. Puis nous avons comparé avec ce que le dirigeant pensait de leur&nbsp;travail.</p></li>
+            <li><h3>Le document et sa présentation</h3><p>Le document montrait qui faisait quoi, puis la même carte avec l'IA. La priorité était un skill qui met chaque rapport à la forme du cabinet. Le dirigeant a choisi ce qu'il&nbsp;lançait.</p></li>
+            <li><h3>La formation</h3><p className="frise-duree">Une demi-journée, puis une journée par groupe</p><p>Une demi-journée pour toute l'équipe, puis une journée de pratique par groupe de huit. Chacun a mené une de ses tâches au bout avec&nbsp;l'IA.</p></li>
+            <li><h3>L'outil</h3><p className="frise-duree">D'une demi-journée à quelques jours</p><p>Nous avons fabriqué le skill des rapports avec les consultants. Chaque rapport sortait à la forme du cabinet, et son consultant le relisait avant&nbsp;l'envoi.</p></li>
+            <li><h3>La mesure</h3><p>Nous avons redemandé à chacun le temps que prenait la tâche, et s'il préférait la nouvelle façon de&nbsp;faire.</p></li>
+            <li><h3>Le suivi</h3><p className="frise-duree">Chaque mois</p><p>Chaque mois, nous avons dit au cabinet ce qui sortait en IA et ce que ça changeait pour ses&nbsp;outils.</p></li>
           </ol>
         </div>
       </section>
@@ -257,7 +257,7 @@ export function Accueil({ B, contact, pages }) {
           <h2 className="h2">Les prix</h2>
           <p className="prix-intro">Ce sont des prix d'exemple. Nous chiffrons le vôtre avec vous, selon votre taille et vos&nbsp;besoins.</p>
           <ul className="tarifs">
-            <li><div><h3>L'audit</h3><p>Par exemple, deux jours chez vous, à deux, pour une entreprise d'une dizaine de personnes. Pour une entreprise plus grande, le prix&nbsp;augmente.</p><p className="tarif-lien"><a href={`${B}audit/`}>Ce que comprend l'audit <span aria-hidden="true">→</span></a></p></div><span className="montant">2&nbsp;400&nbsp;€</span></li>
+            <li><div><h3>L'audit</h3><p>Par exemple, deux jours chez vous, à deux, pour une entreprise d'une dizaine de personnes.</p><p className="tarif-lien"><a href={`${B}audit/`}>Ce que comprend l'audit <span aria-hidden="true">→</span></a></p></div><span className="montant">2&nbsp;400&nbsp;€</span></li>
             <li><div><h3>La formation</h3><p>Une journée pour un groupe de huit personnes au&nbsp;plus.</p><p className="tarif-lien"><a href={L('formation-ia/', 'formation')}>Ce que comprend la formation <span aria-hidden="true">→</span></a></p></div><span className="montant">1&nbsp;000&nbsp;€<small>/jour</small></span></li>
             <li><div><h3>La fabrication de vos outils</h3><p>Nous concevons et fabriquons vos outils, au temps&nbsp;passé.</p><p className="tarif-lien"><a href={L('outils-sur-mesure/', 'outils')}>Ce que nous fabriquons <span aria-hidden="true">→</span></a></p></div><span className="montant">800&nbsp;€<small>/jour</small></span></li>
             <li><div><h3>Le suivi</h3><p>La newsletter, un point chaque mois sur vos outils et leurs petits&nbsp;ajustements.</p><p className="tarif-lien"><a href={L('suivi-ia/', 'suivi')}>Ce que comprend le suivi <span aria-hidden="true">→</span></a></p></div><span className="montant">300&nbsp;€<small>/mois</small></span></li>
