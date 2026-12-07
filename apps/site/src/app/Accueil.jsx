@@ -126,6 +126,7 @@ export function Accueil({ B, contact, pages }) {
                 <li>Une proposition de travaux pour la&nbsp;suite.</li>
               </ul>
               <Detail chemin="audit/">Le détail de l'audit</Detail>
+              <p className="lien-detail"><a href={`${B}demo/audit/`}>Voir un exemple de ce document <span aria-hidden="true">→</span></a></p>
             </div>
           </div>
           <div className="audit-sym" aria-hidden="true">
@@ -175,6 +176,7 @@ export function Accueil({ B, contact, pages }) {
               <p>Tom et Gabriel ont déjà mis en production des applications d'IA complexes. Ils peuvent repenser tous vos logiciels internes autour de l'IA, jusqu'à votre CRM ou votre&nbsp;ERP.</p>
               <p>Pour une tâche simple, un skill suffit. Nous le fabriquons avec vous pendant <a href="#formation">la&nbsp;formation</a>.</p>
               <Detail chemin="outils-sur-mesure/">Le détail des outils sur mesure</Detail>
+              <p className="lien-detail"><a href={`${B}demo/outil/`}>Essayer la démo d'un outil <span aria-hidden="true">→</span></a></p>
             </div>
             <ul className="outils-liste">
               <li><h3>Un éditeur de rapports</h3><p>Il prépare le rapport à partir de ce que vous avez relevé chez le client, puis le met en page. Votre salarié relit et&nbsp;signe.</p></li>
