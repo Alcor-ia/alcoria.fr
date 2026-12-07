@@ -231,9 +231,9 @@ export function Accueil({ B, contact, pages }) {
       </section>
 
       {/* 9. who they are (Base Alcoria, « Tom Andrieu » and « Gabriel Desbouis »; Tom's comments of 5 December 2026: only what supports the mission, both run the audits) */}
-      <section className="equipe" id="equipe" data-sommaire="Tom et Gabriel">
+      <section className="equipe" id="equipe" data-sommaire="Les fondateurs">
         <div className="wrap">
-          <h2 className="h2">Tom et&nbsp;Gabriel</h2>
+          <h2 className="h2">Les fondateurs d'Alcoria</h2>
           <p className="equipe-intro">Nous menons les audits ensemble et suivons ce qui sort en&nbsp;IA.</p>
           <div className="deux">
             <div>
