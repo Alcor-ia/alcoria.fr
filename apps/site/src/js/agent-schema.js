@@ -3,7 +3,7 @@
 // way out when the answer is yes, and under « Il apprend » a fork: left, the loop back up to the first step;
 // right, the way to the memory. An arrow head on each line says which way it goes. With motion allowed, the lines
 // draw themselves when the figure comes on screen, then a point runs the column, is refused, goes back up while a
-// second point carries the remark to the memory, runs the column again and leaves by « Oui »; each step lights
+// second point carries the remark to the memory, runs the column again and leaves by « C'est bon »; each step lights
 // as the point reaches it. Pointing at the loop plays it again.
 const racine = document.querySelector('[data-agent-schema]');
 if (racine && 'ResizeObserver' in window && 'IntersectionObserver' in window) {
@@ -134,7 +134,7 @@ if (racine && 'ResizeObserver' in window && 'IntersectionObserver' in window) {
     // to the memory: right at the fork, up a corridor on the right of the loop, then left to the memory's logo
     const m = boite(marche), lm = boite(logoMemoire), r = 22;
     const xm = lm.x + lm.l - 2, ym = lm.y + lm.h * .44;
-    const xc = enRang ? Math.min(o.width - 5, Math.max(m.x + m.l + 22, xm + 66)) : m.x + m.l - 6;
+    const xc = enRang ? Math.min(o.width - 5, Math.max(m.x + m.l + 22, xm + 66)) : m.x + m.l - 8;
     const memoire = [F];
     arc(memoire, xs + rf, yb - rf, rf, 2 * q, q); droite(memoire, xc - r, yb);
     arc(memoire, xc - r, yb - r, r, q, 0); droite(memoire, xc, ym + r);
@@ -177,7 +177,7 @@ if (racine && 'ResizeObserver' in window && 'IntersectionObserver' in window) {
   };
 
   // the point's run: down the column to the person, who says not yet; at the fork the remark leaves for the
-  // memory and the point goes back up; down again, and this time out by « Oui »
+  // memory and the point goes back up; down again, and this time out by « C'est bon »
   const course = premier => {
     const { epine, retour, memoire } = fils;
     const etapes = [['epine', 0, epine.total], ['retour', 0, retour.total], ['epine', lJ, lOui], ['oui', 0, fils.oui.total]];

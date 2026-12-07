@@ -853,7 +853,7 @@ p { text-wrap: pretty; }
    to the first step; right, the way to the memory. Narrow: the parts in a column, their line on the left, the
    way to the memory in a corridor kept on the right of the loop.
    Wide (the figure itself, not the screen): the four parts in a row, their lines flowing down into the loop. */
-.agent-schema { container-type: inline-size; position: relative; --n: 38px; }
+.agent-schema { container-type: inline-size; position: relative; --n: 38px; overflow-x: clip; }
 .agent-schema ul, .agent-schema ol, .agent-connus ul { list-style: none; margin: 0; padding: 0; }
 .agent-schema h3 { font: 800 clamp(1.15rem, 1.45vw, 1.45rem)/1.12 var(--f-titre); letter-spacing: -.03em; margin-bottom: 6px; }
 .agent-schema p { color: var(--texte2); font-size: clamp(.98rem, 1.1vw, 1.1rem); max-width: 24em; }
@@ -884,10 +884,13 @@ p { text-wrap: pretty; }
 .agent-pas > li::before { content: counter(agent-pas); font: 700 1rem/1 var(--f-titre); color: var(--orfonce); transition: color .4s ease, transform .5s var(--ease); }
 .agent-valide { margin-top: 30px; }
 .agent-apprend { margin-top: 16px; }
-.agent-schema .agent-issue { padding-left: calc(var(--n) / 2 + 14px); font-size: .92rem; line-height: 1.35; }
-.agent-schema .agent-oui { margin-top: 20px; padding-left: 58px; }
+.agent-schema .agent-issue { padding-left: calc(var(--n) / 2 + 14px + 1.2em); font-size: .92rem; line-height: 1.35; }
+.agent-schema .agent-oui { margin-top: 20px; padding-left: calc(58px + 1.2em); }
 .agent-schema .agent-non { margin-top: 18px; }
-.agent-issue b { margin-right: .35em; font: 800 1em/1.35 var(--f-titre); letter-spacing: -.02em; color: var(--encre); transition: color .4s ease; }
+.agent-issue b { display: block; margin: 0 0 2px -1.2em; font: 800 1.02em/1.35 var(--f-titre); letter-spacing: -.02em; color: var(--encre); transition: color .4s ease; }
+.agent-issue b::before { display: inline-block; width: 1.2em; font-weight: 700; color: var(--orfonce); }
+.agent-oui b::before { content: "✓"; }
+.agent-non b::before { content: "✕"; }
 .agent-colonne > div > .agent-noeud { background: var(--or); }
 .agent-marche .agent-noeud svg { width: 22px; height: 22px; fill: none; stroke: var(--encre); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: opacity .4s ease; }
 .agent-main .agent-pas > li::before, .agent-main .agent-marche .agent-noeud { border-color: transparent; background: none; }

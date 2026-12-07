@@ -3,7 +3,7 @@ import tailles from './logos-tailles.json';
 // The two figures of /agent-ia/ (Tom, 7 December 2026: « des diagrammes […] qui montrent comment se construit et
 // de quoi est fait un agent, qu'est-ce que l'agentivité », « les logos de tous les types d'agents »).
 // AnatomieAgent: the four parts of an agent feed one column (look, decide, act, check), then a person validates.
-// Yes: the answer leaves. Not yet: the person says why, the remark goes into the memory and the agent starts the
+// C'est bon: the answer leaves. Ce n'est pas bon: the person says why, the remark goes into the memory and the agent starts the
 // task again; that refusal is the feedback loop (Tom, 7 December 2026: « c'est plutôt quand l'humain valide […]
 // si l'humain n'est pas satisfait il dit pourquoi et l'agent s'améliore et alimente en live sa mémoire »).
 // The text is in the page from the start; js/agent-schema.js draws the gold lines by hand over it, as js/frise.js
@@ -52,14 +52,14 @@ export function AnatomieAgent({ B = '' }) {
             <div className="agent-valide">
               <i className="agent-noeud" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5.6 12.9c1.5 1.2 2.700 2.600 3.700 4.200 2.200-4.300 5-7.600 8.900-10.400" /></svg></i>
               <h3>Vous validez</h3>
-              <p>Une personne de votre équipe relit. Si elle n'est pas satisfaite, elle dit&nbsp;pourquoi.</p>
+              <p>Une personne de votre équipe relit la&nbsp;réponse.</p>
             </div>
-            <p className="agent-issue agent-oui"><b>Oui</b> La réponse part chez votre client.</p>
-            <p className="agent-issue agent-non"><b>Pas encore</b></p>
+            <p className="agent-issue agent-oui"><b>C'est bon</b> La réponse part chez votre&nbsp;client.</p>
+            <p className="agent-issue agent-non"><b>Ce n'est pas bon</b> Elle dit&nbsp;pourquoi.</p>
             <div className="agent-apprend">
               <i className="agent-noeud" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M18.6 9.3A7.1 7.1 0 1 0 19 13.6" /><path d="M19.300 4.600l-.5 5-4.800-.9" /></svg></i>
               <h3>Il apprend</h3>
-              <p>Votre remarque va tout de suite dans sa mémoire, et il reprend la&nbsp;tâche.</p>
+              <p>Sa remarque va tout de suite dans la mémoire de l'agent, et il reprend la&nbsp;tâche.</p>
             </div>
           </div>
         </div>
