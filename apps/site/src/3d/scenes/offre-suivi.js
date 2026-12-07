@@ -4,8 +4,8 @@
 // (une pastille d'or), les autres redescendent dans la table ; les trois retenues se rangent dans un
 // dossier, qui se referme sur le symbole d'or. Le calendrier tourne sa page : le dossier part sur les
 // rouleaux et arrive dans le bac à courrier de l'entreprise, à droite. Là, quatre outils déjà installés
-// (bibliothèque tournante, poste et son écran, classeur à fiches, armoire serveur), chacun floqué du petit
-// symbole d'or. À chaque arrivée, un seul reçoit sa mise à jour, un différent chaque mois : la bibliothèque
+// (bibliothèque tournante, poste et son écran, classeur à fiches, armoire serveur), sans le symbole : ce sont
+// ceux du client. À chaque arrivée, un seul reçoit sa mise à jour, un différent chaque mois : la bibliothèque
 // pivote d'un cran, l'écran gagne une ligne, une fiche tombe dans le tiroir du classeur, un module d'or se
 // pose dans l'armoire. Pas de personne, pas de texte, pas de boîte noire.
 //
@@ -224,12 +224,6 @@ export function setup(ctx) {
   const sombre = finish.platre('#d2ccc1');
   const papier = finish.platre('#ffffff', { roughness: 0.72, sheen: 0.25, sheenRoughness: 0.9 });
   const encre = finish.platre('#4f4c47', { roughness: 0.9 });
-  const orLogo = [0, 1, 2, 3].map(() => or());
-  const floque = (i, size, parent, { x = 0, y, z = 0, face = false }) => {
-    const f = flocage({ size, material: orLogo[i] });
-    if (face) f.rotation.x = Math.PI / 2;
-    f.position.set(x, y, z); parent.add(f); return f;
-  };
 
   // --- les deux plateaux
   const sol = finish.platre('#e4e0d8');
@@ -284,16 +278,14 @@ export function setup(ctx) {
   for (let j = 0; j < K; j++) { const l = dossier(papier, pagesMat, orL); l.open(0); l.position.set(LTR, WF + j * RG, 0); pile.add(l); }
   const vol = dossier(papier, pagesMat, orL); gTr.add(vol);
 
-  // --- l'entreprise : la bibliothèque tournante, le symbole sur le dessus
+  // --- l'entreprise : la bibliothèque tournante
   const gBib = new THREE.Group(); scene.add(gBib);
   const [bibBois, bibCl, bibEt] = bibliotheque();
   add(bibBois, platre, { parent: gBib }); add(bibCl, finish.platre('#cfc7b9', { roughness: 0.8 }), { parent: gBib }); add(bibEt, papier, { parent: gBib, cast: false });
-  floque(0, 0.15, gBib, { y: BQ.h + 0.0005 });
 
   // --- le poste et son écran
   const gPo = new THREE.Group(); scene.add(gPo);
   add(poste(), platre, { parent: gPo });
-  floque(1, 0.075, gPo, { y: PO.h * 0.28, z: PO.d / 2 + 0.0005, face: true });
   const ecran = new THREE.MeshPhysicalMaterial({ color: '#f6f0e4', roughness: 0.75, emissive: '#fff4dc', emissiveIntensity: 0.32 });
   const scr = new THREE.Group(); scr.position.set(0, SCR.y, SCR.z); scr.rotation.x = SCR.tilt; gPo.add(scr);
   add(new THREE.PlaneGeometry(PO.sw, PO.sh).translate(0, -0.003, 0.0165), ecran, { parent: scr, cast: false });
@@ -302,10 +294,9 @@ export function setup(ctx) {
   lignes.receiveShadow = false;
   const LWID = [0.34, 0.27, 0.36, 0.22, 0.31, 0.25];
 
-  // --- le classeur à fiches, le symbole sur le dessus
+  // --- le classeur à fiches
   const gCl = new THREE.Group(); scene.add(gCl);
   add(classeur(), platre, { parent: gCl });
-  floque(2, 0.11, gCl, { y: CL.h + 0.0005, z: -0.02 });
   const gTi = new THREE.Group(); gTi.position.set(0, CL.h - CL.dh - 0.005, CL.d / 2 + 0.005); gCl.add(gTi);
   const [tiG, tiF] = tiroir();
   add(tiG, platre, { parent: gTi }); add(tiF, papier, { parent: gTi, cast: false });
@@ -313,12 +304,11 @@ export function setup(ctx) {
   const ficheMk = add(new THREE.CylinderGeometry(0.018, 0.018, 0.004, 24).rotateX(Math.PI / 2), or(), { parent: fiche, cast: false });
   ficheMk.position.set(0.1, 0.03, 0.006);
 
-  // --- l'armoire serveur : grilles, le symbole sur le dessus ; son tiroir sort
+  // --- l'armoire serveur : grilles ; son tiroir sort
   const gSv = new THREE.Group(); scene.add(gSv);
   const outils = [gBib, gPo, gCl, gSv];
   const [svG, svGr] = armoire();
   add(svG, platre, { parent: gSv }); add(svGr, platre2, { parent: gSv });
-  floque(3, 0.13, gSv, { y: SV.h + 0.0005 });
   const gRk = new THREE.Group(); gRk.position.set(0, SV.h - 0.1 - SV.uh + 0.008, SV.d / 2 - 0.005); gSv.add(gRk);
   const [rkG, rkM] = rack();
   add(rkG, platre, { parent: gRk }); add(rkM, platre2, { parent: gRk });
@@ -404,7 +394,6 @@ export function setup(ctx) {
 
       // --- la mise à jour du mois, chez l'entreprise
       const m = ORDER[kr], aj = seg(taur, T_AJ[0], T_AJ[1]);
-      orLogo.forEach((mat, i) => { mat.emissiveIntensity = OR.emissiveIntensity + 0.6 * (i === m ? bump(aj, 0, 1) : 0); });
       // la bibliothèque se soulève, pivote d'un quart de tour, se repose
       const bOn = m === 0 ? aj : 0;
       gBib.rotation.y = bOn > 0 && bOn < 1 ? -90 * DEG * smoother(seg(bOn, 0.15, 0.85)) : 0;
