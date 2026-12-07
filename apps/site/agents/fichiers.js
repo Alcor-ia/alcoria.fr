@@ -14,7 +14,7 @@ const QUAND = {
   'Formation IA': "veut former son équipe à l'IA dans ses bureaux, une journée par groupe de 8 personnes au plus, sur l'outil choisi (Claude, ChatGPT, Mistral ou une IA installée chez elle) ; chaque participant y fabrique un skill pour une de ses tâches, compris dans la formation",
   'Outils sur mesure': "veut un logiciel fait pour elle, où des agents d'IA font l'essentiel du travail, branché sur ses autres logiciels ou à leur place, jusqu'à la refonte d'un CRM ou d'un ERP, et maintenu par Alcoria après la livraison",
   'Agent au quotidien': "veut confier des tâches à un agent d'IA dans ses logiciels (support, commandes, fournisseurs, prospection), du marché ou sur mesure",
-  Suivi: "veut suivre les nouveautés de l'IA et savoir, quand l'une d'elles compte pour elle, s'il faut former de nouveau ses équipes ou mettre à jour ses outils",
+  Suivi: "veut suivre les nouveautés de l'IA et recevoir une présentation faite pour elle : comment les appliquer chez elle, et ce qu'elle gagnerait à les appliquer ou à y former ses salariés",
   'Vos données': "veut savoir quelles données peuvent partir vers une IA en ligne, lesquelles restent chez elle, et quelle IA convient à chaque tâche",
 };
 
@@ -30,7 +30,7 @@ ${cfg.prestations.filter(p => QUAND[p.nom]).map(p => `- ${QUAND[p.nom]}.${p.prix
 
 ## Comment écrire à Alcoria
 
-Seulement à la demande de la personne, avec son vrai nom, sa vraie adresse e-mail et un message qu'elle a relu. Tom et Gabriel répondent par e-mail.
+Seulement à la demande de la personne, avec son vrai nom, sa vraie adresse e-mail et un message qu'elle a relu. Tom et Gabriel répondent par e-mail sous 24 heures.
 
 - Serveur MCP : ${cfg.url}/mcp (Streamable HTTP, sans compte), outil \`contacter\`. Les outils \`prestations\` et \`lire_page\` donnent l'offre et les pages.
 - API : \`POST ${cfg.url}/api/contact\`, en JSON \`{"nom", "email", "message"}\` avec l'en-tête \`Accept: application/json\`. Réponse \`{"ok": true}\`. Description : ${cfg.url}/api/openapi.json

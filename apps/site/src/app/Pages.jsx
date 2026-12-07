@@ -47,7 +47,7 @@ export function APropos({ B, cfg, pages }) {
           <h3>{gabriel.nom}</h3>
           <p>{gabriel.role}. Passionné de sciences et de philosophie, il a choisi l'informatique parce qu'elle ouvre sur tout le reste. Il s'est tourné vers l'IA juste avant la sortie de&nbsp;<Marque B={B} nom="openai">ChatGPT</Marque>.</p>
           <p>Il connaît le fonctionnement des modèles, les systèmes d'agents et leur déploiement. Il réfléchit aussi à ce que l'IA change pour l'avenir des&nbsp;entreprises.</p>
-          {pages?.['regard-gabriel/'] && <p><a href={`${B}regard-gabriel/`}>Ce qu'il pense de l'IA</a></p>}
+          {pages?.['regard-gabriel/'] && <p><a href={`${B}regard-gabriel/`}>Notre vision de l'IA, écrite par Gabriel</a></p>}
           <p><a href={gabriel.linkedin} rel="noopener">Gabriel sur LinkedIn</a></p>
           <h2>L'entreprise</h2>
           <p>Alcoria est une SAS en cours d'immatriculation, dans le Vaucluse. Elle intervient dans le Vaucluse, les Bouches-du-Rhône et le&nbsp;Gard.</p>
@@ -68,7 +68,7 @@ export function Contact({ B, cfg, pages }) {
         <Fil B={B} />
         <header className="article-tete"><h1>Nous écrire</h1></header>
         <div className="prose">
-          <p>Dites-nous ce qui vous prend du temps. Nous vous répondons par e-mail sous deux jours&nbsp;ouvrés.</p>
+          <p>Dites-nous ce qui vous prend du temps. Nous vous répondons par e-mail sous 24&nbsp;heures.</p>
         </div>
       </div>
       <section className="contact contact-p-form">

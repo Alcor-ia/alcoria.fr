@@ -44,7 +44,7 @@ export function ContactForm({ action }) {
     }
   }
 
-  if (etat === 'envoye') return <p className="grand" role="status">C'est envoyé. Nous vous répondons sous deux jours&nbsp;ouvrés.</p>;
+  if (etat === 'envoye') return <p className="grand" role="status">C'est envoyé. Nous vous répondons sous 24&nbsp;heures.</p>;
 
   // WebMCP, declarative form (webmachinelearning.github.io/webmcp): a browser agent can fill and send it
   return (

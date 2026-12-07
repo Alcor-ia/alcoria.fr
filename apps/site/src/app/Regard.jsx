@@ -1,12 +1,13 @@
 import { Tete, Bloc, Liens, Fin, lien } from './Offre.jsx';
 
-// Ce que Gabriel pense de l'IA, page /regard-gabriel/ (Gabriel, 5 décembre 2026 : « Pour remplir un peu plus le
+// La vision d'Alcoria sur l'IA, page /regard-gabriel/ (Gabriel, 5 décembre 2026 : « Pour remplir un peu plus le
 // site, tu peux t'inspirer de mon manifeste, lisible ici : https://www.fellow.news/essai »).
 // Source unique : son essai « Ce que l'IA révèle de notre condition humaine » (fellow.news/essai, 2026), qu'il a
 // désigné. Page signée Gabriel, à la première personne. Dans le menu, c'est l'onglet « Vision » : la vision
-// d'Alcoria, dite par Gabriel (Tom, 7 décembre 2026). Son texte ne se réécrit pas sans lui ; les liens vers l'audit
-// et les outils sur mesure ont son accord (7 décembre 2026). Chaque bloc renvoie
-// à une partie de l'essai :
+// d'Alcoria sur l'IA, dans l'humanité et la société. Elle part de celle de Gabriel, que Tom partage (Tom,
+// 7 décembre 2026) : le titre et le chapeau le disent, en « nous ». Le texte de Gabriel, sous le chapeau, ne se
+// réécrit pas sans lui ; les liens vers l'audit et les outils sur mesure ont son accord (7 décembre 2026). Chaque
+// bloc renvoie à une partie de l'essai :
 // - j'avais tort sur mon métier : Préambule, II (les ingénieurs qui délèguent leur code), IV et X (tâches plus
 //   simples que nous le pensions). Le chiffre METR de l'essai (II) est laissé de côté : sans lien dans l'essai.
 // - locataire ou propriétaire : XVI (modèles ouverts, auditables, réentraînables ; les biais d'un modèle chinois).
@@ -23,9 +24,9 @@ import { Tete, Bloc, Liens, Fin, lien } from './Offre.jsx';
 // Publiée : Gabriel, auteur, a relu les captures de la PR 14 et validé le 5 décembre 2026 (« Ok vasy merge »).
 export const page = {
   chemin: 'regard-gabriel/',
-  titre: "Ce que je pense de l'IA, par Gabriel Desbouis",
+  titre: "La vision d'Alcoria sur l'IA, par Gabriel Desbouis",
   fil: 'Vision',
-  description: "Gabriel Desbouis, cofondateur d'Alcoria, reprend quatre idées de son essai personnel sur ce que l'IA change pour nous.",
+  description: "Comment Alcoria voit l'IA, dans l'humanité et dans la société. Gabriel Desbouis, cofondateur, reprend quatre idées de son essai personnel.",
   brouillon: false,
   auteur: 'gabriel',
   essai: 'https://www.fellow.news/essai',
@@ -35,8 +36,8 @@ export function Page({ B, pages }) {
   return (
     <main id="top" className="audit-p">
       {/* no contact button up top: the reader has read nothing yet (copy-cutter and story-reviewer, 5 December 2026) */}
-      <Tete B={B} fil={page.fil} titre={<>Ce que je pense de&nbsp;l'IA</>} contact={false}
-        intro={<>Je suis Gabriel, cofondateur d'Alcoria. En 2026, j'ai écrit un essai personnel sur ce que l'IA change pour nous. Cette page en reprend quatre&nbsp;idées.</>}
+      <Tete B={B} fil={page.fil} titre={<>Notre vision de&nbsp;l'IA</>} contact={false}
+        intro={<>Cette page dit comment nous voyons l'IA, dans l'humanité et dans la société. Elle part d'un essai personnel de Gabriel, cofondateur d'Alcoria, dont Tom partage la vision. Gabriel en reprend ici quatre&nbsp;idées.</>}
         scene={{ nom: 'regard-gabriel', poster: 'regard-gabriel.webp' }} />
 
       {/* essai : préambule (« j'admets que j'ai eu tort »), II (les ingénieurs qui délèguent leur code, 2025),

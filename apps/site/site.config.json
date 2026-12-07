@@ -32,7 +32,7 @@
     {
       "nom": "Formation IA",
       "offre": "formation-intra",
-      "description": "Une journée par groupe de 8 personnes au plus, dans vos bureaux, sur l'outil choisi : Claude, ChatGPT, Mistral ou une IA installée dans l'entreprise. Chaque participant fabrique un skill pour une de ses tâches : c'est compris dans la formation.",
+      "description": "Une journée par groupe de 8 personnes au plus, dans vos bureaux de préférence, ou à distance pour tout le groupe, sur l'outil choisi : Claude, ChatGPT, Mistral ou une IA installée dans l'entreprise. Chaque participant fabrique un skill pour une de ses tâches : c'est compris dans la formation.",
       "prix": "à partir de 1 000 € HT la journée, pour un groupe de 8 personnes au plus, quel que soit le nombre de formateurs (prix d'exemple)",
       "prixMin": 1000
     },
@@ -46,14 +46,14 @@
     {
       "nom": "Agent au quotidien",
       "offre": "agent-quotidien",
-      "description": "Un agent d'IA qui fait certaines tâches dans les logiciels de l'entreprise, et qu'une personne de l'équipe valide. Un agent du marché, ou un agent construit sur mesure. Un agent demande de la maintenance, d'où un prix mensuel.",
-      "prix": "à partir de 400 € HT par mois (prix d'exemple)",
+      "description": "Un agent d'IA qui fait certaines tâches dans les logiciels de l'entreprise, et qu'une personne de l'équipe supervise ; certaines tâches peuvent tourner sans validation. Un agent du marché, ou un agent construit sur mesure. Un agent demande de la maintenance, d'où un prix mensuel. Il peut être hébergé dans l'entreprise, qui peut le maintenir elle-même si elle a des personnes techniques, formées par Alcoria ; sinon Alcoria se charge de l'hébergement, de la maintenance et de la gestion.",
+      "prix": "à partir de 400 € HT par mois pour l'hébergement et la maintenance ; la mise en place est chiffrée à part (prix d'exemple)",
       "prixMin": 400
     },
     {
       "nom": "Suivi",
       "offre": "suivi",
-      "description": "Le suivi des nouveautés de l'IA, avec une newsletter chaque mois. Quand une nouveauté compte pour l'entreprise, Alcoria propose de revenir former les équipes ou de mettre à jour les outils ; le dirigeant décide.",
+      "description": "Le suivi des nouveautés de l'IA : une newsletter chaque mois, et une présentation faite sur mesure pour l'entreprise. Elle liste les nouveautés, la façon de les appliquer dans l'entreprise, et ce qu'elle gagnerait à les appliquer ou à y former ses salariés. Alcoria propose, le dirigeant décide. Le suivi commence après un audit.",
       "prix": "à partir de 300 € HT par mois (prix d'exemple)",
       "prixMin": 300
     },
@@ -106,7 +106,7 @@
     },
     "agent-quotidien": {
       "nom": "Un agent au quotidien",
-      "prix": "à partir de 400 € HT par mois (prix d'exemple)",
+      "prix": "à partir de 400 € HT par mois pour l'hébergement et la maintenance ; la mise en place est chiffrée à part (prix d'exemple)",
       "montant": 400,
       "par": "mois",
       "des": true

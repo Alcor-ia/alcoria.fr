@@ -2,7 +2,7 @@ import { Button } from './ui/button.jsx';
 import { OFFRES, DEMOS, RUBRIQUES, versPage } from './offres.js';
 
 // "À lire": the hubs of content/ that are not paused ("enPause" in site.config.json), then the two demos.
-// "Vision": Gabriel's page, Alcoria's vision in his words, a tab of its own
+// "Vision": Alcoria's vision of AI, which starts from Gabriel's essay; a tab of its own
 const VISION = { nom: 'Vision', chemin: 'regard-gabriel/' };
 
 const Chevron = () => <svg className="nav-chevron" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>;

@@ -13,14 +13,17 @@ import { AGENTS } from './agents-connus.js';
 //   bon résultat ; le but est qu'il soit autonome avec le meilleur contexte possible (7 décembre 2026) ;
 // - un agent n'a que les accès dont sa tâche a besoin, anonymisés quand il doit travailler sur les vraies données
 //   sans les voir (7 décembre 2026) ;
-// - l'IA exécute, l'humain supervise, juge et porte la responsabilité ;
+// - l'IA exécute, l'humain supervise, juge et porte la responsabilité ; certaines tâches peuvent tourner sans
+//   validation humaine (7 décembre 2026) ;
 // - les agents du marché (agents-connus.js, avec leurs sources) et le sur-mesure, par exemple avec un Mistral
 //   hébergé chez le client, puis l'équipe est formée ;
-// - le prix : à partir de 400 € HT par mois ; un agent est plus libre qu'un outil sur mesure, des choses peuvent
-//   casser, il demande plus de maintenance (7 décembre 2026).
+// - le prix : à partir de 400 € HT par mois, pour l'hébergement et la maintenance ; la mise en place a un prix de
+//   départ, à part, que la grille ne chiffre pas ; un agent est plus libre qu'un outil sur mesure, des choses
+//   peuvent casser, il demande plus de maintenance (7 décembre 2026) ;
+// - l'agent peut être hébergé chez le client ; s'il a des personnes techniques, elles peuvent le maintenir et
+//   Alcoria les forme à cette maintenance ; sinon Alcoria fait l'hébergement, la maintenance et toute la gestion
+//   (7 décembre 2026).
 // Aucun agent n'a encore été installé chez un client : pas de délai, pas d'exemple détaillé par tâche.
-//
-// QUESTION: (Tom) certaines tâches peuvent-elles tourner sans validation humaine, ou la personne valide-t-elle tout ?
 export const page = {
   chemin: 'agent-ia/',
   titre: 'Agent IA au quotidien, branché sur vos logiciels',
@@ -34,7 +37,7 @@ export function Agent({ B, pages }) {
   return (
     <main id="top" className="audit-p">
       <Tete B={B} demande="agent" bouton="Demander un agent" fil="Un agent au quotidien" titre={<>Un agent au&nbsp;quotidien</>}
-        intro={<>Un agent d'IA fait certaines de vos tâches dans les logiciels que vous utilisez déjà. Une personne de votre équipe valide son&nbsp;travail.</>}
+        intro={<>Un agent d'IA fait certaines de vos tâches dans les logiciels que vous utilisez déjà. Une personne de votre équipe supervise son&nbsp;travail.</>}
         scene={{ nom: 'agent-logiciels', poster: 'agent-logiciels.webp' }} />
 
       <Bloc id="agent" nom="Un agent" titre={<>Ce qu'est un&nbsp;agent</>}>
@@ -81,12 +84,18 @@ export function Agent({ B, pages }) {
 
       <Bloc id="validation" nom="Votre validation" fond titre={<>Vous validez ce que l'agent&nbsp;prépare</>}>
         <p>Une personne de votre équipe vérifie son travail et en reste responsable. L'agent peut attendre son accord avant de répondre à un&nbsp;client.</p>
+        <p>Certaines tâches peuvent aussi tourner sans&nbsp;validation.</p>
+      </Bloc>
+
+      <Bloc id="maintenance" nom="La maintenance" titre={<>Qui héberge et maintient&nbsp;l'agent</>}>
+        <p>L'agent peut être hébergé chez vous. Si vous avez des personnes techniques, elles peuvent le maintenir. Nous les formons à cette&nbsp;maintenance.</p>
+        <p>Sinon, nous nous chargeons de l'hébergement, de la maintenance et de toute la&nbsp;gestion.</p>
       </Bloc>
 
       <Voisins B={B} pages={pages} vers={['audit/', 'outils-sur-mesure/', 'demo/outil/', 'formation-ia/', 'donnees-ia/']} />
 
       <Prix B={B} demande="agent" note={<>Un agent est plus libre qu'un outil sur mesure. Des choses peuvent casser, et il demande plus de maintenance. C'est ce qui explique un prix au&nbsp;mois.</>}
-        lignes={[["Un agent au quotidien", null, 'agent-quotidien']]} />
+        lignes={[["Un agent au quotidien", <>Ce prix couvre l'hébergement et la maintenance. Nous chiffrons la mise en place à&nbsp;part.</>, 'agent-quotidien']]} />
 
       <Suite href={lien(B, pages, 'suivi-ia/', 'suivi')}>Et chaque mois, nous vous disons ce qui&nbsp;change</Suite>
 

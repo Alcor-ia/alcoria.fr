@@ -180,7 +180,7 @@ export function Accueil({ B, contact, pages }) {
             </div>
             <ul className="outils-liste">
               <li><h3>Un éditeur de rapports</h3><p>Il prépare le rapport à partir de ce que vous avez relevé chez le client, puis le met en page. Votre salarié relit et&nbsp;signe.</p></li>
-              <li><h3>Un assistant sur vos documents</h3><p>Il peut vous rendre indépendant de Microsoft. Il tourne sur votre serveur ou chez un hébergeur&nbsp;européen.</p></li>
+              <li><h3>Un assistant sur vos documents</h3><p>Il peut vous rendre indépendant de <Marque B={B} nom="microsoft">Microsoft</Marque>. Il tourne sur votre serveur ou chez un hébergeur&nbsp;européen.</p></li>
               <li><h3>Des applications sur mesure</h3><p>Nous en fabriquons une ou plusieurs, que des agents relient aux logiciels que vous&nbsp;gardez.</p></li>
               <li><h3><a href={L('agent-ia/', 'outils')}>Un agent au quotidien</a></h3><p>Branché sur vos logiciels actuels, sans rien redévelopper, il répond au support, suit les commandes, relance les fournisseurs ou&nbsp;prospecte.</p></li>
             </ul>
@@ -198,9 +198,8 @@ export function Accueil({ B, contact, pages }) {
           </div>
           <ul className="outils-liste suivi-liste">
             <li><p>Une newsletter chaque mois sur ce qui sort en&nbsp;IA.</p></li>
-            <li><p>Un point fait pour votre entreprise&nbsp;: faut-il faire évoluer vos outils ou votre façon de&nbsp;travailler&nbsp;?</p></li>
-            <li><p>Les petits ajustements de vos outils sont compris dans le&nbsp;prix.</p></li>
-            <li><p>Pour un changement plus important, une nouvelle formation ou un outil à faire évoluer, nous vous faisons une&nbsp;proposition.</p></li>
+            <li><p>Une présentation faite pour votre entreprise, avec les nouveautés qui la concernent et ce qu'elle gagnerait à les&nbsp;appliquer.</p></li>
+            <li><p>Quand une nouveauté compte pour vous, nous proposons de revenir former vos équipes ou de mettre à jour vos outils. Vous&nbsp;décidez.</p></li>
           </ul>
         </div>
       </section>
@@ -246,7 +245,7 @@ export function Accueil({ B, contact, pages }) {
               <p>Il connaît le fonctionnement des modèles, les systèmes d'agents et leur déploiement. Il réfléchit aussi à ce que l'IA change pour l'avenir des&nbsp;entreprises.</p>
               {/* his essay (Gabriel, 5 December 2026); the /regard-gabriel/ page once published, the essay on Fellow until then */}
               <p>{pages?.['regard-gabriel/']
-                ? <a href={`${B}regard-gabriel/`}>Ce qu'il pense de l'IA</a>
+                ? <a href={`${B}regard-gabriel/`}>Notre vision de l'IA, écrite par Gabriel</a>
                 : <a href="https://www.fellow.news/essai" rel="noopener">Son essai sur l'IA <span aria-hidden="true">↗</span></a>}</p>
               <p><a href="https://www.linkedin.com/in/gabriel-desbouis/" rel="noopener">Gabriel sur LinkedIn <span aria-hidden="true">↗</span></a></p>
             </div>
@@ -257,12 +256,12 @@ export function Accueil({ B, contact, pages }) {
       <section className="prix" id="prix" data-sommaire="Les prix">
         <div className="wrap">
           <h2 className="h2">Les prix</h2>
-          <p className="prix-intro">Ce sont des prix d'exemple. Nous chiffrons le vôtre avec vous, selon votre taille et vos&nbsp;besoins.</p>
+          <p className="prix-intro">Ce sont des prix d'exemple, et des minimums. Nous chiffrons le vôtre avec vous, selon votre taille et vos&nbsp;besoins.</p>
           <ul className="tarifs">
-            <li><div><h3>L'audit</h3><p>Par exemple, deux jours chez vous, à deux, pour une entreprise d'une dizaine de personnes.</p><p className="tarif-lien"><a href={`${B}audit/`}>Ce que comprend l'audit <span aria-hidden="true">→</span></a></p></div><span className="montant">2&nbsp;400&nbsp;€</span></li>
-            <li><div><h3>La formation</h3><p>Une journée pour un groupe de huit personnes au&nbsp;plus.</p><p className="tarif-lien"><a href={L('formation-ia/', 'formation')}>Ce que comprend la formation <span aria-hidden="true">→</span></a></p></div><span className="montant">1&nbsp;000&nbsp;€<small>/jour</small></span></li>
-            <li><div><h3>La fabrication de vos outils</h3><p>Nous concevons et fabriquons vos outils, au temps&nbsp;passé.</p><p className="tarif-lien"><a href={L('outils-sur-mesure/', 'outils')}>Ce que nous fabriquons <span aria-hidden="true">→</span></a></p></div><span className="montant">800&nbsp;€<small>/jour</small></span></li>
-            <li><div><h3>Le suivi</h3><p>La newsletter, un point chaque mois sur vos outils et leurs petits&nbsp;ajustements.</p><p className="tarif-lien"><a href={L('suivi-ia/', 'suivi')}>Ce que comprend le suivi <span aria-hidden="true">→</span></a></p></div><span className="montant">300&nbsp;€<small>/mois</small></span></li>
+            <li><div><h3>L'audit</h3><p>Par exemple, deux jours chez vous, à deux, pour une entreprise d'une dizaine de personnes.</p><p className="tarif-lien"><a href={`${B}audit/`}>Ce que comprend l'audit <span aria-hidden="true">→</span></a></p></div><span className="montant"><small className="des">à partir de</small> 2&nbsp;400&nbsp;€</span></li>
+            <li><div><h3>La formation</h3><p>Une journée pour un groupe de huit personnes au&nbsp;plus.</p><p className="tarif-lien"><a href={L('formation-ia/', 'formation')}>Ce que comprend la formation <span aria-hidden="true">→</span></a></p></div><span className="montant"><small className="des">à partir de</small> 1&nbsp;000&nbsp;€<small>/jour</small></span></li>
+            <li><div><h3>La fabrication de vos outils</h3><p>Nous concevons et fabriquons vos outils, au temps passé. Le prix s'entend par jour et par personne qui&nbsp;développe.</p><p className="tarif-lien"><a href={L('outils-sur-mesure/', 'outils')}>Ce que nous fabriquons <span aria-hidden="true">→</span></a></p></div><span className="montant"><small className="des">à partir de</small> 800&nbsp;€<small>/jour</small></span></li>
+            <li><div><h3>Le suivi</h3><p>La newsletter sur les nouveautés de l'IA, et une présentation faite pour votre&nbsp;entreprise.</p><p className="tarif-lien"><a href={L('suivi-ia/', 'suivi')}>Ce que comprend le suivi <span aria-hidden="true">→</span></a></p></div><span className="montant"><small className="des">à partir de</small> 300&nbsp;€<small>/mois</small></span></li>
           </ul>
           <p className="tarifs-note">Prix hors&nbsp;taxes.</p>
           <p className="prix-devis"><Button asChild><a href="#contact">Demander un devis <span className="fl" aria-hidden="true">→</span></a></Button></p>
@@ -274,7 +273,7 @@ export function Accueil({ B, contact, pages }) {
         <div className="wrap">
           <h2 className="h2">Dites-nous ce qui vous prend du temps</h2>
           <div className="w-full" data-ile="contact" data-action={contact} />
-          <p className="relais">Nous vous répondons sous deux jours&nbsp;ouvrés.</p>
+          <p className="relais">Nous vous répondons sous 24&nbsp;heures.</p>
         </div>
       </section>
     </main>

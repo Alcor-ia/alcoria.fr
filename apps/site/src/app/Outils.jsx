@@ -109,10 +109,12 @@ export function Page({ B, pages }) {
       </Bloc>
 
       {/* applications in production (.claude/rules/copy.md, rule 6); built from each person's real work (Tom,
-          7 December 2026); the way of building is an untested intention (Base Alcoria, « Les outils sur mesure »):
-          no delay promised */}
+          7 December 2026); the way of building is an untested intention (Base Alcoria, « Les outils sur mesure »);
+          no delay is promised, the durations are Tom's (7 December 2026: one or two days up to several weeks or
+          months, usually a week) */}
       <Bloc id="construction" nom="La construction" titre={<>Comment nous construisons vos&nbsp;outils</>} fond>
         <p>Tom et Gabriel ont déjà construit et mis en service des applications d'IA. Nous partons de <a href={`${B}audit/`}>l'audit</a>, donc du travail réel de chacun, et fixons les objectifs avec vous. Ensuite, vous essayez l'outil pendant que nous le&nbsp;construisons.</p>
+        <p>Un outil se construit en un ou deux jours, ou en plusieurs semaines, voire plusieurs mois. En général, il faut une&nbsp;semaine.</p>
         <p>Après la livraison, nous formons ceux qui s'en servent. Ensuite, nous maintenons l'outil, par exemple l'éditeur de rapports décrit plus&nbsp;haut.</p>
       </Bloc>
 

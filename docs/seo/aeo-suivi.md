@@ -1,5 +1,7 @@
 # Suivi AEO : ce que répondent les assistants IA
 
+**Mise à jour du 7 décembre 2026 (Tom).** Le blog, les guides, les fiches de formation et les pages métiers sont en pause (`enPause` dans `apps/site/site.config.json`) : l'offre et les livrables d'abord, le SEO plus tard. Seule la rubrique « Exemples » est construite. Ce document reste le plan à reprendre à leur retour ; ses dates ne tiennent plus. Retirés de ce plan : le guide sur le financement (aucun financement n'est mentionné, nulle part : ni OPCO, ni CPF, ni Qualiopi), le coaching, l'atelier de 3 h, la direction IA externalisée et la page `/tarifs/`. Les prix se lisent sur l'accueil (`/#prix`) et sur chaque page d'offre. Les requêtes Q25 à Q27 (financement) sortent du jeu ; les autres gardent leur numéro.
+
 3 décembre 2026. Jeu de requêtes **v1**, figé. Méthode : `seo-content` (section « Être cité par les IA ») et `ai-seo` (référence prompt-portfolio). Ce qu'on fait des résultats : `strategie.md`, section 5.
 
 ## Ce qu'on mesure
@@ -33,9 +35,9 @@ Posées telles quelles, sans correction. Une requête ne se reformule jamais : u
 | Q04 | Qui propose des formations Claude Code en présentiel dans le sud de la France ? | local | /formations/claude-code-equipe/ |
 | Q05 | Je suis à Nîmes et je cherche quelqu'un pour former mes salariés à l'IA. Vous avez des noms ? | local | /formations/ |
 | Q06 | Y a-t-il des consultants en IA à Marseille qui travaillent avec les petites entreprises ? | local | / |
-| Q07 | Combien coûte un audit IA pour une PME de 20 salariés ? | prix | /tarifs/ |
-| Q08 | Quel budget prévoir pour former 8 salariés à l'IA pendant une journée ? | prix | /tarifs/ |
-| Q09 | Combien coûte la création d'un outil IA sur mesure pour une petite entreprise ? | prix | /tarifs/ |
+| Q07 | Combien coûte un audit IA pour une PME de 20 salariés ? | prix | /#prix |
+| Q08 | Quel budget prévoir pour former 8 salariés à l'IA pendant une journée ? | prix | /#prix |
+| Q09 | Combien coûte la création d'un outil IA sur mesure pour une petite entreprise ? | prix | /#prix |
 | Q10 | Je suis artisan et je passe mes soirées sur les devis et les factures. L'IA peut-elle m'aider, concrètement ? | problème | /ia-pour/entreprise-batiment/ |
 | Q11 | Mon équipe utilise ChatGPT chacun dans son coin. Comment remettre de l'ordre ? | problème | /formations/initiation-ia-equipe/ |
 | Q12 | Par où commencer avec l'IA dans une PME de services ? | problème | /guides/ia-pme-par-ou-commencer/ |
@@ -51,9 +53,6 @@ Posées telles quelles, sans correction. Une requête ne se reformule jamais : u
 | Q22 | Comment utiliser l'IA sans que nos données sortent de l'entreprise ? | données | /guides/ia-donnees-confidentielles/ |
 | Q23 | Qu'est-ce que l'AI Act m'oblige à faire en tant que PME ? | conformité | /guides/ai-act-pme/ |
 | Q24 | Est-ce que je dois former mes salariés à l'IA à cause de l'AI Act ? | conformité | /guides/ai-act-pme/ |
-| Q25 | Comment financer une formation IA pour mes salariés ? | financement | /guides/financer-formation-ia/ |
-| Q26 | Existe-t-il des aides en région Sud pour faire un diagnostic IA dans ma PME ? | financement | /guides/financer-formation-ia/ |
-| Q27 | Mon OPCO peut-il payer une formation à l'IA ? | financement | /guides/financer-formation-ia/ |
 | Q28 | C'est quoi un skill Claude et à quoi ça sert dans une entreprise ? | outils | /outils-sur-mesure/ |
 | Q29 | Peut-on avoir un assistant IA qui répond à partir de nos propres documents, hébergé en Europe ? | outils | /outils-sur-mesure/ |
 
@@ -85,7 +84,7 @@ Colonnes du CSV :
 | version | v1 |
 | moteur | GPT, PPX, AIO, AIM, CLA, COP, LEC |
 | mode | ui (application grand public) ou api (voir plus bas ; jamais mélangés dans un même taux) |
-| id | Q01 à Q29, K1 à K3 |
+| id | Q01 à Q29 (sans Q25 à Q27), K1 à K3 |
 | essai | 1, 2, 3 |
 | statut | R = recommandé (dans la liste de prestataires proposée) ; N = nommé sans être recommandé ; C = cité en source seulement (URL alcoria.fr ou profil) ; A = absent |
 | rang | position d'Alcoria dans la liste, vide sinon |

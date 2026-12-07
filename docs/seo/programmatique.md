@@ -1,5 +1,7 @@
 # SEO programmatique
 
+**Mise à jour du 7 décembre 2026 (Tom).** Le blog, les guides, les fiches de formation et les pages métiers sont en pause (`enPause` dans `apps/site/site.config.json`) : l'offre et les livrables d'abord, le SEO plus tard. Seule la rubrique « Exemples » est construite. Ce document reste le plan à reprendre à leur retour ; ses dates ne tiennent plus. Retirés de ce plan : le guide sur le financement (aucun financement n'est mentionné, nulle part : ni OPCO, ni CPF, ni Qualiopi), le coaching, l'atelier de 3 h, la direction IA externalisée et la page `/tarifs/`. Les prix se lisent sur l'accueil (`/#prix`) et sur chaque page d'offre.
+
 3 décembre 2026. Formats de base et adresses : `.claude/rules/contenu.md` (fait foi, vérifié par `apps/site/tools/contenu.test.js`). Ce document ajoute les champs, les règles de qualité, le maillage et les listes de départ. Recette d'écriture : skill `pages-metiers`.
 
 ## Gabarits retenus
@@ -82,7 +84,7 @@ brouillon: true
 2. `## Ce que l'IA peut reprendre chez un [métier]` : le build rend le tableau des `taches` ; le corps ajoute un paragraphe par tâche principale, avec un document réel du métier.
 3. `## Ce qui ne doit pas sortir de [l'agence / du chantier / du cabinet]` : développe `donnees_sensibles` et `cadre`.
 4. `## Ce qu'elle fait mal` : au moins deux limites propres au métier.
-5. `## Par où commencer` : renvoi vers l'atelier, la formation liée, l'audit.
+5. `## Par où commencer` : renvoi vers la formation liée et l'audit.
 6. `## Questions fréquentes` : les `questions`, chacune avec une réponse de 1 à 3 phrases.
 
 Le bloc d'appel à l'action, le fil d'Ariane, les liens vers les voisins et les mentions de prix viennent du gabarit React, pas du corps.
@@ -164,28 +166,25 @@ brouillon: true
 ### Règles de qualité
 - Une formation existe parce qu'elle est dans l'offre réelle. Pas de page pour un outil qu'Alcoria ne forme pas (ChatGPT ou Copilot en formation dédiée : non, tant que l'offre ne les cite pas ; ils peuvent figurer dans `outils` d'une formation par usage).
 - Au moins 3 objectifs observables ; un exercice sur les documents du client ; groupe de 8 personnes au plus (règle de Tom ; la grille de Gabriel indique 12 pour l'intra, écart à trancher par Gabriel).
-- Aucune mention de financement OPCO ni de Qualiopi (test bloquant) tant qu'Alcoria n'est pas certifiée.
+- Aucune mention de financement, nulle part : ni OPCO, ni CPF, ni Qualiopi (test bloquant).
 - Pas de déclinaison par ville ni par taille d'entreprise.
 - Le nom d'un outil change souvent : le vérifier le jour de l'écriture et à chaque `maj`.
 
 ### Maillage
-`/formations/` liste tout, groupé par niveau. Chaque formation renvoie à `/tarifs/`, à l'atelier découverte, aux métiers qui la citent (calculé), et à un article qui la prolonge.
+`/formations/` liste tout, groupé par niveau. Chaque formation renvoie à `/formation-ia/#prix`, aux métiers qui la citent (calculé), et à un article qui la prolonge.
 
-### Liste de départ (11)
+### Liste de départ (8)
 
 | slug | État | Requête principale |
 |---|---|---|
-| atelier-decouverte-ia | écrit | atelier ia entreprise |
 | initiation-ia-equipe | écrit | formation ia salariés |
 | claude-pour-equipe | écrit | formation claude entreprise (+ skills) |
 | vibe-mistral-entreprise | écrit | formation le chat mistral / formation mistral vibe (vérifier le nom actuel du produit et l'ancien nom à garder dans le texte) |
 | ia-redaction-rapports | écrit | formation ia rédaction rapports |
 | ia-devis-factures-mails | écrit | formation ia devis factures artisans |
 | claude-code-equipe | à créer | formation claude code entreprise |
-| coaching-ia-dirigeant | à créer | formation ia dirigeant tpe (offre coaching individuel de la grille) |
 | skills-equipe | à décider | créer des skills d'entreprise. Risque de cannibalisation avec `claude-pour-equipe` : ne la créer que si le programme diffère vraiment |
 | ia-reunions-comptes-rendus | à décider | comptes rendus de réunion et de chantier, si l'offre le prévoit |
-| ia-donnees-confidentielles-equipe | à décider | demi-journée sur ce qui peut sortir, si l'offre le prévoit |
 
 ---
 
@@ -200,7 +199,7 @@ description: "…"
 pour: "…"                  # qui s'en sert
 famille: dossier           # manuel | dossier | tous
 outil: skill               # skill | assistant | agent | …
-offre: …                  # identifiant de la ligne de la grille (ex. « Pilote : 1 skill »), tel que défini dans site.config.json
+offre: …                  # identifiant de la ligne de la grille (ex. `formation-intra`), tel que défini dans site.config.json
 brouillon: true
 ---
 ```
