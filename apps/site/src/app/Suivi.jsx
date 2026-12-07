@@ -36,7 +36,7 @@ export const page = {
 export function Page({ B, pages }) {
   return (
     <main id="top" className="audit-p">
-      <Tete B={B} bouton="Demander un suivi" fil={page.fil} titre={<>Le suivi de l'IA et de vos outils, chaque&nbsp;mois</>}
+      <Tete B={B} demande="suivi" bouton="Demander un suivi" fil={page.fil} titre={<>Le suivi de l'IA et de vos outils, chaque&nbsp;mois</>}
         intro={<>Chaque mois, nous vous disons ce qui a changé dans l'IA et ce que ça change dans votre&nbsp;entreprise.</>}
         scene={{ nom: 'offre-suivi', poster: 'offre-suivi.webp' }} />
 
@@ -92,13 +92,13 @@ export function Page({ B, pages }) {
 
       <Voisins B={B} pages={pages} vers={['audit/', 'agent-ia/', 'outils-sur-mesure/', 'formation-ia/']} />
 
-      <Prix B={B} lignes={[
+      <Prix B={B} demande="suivi" lignes={[
         ['Le suivi', <>La newsletter, un point chaque mois sur vos outils et leurs petits&nbsp;ajustements.</>, 'suivi'],
       ]} />
 
-      <Suite href={lien(B, pages, 'donnees-ia/', 'donnees')}>Vous savez ce qui peut sortir de chez&nbsp;vous</Suite>
+      <Suite href={lien(B, pages, 'donnees-ia/', 'donnees')}>Nous décidons avec vous où vont vos&nbsp;données</Suite>
 
-      <Fin B={B} bouton="Demander un suivi" titre={<>Vous souhaitez un suivi de vos outils&nbsp;?</>} />
+      <Fin B={B} demande="suivi" bouton="Demander un suivi" titre={<>Vous souhaitez un suivi de vos outils&nbsp;?</>} />
     </main>
   );
 }
