@@ -51,6 +51,7 @@ cadre:
 ne_pas_faire: "Arrêter un traitement fiscal à la place du collaborateur, envoyer une réponse non relue à un client, ou recevoir des bulletins de paie dans un compte gratuit."
 voisins: [conseiller-gestion-patrimoine, cabinet-conseil]
 formation: initiation-ia-equipe
+offres: [agent-ia, outils-sur-mesure]
 articles: []
 sources:
   - titre: "L'Essentiel de l'Éco, experts-comptables : l'IA avance plus vite que les cabinets (baromètre Groupe SVP)"
@@ -101,7 +102,15 @@ L'outil ignore aussi que tel dirigeant préfère le téléphone, ou que tel autr
 
 ## Par où commencer
 
-Commencez par les relances de pièces, le texte le plus répétitif du cabinet. Gabriel cite la comptabilité parmi les métiers qu'il connaît. Sa méthode part de la journée de chaque collaborateur, racontée par lui. Il dit les mails reçus, les pièces attendues et le temps de chaque tâche. Le document remis classe ces tâches, en tête celles qui se confient facilement et pèsent le plus. Il dit aussi quelles données peuvent quitter le cabinet. Le déroulé est sur [ce que nous regardons chez vous](/#audit). La page [Vos données et l'IA](/donnees-ia/) dit ce qui peut partir vers une IA en ligne, et ce qui reste chez vous. Pendant la [formation d'initiation pour toute l'équipe](/formations/initiation-ia-equipe/), chacun choisit une tâche, une relance par exemple. Nous l'aidons à aller au bout.
+Commencez par les relances de pièces, le texte le plus répétitif du cabinet.
+
+L'audit s'ouvre par un rendez-vous avec vous, sur votre vision de l'IA au cabinet et sur la nôtre. Nous l'illustrons avec vos propres tâches, les relances de pièces ou la note de synthèse annuelle.
+
+Nous venons ensuite à deux au cabinet. Chaque collaborateur nous raconte sa journée : les mails reçus, les pièces attendues, le temps de chaque tâche. Le document que nous vous remettons classe ces tâches, en tête celles qui se confient facilement. La page [Comment se passe l'audit](/audit/) en dit plus.
+
+Après l'audit, nous construisons avec vous. Pendant la [formation d'initiation pour toute l'équipe](/formations/initiation-ia-equipe/), chacun choisit une tâche, une relance par exemple, et fabrique son skill. Les relances peuvent aussi revenir à [un agent](/agent-ia/) branché sur votre logiciel, que le collaborateur valide avant l'envoi. Nous savons brancher l'IA sur vos logiciels, ou les remplacer par des [outils à vous](/outils-sur-mesure/).
+
+Le secret professionnel fixe ce qui reste au cabinet. Nous classons vos documents avec vous, comme l'explique la page [Vos données et l'IA](/donnees-ia/).
 
 ## Questions fréquentes
 
@@ -112,4 +121,4 @@ Pas dans son compte personnel. Le cabinet choisit un outil sous contrat, sans r�
 Elle prépare un brouillon depuis vos notes et les textes. Le collaborateur vérifie et signe chaque réponse, comme aujourd'hui.
 
 ### Que répondre au client qui demande quoi faire avec l'IA ?
-Montrez-lui ce que le cabinet fait déjà, vos relances de pièces par exemple. S'il veut aller plus loin chez lui, la page [ce que nous regardons chez vous](/#audit) décrit la démarche.
+Montrez-lui ce que le cabinet fait déjà, vos relances de pièces par exemple. S'il veut aller plus loin chez lui, la page [Comment se passe l'audit](/audit/) décrit la démarche.

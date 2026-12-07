@@ -28,7 +28,7 @@ taches:
     outil: assistant
   - tache: "Écrire le compte rendu de chantier et la liste des réserves"
     ia: "Un compte rendu au format de l'entreprise depuis les notes et les photos, avec la liste des réserves à lever"
-    reste: "Ce qui est constaté, et ce qu'on signe au procès-verbal de réception"
+    reste: "Ce qui est constaté, et ce que vous signez au procès-verbal de réception"
     donnees: internes
     outil: skill
   - tache: "Préparer le mémoire technique d'un appel d'offres"
@@ -55,6 +55,7 @@ cadre:
 ne_pas_faire: "L'IA ne fixe pas un prix, ne calcule pas une quantité qu'on ne lui a pas donnée et n'envoie aucun devis ni aucune relance sans relecture."
 voisins: [plombier-chauffagiste, electricien, menuisier, maitre-oeuvre]
 formation: ia-devis-factures-mails
+offres: [agent-ia, outils-sur-mesure]
 articles: []
 sources:
   - titre: "CAPEB, baromètre Artisanté 2025 : santé et conditions de travail des artisans du BTP"
@@ -88,7 +89,7 @@ Dans une entreprise du bâtiment, l'IA peut écrire le premier jet de la paperas
 
 ## Ce que l'IA peut reprendre chez une entreprise du bâtiment
 
-Elle reprend les écrits du bureau, du devis au compte rendu de chantier. Le soir, il reste les devis. La CAPEB a interrogé des artisans du BTP et du paysage pour son [baromètre Artisanté du 26 mai 2026](https://www.capeb.fr/actualites/barometre-artisante-2025-la-capeb-alerte). Parmi eux, 77 % disent que le travail empiète sur leur vie privée. Et 48 % travaillent régulièrement le week-end, l'administratif figurant parmi les causes de stress citées.
+Elle reprend les écrits du bureau, du devis au compte rendu de chantier. Le soir, il reste les devis. La CAPEB a interrogé des artisans du BTP et du paysage pour son [baromètre Artisanté 2025, publié le 26 mai 2026](https://www.capeb.fr/actualites/barometre-artisante-2025-la-capeb-alerte). Parmi eux, 77 % disent que le travail empiète sur leur vie privée. Et 48 % travaillent régulièrement le week-end, l'administratif figurant parmi les causes de stress citées.
 
 En sortant de chez le client, vous dictez vos relevés. Par exemple : « cuisine, dépose carrelage sol, quatorze mètres carrés, ragréage, pose grès fourni ». L'outil en tire les lignes du devis avec vos ouvrages et vos prix. Les mentions de l'arrêté du 24 janvier 2017, rappelées sur [service-public.fr](https://entreprendre.service-public.gouv.fr/vosdroits/F31144?profil=societe), vont dans le modèle une fois pour toutes.
 
@@ -110,7 +111,13 @@ Elle ne voit pas le chantier. Si la note oublie l'échafaudage côté rue, le de
 
 ## Par où commencer
 
-Commencez par le document qui vous prend le plus de soirées, souvent le devis. Avec la méthode de Gabriel, le conducteur de travaux et la personne du bureau racontent leur journée. Chacun dit ce qu'il reçoit, ce qu'il produit, et le temps estimé de chaque tâche. Le devis du soir ou la situation de fin de mois ressortent alors avec leur vrai poids. Nous fabriquons ensuite l'outil, et vous l'essayez sur la note de visite d'un vrai chantier. La [formation devis, factures et relances](/formations/ia-devis-factures-mails/) apprend à l'équipe à s'en servir. Le prix est affiché sur [nos tarifs](/#prix), et la démarche sur [la page d'accueil](/#audit).
+Commencez par le document qui vous prend le plus de soirées, souvent le devis.
+
+Nous commençons par un rendez-vous avec vous, sur votre vision de l'IA dans l'entreprise et sur la nôtre. Nous venons ensuite à deux dans vos locaux. Le conducteur de travaux et la personne du bureau nous racontent leur journée. Chacun dit ce qu'il reçoit, ce qu'il produit, et le temps de chaque tâche. La page [Comment se passe l'audit](/audit/) donne le détail, avec son prix d'exemple.
+
+Après l'audit, nous construisons avec vous, et vous essayez l'outil sur la note de visite d'un vrai chantier. Pendant la [formation devis, factures et relances](/formations/ia-devis-factures-mails/), chacun fabrique le skill de ses devis. Pour les relances d'impayés, [un agent](/agent-ia/) lit les échéances dans votre logiciel et vous soumet chaque message. Nous branchons l'IA sur vos logiciels, ou les remplaçons par des [outils à vous](/outils-sur-mesure/).
+
+Pour les adresses de vos clients et vos prix, voyez la page [Vos données et l'IA](/donnees-ia/). Voyez aussi les pages [plombier chauffagiste](/ia-pour/plombier-chauffagiste/) et [électricien](/ia-pour/electricien/).
 
 ## Questions fréquentes
 
@@ -118,7 +125,7 @@ Commencez par le document qui vous prend le plus de soirées, souvent le devis. 
 Elle prépare le texte et les lignes depuis votre note. Les quantités, les prix et la signature restent à vous.
 
 ### Ça remplace mon logiciel de devis et de facturation ?
-Non. Le logiciel garde la numérotation, la TVA et l'envoi. L'IA lui prépare le contenu, par import quand il le permet.
+Pas forcément. Nous pouvons brancher l'IA sur votre logiciel, ou le remplacer par un outil fait pour vous. Si vous le gardez, il conserve la numérotation, la TVA et l'envoi. L'IA lui prépare le contenu.
 
 ### Peut-on mettre l'adresse d'un client dans ChatGPT ?
 Retirez d'abord le nom et l'adresse de la note, ou passez par un service sous contrat professionnel.

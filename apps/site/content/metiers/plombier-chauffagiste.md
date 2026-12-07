@@ -13,7 +13,7 @@ taches:
     outil: skill
   - tache: "Relancer les contrats d'entretien avant l'hiver"
     ia: "La liste des entretiens à prévoir, un message de rappel par client et une proposition de tournée par secteur"
-    reste: "Le calage des rendez-vous et les clients qu'on rappelle soi-même"
+    reste: "Le calage des rendez-vous et les clients que vous rappelez vous-même"
     donnees: internes
     outil: agent
   - tache: "Trier les demandes de dépannage"
@@ -28,7 +28,7 @@ taches:
     outil: skill
   - tache: "Préparer le devis de remplacement de chaudière ou de pompe à chaleur"
     ia: "Un devis rédigé en deux options, avec un mot clair au client sur ce qui change pour lui"
-    reste: "Le dimensionnement, le choix du matériel et ce qu'on dit des aides"
+    reste: "Le dimensionnement, le choix du matériel et ce que vous dites des aides"
     donnees: internes
     outil: skill
 documents:
@@ -48,6 +48,7 @@ cadre:
 ne_pas_faire: "L'IA ne pose pas de diagnostic à partir d'une photo, ne remplit pas une mesure de combustion qu'on ne lui a pas donnée et ne promet pas de montant d'aide à un client."
 voisins: [electricien, entreprise-batiment, climatisation-frigoriste]
 formation: ia-devis-factures-mails
+offres: [agent-ia, outils-sur-mesure]
 articles: []
 sources:
   - titre: "Service-public.fr, Entretien annuel de la chaudière : quelles règles ?"
@@ -86,17 +87,23 @@ Pour un remplacement de chaudière, il rédige le devis en deux options, d'aprè
 
 ## Ce qui ne doit pas sortir de l'entreprise
 
-Votre fichier d'entretiens contient l'adresse, le matériel installé, parfois le code d'accès ou la période où la maison est vide. Il ne se colle pas dans un ChatGPT gratuit, qui peut conserver ce qu'on y tape. Il passe par un outil payant sous contrat, ou installé sur votre poste.
+Votre fichier d'entretiens contient l'adresse, le matériel installé, parfois le code d'accès ou la période où la maison est vide. Il ne se colle pas dans un ChatGPT gratuit, qui peut conserver ce que vous y tapez. Il passe par un outil payant sous contrat, ou installé sur votre poste.
 
 Le devis de dépannage suit l'arrêté du 24 janvier 2017, rappelé sur [service-public.fr](https://entreprendre.service-public.gouv.fr/vosdroits/F31144?profil=societe). Mettez les mentions obligatoires dans votre modèle plutôt que de compter sur l'IA pour s'en souvenir.
 
 ## Ce qu'elle fait mal
 
-Elle ne sent pas l'odeur de gaz et n'entend pas le brûleur qui claque. Sur une photo, elle peut confondre condensation et raccord fendu. Les aides du mois lui échappent, et un montant faux dans un devis vous engage. Si on lui donne l'attestation de l'an dernier, l'outil peut en recopier une mesure. Les valeurs se tapent le jour même.
+Elle ne sent pas l'odeur de gaz et n'entend pas le brûleur qui claque. Sur une photo, elle peut confondre condensation et raccord fendu. Les aides du mois lui échappent, et un montant faux dans un devis vous engage. Si vous lui donnez l'attestation de l'an dernier, l'outil peut en recopier une mesure. Les valeurs se tapent le jour même.
 
 ## Par où commencer
 
-Commencez par les attestations : elles tombent toutes à l'automne et se ressemblent d'une chaudière à l'autre. Pour Gabriel, une tâche plus rapide mais plus pénible pour le technicien est une mauvaise solution. Après l'essai, nous lui demandons donc le temps passé sur une attestation, et aussi ce qu'il en pense. Le document remis dit où votre fichier d'entretiens peut aller, et où il reste. La page [Vos données et l'IA](/donnees-ia/) dit ce qui peut partir vers une IA en ligne, et ce qui reste chez vous. La [formation devis, factures et relances](/formations/ia-devis-factures-mails/) se fait sur vos propres attestations et devis. Pour les tableaux et les attestations de conformité, voyez la page [électricien](/ia-pour/electricien/). La démarche est décrite sur [la page d'accueil](/#audit).
+Commencez par les attestations : elles tombent toutes à l'automne et se ressemblent d'une chaudière à l'autre.
+
+Au premier rendez-vous, vous nous dites ce que vous pensez de l'IA. Nous vous expliquons comment travaille une entreprise où des agents d'IA préparent la paperasse. Puis nous venons à deux, et passons du temps avec vos techniciens et le bureau. Nous ne leur imposons rien au nom du rendement. Pour nous, une tâche plus rapide mais plus pénible pour le technicien est une mauvaise solution. Le détail est sur la page [Comment se passe l'audit](/audit/).
+
+Après l'audit, nous construisons avec vous. Après l'essai, nous redemandons au technicien le temps passé sur une attestation, et ce qu'il en pense. La [formation devis, factures et relances](/formations/ia-devis-factures-mails/) se fait sur vos propres attestations et devis. Les rappels de contrats avant l'hiver conviennent à [un agent](/agent-ia/), qui lit votre fichier et vous soumet chaque message. Nous branchons l'IA sur vos logiciels, ou les remplaçons par des [outils à vous](/outils-sur-mesure/).
+
+Votre fichier d'entretiens dit où vivent vos clients. Nous décidons avec vous [où il peut aller, et où il reste](/donnees-ia/). Pour les tableaux et les attestations de conformité, voyez la page [électricien](/ia-pour/electricien/).
 
 ## Questions fréquentes
 

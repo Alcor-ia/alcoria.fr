@@ -12,15 +12,15 @@ const NOMS = {
 };
 const RE = new RegExp(`(?<![\\p{L}\\p{N}])(${Object.keys(NOMS).join('|')})(?![\\p{L}\\p{N}])`, 'gu');
 
-/** the same in the HTML of a Markdown content: in paragraphs and list items only (not in titles, links, code or
-    tables), each logo once per paragraph */
+/** the same in the HTML of a Markdown content: in paragraphs, list items and the questions of the FAQ (h3), not in
+    other titles, links, code or tables; each logo once per paragraph */
 export function marquesHtml(html, B) {
   let vus = new Set(), dedans = 0, hors = 0;
   return html.split(/(<[^>]+>)/).map(m => {
     if (m.startsWith('<')) {
       const [, fin, tag] = m.match(/^<(\/?)([a-z0-9]+)/i) || [];
-      if (tag === 'p' || tag === 'li') { dedans += fin ? -1 : 1; if (!fin) vus = new Set(); }
-      if (/^(a|code|pre|h[1-6]|table|button|summary)$/.test(tag || '')) hors += fin ? -1 : 1;
+      if (tag === 'p' || tag === 'li' || tag === 'h3') { dedans += fin ? -1 : 1; if (!fin) vus = new Set(); }
+      if (/^(a|code|pre|h[12456]|table|button|summary)$/.test(tag || '')) hors += fin ? -1 : 1;
       return m;
     }
     if (dedans < 1 || hors > 0) return m;

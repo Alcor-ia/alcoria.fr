@@ -13,7 +13,7 @@ taches:
     outil: skill
   - tache: "Synthétiser une série d'entretiens de diagnostic"
     ia: "Une grille par thème, avec pour chaque constat les entretiens qui le portent"
-    reste: "L'interprétation, et ce qu'on choisit de dire au commanditaire"
+    reste: "L'interprétation, et ce que vous choisissez de dire au commanditaire"
     donnees: sensibles
     outil: skill
   - tache: "Mettre au propre les comptes rendus de comité de pilotage"
@@ -48,6 +48,7 @@ cadre:
 ne_pas_faire: "Écrire les recommandations à la place du consultant, réutiliser chez un client ce qui vient d'un autre, ou attribuer une citation d'entretien à une personne identifiable."
 voisins: [cabinet-recrutement, organisme-formation, cabinet-comptable]
 formation: claude-pour-equipe
+offres: [outils-sur-mesure, demo/outil, demo/audit]
 exemple: synthese-comptes-rendus-reunion
 articles: []
 sources:
@@ -82,7 +83,7 @@ Elle reprend les écrits qui encadrent une mission, avant et après les entretie
 
 Après une vague d'entretiens, l'IA classe les constats par thème et note quels entretiens les portent. Vous voyez vite qu'un sujet revient dans douze entretiens sur vingt, ou qu'un seul service le soulève.
 
-Pour le rapport de diagnostic, le junior écrit et l'associé réécrit. Un skill, c'est-à-dire un fichier de consignes que l'IA suit, peut porter le plan et le ton du cabinet. Le premier jet du junior se rapproche alors de ce que l'associé attend. Les comptes rendus de comité sortent le jour même, avec les décisions et leurs porteurs.
+Pour le rapport de diagnostic, le junior écrit et l'associé réécrit. Un skill décrit votre façon de faire une tâche, pour que l'IA la refasse comme vous. Il peut porter le plan et le ton du cabinet. Le premier jet du junior se rapproche alors de ce que l'associé attend. Les comptes rendus de comité sortent le jour même, avec les décisions et leurs porteurs.
 
 ## Ce qui ne doit pas sortir du cabinet
 
@@ -100,7 +101,15 @@ Sans vos propositions comme modèle, l'outil écrit celle que vos concurrents re
 
 ## Par où commencer
 
-Choisissez le document que l'associé réécrit le plus souvent, la proposition ou le rapport de diagnostic. Gabriel fixe d'abord avec vous ce que l'outil doit améliorer, par exemple le nombre de réécritures d'une proposition. L'outil se construit ensuite avec l'associé, qui donne de son temps pour dire ce qu'il attend. Après l'essai, Gabriel redemande le temps que prend la même proposition, et si l'équipe le vit mieux. Un accord de confidentialité est signé dès le départ, ce qui compte quand les entretiens citent des noms. Dans la [formation Claude pour l'équipe](/formations/claude-pour-equipe/), chacun écrit le skill de ses propres tâches. L'[exemple pour les comptes rendus de réunion](/exemples/synthese-comptes-rendus-reunion/) montre un premier outil simple. La démarche est décrite dans [l'audit](/#audit).
+Choisissez le document que l'associé réécrit le plus souvent, la proposition ou le rapport de diagnostic.
+
+Nous commençons par un rendez-vous avec vous, sur ce que vous attendez de l'IA. Nous vous disons aussi comment nous la voyons dans un cabinet. Puis nous passons du temps au cabinet, à deux, avec les consultants. L'[exemple de document d'audit](/demo/audit/) montre ce que nous remettons ensuite, pour un cabinet de conseil inventé. La page [Comment se passe l'audit](/audit/) décrit chaque étape.
+
+Après l'audit, nous décidons avec vous de ce que le travail doit améliorer, et de ce que nous mesurerons. L'associé donne de son temps pour dire ce qu'il attend. Plus tard, nous redemandons à l'équipe le temps passé sur une proposition. Nous lui demandons aussi si elle préfère la nouvelle façon de faire.
+
+Le plan et le ton d'un rapport tiennent dans un skill. Dans la [formation Claude pour l'équipe](/formations/claude-pour-equipe/), chacun fabrique le sien. L'[exemple de skill pour les comptes rendus de réunion](/exemples/synthese-comptes-rendus-reunion/) en montre un. Pour les propositions et les livrables, nous fabriquons un [outil sur mesure](/outils-sur-mesure/). C'est un logiciel avec un écran simple, où des agents font l'essentiel du travail. [La démo d'un éditeur de rapports](/demo/outil/) se passe dans un cabinet de conseil inventé.
+
+Nous signons un accord de confidentialité dès le départ, ce qui compte quand les entretiens citent des noms. La page [Vos données et l'IA](/donnees-ia/) explique ce qui peut partir, anonymisé ou non, et ce qui ne sort jamais.
 
 ## Questions fréquentes
 
