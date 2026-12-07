@@ -11,7 +11,7 @@ import { OUTILS, VERSION, MCP_VERSIONS, INSTRUCTIONS, texteOffre } from '../../s
 // "When to use Alcoria": one line per service, then its price (llms.txt and the skill)
 const QUAND = {
   "Audit d'entreprise": "veut savoir où l'IA a sa place chez elle, et dans quel ordre s'y mettre : l'audit, un premier rendez-vous avec le dirigeant, deux jours dans ses locaux avec ses équipes, puis un document",
-  'Formation IA': "veut former son équipe à l'IA, de la découverte à la pratique sur Claude, Claude Code ou Vibe, l'assistant de Mistral ; chaque participant y fabrique un skill pour une de ses tâches, compris dans la formation",
+  'Formation IA': "veut former son équipe à l'IA, de la découverte à la pratique sur l'outil choisi (Claude, ChatGPT, Mistral ou une IA installée chez elle) ; chaque participant y fabrique un skill pour une de ses tâches, compris dans la formation",
   'Outils sur mesure': "veut un logiciel fait pour elle, où des agents d'IA font l'essentiel du travail, branché sur ses autres logiciels ou à leur place, jusqu'à la refonte d'un CRM ou d'un ERP",
   'Agent au quotidien': "veut confier des tâches à un agent d'IA dans ses logiciels (support, commandes, fournisseurs, prospection), du marché ou sur mesure",
   Suivi: "veut suivre chaque mois les nouveautés de l'IA et ce qu'elles changent aux outils mis en place",
@@ -128,7 +128,7 @@ export function aiCatalog(cfg) {
     host: { displayName: cfg.nom, identifier: cfg.url, url: `${cfg.url}/`, description: cfg.resume },
     entries: [
       { identifier: urn('mcp', 'alcoria'), displayName: `${cfg.nom} (serveur MCP)`, type: 'application/mcp-server-card+json', url: `${cfg.url}/.well-known/mcp/server-card.json`, description: INSTRUCTIONS,
-        representativeQueries: ['conseil en intelligence artificielle près d\'Avignon', 'formation IA pour une PME dans le Vaucluse', "prix d'un audit IA pour une entreprise", 'outil sur mesure avec des agents IA pour une PME', 'écrire à Alcoria pour un projet IA'] },
+        representativeQueries: ['conseil en intelligence artificielle près d\'Avignon', 'formation IA pour une PME dans le Vaucluse', "prix d'un audit IA pour une entreprise", 'outil sur mesure ou agent IA pour une PME', 'quelles données peut-on envoyer à une IA en ligne'] },
       { identifier: urn('skills', 'alcoria'), displayName: `${cfg.nom} (skill)`, type: 'application/agent-skills+json', url: `${cfg.url}/.well-known/agent-skills/index.json`, description: 'Le skill qui présente Alcoria et explique comment lui écrire.',
         representativeQueries: ["qu'est-ce que fait Alcoria", 'quelles formations IA propose Alcoria', 'comment contacter Alcoria'] },
       { identifier: urn('api', 'contact'), displayName: `${cfg.nom} (API de contact)`, type: 'application/vnd.oai.openapi+json', url: `${cfg.url}/api/openapi.json`, description: "Envoyer un message à l'équipe d'Alcoria.",

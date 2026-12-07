@@ -48,4 +48,4 @@ export async function traiterContact(req, { envoyer, depasse }) {
 }
 
 // the page shown after sending without JavaScript
-const page = texte => `<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Alcoria</title><link rel="stylesheet" href="/css/style.css"><body class="contact" style="min-height:100vh;display:grid;place-items:center;text-align:center"><div class="wrap" style="display:grid;gap:24px;justify-items:center"><p class="grand">${texte}</p><p><a class="btn or" href="/">Retour au site</a></p></div></body></html>`;
+const page = texte => `<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Alcoria</title><link rel="stylesheet" href="/css/style.css"><body class="contact" style="min-height:100vh;display:grid;place-items:center;text-align:center"><div class="wrap" style="display:grid;gap:24px;justify-items:center"><p class="grand">${texte}</p><p><a class="btn or" href="/">Retour au site</a></p><p><a href="/audit/">Comment se passe l'audit</a></p></div></body></html>`;

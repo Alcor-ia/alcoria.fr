@@ -10,8 +10,8 @@
   "enPause": ["blog", "guides"],
   "_enPause_note": "Rubriques ni construites ni liées, même avec --drafts. Leurs fichiers restent dans content/. Pour en réactiver une, retirer son nom de la liste (Tom, 7 décembre 2026).",
   "titre": "Alcoria · Conseil et formation IA près d'Avignon",
-  "description": "Conseil et formation IA près d'Avignon. Nous trouvons avec vous où l'IA vous fait gagner du temps, puis formons votre équipe.",
-  "resume": "Alcoria est une société de conseil et de formation en intelligence artificielle installée près d'Avignon (Vaucluse). Elle fait des audits d'entreprise sur place, avec les équipes, pour décider où l'IA a sa place et dans quel ordre, des formations (de la découverte à la pratique sur les outils choisis, où chaque participant fabrique un skill pour une de ses tâches, compris dans la formation), des outils sur mesure (des logiciels simples à utiliser, où des agents d'IA font l'essentiel du travail, jusqu'à la refonte d'un CRM ou d'un ERP), des agents branchés sur les logiciels de l'entreprise, et un suivi mensuel des nouveautés de l'IA.",
+  "description": "Conseil et formation IA près d'Avignon. Nous commençons par un audit, puis formons vos équipes et fabriquons vos outils.",
+  "resume": "Alcoria est une société de conseil et de formation en intelligence artificielle installée près d'Avignon (Vaucluse). Elle commence par un audit : un premier rendez-vous avec le dirigeant, puis du temps sur place avec les équipes, et un document qui dit où l'IA a sa place et dans quel ordre. Elle forme ensuite les équipes, de la découverte à la pratique sur les outils choisis ; chaque participant y fabrique un skill pour une de ses tâches, compris dans la formation. Elle fabrique des outils sur mesure : des logiciels simples à utiliser, où des agents d'IA font l'essentiel du travail, branchés sur les logiciels de l'entreprise ou à leur place, jusqu'à la refonte d'un CRM ou d'un ERP. Elle installe aussi des agents, du marché ou sur mesure, aide l'entreprise à décider quelles données peuvent partir vers une IA en ligne et lesquelles restent chez elle, et assure un suivi mensuel des nouveautés de l'IA.",
   "ville": "Avignon",
   "departement": "Vaucluse",
   "region": "Provence-Alpes-Côte d'Azur",
@@ -32,7 +32,7 @@
     {
       "nom": "Formation IA",
       "offre": "formation-intra",
-      "description": "Initiation pour toute l'équipe, ou pratique sur Claude, Claude Code ou Vibe, l'assistant de Mistral. Pendant la pratique, chaque participant fabrique un skill pour une de ses tâches : c'est compris dans la formation.",
+      "description": "De la découverte à la pratique sur l'outil choisi : Claude, ChatGPT, Mistral ou une IA installée dans l'entreprise. Pendant la pratique, chaque participant fabrique un skill pour une de ses tâches : c'est compris dans la formation.",
       "prix": "1 000 € HT la journée, pour un groupe de 8 personnes au plus (prix d'exemple)",
       "prixMin": 1000
     },

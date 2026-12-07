@@ -16,7 +16,7 @@ export function TexteDonnees() {
   return (
     <>
       <p>Ce site ne dépose aucun cookie et ne mesure pas votre navigation.</p>
-      <p>Si vous nous écrivez, par le formulaire ou par e-mail, Alcoria utilise votre nom, votre adresse e-mail et votre message pour vous répondre, et pour rien d'autre. Les messages passent par Resend, notre prestataire d'e-mail, une société américaine.</p>
+      <p>Si vous nous écrivez, par le formulaire, par e-mail ou par un assistant IA qui écrit pour vous, Alcoria utilise votre nom, votre adresse e-mail et votre message pour vous répondre, et pour rien d'autre. Les messages passent par Resend, notre prestataire d'e-mail, une société américaine.</p>
       <p>Nous gardons ces échanges trois ans au plus après le dernier contact.</p>
       <p>Le site est hébergé chez Cloudflare, une société américaine. Pour la sécurité, Cloudflare traite l'adresse IP des visiteurs dans ses journaux techniques.</p>
       <p>Vous pouvez demander à consulter, corriger ou supprimer vos données en écrivant à <a href="mailto:contact@alcoria.fr">contact@alcoria.fr</a>. Si notre réponse ne vous convient pas, vous pouvez saisir la CNIL (cnil.fr).</p>

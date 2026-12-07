@@ -55,7 +55,7 @@ const organisation = () => ({
   address: { '@type': 'PostalAddress', addressLocality: cfg.ville, addressRegion: cfg.region, addressCountry: cfg.pays },
   areaServed: cfg.zones.map(z => ({ '@type': 'AdministrativeArea', name: z })),
   founder: Object.keys(cfg.auteurs).map(k => ({ '@id': `${URL0}/#${k}` })),
-  knowsAbout: ['Intelligence artificielle', 'Automatisation', 'Formation IA', 'Claude Code', 'Mistral', 'IA souveraine'],
+  knowsAbout: ['Intelligence artificielle', 'Audit IA', 'Formation IA', 'Outils sur mesure', 'Agents IA', 'Données et IA', 'Claude', 'Mistral'],
   hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Prestations', itemListElement: cfg.prestations.map(p => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: p.nom, description: p.description }, ...(p.prixMin ? { priceSpecification: { '@type': 'PriceSpecification', minPrice: p.prixMin, priceCurrency: 'EUR', valueAddedTaxIncluded: false }, description: p.prix } : {}) })) },
 });
 
@@ -365,18 +365,18 @@ async function pages() {
     }
   }
   // trust pages (Pages.jsx) and the 404 page (served by Cloudflare's not_found_handling and the bun server)
-  const simple = (chemin, titre, description, Corps, type) => page({ chemin, titre: `${titre} · ${cfg.nom}`, description, hubs, corps: B => <Corps B={B} cfg={cfg} />,
+  const simple = (chemin, titre, description, Corps, type) => page({ chemin, titre: `${titre} · ${cfg.nom}`, description, hubs, corps: B => <Corps B={B} cfg={cfg} pages={pagesBuilt} />,
     ld: [...ldBase, { '@type': type, '@id': `${URL0}/${chemin}#page`, url: `${URL0}/${chemin}`, name: titre, inLanguage: cfg.langue, isPartOf: { '@id': `${URL0}/#site` }, about: { '@id': ORG_ID } }] });
   for (const [chemin, titre, description, Corps, type] of [
-    ['a-propos/', 'À propos', "Alcoria, conseil et formation IA près d'Avignon : ce que fait l'entreprise, et ses deux fondateurs, Tom Andrieu et Gabriel Desbouis.", APropos, 'AboutPage'],
-    ['contact/', 'Nous écrire', "Écrire à Tom et Gabriel, d'Alcoria : le formulaire, l'e-mail, et les zones où ils interviennent près d'Avignon.", Contact, 'ContactPage'],
+    ['a-propos/', 'À propos', "Alcoria, conseil et formation IA près d'Avignon : ce que nous faisons, et qui sont ses deux fondateurs, Tom Andrieu et Gabriel Desbouis.", APropos, 'AboutPage'],
+    ['contact/', 'Nous écrire', "Écrivez-nous par le formulaire ou par e-mail. Nous intervenons près d'Avignon, dans le Vaucluse, les Bouches-du-Rhône et le Gard.", Contact, 'ContactPage'],
     ['confidentialite/', 'Données personnelles et mentions légales', "Ce que le site d'Alcoria fait de vos données, et ses mentions légales.", Confidentialite, 'WebPage'],
   ]) {
     await mkdir(`dist/${chemin}`, { recursive: true });
     await writeFile(`dist/${chemin}index.html`, simple(chemin, titre, description, Corps, type));
   }
   await writeFile('dist/404.html', page({ chemin: '404.html', titre: `Page introuvable · ${cfg.nom}`, description: "Cette page n'existe pas.", hubs,
-    extraHead: '<meta name="robots" content="noindex">\n', base: '/', corps: B => <Introuvable B={B} />, ld: [] }).replace(/<link rel="(canonical|alternate)"[^>]*>\n/g, ''));
+    extraHead: '<meta name="robots" content="noindex">\n', base: '/', corps: B => <Introuvable B={B} pages={pagesBuilt} />, ld: [] }).replace(/<link rel="(canonical|alternate)"[^>]*>\n/g, ''));
 
   if (publies(tout.blog).length) await writeFile('dist/blog/rss.xml', rss(publies(tout.blog)));
   await writeFile('dist/sitemap.xml', sitemap(tout));

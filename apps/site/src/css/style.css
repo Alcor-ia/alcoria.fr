@@ -645,11 +645,12 @@ p { text-wrap: pretty; }
 .preuve .etoiles { font-size: .82rem; letter-spacing: .06em; background: linear-gradient(90deg, var(--or) 96.2%, var(--traitn) 96.2%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 /* the same proof in the light header of an offer page (Tom, 7 December 2026): ink text, the gold used on papier */
 .audit-p-tete-txt .hero-cta { margin-top: 8px; }
-.audit-p-tete-txt p.preuve { margin: 0; color: var(--encre); }
-.audit-p-tete .preuve-nb { border-left-color: var(--trait); }
-.audit-p-tete .preuve strong { color: var(--orfonce); }
-.audit-p-tete .preuve small { color: var(--texte2); }
-.audit-p-tete .preuve .etoiles { background-image: linear-gradient(90deg, var(--orfonce) 96.2%, var(--trait) 96.2%); }
+.audit-p-tete-txt p.preuve, .prose p.preuve { margin: 0; color: var(--encre); }
+.prose p.preuve { margin: .4em 0 1.2em; }
+.audit-p-tete .preuve-nb, .prose .preuve-nb { border-left-color: var(--trait); }
+.audit-p-tete .preuve strong, .prose .preuve strong { color: var(--orfonce); }
+.audit-p-tete .preuve small, .prose .preuve small { color: var(--texte2); }
+.audit-p-tete .preuve .etoiles, .prose .preuve .etoiles { background-image: linear-gradient(90deg, var(--orfonce) 96.2%, var(--trait) 96.2%); }
 @media (max-width: 600px) {
   .preuve strong { font-size: 1.2rem; }
   .preuve small { font-size: .82rem; }
