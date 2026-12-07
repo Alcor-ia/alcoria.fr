@@ -678,3 +678,5 @@ p { text-wrap: pretty; }
 @media (min-width: 900px) { .prix .h2 { grid-row: 1 / span 3; } .prix-intro { grid-column: 2; } }
 .tarifs .tarif-lien { margin-top: .6em; font: 600 1rem/1.4 var(--f-titre); }
 .tarifs .tarif-lien a { color: var(--encre); text-decoration: underline; text-decoration-color: var(--or); text-underline-offset: 4px; }
+.frise-epinglee { position: sticky; overflow-x: hidden; scroll-snap-type: none; }
+.frise-piste { min-width: 0; }

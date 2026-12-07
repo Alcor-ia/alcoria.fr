@@ -178,4 +178,31 @@ if (frise && 'ResizeObserver' in window && 'IntersectionObserver' in window) {
       lancer();
     }, { threshold: .25 }).observe(frise);
   }
+
+  // on a phone the page scroll drives the row sideways while it stays pinned on screen
+  const piste = document.createElement('div');
+  piste.className = 'frise-piste';
+  frise.before(piste);
+  piste.append(frise);
+  let epingle = false;
+  const caler = () => {
+    epingle = !large.matches && mouvement;
+    frise.classList.toggle('frise-epinglee', epingle);
+    if (!epingle) { piste.style.height = frise.style.top = ''; return; }
+    const course = frise.scrollWidth - frise.clientWidth, h = frise.offsetHeight;
+    piste.style.height = `${h + course}px`;
+    frise.style.top = `${Math.max(76, (innerHeight - h) / 2)}px`;
+    suivre();
+  };
+  const suivre = () => {
+    if (!epingle) return;
+    const course = frise.scrollWidth - frise.clientWidth;
+    const fait = Math.min(course, Math.max(0, frise.getBoundingClientRect().top - piste.getBoundingClientRect().top));
+    frise.scrollLeft = fait;
+  };
+  addEventListener('scroll', suivre, { passive: true });
+  addEventListener('resize', caler);
+  large.addEventListener('change', caler);
+  new ResizeObserver(caler).observe(frise);
+  caler();
 }
