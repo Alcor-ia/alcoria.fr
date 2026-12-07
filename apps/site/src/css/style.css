@@ -985,6 +985,6 @@ p { text-wrap: pretty; }
   .demo-outil, .demo-outil-lien { display: none; }
   .demo-outil-tel { display: block; }
 }
-.demo-audit { border: 1px solid var(--trait); border-radius: 14px; overflow: hidden; background: var(--papier); height: clamp(480px, 80svh, 880px); margin-top: 18px; }
-.demo-audit iframe { display: block; width: 100%; height: 100%; border: 0; }
+.demo-audit { --s: .75; position: relative; border: 1px solid var(--trait); border-radius: 14px; overflow: hidden; background: var(--papier); height: calc(900px * var(--s)); margin-top: 18px; }
+.demo-audit iframe { position: absolute; top: 0; left: 50%; width: 1440px; height: 900px; border: 0; transform: translateX(-50%) scale(var(--s)); transform-origin: top center; }
 @media (max-width: 700px) { .demo-audit { display: none; } }
