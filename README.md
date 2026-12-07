@@ -44,7 +44,7 @@ Le blog et les guides sont en pause depuis le 7 décembre 2026 : `"enPause": ["b
 3. Le premier paragraphe répond à la question du titre. Une section `## Questions fréquentes` avec des `### Question ?` devient des données FAQ.
 4. `bun run build --drafts` pour relire, puis retirer `brouillon: true`.
 
-Une fois le blog réactivé, remettre l'entrée « Blog » dans `Nav.jsx` et `Pied.jsx`. Avec Claude : skill `blog-alcoria`.
+Une fois le blog réactivé, remettre l'entrée « Blog » dans `RUBRIQUES` (`src/app/offres.js`), que lisent le menu et le pied de page. Avec Claude : skill `blog-alcoria`.
 
 ## En ligne : Cloudflare (`apps/worker`)
 Le site tourne sur Cloudflare, pas sur le VPS : il reste en ligne quand le VPS redémarre ou tombe.

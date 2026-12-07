@@ -1,4 +1,4 @@
-import { Tete, Bloc, Liste, Prix, Suite, Fin, lien } from './Offre.jsx';
+import { Tete, Bloc, Liste, Voisins, Prix, Suite, Fin, lien } from './Offre.jsx';
 import { Button } from './ui/button.jsx';
 
 // Les outils sur mesure, page /outils-sur-mesure/ (Tom, 5 décembre 2026 : « une page dédiée pour CHAQUE truc que l'on fait, avec des animations dédiées »).
@@ -114,6 +114,8 @@ export function Page({ B, pages }) {
         <p>Pour une tâche simple de tous les jours, un skill suffit. Il décrit votre façon de faire un devis ou un compte rendu, pour que l'IA la refasse comme vous. Nous le fabriquons avec vous pendant <a href={lien(B, pages, 'formation-ia/', 'formation')}>la&nbsp;formation</a>.</p>
         <p>Pour garder vos logiciels tels qu'ils sont, <a href={lien(B, pages, 'agent-ia/', 'outils')}>un agent au quotidien</a> peut s'y&nbsp;brancher.</p>
       </Bloc>
+
+      <Voisins B={B} pages={pages} vers={['audit/', 'demo/audit/', 'formation-ia/', 'donnees-ia/', 'exemples/', 'ia-pour/']} />
 
       <Prix B={B} lignes={[[
         'La fabrication de vos outils',

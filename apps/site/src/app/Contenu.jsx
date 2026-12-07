@@ -2,15 +2,18 @@
 // reading column of the blog, a short fact sheet where the type has one, the Markdown body, then links.
 // Every content page sits two folders deep (/<hub>/<slug>/), every hub one folder deep.
 import { Button } from './ui/button.jsx';
+import { versPage } from './offres.js';
 
 export const TYPES = {
   blog: { url: 'blog', hub: 'Blog' },
   guides: { url: 'guides', hub: 'Guides' },
   formations: { url: 'formations', hub: 'Formations' },
-  exemples: { url: 'exemples', hub: "Exemples d'outils" },
+  exemples: { url: 'exemples', hub: 'Exemples' },
   metiers: { url: 'ia-pour', hub: "L'IA par métier" },
 };
 
+// the button under a content page names what the page sells (.claude/rules/copy.md, rule 14)
+const BOUTONS = { formations: 'Demander une formation', exemples: 'Demander une formation', metiers: 'Parlons de votre métier' };
 const NIVEAUX = { initiation: 'Initiation', pratique: 'Pratique', avance: 'Avancé' };
 const DONNEES = { sensibles: 'Sensibles', internes: 'Internes', publiques: 'Publiques' };
 
@@ -37,7 +40,7 @@ function Meta({ c, auteur, dateFr, iso }) {
 function Fiche({ type, c, offre }) {
   const lignes = type === 'formations'
     ? [['Pour qui', c.public], ['Durée', c.duree], ['Format', c.format], ['Prérequis', c.prerequis]]
-    : type === 'exemples' ? [['Pour qui', c.pour]] : [];
+    : type === 'exemples' ? [['Pour qui', c.pour], ["Ce que c'est", c.outil === 'skill' ? "Un skill. Il se fabrique pendant la formation, c'est compris." : null]] : [];
   if (!lignes.length) return null;
   return (
     <dl className="faits">
@@ -45,7 +48,7 @@ function Fiche({ type, c, offre }) {
       {type === 'formations' && c.objectifs?.length > 0 && (
         <div><dt>Vous saurez</dt><dd><ul>{c.objectifs.map(o => <li key={o}>{o}</li>)}</ul></dd></div>
       )}
-      {offre && <div><dt>Prix</dt><dd>{type === 'exemples' && <>Ce skill se fabrique pendant la formation, c'est compris. </>}{offre.nom} : {offre.prix}</dd></div>}
+      {offre && <div><dt>Prix</dt><dd>{offre.nom} : {offre.prix}</dd></div>}
     </dl>
   );
 }
@@ -100,8 +103,8 @@ export function PageContenu({ type, c, auteur, offre, liens, lies, dateFr, iso }
         {type !== 'metiers' && <Liens titre="Pour aller plus loin" liens={liens} />}
         <Sources sources={c.sources} dateFr={dateFr} />
         <footer className="article-fin">
-          <p>Vous voulez savoir ce que ça donnerait chez vous&nbsp;?</p>
-          <Button asChild><a href="../../#contact">{type === 'formations' ? 'Demander un devis' : type === 'metiers' ? 'Parlons de votre métier' : 'Parlons de votre entreprise'} <span className="fl" aria-hidden="true">→</span></a></Button>
+          <p>Dites-nous ce qui vous prend du&nbsp;temps.</p>
+          <Button asChild><a href="../../#contact">{BOUTONS[type] || 'Parlons de votre entreprise'} <span className="fl" aria-hidden="true">→</span></a></Button>
         </footer>
       </article>
     </main>
@@ -119,8 +122,14 @@ function Liste({ items, auteurs, dateFr, iso }) {
   );
 }
 
+// what a hub says under its title. Exemples: the two examples are skills; the example of a custom tool is the demo
+// (Tom, 7 December 2026: « les skills je les compte pas dans les outils », .claude/rules/copy.md rule 12)
+const INTROS = {
+  exemples: pages => <>Ces exemples sont des skills. Chacun se fabrique pendant <a href={versPage('../', pages, 'formation-ia/').href}>la formation</a>, c'est compris. Pour voir un outil sur mesure, essayez <a href="../demo/outil/">la démo de l'éditeur de&nbsp;rapports</a>.</>,
+};
+
 // a hub: the list of a type, grouped where the type has groups
-export function Hub({ type, items, auteurs, dateFr, iso }) {
+export function Hub({ type, items, auteurs, dateFr, iso, pages = {} }) {
   const groupes = type === 'formations'
     ? Object.entries(NIVEAUX).map(([k, t]) => [t, items.filter(c => c.niveau === k)])
     : type === 'metiers'
@@ -130,6 +139,7 @@ export function Hub({ type, items, auteurs, dateFr, iso }) {
     <main className="article-page">
       <div className="wrap blog">
         <h1 className="h2">{TYPES[type].hub}</h1>
+        {INTROS[type] && <p className="hub-intro">{INTROS[type](pages)}</p>}
         {groupes.filter(([, l]) => l.length).map(([t, l]) => (
           <section key={t || 'tout'} className="hub-groupe">
             {t && <h2 className="hub-titre">{t}</h2>}

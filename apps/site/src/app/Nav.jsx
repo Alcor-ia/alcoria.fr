@@ -1,20 +1,9 @@
 import { Button } from './ui/button.jsx';
+import { OFFRES, DEMOS, RUBRIQUES, versPage } from './offres.js';
 
-const OFFRE = [
-  { nom: "L'audit", chemin: 'audit/', ancre: 'audit', texte: "Nous regardons vos équipes travailler et repérons où l'IA peut les aider." },
-  { nom: 'La formation', chemin: 'formation-ia/', ancre: 'formation', texte: 'De la première découverte à la pratique sur les outils que vous aurez choisis.' },
-  { nom: 'Les outils sur mesure', chemin: 'outils-sur-mesure/', ancre: 'outils', texte: "Un outil pour une tâche précise, ou tous vos logiciels internes repensés avec l'IA." },
-  { nom: 'Un agent au quotidien', chemin: 'agent-ia/', ancre: 'outils', texte: 'Branché sur vos logiciels actuels, il répond au support, suit les commandes, relance les fournisseurs ou prospecte.' },
-  { nom: 'Le suivi', chemin: 'suivi-ia/', ancre: 'suivi', texte: "Chaque mois, ce qui a changé dans l'IA et ce que ça change chez vous." },
-  { nom: 'Vos données', chemin: 'donnees-ia/', ancre: 'donnees', texte: 'Nous décidons avec vous ce qui peut sortir de chez vous, et ce qui reste.' },
-];
-
-const LIRE = [
-  { nom: 'Formations', hub: 'formations', chemin: 'formations/', texte: 'Dans vos locaux, par groupes de 8 personnes au plus.' },
-  { nom: "L'IA par métier", hub: 'metiers', chemin: 'ia-pour/', texte: "Ce que l'IA peut reprendre dans votre métier, des artisans aux cabinets." },
-  { nom: "Exemples d'outils", hub: 'exemples', chemin: 'exemples/', texte: "Des outils d'IA que nous pouvons fabriquer pour une PME, montrés sur des données fictives." },
-  { nom: 'Le regard de Gabriel', page: true, chemin: 'regard-gabriel/', texte: "Quatre idées de son essai personnel sur ce que l'IA change pour nous." },
-];
+// "À lire": the hubs of content/, Gabriel's page, then the two demos (Tom, 7 December 2026: the blog and the guides are
+// paused, see "enPause" in site.config.json)
+const REGARD = { nom: 'Le regard de Gabriel', page: true, chemin: 'regard-gabriel/', texte: "Quatre idées de son essai personnel sur ce que l'IA change pour nous." };
 
 const Chevron = () => <svg className="nav-chevron" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>;
 
@@ -22,8 +11,8 @@ const Chevron = () => <svg className="nav-chevron" viewBox="0 0 10 6" aria-hidde
 // "À lire" opens a panel only when it has more than one page to show
 export function Nav({ B, hubs = {}, pages = {}, chemin = '' }) {
   const ici = c => (chemin === c ? 'page' : chemin.startsWith(c) ? 'true' : undefined);
-  const offre = OFFRE.map(o => (pages[o.chemin] ? { ...o, href: `${B}${o.chemin}`, ici: ici(o.chemin) } : { ...o, href: `${B}#${o.ancre}` }));
-  const lire = LIRE.filter(l => (l.page ? pages[l.chemin] : hubs[l.hub] > 0)).map(l => ({ ...l, href: `${B}${l.chemin}`, ici: ici(l.chemin) }));
+  const offre = OFFRES.map(o => ({ ...versPage(B, pages, o.chemin), ici: pages[o.chemin] ? ici(o.chemin) : undefined }));
+  const lire = [...RUBRIQUES.filter(l => hubs[l.hub] > 0), ...(pages[REGARD.chemin] ? [REGARD] : []), ...DEMOS].map(l => ({ ...l, href: `${B}${l.chemin}`, ici: ici(l.chemin) }));
   const autres = [{ nom: 'Les prix', href: `${B}#prix` }, { nom: 'À propos', href: `${B}a-propos/`, ici: ici('a-propos/') }];
   const Panneau = ({ id, nom, liens }) => (
     <div className="nav-panneau" id={id} popover="auto" aria-label={nom}>

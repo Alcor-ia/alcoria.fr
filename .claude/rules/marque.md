@@ -26,7 +26,7 @@ Les sources, à changer d'abord :
 - `apps/site/public/f/sora-latin-wght-normal.woff2` : la police du nom et des titres (Sora variable, 100 à 800, licence OFL). Sora n'a pas d'italique : les deux lignes en italique gardent Red Hat Display (`style.css`).
 
 Les pages et le navigateur :
-- `apps/site/src/app/Nav.jsx` (logo de la barre), `apps/site/src/app/Pied.jsx` (nom, ©), `apps/site/src/js/pied.js`, `apps/site/src/js/essaim.js`, `apps/site/src/js/compagnon.js`.
+- `apps/site/src/app/Nav.jsx` (logo de la barre), `apps/site/src/app/Pied.jsx` (nom, ©), `apps/site/src/app/offres.js` (nom et phrase de chaque offre, des démos et des rubriques, pour le menu, le pied et les liens), `apps/site/src/js/pied.js`, `apps/site/src/js/essaim.js`, `apps/site/src/js/compagnon.js`.
 
 Les images :
 - `apps/site/tools/logo-3d.js` refait d'une commande les images du logo en 3D : `apps/site/public/og.png` (image de partage de l'accueil, 1200 × 630 : nom, titre de l'accueil, phrase courte, grand symbole or à droite ; le titre est écrit dans l'outil, à reprendre quand le h1 de l'accueil change), `apps/site/public/og/` (la même image pour chaque autre page, avec son titre ; à refaire après `bun run build` quand une page est ajoutée ou change de titre, sinon la page garde l'image de l'accueil), `apps/site/public/apple-touch-icon.png`, `apps/site/public/icone-192.png` et `apps/site/public/icone-512.png`, nommées par `apps/site/public/site.webmanifest`. Avec `--export <dossier>`, il sort aussi les avatars, la bannière LinkedIn (titre de l'accueil et symbole en or coulé de l'accueil, l'affiche de la scène `fusion-or`) et les variantes de couleur pour les comptes externes.

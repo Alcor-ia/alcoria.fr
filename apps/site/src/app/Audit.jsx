@@ -1,4 +1,4 @@
-import { Tete, Bloc, Liste, Liens, Prix, Suite, Fin, lien } from './Offre.jsx';
+import { Tete, Bloc, Liste, Liens, Voisins, Prix, Suite, Fin, lien } from './Offre.jsx';
 
 // /audit/ : what Alcoria does during and after the audit (asked by Tom, 5 December 2026).
 // Facts, all from Tom's and Gabriel's written answers (Base Alcoria, « L'audit d'entreprise », « Les outils sur
@@ -66,6 +66,8 @@ export function Audit({ B, pages }) {
           7 December 2026 (« + de jours d'audit, + de process à mapper »). */}
       {/* QUESTION: (Gabriel) « peut être déduit si des outils sur mesure suivent » ou, comme la grille, « déduit de la
           mise en place si elle est signée dans les 3 mois » ? La tournure se décide avec lui (copy.md, règle 15). */}
+      <Voisins B={B} pages={pages} vers={['donnees-ia/', 'agent-ia/', 'demo/outil/', 'ia-pour/']} />
+
       <Prix B={B} note={<>Une entreprise plus grande demande plus de jours d'audit, et plus de process à&nbsp;cartographier.</>} lignes={[
         ["L'audit", <>Par exemple, deux jours chez vous, à deux, pour une entreprise d'une dizaine de personnes. Si des outils sur mesure suivent, l'audit peut être déduit de leur&nbsp;prix.</>, 'diagnostic-dirigeant'],
       ]} />

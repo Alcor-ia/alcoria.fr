@@ -1,4 +1,4 @@
-import { Tete, Bloc, Liens, Suite, Fin, lien } from './Offre.jsx';
+import { Tete, Bloc, Liens, Voisins, Suite, Fin, lien } from './Offre.jsx';
 import { Marque } from './Marque.jsx';
 
 // Vos données, page /donnees-ia/ (Tom, 5 décembre 2026 : « une page dédiée pour CHAQUE truc que l'on fait, avec des animations dédiées »).
@@ -56,6 +56,8 @@ export function Page({ B, pages }) {
         <p>Nous pouvons utiliser <Marque B={B} nom="mistral">Mistral</Marque>, une IA française. Les modèles d'Anthropic (<Marque B={B} nom="claude">Claude</Marque>) et d'<Marque B={B} nom="openai">OpenAI</Marque> (ChatGPT) sont aussi hébergés en Europe, chez Amazon (AWS) ou Microsoft&nbsp;(<Marque B={B} nom="azure">Azure</Marque>).</p>
         <p>Nous choisissons une formule où vos données ne servent pas à entraîner&nbsp;l'IA.</p>
       </Bloc>
+
+      <Voisins B={B} pages={pages} vers={['audit/', 'outils-sur-mesure/', 'agent-ia/', 'formation-ia/', 'ia-pour/']} />
 
       <Suite href={lien(B, pages, 'audit/', 'audit')}>D'abord, nous passons du temps avec vos&nbsp;équipes</Suite>
 

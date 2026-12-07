@@ -32,6 +32,7 @@ import { pageVersMarkdown } from './agents/markdown.js';
 import { marquesHtml } from './src/app/Marque.jsx';
 import { fichiersAgents, quandFaireAppel } from './agents/fichiers.js';
 import { fichierHeaders } from '../serveur/agents.js';
+import { versPage } from './src/app/offres.js';
 
 const args = process.argv.slice(2);
 const WATCH = args.includes('--watch'), DRAFTS = args.includes('--drafts');
@@ -71,7 +72,7 @@ function page({ chemin, titre, description, corps, type = 'website', ld = [], ex
   const ogPage = `og/${chemin.replace(/\/$/, '').replaceAll('/', '--')}.png`;
   const og = chemin && existsSync(`public/${ogPage}`) ? ogPage : 'og.png';
   const nbArticles = hubs.blog;
-  const body = ile(renderToStaticMarkup(<><Symbole /><Nav B={B} hubs={hubs} pages={pagesNav} chemin={chemin} />{corps(B)}<Pied B={B} hubs={hubs} /></>));
+  const body = ile(renderToStaticMarkup(<><Symbole /><Nav B={B} hubs={hubs} pages={pagesNav} chemin={chemin} />{corps(B)}<Pied B={B} hubs={hubs} pages={pagesNav} /></>));
   return `<!doctype html>
 <html lang="fr">
 <head>
@@ -132,10 +133,16 @@ function frontMatter(txt) {
   return m ? { data: Bun.YAML.parse(m[1]) || {}, content: m[2] } : { data: {}, content: txt };
 }
 
+// a title with nothing under it is not shown: a question without its answer, then a section without its text
+// (a section waits for a fact from Tom or Gabriel, .claude/rules/contenu.md: « laisse la section vide »)
+const sansVides = html => html.replace(/<h3[^>]*>(?:(?!<\/h3>)[\s\S])*<\/h3>\s*(?=<h[23]|$)/g, '').replace(/<h2[^>]*>(?:(?!<\/h2>)[\s\S])*<\/h2>\s*(?=<h2|$)/g, '');
+
 // content/<type>/*.md -> items. Drafts are built only with --drafts (then noindex, and never in the
 // sitemap, llms.txt or RSS). The full format checks live in tools/contenu.test.js.
 // A type listed in site.config.json "enPause" is read as empty: no page, no hub, no link, no RSS, drafts included
 // (Tom, 7 December 2026: the blog and the guides wait for real articles).
+const connus = {};   // type -> every slug written in content/, drafts included
+const inconnus = new Set();   // neighbours named by a trade page that no file carries yet
 async function lire(type) {
   if (cfg.enPause?.includes(type)) return [];
   let files = [];
@@ -143,14 +150,15 @@ async function lire(type) {
   const out = [];
   for (const f of files) {
     const { data, content } = frontMatter(await readFile(path.join('content', type, f), 'utf8'));
+    const slug = data.slug || slugify(f.replace(/\.md$/, '').replace(/^\d{4}-\d{2}-\d{2}-/, ''));
+    (connus[type] ??= new Set()).add(slug);
     if (data.brouillon && !DRAFTS) continue;
     for (const k of ['titre', 'description']) if (!data[k]) throw new Error(`${type}/${f}: champ "${k}" manquant`);
     if (data.auteur && !cfg.auteurs[data.auteur]) throw new Error(`${type}/${f}: auteur "${data.auteur}" inconnu (tom ou gabriel)`);
     if (['blog', 'guides'].includes(type)) for (const k of ['date', 'auteur']) if (!data[k]) throw new Error(`${type}/${f}: champ "${k}" manquant`);
-    const slug = data.slug || slugify(f.replace(/\.md$/, '').replace(/^\d{4}-\d{2}-\d{2}-/, ''));
     // content links are written from the site root (/formations/...): made relative, every content page is two folders deep
     for (const r of cfg.enPause || []) if (new RegExp(`\\]\\(/${TYPES[r].url}/`).test(content)) throw new Error(`${type}/${f}: lien vers /${TYPES[r].url}/, rubrique en pause (site.config.json, enPause)`);
-    const html = marquesHtml(marked.parse(content).replace(/href="\/(?!\/)/g, 'href="../../'), '../../');
+    const html = marquesHtml(sansVides(marked.parse(content)).replace(/href="\/(?!\/)/g, 'href="../../'), '../../');
     const mots = content.split(/\s+/).filter(Boolean).length;
     out.push({ ...data, type, slug, html, mots, faq: faq(content), minutes: ['blog', 'guides'].includes(type) ? Math.max(1, Math.round(mots / 220)) : null, tags: data.tags || [] });
   }
@@ -163,7 +171,7 @@ const descriptionsHub = {
   blog: "Articles de Tom Andrieu et Gabriel Desbouis sur l'IA en entreprise.",
   guides: "Guides pour une PME qui démarre avec l'IA, écrits par Tom Andrieu et Gabriel Desbouis.",
   formations: "Formations IA dans vos locaux, près d'Avignon, par groupes de 8 personnes au plus.",
-  exemples: "Des skills et des outils d'IA que nous pouvons fabriquer pour une PME, montrés sur des données fictives.",
+  exemples: "Des exemples de skills, fabriqués pendant la formation et montrés sur des données inventées. L'exemple d'outil sur mesure est une démo à essayer.",
   metiers: "Ce que l'IA peut reprendre dans votre métier, des artisans aux cabinets.",
 };
 
@@ -252,26 +260,44 @@ Allow: /
 Sitemap: ${URL0}/sitemap.xml
 `;
 
-// links shown under a page; only to pages that are part of this build
-function liensDe(c, tout, existe) {
-  const lien = (type, slug, titre) => { const x = tout[type]?.find(y => y.slug === slug); return x && existe(x) ? { href: `../../${urlDe(x)}`, titre: titre || x.titre } : null; };
-  if (c.type === 'metiers') return [
-    { href: '../../audit/', titre: "Comment se passe l'audit" },
+// links shown under a content page, only to pages that are part of this build (Tom, 7 December 2026: every page
+// leads to its neighbours). A formation leads to the training offer; an example (a skill) to the training where it
+// is built, to the custom tools and to their demo; a trade page to the audit, its formation, its example, its
+// neighbours, the data page (its tasks table has a data column) and the offers named in its front matter (offres:).
+// A formation or an example that no file of content/ carries stops the build; a draft left out of this build gives
+// no link. A neighbour (voisins:) that is not written yet is listed at the end of the build, without a link.
+function liensDe(c, tout, pagesBuilt) {
+  const B = '../../';
+  const lien = (type, slug, titre) => {
+    if (!slug) return null;
+    const x = tout[type].find(y => y.slug === slug);
+    if (!connus[type]?.has(slug)) {
+      if (type !== 'metiers') throw new Error(`${c.type}/${c.slug}: ${type} « ${slug} » inconnu (page liée dans son en-tête)`);
+      inconnus.add(`${c.slug} → ${slug}`);
+    }
+    return x && { href: `${B}${urlDe(x)}`, titre: titre || x.titre };
+  };
+  const offre = (chemin, titre) => { const p = versPage(B, pagesBuilt, chemin); return p && { href: p.href, titre: titre || p.nom }; };
+  const soi = `${B}${urlDe(c)}`;
+  const uniques = l => l.filter((x, i) => x && x.href !== soi && l.findIndex(y => y && y.href === x.href) === i);
+  if (c.type === 'metiers') return uniques([
+    offre('audit/', "Comment se passe l'audit"),
     lien('formations', c.formation), lien('exemples', c.exemple),
     ...(c.voisins || []).map(v => lien('metiers', v)),
-    lien('guides', 'ia-donnees-confidentielles'),
-    ...(c.articles || []).map(a => lien('blog', a)),
-  ].filter(Boolean);
-  if (c.type === 'formations') return [lien('formations', 'atelier-decouverte-ia'), { href: '../../#prix', titre: 'Les prix' }].filter(l => l && l.href !== `../../${urlDe(c)}`);
+    ...(c.offres || []).map(o => offre(`${o}/`)),
+    offre('donnees-ia/', "Vos données et l'IA"),
+    ...(cfg.enPause?.includes('blog') ? [] : (c.articles || []).map(a => lien('blog', a))),
+  ]);
+  if (c.type === 'formations') return uniques([offre('formation-ia/', 'Comment se passent nos formations'), offre('exemples/', 'Des exemples de skills fabriqués en formation'), offre('audit/', "L'audit, pour choisir par où commencer"), { href: `${B}#prix`, titre: 'Les prix' }]);
+  if (c.type === 'exemples') return uniques([offre('formation-ia/', 'La formation, où ce skill se fabrique'), offre('outils-sur-mesure/', 'Les outils sur mesure, quand un skill ne suffit pas'), offre('demo/outil/')]);
   return [];
 }
 
 async function pages() {
   const tout = Object.fromEntries(await Promise.all(Object.keys(TYPES).map(async t => [t, await lire(t)])));
   const hubs = Object.fromEntries(Object.entries(tout).map(([t, l]) => [t, l.length]));
-  const existe = () => true;   // everything read is built (drafts too, with --drafts)
-  // offer pages present in this build (chemin -> true): pages link to them, or to the landing anchor when absent
-  const pagesBuilt = { 'audit/': true, ...Object.fromEntries(offres.map(o => [o.chemin, true])) };
+  // offer pages and hubs present in this build (chemin -> true): pages link to them, or to the landing anchor when absent
+  const pagesBuilt = { 'audit/': true, ...Object.fromEntries(offres.map(o => [o.chemin, true])), ...Object.fromEntries(Object.entries(hubs).filter(([, n]) => n).map(([t]) => [`${TYPES[t].url}/`, true])) };
   const ldBase = [organisation(), ...Object.keys(cfg.auteurs).map(personne), { '@type': 'WebSite', '@id': `${URL0}/#site`, url: `${URL0}/`, name: cfg.nom, inLanguage: cfg.langue, publisher: { '@id': ORG_ID } }];
   await writeFile('dist/index.html', page({ chemin: '', titre: cfg.titre, description: cfg.description, corps: B => <Accueil B={B} contact={`${B}api/contact`} pages={pagesBuilt} />, ld: ldBase, hubs }));
   // /audit/: the audit page (src/app/Audit.jsx), with the audit as a Service and its price from the grid
@@ -308,7 +334,7 @@ async function pages() {
     await mkdir(`dist/${hub}`, { recursive: true });
     await writeFile(`dist/${hub}/index.html`, page({ chemin: `${hub}/`, titre: `${TYPES[type].hub} · ${cfg.nom}`, description: descriptionsHub[type], hubs,
       extraHead: publies(items).length ? '' : '<meta name="robots" content="noindex">\n',
-      corps: () => <Hub type={type} items={items} auteurs={cfg.auteurs} dateFr={dateFr} iso={iso} />,
+      corps: () => <Hub type={type} items={items} auteurs={cfg.auteurs} dateFr={dateFr} iso={iso} pages={pagesBuilt} />,
       ld: [...ldBase, { '@type': type === 'blog' ? 'Blog' : 'CollectionPage', '@id': `${URL0}/${hub}/#page`, url: `${URL0}/${hub}/`, name: `${TYPES[type].hub} · ${cfg.nom}`, publisher: { '@id': ORG_ID }, inLanguage: cfg.langue }, fil(type)] }));
 
     for (const c of items) {
@@ -329,7 +355,7 @@ async function pages() {
             ...(c.tags.length ? { keywords: c.tags.join(', ') } : {}), ...(c.metier ? { about: { '@type': 'Occupation', name: c.metier } } : {}), wordCount: c.mots };
       await mkdir(`dist/${urlDe(c)}`, { recursive: true });
       await writeFile(`dist/${urlDe(c)}index.html`, page({ chemin: urlDe(c), titre: `${c.titre} · ${cfg.nom}`, description: c.description, type: 'article', hubs,
-        corps: () => <PageContenu type={type} c={c} auteur={auteur} offre={c.offre ? cfg.offres?.[c.offre] : null} liens={liensDe(c, tout, existe)} lies={lies} dateFr={dateFr} iso={iso} />,
+        corps: () => <PageContenu type={type} c={c} auteur={auteur} offre={c.offre ? cfg.offres?.[c.offre] : null} liens={liensDe(c, tout, pagesBuilt)} lies={lies} dateFr={dateFr} iso={iso} />,
         extraHead: `${c.brouillon ? '<meta name="robots" content="noindex">\n' : ''}${c.date ? `<meta property="article:published_time" content="${iso(c.date)}">\n` : ''}${auteur ? `<meta name="author" content="${esc(auteur.nom)}">\n` : ''}`,
         ld: [...ldBase, principal, fil(type, c),
           ...(c.faq.length ? [{ '@type': 'FAQPage', '@id': `${url}#faq`, mainEntity: c.faq.map(x => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.r } })) }] : [])] }));
@@ -357,6 +383,7 @@ async function pages() {
   for (const f of await pagesHtml('dist')) if (!f.endsWith('404.html')) await writeFile(f.replace(/\.html$/, '.md'), pageVersMarkdown(await readFile(f, 'utf8')));
   for (const [f, contenu] of Object.entries(await fichiersAgents(cfg))) { await mkdir(path.dirname(`dist/${f}`), { recursive: true }); await writeFile(`dist/${f}`, contenu); }
   await writeFile('dist/_headers', fichierHeaders());
+  if (inconnus.size) console.warn(`voisins sans page (aucun lien rendu) : ${[...inconnus].join(', ')}`);
   console.log(`pages: accueil + ${offres.length} offre(s) + ${Object.entries(tout).map(([t, l]) => `${l.length} ${t}`).join(', ')}${DRAFTS ? ' (brouillons compris)' : ''}`);
 }
 

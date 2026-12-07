@@ -1,4 +1,4 @@
-import { Tete, Bloc, Liens, Prix, Suite, Fin, lien } from './Offre.jsx';
+import { Tete, Bloc, Liens, Voisins, Prix, Suite, Fin, lien } from './Offre.jsx';
 import { Marque } from './Marque.jsx';
 
 // Le suivi, page /suivi-ia/ (Tom, 5 décembre 2026 : « une page dédiée pour CHAQUE truc que l'on fait, avec des animations dédiées »).
@@ -89,6 +89,8 @@ export function Page({ B, pages }) {
           <li><h3>Gemini 4 Live Translate</h3><p className="frise-duree">Mois 6</p><p>Google a sorti un modèle <Marque B={B} nom="gemini">Gemini</Marque> qui traduit une conversation en direct, dans plus de 70 langues. Nous avons proposé de l'essayer avec les clients&nbsp;étrangers.</p></li>
         </ol>
       </Bloc>
+
+      <Voisins B={B} pages={pages} vers={['audit/', 'agent-ia/', 'outils-sur-mesure/', 'formation-ia/']} />
 
       <Prix B={B} lignes={[
         ['Le suivi', <>La newsletter, un point chaque mois sur vos outils et leurs petits&nbsp;ajustements.</>, 'suivi'],

@@ -1,4 +1,4 @@
-import { Tete, Bloc, Prix, Suite, Fin, lien } from './Offre.jsx';
+import { Tete, Bloc, Voisins, Prix, Suite, Fin, lien } from './Offre.jsx';
 import { Marque } from './Marque.jsx';
 
 // La formation, page /formation-ia/ (Tom, 5 décembre 2026 : « une page dédiée pour CHAQUE truc que l'on fait, avec des animations dédiées »).
@@ -70,6 +70,8 @@ export function Page({ B, pages }) {
       <Bloc id="skill" nom="Votre skill" fond titre={<>Chacun fabrique son skill pendant la&nbsp;formation</>}>
         <p>Un skill décrit votre façon de faire une tâche, un devis ou un compte rendu, pour que l'IA la refasse comme vous. Pendant la formation, chacun fabrique avec nous celui qui lui servira le plus, puis apprend à s'en servir. C'est compris dans la&nbsp;formation.</p>
       </Bloc>
+
+      <Voisins B={B} pages={pages} vers={['formations/', 'exemples/', 'audit/', 'donnees-ia/', 'suivi-ia/', 'ia-pour/']} />
 
       <Prix B={B}
         lignes={[

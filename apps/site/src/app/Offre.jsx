@@ -1,6 +1,7 @@
 import { Button } from './ui/button.jsx';
 import { Scene } from './Scene.jsx';
 import cfg from '../../site.config.json';
+import { versPage } from './offres.js';
 
 // Building blocks shared by the offer pages (/formation-ia/, /outils-sur-mesure/, /agent-ia/, /suivi-ia/,
 // /donnees-ia/), on the layout of /audit/: the header has the text on the left and the scene on the right
@@ -95,6 +96,27 @@ export function Prix({ B, lignes, note }) {
           </ul>
           <p className="lien-detail"><a href={`${B}#prix`}>Tous nos prix <span aria-hidden="true">→</span></a></p>
           <p className="prix-devis"><Contact B={B}>Demander un devis</Contact></p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/** the neighbouring pages, one block on every offer page, before the price: the other offers that help here, the
+    hubs of content/ (formations, exemples, métiers) and the two demos. vers = chemins of offres.js, chosen by the
+    page; a hub without pages is skipped, a draft offer page gives its section of the landing.
+    Reason: Tom, 7 December 2026 (« il y a plein de pages qui n'ont pas de lien interne »). Styles: .voisins */
+export function Voisins({ B, pages, vers }) {
+  const liens = vers.map(c => versPage(B, pages, c)).filter(Boolean);
+  if (!liens.length) return null;
+  return (
+    <section className="audit-p-sec voisins" id="voir-aussi" data-sommaire="À voir aussi">
+      <div className="wrap audit-p-grid">
+        <h2 className="audit-p-h2">À voir aussi</h2>
+        <div className="audit-p-txt">
+          <ul className="audit-p-liens">
+            {liens.map(l => <li key={l.href}><a href={l.href}><span><b>{l.nom}</b><small>{l.texte}</small></span></a></li>)}
+          </ul>
         </div>
       </div>
     </section>
