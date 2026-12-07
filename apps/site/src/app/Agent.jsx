@@ -1,5 +1,6 @@
 import { Tete, Bloc, Liste, Prix, Suite, Fin, lien } from './Offre.jsx';
 import { Marque } from './Marque.jsx';
+import { Scene } from './Scene.jsx';
 import { AnatomieAgent, AgentsConnus } from './AgentSchema.jsx';
 import { AGENTS } from './agents-connus.js';
 
@@ -58,6 +59,7 @@ export function Agent({ B, pages }) {
 
       <Bloc id="anatomie" nom="De quoi il est fait" fond large titre={<>De quoi est fait un&nbsp;agent</>}>
         <AnatomieAgent B={B} />
+        <div className="agent-anatomie" aria-hidden="true"><Scene B={B} nom="agent-anatomie" poster="agent-anatomie.webp" differe /></div>
       </Bloc>
 
       <Bloc id="taches" nom="Ses tâches" titre={<>Ce que vous pouvez confier à un&nbsp;agent</>}>
