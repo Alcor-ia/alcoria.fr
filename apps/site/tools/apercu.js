@@ -22,7 +22,7 @@ fs.writeFileSync('dist/apercu.html', page);
 const fichiers = {};
 const parcours = d => { for (const f of fs.readdirSync(d, { withFileTypes: true })) {
   const p = path.join(d, f.name);
-  if (/\.(avif|svg|webmanifest)$|^_headers$/.test(f.name) || f.name === '.well-known') continue;
+  if (/\.(avif|svg|webmanifest|LICENSE)$|^_headers$/.test(f.name) || f.name === '.well-known') continue;
   if (f.name === '404.html') fs.writeFileSync(p, sansAvif(fs.readFileSync(p, 'utf8')));
   if (/\.js$/.test(f.name)) fs.writeFileSync(p, fs.readFileSync(p, 'utf8').replace(/`a\/\$\{([^}]+)\}\.avif`/g, '`p/${$1}.webp`'));
   if (f.isDirectory()) parcours(p);
