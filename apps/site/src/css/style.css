@@ -851,11 +851,11 @@ p { text-wrap: pretty; }
    to the first step; right, the way to the memory. Narrow: the parts in a column, their line on the left, the
    way to the memory in a corridor kept on the right of the loop.
    Wide (the figure itself, not the screen): the four parts in a row, their lines flowing down into the loop. */
-.agent-schema { container-type: inline-size; position: relative; --n: 38px; overflow-x: clip; }
+.agent-schema { container-type: inline-size; position: relative; --n: 38px; overflow: hidden; contain: paint; }
 .agent-schema ul, .agent-schema ol, .agent-connus ul { list-style: none; margin: 0; padding: 0; }
 .agent-schema h3 { font: 800 clamp(1.15rem, 1.45vw, 1.45rem)/1.12 var(--f-titre); letter-spacing: -.03em; margin-bottom: 6px; }
 .agent-schema p { color: var(--texte2); font-size: clamp(.98rem, 1.1vw, 1.1rem); max-width: 24em; }
-.agent-trace { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
+.agent-trace { position: absolute; left: 0; top: 0; overflow: hidden; pointer-events: none; }
 .agent-trait { fill: var(--or); stroke: var(--or); stroke-width: .8; stroke-linejoin: round; }
 .agent-fleche { fill: none; stroke: var(--or); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 .agent-rond { fill: var(--fond, var(--papier)); stroke: var(--or); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; transform-box: fill-box; transform-origin: center; transition: stroke .4s ease, fill .4s ease, transform .5s var(--ease); }
@@ -910,6 +910,10 @@ p { text-wrap: pretty; }
 .agent-anim .agent-fleche:not(.vu) { opacity: 0; }
 .agent-fleche { transition: opacity .5s ease; }
 
+@container (max-width: 600px) {
+  .agent-point { display: none; }
+  .agent-rond.actif { fill: var(--fond, var(--papier)); transform: none; }
+}
 @container (max-width: 340px) {
   .agent-tour { --dx: 48px; }
 }
