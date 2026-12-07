@@ -1,4 +1,4 @@
-// every frise of the page (the landing's example, the six months of /suivi-ia/) gets its own hand-drawn line
+// every frise of the page (the landing's example, the months of /suivi-ia/) gets its own drawn line
 if ('ResizeObserver' in window && 'IntersectionObserver' in window) document.querySelectorAll('.frise').forEach((frise, no) => {
   const etapes = [...frise.children];
   const large = matchMedia('(min-width: 1000px)');
@@ -9,8 +9,6 @@ if ('ResizeObserver' in window && 'IntersectionObserver' in window) document.que
     parent?.append(e);
     return e;
   };
-  // the same wobble at every load: sines of the distance along the line, no random
-  const bruit = (s, g) => Math.sin(s * .0105 + g) * .55 + Math.sin(s * .027 + g * 2.7) * .3 + Math.sin(s * .071 + g * 5.1) * .15;
   const f = v => v.toFixed(1);
 
   const svg = el('svg', { class: 'frise-trace', 'aria-hidden': 'true' });
@@ -73,14 +71,7 @@ if ('ResizeObserver' in window && 'IntersectionObserver' in window) document.que
     return `M${g.join('L')}L${d.join('L')}Z`;
   };
 
-  const rond = (x, y, ray, g) => {
-    const a0 = -2.2 + g * .4, k = 72, tour = 2 * Math.PI + .35, c = [];
-    for (let i = 0; i <= k; i++) {
-      const a = a0 + tour * i / k, rr = ray * (1 + .028 * Math.sin(2 * a + g) + .016 * Math.sin(3 * a + g * 2.1)) + (i / k - .5);
-      c.push(`${f(x + rr * Math.cos(a))} ${f(y + rr * Math.sin(a))}`);
-    }
-    return `M${c.join('L')}`;
-  };
+  const rond = (x, y, ray) => `M${f(x - ray)} ${f(y)}a${ray} ${ray} 0 1 0 ${2 * ray} 0a${ray} ${ray} 0 1 0 ${-2 * ray} 0Z`;
 
   const avancer = l => {
     fil.style.strokeDashoffset = total - l;
@@ -98,20 +89,13 @@ if ('ResizeObserver' in window && 'IntersectionObserver' in window) document.que
     const long = [0];
     for (let i = 1; i < pts.length; i++) long.push(long[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
     const noeuds = centres.map(([x, y]) => { let m = 0, dm = Infinity; pts.forEach((p, i) => { const d = Math.hypot(p[0] - x, p[1] - y); if (d < dm) { dm = d; m = i; } }); return m; });
-    // the line wanders between the steps and comes back to the centre of each number
-    const main = pts.map((p, i) => {
-      const a = pts[Math.max(i - 1, 0)], b = pts[Math.min(i + 1, pts.length - 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
-      const tx = (b[0] - a[0]) / l, ty = (b[1] - a[1]) / l;
-      const pres = Math.min(...noeuds.map(m => Math.abs(long[i] - long[m]))), u = Math.min(1, pres / 80), libre = u * u * (3 - 2 * u);
-      const e = 6 * bruit(long[i], 1.7) * libre;
-      return [p[0] - ty * e, p[1] + tx * e + 2.5 * Math.abs(tx) * libre];
-    });
+    const main = pts;
     const fin = centres.fin, bout = long.at(-1) - long[fin];
-    let d = ruban(main, 0, fin, i => 2 + .7 * bruit(long[i] * 2.3, 9));
+    let d = ruban(main, 0, fin, () => 2);
     for (let i = fin + 3; i < main.length - 2;) {
       let j = i;
       while (j < main.length - 1 && long[j] - long[i] < 9) j++;
-      d += ruban(main, i, j, k => (2 + .7 * bruit(long[k] * 2.3, 9)) * (1 - .75 * (long[k] - long[fin]) / bout));
+      d += ruban(main, i, j, k => 2 * (1 - .6 * (long[k] - long[fin]) / bout));
       while (j < main.length - 1 && long[j] - long[i] < 19) j++;
       i = j;
     }
@@ -120,7 +104,7 @@ if ('ResizeObserver' in window && 'IntersectionObserver' in window) document.que
     for (const [k, v] of [['x', -60], ['y', -60], ['width', larg + 120], ['height', haut + 120]]) masque.setAttribute(k, v);
     fil.setAttribute('d', `M${main.map(p => `${f(p[0])} ${f(p[1])}`).join('L')}`);
     trait.setAttribute('d', d);
-    centres.forEach(([x, y], i) => ronds[i].setAttribute('d', rond(x, y, n / 2 - 1, i * 1.9 + .6)));
+    centres.forEach(([x, y], i) => ronds[i].setAttribute('d', rond(x, y, n / 2 - 1)));
     total = fil.getTotalLength();
     const echelle = total / long.at(-1);
     seuils = noeuds.map(m => long[m] * echelle);

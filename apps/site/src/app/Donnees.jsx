@@ -3,8 +3,6 @@ import { Scene } from './Scene.jsx';
 import { Marque } from './Marque.jsx';
 
 // Vos données, page /donnees-ia/ (Tom, 5 décembre 2026 : « une page dédiée pour CHAQUE truc que l'on fait, avec des animations dédiées »).
-// Brouillon : construite seulement avec --drafts, en noindex, hors du sitemap et de llms.txt. Tom ou Gabriel
-// passent `brouillon` à false après relecture (CLAUDE.md, « Le contenu naît en brouillon »).
 // No price: this page is part of the audit and of the custom tools (mission of 5 December 2026).
 // Facts (Tom, 4 December 2026, section wanted on the landing; Base Alcoria, 3 December 2026; .claude/rules/copy.md rule 6):
 // no single answer, it depends on what the company deems confidential, the law (RGPD, HDS, ISO 27001), its values
@@ -29,7 +27,7 @@ export const page = {
   titre: "Vos données confidentielles et l'IA",
   fil: 'Vos données',
   description: "Ce qui est confidentiel reste sur une IA installée chez vous. Le reste part anonymisé, ou vers Mistral, Claude et ChatGPT hébergés en Europe.",
-  brouillon: true,
+  brouillon: false,
 };
 
 export function Page({ B, pages }) {
