@@ -149,6 +149,13 @@ test('prix : les prestations suivent la grille, sans les lignes supprimées', ()
   expect(config.prestations.map(p => p.nom)).toContain('Vos données');
 });
 
+test("prix : l'accueil écrit « à partir de » devant chaque montant", () => {
+  const accueil = readFileSync(path.join(import.meta.dir, '..', 'src', 'app', 'Accueil.jsx'), 'utf8');
+  const montants = accueil.match(/className="montant">/g) ?? [];
+  expect(montants.length).toBeGreaterThan(0);
+  expect(accueil.match(/className="montant"><small className="des">à partir de<\/small>/g) ?? []).toHaveLength(montants.length);
+});
+
 test('liens internes : chaque page visée existe', () => {
   const morts = [];
   for (const { dossier, f, p } of fichiers) {
