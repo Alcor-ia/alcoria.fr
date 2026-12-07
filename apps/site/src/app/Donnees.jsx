@@ -18,8 +18,10 @@ import { Marque } from './Marque.jsx';
 // has the accesses its task needs, an AI installed at the company « qui vous appartient ». The scene of the two
 // routes is the landing's (modeles-locaux): a confidential file goes to the AI in the company, another one is
 // anonymised then leaves for an online AI.
-// QUESTION: (Tom) « Un agent n'a que les accès dont sa tâche a besoin » vient du retour d'un dirigeant, repris sur
-// l'accueil : Tom ou Gabriel le confirment-ils par écrit ?
+// Tom, 7 December 2026: an agent only has the accesses its task needs, anonymised when it must work on real data
+// without seeing it; the AI is chosen task by task from the sensitivity of the data (small dedicated models close to
+// the data when the task allows it, a large model such as Opus 5.5 when the task needs it, with control over what
+// leaves; European hosting possible).
 // QUESTION: (Tom) l'IA « installée chez vous » tourne-t-elle seulement sur le serveur du client, ou aussi chez un
 // hébergeur européen qu'Alcoria met en place (comme pour les outils sur mesure) ? La page dit « chez vous » pour l'instant.
 export const page = {
@@ -50,6 +52,7 @@ export function Page({ B, pages }) {
           ['Nous suivons vos règles', <>Les vôtres, et les textes qui s'appliquent à votre métier, comme le RGPD, HDS ou ISO&nbsp;27001.</>],
           ['Nous formons vos équipes', <>Pendant <a href={lien(B, pages, 'formation-ia/', 'formation')}>la formation</a>, chacun voit ce qu'il peut confier à une IA en&nbsp;ligne.</>],
           ["Un agent n'a que les accès utiles à sa tâche", <>Par exemple, <a href={lien(B, pages, 'agent-ia/', 'outils')}>un agent</a> lit les mails du support, sans pouvoir en supprimer ni ouvrir les&nbsp;autres.</>],
+          ['Un accès anonymisé quand il le faut', <>Un agent doit parfois travailler sur vos vraies données sans les voir. Nous les anonymisons avant qu'il les&nbsp;lise.</>],
         ]} />
       </Bloc>
 
@@ -60,10 +63,17 @@ export function Page({ B, pages }) {
         <p>Tom et Gabriel ont déjà installé des IA qui gardent les données dans l'entreprise. Ils ont aussi mis en place des outils qui anonymisent les documents avant leur&nbsp;envoi.</p>
       </Bloc>
 
+      <Bloc id="choix" nom="Le choix de l'IA" fond titre={<>Nous choisissons l'IA tâche par&nbsp;tâche</>}>
+        <p>Le choix dépend de la sensibilité des données de chaque tâche, et de la confidentialité que vous&nbsp;voulez.</p>
+        <p>Quand la tâche le permet, nous préférons un petit modèle dédié, installé au plus près de vos&nbsp;données.</p>
+        <p>Certaines tâches demandent un grand modèle, comme <Marque B={B} nom="claude">Claude</Marque> Opus&nbsp;5.5. Nous contrôlons alors ce qui part chez son&nbsp;fournisseur.</p>
+        <p>Un grand modèle peut convenir à une tâche et rester exclu, parce que la donnée est sensible. Pour un devis sans donnée confidentielle, il peut valoir le&nbsp;coup.</p>
+      </Bloc>
+
       {/* Tom, 4 December 2026 and Base Alcoria: Mistral, Claude and ChatGPT through AWS or Azure in Europe, training off.
           Public facts, checked 5 December 2026: Claude on Amazon Bedrock in EU regions (https://aws.amazon.com/about-aws/whats-new/2025/04/anthropics-claude-3-7-sonnet-amazon-bedrock-europe),
           OpenAI models on Azure with EU data zones (https://azure.microsoft.com/en-us/blog/enterprise-trust-in-azure-openai-service-strengthened-with-data-zones). */}
-      <Bloc id="europe" nom="En Europe" titre={<>Les autres données passent par des IA hébergées en&nbsp;Europe</>} fond>
+      <Bloc id="europe" nom="En Europe" titre={<>Les autres données passent par des IA hébergées en&nbsp;Europe</>}>
         <p>Nous pouvons utiliser <Marque B={B} nom="mistral">Mistral</Marque>, une IA française. Les modèles d'Anthropic (<Marque B={B} nom="claude">Claude</Marque>) et d'<Marque B={B} nom="openai">OpenAI</Marque> (ChatGPT) sont aussi hébergés en Europe, chez Amazon (AWS) ou Microsoft&nbsp;(<Marque B={B} nom="azure">Azure</Marque>).</p>
         <p>Nous choisissons une formule où vos données ne servent pas à entraîner&nbsp;l'IA.</p>
       </Bloc>
