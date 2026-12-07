@@ -292,12 +292,15 @@ body[data-vue="jour"] .quai { opacity: 0; pointer-events: none; transform: trans
 
 .pointeur { position: fixed; left: 0; top: 0; z-index: 60; pointer-events: none; display: flex; align-items: flex-start; will-change: transform; }
 .pointeur .fleche { flex: none; fill: var(--encre); stroke: #fff; stroke-width: 1.2; stroke-linejoin: round; filter: drop-shadow(0 1px 2px rgba(0,0,0,.18)); transition: transform .12s var(--ease); }
-.pointeur span { display: inline-flex; align-items: center; gap: 4px; margin: 14px 0 0 -2px; padding: 2px 7px 3px; border-radius: 0 5px 5px 5px; background: var(--encre); color: #fff; font: 600 11px/1.3 var(--police); white-space: nowrap; }
+.pointeur .etiquette { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; margin: 14px 0 0 -2px; }
+.pointeur .bulle { margin: 0; max-width: 300px; padding: 10px 13px 11px; border-radius: 4px 12px 12px 12px; background: #fff; color: var(--encre); font: 400 13.5px/1.45 var(--police); box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 8px 24px rgba(0,0,0,.12); animation: bulle .22s var(--ease); }
+@keyframes bulle { from { opacity: 0; transform: translateY(4px) scale(.98); } }
+.pointeur span { display: inline-flex; align-items: center; gap: 4px; padding: 2px 7px 3px; border-radius: 0 5px 5px 5px; background: var(--encre); color: #fff; font: 600 11px/1.3 var(--police); white-space: nowrap; }
 .pointeur span svg { flex: none; fill: currentColor; opacity: .8; }
 .pointeur span img { flex: none; width: 14px; height: 14px; object-fit: contain; }
 .pointeur.robot .fleche { fill: #fabb3c; }
 .pointeur b { font-weight: inherit; }
 .pointeur b:empty { display: none; }
-.pointeur.robot span:has(b:empty) { display: none; }
+.pointeur.robot .etiquette:has(b:empty) { display: none; }
 .pointeur.clic .fleche { transform: scale(.86); }
 .en-visite [data-drapeau]::before { display: none; }
