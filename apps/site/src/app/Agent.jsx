@@ -1,4 +1,7 @@
 import { Tete, Bloc, Liste, Prix, Suite, Fin, lien } from './Offre.jsx';
+import { Marque } from './Marque.jsx';
+import { AnatomieAgent, AgentsConnus } from './AgentSchema.jsx';
+import { AGENTS } from './agents-connus.js';
 
 // « Un agent au quotidien », page /agent-ia/ (demandée par Tom le 5 décembre 2026).
 // Faits : le message de Tom du 5 décembre 2026 (« automatiser des tâches complexes : trier et répondre au
@@ -8,6 +11,11 @@ import { Tete, Bloc, Liste, Prix, Suite, Fin, lien } from './Offre.jsx';
 // accès, tâche écrite comme il la fait, exemples, corrections jusqu'au bon résultat, validation humaine à
 // chaque étape ; un outil testé presque le jour même) et ses commentaires sur l'accueil (n° 9 et 20 : l'IA
 // exécute, l'humain supervise, juge et porte la responsabilité). Prix : celui de l'accueil, à valider par Gabriel.
+// Les agents du marché et le sur-mesure : commentaire de Tom sur cette page (7 décembre 2026 : « rajouter les
+// logos de tous les types d'agents », « on peut aussi en construire des sur mesure adaptés au besoin ») et son
+// message du 2 décembre 2026 (quand un skill ne suffit pas, Alcoria construit une interface, un serveur ou des
+// agents sur mesure, par exemple avec un Mistral hébergé chez le client, puis forme l'équipe). Les faits sur
+// chaque agent du marché sont dans agents-connus.js, avec leur source.
 //
 // Brouillon : construite seulement avec --drafts, en noindex, hors du sitemap et de llms.txt. Tom ou Gabriel
 // passent `brouillon` à false après relecture (CLAUDE.md, « Le contenu naît en brouillon »).
@@ -21,7 +29,7 @@ export const page = {
   titre: 'Agent IA au quotidien, branché sur vos logiciels',
   fil: 'Un agent au quotidien',
   prix: { min: 390, mois: true },
-  description: "Un agent d'IA branché sur vos logiciels trie le support et y répond, suit commandes et fournisseurs, prospecte. Vous validez son travail.",
+  description: "Ce qu'est un agent d'IA, de quoi il est fait et ce qu'il fait dans vos logiciels. Nous branchons un agent du marché ou en construisons un sur mesure.",
   brouillon: false,
 };
 
@@ -41,15 +49,41 @@ export function Agent({ B, pages }) {
         intro={<>Un agent d'IA est un programme qui fait certaines de vos tâches, dans les logiciels que vous utilisez&nbsp;déjà.</>}
         scene={{ nom: 'agent-logiciels', poster: 'agent-logiciels.webp' }} />
 
+      {/* what an agent is, on a task from Tom's list (support, orders) */}
+      <Bloc id="agent" nom="Un agent" titre={<>Ce qu'est un&nbsp;agent</>}>
+        <p>Vous posez une question à <Marque B={B} nom="openai">ChatGPT</Marque>, il vous répond. Un agent reçoit une tâche et la mène jusqu'au&nbsp;bout.</p>
+        <p>Prenez une demande de client reçue par mail. L'agent la lit, retrouve la commande dans votre logiciel et prépare la réponse. Puis il vous la&nbsp;soumet.</p>
+        <p>Il décide lui-même de l'étape suivante et vérifie son résultat. Cette capacité s'appelle l'agentivité.</p>
+      </Bloc>
+
+      <Bloc id="anatomie" nom="De quoi il est fait" fond large titre={<>De quoi est fait un&nbsp;agent</>}>
+        <AnatomieAgent B={B} />
+      </Bloc>
+
       <Bloc id="taches" nom="Ses tâches" titre={<>Ce que vous pouvez confier à un&nbsp;agent</>}>
         <Liste items={TACHES.map(t => [null, t])} />
         <p>Pendant <a href={lien(B, pages, 'audit/', 'audit')}>l'audit</a>, nous repérons les tâches qu'un agent peut reprendre chez&nbsp;vous.</p>
       </Bloc>
 
+      {/* the agents on the market (agents-connus.js); Alcoria first plugs into what the client already has */}
+      <Bloc id="marche" nom="Les agents du marché" fond large titre={<>Les agents qui existent&nbsp;déjà</>}>
+        <p>Plusieurs éditeurs proposent des agents prêts à l'emploi.</p>
+        <AgentsConnus B={B} items={AGENTS} />
+        <p>Si votre équipe en utilise déjà un, nous partons de&nbsp;celui-là.</p>
+      </Bloc>
+
+      {/* Tom, 7 December 2026 (custom agents, fitted to the need) and 2 December 2026 (a self-hosted Mistral
+          when the data must stay in, then the team is trained) */}
+      <Bloc id="sur-mesure" nom="Sur mesure" titre={<>Nous construisons aussi des agents sur&nbsp;mesure</>}>
+        <p>Un agent du marché ne couvre pas toujours votre besoin. Nous en <a href={lien(B, pages, 'outils-sur-mesure/', 'outils')}>construisons alors un</a> pour votre&nbsp;tâche.</p>
+        <p>Si vos données doivent rester chez vous, il peut fonctionner avec un modèle <Marque B={B} nom="mistral">Mistral</Marque> installé sur votre&nbsp;serveur.</p>
+        <p>Ensuite, nous formons votre équipe à travailler avec&nbsp;lui.</p>
+      </Bloc>
+
       {/* Tom, 5 December 2026: no redevelopment, the agent is plugged in the right places; it runs on the
           client's server or at a European cloud host Alcoria sets up (Alcoria hosts nothing itself) */}
       <Bloc id="logiciels" nom="Vos logiciels" fond titre={<>L'agent se branche sur vos&nbsp;logiciels</>}>
-        <p>Il fonctionne sur votre serveur. Sinon, nous l'installons chez un hébergeur&nbsp;européen.</p>
+        <p>L'agent que nous installons fonctionne sur votre serveur, ou chez un hébergeur&nbsp;européen.</p>
         <p>Avant de le brancher, nous faisons le point avec vous sur <a href={lien(B, pages, 'donnees-ia/', 'donnees')}>vos données confidentielles</a>.</p>
       </Bloc>
 
