@@ -977,7 +977,7 @@ p { text-wrap: pretty; }
 
 /* /outils-sur-mesure/: the Miralande demo (public/demo/outil/) in a frame on a computer, behind a button on a phone,
    where a frame inside the page would scroll badly (asked by Tom, 7 December 2026) */
-.demo-outil { border: 1px solid var(--trait); border-radius: 14px; overflow: hidden; background: #f4f2ed; height: clamp(640px, 88svh, 920px); }
+.demo-outil { border: 1px solid var(--trait); border-radius: 14px; overflow: hidden; background: #f4f2ed; height: clamp(520px, 80svh, 860px); }
 .demo-outil iframe { display: block; width: 100%; height: 100%; border: 0; }
 .audit-p-txt > .demo-outil-lien { margin-top: 0; }
 .demo-outil-tel { display: none; }
