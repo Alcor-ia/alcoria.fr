@@ -37,7 +37,7 @@ function Meta({ c, auteur, dateFr, iso }) {
 }
 
 // the facts of a formation or an example, and its price read from the grid (never written in the body)
-function Fiche({ type, c, offre }) {
+function Fiche({ type, c, offre, detailPrix }) {
   const lignes = type === 'formations'
     ? [['Pour qui', c.public], ['Durée', c.duree], ['Format', c.format], ['Prérequis', c.prerequis]]
     : type === 'exemples' ? [['Pour qui', c.pour], ["Ce que c'est", c.outil === 'skill' ? "Un skill. Il se fabrique pendant la formation, c'est compris." : null]] : [];
@@ -48,7 +48,7 @@ function Fiche({ type, c, offre }) {
       {type === 'formations' && c.objectifs?.length > 0 && (
         <div><dt>Vous saurez</dt><dd><ul>{c.objectifs.map(o => <li key={o}>{o}</li>)}</ul></dd></div>
       )}
-      {offre && <div><dt>Prix</dt><dd>{offre.nom} : {offre.prix}</dd></div>}
+      {offre && <div><dt>Prix</dt><dd>{offre.nom} : {offre.prix}{detailPrix && <> <a href={detailPrix}>Ce que comprend la formation</a></>}</dd></div>}
     </dl>
   );
 }
@@ -88,7 +88,7 @@ function Sources({ sources, dateFr }) {
   );
 }
 
-export function PageContenu({ type, c, auteur, offre, liens, lies, dateFr, iso }) {
+export function PageContenu({ type, c, auteur, offre, detailPrix, liens, lies, dateFr, iso }) {
   return (
     <main className="article-page">
       <article className="wrap article">
@@ -97,10 +97,10 @@ export function PageContenu({ type, c, auteur, offre, liens, lies, dateFr, iso }
           <h1>{c.titre}</h1>
           <Meta c={c} auteur={auteur} dateFr={dateFr} iso={iso} />
         </header>
-        <Fiche type={type} c={c} offre={offre} />
+        <Fiche type={type} c={c} offre={offre} detailPrix={detailPrix} />
         <div className="prose" dangerouslySetInnerHTML={{ __html: c.html }} />
-        <Liens titre={type === 'metiers' ? 'Pour aller plus loin' : 'Les métiers concernés'} liens={type === 'metiers' ? liens : lies} />
-        {type !== 'metiers' && <Liens titre="Pour aller plus loin" liens={liens} />}
+        <Liens titre={type === 'metiers' ? 'À voir aussi' : 'Les métiers concernés'} liens={type === 'metiers' ? liens : lies} />
+        {type !== 'metiers' && <Liens titre="À voir aussi" liens={liens} />}
         <Sources sources={c.sources} dateFr={dateFr} />
         <footer className="article-fin">
           <p>Dites-nous ce qui vous prend du&nbsp;temps.</p>

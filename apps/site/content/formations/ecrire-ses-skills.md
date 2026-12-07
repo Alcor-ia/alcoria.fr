@@ -9,13 +9,13 @@ objectifs:
   - "Écrire une de vos tâches pour que l'IA la refasse"
   - "Tester un skill sur vos exemples et le corriger"
   - "Enchaîner des skills avec une validation à chaque étape"
-  - "Partager vos skills entre services dans un dépôt commun"
+  - "Partager vos skills entre services dans un dossier commun"
 offre: formation-intra
 faits: ["base:skill-definition-tom", "base:skill-search-console-tom", "base:formation-profils-tom", "base:formation-apres-tom", "base:taille-groupe-non-tranchee"]
 brouillon: true
 ---
 
-Un skill est une compétence métier expliquée par écrit, pour qu'un modèle d'IA puisse la refaire. Cette formation apprend à votre équipe à écrire les siens, dans vos locaux, sur ses propres tâches. Chacun écrit une tâche telle qu'il la fait et la fait jouer à l'IA. Puis il corrige jusqu'au bon rendu.
+Un skill décrit votre façon de faire une tâche, pour que l'IA la refasse comme vous. Cette formation apprend à votre équipe à écrire les siens, dans vos locaux, sur ses propres tâches. Chacun écrit une tâche telle qu'il la fait et la fait jouer à l'IA. Puis il corrige jusqu'au bon rendu.
 
 ## Un skill, avec l'exemple de Tom
 
@@ -33,21 +33,24 @@ Tom enchaîne ainsi plusieurs skills : trier les idées, faire les corrections r
 
 ## Les skills se partagent entre services
 
-Les skills se rangent dans un dossier commun qui garde l'historique des versions (un dépôt Git). Chaque service y trouve ceux des autres, sans les copier-coller dans Teams. Le skill de tests automatisés des développeurs peut y côtoyer celui des mails des RH.
+Les skills se rangent dans un dossier commun qui garde l'historique des versions. Chaque service y trouve ceux des autres. Le skill de tests automatisés des développeurs peut y côtoyer celui des mails des RH.
 
 ## Pour qui
 
-Pour Tom, un profil technique sait, après formation, créer des skills et automatiser son propre travail. Les [deux exemples de skills](/exemples/skill-rapports-meme-format/) montrent ce qu'un skill peut faire, comme mettre vos [comptes rendus de réunion](/exemples/synthese-comptes-rendus-reunion/) au même format.
+Cette journée convient surtout aux profils techniques, et nous pouvons y accompagner n'importe qui. Deux exemples montrent ce qu'un skill peut faire : mettre [vos rapports au même format](/exemples/skill-rapports-meme-format/), ou [vos comptes rendus de réunion](/exemples/synthese-comptes-rendus-reunion/).
+
+Un skill sert aux tâches simples de tous les jours. Pour un travail plus lourd, nous fabriquons un [outil sur mesure](/outils-sur-mesure/).
 
 ## Questions fréquentes
 
 ### Combien coûte la formation ?
-Le prix à la journée est dans [nos tarifs](/#prix).
+Le prix d'une journée, donné en exemple, est sur la page [La formation](/formation-ia/#prix).
 
 ### Combien de personnes par groupe ?
+Huit personnes au plus.
 
-### Préférez-vous que nous écrivions le skill pour vous ?
-C'est possible : nous fabriquons aussi des skills sur mesure, au prix affiché dans [nos tarifs](/#prix).
+### Faut-il cette journée pour avoir un skill ?
+Non. Dans chaque formation pratique, chacun fabrique un skill avec nous, c'est [compris dans la formation](/formation-ia/#skill). Cette journée apprend à en écrire d'autres sans nous.
 
 ### Une prise en charge par l'OPCO est-elle possible ?
 Pas directement : Alcoria n'est pas certifiée Qualiopi, et l'OPCO l'exige de l'organisme de formation. Posez-nous la question au moment du devis.

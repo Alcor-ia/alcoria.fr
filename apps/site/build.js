@@ -32,7 +32,7 @@ import { pageVersMarkdown } from './agents/markdown.js';
 import { marquesHtml } from './src/app/Marque.jsx';
 import { fichiersAgents, quandFaireAppel } from './agents/fichiers.js';
 import { fichierHeaders } from '../serveur/agents.js';
-import { versPage } from './src/app/offres.js';
+import { versPage, OFFRES } from './src/app/offres.js';
 
 const args = process.argv.slice(2);
 const WATCH = args.includes('--watch'), DRAFTS = args.includes('--drafts');
@@ -141,6 +141,9 @@ const sansVides = html => html.replace(/<h3[^>]*>(?:(?!<\/h3>)[\s\S])*<\/h3>\s*(
 // sitemap, llms.txt or RSS). The full format checks live in tools/contenu.test.js.
 // A type listed in site.config.json "enPause" is read as empty: no page, no hub, no link, no RSS, drafts included
 // (Tom, 7 December 2026: the blog and the guides wait for real articles).
+// a content links an offer page by its address (/formation-ia/#skill); while that page is a draft the link goes to
+// its section of the landing, or to the prices for #prix
+const versOffres = html => OFFRES.reduce((h, o) => pagesNav[o.chemin] ? h : h.replace(new RegExp(`href="\\.\\./\\.\\./${o.chemin}(#[a-z-]+)?"`, 'g'), (_, a) => `href="../../#${a === '#prix' ? 'prix' : o.ancre}"`), html);
 const connus = {};   // type -> every slug written in content/, drafts included
 const inconnus = new Set();   // neighbours named by a trade page that no file carries yet
 async function lire(type) {
@@ -158,7 +161,7 @@ async function lire(type) {
     if (['blog', 'guides'].includes(type)) for (const k of ['date', 'auteur']) if (!data[k]) throw new Error(`${type}/${f}: champ "${k}" manquant`);
     // content links are written from the site root (/formations/...): made relative, every content page is two folders deep
     for (const r of cfg.enPause || []) if (new RegExp(`\\]\\(/${TYPES[r].url}/`).test(content)) throw new Error(`${type}/${f}: lien vers /${TYPES[r].url}/, rubrique en pause (site.config.json, enPause)`);
-    const html = marquesHtml(sansVides(marked.parse(content)).replace(/href="\/(?!\/)/g, 'href="../../'), '../../');
+    const html = marquesHtml(versOffres(sansVides(marked.parse(content)).replace(/href="\/(?!\/)/g, 'href="../../')), '../../');
     const mots = content.split(/\s+/).filter(Boolean).length;
     out.push({ ...data, type, slug, html, mots, faq: faq(content), minutes: ['blog', 'guides'].includes(type) ? Math.max(1, Math.round(mots / 220)) : null, tags: data.tags || [] });
   }
@@ -345,7 +348,7 @@ async function pages() {
         c.html = m ? c.html.replace(m[0], m[0] + t) : t + c.html;
       }
       const lies = ['formations', 'exemples'].includes(type)
-        ? tout.metiers.filter(m => (type === 'formations' ? m.formation : m.exemple) === c.slug).map(m => ({ href: `../../${urlDe(m)}`, titre: m.metier ? `L'IA pour un ${m.metier}` : m.titre }))
+        ? tout.metiers.filter(m => (type === 'formations' ? m.formation : m.exemple) === c.slug).map(m => ({ href: `../../${urlDe(m)}`, titre: `L'${m.titre.split(' : ')[0]}` }))
         : [];
       const principal = type === 'formations'
         ? { '@type': 'Course', '@id': `${url}#formation`, name: c.titre, description: c.description, inLanguage: cfg.langue, provider: { '@id': ORG_ID },
@@ -355,7 +358,7 @@ async function pages() {
             ...(c.tags.length ? { keywords: c.tags.join(', ') } : {}), ...(c.metier ? { about: { '@type': 'Occupation', name: c.metier } } : {}), wordCount: c.mots };
       await mkdir(`dist/${urlDe(c)}`, { recursive: true });
       await writeFile(`dist/${urlDe(c)}index.html`, page({ chemin: urlDe(c), titre: `${c.titre} · ${cfg.nom}`, description: c.description, type: 'article', hubs,
-        corps: () => <PageContenu type={type} c={c} auteur={auteur} offre={c.offre ? cfg.offres?.[c.offre] : null} liens={liensDe(c, tout, pagesBuilt)} lies={lies} dateFr={dateFr} iso={iso} />,
+        corps: () => <PageContenu type={type} c={c} auteur={auteur} offre={c.offre ? cfg.offres?.[c.offre] : null} detailPrix={c.offre === 'formation-intra' ? versOffres('href="../../formation-ia/#prix"').slice(6, -1) : null} liens={liensDe(c, tout, pagesBuilt)} lies={lies} dateFr={dateFr} iso={iso} />,
         extraHead: `${c.brouillon ? '<meta name="robots" content="noindex">\n' : ''}${c.date ? `<meta property="article:published_time" content="${iso(c.date)}">\n` : ''}${auteur ? `<meta name="author" content="${esc(auteur.nom)}">\n` : ''}`,
         ld: [...ldBase, principal, fil(type, c),
           ...(c.faq.length ? [{ '@type': 'FAQPage', '@id': `${url}#faq`, mainEntity: c.faq.map(x => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.r } })) }] : [])] }));
