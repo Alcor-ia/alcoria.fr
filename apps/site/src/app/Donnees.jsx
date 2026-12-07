@@ -25,7 +25,7 @@ export const page = {
 export function Page({ B, pages }) {
   return (
     <main id="top" className="audit-p">
-      <Tete B={B} bouton="Parler de vos données" fil={page.fil} titre="Vos données et l'IA"
+      <Tete B={B} bouton="Parlons de vos données" fil={page.fil} titre="Vos données et l'IA"
         intro={<>Certaines données peuvent aller sur une IA en ligne. D'autres doivent rester sur une IA installée chez vous. Nous vous disons&nbsp;lesquelles.</>}
         scene={{ nom: 'offre-donnees', poster: 'offre-donnees.webp' }} />
 
@@ -59,7 +59,7 @@ export function Page({ B, pages }) {
 
       <Suite href={lien(B, pages, 'audit/', 'audit')}>D'abord, nous passons du temps avec vos&nbsp;équipes</Suite>
 
-      <Fin B={B} bouton="Poser votre question" titre={<>Vous vous demandez quelles données vous pouvez confier à une&nbsp;IA&nbsp;?</>} />
+      <Fin B={B} bouton="Posez votre question" titre={<>Vous vous demandez quelles données vous pouvez confier à une&nbsp;IA&nbsp;?</>} />
     </main>
   );
 }

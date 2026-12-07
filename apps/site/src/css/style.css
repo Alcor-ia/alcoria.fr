@@ -637,6 +637,13 @@ p { text-wrap: pretty; }
 .preuve:hover small { color: var(--papier); }
 .preuve-note small { margin-left: .12em; }
 .preuve .etoiles { font-size: .82rem; letter-spacing: .06em; background: linear-gradient(90deg, var(--or) 96.2%, var(--traitn) 96.2%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+/* the same proof in the light header of an offer page (Tom, 7 December 2026): ink text, the gold used on papier */
+.audit-p-tete-txt .hero-cta { margin-top: 8px; }
+.audit-p-tete-txt p.preuve { margin: 0; color: var(--encre); }
+.audit-p-tete .preuve-nb { border-left-color: var(--trait); }
+.audit-p-tete .preuve strong { color: var(--orfonce); }
+.audit-p-tete .preuve small { color: var(--texte2); }
+.audit-p-tete .preuve .etoiles { background-image: linear-gradient(90deg, var(--orfonce) 96.2%, var(--trait) 96.2%); }
 @media (max-width: 600px) {
   .preuve strong { font-size: 1.2rem; }
   .preuve small { font-size: .82rem; }
@@ -733,7 +740,7 @@ p { text-wrap: pretty; }
   .frise li:nth-child(7) { grid-area: 3 / 1; background: repeating-linear-gradient(to right, var(--or) 0 8px, transparent 8px 16px) var(--n) calc(var(--y) - 1px) / 50% 2px no-repeat; }
   .frise::after { content: ""; grid-area: 1 / 4; margin: calc(var(--y) - 1px) 0 calc(-1 * var(--rg)); border: solid var(--or); border-width: 2px 2px 0 0; border-radius: 0 var(--r) 0 0; }
   .frise::before { content: ""; grid-area: 2 / 4; height: calc(var(--y) + 1px); border: solid var(--or); border-width: 0 2px 2px 0; border-radius: 0 0 var(--r) 0; }
-  .frise li:nth-child(6)::after { left: -16px; width: calc(100% + var(--ec) + 16px); height: auto; bottom: calc(-1 * var(--rg)); background: none; border: solid var(--or); border-width: 2px 0 0 2px; border-radius: var(--r) 0 0 0; }
+  .frise li:nth-child(6):not(:last-child)::after { left: -16px; width: calc(100% + var(--ec) + 16px); height: auto; bottom: calc(-1 * var(--rg)); background: none; border: solid var(--or); border-width: 2px 0 0 2px; border-radius: var(--r) 0 0 0; }
   .frise li:nth-child(7)::after { left: -16px; top: 0; width: calc(16px + var(--n) / 2); height: calc(var(--y) + 1px); background: none; border: solid var(--or); border-width: 0 0 2px 2px; border-radius: 0 0 0 var(--r); }
 }
 @media (max-width: 999px) {
