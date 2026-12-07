@@ -1,0 +1,358 @@
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const attendre = (ms) => new Promise((r) => setTimeout(r, calme ? ms / 6 : ms));
+
+  const AGENTS = { lecteur: 'Lecteur', archiviste: 'Archiviste', redacteur: 'Rédacteur', verificateur: 'Vérificateur', maquettiste: 'Maquettiste' };
+  const CONSTATS = [
+    "Le quai de réception reçoit l'essentiel des camions entre 9 h et 11 h. Trois véhicules s'y présentent souvent en même temps, pour deux portes. Les palettes attendent alors au sol et gênent le passage des préparateurs.",
+    "Le réapprovisionnement des emplacements de préparation se fait l'après-midi. Le matin, quand les commandes sont les plus nombreuses, les préparateurs trouvent des emplacements vides et attendent un cariste.",
+    "L'entrepôt compte deux chariots pour six préparateurs. Cartonnages Ferlanne connaissait la même situation en 2024. Réapprovisionner la veille au soir avait alors suffi.",
+  ];
+  const SYNTHESE = "Les retards viennent de l'organisation du quai et du réapprovisionnement.";
+  const ETAPES = ['Envoyer à Marc', 'Relire à la place de Marc', 'Valider à la place de Claire', 'Partager au client', 'Signer à la place du client'];
+  const ETATS = ['Brouillon', 'En relecture', 'Relu par Marc', 'Validé par Claire', 'Partagé au client', 'Signé et archivé'];
+
+  const doc = $('#doc'), defile = $('#defile'), quaiActions = $('#quai-actions'), activite = $('#activite');
+  const etat = { occupe: false, visite: false, attente: new Set(), envoi: 0, trace: [], depuis: 0, sale: false };
+
+  const bouton = (nom) => $(`[data-action="${nom}"]`);
+  const voir = (el, bloc = 'center') => el.scrollIntoView({ block: bloc, behavior: calme ? 'auto' : 'smooth' });
+
+  function statut(id, texte, actif) {
+    const b = $(`.agents [data-agent="${id}"]`);
+    b.classList.toggle('actif', !!actif);
+    $('em', b).textContent = texte;
+  }
+
+  function repos(id) {
+    statut(id, $(`.agents [data-agent="${id}"] em`).dataset.repos, false);
+  }
+
+  function clore() {
+    const t = etat.trace[etat.trace.length - 1];
+    if (t && t.ms == null) t.ms = performance.now() - etat.depuis;
+  }
+
+  function dire(id, texte, suite) {
+    if (!suite) clore();
+    $$('.agents .actif').forEach((b) => repos(b.dataset.agent));
+    statut(id, texte, true);
+    if (suite) etat.trace[etat.trace.length - 1].texte = texte;
+    else { etat.trace.push({ id, texte, ms: null }); etat.depuis = performance.now(); }
+    $('b', activite).textContent = AGENTS[id];
+    $('span', activite).textContent = texte;
+    activite.classList.remove('change');
+    void activite.offsetWidth;
+    activite.classList.add('change');
+  }
+
+  function debut(nom) {
+    etat.occupe = true;
+    etat.sale = true;
+    etat.trace = [];
+    quaiActions.hidden = true;
+    activite.hidden = false;
+    $$('button', quaiActions).forEach((b) => { b.disabled = true; });
+    $$('.source[aria-expanded="true"]').forEach((s) => { s.setAttribute('aria-expanded', 'false'); s.parentElement.style.minHeight = ''; });
+    if (document.body.dataset.vue !== 'rapport') aller('rapport');
+    bouton(nom).dataset.cours = '1';
+  }
+
+  function fin(nom, agentEnAttente) {
+    clore();
+    $$('.agents .actif').forEach((b) => repos(b.dataset.agent));
+    if (agentEnAttente) {
+      statut(agentEnAttente, 'Attend votre décision', false);
+      etat.attente.add(nom);
+    } else {
+      bouton(nom).classList.add('fini');
+    }
+    delete bouton(nom).dataset.cours;
+    etat.occupe = false;
+    activite.hidden = true;
+    rafraichir();
+    tracer();
+  }
+
+  function rafraichir() {
+    $$('button', quaiActions).forEach((b) => {
+      b.disabled = etat.occupe || b.classList.contains('fini') || etat.attente.has(b.dataset.action);
+    });
+    const pret = !etat.occupe && !$('button:not(.fini)', quaiActions);
+    quaiActions.hidden = etat.occupe || pret;
+    $('#quai-fin').hidden = !pret || etat.envoi > 0;
+    $('#quai').hidden = pret && etat.envoi > 0;
+  }
+
+  function tracer() {
+    const duree = (ms) => (ms / 1000).toFixed(1).replace('.', ',') + ' s';
+    $('#trace-liste').innerHTML = etat.trace.map((t) => `<li><b>${AGENTS[t.id]}</b><span>${t.texte}</span><time>${duree(t.ms || 0)}</time></li>`).join('');
+    $('#trace').hidden = !etat.trace.length;
+  }
+
+  async function ecrire(cible, texte, nom) {
+    const noeud = document.createTextNode('');
+    const caret = document.createElement('span');
+    caret.className = 'caret';
+    caret.dataset.drapeau = nom;
+    cible.hidden = false;
+    cible.append(noeud, caret);
+    for (let i = 0; i < texte.length; i += 3) {
+      noeud.data = texte.slice(0, i + 3);
+      if (i % 60 === 0) caret.scrollIntoView({ block: 'nearest' });
+      await attendre(16);
+    }
+    await attendre(260);
+    caret.remove();
+  }
+
+  const actions = {
+    async constats() {
+      debut('constats');
+      const zone = $('#constats'), notes = $('#notes');
+      voir($('#s-constats'), 'start');
+      dire('lecteur', "Relit l'entretien avec le chef de quai, 42 minutes");
+      notes.classList.add('lue');
+      await attendre(1500);
+      dire('lecteur', 'Lit la photo du tableau blanc');
+      await attendre(1200);
+      dire('archiviste', 'Cherche des cas proches dans 212 rapports');
+      await attendre(1400);
+      dire('redacteur', 'Écrit trois constats à partir des notes');
+      zone.hidden = false;
+      zone.classList.add('attente');
+      const blocs = $$('.constat', zone);
+      for (let i = 0; i < blocs.length; i++) {
+        await ecrire($('p', blocs[i]), CONSTATS[i], AGENTS.redacteur);
+        $('.source', blocs[i]).hidden = false;
+        await attendre(240);
+      }
+      $('#c-constats').hidden = false;
+      $('#c-constats').scrollIntoView({ block: 'nearest' });
+      fin('constats', 'redacteur');
+    },
+
+    async chiffres() {
+      debut('chiffres');
+      voir($('#s-chiffres'));
+      dire('verificateur', 'Ouvre le tableur de suivi et le logiciel d\'entrepôt');
+      await attendre(1200);
+      const nombres = $$('[data-n]');
+      let ecart = false;
+      for (let i = 0; i < nombres.length; i++) {
+        const n = nombres[i];
+        dire('verificateur', `Vérifie les chiffres, ${i + 1} sur ${nombres.length}`, i > 0);
+        n.classList.add('vise');
+        n.dataset.drapeau = AGENTS.verificateur;
+        await attendre(620);
+        n.classList.remove('vise');
+        delete n.dataset.drapeau;
+        const faux = !!$('[data-rev-chiffre]:not(.garde)', n);
+        n.classList.add(faux ? 'faux' : 'juste');
+        ecart = ecart || faux;
+      }
+      if (!ecart) return fin('chiffres');
+      $$('[data-rev-chiffre]').forEach((r) => { r.classList.add('attente'); $('ins', r).hidden = false; });
+      $('#m-chiffres').hidden = false;
+      $('#m-chiffres').scrollIntoView({ block: 'nearest' });
+      fin('chiffres', 'verificateur');
+    },
+
+    async synthese() {
+      debut('synthese');
+      const rev = $('#rev-synthese'), ins = $('ins', rev);
+      voir($('#s-synthese'));
+      dire('archiviste', 'Relit des synthèses déjà validées par Claire');
+      await attendre(1400);
+      dire('redacteur', 'Raccourcit une phrase');
+      rev.classList.add('attente');
+      ins.textContent = '';
+      await ecrire(ins, SYNTHESE, AGENTS.redacteur);
+      $('#m-synthese').hidden = false;
+      fin('synthese', 'redacteur');
+    },
+
+    async forme() {
+      debut('forme');
+      defile.scrollTo({ top: 0, behavior: calme ? 'auto' : 'smooth' });
+      dire('maquettiste', 'Applique le gabarit du cabinet');
+      await attendre(700);
+      for (const bloc of $$('.bloc', doc)) {
+        bloc.dataset.drapeau = AGENTS.maquettiste;
+        bloc.scrollIntoView({ block: 'nearest' });
+        await attendre(380);
+        bloc.classList.add('fait');
+        await attendre(420);
+        delete bloc.dataset.drapeau;
+      }
+      doc.classList.add('net');
+      dire('maquettiste', 'Prépare le PDF, 6 pages');
+      await attendre(1100);
+      fin('forme');
+    },
+  };
+
+  const decisions = {
+    constats(garde) {
+      const zone = $('#constats');
+      $('#c-constats').hidden = true;
+      zone.classList.remove('attente');
+      if (garde) { $('#notes').hidden = true; return; }
+      zone.hidden = true;
+      $$('.constat p', zone).forEach((p) => { p.textContent = ''; });
+      $$('.source', zone).forEach((s) => { s.hidden = true; });
+      $('#notes').classList.remove('lue');
+    },
+    chiffres(garde) {
+      $('#m-chiffres').hidden = true;
+      $$('[data-rev-chiffre]').forEach((r) => {
+        r.classList.remove('attente');
+        r.classList.toggle('garde', garde);
+        $('ins', r).hidden = !garde;
+        const n = r.closest('.n');
+        n.classList.remove('faux');
+        n.classList.toggle('juste', garde);
+      });
+    },
+    synthese(garde) {
+      const rev = $('#rev-synthese');
+      $('#m-synthese').hidden = true;
+      rev.classList.remove('attente');
+      rev.classList.toggle('garde', garde);
+      $('ins', rev).hidden = !garde;
+    },
+  };
+
+  function decider(nom, garde) {
+    if (!etat.attente.has(nom)) return;
+    decisions[nom](garde);
+    etat.attente.delete(nom);
+    repos(nom === 'chiffres' ? 'verificateur' : 'redacteur');
+    bouton(nom).classList.toggle('fini', garde || nom === 'chiffres');
+    rafraichir();
+  }
+
+  function aller(vue) {
+    document.body.dataset.vue = vue;
+    $('.vue-rapport').hidden = vue !== 'rapport';
+    $('.vue-jour').hidden = vue !== 'jour';
+    $('#fil').innerHTML = vue === 'jour'
+      ? '<span>Claire, dirigeante</span>'
+      : `<span>Transports Ardevon</span><span class="fil-titre">Diagnostic de l'entrepôt principal</span><span class="etat" id="etat">${ETATS[etat.envoi]}</span>`;
+    $('#qui').textContent = vue === 'jour' ? 'C' : 'N';
+    $('#qui').title = vue === 'jour' ? 'Claire, dirigeante' : 'Nadia, consultante';
+    $('#envoyer').hidden = vue === 'jour';
+    defile.scrollTop = 0;
+  }
+
+  function ouvrir(nom, agent) {
+    fermer();
+    const volet = $(`#volet-${nom}`);
+    volet.hidden = false;
+    $('#voile').hidden = false;
+    $$('.fiche .vu').forEach((f) => f.classList.remove('vu'));
+    if (agent) {
+      const fiche = $(`[data-fiche="${agent}"]`);
+      fiche.classList.add('vu');
+      fiche.scrollIntoView({ block: 'center' });
+    } else {
+      $('.volet-corps', volet).scrollTop = 0;
+    }
+    if (nom === 'envoi') peindre();
+  }
+
+  function fermer() {
+    $$('.volet').forEach((v) => { v.hidden = true; });
+    $('#voile').hidden = true;
+  }
+
+  function peindre() {
+    $$('#parcours li').forEach((li, i) => {
+      li.classList.toggle('passe', i < etat.envoi);
+      li.classList.toggle('ici', i === etat.envoi && etat.envoi < 6);
+    });
+    const b = $('#avancer');
+    b.disabled = etat.envoi >= 5;
+    b.textContent = ETAPES[etat.envoi] || 'Rapport signé et archivé';
+    const libelle = ETATS[Math.min(etat.envoi, 5)];
+    if ($('#etat')) $('#etat').textContent = libelle;
+    $('#j-etat').textContent = etat.envoi ? libelle : 'Rapport en rédaction';
+  }
+
+  async function avancer() {
+    if (etat.envoi >= 5) return;
+    etat.sale = true;
+    etat.envoi += 1;
+    peindre();
+    rafraichir();
+    if (etat.envoi === 5) {
+      await attendre(900);
+      etat.envoi = 6;
+      peindre();
+    }
+  }
+
+  async function presser(b) {
+    b.classList.add('presse');
+    await attendre(180);
+    b.classList.remove('presse');
+    b.click();
+  }
+
+  async function visite() {
+    if (etat.sale) { location.hash = 'visite'; location.reload(); return; }
+    etat.visite = true;
+    $('#visite').textContent = 'Arrêter la visite';
+    const suite = [
+      () => actions.constats(), 2200, () => presser($('[data-garder="constats"]')), 1200,
+      () => actions.chiffres(), 2400, () => presser($('[data-garder="chiffres"]')), 1200,
+      () => actions.synthese(), 2400, () => presser($('[data-garder="synthese"]')), 1200,
+      () => actions.forme(), 1600,
+      () => ouvrir('envoi'), 1400,
+      () => presser($('#avancer')), 1300, () => presser($('#avancer')), 1300, () => presser($('#avancer')), 1300,
+      () => presser($('#avancer')), 1300, () => presser($('#avancer')),
+    ];
+    for (const pas of suite) {
+      if (!etat.visite) break;
+      await (typeof pas === 'number' ? attendre(pas) : pas());
+    }
+    etat.visite = false;
+    $('#visite').textContent = 'Revoir la visite';
+  }
+
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('button, #voile');
+    if (!b) return;
+    const d = b.dataset;
+    if (b.id === 'voile' || 'fermer' in d) return fermer();
+    if (d.action && !etat.occupe) return actions[d.action]();
+    if (d.garder) return decider(d.garder, true);
+    if (d.ecarter) return decider(d.ecarter, false);
+    if (d.aller) return aller(d.aller);
+    if (d.ouvrir) return ouvrir(d.ouvrir);
+    if (d.agent) return ouvrir('capot', d.agent);
+    if (b.classList.contains('source')) {
+      b.setAttribute('aria-expanded', b.getAttribute('aria-expanded') !== 'true');
+      b.parentElement.style.minHeight = getComputedStyle(b).position === 'absolute' ? `${b.offsetHeight + 8}px` : '';
+      return;
+    }
+    if (b.id === 'avancer') return avancer();
+    if (b.id === 'visite') {
+      if (etat.visite) { etat.visite = false; b.textContent = 'Visite guidée'; return; }
+      return visite();
+    }
+  });
+
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') fermer(); });
+
+  $('#confidentiel').addEventListener('change', (e) => {
+    $('#modele-redacteur').textContent = e.target.checked ? 'Mistral, sur le serveur du cabinet' : "Claude, par l'API Anthropic";
+  });
+
+  if (location.hash === '#visite') {
+    history.replaceState(null, '', location.pathname);
+    setTimeout(visite, 500);
+  }
+})();

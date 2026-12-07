@@ -1,4 +1,5 @@
 import { Tete, Bloc, Liste, Prix, Suite, Fin, lien } from './Offre.jsx';
+import { Button } from './ui/button.jsx';
 
 // Les outils sur mesure, page /outils-sur-mesure/ (Tom, 5 décembre 2026 : « une page dédiée pour CHAQUE truc que l'on fait, avec des animations dédiées »).
 // Brouillon : construite seulement avec --drafts, en noindex, hors du sitemap et de llms.txt. Tom ou Gabriel
@@ -72,6 +73,16 @@ export function Page({ B, pages }) {
         <p>Imaginons un cabinet qui remet un rapport à son client après chaque&nbsp;mission.</p>
         <Liste items={EDITEUR} />
         <p>Nous construisons un outil comme celui-ci pour que le temps de mise en forme et de suivi revienne au métier de&nbsp;chacun.</p>
+      </Bloc>
+
+      {/* Miralande Conseil is invented, like its data */}
+      <Bloc id="demo" nom="La démo" titre={<>Essayez cet éditeur de&nbsp;rapports</>} large>
+        <p>Chaque bouton fonctionne. Le cabinet Miralande et ses données sont&nbsp;inventés.</p>
+        <div className="demo-outil">
+          <iframe src={`${B}demo/outil/?integre`} title="Démo : l'outil de rapports de Miralande Conseil" loading="lazy"></iframe>
+        </div>
+        <p className="lien-detail demo-outil-lien"><a href={`${B}demo/outil/`} target="_blank" rel="noopener">Ouvrir la démo en plein écran <span aria-hidden="true">→</span></a></p>
+        <p className="demo-outil-tel"><Button asChild><a href={`${B}demo/outil/`}>Ouvrir la démo <span className="fl" aria-hidden="true">→</span></a></Button></p>
       </Bloc>
 
       {/* models built, trained or fed with the company's documents (Tom, 7 December 2026) */}
