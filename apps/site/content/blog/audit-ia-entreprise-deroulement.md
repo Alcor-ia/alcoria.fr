@@ -44,7 +44,7 @@ Gabriel y met trois éléments :
 - les tâches à confier en priorité à l'IA, dans l'ordre ;
 - des suggestions de changements dans l'activité, selon les choix que vous faites.
 
-Le prix comprend un état des lieux aussi poussé et honnête que possible, et une proposition de travaux pour la suite. Si vous continuez avec Alcoria, le prix de l'audit est déduit. Les conditions sont dans [nos tarifs](/#prix).
+Le prix comprend un état des lieux aussi poussé et honnête que possible, et une proposition de travaux pour la suite. Le prix de l'audit est ensuite déduit des travaux que nous menons avec vous. Les conditions sont dans [nos tarifs](/#prix).
 
 Ce que devient le temps gagné reste votre décision. Pour Gabriel, c'est au dirigeant de choisir : du temps pour lui, de nouveaux marchés, un travail plus soigné.
 
