@@ -1,4 +1,5 @@
-import { Tete, Bloc, Liens, Voisins, Suite, Fin, lien } from './Offre.jsx';
+import { Tete, Bloc, Liste, Voisins, Suite, Fin, lien } from './Offre.jsx';
+import { Scene } from './Scene.jsx';
 import { Marque } from './Marque.jsx';
 
 // Vos données, page /donnees-ia/ (Tom, 5 décembre 2026 : « une page dédiée pour CHAQUE truc que l'on fait, avec des animations dédiées »).
@@ -12,6 +13,13 @@ import { Marque } from './Marque.jsx';
 // models through AWS or Azure in Europe, training on the company's data switched off (Tom). Done (past): models
 // deployed that keep data in-house, anonymisation pipelines. What Alcoria will do at a client is kept open (Tom,
 // 5 December 2026: future activities are hypotheses, do not freeze them).
+// From the landing (Accueil.jsx, #donnees, Tom, 6 December 2026: « encore une couche sur les données »): the three
+// classes of documents, the rules followed, the teams shown what they may give to an online AI, an agent that only
+// has the accesses its task needs, an AI installed at the company « qui vous appartient ». The scene of the two
+// routes is the landing's (modeles-locaux): a confidential file goes to the AI in the company, another one is
+// anonymised then leaves for an online AI.
+// QUESTION: (Tom) « Un agent n'a que les accès dont sa tâche a besoin » vient du retour d'un dirigeant, repris sur
+// l'accueil : Tom ou Gabriel le confirment-ils par écrit ?
 // QUESTION: (Tom) l'IA « installée chez vous » tourne-t-elle seulement sur le serveur du client, ou aussi chez un
 // hébergeur européen qu'Alcoria met en place (comme pour les outils sur mesure) ? La page dit « chez vous » pour l'instant.
 export const page = {
@@ -25,7 +33,7 @@ export const page = {
 export function Page({ B, pages }) {
   return (
     <main id="top" className="audit-p">
-      <Tete B={B} bouton="Parlons de vos données" fil={page.fil} titre="Vos données et l'IA"
+      <Tete B={B} demande="donnees" bouton="Parlons de vos données" fil={page.fil} titre="Vos données et l'IA"
         intro={<>Certaines données peuvent aller sur une IA en ligne. D'autres doivent rester sur une IA installée chez vous. Nous vous disons&nbsp;lesquelles.</>}
         scene={{ nom: 'offre-donnees', poster: 'offre-donnees.webp' }} />
 
@@ -37,15 +45,18 @@ export function Page({ B, pages }) {
       {/* Gabriel, Base Alcoria: NDA from the start, the company's document classification followed */}
       <Bloc id="reperage" nom="Le repérage" fond titre={<>Avec vous, nous repérons ce qui est&nbsp;confidentiel</>}>
         <p>Nous signons un accord de confidentialité dès le départ. Pendant l'audit, puis pour chaque outil, nous repérons avec vous les dossiers confidentiels. Si vous avez déjà classé vos documents par niveau de confidentialité, nous suivons ce&nbsp;classement.</p>
-        <Liens liens={[
-          [lien(B, pages, 'audit/', 'audit'), "L'audit"],
-          [lien(B, pages, 'outils-sur-mesure/', 'outils'), 'Les outils sur mesure'],
+        <Liste items={[
+          ['Nous classons vos documents avec vous', <>Ce qui peut partir vers une IA en ligne, ce qui part anonymisé, et ce qui ne sort&nbsp;jamais.</>],
+          ['Nous suivons vos règles', <>Les vôtres, et les textes qui s'appliquent à votre métier, comme le RGPD, HDS ou ISO&nbsp;27001.</>],
+          ['Nous formons vos équipes', <>Pendant <a href={lien(B, pages, 'formation-ia/', 'formation')}>la formation</a>, chacun voit ce qu'il peut confier à une IA en&nbsp;ligne.</>],
+          ["Un agent n'a que les accès utiles à sa tâche", <>Par exemple, <a href={lien(B, pages, 'agent-ia/', 'outils')}>un agent</a> lit les mails du support, sans pouvoir en supprimer ni ouvrir les&nbsp;autres.</>],
         ]} />
       </Bloc>
 
       {/* Tom, 4 December 2026: two rails; past facts from .claude/rules/copy.md rule 6 and sources §0 */}
-      <Bloc id="chez-vous" nom="Chez vous" titre={<>Vos dossiers confidentiels restent chez&nbsp;vous</>}>
-        <p>Ces dossiers passent par une IA installée chez vous. Les autres peuvent être anonymisés, puis envoyés à une IA en&nbsp;ligne.</p>
+      <Bloc id="chez-vous" nom="Chez vous" large titre={<>Vos dossiers confidentiels restent chez&nbsp;vous</>}>
+        <p>Ces dossiers passent par une IA installée chez vous, qui vous appartient. Les autres peuvent être anonymisés, puis envoyés à une IA en&nbsp;ligne.</p>
+        <div className="agent-anatomie" aria-hidden="true"><Scene B={B} nom="modeles-locaux" poster="modeles-locaux.webp" differe /></div>
         <p>Tom et Gabriel ont déjà installé des IA qui gardent les données dans l'entreprise. Ils ont aussi mis en place des outils qui anonymisent les documents avant leur&nbsp;envoi.</p>
       </Bloc>
 
@@ -61,7 +72,7 @@ export function Page({ B, pages }) {
 
       <Suite href={lien(B, pages, 'audit/', 'audit')}>D'abord, nous passons du temps avec vos&nbsp;équipes</Suite>
 
-      <Fin B={B} bouton="Posez votre question" titre={<>Vous vous demandez quelles données vous pouvez confier à une&nbsp;IA&nbsp;?</>} />
+      <Fin B={B} demande="donnees" bouton="Parlons de vos données" titre={<>Vous vous demandez quelles données vous pouvez confier à une&nbsp;IA&nbsp;?</>} />
     </main>
   );
 }
