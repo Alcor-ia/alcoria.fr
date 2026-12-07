@@ -5,6 +5,8 @@ description: Écrire ou enrichir une page « L'IA pour [métier] » (apps/site/c
 
 # Une page métier
 
+**Rubrique en pause.** Les pages métiers ne sont ni construites ni liées depuis le 7 décembre 2026 (Tom : l'offre et les livrables d'abord, le SEO plus tard). Pour les réactiver, retire `metiers` de `enPause` dans `apps/site/site.config.json` et remets l'entrée dans `RUBRIQUES` (`apps/site/src/app/offres.js`). Les fiches de formation sont en pause aussi : une page métier ne lie plus de fiche.
+
 Le gabarit, les champs, la liste des métiers et les règles bloquantes sont dans `docs/seo/programmatique.md` (gabarit 1). Le texte suit `.claude/rules/copy.md`. Les lecteurs : `docs/audience.md`.
 
 ## Le principe

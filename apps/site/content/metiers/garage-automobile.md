@@ -18,7 +18,7 @@ taches:
     outil: assistant
   - tache: "Répondre aux avis en ligne"
     ia: "Un brouillon de réponse pour chaque avis, posé, qui reprend les faits du dossier"
-    reste: "Ce qu'on reconnaît, ce qu'on propose, et la publication"
+    reste: "Ce que vous reconnaissez, ce que vous proposez, et la publication"
     donnees: publiques
     outil: assistant
   - tache: "Relancer les factures des clients professionnels"
@@ -45,6 +45,7 @@ cadre:
 ne_pas_faire: "L'IA ne pose pas de diagnostic à la place du mécanicien et n'envoie jamais une demande d'accord ou une réponse publique sans relecture."
 voisins: [transport-routier, serrurier-metallier, entreprise-nettoyage]
 formation: ia-devis-factures-mails
+offres: [agent-ia, outils-sur-mesure]
 articles: []
 sources:
   - titre: "ANFA, Autofocus n° 119 : enjeux et usages de l'intelligence artificielle dans les services de l'automobile"
@@ -91,7 +92,13 @@ Elle ne diagnostique pas. Elle propose une piste à partir d'un bruit décrit au
 
 ## Par où commencer
 
-Commencez par la demande d'accord pour les travaux en plus. La première conversation part de ce que vous pensez de l'IA, méfiant ou curieux. Avec un garagiste méfiant, Tom montre d'abord l'outil sur cette seule demande d'accord. Chaque message passe par vous avant de partir chez le client. Le document remis dit ce que la plaque, le kilométrage et vos remises peuvent ou non quitter le garage. Le [guide sur les données confidentielles](/guides/ia-donnees-confidentielles/) détaille les options. La [formation devis, factures et relances](/formations/ia-devis-factures-mails/) se fait sur vos propres devis d'atelier. Le déroulé de la visite est sur [la page d'accueil](/#audit).
+Commencez par la demande d'accord pour les travaux en plus.
+
+Le premier rendez-vous part de ce que vous pensez de l'IA, méfiant ou curieux. Nous vous expliquons ensuite comment travaille un garage où des agents d'IA préparent les messages et les relances. Puis nous venons à deux, passer du temps à l'atelier et au secrétariat. Le [déroulé de l'audit](/audit/) est sur sa page.
+
+Après l'audit, nous construisons avec vous, en commençant par cette demande d'accord. Chaque message passe par vous avant de partir chez le client. La [formation devis, factures et relances](/formations/ia-devis-factures-mails/) se fait sur vos propres devis d'atelier. Les relances de factures et les rappels d'entretien conviennent à [un agent](/agent-ia/), branché sur votre logiciel. Nous pouvons aussi remplacer ce logiciel par un [outil fait pour votre garage](/outils-sur-mesure/).
+
+Pour la plaque, le kilométrage et vos remises, nous décidons avec vous de [ce qui peut quitter le garage](/donnees-ia/). Les relances de factures sont aussi traitées sur la page [entreprise du bâtiment](/ia-pour/entreprise-batiment/).
 
 ## Questions fréquentes
 

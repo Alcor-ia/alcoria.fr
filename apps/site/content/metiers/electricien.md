@@ -18,7 +18,7 @@ taches:
     outil: skill
   - tache: "Écrire le rapport d'intervention"
     ia: "Un rapport lisible depuis la note vocale du technicien : panne trouvée, travaux faits, ce qui reste à prévoir"
-    reste: "Le constat technique et ce qu'on recommande au client"
+    reste: "Le constat technique et ce que vous recommandez au client"
     donnees: internes
     outil: skill
   - tache: "Monter le planning des interventions"
@@ -53,6 +53,7 @@ cadre:
 ne_pas_faire: "L'IA ne dimensionne pas une ligne, ne choisit pas une protection et ne remplit jamais seule une attestation de conformité."
 voisins: [plombier-chauffagiste, entreprise-batiment, climatisation-frigoriste]
 formation: ia-devis-factures-mails
+offres: [agent-ia, outils-sur-mesure]
 articles: []
 sources:
   - titre: "Ministère de la Transition écologique, Sécurité des installations électriques et gaz"
@@ -97,7 +98,13 @@ Elle répond avec aplomb à des questions de norme, et se trompe. Une section de
 
 ## Par où commencer
 
-Commencez par le rapport d'intervention ou le devis de rénovation. Vous les écrivez souvent, et une erreur s'y voit vite à la relecture. Tom demande aussi quelle tâche vous pèse le plus, pas seulement laquelle prend du temps. Si c'est le dossier d'attestation tapé après le chantier, l'outil commence par là. Il se fabrique avec vous, et vous l'essayez sur le relevé d'un vrai chantier presque le jour même. Le document remis dit aussi quels schémas et quelles photos peuvent quitter l'atelier. Le [guide sur les données confidentielles](/guides/ia-donnees-confidentielles/) explique ces choix. La [formation devis, factures et relances](/formations/ia-devis-factures-mails/) se fait sur vos propres devis. Les dépannages de chauffage sont traités sur la page [plombier chauffagiste](/ia-pour/plombier-chauffagiste/).
+Commencez par le rapport d'intervention ou le devis de rénovation. Vous les écrivez souvent, et une erreur s'y voit vite à la relecture.
+
+Au premier rendez-vous, nous parlons de ce que vous pensez de l'IA et de ce qu'elle pourrait préparer chez vous. Puis nous venons à deux, et chacun nous dit quelles tâches lui prennent du temps ou lui pèsent. Si c'est le dossier d'attestation tapé après le chantier, nous commençons par là. La page [Comment se passe l'audit](/audit/) décrit ces étapes.
+
+Après l'audit, nous construisons avec vous, et vous essayez l'outil sur le relevé d'un vrai chantier. Dans la [formation devis, factures et relances](/formations/ia-devis-factures-mails/), chacun fabrique un skill sur ses propres devis. Pour le planning des interventions, nous pouvons brancher [un agent](/agent-ia/) sur votre logiciel, ou fabriquer un [outil sur mesure](/outils-sur-mesure/).
+
+Pour les schémas et les photos de tableau, nous voyons avec vous [ce qui peut quitter l'atelier](/donnees-ia/). Les dépannages de chauffage sont traités sur la page [plombier chauffagiste](/ia-pour/plombier-chauffagiste/).
 
 ## Questions fréquentes
 

@@ -1,10 +1,10 @@
 # Alcoria
 
-Le site d'Alcoria (landing et blog) et le petit serveur qui le sert. Tout tourne avec [Bun](https://bun.sh), sans npm.
+Le site d'Alcoria (landing, pages d'offre et contenus) et le petit serveur qui le sert. Tout tourne avec [Bun](https://bun.sh), sans npm.
 
 ```
 apps/
-  site/      générateur statique : pages en React rendues en HTML au build, scènes three.js, blog en Markdown
+  site/      générateur statique : pages en React rendues en HTML au build, scènes three.js, contenus en Markdown
   serveur/   serveur bun pour le VPS : sert apps/site/dist et envoie le formulaire de contact par mail (Resend)
 ```
 
@@ -13,20 +13,20 @@ apps/
 bun install
 bun run dev                # rebuild auto + aperçu local sur http://localhost:8080
 bun run build              # produit apps/site/dist/
-bun run build --drafts     # inclut les articles en brouillon
-bun test                   # tests du serveur
+bun run build --drafts     # inclut les pages en brouillon
+bun test                   # tests du serveur, du contenu, du « nous » et de la marque
 bun run test:ecrans        # captures sur 12 tailles d'écran + débordements horizontaux
 bun run start              # lance le serveur (lit .env à la racine)
 ```
 
 ## Le site (`apps/site`)
 - `site.config.json` : nom, domaine, description, ville, zones, prestations, auteurs. Source unique des données SEO.
-- `build.js` : rend les pages React en HTML, puis écrit le blog, `sitemap.xml`, `robots.txt`, `llms.txt`, `blog/rss.xml` et les données structurées JSON-LD. Aucun JavaScript n'est nécessaire pour lire le site.
-- `src/app/` : les pages et leurs morceaux en React (`Accueil.jsx`, `Blog.jsx`, `Nav.jsx`, `Pied.jsx`…). `src/app/ui/` : composants [shadcn/ui](https://ui.shadcn.com).
+- `build.js` : rend les pages React en HTML, puis écrit les contenus de `content/`, `sitemap.xml`, `robots.txt`, `llms.txt` et les données structurées JSON-LD. Aucun JavaScript n'est nécessaire pour lire le site.
+- `src/app/` : les pages et leurs morceaux en React. L'accueil (`Accueil.jsx`), les pages d'offre (`Audit.jsx`, `Formation.jsx`, `Outils.jsx`, `Agent.jsx`, `Suivi.jsx`, `Donnees.jsx`, bâties avec `Offre.jsx`), les pages de contenu (`Contenu.jsx`), À propos, contact et 404 (`Pages.jsx`), le menu et le pied (`Nav.jsx`, `Pied.jsx`). `offres.js` liste les pages d'offre et les démos pour tous les liens internes. `Marque.jsx` pose le logo d'une marque citée, `AgentSchema.jsx` dessine le schéma d'un agent. `src/app/ui/` : composants [shadcn/ui](https://ui.shadcn.com).
 - `src/css/style.css` : le design system maison (palette, typo, boutons, sections). `src/css/ui.css` : Tailwind, seulement pour les composants shadcn, avec les couleurs et les polices du site. Les deux sont fusionnés au build.
 - `src/js/` : le comportement dans le navigateur. `main.js` (léger) charge le reste à la demande : `scenes3d.js` (three.js), `contact.js` (React, seulement près du formulaire), plus la plongée dans l'étoile (`plonge.js`), la barre du haut et le pied de page.
-- `src/3d/` : les scènes du studio 3D utilisées ici (`fusion-or` en haut, `marque-conseil-audit`, `marque-conseil-formation`).
-- `content/blog/*.md` : les articles. `public/` : polices, affiches et vidéos des scènes, image de partage, favicon.
+- `src/3d/` : les scènes du studio 3D, une par fichier dans `src/3d/scenes/` (`fusion-or` en haut de l'accueil, puis celles des pages d'offre et de la 404).
+- `content/` : exemples, formations, pages métiers, en Markdown (formats : `.claude/rules/contenu.md`). Seuls les exemples sont construits : le blog, les guides, les fiches de formation et les pages métiers sont en pause. `public/` : polices, affiches et vidéos des scènes, image de partage, favicon, et `public/demo/` (la démo d'un outil sur mesure et l'exemple de document d'audit, copiés tels quels).
 
 Sur téléphone, les scènes sont des vidéos en boucle ; celle du haut est remplacée par la vraie scène 3D dès qu'elle est prête, pour que la plongée reste nette.
 
@@ -37,12 +37,14 @@ cd apps/site && bunx shadcn@latest add <nom>
 Il arrive dans `src/app/ui/` et prend tout seul les couleurs du site (`src/css/ui.css`). Le bouton (`ui/button.jsx`) reprend les styles maison `.btn`.
 
 ### Écrire un article
+Le blog, les guides, les fiches de formation et les pages métiers sont en pause depuis le 7 décembre 2026 : `"enPause": ["blog", "guides", "formations", "metiers"]` dans `site.config.json` (Tom : l'offre et les livrables d'abord, le SEO plus tard). Rien n'est construit ni lié, même avec `--drafts`, et le flux RSS n'est pas écrit. Pour réactiver une rubrique, retirer son nom de la liste. Les étapes ci-dessous valent à ce moment-là.
+
 1. Copier `apps/site/content/blog/_exemple.md` en `mon-sujet.md` (l'adresse sera `/blog/mon-sujet/`).
 2. Remplir `titre`, `description`, `date`, `auteur` (`tom` ou `gabriel`), `tags`. Garder `brouillon: true` jusqu'à la relecture.
 3. Le premier paragraphe répond à la question du titre. Une section `## Questions fréquentes` avec des `### Question ?` devient des données FAQ.
 4. `bun run build --drafts` pour relire, puis retirer `brouillon: true`.
 
-Le lien « Blog » apparaît dans la barre et le pied de page à partir du premier article publié. Avec Claude : skill `blog-alcoria`.
+Une fois le blog réactivé, remettre l'entrée « Blog » dans `RUBRIQUES` (`src/app/offres.js`), que lisent le menu et le pied de page. Avec Claude : skill `blog-alcoria`.
 
 ## En ligne : Cloudflare (`apps/worker`)
 Le site tourne sur Cloudflare, pas sur le VPS : il reste en ligne quand le VPS redémarre ou tombe.

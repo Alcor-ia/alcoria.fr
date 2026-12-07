@@ -1,25 +1,49 @@
 import { Button } from './ui/button.jsx';
 import { Scene } from './Scene.jsx';
+import cfg from '../../site.config.json';
+import { versPage } from './offres.js';
 
 // Building blocks shared by the offer pages (/formation-ia/, /outils-sur-mesure/, /agent-ia/, /suivi-ia/,
 // /donnees-ia/), on the layout of /audit/: the header has the text on the left and the scene on the right
 // (Tom, 5 December 2026: « met l'animation à droite du header tjrs »), then one section per block, the title
-// on the left (sticky on desktop), the text on the right. Styles: .audit-p-* in style.css.
+// on the left (sticky on desktop), the text on the right, the price, the way to the next offer and the contact
+// band. Each section names itself for the side index, as on the landing. Styles: .audit-p-* in style.css.
 
-export const Contact = ({ B, children = 'Écrire à Tom et Gabriel' }) => (
-  <Button asChild><a href={`${B}#contact`}>{children} <span className="fl" aria-hidden="true">→</span></a></Button>
+// Button labels: .claude/rules/copy.md rule 14 (« Demander… », « Parlons de… » or an imperative, 2 to 4 words).
+// demande: the offer the button speaks of (a key of DEMANDES in ContactForm.jsx): the form then opens with a first
+// sentence about it, so « Demander une formation » does not land on an empty form (Tom, 7 December 2026: buttons
+// that fit where the reader is).
+export const Contact = ({ B, demande, children = 'Parlons de votre projet' }) => (
+  <Button asChild><a href={`${B}${demande ? `?demande=${demande}` : ''}#contact`}>{children} <span className="fl" aria-hidden="true">→</span></a></Button>
 );
 
-/** header: breadcrumb, h1, one paragraph, the contact button (contact={false} drops it); the scene on the right */
-export function Tete({ B, fil, titre, intro, scene, contact = true }) {
+/** the proof of the landing's hero (Tom, 6 and 7 December 2026): the rating (4,8, Tom's rounding of 4,81) and the
+    number of people trained, the two figures of .claude/rules/copy.md rule 6. Plain text, gold figures, no border
+    or fill. A link when href is given. Styles: .preuve */
+export function Preuve({ href }) {
+  const E = href ? 'a' : 'p';
   return (
-    <section className="audit-p-tete">
+    <E className="preuve" href={href}>
+      <span className="preuve-note">
+        <span className="etoiles" aria-hidden="true">★★★★★</span>
+        <span><strong>4,8</strong><small>/5</small><span className="sr"> de note moyenne en fin de formation</span></span>
+      </span>
+      <span className="preuve-nb"><strong>+150</strong><small>personnes&nbsp;formées</small></span>
+    </E>
+  );
+}
+
+/** header: breadcrumb, h1, one paragraph, the contact button (bouton = its label, contact={false} drops it) with
+    the proof next to it when preuve is set; the scene on the right */
+export function Tete({ B, fil, titre, intro, scene, contact = true, bouton, preuve, demande }) {
+  return (
+    <section className="audit-p-tete" data-sommaire={fil}>
       <div className="audit-p-tete-grid">
         <div className="audit-p-tete-txt">
           <nav className="fil" aria-label="Fil d'Ariane"><a href={B || './'}>Accueil</a> / {fil}</nav>
           <h1>{titre}</h1>
           {intro && <p className="grand">{intro}</p>}
-          {contact && <p><Contact B={B} /></p>}
+          {contact && <div className="hero-cta"><Contact B={B} demande={demande}>{bouton}</Contact>{preuve && <Preuve />}</div>}
         </div>
         <div className="audit-p-sym" aria-hidden="true">
           <Scene B={B} dpr="1.5" {...scene} />
@@ -29,10 +53,11 @@ export function Tete({ B, fil, titre, intro, scene, contact = true }) {
   );
 }
 
-/** one section: title on the left, content on the right; fond = the light grey background */
-export function Bloc({ id, titre, fond, children }) {
+/** one section: title on the left, content on the right; fond = the light grey background; large = the content
+    under the title, on the full width; nom = its name in the side index (js/sommaire.js) */
+export function Bloc({ id, nom, titre, fond, large, children }) {
   return (
-    <section className={`audit-p-sec${fond ? ' audit-p-doc' : ''}`} id={id}>
+    <section className={`audit-p-sec${fond ? ' audit-p-doc' : ''}${large ? ' audit-p-large' : ''}`} id={id} data-sommaire={nom}>
       <div className="wrap audit-p-grid">
         <h2 className="audit-p-h2">{titre}</h2>
         <div className="audit-p-txt">{children}</div>
@@ -53,30 +78,69 @@ export const Liens = ({ liens }) => (
   <ul className="audit-p-liens">{liens.map(([href, t]) => <li key={href}><a href={href}>{t}</a></li>)}</ul>
 );
 
-/** price block, figures from site.config.json only (rendered by the page with the config passed in) */
-export function Prix({ lignes, note }) {
+/** an amount of the grid (site.config.json, offres.<cle>: montant, par, personne, des) */
+export function Montant({ cle }) {
+  const o = cfg.offres[cle];
+  return <>{o.des && <small>à partir de </small>}{o.montant.toLocaleString('fr-FR').replace(/\s/g, '\u00a0')}&nbsp;€<small>HT{o.par ? `/${o.par}` : ''}{o.personne ? ' et par personne' : ''}</small></>;
+}
+
+/** price block: every price is an example and a minimum (Tom, 6 and 7 December 2026), so the landing's sentence always comes
+    first, then the page's own note, the lines [title, text, key of the grid] and the link to all the prices */
+export function Prix({ B, lignes, note, demande }) {
   return (
-    <section className="audit-p-sec audit-p-prix" id="prix">
+    <section className="audit-p-sec audit-p-prix" id="prix" data-sommaire="Le prix">
       <div className="wrap audit-p-grid">
         <h2 className="audit-p-h2">Le prix</h2>
         <div className="audit-p-txt">
-          <ul className="tarifs">
-            {lignes.map(([h, p, montant]) => <li key={h}><div><h3>{h}</h3>{p && <p>{p}</p>}</div><span className="montant">{montant}</span></li>)}
-          </ul>
+          <p>Ce sont des prix d'exemple, et des minimums. Nous chiffrons le vôtre avec vous, selon votre taille et vos&nbsp;besoins.</p>
           {note && <p>{note}</p>}
+          <ul className="tarifs">
+            {lignes.map(([h, p, cle]) => <li key={h}><div><h3>{h}</h3>{p && <p>{p}</p>}</div><span className="montant"><Montant cle={cle} /></span></li>)}
+          </ul>
+          <p className="lien-detail"><a href={`${B}#prix`}>Tous nos prix <span aria-hidden="true">→</span></a></p>
+          <p className="prix-devis"><Contact B={B} demande={demande}>Demander un devis</Contact></p>
         </div>
       </div>
     </section>
   );
 }
 
-/** the dark closing band with the contact button */
-export function Fin({ B, titre }) {
+/** the neighbouring pages, one block on every offer page, before the price: the other offers that help here, the
+    hubs of content/ that are not paused (exemples) and the two demos. vers = chemins of offres.js, chosen by the
+    page; a hub without pages is skipped, a draft offer page gives its section of the landing.
+    Reason: Tom, 7 December 2026 (« il y a plein de pages qui n'ont pas de lien interne »). Styles: .voisins */
+export function Voisins({ B, pages, vers }) {
+  const liens = vers.map(c => versPage(B, pages, c)).filter(Boolean);
+  if (!liens.length) return null;
   return (
-    <section className="contact audit-p-fin">
+    <section className="audit-p-sec voisins" id="voir-aussi" data-sommaire="À voir aussi">
+      <div className="wrap audit-p-grid">
+        <h2 className="audit-p-h2">À voir aussi</h2>
+        <div className="audit-p-txt">
+          <ul className="audit-p-liens">
+            {liens.map(l => <li key={l.href}><a href={l.href}><span><b>{l.nom}</b><small>{l.texte}</small></span></a></li>)}
+          </ul>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/** the way to the next offer: one line, the landing's own title for it */
+export const Suite = ({ href, children }) => (
+  <section className="audit-p-suite">
+    <a className="wrap" href={href}><span>{children}</span><span className="fl" aria-hidden="true">→</span></a>
+  </section>
+);
+
+/** the dark closing band with the contact button */
+export function Fin({ B, titre, bouton, demande }) {
+  return (
+    <section className="contact audit-p-fin" id="ecrire" data-sommaire="Nous écrire">
       <div className="wrap">
         <h2 className="h2">{titre}</h2>
-        <Contact B={B} />
+        <Contact B={B} demande={demande}>{bouton}</Contact>
+        <p className="relais">Nous vous répondons sous 24&nbsp;heures.</p>
       </div>
     </section>
   );

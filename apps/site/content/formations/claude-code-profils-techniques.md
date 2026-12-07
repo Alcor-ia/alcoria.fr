@@ -11,23 +11,23 @@ faits: ["base:formation-claude-tom", "base:formation-profils-tom", "base:tom-usa
 brouillon: true
 ---
 
-Alcoria n'a pas encore de journée dédiée à Claude Code. Tom s'en sert déjà pour son propre travail, par exemple pour produire des vidéos et des diaporamas. Pour des développeurs, la [formation d'initiation](/formations/initiation-ia-equipe/) prend des exemples de leur métier, comme les tickets ou les user stories.
+Nous n'avons pas encore de journée dédiée à Claude Code. Tom s'en sert déjà pour son propre travail, par exemple pour produire des vidéos et des diaporamas. Pour des développeurs, la [formation d'initiation](/formations/initiation-ia-equipe/) prend des exemples de leur métier, comme les tickets ou les user stories.
 
 ## Ce que vos développeurs peuvent déjà travailler
 
-Dans l'initiation, Tom adapte les exemples aux développeurs :
+Dans l'initiation, nous adaptons les exemples aux développeurs :
 
 - gérer les tickets et en concevoir un ;
 - rédiger le compte rendu de sprint ;
 - développer une user story complète ;
 - écrire un skill de tests automatisés.
 
-Un skill est une compétence métier expliquée par écrit, pour que l'IA la reproduise. La journée [écrire ses propres skills](/formations/ecrire-ses-skills/) va plus loin sur ce point.
+Un skill décrit votre façon de faire une tâche, pour que l'IA la refasse comme vous. Chacun fabrique le sien avec nous pendant [la formation](/formation-ia/), c'est compris. La journée [écrire ses propres skills](/formations/ecrire-ses-skills/) va plus loin sur ce point.
 
 ## Questions fréquentes
 
 ### Combien coûte la formation ?
-Un prix à la journée, affiché dans [nos tarifs](/#prix). Les abonnements et la consommation d'API sont en plus.
+Le prix d'une journée, donné en exemple, est sur la page [La formation](/formation-ia/#prix).
 
 ### Et la journée Claude ?
 La [journée Claude](/formations/claude-pour-equipe/) se fait sur Claude Desktop, pour toute l'équipe. Nous y codons un connecteur si un logiciel de l'entreprise en a besoin.

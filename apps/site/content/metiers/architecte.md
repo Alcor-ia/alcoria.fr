@@ -48,6 +48,7 @@ cadre:
 ne_pas_faire: "Prendre une décision de conception, présenter comme réalisé un projet généré, inventer une référence ou analyser seule les offres sans lecture classique en parallèle."
 voisins: [maitre-oeuvre, bureau-etudes, economiste-construction]
 formation: ia-redaction-rapports
+offres: [outils-sur-mesure, demo/outil]
 exemple: synthese-comptes-rendus-reunion
 articles: []
 sources:
@@ -87,7 +88,7 @@ Un règlement de PLU ou un rapport de sol se résume en une page, avec le renvoi
 
 Les plans d'une maison, son adresse et le budget du client restent à l'agence. [Économie Matin](https://www.economiematin.fr/?p=228752) a rendu compte du rapport de l'Ordre le 23 juillet 2026. L'Ordre y situe le risque dans les plans envoyés à des services mal sécurisés. Il vise aussi les outils gratuits dont on ignore les conditions de réutilisation.
 
-Le rapport demande à chaque agence de fixer les outils autorisés, les données utilisables et les validations exigées. Dans une agence de six personnes, cela tient en une page. On y écrit par exemple que les plans clients ne vont que dans l'outil choisi par l'agence, hébergé en Europe.
+Le rapport demande à chaque agence de fixer les outils autorisés, les données utilisables et les validations exigées. Dans une agence de six personnes, cela tient en une page. Vous y écrivez par exemple que les plans clients ne vont que dans l'outil choisi par l'agence, hébergé en Europe.
 
 ## Ce qu'elle fait mal
 
@@ -99,7 +100,15 @@ Sans consigne, l'outil confond une observation de DET et une réserve de récept
 
 ## Par où commencer
 
-Partez du compte rendu de chantier, que vous écrivez chaque semaine. Tom regarde d'abord l'agence travailler : qui prend les notes en réunion, et qui les met au propre. Ensuite seulement, il en parle avec l'architecte qui dirige l'agence, pour vérifier que l'image correspond. Le document remis dessine ce circuit, puis le même avec l'IA, en plusieurs versions. L'[exemple d'outil pour les comptes rendus de réunion](/exemples/synthese-comptes-rendus-reunion/) montre ce que nous pouvons installer ensuite. Dans la [formation à la rédaction de rapports](/formations/ia-redaction-rapports/), chacun part de ses propres comptes rendus. Si vous travaillez avec un [bureau d'études](/ia-pour/bureau-etudes/), les mêmes règles de partage des plans valent des deux côtés. La démarche complète est sur [la page d'accueil](/#audit).
+Partez du compte rendu de chantier, que vous écrivez chaque semaine.
+
+Nous commençons par un rendez-vous avec vous. Vous nous dites comment vous voyez l'IA dans votre agence. Nous vous montrons ensuite ce que des agents d'IA pourraient y préparer, comme la notice du permis.
+
+Puis nous venons à deux dans l'agence. Chacun nous dit ce qu'il reçoit, ce qu'il transmet et le temps que ça prend. Le document que nous vous remettons dessine ce circuit, puis le même avec l'IA. La page [Comment se passe l'audit](/audit/) le détaille.
+
+Après l'audit, nous construisons avec vous. Le format de vos comptes rendus tient dans un skill. Chacun fabrique le sien pendant la [formation à la rédaction de rapports](/formations/ia-redaction-rapports/). L'[exemple de skill pour les comptes rendus de réunion](/exemples/synthese-comptes-rendus-reunion/) montre à quoi il ressemble. Quand une tâche touche vos autres logiciels, nous fabriquons un [outil sur mesure](/outils-sur-mesure/).
+
+Si vous travaillez avec un [bureau d'études](/ia-pour/bureau-etudes/), les mêmes règles de partage des plans valent des deux côtés. La page [Vos données et l'IA](/donnees-ia/) explique comment nous classons vos plans avec vous.
 
 ## Questions fréquentes
 

@@ -7,7 +7,7 @@ if (mc?.registerTool) {
   const outils = [
     {
       name: 'lire_page',
-      description: "Lit une page du site d'Alcoria en Markdown. Chemin depuis la racine : / (accueil), /audit/, /a-propos/, /contact/. La liste est dans /llms.txt.",
+      description: "Lit une page du site d'Alcoria en Markdown. Chemin depuis la racine : / (accueil), /audit/, /agent-ia/, /a-propos/, /contact/. La liste est dans /llms.txt.",
       inputSchema: { type: 'object', properties: { chemin: { type: 'string', description: 'Chemin de la page, par exemple /audit/' } }, required: ['chemin'] },
       annotations: { readOnlyHint: true },
       async execute({ chemin }) {
@@ -17,7 +17,7 @@ if (mc?.registerTool) {
     },
     {
       name: 'ecrire_a_alcoria',
-      description: "Envoie un message à Tom et Gabriel, d'Alcoria, qui répondent par e-mail. Seulement à la demande de la personne, avec son vrai nom, sa vraie adresse et un message qu'elle a relu.",
+      description: "Envoie un message à Alcoria, qui répond par e-mail sous 24 heures. Seulement à la demande de la personne, avec son vrai nom, sa vraie adresse et un message qu'elle a relu.",
       inputSchema: { type: 'object', properties: { nom: { type: 'string' }, email: { type: 'string', format: 'email' }, message: { type: 'string' } }, required: ['nom', 'email', 'message'] },
       async execute({ nom, email, message }) {
         const r = await fetch('/api/contact', { method: 'POST', headers: { 'content-type': 'application/json', accept: 'application/json' }, body: JSON.stringify({ nom, email, message }) });

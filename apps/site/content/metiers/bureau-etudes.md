@@ -52,6 +52,7 @@ cadre:
 ne_pas_faire: "Dimensionner un ouvrage, produire une note de calcul que personne ne refait, ou citer une norme sans que l'ingénieur ait vérifié la version en vigueur."
 voisins: [economiste-construction, maitre-oeuvre, architecte]
 formation: ia-redaction-rapports
+offres: [outils-sur-mesure, demo/outil]
 exemple: skill-rapports-meme-format
 articles: []
 sources:
@@ -93,7 +94,7 @@ Après une réunion de synthèse, l'IA remet vos notes au format du bureau. Elle
 
 Les rapports d'incident, les notes de conception et les plans de réseau restent au bureau. [Techniques de l'Ingénieur](https://www.techniques-ingenieur.fr/actualite/articles/quand-les-ingenieurs-automatisent-leur-travail-sans-le-dire-161507/) les citait en exemple le 21 septembre 2026, d'après l'étude ADESATT. Parmi les ingénieurs qui utilisent l'IA, 39 % disent que leur hiérarchie le sait. Et 57 % n'ont aucun cadre dans leur entreprise.
 
-Le [manifeste de Syntec-Ingénierie](https://www.syntec-ingenierie.fr/app/uploads/2025/10/SYNTEC-INGENIERIE_MANIFESTE-IA.pdf) d'octobre 2025 engage la branche sur la confidentialité des données confiées. Il demande aussi une supervision humaine qualifiée. Dans un bureau de quinze personnes, on liste les marchés qui portent une clause de confidentialité. Leurs pièces restent sur un outil hébergé en Europe, voire installé au bureau.
+Le [manifeste de Syntec-Ingénierie](https://www.syntec-ingenierie.fr/app/uploads/2025/10/SYNTEC-INGENIERIE_MANIFESTE-IA.pdf) d'octobre 2025 engage la branche sur la confidentialité des données confiées. Il demande aussi une supervision humaine qualifiée. Dans un bureau de quinze personnes, listez les marchés qui portent une clause de confidentialité. Leurs pièces restent sur un outil hébergé en Europe, voire installé au bureau.
 
 ## Ce qu'elle fait mal
 
@@ -105,7 +106,15 @@ Surtout, l'outil ne voit pas le site. Un CCTP propre sur le papier peut ignorer 
 
 ## Par où commencer
 
-Prenez un livrable que le bureau produit chaque semaine, le compte rendu ou le CCTP d'un lot. Tom s'assoit d'abord à côté du chargé d'affaires qui le rédige, et le regarde faire sans intervenir. Il voit où partent les allers-retours entre le CCTP, le programme et l'APD. Gabriel, qui cite l'ingénierie parmi les métiers qu'il connaît, isole ce qui se vérifie par programme. Une quantité comparée au métré en fait partie. L'outil se construit ensuite avec vous, et vous l'essayez sur un CCTP en cours. L'[exemple d'outil qui met les rapports au même format](/exemples/skill-rapports-meme-format/) montre à quoi il ressemble. Pour former l'équipe d'abord, voyez la [formation à la rédaction de rapports](/formations/ia-redaction-rapports/). Le déroulé de la visite est sur [la page d'accueil](/#audit).
+Prenez un livrable que le bureau produit chaque semaine, le compte rendu ou le CCTP d'un lot.
+
+Lors du premier rendez-vous, vous nous dites ce que vous pensez de l'IA au bureau. Nous vous expliquons comment travaille une entreprise où des agents d'IA préparent une partie des pièces écrites. Nous prenons nos exemples chez vous, comme le CCTP ou le mémoire technique.
+
+Nous passons ensuite du temps avec vos chargés d'affaires, à deux, dans vos locaux. Chacun nous montre son travail, par exemple les allers-retours entre le CCTP, le programme et l'APD. Le [déroulé de l'audit](/audit/) est sur sa page.
+
+Après l'audit, nous construisons avec vous, et vous essayez l'outil sur un CCTP en cours. Un format de rapport tient dans un skill, que chacun fabrique pendant la [formation à la rédaction de rapports](/formations/ia-redaction-rapports/). L'[exemple de skill qui met les rapports au même format](/exemples/skill-rapports-meme-format/) en montre un. Pour aller plus loin, nous fabriquons un [outil sur mesure](/outils-sur-mesure/), branché sur vos logiciels métier. [La démo d'un éditeur de rapports](/demo/outil/) donne une idée du résultat.
+
+Pour les marchés à clause de confidentialité, nous décidons avec vous de [ce qui peut partir en ligne](/donnees-ia/).
 
 ## Questions fréquentes
 

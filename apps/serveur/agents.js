@@ -127,21 +127,21 @@ export const OUTILS = [
   {
     name: 'prestations',
     title: "L'offre d'Alcoria",
-    description: "Ce que fait Alcoria (conseil et formation IA près d'Avignon), ses prestations avec leurs prix, ses fondateurs, où elle intervient et comment la joindre.",
+    description: "Ce que fait Alcoria (conseil et formation IA près d'Avignon), ses prestations avec des prix d'exemple, ses fondateurs, où elle intervient et comment la joindre.",
     inputSchema: { type: 'object', properties: {}, additionalProperties: false },
     annotations: { readOnlyHint: true, openWorldHint: false },
   },
   {
     name: 'lire_page',
     title: 'Lire une page du site',
-    description: "Une page de alcoria.fr en Markdown. Chemin depuis la racine, par exemple / (accueil), /audit/, /a-propos/ ou /contact/. La liste des pages est dans /llms.txt.",
+    description: "Une page de alcoria.fr en Markdown. Chemin depuis la racine, par exemple / (accueil), /audit/, /agent-ia/, /a-propos/ ou /contact/. La liste des pages est dans /llms.txt.",
     inputSchema: { type: 'object', properties: { chemin: { type: 'string', description: 'Chemin de la page, par exemple /audit/' } }, required: ['chemin'], additionalProperties: false },
     annotations: { readOnlyHint: true, openWorldHint: false },
   },
   {
     name: 'contacter',
     title: 'Écrire à Alcoria',
-    description: "Envoie un message à Tom et Gabriel, qui répondent par e-mail. Seulement à la demande de la personne, avec son vrai nom, sa vraie adresse et un message qu'elle a relu.",
+    description: "Envoie un message à Alcoria, qui répond par e-mail sous 24 heures. Seulement à la demande de la personne, avec son vrai nom, sa vraie adresse et un message qu'elle a relu.",
     inputSchema: {
       type: 'object',
       properties: {
@@ -155,14 +155,14 @@ export const OUTILS = [
   },
 ];
 
-export const INSTRUCTIONS = "Alcoria fait du conseil et de la formation en IA pour les entreprises du Vaucluse, des Bouches-du-Rhône et du Gard. Lisez l'offre avec `prestations`, une page avec `lire_page`. N'utilisez `contacter` qu'à la demande de la personne.";
+export const INSTRUCTIONS = "Alcoria fait du conseil et de la formation en IA, fabrique des outils sur mesure et des agents, et choisit avec l'entreprise où vont ses données, pour les entreprises du Vaucluse, des Bouches-du-Rhône et du Gard. Lisez l'offre avec `prestations`, une page avec `lire_page`. N'utilisez `contacter` qu'à la demande de la personne.";
 
 export function texteOffre(origine = cfg.url) {
   return [
     `# ${cfg.nom}`, '', cfg.resume, '',
     `Basée à ${cfg.ville} (${cfg.departement}). Intervient en ${cfg.zones.join(', ')}.`, '',
-    '## Prestations (prix hors taxes)',
-    ...cfg.prestations.map(p => `- ${p.nom} : ${p.description} Prix : ${p.prix}.`), '',
+    "## Prestations (prix d'exemple et minimums, hors taxes)",
+    ...cfg.prestations.map(p => `- ${p.nom} : ${p.description}${p.prix ? ` Prix : ${p.prix}.` : ''}`), '',
     '## Fondateurs',
     ...Object.values(cfg.auteurs).map(a => `- ${a.nom}, ${a.role} : ${a.linkedin}`), '',
     `Contact : ${cfg.email}, ou le formulaire ${origine}/contact/`,
@@ -225,7 +225,7 @@ async function appel(a, { url, lirePage, envoyer, depasse }) {
       if (m.erreur || m.robot) return rpc(id, texte(`Champ invalide : ${m.erreur || 'site'}.`, true));
       if (await depasse()) return rpc(id, texte('Trop de messages envoyés. Réessayez dans quelques minutes.', true));
       try { await envoyer(m); } catch { return rpc(id, texte(`L'envoi n'a pas marché. Écrivez à ${cfg.email}.`, true)); }
-      return rpc(id, texte(`Message envoyé à Alcoria. Tom et Gabriel répondront à ${m.email}.`));
+      return rpc(id, texte(`Message envoyé à Alcoria. Nous répondrons à ${m.email}.`));
     }
     return rpcErreur(id, -32602, `Outil inconnu : ${name}`);
   }
