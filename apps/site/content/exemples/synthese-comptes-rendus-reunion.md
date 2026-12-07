@@ -1,6 +1,6 @@
 ---
 titre: "Un skill IA pour vos comptes rendus de réunion"
-description: "Exemple d'outil : un skill qui transforme vos notes de réunion en compte rendu au format de l'entreprise, avec les décisions et qui fait quoi."
+description: "Exemple de skill : il transforme vos notes de réunion en compte rendu au format de l'entreprise, avec les décisions et qui fait quoi."
 pour: "Bureaux d'études, maîtres d'œuvre, cabinets, et toute équipe qui tient des réunions de chantier, de client ou d'équipe."
 famille: tous
 outil: skill
@@ -13,7 +13,7 @@ Ce skill transforme vos notes de réunion en compte rendu au format de l'entrepr
 
 La réunion dure une heure, et le compte rendu en prend une autre. Souvent, on l'écrit le lendemain, quand les notes ne veulent plus rien dire. Chacun le rédige à sa façon. Les décisions se perdent dans le texte, et la liste de qui fait quoi manque souvent.
 
-## Ce que fait l'outil
+## Ce que fait le skill
 
 Votre outil d'IA suit le skill et écrit chaque compte rendu au format de l'entreprise.
 
@@ -35,7 +35,7 @@ Il n'enregistre pas la réunion. Quand un point reste flou dans les notes, il le
 
 Au départ, nous convenons avec vous des objectifs et de la façon de mesurer la réussite. Pour Gabriel, l'équipe donne aussi de son temps, pour dire ce qu'elle attend du compte rendu.
 
-Nous partons de vos meilleurs comptes rendus et de votre modèle s'il existe. Tom tient à itérer vite : un outil se construit en une demi-journée à quelques jours. Vous testez le skill sur une réunion réelle presque le jour même, et nous le corrigeons avec vous. Puis nous l'installons pour l'équipe.
+Nous partons de vos meilleurs comptes rendus et de votre modèle s'il existe. Tom tient à itérer vite : un skill se construit en une demi-journée à quelques jours. Vous testez le skill sur une réunion réelle presque le jour même, et nous le corrigeons avec vous. Puis nous l'installons pour l'équipe.
 
 ## Questions fréquentes
 
@@ -52,4 +52,4 @@ Oui. Chaque format de plus est un autre skill, construit de la même façon.
 Le skill fonctionne dans Claude, ChatGPT ou un modèle européen, s'il lit ce format.
 
 ### Pouvons-nous l'écrire nous-mêmes ?
-Oui, c'est l'objet de la formation [« Écrire ses propres skills »](/formations/ecrire-ses-skills/). L'autre exemple d'outil met vos [rapports au même format](/exemples/skill-rapports-meme-format/).
+Oui, c'est l'objet de la formation [« Écrire ses propres skills »](/formations/ecrire-ses-skills/). L'autre exemple de skill met vos [rapports au même format](/exemples/skill-rapports-meme-format/).

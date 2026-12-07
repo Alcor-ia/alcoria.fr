@@ -10,7 +10,7 @@
   "langue": "fr-FR",
   "titre": "Alcoria · Conseil et formation IA près d'Avignon",
   "description": "Conseil et formation IA près d'Avignon. Nous trouvons avec vous où l'IA vous fait gagner du temps, puis formons votre équipe.",
-  "resume": "Alcoria est une société de conseil et de formation en intelligence artificielle installée près d'Avignon (Vaucluse). Elle fait des audits d'entreprise sur place, avec les équipes, pour décider où l'IA a sa place et dans quel ordre, des formations (de la découverte à la pratique sur les outils choisis), des outils sur mesure (d'un skill à la refonte d'un CRM ou d'un ERP), des agents branchés sur les logiciels de l'entreprise, et un suivi mensuel des nouveautés de l'IA.",
+  "resume": "Alcoria est une société de conseil et de formation en intelligence artificielle installée près d'Avignon (Vaucluse). Elle fait des audits d'entreprise sur place, avec les équipes, pour décider où l'IA a sa place et dans quel ordre, des formations (de la découverte à la pratique sur les outils choisis, où chaque participant fabrique un skill pour une de ses tâches), des outils sur mesure (des logiciels simples à utiliser, où des agents d'IA font l'essentiel du travail, jusqu'à la refonte d'un CRM ou d'un ERP), des agents branchés sur les logiciels de l'entreprise, et un suivi mensuel des nouveautés de l'IA.",
   "ville": "Avignon",
   "departement": "Vaucluse",
   "region": "Provence-Alpes-Côte d'Azur",
@@ -29,13 +29,13 @@
     },
     {
       "nom": "Formation IA",
-      "description": "Initiation pour toute l'équipe, ou pratique sur Claude, Claude Code ou Vibe, l'assistant de Mistral.",
+      "description": "Initiation pour toute l'équipe, ou pratique sur Claude, Claude Code ou Vibe, l'assistant de Mistral. Pendant la pratique, chaque participant fabrique un skill pour une de ses tâches.",
       "prix": "1 000 € HT la journée, par groupe de 8 personnes au plus (prix d'exemple)",
       "prixMin": 1000
     },
     {
       "nom": "Outils sur mesure",
-      "description": "Fabrication de l'outil IA dont l'entreprise a besoin.",
+      "description": "Un logiciel fait pour l'entreprise, simple à utiliser, où des agents d'IA font l'essentiel du travail. Il est branché sur ses autres logiciels.",
       "prix": "800 € HT par jour et par personne, au temps passé (prix d'exemple)",
       "prixMin": 800
     },
