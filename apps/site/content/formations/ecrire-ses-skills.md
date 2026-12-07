@@ -37,7 +37,7 @@ Les skills se rangent dans un dossier commun qui garde l'historique des versions
 
 ## Pour qui
 
-Pour Tom, un profil technique sait, après formation, créer des skills et automatiser son propre travail. Les [deux exemples d'outils](/exemples/skill-rapports-meme-format/) montrent ce qu'un skill peut faire, comme mettre vos [comptes rendus de réunion](/exemples/synthese-comptes-rendus-reunion/) au même format.
+Pour Tom, un profil technique sait, après formation, créer des skills et automatiser son propre travail. Les [deux exemples de skills](/exemples/skill-rapports-meme-format/) montrent ce qu'un skill peut faire, comme mettre vos [comptes rendus de réunion](/exemples/synthese-comptes-rendus-reunion/) au même format.
 
 ## Questions fréquentes
 

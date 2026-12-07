@@ -3,8 +3,8 @@ import { Tete, Bloc, Liste, Liens, Prix, Suite, Fin, lien } from './Offre.jsx';
 // /audit/ : what Alcoria does during and after the audit (asked by Tom, 5 December 2026).
 // Facts, all from Tom's and Gabriel's written answers (Base Alcoria, « L'audit d'entreprise », « Les outils sur
 // mesure », 3 December 2026): the first talk with the manager, a simple task shown to the cautious one (Tom),
-// watching the teams work, the time each task takes (Gabriel) and the tasks people dislike (Tom), the managers and
-// the gap between management and teams (Tom), a figure copied from one software to another as a task a program can
+// watching the teams work, the time each task takes (Gabriel) and the tasks people dislike (Tom), nothing forced
+// on the teams for the sake of return (Tom, 7 December 2026, in place of the line on shared priorities), a figure copied from one software to another as a task a program can
 // check (Gabriel's sorting), the report (Tom and Gabriel), then objectives and measures, fast iterations, time
 // measured again and the teams' opinion (Gabriel, Tom).
 // Kept vague on purpose (Tom, 5 December 2026: « c'étaient des hypothèses de ce qu'on imagine », the audit has
@@ -37,7 +37,8 @@ export function Audit({ B, pages }) {
 
       <Bloc id="equipes" nom="Avec vos équipes" titre="Ensuite, nous passons du temps avec vos équipes">
         <p>Chacun nous montre son travail et nous dit quelles tâches lui prennent du temps ou lui pèsent. Par exemple, recopier un montant d'un logiciel à l'autre est une tâche que l'IA peut&nbsp;reprendre.</p>
-        <p>Avec vos responsables, nous regardons aussi si vos équipes ont les mêmes priorités que&nbsp;vous.</p>
+        {/* Tom, 7 December 2026: nobody is forced for the sake of return, and people must still enjoy a job that changes a lot */}
+        <p>Le travail de vos équipes va beaucoup changer. Nous ne leur imposons rien au nom du rendement, et faisons en sorte qu'elles y trouvent encore leur&nbsp;compte.</p>
       </Bloc>
 
       <Bloc id="document" nom="Le document" titre={<>Le document que nous vous remettons après&nbsp;l'audit</>} fond large>

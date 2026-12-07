@@ -1,6 +1,6 @@
 ---
 titre: "Un skill IA pour mettre tous vos rapports au même format"
-description: "Exemple d'outil : un skill qui fait écrire chaque rapport du cabinet avec le même plan et les mêmes contrôles, quel que soit l'auteur."
+description: "Exemple de skill : il fait écrire chaque rapport du cabinet avec le même plan et les mêmes contrôles, quel que soit l'auteur."
 pour: "Cabinets de conseil, bureaux d'études, courtiers, conseillers en patrimoine : tout métier qui rend des rapports."
 famille: dossier
 outil: skill
@@ -13,7 +13,7 @@ Ce skill fait écrire chaque rapport du cabinet avec le même plan et les mêmes
 
 Quand plusieurs personnes écrivent les rapports, le plan et les formules de réserve changent d'un auteur à l'autre. Ce skill fixe la forme pour tout le monde.
 
-## Ce que fait l'outil
+## Ce que fait le skill
 
 L'outil d'IA du cabinet suit le skill chaque fois qu'on lui demande ce type de rapport.
 
@@ -35,7 +35,7 @@ Les conclusions et la relecture restent à la personne qui signe. Le skill ne va
 
 Au départ, nous convenons avec vous des objectifs et de la façon de mesurer la réussite. Gabriel tient à cette cocréation : le cabinet donne aussi de son temps, pour dire ce qu'il attend.
 
-Nous partons ensuite de vos rapports, les bons comme les moins bons. Nous en tirons la structure, les règles d'écriture et les contrôles que personne n'a jamais écrits. Tom tient à itérer vite : un outil se construit en une demi-journée à quelques jours. Vous testez le skill sur un dossier réel presque le jour même, et nous le corrigeons avec vous. Puis nous le confions à l'équipe, et nous décidons qui le fait évoluer quand vos gabarits changent.
+Nous partons ensuite de vos rapports, les bons comme les moins bons. Nous en tirons la structure, les règles d'écriture et les contrôles que personne n'a jamais écrits. Tom tient à itérer vite : un skill se construit en une demi-journée à quelques jours. Vous testez le skill sur un dossier réel presque le jour même, et nous le corrigeons avec vous. Puis nous le confions à l'équipe, et nous décidons qui le fait évoluer quand vos gabarits changent.
 
 Tom écrit ses propres skills de la même façon. Chaque lundi, un skill analyse les mots-clés de sa Search Console et planifie ses articles. Tom y a écrit la tâche telle qu'il la fait, avec des rapports déjà écrits en exemple. Puis il a corrigé jusqu'au bon rendu.
 
@@ -54,4 +54,4 @@ Le skill continue de marcher, mais un nouveau modèle peut demander des retouche
 Oui, c'est l'objet de la formation [« Écrire ses propres skills »](/formations/ecrire-ses-skills/).
 
 ### Et pour savoir quel rapport traiter en premier ?
-C'est l'objet de [l'audit](/#audit) : il dit quoi confier à l'IA, et dans quel ordre. Un autre exemple d'outil met vos [comptes rendus de réunion](/exemples/synthese-comptes-rendus-reunion/) au même format.
+C'est l'objet de [l'audit](/#audit) : il dit quoi confier à l'IA, et dans quel ordre. Un autre exemple de skill met vos [comptes rendus de réunion](/exemples/synthese-comptes-rendus-reunion/) au même format.

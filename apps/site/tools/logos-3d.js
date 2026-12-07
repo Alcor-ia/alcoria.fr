@@ -157,7 +157,7 @@ await pg.goto(`http://127.0.0.1:${srv.port}/`);
 await pg.waitForFunction(() => window.__logo, null, { timeout: 120000 });
 
 // made for the agents' page and not named in a list yet
-const AUTRES = ['claudecode'];
+const AUTRES = ['claudecode', 'instructions', 'memoire', 'alcoria'];
 const fichierTailles = path.resolve('src/app/logos-tailles.json');
 const ids = [...new Set([...logiciels, ...fournisseurs, ...outilsIA].map(l => l.id).concat(AGENTS.map(a => a.logo), AUTRES))].filter(id => !seuls || seuls.includes(id));
 const fichiers = readdirSync(sources), tailles = seuls ? JSON.parse(readFileSync(fichierTailles, 'utf8')) : {}, vues = [];
