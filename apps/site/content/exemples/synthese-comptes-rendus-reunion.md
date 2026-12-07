@@ -21,8 +21,6 @@ Votre IA suit le skill et écrit chaque compte rendu au format de l'entreprise.
 2. Le skill applique votre modèle de compte rendu : en-tête, participants, points traités, décisions, actions.
 3. Vous relisez, corrigez et diffusez comme d'habitude.
 
-Le compte rendu de sprint fait partie des exemples que nous prenons avec les développeurs, dans la [formation d'initiation](/formations/initiation-ia-equipe/).
-
 ## Où il tourne et où vont les données
 
 Le skill s'installe dans l'IA que vous avez choisie avec nous. Les notes vont là où cette IA les envoie. Le skill vous appartient. La page [Vos données et l'IA](/donnees-ia/) dit ce qui peut partir vers une IA en ligne, et ce qui reste chez vous.
@@ -33,7 +31,7 @@ Il n'enregistre pas la réunion. Quand un point reste flou dans les notes, il le
 
 ## Un skill n'est pas un outil sur mesure
 
-Ce skill écrit un compte rendu à votre façon, dans une IA comme Claude. Un [outil sur mesure](/outils-sur-mesure/) va plus loin. C'est un logiciel avec un écran simple, où des agents font l'essentiel du travail. Il est branché sur vos autres logiciels. [La démo de l'éditeur de rapports](/demo/outil/) en montre un, avec les données d'un cabinet inventé.
+Ce skill écrit un compte rendu à votre façon, dans une IA comme Claude, ChatGPT ou Mistral. Un [outil sur mesure](/outils-sur-mesure/) va plus loin. C'est un logiciel avec un écran simple, où des agents font l'essentiel du travail. Il est branché sur vos autres logiciels. [La démo de l'éditeur de rapports](/demo/outil/) en montre un, avec les données d'un cabinet inventé.
 
 ## Comment il se fabrique pendant la formation
 
@@ -53,7 +51,7 @@ Non, des notes prises à la main suffisent. Pour enregistrer, il faut l'accord d
 Oui. Chaque format est un skill à part, fabriqué de la même façon.
 
 ### Et si l'équipe utilise des outils différents ?
-Nous voyons avec vous si chaque IA de l'équipe lit ce format. Sinon, nous choisissons ensemble celle qui convient.
+Claude, ChatGPT et Mistral lisent tous ce format. Nous choisissons l'IA avec vous, selon [la confidentialité de vos données](/donnees-ia/).
 
 ### Pouvons-nous l'écrire nous-mêmes ?
-Oui, c'est l'objet de la formation [« Écrire ses propres skills »](/formations/ecrire-ses-skills/). L'autre exemple de skill met vos [rapports au même format](/exemples/skill-rapports-meme-format/).
+Oui. [La formation](/formation-ia/#skill) vous apprend à faire seul vos petits skills. L'autre exemple de skill met vos [rapports au même format](/exemples/skill-rapports-meme-format/).

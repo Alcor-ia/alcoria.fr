@@ -33,7 +33,7 @@ Les conclusions et la relecture restent à la personne qui signe. Le skill ne va
 
 ## Un skill n'est pas un outil sur mesure
 
-Ce skill fait écrire un rapport à votre façon, dans une IA comme Claude. Un [outil sur mesure](/outils-sur-mesure/) va plus loin. C'est un logiciel avec un écran simple, où des agents font l'essentiel du travail. Il est branché sur vos autres logiciels. [La démo de l'éditeur de rapports](/demo/outil/) en montre un, avec les données d'un cabinet inventé.
+Ce skill fait écrire un rapport à votre façon, dans une IA comme Claude, ChatGPT ou Mistral. Un [outil sur mesure](/outils-sur-mesure/) va plus loin. C'est un logiciel avec un écran simple, où des agents font l'essentiel du travail. Il est branché sur vos autres logiciels. [La démo de l'éditeur de rapports](/demo/outil/) en montre un, avec les données d'un cabinet inventé.
 
 ## Comment il se fabrique pendant la formation
 
@@ -49,13 +49,13 @@ Tom écrit ses propres skills de la même façon. Chaque lundi, un skill analyse
 Chacun fabrique son skill pendant la formation, c'est compris dans le prix de la journée. Ce prix, donné en exemple, est sur la page [La formation](/formation-ia/#prix).
 
 ### Faut-il changer d'IA ?
-Pas forcément. Nous voyons avec vous si l'IA que vous utilisez lit ce format.
+Pas forcément. Claude, ChatGPT et Mistral lisent tous ce format. Nous choisissons l'IA avec vous, selon [la confidentialité de vos données](/donnees-ia/).
 
 ### Que se passe-t-il quand les modèles changent ?
-Le skill continue de marcher, mais un nouveau modèle peut demander des retouches. Vous les faites vous-même, ou vous prenez [le suivi](/suivi-ia/), qui comprend les petits ajustements.
+Le skill continue de marcher, mais un nouveau modèle peut demander des retouches. Après la formation, vous savez les faire vous-même. [Le suivi](/suivi-ia/) vous signale les nouveautés qui comptent pour vous.
 
 ### Pouvons-nous l'écrire nous-mêmes ?
-Oui, c'est l'objet de la formation [« Écrire ses propres skills »](/formations/ecrire-ses-skills/).
+Oui. [La formation](/formation-ia/#skill) vous apprend à faire seul vos petits skills. Nous aidons les personnes peu à l'aise avec la technique.
 
 ### Et pour savoir quel rapport traiter en premier ?
 [L'audit](/audit/) dit quoi confier à l'IA, et dans quel ordre. Un autre exemple de skill met vos [comptes rendus de réunion](/exemples/synthese-comptes-rendus-reunion/) au même format.

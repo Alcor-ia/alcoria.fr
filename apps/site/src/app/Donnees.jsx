@@ -68,7 +68,7 @@ export function Page({ B, pages }) {
         <p>Nous choisissons une formule où vos données ne servent pas à entraîner&nbsp;l'IA.</p>
       </Bloc>
 
-      <Voisins B={B} pages={pages} vers={['audit/', 'outils-sur-mesure/', 'agent-ia/', 'formation-ia/', 'ia-pour/']} />
+      <Voisins B={B} pages={pages} vers={['audit/', 'outils-sur-mesure/', 'agent-ia/', 'formation-ia/']} />
 
       <Suite href={lien(B, pages, 'audit/', 'audit')}>D'abord, nous passons du temps avec vos&nbsp;équipes</Suite>
 

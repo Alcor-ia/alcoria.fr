@@ -72,7 +72,7 @@ export function Audit({ B, pages }) {
           7 December 2026 (« + de jours d'audit, + de process à mapper »). */}
       {/* QUESTION: (Gabriel) « peut être déduit si des outils sur mesure suivent » ou, comme la grille, « déduit de la
           mise en place si elle est signée dans les 3 mois » ? La tournure se décide avec lui (copy.md, règle 15). */}
-      <Voisins B={B} pages={pages} vers={['donnees-ia/', 'agent-ia/', 'demo/outil/', 'ia-pour/']} />
+      <Voisins B={B} pages={pages} vers={['donnees-ia/', 'agent-ia/', 'demo/outil/']} />
 
       <Prix B={B} demande="audit" note={<>Une entreprise plus grande demande plus de jours d'audit, et plus de process à&nbsp;cartographier.</>} lignes={[
         ["L'audit", <>Par exemple, deux jours chez vous, à deux, pour une entreprise d'une dizaine de personnes. Si des outils sur mesure suivent, l'audit peut être déduit de leur&nbsp;prix.</>, 'diagnostic-dirigeant'],

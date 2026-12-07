@@ -17,10 +17,9 @@ export const DEMOS = [
   { nom: "Un exemple de document d'audit", chemin: 'demo/audit/', texte: "Le document que nous remettons après l'audit, pour un cabinet inventé." },
 ];
 
-// the hubs of content/ (Contenu.jsx, TYPES); shown only when the build has pages of that type
+// the hubs of content/ (Contenu.jsx, TYPES); shown only when the build has pages of that type. A paused hub
+// (site.config.json, enPause) has no entry here
 export const RUBRIQUES = [
-  { nom: 'Formations', hub: 'formations', chemin: 'formations/', texte: 'Les fiches de nos formations, par groupes de 8 personnes au plus.' },
-  { nom: "L'IA par métier", hub: 'metiers', chemin: 'ia-pour/', texte: "Ce que l'IA peut reprendre dans votre métier, des artisans aux cabinets." },
   { nom: 'Exemples', hub: 'exemples', chemin: 'exemples/', texte: 'Des skills fabriqués pendant la formation, montrés sur des données inventées.' },
 ];
 

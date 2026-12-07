@@ -15,5 +15,5 @@ La méthode générale est dans le skill `seo-content` (« Un pas par jour », �
 
 ## Le pas SEO de la semaine
 1. Une requête, un changement, une ligne dans `docs/seo/journal.md` : date, requête, position, changement, date de recontrôle (+14 jours).
-2. Sans accès à Search Console, prends la plus ancienne ligne du calendrier dont la source est disponible et écris le brouillon (skill `blog-alcoria` ou `pages-metiers`). Saute les lignes d'une rubrique en pause (`enPause` dans `apps/site/site.config.json` : le blog et les guides depuis le 7 décembre 2026).
+2. Sans accès à Search Console, prends la plus ancienne ligne du calendrier dont la source est disponible et écris le brouillon (skill `blog-alcoria` ou `pages-metiers`). Saute les lignes d'une rubrique en pause (`enPause` dans `apps/site/site.config.json` : le blog, les guides, les fiches de formation et les pages métiers depuis le 7 décembre 2026).
 3. Tout texte passe par `.claude/rules/copy.md` et reste en brouillon.

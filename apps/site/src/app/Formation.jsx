@@ -62,7 +62,6 @@ export function Page({ B, pages }) {
       <Bloc id="contenu" nom="Le contenu" fond titre={<>Le contenu de la formation dépend de votre&nbsp;entreprise</>}>
         <p>Nous choisissons ensemble le contenu et l'outil d'IA, souvent après notre <a href={`${B}audit/`}>audit</a>. Nous formons vos équipes sur <Marque B={B} nom="claude">Claude</Marque>, <Marque B={B} nom="openai">ChatGPT</Marque>, <Marque B={B} nom="mistral">Mistral</Marque> ou une IA installée chez&nbsp;vous.</p>
         <p>Le choix de l'outil dépend aussi de <a href={lien(B, pages, 'donnees-ia/', 'donnees')}>ce qui est confidentiel chez&nbsp;vous</a>.</p>
-        {pages?.['formations/'] && <p className="lien-detail"><a href={`${B}formations/`}>Voir les fiches de nos formations <span aria-hidden="true">→</span></a></p>}
       </Bloc>
 
       {/* the four levels of the landing (Tom, 5 December 2026), same titles */}
@@ -82,7 +81,7 @@ export function Page({ B, pages }) {
         {pages?.['exemples/'] && <p className="lien-detail"><a href={`${B}exemples/`}>Voir des exemples de skills <span aria-hidden="true">→</span></a></p>}
       </Bloc>
 
-      <Voisins B={B} pages={pages} vers={['formations/', 'exemples/', 'audit/', 'donnees-ia/', 'suivi-ia/', 'ia-pour/']} />
+      <Voisins B={B} pages={pages} vers={['exemples/', 'audit/', 'donnees-ia/', 'suivi-ia/']} />
 
       <Prix B={B} demande="formation"
         lignes={[

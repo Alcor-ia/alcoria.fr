@@ -127,7 +127,7 @@ export function Page({ B, pages }) {
         <p>Pour garder vos logiciels tels qu'ils sont, <a href={lien(B, pages, 'agent-ia/', 'outils')}>un agent au quotidien</a> peut s'y&nbsp;brancher.</p>
       </Bloc>
 
-      <Voisins B={B} pages={pages} vers={['audit/', 'demo/audit/', 'formation-ia/', 'donnees-ia/', 'exemples/', 'ia-pour/']} />
+      <Voisins B={B} pages={pages} vers={['audit/', 'demo/audit/', 'formation-ia/', 'donnees-ia/', 'exemples/']} />
 
       <Prix B={B} demande="outils" lignes={[[
         'La fabrication de vos outils',

@@ -1,8 +1,7 @@
 import { Button } from './ui/button.jsx';
 import { OFFRES, DEMOS, RUBRIQUES, versPage } from './offres.js';
 
-// "À lire": the hubs of content/, Gabriel's page, then the two demos (Tom, 7 December 2026: the blog and the guides are
-// paused, see "enPause" in site.config.json)
+// "À lire": the hubs of content/ that are not paused ("enPause" in site.config.json), Gabriel's page, then the two demos
 const REGARD = { nom: 'Le regard de Gabriel', page: true, chemin: 'regard-gabriel/', texte: "Quatre idées de son essai personnel sur ce que l'IA change pour nous." };
 
 const Chevron = () => <svg className="nav-chevron" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>;

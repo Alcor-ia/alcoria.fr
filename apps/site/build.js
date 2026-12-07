@@ -5,7 +5,7 @@
 // Bun only (no npm, no esbuild): Bun.build bundles the JS, Bun.YAML reads the article front matter.
 // Pages are React components (src/app), rendered to plain HTML here; only the contact form is made
 // interactive in the browser (js/contact.js). src/app/Accueil.jsx -> /index.html ; src/app/{Formation,Outils,Agent,Suivi,Donnees,Regard}.jsx -> one page each ; content/<type>/*.md -> /<hub>/<slug>/index.html
-// and /<hub>/index.html (the blog and the guides are paused: "enPause" in site.config.json). SEO files: sitemap.xml, robots.txt, llms.txt, JSON-LD on every page.
+// and /<hub>/index.html (blog, guides, formations and métiers are paused: "enPause" in site.config.json). SEO files: sitemap.xml, robots.txt, llms.txt, JSON-LD on every page.
 // All internal links are relative (B = path back to the root), so dist/ also works from a sub-folder.
 // CSS: style.css (the house design system) + ui.css (Tailwind, for the shadcn components) -> one file.
 import { cp, rm, mkdir, readFile, writeFile, readdir } from 'node:fs/promises';
@@ -140,7 +140,8 @@ const sansVides = html => html.replace(/<h3[^>]*>(?:(?!<\/h3>)[\s\S])*<\/h3>\s*(
 // content/<type>/*.md -> items. Drafts are built only with --drafts (then noindex, and never in the
 // sitemap, llms.txt or RSS). The full format checks live in tools/contenu.test.js.
 // A type listed in site.config.json "enPause" is read as empty: no page, no hub, no link, no RSS, drafts included
-// (Tom, 7 December 2026: the blog and the guides wait for real articles).
+// (Tom, 7 December 2026: the blog and the guides wait for real articles; the training sheets and the trade pages wait
+// until the offer and its deliverables are in place).
 // a content links an offer page by its address (/formation-ia/#skill); while that page is a draft the link goes to
 // its section of the landing, or to the prices for #prix
 const versOffres = html => OFFRES.reduce((h, o) => pagesNav[o.chemin] ? h : h.replace(new RegExp(`href="\\.\\./\\.\\./${o.chemin}(#[a-z-]+)?"`, 'g'), (_, a) => `href="../../#${a === '#prix' ? 'prix' : o.ancre}"`), html);
@@ -160,7 +161,7 @@ async function lire(type) {
     if (data.auteur && !cfg.auteurs[data.auteur]) throw new Error(`${type}/${f}: auteur "${data.auteur}" inconnu (tom ou gabriel)`);
     if (['blog', 'guides'].includes(type)) for (const k of ['date', 'auteur']) if (!data[k]) throw new Error(`${type}/${f}: champ "${k}" manquant`);
     // content links are written from the site root (/formations/...): made relative, every content page is two folders deep
-    for (const r of cfg.enPause || []) if (new RegExp(`\\]\\(/${TYPES[r].url}/`).test(content)) throw new Error(`${type}/${f}: lien vers /${TYPES[r].url}/, rubrique en pause (site.config.json, enPause)`);
+    for (const r of cfg.enPause || []) if (new RegExp(`\\]\\((?:${URL0})?/${TYPES[r].url}/`).test(content)) throw new Error(`${type}/${f}: lien vers /${TYPES[r].url}/, rubrique en pause (site.config.json, enPause)`);
     const html = marquesHtml(versOffres(sansVides(marked.parse(content)).replace(/href="\/(?!\/)/g, 'href="../../')), '../../');
     const mots = content.split(/\s+/).filter(Boolean).length;
     out.push({ ...data, type, slug, html, mots, faq: faq(content), minutes: ['blog', 'guides'].includes(type) ? Math.max(1, Math.round(mots / 220)) : null, tags: data.tags || [] });

@@ -111,14 +111,19 @@ test('le dossier content/blog existe', () => {
   expect(existsSync(path.join(racine, 'blog'))).toBe(true);
 });
 
+const prefixes = { blog: 'blog', guides: 'guides', formations: 'formations', exemples: 'exemples', 'ia-pour': 'metiers' };
 // a section listed in "enPause" (site.config.json) is not built: a page that is built must not link to it
+test('rubriques en pause : blog, guides, fiches de formation et pages métiers', () => {
+  expect(config.enPause).toEqual(['blog', 'guides', 'formations', 'metiers']);
+});
 test('liens internes : aucun contenu construit ne lie une rubrique en pause', () => {
   const enPause = config.enPause || [];
   const liens = [];
   for (const { dossier, f, p } of fichiers) {
     if (enPause.includes(dossier)) continue;
     const { data, corps } = frontMatter(readFileSync(p, 'utf8'));
-    for (const [, rubrique] of corps.matchAll(/\]\((?:https:\/\/alcoria\.fr)?\/(blog|guides)\//g)) if (enPause.includes(rubrique)) liens.push(`${dossier}/${f} → /${rubrique}/`);
+    for (const [, prefixe] of corps.matchAll(/\]\((?:https:\/\/alcoria\.fr)?\/(blog|guides|formations|ia-pour)\//g)) if (enPause.includes(prefixes[prefixe])) liens.push(`${dossier}/${f} → /${prefixe}/`);
+    for (const k of ['formation', 'voisins']) if (enPause.includes(k === 'formation' ? 'formations' : 'metiers') && data[k]?.length) liens.push(`${dossier}/${f} → ${k}: ${data[k]}`);
     if (enPause.includes('blog') && data.articles?.length) liens.push(`${dossier}/${f} → articles: ${data.articles.join(', ')}`);
   }
   expect(liens).toEqual([]);
@@ -144,7 +149,6 @@ test('prix : les prestations suivent la grille, sans les lignes supprimées', ()
   expect(config.prestations.map(p => p.nom)).toContain('Vos données');
 });
 
-const prefixes = { blog: 'blog', guides: 'guides', formations: 'formations', exemples: 'exemples', 'ia-pour': 'metiers' };
 test('liens internes : chaque page visée existe', () => {
   const morts = [];
   for (const { dossier, f, p } of fichiers) {

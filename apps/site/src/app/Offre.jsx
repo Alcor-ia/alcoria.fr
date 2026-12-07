@@ -106,7 +106,7 @@ export function Prix({ B, lignes, note, demande }) {
 }
 
 /** the neighbouring pages, one block on every offer page, before the price: the other offers that help here, the
-    hubs of content/ (formations, exemples, métiers) and the two demos. vers = chemins of offres.js, chosen by the
+    hubs of content/ that are not paused (exemples) and the two demos. vers = chemins of offres.js, chosen by the
     page; a hub without pages is skipped, a draft offer page gives its section of the landing.
     Reason: Tom, 7 December 2026 (« il y a plein de pages qui n'ont pas de lien interne »). Styles: .voisins */
 export function Voisins({ B, pages, vers }) {

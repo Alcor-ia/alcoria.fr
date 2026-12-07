@@ -5,7 +5,7 @@ description: Écrire ou retravailler un article du blog Alcoria (depuis un post 
 
 # Article de blog Alcoria
 
-**Rubriques en pause.** Le blog et les guides ne sont ni construits ni liés depuis le 7 décembre 2026 (Tom : « on l'activera plus tard quand on aura vraiment des articles à écrire »). Pour les réactiver, retire `blog` ou `guides` de `enPause` dans `apps/site/site.config.json`. D'ici là, un article s'écrit en brouillon et aucune autre page ne le lie.
+**Rubriques en pause.** Le blog et les guides ne sont ni construits ni liés depuis le 7 décembre 2026 (Tom : « on l'activera plus tard quand on aura vraiment des articles à écrire »). Pour les réactiver, retire `blog` ou `guides` de `enPause` dans `apps/site/site.config.json`. D'ici là, un article s'écrit en brouillon et aucune autre page ne le lie. Les fiches de formation et les pages métiers sont en pause aussi (`formations`, `metiers`) : un article ne les lie pas.
 
 Lire d'abord `.claude/product-marketing.md` (faits, interdits, ton), `.claude/rules/copy.md`, `.claude/rules/contenu.md` et `docs/audience.md`. Le sujet vient de `docs/seo/calendrier.md` ou de `docs/seo/mots-cles.md`.
 

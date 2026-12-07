@@ -102,7 +102,7 @@ export function Agent({ B, pages }) {
         <p>Une personne de votre équipe vérifie son travail et en reste responsable. L'agent peut attendre son accord avant de répondre à un&nbsp;client.</p>
       </Bloc>
 
-      <Voisins B={B} pages={pages} vers={['audit/', 'outils-sur-mesure/', 'demo/outil/', 'formation-ia/', 'donnees-ia/', 'ia-pour/']} />
+      <Voisins B={B} pages={pages} vers={['audit/', 'outils-sur-mesure/', 'demo/outil/', 'formation-ia/', 'donnees-ia/']} />
 
       {/* QUESTION: (Gabriel) que comprend le prix mensuel (mise en place, hébergement, ajustements) ? Y a-t-il des frais
           de départ ? Rien n'est écrit tant qu'il n'a pas répondu. 390 € est aussi l'abonnement de l'assistant documentaire
