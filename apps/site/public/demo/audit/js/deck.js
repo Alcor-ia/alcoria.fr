@@ -9,7 +9,6 @@ if (window.top !== window.self) document.documentElement.classList.add('integre'
   for (const sel of ['.moments li', '.sommaire li', '.obj', '.frise-l', '.reseau-col.entre li', '.reseau-col.sort li']) document.querySelectorAll(sel).forEach((e, k) => e.style.setProperty('--i', k));
 
   const carte1 = Carte(document.getElementById('carte-1'), document.getElementById('fiche-1'));
-  const carte2 = Carte(document.getElementById('carte-2'), document.getElementById('fiche-2'), { aller: n => { if (slides[i].id === 's-carte-ia') va(i, n); } });
 
   const rang = id => slides.findIndex(x => x.id === id);
   Outil.monter({ aller: n => va(rang('s-outil'), n) });
@@ -28,7 +27,6 @@ if (window.top !== window.self) document.documentElement.classList.add('integre'
 
   function etapes(sl, change) {
     sl.querySelectorAll('[data-step]').forEach(e => e.classList.toggle('on', +e.dataset.step <= s));
-    if (sl.id === 's-carte-ia') carte2.etat(s >= 1, change);
     if (sl.id === 's-priorites') Pentes.on(s >= 1);
     if (sl.id === 's-outil') Outil.etape(s);
     if (sl.id === 's-annees') sl.querySelector('.annees-axe i').style.setProperty('--av', [.2, .62, 1][s]);
@@ -45,7 +43,6 @@ if (window.top !== window.self) document.documentElement.classList.add('integre'
     if (change) {
       sl.scrollTop = 0;
       if (sl.id === 's-carte') { carte1.etat(false, true); carte1.arrive(); }
-      if (sl.id === 's-carte-ia') carte2.arrive(s === 0);
       sl.querySelectorAll('[data-compte]').forEach(compte);
       if (sl.id === 's-priorites') Pentes.dessine();
       if (sl.id === 's-connexions') Outil.fils();

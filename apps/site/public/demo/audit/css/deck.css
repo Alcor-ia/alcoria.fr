@@ -258,10 +258,15 @@ i.k0 { background: var(--k0); } i.k1 { background: var(--k1); } i.k2 { backgroun
 .barres span { font-size: clamp(15px, 1.25vw, 18px); line-height: 1.25; color: var(--txt); }
 .barres small { display: block; font-size: 13.5px; color: var(--txt2); }
 .barres p { display: flex; align-items: center; gap: 12px; }
-.barres i { height: clamp(14px, 2.6vh, 24px); width: calc(var(--p) * (100% - 5em)); background: var(--encre); transform-origin: left; transform: scaleX(0); transition: transform 1s var(--doux); transition-delay: calc(var(--i) * .07s + .25s); }
+.barres i { height: clamp(14px, 2.6vh, 24px); width: calc(var(--p) * (100% - 5em)); background: var(--encre); transform-origin: left; transform: scaleX(0); transition: transform 1s var(--doux), width .6s var(--doux); transition-delay: calc(var(--i) * .07s + .25s); }
 .barres .pese i { background: var(--or); }
 .barres div:first-child i { height: clamp(22px, 4.2vh, 40px); }
 .actif .barres i { transform: none; }
+.t-haut { display: flex; align-items: center; gap: 18px; margin-bottom: clamp(10px, 2vh, 22px); }
+.t-haut .c-bascule { width: 300px; }
+.barres.t-ia i { transition-delay: 0s; }
+.barres.t-ia .reduit i { background: var(--nuit); }
+.barres.t-ia .reduit b { color: var(--orfonce); }
 .barres b { font: 500 clamp(16px, 1.4vw, 20px) var(--f-titre); color: var(--txt); white-space: nowrap; opacity: 0; transition: opacity .5s; transition-delay: calc(var(--i) * .07s + .9s); }
 .barres div:first-child b { font-size: clamp(22px, 2.4vw, 36px); letter-spacing: -.03em; }
 .actif .barres b { opacity: 1; }

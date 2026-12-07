@@ -52,8 +52,8 @@
   <section class="slide" data-titre="Les quatre parties">
     <h2>Ce document a quatre&nbsp;parties</h2>
     <ol class="sommaire">
-      <li><a href="#s-carte" data-aller="s-carte"><b>1</b><h3>La carte de votre entreprise</h3><p>Chaque personne, sa semaine et ce qu'elle échange avec les&nbsp;autres.</p></a></li>
-      <li><a href="#s-carte-ia" data-aller="s-carte-ia"><b>2</b><h3>La même carte avec l'IA</h3><p>Les agents placés sur la carte, et ce qu'ils changent dans la semaine de&nbsp;chacun.</p></a></li>
+      <li><a href="#s-carte" data-aller="s-carte"><b>1</b><h3>La carte de votre entreprise</h3><p>Chaque personne, sa semaine et ses échanges, aujourd'hui puis avec&nbsp;l'IA.</p></a></li>
+      <li><a href="#s-matrice" data-aller="s-matrice"><b>2</b><h3>Ce que nous mettons en place</h3><p>Par où commencer, l'éditeur de rapports et ce qu'il vous fait&nbsp;gagner.</p></a></li>
       <li><a href="#s-annees" data-aller="s-annees"><b>3</b><h3>Les années qui viennent</h3><p>Ce que l'IA pourrait changer dans votre organisation et dans votre&nbsp;marché.</p></a></li>
       <li><a href="#s-objectifs" data-aller="s-objectifs"><b>4</b><h3>La suite</h3><p>Les travaux que nous vous&nbsp;proposons.</p></a></li>
     </ol>
@@ -71,6 +71,10 @@
   <!-- where time goes -->
   <section class="slide" data-titre="Où part le temps" id="s-temps">
     <h2>Chaque semaine, 36&nbsp;heures partent dans la mise en forme des&nbsp;rapports</h2>
+    <div class="t-haut">
+      <div class="c-bascule" id="b-temps" role="group" aria-label="Heures affichées"><button type="button" data-v="0" aria-pressed="true">Aujourd'hui</button><button type="button" data-v="1" aria-pressed="false"><svg class="b-sym" viewBox="0 0 100 100" aria-hidden="true"><use href="#alc"/></svg>Avec l'IA</button><i aria-hidden="true"></i></div>
+      <p class="c-compte" id="c-temps" aria-live="polite"></p>
+    </div>
     <div class="barres" id="barres"></div>
     <p class="legende"><i class="pt-pese"></i> Une tâche que les personnes nous ont dit trouver pesante. Heures par semaine, pour tout le&nbsp;cabinet.</p>
   </section>
@@ -82,18 +86,9 @@
     <p class="legende" data-step="1">Sept personnes sur dix citent la mise en forme des rapports. Une seule cite les appels&nbsp;d'offres.</p>
   </section>
 
-  <!-- part 2: the same map, moved from today to the agents -->
-  <section class="slide s-carte" data-titre="2. La carte avec l'IA" data-steps="1" data-partie id="s-carte-ia">
-    <h2>2. La même carte avec&nbsp;l'IA</h2>
-    <div class="carte-grille">
-      <div class="carte" id="carte-2"></div>
-      <aside class="fiche" id="fiche-2"></aside>
-    </div>
-  </section>
-
   <!-- priorities -->
-  <section class="slide" data-titre="Par où commencer" id="s-matrice">
-    <h2>D'abord le plus simple, puis ce qui prend le plus&nbsp;d'heures</h2>
+  <section class="slide" data-titre="2. Par où commencer" data-partie id="s-matrice">
+    <h2>2. D'abord le plus simple, puis ce qui prend le plus&nbsp;d'heures</h2>
     <div class="matrice-grille">
       <div class="matrice" id="matrice"></div>
       <aside class="fiche" id="fiche-matrice"></aside>

@@ -6,6 +6,22 @@
   // 5. hours per week, per task
   const barres = document.getElementById('barres'), max = Math.max(...D.temps.map(t => t.h));
   barres.innerHTML = D.temps.map((t, i) => `<div class="${t.pese ? 'pese' : ''}" style="--i:${i}"><span>${esc(t.t)}<small>${t.qui}</small></span><p><i style="--p:${t.h / max}"></i><b>${t.h} h</b></p></div>`).join('');
+  const total = v => D.temps.reduce((s, t) => s + t[v], 0);
+  const bTemps = document.getElementById('b-temps'), cTemps = document.getElementById('c-temps');
+  const montre = ia => {
+    bTemps.classList.toggle('ia', ia);
+    barres.classList.toggle('t-ia', ia);
+    bTemps.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.v === +ia)));
+    barres.querySelectorAll(':scope > div').forEach((d, i) => {
+      const t = D.temps[i], h = ia ? t.ia : t.h;
+      d.querySelector('i').style.setProperty('--p', h / max);
+      d.querySelector('b').textContent = `${h} h`;
+      d.classList.toggle('reduit', ia && t.ia < t.h);
+    });
+    cTemps.innerHTML = ia ? `<b>${total('ia')} h</b> par semaine au lieu de ${total('h')}, estimation` : `<b>${total('h')} h</b> par semaine pour ces tâches`;
+  };
+  bTemps.addEventListener('click', ev => { const b = ev.target.closest('button'); if (b) montre(b.dataset.v === '1'); });
+  montre(false);
 
   // 6. what the manager put first, what the teams named
   const pentes = document.getElementById('pentes');

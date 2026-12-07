@@ -183,15 +183,16 @@ window.FICTIF = (function () {
     { agent: 'chiffres', lignes: [['Les temps, de la saisie à la facturation', 10]] },
     { agent: 'offres', lignes: [["Les références pour les appels d'offres", 6]] },
   ];
+  // ia: estimated hours once the agents work, from the same sums as the report slide (s-rapport).
   const temps = [
-    { t: 'Mettre les rapports à la forme du cabinet', h: 36, qui: 'Les six consultants et Julie', pese: true },
-    { t: "Rédiger les comptes rendus d'entretien", h: 17, qui: 'Les six consultants', pese: true },
-    { t: 'Saisir puis recopier les temps', h: 10, qui: 'Les six consultants et Karim', pese: true },
-    { t: "Répondre aux appels d'offres", h: 8, qui: 'Paul' },
-    { t: "Retrouver les références d'anciennes missions", h: 6, qui: 'Paul', pese: true },
-    { t: "Relire les rapports avant l'envoi", h: 6, qui: 'Claire', pese: true },
-    { t: 'Planifier les missions', h: 6, qui: 'Marc' },
-    { t: 'Relancer les factures impayées', h: 3, qui: 'Karim' },
+    { t: 'Mettre les rapports à la forme du cabinet', h: 36, ia: 5, qui: 'Les six consultants et Julie', pese: true },
+    { t: "Rédiger les comptes rendus d'entretien", h: 17, ia: 4, qui: 'Les six consultants', pese: true },
+    { t: 'Saisir puis recopier les temps', h: 10, ia: 2, qui: 'Les six consultants et Karim', pese: true },
+    { t: "Répondre aux appels d'offres", h: 8, ia: 8, qui: 'Paul' },
+    { t: "Retrouver les références d'anciennes missions", h: 6, ia: 1, qui: 'Paul', pese: true },
+    { t: "Relire les rapports avant l'envoi", h: 6, ia: 6, qui: 'Claire', pese: true },
+    { t: 'Planifier les missions', h: 6, ia: 6, qui: 'Marc' },
+    { t: 'Relancer les factures impayées', h: 3, ia: 3, qui: 'Karim' },
   ];
   // what Claire put first, and how many of the ten people named each subject
   const priorites = {
