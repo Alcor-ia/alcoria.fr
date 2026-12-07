@@ -97,7 +97,7 @@ export function Accueil({ B, contact, pages }) {
             <li><h3>Le premier rendez-vous</h3><p>Nous avons demandé au dirigeant ce qu'il pensait de l'IA. Puis nous lui avons montré ce que des agents pourraient préparer chez lui, comme les rapports, les comptes rendus de réunion ou les relances&nbsp;clients.</p></li>
             <li><h3>L'audit, dans vos locaux</h3><p className="frise-duree">Deux jours, à deux</p><p>Nous avons passé plusieurs heures avec un consultant, puis avec l'assistante. Chacun nous a raconté sa journée, ce qu'il aimait faire et ce qui lui pesait. Puis nous avons comparé avec ce que le dirigeant pensait de leur&nbsp;travail.</p></li>
             <li><h3>Le document et sa présentation</h3><p>Le document montrait qui faisait quoi, puis la même carte avec l'IA. Il classait les tâches à confier à l'IA, en commençant par la mise en forme des rapports. Le dirigeant a choisi ce qu'il&nbsp;lançait.</p></li>
-            <li><h3>La formation</h3><p className="frise-duree">Une journée par groupe</p><p>Une journée par groupe de huit, dans les bureaux du cabinet. Chacun y a fabriqué avec nous un skill, sa façon de faire une tâche écrite pour que l'IA la refasse. L'assistante a choisi ses comptes rendus de&nbsp;réunion.</p></li>
+            <li><h3>La formation</h3><p className="frise-duree">Une journée par groupe</p><p>Une journée de pratique par groupe de huit. Chacun y a fabriqué avec nous un skill, sa façon de faire une tâche écrite pour que l'IA la refasse. L'assistante a choisi ses comptes rendus de&nbsp;réunion.</p></li>
             {/* the tool as Tom described it on 7 December 2026: a report editor, a few buttons, agents behind, plugged into the firm's other software */}
             <li><h3>L'outil</h3><p>Nous avons ensuite construit l'éditeur de rapports du cabinet. Le consultant cliquait sur «&nbsp;Mettre en page&nbsp;» ou «&nbsp;Améliorer cette section&nbsp;», et des agents faisaient le travail. L'éditeur reprenait seul les comptes rendus de mission et envoyait un résumé de chaque rapport au dirigeant. Les consultants l'essayaient au fur et à&nbsp;mesure.</p></li>
             <li><h3>La mesure</h3><p>Nous avons redemandé à chacun le temps que prenait la tâche, et s'il préférait la nouvelle façon de&nbsp;faire.</p></li>
@@ -180,7 +180,7 @@ export function Accueil({ B, contact, pages }) {
             </div>
             <ul className="outils-liste">
               <li><h3>Un éditeur de rapports</h3><p>Il prépare le rapport à partir de ce que vous avez relevé chez le client, puis le met en page. Votre salarié relit et&nbsp;signe.</p></li>
-              <li><h3>Un assistant sur vos documents</h3><p>Il peut vous rendre indépendant de <Marque B={B} nom="microsoft">Microsoft</Marque>. Il tourne sur votre serveur ou chez un hébergeur&nbsp;européen.</p></li>
+              <li><h3>Un assistant sur vos documents</h3><p>Il peut vous rendre indépendant de Microsoft. Il tourne sur votre serveur ou chez un hébergeur&nbsp;européen.</p></li>
               <li><h3>Des applications sur mesure</h3><p>Nous en fabriquons une ou plusieurs, que des agents relient aux logiciels que vous&nbsp;gardez.</p></li>
               <li><h3><a href={L('agent-ia/', 'outils')}>Un agent au quotidien</a></h3><p>Branché sur vos logiciels actuels, sans rien redévelopper, il répond au support, suit les commandes, relance les fournisseurs ou&nbsp;prospecte.</p></li>
             </ul>
@@ -199,7 +199,8 @@ export function Accueil({ B, contact, pages }) {
           <ul className="outils-liste suivi-liste">
             <li><p>Une newsletter chaque mois sur ce qui sort en&nbsp;IA.</p></li>
             <li><p>Un point fait pour votre entreprise&nbsp;: faut-il faire évoluer vos outils ou votre façon de&nbsp;travailler&nbsp;?</p></li>
-            <li><p>Quand une nouveauté compte pour vous, nous proposons de revenir former vos équipes ou de mettre à jour vos outils. Vous&nbsp;décidez.</p></li>
+            <li><p>Les petits ajustements de vos outils sont compris dans le&nbsp;prix.</p></li>
+            <li><p>Pour un changement plus important, une nouvelle formation ou un outil à faire évoluer, nous vous faisons une&nbsp;proposition.</p></li>
           </ul>
         </div>
       </section>
@@ -256,12 +257,12 @@ export function Accueil({ B, contact, pages }) {
       <section className="prix" id="prix" data-sommaire="Les prix">
         <div className="wrap">
           <h2 className="h2">Les prix</h2>
-          <p className="prix-intro">Ce sont des prix d'exemple, et des minimums. Nous chiffrons le vôtre avec vous, selon votre taille et vos&nbsp;besoins.</p>
+          <p className="prix-intro">Ce sont des prix d'exemple. Nous chiffrons le vôtre avec vous, selon votre taille et vos&nbsp;besoins.</p>
           <ul className="tarifs">
             <li><div><h3>L'audit</h3><p>Par exemple, deux jours chez vous, à deux, pour une entreprise d'une dizaine de personnes.</p><p className="tarif-lien"><a href={`${B}audit/`}>Ce que comprend l'audit <span aria-hidden="true">→</span></a></p></div><span className="montant">2&nbsp;400&nbsp;€</span></li>
             <li><div><h3>La formation</h3><p>Une journée pour un groupe de huit personnes au&nbsp;plus.</p><p className="tarif-lien"><a href={L('formation-ia/', 'formation')}>Ce que comprend la formation <span aria-hidden="true">→</span></a></p></div><span className="montant">1&nbsp;000&nbsp;€<small>/jour</small></span></li>
-            <li><div><h3>La fabrication de vos outils</h3><p>Nous concevons et fabriquons vos outils, au temps passé. Le prix s'entend par jour et par personne qui&nbsp;développe.</p><p className="tarif-lien"><a href={L('outils-sur-mesure/', 'outils')}>Ce que nous fabriquons <span aria-hidden="true">→</span></a></p></div><span className="montant">800&nbsp;€<small>/jour</small></span></li>
-            <li><div><h3>Le suivi</h3><p>La newsletter sur les nouveautés de l'IA, et ce que nous vous proposons quand l'une d'elles compte pour&nbsp;vous.</p><p className="tarif-lien"><a href={L('suivi-ia/', 'suivi')}>Ce que comprend le suivi <span aria-hidden="true">→</span></a></p></div><span className="montant">300&nbsp;€<small>/mois</small></span></li>
+            <li><div><h3>La fabrication de vos outils</h3><p>Nous concevons et fabriquons vos outils, au temps&nbsp;passé.</p><p className="tarif-lien"><a href={L('outils-sur-mesure/', 'outils')}>Ce que nous fabriquons <span aria-hidden="true">→</span></a></p></div><span className="montant">800&nbsp;€<small>/jour</small></span></li>
+            <li><div><h3>Le suivi</h3><p>La newsletter, un point chaque mois sur vos outils et leurs petits&nbsp;ajustements.</p><p className="tarif-lien"><a href={L('suivi-ia/', 'suivi')}>Ce que comprend le suivi <span aria-hidden="true">→</span></a></p></div><span className="montant">300&nbsp;€<small>/mois</small></span></li>
           </ul>
           <p className="tarifs-note">Prix hors&nbsp;taxes.</p>
           <p className="prix-devis"><Button asChild><a href="#contact">Demander un devis <span className="fl" aria-hidden="true">→</span></a></Button></p>
