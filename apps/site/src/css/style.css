@@ -842,8 +842,9 @@ p { text-wrap: pretty; }
 /* /agent-ia/: what an agent is made of and the loop it runs (AnatomieAgent), the agents sold by others
    (AgentsConnus), in AgentSchema.jsx. The text is there from the start and never moves. js/agent-schema.js draws
    the gold lines by hand over it (.agent-main) and, with motion allowed (.agent-anim), lights the steps in turn.
-   Without the script the circles below stand alone. Narrow: the parts in a column, their line on the left, the
-   way back to the memory in a corridor kept on the right of the loop.
+   Without the script the circles below stand alone. Under « Il apprend » the line forks: left, the loop back up
+   to the first step; right, the way to the memory. Narrow: the parts in a column, their line on the left, the
+   way to the memory in a corridor kept on the right of the loop.
    Wide (the figure itself, not the screen): the four parts in a row, their lines flowing down into the loop. */
 .agent-schema { container-type: inline-size; position: relative; --n: 38px; }
 .agent-schema ul, .agent-schema ol, .agent-connus ul { list-style: none; margin: 0; padding: 0; }
@@ -866,30 +867,36 @@ p { text-wrap: pretty; }
 .agent-logos img { width: auto; height: 54px; max-width: none; }
 
 .agent-marche { --lw: 136px; --rho: 40px; margin-top: 62px; padding-right: 16px; }
-.agent-tour { --n: 38px; display: grid; grid-template-columns: var(--lw) minmax(0, 1fr); align-items: center; padding-block: calc(var(--rho) + 14px) calc(var(--rho) - 4px); }
-.agent-schema .agent-encore { padding-inline: 10px 20px; text-align: center; font: 500 .8rem/1.3 var(--f-titre); letter-spacing: -.01em; color: var(--encre); }
+.agent-tour { --n: 38px; display: grid; grid-template-columns: var(--lw) minmax(0, 1fr); align-items: center; padding-block: calc(var(--rho) + 14px) 34px; }
+.agent-schema .agent-encore { padding-inline: 8px 28px; text-align: center; font: 500 .8rem/1.3 var(--f-titre); letter-spacing: -.01em; color: var(--encre); }
 .agent-pas { counter-reset: agent-pas; display: grid; row-gap: 22px; }
 .agent-pas > li, .agent-valide, .agent-apprend { position: relative; padding-left: calc(var(--n) / 2 + 14px); min-height: var(--n); }
 .agent-pas > li { counter-increment: agent-pas; }
 .agent-pas h3, .agent-valide h3, .agent-apprend h3 { padding-top: calc((var(--n) - 1.12em) / 2); }
-.agent-pas > li::before, .agent-marche > div > .agent-noeud { position: absolute; left: calc(var(--n) / -2); top: 0; width: var(--n); height: var(--n); border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--or); background: var(--fond, var(--papier)); z-index: 1; }
+.agent-pas > li::before, .agent-colonne > div > .agent-noeud { position: absolute; left: calc(var(--n) / -2); top: 0; width: var(--n); height: var(--n); border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--or); background: var(--fond, var(--papier)); z-index: 1; }
 .agent-pas > li::before { content: counter(agent-pas); font: 700 1rem/1 var(--f-titre); color: var(--orfonce); transition: color .4s ease, transform .5s var(--ease); }
-.agent-valide, .agent-apprend { margin: 40px 0 0 var(--lw); }
-.agent-apprend { padding-bottom: 38px; }
-.agent-marche > div > .agent-noeud { background: var(--or); }
+.agent-valide { margin-top: 30px; }
+.agent-apprend { margin-top: 16px; }
+.agent-schema .agent-issue { padding-left: calc(var(--n) / 2 + 14px); font-size: .92rem; line-height: 1.35; }
+.agent-schema .agent-oui { margin-top: 20px; padding-left: 58px; }
+.agent-schema .agent-non { margin-top: 18px; }
+.agent-issue b { margin-right: .35em; font: 800 1em/1.35 var(--f-titre); letter-spacing: -.02em; color: var(--encre); transition: color .4s ease; }
+.agent-colonne > div > .agent-noeud { background: var(--or); }
 .agent-marche .agent-noeud svg { width: 22px; height: 22px; fill: none; stroke: var(--encre); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: opacity .4s ease; }
 .agent-main .agent-pas > li::before, .agent-main .agent-marche .agent-noeud { border-color: transparent; background: none; }
 .agent-anim .agent-rond:not(.vu) { stroke: var(--trait); transform: scale(.82); }
 .agent-anim .agent-rond-part:not(.vu) { fill: var(--fond, var(--papier)); }
 .agent-anim .agent-pas > li:not(.vu)::before { color: var(--gris); transform: scale(.82); }
 .agent-anim .agent-pas > li.actif::before { color: var(--encre); }
-.agent-anim .agent-marche > div:not(.vu) > .agent-noeud svg { opacity: .28; }
+.agent-anim .agent-colonne > div:not(.vu) > .agent-noeud svg { opacity: .28; }
+.agent-anim .agent-issue:not(.vu) b { color: var(--gris); }
 .agent-anim .agent-fleche:not(.vu) { opacity: 0; }
 .agent-fleche { transition: opacity .5s ease; }
 
 @container (max-width: 340px) {
   .agent-marche { --lw: 114px; }
-  .agent-schema .agent-encore { padding-inline: 8px 22px; font-size: .72rem; }
+  .agent-schema .agent-encore { padding-inline: 6px 24px; font-size: .7rem; }
+  .agent-schema .agent-oui { padding-left: 50px; }
 }
 @container (min-width: 760px) {
   .agent-parts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: clamp(20px, 3.4cqw, 52px); }
@@ -898,7 +905,8 @@ p { text-wrap: pretty; }
   .agent-marche { --lw: 250px; --rho: 62px; width: min(100%, 700px); margin: clamp(84px, 10cqw, 124px) auto 0; padding-right: 0; }
   .agent-pas { row-gap: 26px; }
   .agent-schema .agent-encore { padding-inline: 30px 34px; font-size: clamp(1.05rem, 1.3vw, 1.25rem); }
-  .agent-valide, .agent-apprend { margin-top: 46px; }
+  .agent-valide { margin-top: 34px; }
+  .agent-schema .agent-issue { font-size: 1rem; }
 }
 
 .agent-connus { container-type: inline-size; }

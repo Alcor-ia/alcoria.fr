@@ -77,7 +77,8 @@ export function Agent({ B, pages }) {
       {/* Tom, 7 December 2026 (custom agents, fitted to the need) and 2 December 2026 (a self-hosted Mistral
           when the data must stay in, then the team is trained) */}
       <Bloc id="sur-mesure" nom="Sur mesure" titre={<>Nous construisons aussi des agents sur&nbsp;mesure</>}>
-        <p>Un agent du marché ne couvre pas toujours votre besoin. Nous en <a href={lien(B, pages, 'outils-sur-mesure/', 'outils')}>construisons alors un</a> pour votre&nbsp;tâche.</p>
+        <p>Les agents intégrés aux logiciels se résument souvent à une fenêtre de discussion. Nous pouvons construire un <a href={lien(B, pages, 'outils-sur-mesure/', 'outils')}>outil autour de l'IA</a>, avec une interface faite pour votre&nbsp;métier.</p>
+        <p>Le choix dépend de votre budget et de ce que vous voulez faire construire pour&nbsp;vous.</p>
         <p>Si vos données doivent rester chez vous, il peut fonctionner avec un modèle <Marque B={B} nom="mistral">Mistral</Marque> installé sur votre&nbsp;serveur.</p>
         <p>Ensuite, nous formons votre équipe à travailler avec&nbsp;lui.</p>
       </Bloc>
@@ -86,6 +87,7 @@ export function Agent({ B, pages }) {
           client's server or at a European cloud host Alcoria sets up (Alcoria hosts nothing itself) */}
       <Bloc id="logiciels" nom="Vos logiciels" fond titre={<>L'agent se branche sur vos&nbsp;logiciels</>}>
         <p>L'agent que nous installons fonctionne sur votre serveur, ou chez un hébergeur&nbsp;européen.</p>
+        <p>Si les données d'une tâche peuvent quitter la France et que vous êtes d'accord, nous utilisons aussi un agent hébergé par son éditeur. Il se met en place plus&nbsp;vite.</p>
         <p>Avant de le brancher, nous faisons le point avec vous sur <a href={lien(B, pages, 'donnees-ia/', 'donnees')}>vos données confidentielles</a>.</p>
       </Bloc>
 

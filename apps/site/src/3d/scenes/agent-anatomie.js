@@ -1,7 +1,7 @@
 // ANATOMIE D'UN AGENT — de quoi est fait un agent, et la boucle qu'il suit (page /agent-ia/).
 // Sur un plateau de plâtre, cinq pièces tangibles autour d'un anneau de rails, d'abord en vue éclatée, qui
 // se posent puis travaillent : le carnet d'instructions (la tâche écrite), le mécanisme qui raisonne (deux
-// roues dentées à nu, le symbole d'or floqué sur le moyeu), les prises qui se branchent sur trois logiciels,
+// roues dentées à nu, sans symbole : le modèle est celui d'un fournisseur), les prises qui se branchent sur trois logiciels,
 // le fichier à fiches (la mémoire) et le tampon de la validation, devant un bac de fiches terminées.
 // Une fiche sort du carnet (le but : deux lignes), fait le tour sur son chariot et gagne une ligne à chaque
 // pièce ; le tampon lui pose sa pastille d'or, elle rejoint le bac, les pièces se soulèvent à nouveau.
@@ -133,8 +133,6 @@ export function setup(ctx) {
     add(at(new THREE.CylinderGeometry(r * 0.3, r * 0.3, 0.075, 28), 0, 0.0375, 0), finish.platre(c, { roughness: 0.7 }), { parent: g });
     return g;
   });
-  const orMeca = or(), flMeca = flocage({ size: 0.05, material: orMeca, turn: -ANGLES[1] });
-  flMeca.position.y = 0.075; roues[0].add(flMeca);
 
   // --- 2. les accès : un boîtier, trois câbles, trois prises qui entrent dans trois logiciels
   const acces = groupe(socles[2]); acces.scale.setScalar(1.12);
@@ -274,7 +272,6 @@ export function setup(ctx) {
       const tour = TAU * smoother(seg(t, HALTE[1][0], HALTE[1][1] + 0.1));
       roues[0].rotation.y = tour; roues[1].rotation.y = -tour * 14 / 8 + 0.1;
       roues[0].position.y = 0.09 + 0.26 * e[1]; roues[1].position.y = 0.125 + 0.14 * e[1];
-      orMeca.emissiveIntensity = 0.22 + 0.7 * travail(t, 1);
       // --- 2. les prises entrent l'une après l'autre dans les logiciels
       boitier.position.y = 0.16 * e[2];
       logiciels.forEach((g, i) => { g.position.y = (0.1 + 0.05 * i) * e[2]; });

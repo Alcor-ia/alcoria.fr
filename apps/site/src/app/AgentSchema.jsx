@@ -2,9 +2,12 @@ import tailles from './logos-tailles.json';
 
 // The two figures of /agent-ia/ (Tom, 7 December 2026: « des diagrammes […] qui montrent comment se construit et
 // de quoi est fait un agent, qu'est-ce que l'agentivité », « les logos de tous les types d'agents »).
-// AnatomieAgent: the four parts of an agent feed one loop (look, decide, act, check) that turns until the result
-// is right, then a person validates, and the corrections go back into the memory. The text is in the page from the start; js/agent-schema.js draws the gold
-// lines by hand over it, as js/frise.js does on the landing, and lights the steps in turn. Styles: .agent-*.
+// AnatomieAgent: the four parts of an agent feed one column (look, decide, act, check), then a person validates.
+// Yes: the answer leaves. Not yet: the person says why, the remark goes into the memory and the agent starts the
+// task again; that refusal is the feedback loop (Tom, 7 December 2026: « c'est plutôt quand l'humain valide […]
+// si l'humain n'est pas satisfait il dit pourquoi et l'agent s'améliore et alimente en live sa mémoire »).
+// The text is in the page from the start; js/agent-schema.js draws the gold lines by hand over it, as js/frise.js
+// does on the landing, and lights the steps in turn. Styles: .agent-*.
 // The example followed by the loop is the first task of the page (« Trier les demandes de vos clients et y répondre »).
 
 const PARTS = [
@@ -41,20 +44,24 @@ export function AnatomieAgent({ B = '' }) {
       </ul>
       <div className="agent-marche">
         <div className="agent-tour">
-          <p className="agent-encore">Tant que ce n'est pas bon, il&nbsp;recommence.</p>
-          <ol className="agent-pas">
-            {PAS.map(([t, p]) => <li key={t}><h3>{t}</h3><p>{p}</p></li>)}
-          </ol>
-        </div>
-        <div className="agent-valide">
-          <i className="agent-noeud" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5.6 12.9c1.5 1.2 2.7 2.6 3.7 4.2 2.2-4.3 5-7.6 8.9-10.4" /></svg></i>
-          <h3>Vous validez</h3>
-          <p>Une personne de votre équipe vérifie son&nbsp;travail.</p>
-        </div>
-        <div className="agent-apprend">
-          <i className="agent-noeud" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M18.6 9.3A7.1 7.1 0 1 0 19 13.6" /><path d="M19.3 4.6l-.5 5-4.8-.9" /></svg></i>
-          <h3>Il apprend</h3>
-          <p>Vos corrections vont dans sa mémoire. Il en tient compte à la tâche&nbsp;suivante.</p>
+          <p className="agent-encore">Tant que vous n'êtes pas satisfait, il&nbsp;recommence.</p>
+          <div className="agent-colonne">
+            <ol className="agent-pas">
+              {PAS.map(([t, p]) => <li key={t}><h3>{t}</h3><p>{p}</p></li>)}
+            </ol>
+            <div className="agent-valide">
+              <i className="agent-noeud" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5.6 12.9c1.5 1.2 2.700 2.600 3.700 4.200 2.200-4.300 5-7.600 8.900-10.400" /></svg></i>
+              <h3>Vous validez</h3>
+              <p>Une personne de votre équipe relit. Si elle n'est pas satisfaite, elle dit&nbsp;pourquoi.</p>
+            </div>
+            <p className="agent-issue agent-oui"><b>Oui</b> La réponse part chez votre client.</p>
+            <p className="agent-issue agent-non"><b>Pas encore</b></p>
+            <div className="agent-apprend">
+              <i className="agent-noeud" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M18.6 9.3A7.1 7.1 0 1 0 19 13.6" /><path d="M19.300 4.600l-.5 5-4.800-.9" /></svg></i>
+              <h3>Il apprend</h3>
+              <p>Votre remarque va tout de suite dans sa mémoire, et il reprend la&nbsp;tâche.</p>
+            </div>
+          </div>
         </div>
       </div>
     </div>
