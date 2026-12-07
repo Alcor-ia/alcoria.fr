@@ -199,8 +199,7 @@ export function Accueil({ B, contact, pages }) {
           <ul className="outils-liste suivi-liste">
             <li><p>Une newsletter chaque mois sur ce qui sort en&nbsp;IA.</p></li>
             <li><p>Un point fait pour votre entreprise&nbsp;: faut-il faire évoluer vos outils ou votre façon de&nbsp;travailler&nbsp;?</p></li>
-            <li><p>Les petits ajustements de vos outils sont compris dans le&nbsp;prix.</p></li>
-            <li><p>Pour un changement plus important, une nouvelle formation ou un outil à faire évoluer, nous vous faisons une&nbsp;proposition.</p></li>
+            <li><p>Quand une nouveauté compte pour vous, nous proposons de revenir former vos équipes ou de mettre à jour vos outils. Vous&nbsp;décidez.</p></li>
           </ul>
         </div>
       </section>

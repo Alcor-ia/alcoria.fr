@@ -23,23 +23,18 @@ import { Button } from './ui/button.jsx';
 // - nous savons nous brancher sur les logiciels en place, et nous pouvons aussi les remplacer par des outils faits
 //   pour l'entreprise, qui lui appartiennent (Tom, 7 décembre 2026 ; titre de l'accueil, #logiciels). Aucun
 //   éditeur n'est nommé (copy.md, règle 12) ;
-// - formation de ceux qui se servent de l'outil, petits ajustements compris dans le suivi (Accueil.jsx) ;
+// - formation de ceux qui se servent de l'outil ; après la livraison, Alcoria maintient l'outil, à un tarif à
+//   part qui dépend de l'outil et que la page ne détaille pas (Tom, 7 décembre 2026) ;
 // - hébergement : sur le serveur du client ou chez un hébergeur cloud européen qu'Alcoria met en place ; Alcoria
 //   n'héberge rien elle-même (Tom, 5 décembre 2026) ;
 // - applications d'IA mises en production, modèles déployés qui gardent les données en interne (.claude/rules/copy.md, règle 6) ;
 // - la relecture humaine avant envoi (Accueil.jsx, section des outils).
 // La façon de construire (cocréation, objectifs fixés ensemble, itérations rapides) est une intention non éprouvée
 // chez un client (consigne de Tom du 5 décembre 2026) : une phrase, sans délai ni étapes.
-// Prix : site.config.json, offres.journee-conseil (800 € HT par jour, au temps passé, prix d'exemple ; plus de
-// décompte à la demi-journée : Tom, 7 décembre 2026).
+// Prix : site.config.json, offres.journee-conseil. C'est du développement : le prix s'entend par jour et par
+// personne qui développe (Tom, 7 décembre 2026).
 //
-// QUESTION: (Tom) qui maintient un outil après sa livraison ? La Base Alcoria dit qu'Alcoria ne prend pas la
-//   maintenance lourde ni l'astreinte, et l'accueil que les petits ajustements sont compris dans le suivi.
-//   Faut-il l'écrire ici, avec un lien vers /suivi-ia/ ?
-// QUESTION: (Tom) combien de temps prend un outil comme l'éditeur de rapports ? « D'une demi-journée à quelques
-//   jours » (Base Alcoria) valait pour un skill ou un petit outil : la page ne donne aucun délai.
-// QUESTION: (Gabriel) la grille disait « 800 € HT par jour et par personne » : par personne d'Alcoria ? L'accueil
-//   affiche « 800 €/jour », la page et la grille aussi désormais.
+// QUESTION: (Tom) combien de temps prend un outil comme l'éditeur de rapports ? La page ne donne aucun délai.
 export const page = {
   chemin: 'outils-sur-mesure/',
   titre: "Des outils d'IA sur mesure pour votre entreprise",
@@ -118,7 +113,7 @@ export function Page({ B, pages }) {
           no delay promised */}
       <Bloc id="construction" nom="La construction" titre={<>Comment nous construisons vos&nbsp;outils</>} fond>
         <p>Tom et Gabriel ont déjà construit et mis en service des applications d'IA. Nous partons de <a href={`${B}audit/`}>l'audit</a>, donc du travail réel de chacun, et fixons les objectifs avec vous. Ensuite, vous essayez l'outil pendant que nous le&nbsp;construisons.</p>
-        <p>Après la livraison, nous formons ceux qui s'en servent. Le <a href={lien(B, pages, 'suivi-ia/', 'suivi')}>suivi</a> comprend ses petits&nbsp;ajustements.</p>
+        <p>Après la livraison, nous formons ceux qui s'en servent. Ensuite, nous maintenons l'outil, par exemple l'éditeur de rapports décrit plus&nbsp;haut.</p>
       </Bloc>
 
       {/* a skill is not a tool: simple everyday tasks, built during the training (Tom, 7 December 2026) */}
@@ -131,7 +126,7 @@ export function Page({ B, pages }) {
 
       <Prix B={B} demande="outils" lignes={[[
         'La fabrication de vos outils',
-        <>Au temps passé. Nous estimons le nombre de jours avec&nbsp;vous.</>,
+        <>Au temps passé, par jour et par personne qui développe. Nous estimons le nombre de jours avec&nbsp;vous.</>,
         'journee-conseil',
       ]]} />
 
