@@ -38,7 +38,7 @@ export function Page({ B, pages }) {
         <p>D'abord, nous expliquions comment marche l'IA, ce qu'elle fait bien et où elle se trompe. Ensuite, chacun choisissait une de ses tâches. Nous l'aidions à la mener à bien avec&nbsp;l'IA.</p>
         <p>Nous adaptons les exemples à chaque&nbsp;métier.</p>
         <Liste items={[
-          ['Avec des développeurs', <>Écrire un ticket, rédiger le compte rendu d'un sprint, écrire un skill de tests&nbsp;automatisés.</>],
+          ['Avec des développeurs', <>Écrire un ticket, rédiger le compte rendu d'un sprint, écrire un skill de tests automatisés. Coder avec <Marque B={B} nom="claude">Claude&nbsp;Code</Marque> plutôt que dans VS&nbsp;Code ou IntelliJ. Le développeur écrit moins de lignes, conçoit l'architecture et renforce les tests de bout en bout qui vérifient le travail des&nbsp;agents.</>],
           ['Avec des RH', <>Rédiger des mails, ou planifier des réunions depuis l'IA, reliée à <Marque B={B} nom="outlook">Outlook</Marque>.</>],
           ['Avec une équipe marketing', <>Monter une vidéo avec <Marque B={B} nom="claude">Claude&nbsp;Code</Marque>.</>],
         ]} />
