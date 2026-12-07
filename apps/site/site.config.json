@@ -24,20 +24,20 @@
     {
       "nom": "Audit d'entreprise",
       "description": "Dans vos locaux, avec vos équipes, puis un document : la carte de qui fait quoi, la même avec l'IA, et une proposition de travaux.",
-      "prix": "2 400 € HT pour deux jours à deux dans une entreprise d'une dizaine de personnes, peut être déduit si des outils sur mesure suivent",
+      "prix": "2 400 € HT, par exemple pour deux jours à deux dans une entreprise d'une dizaine de personnes, peut être déduit si des outils sur mesure suivent",
       "prixMin": 2400
     },
     {
       "nom": "Formation IA",
       "description": "Initiation pour toute l'équipe, ou pratique sur Claude, Claude Code ou Vibe, l'assistant de Mistral.",
-      "prix": "demi-journée de découverte : 500 € HT ; journée de formation (groupes de 8 personnes au plus) : 1 000 € HT",
-      "prixMin": 500
+      "prix": "1 000 € HT la journée, par groupe de 8 personnes au plus (prix d'exemple)",
+      "prixMin": 1000
     },
     {
       "nom": "Outils sur mesure",
       "description": "Fabrication de l'outil IA dont l'entreprise a besoin.",
-      "prix": "à partir de 1 500 € HT (un skill), jusqu'à la refonte d'un CRM ou d'un ERP sur devis",
-      "prixMin": 1500
+      "prix": "800 € HT par jour et par personne, au temps passé (prix d'exemple)",
+      "prixMin": 800
     },
     {
       "nom": "Suivi",

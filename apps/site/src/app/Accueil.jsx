@@ -101,12 +101,12 @@ export function Accueil({ B, contact, pages }) {
           </div>
           <ol className="frise">
             <li><h3>Le premier rendez-vous</h3><p>Vous nous dites ce qui vous prend du temps. Nous vous demandons ce que vous pensez de&nbsp;l'IA.</p></li>
-            <li><h3>L'audit, dans vos locaux</h3><p>Pendant deux jours, nous passons des heures avec un consultant et l'assistante. Chacun nous montre ce qu'il reçoit, ce qu'il transmet et le temps que ça&nbsp;prend.</p></li>
+            <li><h3>L'audit, dans vos locaux</h3><p className="frise-duree">Deux jours, à deux</p><p>Pendant deux jours, nous passons des heures avec un consultant et l'assistante. Chacun nous montre ce qu'il reçoit, ce qu'il transmet et le temps que ça&nbsp;prend.</p></li>
             <li><h3>Le document et sa présentation</h3><p>Vous voyez qui fait quoi aujourd'hui, puis avec l'IA. Ici, la priorité serait un skill qui met chaque rapport à la forme du cabinet. Vous choisissez ce que vous&nbsp;lancez.</p></li>
-            <li><h3>La formation</h3><p>Une demi-journée pour toute l'équipe, puis une journée de pratique par groupe de huit. Chacun mène une de ses tâches au bout avec&nbsp;l'IA.</p></li>
-            <li><h3>L'outil</h3><p>Nous fabriquons le skill des rapports avec les consultants, en une demi-journée à quelques jours. Chaque rapport sort à la forme du cabinet, et son consultant le relit avant qu'il&nbsp;parte.</p></li>
+            <li><h3>La formation</h3><p className="frise-duree">Une demi-journée, puis une journée par groupe</p><p>Une demi-journée pour toute l'équipe, puis une journée de pratique par groupe de huit. Chacun mène une de ses tâches au bout avec&nbsp;l'IA.</p></li>
+            <li><h3>L'outil</h3><p className="frise-duree">D'une demi-journée à quelques jours</p><p>Nous fabriquons le skill des rapports avec les consultants, en une demi-journée à quelques jours. Chaque rapport sort à la forme du cabinet, et son consultant le relit avant qu'il&nbsp;parte.</p></li>
             <li><h3>La mesure</h3><p>Nous redemandons à chacun le temps que prend la tâche, et s'il préfère la nouvelle façon de&nbsp;faire.</p></li>
-            <li><h3>Le suivi</h3><p>Chaque mois, nous vous disons ce qui sort en IA et ce que ça change pour vos&nbsp;outils.</p></li>
+            <li><h3>Le suivi</h3><p className="frise-duree">Chaque mois</p><p>Chaque mois, nous vous disons ce qui sort en IA et ce que ça change pour vos&nbsp;outils.</p></li>
           </ol>
         </div>
       </section>
@@ -254,12 +254,12 @@ export function Accueil({ B, contact, pages }) {
       <section className="prix" id="prix" data-sommaire="Les prix">
         <div className="wrap">
           <h2 className="h2">Les prix</h2>
-          <p className="prix-intro">Nous comptons le plus souvent en journées. Après l'audit, nous chiffrons le reste avec&nbsp;vous.</p>
+          <p className="prix-intro">Ce sont des prix d'exemple. Nous chiffrons le vôtre avec vous, selon votre taille et vos&nbsp;besoins.</p>
           <ul className="tarifs">
-            <li><div><h3>L'audit</h3><p>Deux jours chez vous, à deux, pour une entreprise d'une dizaine de personnes. Il peut être déduit si des outils sur mesure&nbsp;suivent.</p></div><span className="montant">2&nbsp;400&nbsp;€</span></li>
-            <li><div><h3>La formation</h3><p>Par groupe de huit au plus. La demi-journée de découverte coûte 500&nbsp;€.</p></div><span className="montant">1&nbsp;000&nbsp;€<small>/jour</small></span></li>
-            <li><div><h3>Le conseil et la fabrication d'outils</h3><p>Décomptés à la&nbsp;demi-journée.</p></div><span className="montant">800&nbsp;€<small>/jour</small></span></li>
-            <li><div><h3>Le suivi</h3><p>Engagement de douze&nbsp;mois.</p></div><span className="montant">300&nbsp;€<small>/mois</small></span></li>
+            <li><div><h3>L'audit</h3><p>Par exemple, deux jours chez vous, à deux, pour une entreprise d'une dizaine de personnes. Pour une entreprise plus grande, le prix&nbsp;augmente.</p><p className="tarif-lien"><a href={`${B}audit/`}>Ce que comprend l'audit <span aria-hidden="true">→</span></a></p></div><span className="montant">2&nbsp;400&nbsp;€</span></li>
+            <li><div><h3>La formation</h3><p>Une journée pour un groupe de huit personnes au&nbsp;plus.</p><p className="tarif-lien"><a href={L('formation-ia/', 'formation')}>Ce que comprend la formation <span aria-hidden="true">→</span></a></p></div><span className="montant">1&nbsp;000&nbsp;€<small>/jour</small></span></li>
+            <li><div><h3>La fabrication de vos outils</h3><p>Nous concevons et fabriquons vos outils, au temps&nbsp;passé.</p><p className="tarif-lien"><a href={L('outils-sur-mesure/', 'outils')}>Ce que nous fabriquons <span aria-hidden="true">→</span></a></p></div><span className="montant">800&nbsp;€<small>/jour</small></span></li>
+            <li><div><h3>Le suivi</h3><p>La newsletter, un point chaque mois sur vos outils et leurs petits&nbsp;ajustements.</p><p className="tarif-lien"><a href={L('suivi-ia/', 'suivi')}>Ce que comprend le suivi <span aria-hidden="true">→</span></a></p></div><span className="montant">300&nbsp;€<small>/mois</small></span></li>
           </ul>
           <p className="tarifs-note">Prix hors&nbsp;taxes.</p>
         </div>

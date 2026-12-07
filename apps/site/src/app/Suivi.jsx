@@ -55,7 +55,7 @@ export function Page({ B, pages }) {
         ]} />
       </Bloc>
 
-      <Prix lignes={[
+      <Prix note={<>Prix d'exemple.</>} lignes={[
         ['Le suivi', null, <><small>à partir de </small>300&nbsp;€<small>HT/mois</small></>],
       ]} />
 

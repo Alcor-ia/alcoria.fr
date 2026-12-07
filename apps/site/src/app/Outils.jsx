@@ -30,9 +30,9 @@ export const page = {
   chemin: 'outils-sur-mesure/',
   titre: "Des outils d'IA sur mesure pour votre entreprise",
   fil: 'Les outils sur mesure',
-  description: "Tom et Gabriel fabriquent vos outils d'IA près d'Avignon, du skill pour une tâche à la refonte d'un CRM ou d'un ERP. À partir de 1 500 € HT.",
+  description: "Tom et Gabriel fabriquent vos outils d'IA près d'Avignon, du skill pour une tâche à la refonte d'un CRM ou d'un ERP. 800 € HT par jour.",
   brouillon: true,
-  prix: { min: 1500 },
+  prix: { min: 800 },
 };
 
 export function Page({ B, pages }) {
@@ -67,10 +67,10 @@ export function Page({ B, pages }) {
         <p>Tom et Gabriel ont déjà mis en production des applications d'IA. Nous commençons par fixer ensemble les objectifs, puis vous essayez l'outil pendant que nous le&nbsp;construisons.</p>
       </Bloc>
 
-      <Prix lignes={[[
-        'Les outils sur mesure',
-        <>Au-delà d'un skill, nous vous faisons un&nbsp;devis.</>,
-        <><small>à partir de </small>1&nbsp;500&nbsp;€<small>HT</small></>,
+      <Prix note={<>Prix d'exemple. Nous estimons le nombre de jours avec&nbsp;vous.</>} lignes={[[
+        'La fabrication de vos outils',
+        <>Au temps passé, par jour et par&nbsp;personne.</>,
+        <>800&nbsp;€<small>HT/jour</small></>,
       ]]} />
 
       <Fin B={B} titre={<>Dites-nous quel outil vous&nbsp;manque</>} />

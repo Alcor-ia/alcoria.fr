@@ -55,7 +55,7 @@ export function Audit({ B, pages }) {
       {/* price: Gabriel's grid (site.config.json, « Audit d'entreprise »), wording asked by Tom on 5 December 2026 */}
       {/* QUESTION: Gabriel valide-t-il « 2 400 € HT, peut être déduit si des outils sur mesure suivent » ? La grille
           (offres.diagnostic-dirigeant) dit encore « déduit de la mise en place si elle est signée dans les 3 mois ». */}
-      <Prix lignes={[
+      <Prix note={<>C'est un prix d'exemple. Pour une entreprise plus grande, le prix&nbsp;augmente.</>} lignes={[
         ["L'audit", <>Deux jours chez vous, à deux, pour une entreprise d'une dizaine de personnes. Il peut être déduit si des outils sur mesure&nbsp;suivent.</>, <>2&nbsp;400&nbsp;€<small>HT</small></>],
       ]} />
 

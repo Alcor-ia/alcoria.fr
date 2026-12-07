@@ -35,9 +35,9 @@ export const page = {
   chemin: 'formation-ia/',
   titre: "Formation IA pour vos équipes, près d'Avignon",
   fil: 'La formation',
-  description: "Formation à l'IA pour vos équipes, sur Claude, ChatGPT, Mistral ou un modèle installé chez vous. Par groupes de 8 au plus, dès 500 € HT.",
+  description: "Formation à l'IA pour vos équipes, sur Claude, ChatGPT, Mistral ou un modèle installé chez vous. Par groupes de 8 au plus, 1 000 € HT la journée.",
   brouillon: true,
-  prix: { min: 500 },
+  prix: { min: 1000 },
 };
 
 // "1 000 € HT la journée, …" -> "1 000", spaces made non-breaking
@@ -67,10 +67,9 @@ export function Page({ B, pages }) {
 
       <Prix
         lignes={[
-          ['Une demi-journée de découverte', null, montant(cfg.offres['atelier-decouverte'].prix)],
           ['Une journée de formation', null, montant(cfg.offres['formation-intra'].prix)],
         ]}
-        note={<>Par groupes de 8 personnes au&nbsp;plus.</>} />
+        note={<>Prix d'exemple, par groupe de 8 personnes au&nbsp;plus.</>} />
 
       <Fin B={B} titre={<>Dites-nous qui vous voulez&nbsp;former</>} />
     </main>
