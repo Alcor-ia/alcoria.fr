@@ -93,6 +93,79 @@
     $('#trace').hidden = !etat.trace.length;
   }
 
+  const ICONES = {
+    tete: '<path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/><path d="M12 5v13"/>',
+    cherche: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+    compare: '<path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/>',
+    plume: '<path d="M12 20h9"/><path d="M16.4 3.6a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4Z"/>',
+    pdf: '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v5h5"/><path d="M9 13h6M9 17h4"/>',
+    base: '<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
+    chevron: '<path d="m6 9 6 6 6-6"/>',
+  };
+  const svg = (n, t = 14) => `<svg viewBox="0 0 24 24" width="${t}" height="${t}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONES[n]}</svg>`;
+  const logo = (n) => `<img src="logos/${n}.webp" alt="" width="16" height="16">`;
+  const PENSEES = {
+    lecteur: { sources: 3, pas: [
+      { logo: 'teams', titre: "Ouvre l'enregistrement Teams", detail: "Entretien avec le chef de quai, 3 décembre, 42 min", res: [['teams', 'Transcription, 6 200 mots']] },
+      { logo: 'sharepoint', titre: 'Lit la photo du tableau blanc', detail: 'Missions › Ardevon › atelier-03-12.jpg', res: [['sharepoint', '12 post-it lus']] },
+      { logo: 'outlook', titre: 'Cherche dans la messagerie de Nadia', detail: '« Ardevon quai »', res: [['outlook', 'Chef de quai, 4 déc.'], ['outlook', 'Responsable logistique, 5 déc.']] },
+    ] },
+    redacteur: { sources: 5, pas: [
+      { icone: 'cherche', titre: "Demande à l'Archiviste des cas proches", detail: '212 rapports du cabinet', res: [['sharepoint', 'Cartonnages Ferlanne, 2024, p. 12'], ['sharepoint', 'Menuiseries Vauclarin, 2025']] },
+      { icone: 'plume', titre: 'Reprend le style du cabinet', detail: '8 rapports récents de Nadia' },
+    ] },
+    verificateur: { sources: 2, pas: [
+      { logo: 'excel', titre: 'Ouvre le tableur de suivi', detail: 'Suivi commandes 2026.xlsx, onglet Novembre', res: [['excel', 'Retards de novembre : 16 %']] },
+      { logo: 'odoo', titre: "Interroge le logiciel d'entrepôt", detail: 'Odoo Inventaire, commandes de novembre', res: [['odoo', '410 commandes par jour']] },
+      { icone: 'compare', titre: 'Compare avec le rapport', detail: '4 chiffres', res: [[null, '1 écart à montrer à Nadia']] },
+    ] },
+    archiviste: { sources: 14, pas: [
+      { logo: 'sharepoint', titre: 'Cherche les synthèses validées par Claire', detail: 'Missions › Rapports signés', res: [['sharepoint', '14 synthèses']] },
+      { icone: 'tete', titre: "Repère ce qu'elles ont en commun", detail: 'Phrases courtes, la cause en premier' },
+    ] },
+    maquettiste: { sources: 1, pas: [
+      { logo: 'sharepoint', titre: 'Prend le gabarit du cabinet', detail: 'Gabarit Miralande 2026.dotx' },
+      { icone: 'pdf', titre: 'Prépare le PDF', detail: '6 pages, sommaire et numéros de page' },
+    ] },
+    range: { sources: 1, pas: [
+      { logo: 'sharepoint', titre: 'Range le rapport signé', detail: 'Missions › Ardevon › Rapport signé.pdf' },
+      { icone: 'base', titre: "Ajoute le rapport à l'index", detail: '213 rapports' },
+    ] },
+  };
+
+  async function reflechir(hote, cles) {
+    const pas = cles.flatMap((c) => PENSEES[c].pas);
+    const sources = cles.reduce((n, c) => n + PENSEES[c].sources, 0);
+    const carte = document.createElement('div');
+    carte.className = 'pensee';
+    carte.innerHTML = `<p class="pensee-tete">${svg('tete')}<span class="miroir">Réflexion</span>${svg('chevron', 13)}</p><ol class="pensee-pas"></ol><p class="pensee-sources" hidden>${sources} source${sources > 1 ? 's' : ''} utilisée${sources > 1 ? 's' : ''}</p>`;
+    hote.append(carte);
+    const liste = $('ol', carte), t0 = performance.now();
+    for (const p of pas) {
+      const li = document.createElement('li');
+      li.className = 'actif';
+      li.innerHTML = `<span class="pas-icone">${p.logo ? logo(p.logo) : svg(p.icone)}</span><div><p class="pas-titre"></p><p class="pas-detail"></p><p class="pas-res"></p></div>`;
+      $('.pas-titre', li).textContent = p.titre;
+      $('.pas-detail', li).textContent = p.detail;
+      liste.append(li);
+      await attendre(900);
+      for (const [l, texte] of p.res || []) {
+        const b = document.createElement('span');
+        b.className = 'badge';
+        b.innerHTML = l ? logo(l) : '';
+        b.append(texte);
+        $('.pas-res', li).append(b);
+        await attendre(250);
+      }
+      li.className = 'fait';
+      await attendre(250);
+    }
+    $('.miroir', carte).textContent = `Réfléchi pendant ${Math.max(1, Math.round((performance.now() - t0) / 1000))} s`;
+    $('.miroir', carte).classList.remove('miroir');
+    $('.pensee-sources', carte).hidden = false;
+    return carte;
+  }
+
   async function ecrire(cible, texte, nom) {
     const noeud = document.createTextNode('');
     const caret = document.createElement('span');
@@ -109,9 +182,19 @@
     caret.remove();
   }
 
+  async function penserSeul(cles) {
+    if (etat.visite) return;
+    dire(cles[0], 'Cherche les informations dans les outils du cabinet');
+    const carte = await reflechir($('#quai'), cles);
+    await attendre(1200);
+    carte.classList.add('part');
+    setTimeout(() => carte.remove(), 260);
+  }
+
   const actions = {
     async constats() {
       debut('constats');
+      await penserSeul(['lecteur', 'redacteur']);
       const zone = $('#constats'), notes = $('#notes');
       voir($('#s-constats'), 'start');
       dire('lecteur', "Relit l'entretien avec le chef de quai, 42 minutes");
@@ -137,6 +220,7 @@
 
     async chiffres() {
       debut('chiffres');
+      await penserSeul(['verificateur']);
       voir($('#s-chiffres'));
       dire('verificateur', 'Ouvre le tableur de suivi et le logiciel d\'entrepôt');
       await attendre(1200);
@@ -163,6 +247,7 @@
 
     async synthese() {
       debut('synthese');
+      await penserSeul(['archiviste']);
       const rev = $('#rev-synthese'), ins = $('ins', rev);
       voir($('#s-synthese'));
       dire('archiviste', 'Relit des synthèses déjà validées par Claire');
@@ -177,6 +262,7 @@
 
     async forme() {
       debut('forme');
+      await penserSeul(['maquettiste']);
       defile.scrollTo({ top: 0, behavior: calme ? 'auto' : 'smooth' });
       dire('maquettiste', 'Applique le gabarit du cabinet');
       await attendre(700);
@@ -310,7 +396,7 @@
     el.className = `pointeur ${classe}`;
     el.hidden = true;
     el.setAttribute('aria-hidden', 'true');
-    el.innerHTML = `${FLECHE}<div class="etiquette"><span>${classe === 'humain' ? PERSONNE : ALCORIA}<b></b></span><p class="bulle" hidden></p></div>`;
+    el.innerHTML = `${FLECHE}<div class="etiquette"><span>${classe === 'humain' ? PERSONNE : ALCORIA}<b></b></span><div class="bulle" hidden></div></div>`;
     $('b', el).textContent = nom;
     document.body.append(el);
     return { el, x: innerWidth / 2, y: innerHeight * 0.8, tx: innerWidth / 2, ty: innerHeight * 0.8 };
@@ -348,16 +434,17 @@
     if (!etat.visite) robot.el.hidden = true;
   }
 
-  async function parler(id, lieu, texte) {
+  async function parler(id, lieu, texte, cles) {
     const el = $(lieu);
     if (!el || !etat.visite) return;
     if (el.getBoundingClientRect().top > innerHeight * 0.6 || el.getBoundingClientRect().bottom < 0) { el.scrollIntoView({ block: 'center', behavior: calme ? 'auto' : 'smooth' }); await attendre(300); }
     const r = el.getBoundingClientRect();
-    etat.parole = [Math.max(8, Math.min(r.left + 60, innerWidth - 330)), Math.max(r.top + 24, 80), etiquette(AGENTS[id])];
+    etat.parole = [Math.max(8, Math.min(r.left + 60, innerWidth - (cles ? 380 : 330))), Math.max(80, Math.min(r.top + 24, innerHeight - (cles ? 470 : 200))), etiquette(AGENTS[id])];
     const bulle = $('.bulle', robot.el);
     bulle.textContent = texte;
     bulle.hidden = false;
     await attendre(Math.max(1600, texte.length * 30));
+    if (cles) { await reflechir(bulle, cles); await attendre(1400); }
     bulle.hidden = true;
     etat.parole = null;
   }
@@ -407,19 +494,19 @@
     $('#visite').textContent = 'Arrêter la visite';
     if (!boucle) animer();
     const suite = [
-      () => parler('lecteur', '#notes', "Je lis les notes de Nadia, l'enregistrement de l'entretien et la photo du tableau blanc."),
-      () => parler('redacteur', '#s-constats', "Avec ce qu'il a lu, j'écris les constats dans le style des rapports du cabinet. Nadia relit et garde ce qui lui va."),
+      () => parler('lecteur', '#notes', "Je lis les notes de Nadia, l'enregistrement de l'entretien et la photo du tableau blanc.", ['lecteur']),
+      () => parler('redacteur', '#s-constats', "Avec ce qu'il a lu, j'écris les constats dans le style des rapports du cabinet. Nadia relit et garde ce qui lui va.", ['redacteur']),
       () => lancer('constats'), 1600, () => cliquer($('[data-garder="constats"]')), 1000,
-      () => parler('verificateur', '#s-chiffres', "Je compare chaque chiffre du rapport avec le tableur de suivi. S'il y a un écart, je le signale à Nadia."),
+      () => parler('verificateur', '#s-chiffres', "Je compare chaque chiffre du rapport avec le tableur de suivi. S'il y a un écart, je le signale à Nadia.", ['verificateur']),
       () => lancer('chiffres'), 1800, () => cliquer($('[data-garder="chiffres"]')), 1000,
-      () => parler('archiviste', '#s-synthese', "Je retrouve les synthèses que Claire a déjà validées, pour que celle-ci leur ressemble."),
+      () => parler('archiviste', '#s-synthese', "Je retrouve les synthèses que Claire a déjà validées, pour que celle-ci leur ressemble.", ['archiviste']),
       () => lancer('synthese'), 1800, () => cliquer($('[data-garder="synthese"]')), 1000,
-      () => parler('maquettiste', '#s-synthese', "Je mets le rapport au gabarit du cabinet et je prépare le PDF."),
+      () => parler('maquettiste', '#s-synthese', "Je mets le rapport au gabarit du cabinet et je prépare le PDF.", ['maquettiste']),
       () => lancer('forme'), 1400,
       () => cliquer($('#envoyer')), 1200,
       () => cliquer($('#avancer')), 1100, () => cliquer($('#avancer')), 1100, () => cliquer($('#avancer')), 1100,
       () => cliquer($('#avancer')), 1100, () => cliquer($('#avancer')), 900,
-      () => parler('archiviste', '#avancer', "Le client a signé. Je range le rapport avec les autres : il servira pour les prochains."),
+      () => parler('archiviste', '#avancer', "Le client a signé. Je range le rapport avec les autres : il servira pour les prochains.", ['range']),
     ];
     for (const pas of suite) {
       if (!etat.visite) break;
