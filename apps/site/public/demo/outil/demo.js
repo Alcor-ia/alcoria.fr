@@ -303,17 +303,14 @@
   }
 
   const FLECHE = '<svg class="fleche" viewBox="0 0 16 20" width="16" height="20"><path d="M1.5 1.5v14.2l3.9-3.6 2.6 6 2.5-1.1-2.6-5.9h5.4z"/></svg>';
-  const PALES = 'M84.00 16.00 L93.19 52.87 A38 38 0 0 1 47.13 25.20Z M84.00 84.00 L47.13 93.19 A38 38 0 0 1 74.80 47.13Z M16.00 84.00 L6.81 47.13 A38 38 0 0 1 52.87 74.80Z';
-  const LOGO = /[?&]curseur=pointe/.test(location.search)
-    ? `<svg class="logo" viewBox="4.8 4.8 90.4 90.4" width="28" height="28"><path d="M8 8 L48 24 L31 31 L24 48Z ${PALES}"/></svg>`
-    : `<svg class="logo" viewBox="4.8 4.8 90.4 90.4" width="28" height="28"><path d="M16.00 16.00 L52.87 6.81 A38 38 0 0 1 25.20 52.87Z ${PALES}"/></svg>`;
+  const ALCORIA = '<img src="agent.webp" alt="" width="14" height="14">';
   const PERSONNE = '<svg viewBox="0 0 12 12" width="11" height="11"><circle cx="6" cy="3.6" r="2.3"/><path d="M1.6 11.2c.4-2.6 2.2-4.1 4.4-4.1s4 1.5 4.4 4.1z"/></svg>';
   const pointeur = (classe, nom) => {
     const el = document.createElement('div');
     el.className = `pointeur ${classe}`;
     el.hidden = true;
     el.setAttribute('aria-hidden', 'true');
-    el.innerHTML = `${classe === 'robot' ? LOGO : FLECHE}<span>${classe === 'humain' ? PERSONNE : ''}<b></b></span>`;
+    el.innerHTML = `${FLECHE}<span>${classe === 'humain' ? PERSONNE : ALCORIA}<b></b></span>`;
     $('b', el).textContent = nom;
     document.body.append(el);
     return { el, x: innerWidth / 2, y: innerHeight * 0.8, tx: innerWidth / 2, ty: innerHeight * 0.8 };
