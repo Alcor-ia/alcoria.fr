@@ -1,5 +1,7 @@
 # Carte des requêtes
 
+**Mise à jour du 7 décembre 2026 (Tom).** Le blog, les guides, les fiches de formation et les pages métiers sont en pause (`enPause` dans `apps/site/site.config.json`) : l'offre et les livrables d'abord, le SEO plus tard. Seule la rubrique « Exemples » est construite. Ce document reste le plan à reprendre à leur retour ; ses dates ne tiennent plus. Retirés de ce plan : le guide sur le financement (aucun financement n'est mentionné, nulle part : ni OPCO, ni CPF, ni Qualiopi), le coaching, l'atelier de 3 h, la direction IA externalisée et la page `/tarifs/`. Les prix se lisent sur l'accueil (`/#prix`) et sur chaque page d'offre. La section « C3. Financement » est supprimée ; les sections gardent leurs numéros.
+
 3 décembre 2026. Une ligne = une requête = une page (règle : `strategie.md`, section 4). Avant de créer une page, cherche ici la requête et sa page cible. Une requête nouvelle s'ajoute avec sa date.
 
 ## Lire le tableau
@@ -15,16 +17,14 @@
 | Requête | Intention | Volume | Page | Prio | Classés aujourd'hui | Angle pour mieux répondre |
 |---|---|---|---|---|---|---|
 | audit ia pme | comm | fort | /audit-ia/ | P3 | T, TIA, guides génériques | Le seul à dire ce que contient le document, en combien de jours, à quel prix, et qui vient (deux noms, deux visages) |
-| audit ia entreprise prix / combien coûte un audit ia | comm | moyen | /tarifs/ (section audit) | P1 | T (« méthode et coût 2026 »), TIA (fourchettes 2 000 à 8 000 €) | Un prix réel publié, la règle de déduction écrite, ce qui est inclus et ce qui ne l'est pas |
+| audit ia entreprise prix / combien coûte un audit ia | comm | moyen | /audit/#prix et /#prix | P1 | T (« méthode et coût 2026 »), TIA (fourchettes 2 000 à 8 000 €) | Un prix réel publié, la règle de déduction écrite, ce qui est inclus et ce qui ne l'est pas |
 | que contient un audit ia | info | faible | /blog/que-contient-un-audit-ia/ | P2 | T (PDF de 10 à 20 pages décrit), TIA | Une page type montrée, sur une entreprise fictive annoncée comme telle ; renvoie à /audit-ia/ |
 | audit ia avignon / audit ia vaucluse | local | faible | /audit-ia/ | P1 | Data Lumen, Versatik (page ville générique) | Un ou deux jours sur place dans le Vaucluse, Gard, Bouches-du-Rhône ; dirigeant présent ; page signée |
 | consultant ia avignon / consultant intelligence artificielle vaucluse | local | faible | / (accueil) | P1 | Data Lumen, Barberin, SAB84, Vpcrazy | Fondateurs nommés, faits vérifiables, prix publics, GBP |
-| diagnostic ia gratuit pme | comm | moyen | /guides/financer-formation-ia/ (section Mon assistant IA) | P2 | Région Sud via les-aides.fr, Opco EP, CCI | Dire honnêtement ce que couvrent les dispositifs gratuits et quand un audit payant apporte autre chose |
 | par où commencer avec l'ia dans une pme | info | moyen | /guides/ia-pme-par-ou-commencer/ | P2 | T (guide pilier projet IA), TIA | Une méthode courte, par tâche, avec la question « quelles données peuvent sortir » posée en premier |
 | que faire du temps gagné grâce à l'ia | info | faible | /blog/temps-gagne-ia-que-faire/ | P1 | Peu de pages dédiées | Le sujet propre à Alcoria (l'avis donné au dirigeant) : plus de clients, plus de qualité, autre organisation |
 | l'ia va-t-elle remplacer mes salariés | info | moyen | /blog/ia-remplacer-salaries-pme/ | P2 | Presse généraliste | Réponse par tâche, sans peur ni promesse ; renvoi vers le garde-fou du cadrage (pas de mission « réduire l'équipe sans plan ») |
 | cas d'usage ia pme | info | fort | /guides/ia-pme-par-ou-commencer/ | P3 | T, TIA, CNIL (fiche TPE PME), DGE | Cas classés par famille de métier, renvoyant aux pages `/ia-pour/` |
-| responsable ia temps partagé / direction ia externalisée | comm | faible | /direction-ia/ | P2 | AY Automate, quelques cabinets | Prix publiés (grille), rythme des points, ce qui se passe entre deux points |
 
 ## C2. Formations
 
@@ -36,8 +36,6 @@
 | formation ia nimes | local | faible | /formations/ | P2 | Formalive (page ville), MF, Malt | Idem ; page dédiée seulement aux conditions de `programmatique.md` |
 | formation ia salariés / formation ia pour toute l'équipe | comm | moyen | /formations/initiation-ia-equipe/ | P2 | TIA, organismes nationaux | Une journée, des exercices sur les documents de l'équipe, la règle des données qui ne sortent pas |
 | encadrer l'usage de chatgpt en entreprise / équipe qui utilise chatgpt en désordre | info | moyen | /blog/equipe-chatgpt-chacun-dans-son-coin/ | P1 | Cabinets d'avocats (charte), TIA | Le déclencheur de la famille dossier (cadrage v2) : remettre de l'ordre sans interdire ; renvoie à /formations/initiation-ia-equipe/ |
-| atelier ia entreprise / atelier découverte ia | comm | faible | /formations/atelier-decouverte-ia/ | P1 | CCI, CMA | 3 h chez vous, sortie claire : rien, une formation, ou un outil |
-| formation ia dirigeant tpe | comm | moyen | /formations/coaching-ia-dirigeant/ (à créer, offre coaching de la grille) | P2 | TIA (« meilleure formation IA dirigeants »), CCI | Séances de 2 h sur les tâches du dirigeant |
 | formation claude entreprise | comm | moyen | /formations/claude-pour-equipe/ | P1 | T, Studeria (« top 10 formations Claude [ville] ») | Projets, skills, connecteurs, réglages de données : ce qu'une équipe configure vraiment |
 | formation claude code / formation claude code entreprise | comm | moyen | /formations/claude-code-equipe/ (à créer) | P1 | T (programme PDF), Learni, Jedha, Hackceleration, MF | Donnée par des gens qui s'en servent tous les jours ; ouvert aux non-développeurs qui fabriquent des outils internes |
 | formation claude code avignon / marseille | local | faible | /formations/claude-code-equipe/ | P1 | Studeria (Marseille, Montpellier) | Présentiel dans le Sud-Est |
@@ -49,17 +47,6 @@
 | formation ia devis factures artisans | comm | moyen | /formations/ia-devis-factures-mails/ | P1 | CAPEB (1 jour), CMA, TIA (« IA devis artisan ») | Sur les vrais devis de l'entreprise ; ce qui reste dans le logiciel de facturation |
 | formation chatgpt entreprise | comm | fort | aucune | X (pour l'instant) | MF, Learni, CNFCE, Orsys | Hors offre affichée (Le Chat/Vibe, Claude, Claude Code). À rouvrir seulement si Tom et Gabriel ajoutent ChatGPT à l'offre |
 | formation ia gratuite | info | fort | aucune | X | | Hors cible |
-| formation ia cpf | info | fort | aucune | X | TIA, MF | Non éligible, et la cible n'est pas le salarié seul |
-
-## C3. Financement
-
-| Requête | Intention | Volume | Page | Prio | Classés aujourd'hui | Angle |
-|---|---|---|---|---|---|---|
-| financement opco formation ia | info | fort | /guides/financer-formation-ia/ | P2 | TIA (une dizaine d'articles), Studeria, OpcoDirect | Par OPCO réel des métiers cibles (Atlas, AKTO, Constructys, Opco EP…), sources officielles datées, et ce qu'Alcoria peut faire financer aujourd'hui (rien tant qu'elle n'est pas Qualiopi) |
-| mon assistant ia région sud | info | faible | /guides/financer-formation-ia/ (section dédiée) | P1 | les-aides.fr, Infogreffe, Région | Qui y a droit (PME de 2 actifs et plus, plus d'un an, hors micro-entreprises), ce que contient la prestation, comment déposer (fiche du 7 juillet 2026) |
-| aide ia pme paca / aide numérique vaucluse | info | faible | /guides/financer-formation-ia/ | P1 | France Num, les-aides.fr | Tableau des dispositifs Région Sud (Mon assistant IA, Move2Digital), État, OPCO, CMA |
-| ia-tlas atlas | info | faible | /guides/financer-formation-ia/ | P2 | Global Knowledge, Atlas | Concerne bureaux d'études et conseil (famille dossier) ; dates limites à recontrôler (dépôt avant le 15 décembre 2026 pour l'édition 2026) |
-| akto suspension financement formation 2026 | info | faible | /guides/financer-formation-ia/ | P2 | AKTO | Ce qui reste finançable (brève du 22 septembre 2026) |
 
 ## C4. Données, souveraineté, conformité
 
@@ -112,4 +99,4 @@
 |---|---|---|---|---|---|
 | alcoria / alcoria avignon / alcoria ia | marque | faible | / | P1 | Vérifier les homonymes à l'immatriculation ; description d'une phrase identique partout |
 | tom andrieu / gabriel desbouis | marque | faible | /auteurs/tom-andrieu/, /auteurs/gabriel-desbouis/ | P1 | LinkedIn sortira devant : les deux pages se renvoient |
-| alcoria avis / alcoria tarifs | marque | faible | GBP, /tarifs/ | P1 | Avis réels uniquement, jamais filtrés |
+| alcoria avis / alcoria tarifs | marque | faible | GBP, /#prix | P1 | Avis réels uniquement, jamais filtrés |

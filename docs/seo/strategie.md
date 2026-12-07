@@ -1,5 +1,7 @@
 # Stratégie SEO et AEO d'Alcoria
 
+**Mise à jour du 7 décembre 2026 (Tom).** Le blog, les guides, les fiches de formation et les pages métiers sont en pause (`enPause` dans `apps/site/site.config.json`) : l'offre et les livrables d'abord, le SEO plus tard. Seule la rubrique « Exemples » est construite. Ce document reste le plan à reprendre à leur retour ; ses dates ne tiennent plus. Retirés de ce plan : le guide sur le financement (aucun financement n'est mentionné, nulle part : ni OPCO, ni CPF, ni Qualiopi), le coaching, l'atelier de 3 h, la direction IA externalisée et la page `/tarifs/`. Les prix se lisent sur l'accueil (`/#prix`) et sur chaque page d'offre.
+
 3 décembre 2026. À lire avec `mots-cles.md` (la carte des requêtes), `programmatique.md`, `aeo-suivi.md` et `calendrier.md`.
 La technique (balises, JSON-LD, robots.txt, llms.txt, sitemap, IndexNow) est tranchée dans `/mnt/project-files/site-alcoria-final/seo/recherche-skills.md`, sections 3.1 à 3.6. Ce document ne la répète pas.
 Faits, prix et interdits : `.claude/product-marketing.md`, `apps/site/site.config.json`, grille de Gabriel. Formats de contenu : `.claude/rules/contenu.md` (vérifiés par `apps/site/tools/contenu.test.js`). Aucune promesse de classement ici, seulement des paris et leur ordre.
@@ -11,7 +13,6 @@ Recherche du 3 décembre 2026 (sources en fin de document).
 - **Les requêtes nationales sont prises.** Sur « audit IA PME », « formation IA OPCO », « IA pour artisan », « IA bureau d'études », « Mistral vs ChatGPT », « IA souveraine », « AI Act PME », les mêmes deux sites reviennent partout : Tensoria (Toulouse, des centaines d'articles, une page par métier, une page par ville dont Marseille) et The Intelligence Academy (des dizaines d'articles par requête, parfois plusieurs sur la même). Puis des agrégateurs : MaFormation (une page « formation IA [ville] », Avignon et Nîmes comprises), La Fabrique du Net (classements d'agences IA PACA et Marseille), Studeria (« top 10 formations Claude à [ville] »), Malt (profils). Un domaine neuf ne les dépasse pas sur ces têtes de requête dans les 90 jours.
 - **Le local est occupé mais faible.** Autour d'Avignon, on trouve Data Lumen (Châteauneuf-du-Pape, 800 € HT/jour affichés, aucun nom de fondateur ni cas client sur la page), SAB84 (formation IA pour TPE à Avignon, inscrite sur France Num, sans prix), Barberin (agents IA, Vaucluse), Versatik (siège à Marseille, page « agence IA Avignon » générique), Vpcrazy (pages « expert IA [commune] » clonées). Côté institutions : la CMA PACA forme à Avignon (« S'initier à l'IA », 1 jour, 273 €, dates 2027 publiées), la CCI de Vaucluse fait des webinaires IA, la CPME 84 des petits-déjeuners. Personne ne signe ses pages par une personne identifiable avec une preuve vérifiable. C'est l'ouverture.
 - **Les dispositifs publics captent l'intention « gratuit / financé ».** Région Sud « Mon assistant IA » (conseil 100 % pris en charge, PME d'au moins 2 actifs et plus d'un an, fiche à jour du 7 juillet 2026), Atlas « IA-tlas » (100 % pour les 1 à 49 salariés des branches Atlas, dossiers avant le 15 décembre 2026), AKTO qui a suspendu le PDC des moins de 50 salariés pour dix branches (brève du 22 septembre 2026). Ces pages officielles sont rares, sèches et mal expliquées : bon terrain pour un guide honnête.
-- **Alcoria n'est pas Qualiopi** (d'après la stratégie d'octobre, il faut une première formation réalisée et environ quatre mois). Toute page sur le financement dit clairement ce qu'Alcoria peut et ne peut pas faire financer aujourd'hui.
 
 ## 2. Positionnement de recherche
 
@@ -22,13 +23,12 @@ Recherche du 3 décembre 2026 (sources en fin de document).
 | Le pack local Google et les réponses locales des IA : « formation IA Avignon », « consultant IA Avignon », « audit IA Vaucluse » | Peu de fiches GBP spécialisées, aucune avec des avis (à vérifier dans Maps), pages concurrentes sans auteur |
 | La longue traîne outil + lieu : « formation Claude Code Avignon », « formation Mistral Vibe », « formation Le Chat entreprise Vaucluse », « skill Claude rapports » | Offre rare localement ; les pages nationales ne parlent pas des skills ni de Mistral Vibe en pratique |
 | Le prix : « prix audit IA PME », « combien coûte une formation IA » | Presque tout le marché écrit « sur devis ». Alcoria publie une grille réelle : c'est l'information que les IA cherchent et ne trouvent pas |
-| Les dispositifs de la région : « Mon assistant IA Région Sud », « financer formation IA Vaucluse » | Peu de contenu explicatif, et une vraie question de dirigeant local |
 
 ### Ce qu'Alcoria peut viser plus tard (6 à 18 mois, si les premiers paris prennent)
 « audit IA PME », « formation IA entreprise », « IA pour artisans », « IA courtier assurance », « IA bureau d'études », « IA et RGPD », « Mistral ou ChatGPT en entreprise », « AI Act PME ». Il faut d'abord de l'autorité (liens, mentions, avis) et des pages métiers vérifiées. Le levier propre à Alcoria : du vécu (ateliers donnés, outils fabriqués), des pages signées, une grille publiée.
 
 ### Ce qu'Alcoria ne vise jamais
-« ChatGPT », « IA » et toute définition générale ; « formation IA gratuite » ; « formation IA CPF » (non éligible, et la cible n'est pas le salarié qui cherche seul) ; « agence IA Paris » et autres villes hors zone ; « chatbot site internet », « SEO IA », « contenu IA » (hors cible d'après le cadrage) ; « meilleure agence IA [ville] » en auto-classement (contre-productif d'après `ai-seo`, référence citations-vs-recommendations) ; toute page « IA + commune » sans contenu propre.
+« ChatGPT », « IA » et toute définition générale ; « formation IA gratuite » ; « agence IA Paris » et autres villes hors zone ; « chatbot site internet », « SEO IA », « contenu IA » (hors cible d'après le cadrage) ; « meilleure agence IA [ville] » en auto-classement (contre-productif d'après `ai-seo`, référence citations-vs-recommendations) ; toute page « IA + commune » sans contenu propre.
 
 ## 3. Architecture cible
 
@@ -41,12 +41,9 @@ Arborescence plate, URL en minuscules sans accents, barre oblique finale, comme 
 │   └── /formations/<slug>/         une page par formation (contenu : apps/site/content/formations/)
 ├── /outils-sur-mesure/             service : skills, assistants, agents, modèles hébergés en Europe
 │   └── /exemples/<slug>/           exemples d'outils (contenu : apps/site/content/exemples/), annoncés comme démonstrations
-├── /direction-ia/                  direction IA externalisée et suivi (P2)
-├── /tarifs/                        la grille, en texte, datée (« prix audit IA », « combien coûte »)
 ├── /ia-pour/                       hub des pages métiers, rangé par famille (manuel / dossier)
 │   └── /ia-pour/<slug>/            programmatique (apps/site/content/metiers/, adresse fixée par .claude/rules/contenu.md)
 ├── /guides/                        pages piliers informationnelles, mises à jour, signées
-│   ├── /guides/financer-formation-ia/
 │   ├── /guides/ia-donnees-confidentielles/   (RGPD, souveraineté, ce qui peut sortir)
 │   ├── /guides/ai-act-pme/
 │   └── /guides/ia-pme-par-ou-commencer/
@@ -63,7 +60,7 @@ Règles :
 - **Les guides sont des piliers**, chacun lié à 4 à 8 articles et aux pages services. Les articles renvoient à leur pilier et à une page service dans les deux premiers paragraphes (règles de maillage : recherche-skills.md 3.5).
 - **Auteurs** : chaque page de contenu est signée `tom` ou `gabriel`, avec une page auteur (bio factuelle, LinkedIn, ce qu'il a construit, ce qu'il a écrit). Jamais « L'équipe ».
 - **Navigation** : Audit, Formations, Outils, Métiers (`/ia-pour/`), Tarifs, Blog, Contact. Les guides passent par le pied de page et le maillage.
-- **Données structurées et fichiers pour agents** : déjà décidés (recherche-skills.md 3.2 et 3.3). Ajout : `/tarifs/` en HTML lisible, plus une version `tarifs.md` liée dans `llms.txt` (`ai-seo`, section machine-readable files), à générer depuis la même source que la page pour qu'elles ne divergent jamais.
+- **Données structurées et fichiers pour agents** : déjà décidés (recherche-skills.md 3.2 et 3.3). Les prix restent en HTML lisible sur l'accueil et les pages d'offre, et dans `llms.txt`, tirés de la même grille (`site.config.json`).
 
 ## 4. Une requête = une page
 
@@ -88,25 +85,24 @@ Règles :
 ### Profils tiers, par ordre
 | # | Profil | Quand | Ce qu'on y met | Pourquoi |
 |---|---|---|---|---|
-| 1 | Page LinkedIn entreprise + profils de Tom et Gabriel | Semaine 1 | Description d'une phrase, site, zone, prestations, lien vers `/tarifs/` | Perplexity cite surtout les pages entreprise, ChatGPT surtout les posts (`ai-seo`, référence linkedin-ai-citations) ; c'est le canal existant de Gabriel |
+| 1 | Page LinkedIn entreprise + profils de Tom et Gabriel | Semaine 1 | Description d'une phrase, site, zone, prestations, lien vers les prix (`/#prix`) | Perplexity cite surtout les pages entreprise, ChatGPT surtout les posts (`ai-seo`, référence linkedin-ai-citations) ; c'est le canal existant de Gabriel |
 | 2 | Google Business Profile, en zone de service (adresse masquée si pas de local recevant du public) | Dès SIREN + adresse | Catégorie principale à choisir dans l'interface GBP parmi les catégories de conseil et de formation (la liste française n'a pas été vérifiée ici), services avec prix de la grille, zone = 3 départements, photos réelles, posts | Pack local, AI Overviews, Gemini |
 | 3 | Bing Places (import depuis GBP) + Bing Webmaster Tools | Le même jour que GBP | Identique à GBP | Index de ChatGPT et Copilot (recherche-skills.md 3.3) |
 | 4 | Apple Business Connect | Mois 1 | Identique | Plans et Siri, coût nul |
-| 5 | Brave Search : soumettre l'accueil et `/tarifs/` | Au lancement | | Index de Claude |
+| 5 | Brave Search : soumettre l'accueil | Au lancement | | Index de Claude |
 | 6 | Annuaire des entreprises (data.gouv), Pappers, Societe.com | Automatique après immatriculation | Vérifier code NAF, adresse, dirigeants | Les IA lisent ces fiches pour vérifier une société |
 | 7 | France Num, réseau des Activateurs | Mois 1 (candidature) | Fiche avec les prestations | Annuaire de l'État, lien avec CCI et CMA ; SAB84 y figure déjà. Conditions non vérifiées (page protégée contre les robots) |
 | 8 | Région Sud, « Mon assistant IA » : demander à la Région comment devenir prestataire retenu | Mois 1 | | Prestation de conseil financée à 100 %, exactement l'audit d'Alcoria. Mode de sélection non publié |
 | 9 | La Fabrique du Net (agences IA PACA / Marseille), Codeur.com | Mois 2 | Profil complet, prix publics | Ces pages sortent sur « agence IA Marseille » et sont lues par les IA |
 | 10 | Malt (profils de Tom et Gabriel, mention d'Alcoria) | Mois 2, si les fondateurs acceptent des missions par Malt | | Malt sort sur « consultant IA Nîmes » et voisins |
 | 11 | CCI de Vaucluse, CPME 84, French Tech Grande Provence, un club (CJD, BNI, Réseau Entreprendre) | Mois 1 à 3 | Adhésion ou annuaire membre | Liens locaux et interventions (section 6) |
-| 12 | Déclaration d'activité de formation, puis Qualiopi, puis catalogues OPCO (campusAtlas, AKTO) | Après la première formation vendue | | Rend les formations finançables ; les catalogues OPCO sont des pages tierces de forte confiance |
 | 13 | Wikidata | Pas avant une couverture de presse indépendante | | Les IA s'en servent pour l'entité ; un élément sans référence est supprimé. Jamais de page Wikipédia écrite par Alcoria |
 
 Programme « Ambassadeurs IA » de l'État : l'appel à manifestation d'intérêt a fermé le 15 septembre 2025. Surveiller une nouvelle session (page entreprises.gouv.fr/osezlia).
 
 ### Ce que les IA doivent pouvoir lire sur le site
 - Une page `/a-propos/` qui répond en texte à : qui, où, depuis quand, quoi, combien, pour qui, qui ne pas viser.
-- Les prix en texte sur `/tarifs/`, datés (« grille du 1er décembre 2026 »).
+- Les prix en texte sur l'accueil (`/#prix`) et sur chaque page d'offre, dits « prix d'exemple » et « à partir de ».
 - Les faits vérifiables des fondateurs, formulés comme dans `product-marketing.md`, identiques partout.
 - Chaque page et chaque H2 commence par la réponse (recherche-skills.md 3.3).
 - Le premier relevé AEO (`aeo-suivi.md`) sert de point zéro avant toute publication.
@@ -135,12 +131,12 @@ Du 7 décembre 2026 au 7 mars 2027. Détail des contenus : `calendrier.md`.
 1. Relevé AEO zéro (`aeo-suivi.md`), avant toute publication.
 2. Search Console, Bing Webmaster Tools, soumission Brave, IndexNow au déploiement (recherche-skills.md).
 3. LinkedIn entreprise, titres des deux profils. Description d'une phrase figée.
-4. Pages `/a-propos/`, `/auteurs/…`, `/tarifs/`, `/audit-ia/`, `/formations/` et les formations déjà rédigées par l'autre agent.
+4. Pages `/a-propos/`, `/auteurs/…`, `/audit-ia/`, `/formations/` et les formations déjà rédigées par l'autre agent.
 5. Le validateur des pages programmatiques dans le build (`programmatique.md`) avant la première page métier.
 
 **Semaines 3 à 6 : local et premiers piliers**
 6. GBP, Bing Places, Apple dès le SIREN. Premiers avis demandés aux participants des ateliers réels, sans filtrage.
-7. Guides `financer-formation-ia` et `ia-donnees-confidentielles`.
+7. Guide `ia-donnees-confidentielles`.
 8. 4 à 6 pages métiers, celles où les fondateurs ont un vécu (famille B d'abord : la seule piste commerciale est là).
 9. France Num, contact Région Sud, CCI de Vaucluse.
 
@@ -157,8 +153,6 @@ Du 7 décembre 2026 au 7 mars 2027. Détail des contenus : `calendrier.md`.
 - Insee Première n° 2120, « Les TIC dans les entreprises en 2025 », 21 juillet 2026 : https://www.insee.fr/fr/statistiques/9025878 (18 % des entreprises de 10 salariés ou plus utilisent au moins une technologie d'IA en 2025, contre 10 % en 2024 ; 15 % chez les 10 à 49 salariés ; 10 % dans la construction ; 33 % dans les activités spécialisées, scientifiques et techniques)
 - Région Sud, « Mon assistant IA », fiche Les-aides.fr à jour du 7 juillet 2026 : https://les-aides.fr/aide/dCIf3w/region-sud/mon-assistant-ia.html
 - Atlas, IA-tlas, présenté par Global Knowledge : https://www.globalknowledge.com/fr-fr/france/fr/ia-tlas-offer
-- AKTO, suspension du PDC pour les moins de 50 salariés de dix branches, 22 septembre 2026 : https://www.akto.fr/breve/entreprises-moins-50-salaries-suspension-financement-formations-pdc/
-- Opco EP, diagnostic IA (Pays de la Loire, pour comparaison), 29 mai 2026 : https://www.opcoep.fr/ressources/centre-ressources/fiche/actions-regionales/fiche-diag-ia-pl-opcoep.pdf
 - CMA PACA, « S'initier à l'IA dans un contexte professionnel », Avignon : https://www.cmar-paca.fr/detail-offre/sinitier-a-lia-dans-un-contexte-professionnel/generate/
 - DGE, fiches pratiques IA pour les artisans, 9 octobre 2026 : https://www.entreprises.gouv.fr/la-dge/publications/adoption-de-lia-fiches-pratiques-destination-des-artisans
 - DGE, catalogue des offreurs de solutions souveraines d'IA pour PME/ETI, 30 juillet 2026 : https://www.entreprises.gouv.fr/espace-entreprises/appels-a-projets-et-appels-a-manifestation-d-interet/catalogue-des-offreurs-de
