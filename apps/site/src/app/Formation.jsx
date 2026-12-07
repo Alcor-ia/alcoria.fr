@@ -1,4 +1,4 @@
-import { Tete, Bloc, Voisins, Prix, Suite, Fin, lien } from './Offre.jsx';
+import { Tete, Bloc, Liste, Voisins, Prix, Suite, Fin, lien } from './Offre.jsx';
 import { Marque } from './Marque.jsx';
 
 // La formation, page /formation-ia/ (Tom, 5 décembre 2026 : « une page dédiée pour CHAQUE truc que l'on fait, avec des animations dédiées »).
@@ -20,7 +20,7 @@ import { Marque } from './Marque.jsx';
 //   5 décembre 2026 : ne pas figer ce qui n'a pas encore été testé chez un client).
 // - « De la découverte aux outils sur mesure » : les niveaux cités par Tom sur l'accueil (mettre un pied dans
 //   l'IA, choisir ses outils, travailler avec tous les jours, former les utilisateurs ou des référents des outils
-//   sur mesure), en un paragraphe et pas en fiches ; les skills : plutôt pour les profils techniques, mais on
+//   sur mesure), en liste, avec les titres de l'accueil ; les skills : plutôt pour les profils techniques, mais on
 //   peut accompagner n'importe qui (Tom) ; la définition d'un skill reprend celle de l'accueil.
 // - « Chacun fabrique son skill » : Tom, 7 décembre 2026 (un skill se construit pendant la formation, c'est
 //   compris : fabrication et formation sur le skill le plus rentable pour l'employé ; un skill n'est pas un
@@ -51,7 +51,7 @@ export const page = {
 export function Page({ B, pages }) {
   return (
     <main id="top" className="audit-p">
-      <Tete B={B} preuve bouton="Demander une formation" fil={page.fil} titre={<>Former vos équipes à&nbsp;l'IA</>}
+      <Tete B={B} demande="formation" preuve bouton="Demander une formation" fil={page.fil} titre={<>Former vos équipes à&nbsp;l'IA</>}
         intro={<>Tom et Gabriel ont déjà formé à l'IA des développeurs, des RH et des équipes&nbsp;marketing.</>}
         scene={{ nom: 'offre-formation', poster: 'offre-formation.webp' }} />
 
@@ -61,26 +61,37 @@ export function Page({ B, pages }) {
 
       <Bloc id="contenu" nom="Le contenu" fond titre={<>Le contenu de la formation dépend de votre&nbsp;entreprise</>}>
         <p>Nous choisissons ensemble le contenu et l'outil d'IA, souvent après notre <a href={`${B}audit/`}>audit</a>. Nous formons vos équipes sur <Marque B={B} nom="claude">Claude</Marque>, <Marque B={B} nom="openai">ChatGPT</Marque>, <Marque B={B} nom="mistral">Mistral</Marque> ou une IA installée chez&nbsp;vous.</p>
+        <p>Le choix de l'outil dépend aussi de <a href={lien(B, pages, 'donnees-ia/', 'donnees')}>ce qui est confidentiel chez&nbsp;vous</a>.</p>
+        {pages?.['formations/'] && <p className="lien-detail"><a href={`${B}formations/`}>Voir les fiches de nos formations <span aria-hidden="true">→</span></a></p>}
       </Bloc>
 
+      {/* the four levels of the landing (Tom, 5 December 2026), same titles */}
       <Bloc id="niveaux" nom="Les niveaux" titre={<>Du premier pas avec l'IA aux outils sur&nbsp;mesure</>}>
-        <p>Votre équipe peut commencer par découvrir l'IA et voir où elle se trompe. Elle peut aussi choisir ses outils avec nous, ou apprendre à utiliser l'IA chaque jour dans son travail. Si nous fabriquons vos <a href={lien(B, pages, 'outils-sur-mesure/', 'outils')}>outils sur mesure</a>, nous formons ceux qui s'en serviront. Nous pouvons aussi former des référents, qui aideront ensuite les&nbsp;autres.</p>
+        <Liste items={[
+          ["Pour mettre un pied dans l'IA", <>Une formation courte pour comprendre comment elle marche, ses forces et ses&nbsp;failles.</>],
+          ['Pour choisir vos outils', <>Nous essayons avec vous les outils&nbsp;disponibles.</>],
+          ["Pour travailler avec l'IA tous les jours", <>Théorie et pratique sur l'outil choisi. Chacun y fabrique son&nbsp;skill.</>],
+          ['Pour vos outils sur mesure', <>Nous formons chaque personne qui se sert de vos <a href={lien(B, pages, 'outils-sur-mesure/', 'outils')}>outils sur mesure</a>, ou des référents qui aideront les&nbsp;autres.</>],
+        ]} />
       </Bloc>
 
+      {/* Tom, 7 December 2026: the skill is built during the training, it is included; a skill is not a custom tool */}
       <Bloc id="skill" nom="Votre skill" fond titre={<>Chacun fabrique son skill pendant la&nbsp;formation</>}>
         <p>Un skill décrit votre façon de faire une tâche, un devis ou un compte rendu, pour que l'IA la refasse comme vous. Pendant la formation, chacun fabrique avec nous celui qui lui servira le plus, puis apprend à s'en servir. C'est compris dans la&nbsp;formation.</p>
+        <p>Un skill sert aux tâches simples de tous les jours. Pour un travail plus lourd, nous fabriquons un <a href={lien(B, pages, 'outils-sur-mesure/', 'outils')}>outil sur&nbsp;mesure</a>.</p>
+        {pages?.['exemples/'] && <p className="lien-detail"><a href={`${B}exemples/`}>Voir des exemples de skills <span aria-hidden="true">→</span></a></p>}
       </Bloc>
 
       <Voisins B={B} pages={pages} vers={['formations/', 'exemples/', 'audit/', 'donnees-ia/', 'suivi-ia/', 'ia-pour/']} />
 
-      <Prix B={B}
+      <Prix B={B} demande="formation"
         lignes={[
           ['Une journée de formation', <>Pour un groupe de 8 personnes au plus. Le skill que chacun fabrique est&nbsp;compris.</>, 'formation-intra'],
         ]} />
 
       <Suite href={lien(B, pages, 'outils-sur-mesure/', 'outils')}>Puis nous fabriquons vos&nbsp;outils</Suite>
 
-      <Fin B={B} bouton="Demander une formation" titre={<>Dites-nous qui vous voulez&nbsp;former</>} />
+      <Fin B={B} demande="formation" bouton="Demander une formation" titre={<>Dites-nous qui vous voulez&nbsp;former</>} />
     </main>
   );
 }
