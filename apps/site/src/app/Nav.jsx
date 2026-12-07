@@ -1,8 +1,9 @@
 import { Button } from './ui/button.jsx';
 import { OFFRES, DEMOS, RUBRIQUES, versPage } from './offres.js';
 
-// "À lire": the hubs of content/ that are not paused ("enPause" in site.config.json), Gabriel's page, then the two demos
-const REGARD = { nom: 'Le regard de Gabriel', page: true, chemin: 'regard-gabriel/', texte: "Quatre idées de son essai personnel sur ce que l'IA change pour nous." };
+// "À lire": the hubs of content/ that are not paused ("enPause" in site.config.json), then the two demos.
+// "Vision": Gabriel's page, Alcoria's vision in his words, a tab of its own
+const VISION = { nom: 'Vision', chemin: 'regard-gabriel/' };
 
 const Chevron = () => <svg className="nav-chevron" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>;
 
@@ -11,8 +12,8 @@ const Chevron = () => <svg className="nav-chevron" viewBox="0 0 10 6" aria-hidde
 export function Nav({ B, hubs = {}, pages = {}, chemin = '' }) {
   const ici = c => (chemin === c ? 'page' : chemin.startsWith(c) ? 'true' : undefined);
   const offre = OFFRES.map(o => ({ ...versPage(B, pages, o.chemin), ici: pages[o.chemin] ? ici(o.chemin) : undefined }));
-  const lire = [...RUBRIQUES.filter(l => hubs[l.hub] > 0), ...(pages[REGARD.chemin] ? [REGARD] : []), ...DEMOS].map(l => ({ ...l, href: `${B}${l.chemin}`, ici: ici(l.chemin) }));
-  const autres = [{ nom: 'Les prix', href: `${B}#prix` }, { nom: 'À propos', href: `${B}a-propos/`, ici: ici('a-propos/') }];
+  const lire = [...RUBRIQUES.filter(l => hubs[l.hub] > 0), ...DEMOS].map(l => ({ ...l, href: `${B}${l.chemin}`, ici: ici(l.chemin) }));
+  const autres = [...(pages[VISION.chemin] ? [{ nom: VISION.nom, href: `${B}${VISION.chemin}`, ici: ici(VISION.chemin) }] : []), { nom: 'Les prix', href: `${B}#prix` }, { nom: 'À propos', href: `${B}a-propos/`, ici: ici('a-propos/') }];
   const Panneau = ({ id, nom, liens }) => (
     <div className="nav-panneau" id={id} popover="auto" aria-label={nom}>
       <div className="wrap">

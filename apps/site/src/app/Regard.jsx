@@ -3,8 +3,9 @@ import { Tete, Bloc, Liens, Fin, lien } from './Offre.jsx';
 // Ce que Gabriel pense de l'IA, page /regard-gabriel/ (Gabriel, 5 décembre 2026 : « Pour remplir un peu plus le
 // site, tu peux t'inspirer de mon manifeste, lisible ici : https://www.fellow.news/essai »).
 // Source unique : son essai « Ce que l'IA révèle de notre condition humaine » (fellow.news/essai, 2026), qu'il a
-// désigné. Page signée Gabriel, à la première personne : ce sont ses idées, pas la position d'Alcoria ni celle
-// de Tom (.claude/rules/contenu.md, « on ne fusionne pas les avis de Tom et de Gabriel »). Chaque bloc renvoie
+// désigné. Page signée Gabriel, à la première personne. Dans le menu, c'est l'onglet « Vision » : la vision
+// d'Alcoria, dite par Gabriel (Tom, 7 décembre 2026). Son texte ne se réécrit pas sans lui ; les liens vers l'audit
+// et les outils sur mesure ont son accord (7 décembre 2026). Chaque bloc renvoie
 // à une partie de l'essai :
 // - j'avais tort sur mon métier : Préambule, II (les ingénieurs qui délèguent leur code), IV et X (tâches plus
 //   simples que nous le pensions). Le chiffre METR de l'essai (II) est laissé de côté : sans lien dans l'essai.
@@ -23,7 +24,7 @@ import { Tete, Bloc, Liens, Fin, lien } from './Offre.jsx';
 export const page = {
   chemin: 'regard-gabriel/',
   titre: "Ce que je pense de l'IA, par Gabriel Desbouis",
-  fil: 'Le regard de Gabriel',
+  fil: 'Vision',
   description: "Gabriel Desbouis, cofondateur d'Alcoria, reprend quatre idées de son essai personnel sur ce que l'IA change pour nous.",
   brouillon: false,
   auteur: 'gabriel',
@@ -53,7 +54,10 @@ export function Page({ B, pages }) {
         <p>Avec une IA fermée, vous envoyez vos demandes à une machine que vous ne voyez pas. Le fournisseur peut changer ses prix ou ses réponses, ou vous couper l'accès. Vous êtes&nbsp;locataire.</p>
         <p>Une IA ouverte se télécharge. Elle tourne sur vos propres serveurs, et vous pouvez l'inspecter et la corriger. Vous devenez propriétaire de ce que vous&nbsp;installez.</p>
         <p>Elle garde les biais de ceux qui l'ont entraînée. Mais vous pouvez les voir et les corriger, et le risque devient gérable. Je ne dis pas que c'est simple. Il faut des compétences et des&nbsp;serveurs.</p>
-        <Liens liens={[[lien(B, pages, 'donnees-ia/', 'donnees'), "Vos données et l'IA"]]} />
+        <Liens liens={[
+          [lien(B, pages, 'outils-sur-mesure/', 'outils'), 'Les outils sur mesure, qui vous appartiennent'],
+          [lien(B, pages, 'donnees-ia/', 'donnees'), "Vos données et l'IA"],
+        ]} />
       </Bloc>
 
       {/* essai, IX §1 et §3 ; XX (« Je n'ai pas les réponses. Personne ne les a, et il faut se méfier de ceux qui
@@ -69,6 +73,7 @@ export function Page({ B, pages }) {
         <p>Tout dépendra des choix que nous ferons, ou que nous laisserons&nbsp;faire.</p>
         <p>L'essai va plus loin, jusqu'au pouvoir et à ce qui nous rend&nbsp;humains.</p>
         <p><a href={page.essai} rel="noopener">Lire l'essai complet, 30&nbsp;minutes <span aria-hidden="true">↗</span></a></p>
+        <Liens liens={[[`${B}audit/`, "Comment se passe l'audit"]]} />
       </Bloc>
 
       <Fin B={B} bouton="Parlons de votre projet" titre="Parlons de votre&nbsp;entreprise" />
