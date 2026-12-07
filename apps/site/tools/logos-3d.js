@@ -6,7 +6,7 @@
 import { mkdirSync, writeFileSync, rmSync, existsSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { chromium } from 'playwright';
-import { logiciels, fournisseurs, outilsIA } from '../src/app/logos.js';
+import { logiciels, fournisseurs, outilsIA, agents } from '../src/app/logos.js';
 
 // sizes in CSS pixels as displayed; the files are twice that
 const REGLAGES = { base: 64, rx: -13, ry: -15, ep: 7, biseau: 1.3, marge: [12, 16, 26, 16], qualite: 0.86 };
@@ -152,7 +152,7 @@ pg.on('pageerror', e => console.error('erreur de page :', e.message));
 await pg.goto(`http://127.0.0.1:${srv.port}/`);
 await pg.waitForFunction(() => window.__logo, null, { timeout: 120000 });
 
-const ids = [...new Set([...logiciels, ...fournisseurs, ...outilsIA].map(l => l.id))];
+const ids = [...new Set([...logiciels, ...fournisseurs, ...outilsIA, ...agents].map(l => l.id))];
 const fichiers = readdirSync(sources), tailles = {}, vues = [];
 let total = 0;
 mkdirSync(sortie, { recursive: true });

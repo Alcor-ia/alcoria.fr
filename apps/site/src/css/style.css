@@ -508,7 +508,7 @@ p { text-wrap: pretty; }
 .audit-p-prix .tarifs { max-width: none; }
 .audit-p-fin .h2 { max-width: 13em; }
 @media (max-width: 900px) {
-  .audit-p-tete-grid, .audit-p-grid { grid-template-columns: 1fr; min-height: 0; }
+  .audit-p-tete-grid, .audit-p-grid { grid-template-columns: minmax(0, 1fr); min-height: 0; }
   .audit-p-tete-txt { padding: calc(68px + env(safe-area-inset-top, 0px) + 28px) var(--gr) 24px var(--gl); }
   .audit-p-sym { min-height: 0; aspect-ratio: 16 / 10; }
 }
@@ -830,6 +830,52 @@ p { text-wrap: pretty; }
   40% { transform: perspective(12em) translateY(-.22em) rotateY(180deg) rotateX(12deg) scale(1.3); }
   to { transform: perspective(12em) rotateY(360deg); }
 }
+/* /agent-ia/: the agents on the market (AgentsConnus.jsx), no frame and no shadow: a rule above each, the 3D logo, the name */
+.agents-connus { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15em), 1fr)); gap: clamp(28px, 3vw, 48px) clamp(24px, 3vw, 56px); }
+.agents-connus li { border-top: 1px solid var(--trait); padding-top: clamp(10px, 1.2vw, 16px); }
+.agents-connus-logo { display: flex; align-items: center; height: 6.8em; margin-left: -1em; font-size: clamp(10px, .95vw, 13px); }
+.agents-connus-logo img { flex: none; height: auto; max-width: none; }
+.agents-connus h3 { font: 800 clamp(1.2rem, 1.6vw, 1.55rem)/1.1 var(--f-titre); letter-spacing: -.03em; }
+.agents-connus h3 a { text-decoration: none; }
+.agents-connus h3 a:hover { color: var(--orfonce); }
+.agents-connus p { margin-top: 8px; color: var(--texte2); font-size: clamp(.98rem, 1.1vw, 1.1rem); max-width: 26em; }
+.agents-connus .agents-connus-ed { margin-top: 4px; font: 600 .86rem/1.3 var(--f-texte); color: var(--gris); }
+.agents-connus-ed span + span::before { content: "\00a0· "; }
+@media (max-width: 560px) {
+  .agents-connus { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .agents-connus-ed span { display: block; }
+  .agents-connus-ed span + span::before { content: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .agents-connus li:hover img, .agents-connus li:focus-within img { animation: marque-tour .9s var(--ease); }
+}
+/* /agent-ia/: the frame of the scene agent-anatomie, inside a section */
+.agent-anatomie { position: relative; width: 100%; max-width: min(1100px, 130svh); aspect-ratio: 16 / 9; margin-top: clamp(16px, 2vw, 32px); }
+.agent-anatomie .scene { position: absolute; inset: 0; background-color: var(--papier); -webkit-mask-image: radial-gradient(closest-side, #000 74%, transparent); mask-image: radial-gradient(closest-side, #000 74%, transparent); }
+@media (max-width: 900px) { .agent-anatomie { width: auto; max-width: none; margin-inline: calc(-1 * var(--gl)) calc(-1 * var(--gr)); } }
+/* /agent-ia/: what an agent is made of (AgentSchema.jsx). Two drawings, the container's width shows one. */
+.agent-schema { margin: clamp(16px, 2vw, 32px) 0 0; container-type: inline-size; }
+.agent-schema svg { display: block; width: 100%; height: auto; overflow: visible; }
+.agent-schema .agent-schema-large { display: none; }
+.agent-schema-haut { max-width: 400px; }
+@container (min-width: 820px) { .agent-schema .agent-schema-large { display: block; } .agent-schema .agent-schema-haut { display: none; } }
+.agent-schema-t { font: 700 19px/1 var(--f-titre); letter-spacing: -.02em; fill: var(--encre); }
+.agent-schema-p { font: 400 15.5px/1 var(--f-texte); fill: var(--texte2); }
+.agent-schema-e { font: 600 15px/1 var(--f-texte); fill: var(--encre); }
+.agent-schema-c { font: 700 14px/1 var(--f-titre); fill: var(--orfonce); }
+.agent-schema-n { fill: var(--fond, var(--papier)); stroke: var(--or); stroke-width: 1.5; }
+.agent-schema-fin { fill: var(--or); }
+.agent-schema-fil, .agent-schema-tour, .agent-schema-piste, .agent-schema-lien { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.agent-schema-fil { stroke: var(--or); stroke-width: 2; }
+.agent-schema-piste { stroke: var(--trait); stroke-width: 2; }
+.agent-schema-tour { stroke: var(--or); stroke-width: 3; }
+.agent-schema-lien { stroke: var(--gris); stroke-width: 1.4; stroke-dasharray: .1 6; }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .agent-schema-tour { stroke-dasharray: 1; animation: agent-schema-tour linear both; animation-timeline: view(); animation-range: entry 25% cover 55%; }
+  }
+}
+@keyframes agent-schema-tour { from { stroke-dashoffset: 1; } }
 @media (max-width: 700px) and (orientation: portrait) {
   .hero-sym { display: none; }
   .hero-grid { align-content: center; padding-bottom: clamp(104px, 16svh, 140px); }
