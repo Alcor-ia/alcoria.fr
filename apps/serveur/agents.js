@@ -141,7 +141,7 @@ export const OUTILS = [
   {
     name: 'contacter',
     title: 'Écrire à Alcoria',
-    description: "Envoie un message à Tom et Gabriel, qui répondent par e-mail sous 24 heures. Seulement à la demande de la personne, avec son vrai nom, sa vraie adresse et un message qu'elle a relu.",
+    description: "Envoie un message à Alcoria, qui répond par e-mail sous 24 heures. Seulement à la demande de la personne, avec son vrai nom, sa vraie adresse et un message qu'elle a relu.",
     inputSchema: {
       type: 'object',
       properties: {
@@ -225,7 +225,7 @@ async function appel(a, { url, lirePage, envoyer, depasse }) {
       if (m.erreur || m.robot) return rpc(id, texte(`Champ invalide : ${m.erreur || 'site'}.`, true));
       if (await depasse()) return rpc(id, texte('Trop de messages envoyés. Réessayez dans quelques minutes.', true));
       try { await envoyer(m); } catch { return rpc(id, texte(`L'envoi n'a pas marché. Écrivez à ${cfg.email}.`, true)); }
-      return rpc(id, texte(`Message envoyé à Alcoria. Tom et Gabriel répondront à ${m.email}.`));
+      return rpc(id, texte(`Message envoyé à Alcoria. Nous répondrons à ${m.email}.`));
     }
     return rpcErreur(id, -32602, `Outil inconnu : ${name}`);
   }

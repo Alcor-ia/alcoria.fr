@@ -60,7 +60,7 @@ export function Page({ B, pages }) {
       <Bloc id="chez-vous" nom="Chez vous" large titre={<>Vos dossiers confidentiels restent chez&nbsp;vous</>}>
         <p>Ces dossiers passent par une IA installée chez vous, qui vous appartient. Les autres peuvent être anonymisés, puis envoyés à une IA en&nbsp;ligne.</p>
         <div className="agent-anatomie" aria-hidden="true"><Scene B={B} nom="modeles-locaux" poster="modeles-locaux.webp" differe /></div>
-        <p>Tom et Gabriel ont déjà installé des IA qui gardent les données dans l'entreprise. Ils ont aussi mis en place des outils qui anonymisent les documents avant leur&nbsp;envoi.</p>
+        <p>Nous avons déjà installé des IA qui gardent les données dans l'entreprise. Nous avons aussi mis en place des outils qui anonymisent les documents avant leur&nbsp;envoi.</p>
       </Bloc>
 
       <Bloc id="choix" nom="Le choix de l'IA" fond titre={<>Nous choisissons l'IA tâche par&nbsp;tâche</>}>

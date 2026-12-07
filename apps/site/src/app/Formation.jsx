@@ -25,7 +25,7 @@ export function Page({ B, pages }) {
   return (
     <main id="top" className="audit-p">
       <Tete B={B} demande="formation" preuve bouton="Demander une formation" fil={page.fil} titre={<>Former vos équipes à&nbsp;l'IA</>}
-        intro={<>Nous formons vos équipes dans vos bureaux, une journée par groupe. Tom et Gabriel ont déjà formé des développeurs, des RH et des équipes&nbsp;marketing.</>}
+        intro={<>Nous formons vos équipes dans vos bureaux, une journée par groupe. Nous avons déjà formé des développeurs, des RH et des équipes&nbsp;marketing.</>}
         scene={{ nom: 'offre-formation', poster: 'offre-formation.webp' }} />
 
       <Bloc id="journee" nom="La journée" titre={<>Une journée par groupe, dans vos&nbsp;bureaux</>}>

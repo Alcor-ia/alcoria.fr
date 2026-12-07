@@ -158,7 +158,7 @@ export function Accueil({ B, contact, pages }) {
         {/* one symbol per person trained (js/essaim.js); the figures are the ones allowed by .claude/rules/copy.md */}
         <div className="wrap chiffres">
           <div className="chiffres-txt">
-            <p className="chiffre"><strong>Plus de 150</strong><span>personnes formées à l'IA par Tom et Gabriel, dans des métiers très différents, du développement aux RH en passant par le&nbsp;marketing</span></p>
+            <p className="chiffre"><strong>Plus de 150</strong><span>personnes déjà formées à l'IA, dans des métiers très différents, du développement aux RH en passant par le&nbsp;marketing</span></p>
             <p className="chiffre"><strong>4,81/5</strong><span>note moyenne au questionnaire de fin de&nbsp;formation</span></p>
           </div>
           <div className="essaim" aria-hidden="true" data-essaim="150" />
@@ -176,7 +176,7 @@ export function Accueil({ B, contact, pages }) {
               <p className="grand">Un outil sur mesure est un logiciel fait pour votre métier. Vos salariés donnent leurs consignes sur un écran simple, et des agents font l'essentiel du&nbsp;travail.</p>
               <p>Il est branché sur vos autres logiciels. Ce qu'une équipe transmet à une autre n'est plus recopié à la main, et les responsables suivent chaque projet sans rien&nbsp;demander.</p>
               <p>Derrière, nous choisissons les modèles d'IA, les entraînons ou les faisons travailler sur vos documents. Vos équipes gardent le savoir du métier, jugent ce que l'IA produit et en portent la&nbsp;responsabilité.</p>
-              <p>Tom et Gabriel ont déjà mis en production des applications d'IA complexes. Ils peuvent repenser tous vos logiciels internes autour de l'IA, jusqu'à votre CRM ou votre&nbsp;ERP.</p>
+              <p>Nous avons déjà mis en production des applications d'IA complexes. Nous pouvons repenser tous vos logiciels internes autour de l'IA, jusqu'à votre CRM ou votre&nbsp;ERP.</p>
               <p>Pour une tâche simple, un skill suffit. Nous le fabriquons avec vous pendant <a href="#formation">la&nbsp;formation</a>.</p>
               <Detail chemin="outils-sur-mesure/">Le détail des outils sur mesure</Detail>
               <p className="lien-detail"><a href={`${B}demo/outil/`}>Essayer la démo d'un outil <span aria-hidden="true">→</span></a></p>
@@ -224,7 +224,7 @@ export function Accueil({ B, contact, pages }) {
               <li>Les dossiers confidentiels restent sur une IA installée chez vous, qui vous&nbsp;appartient.</li>
               <li>Pour le reste, nous prenons <Marque B={B} nom="mistral">Mistral</Marque>, ou <Marque B={B} nom="claude">Claude</Marque> et <Marque B={B} nom="openai">ChatGPT</Marque> hébergés en Europe. Vos données ne servent pas à les&nbsp;entraîner.</li>
             </ul>
-            <p>L'accord de confidentialité est signé dès le départ. Tom et Gabriel ont déjà déployé des modèles qui gardent les données en&nbsp;interne.</p>
+            <p>L'accord de confidentialité est signé dès le départ. Nous avons déjà déployé des modèles qui gardent les données en&nbsp;interne.</p>
             <Detail chemin="donnees-ia/">Le détail sur vos données</Detail>
           </div>
         </div>
