@@ -1,4 +1,5 @@
 import { Tete, Bloc, Prix, Suite, Fin, lien } from './Offre.jsx';
+import { Button } from './ui/button.jsx';
 
 // Les outils sur mesure, page /outils-sur-mesure/ (Tom, 5 décembre 2026 : « une page dédiée pour CHAQUE truc que l'on fait, avec des animations dédiées »).
 // Brouillon : construite seulement avec --drafts, en noindex, hors du sitemap et de llms.txt. Tom ou Gabriel
@@ -47,6 +48,16 @@ export function Page({ B, pages }) {
         <p>Le plus petit outil que nous fabriquons est un skill. Il décrit une de vos tâches, un rapport par exemple, pour que l'IA la fasse comme&nbsp;vous.</p>
         <p>Nous fabriquons aussi des applications plus grandes, jusqu'à repenser votre CRM ou votre ERP autour de l'IA. Des agents d'IA relient ces nouveaux outils aux logiciels que vous&nbsp;gardez.</p>
         <p>Pour garder vos logiciels tels qu'ils sont, <a href={lien(B, pages, 'agent-ia/', 'outils')}>un agent au quotidien</a> peut s'y&nbsp;brancher.</p>
+      </Bloc>
+
+      {/* Miralande Conseil is invented, like its data */}
+      <Bloc id="exemple" nom="Un exemple" titre={<>Essayez l'outil de rapports d'un cabinet de&nbsp;conseil</>} large>
+        <p>Chaque bouton fonctionne. Le cabinet Miralande et ses données sont&nbsp;inventés.</p>
+        <div className="demo-outil">
+          <iframe src={`${B}demo/outil/`} title="Démo : l'outil de rapports de Miralande Conseil" loading="lazy"></iframe>
+        </div>
+        <p className="lien-detail demo-outil-lien"><a href={`${B}demo/outil/`} target="_blank" rel="noopener">Ouvrir la démo en plein écran <span aria-hidden="true">→</span></a></p>
+        <p className="demo-outil-tel"><Button asChild><a href={`${B}demo/outil/`}>Ouvrir la démo <span className="fl" aria-hidden="true">→</span></a></Button></p>
       </Bloc>
 
       {/* the central idea (Tom, 5 December 2026); the human review before sending (Accueil.jsx) */}

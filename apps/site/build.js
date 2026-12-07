@@ -111,7 +111,8 @@ ${body}
 `;
 }
 
-const pagesHtml = async dir => (await readdir(dir, { withFileTypes: true, recursive: true })).filter(e => e.isFile() && e.name.endsWith('.html')).map(e => path.join(e.parentPath ?? e.path, e.name));
+// public/demo/ holds standalone demos, copied as they are
+const pagesHtml = async dir => (await readdir(dir, { withFileTypes: true, recursive: true })).filter(e => e.isFile() && e.name.endsWith('.html')).map(e => path.join(e.parentPath ?? e.path, e.name)).filter(f => !f.split(path.sep).includes('demo'));
 
 // ---------- content ----------
 // "## Questions fréquentes" followed by "### Question ?" blocks becomes FAQPage data (read by Google and answer engines)

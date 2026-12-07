@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f4f2ed">
+<title>Carnet, l'outil de rapports de Miralande Conseil (démo)</title>
+<link rel="stylesheet" href="demo.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-bord" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="8" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="5" rx="1.5"/><rect x="13.5" y="11.5" width="7" height="9" rx="1.5"/><rect x="3.5" y="14.5" width="7" height="6" rx="1.5"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6.5 3.5h7l4 4v13h-11z"/><path d="M13.5 3.5v4h4M9 12h6M9 15.5h6"/></symbol>
+    <symbol id="i-micro" viewBox="0 0 24 24"><rect x="9" y="3.5" width="6" height="10" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v2.5"/></symbol>
+    <symbol id="i-memoire" viewBox="0 0 24 24"><ellipse cx="11" cy="6.5" rx="6.5" ry="3"/><path d="M4.5 6.5v5c0 1.7 2.9 3 6.5 3M4.5 11.5v5c0 1.5 2.3 2.7 5.4 3"/><circle cx="16.5" cy="16.5" r="3"/><path d="m18.7 18.7 2 2"/></symbol>
+    <symbol id="i-prise" viewBox="0 0 24 24"><path d="M9 3.5v4M15 3.5v4M6.5 7.5h11v4a5.5 5.5 0 0 1-11 0zM12 17v3.5"/></symbol>
+    <symbol id="i-envoi" viewBox="0 0 24 24"><path d="M20.5 3.5 10 14M20.5 3.5l-6.5 17-4-6.5-6.5-4z"/></symbol>
+    <symbol id="i-etoile" viewBox="0 0 24 24"><path d="M12 3.5c.6 4.6 3.9 7.9 8.5 8.5-4.6.6-7.9 3.9-8.5 8.5-.6-4.6-3.9-7.9-8.5-8.5 4.6-.6 7.9-3.9 8.5-8.5z"/></symbol>
+    <symbol id="i-page" viewBox="0 0 24 24"><rect x="4.5" y="3.5" width="15" height="17" rx="2"/><path d="M8 8h8M8 12h8M8 16h4"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-chiffres" viewBox="0 0 24 24"><path d="M4.5 19.5h15M7.5 16v-5M12 16V6.5M16.5 16v-8"/></symbol>
+    <symbol id="i-pdf" viewBox="0 0 24 24"><path d="M12 4v11M7.5 11 12 15.5 16.5 11M5 19.5h14"/></symbol>
+    <symbol id="i-loupe" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+    <symbol id="i-trace" viewBox="0 0 24 24"><path d="M3.5 12h4l2.5-6 4 12 2.5-6h4"/></symbol>
+    <symbol id="i-lecture" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></symbol>
+    <symbol id="i-plume" viewBox="0 0 24 24"><path d="M4 20c4-1 6-3 8-6l4-7 2.5 1.5-4 7c-2 3-5 4-10.5 4.5zM3.5 20.5h17"/></symbol>
+    <symbol id="i-serveur" viewBox="0 0 24 24"><rect x="4" y="4.5" width="16" height="6" rx="1.5"/><rect x="4" y="13.5" width="16" height="6" rx="1.5"/><path d="M7.5 7.5h.01M7.5 16.5h.01"/></symbol>
+    <symbol id="i-photo" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m3.5 15.5 4.5-4 4 3.5 3-2.5 5.5 4.5"/><circle cx="15.5" cy="9.5" r="1.2"/></symbol>
+    <symbol id="i-plein" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  </defs>
+</svg>
+
+<div class="bandeau" role="note">
+  <p><b>Démo.</b> <span class="long">Miralande Conseil, ses clients et ses chiffres sont inventés. Les réponses de l'IA sont préenregistrées.</span><span class="court">Cabinet, données et réponses de l'IA inventés.</span></p>
+  <button class="b-visite" id="lancer-visite" type="button"><svg class="i"><use href="#i-lecture"/></svg>Voir la démo en 60 secondes</button>
+</div>
+
+<div class="app" id="app">
+  <aside class="rail" aria-label="Navigation">
+    <div class="marque-client">
+      <span class="monogramme" aria-hidden="true">M</span>
+      <span class="marque-noms"><b>Carnet</b><small>Miralande Conseil</small></span>
+    </div>
+    <button class="cherche" id="ouvrir-palette" type="button" aria-label="Demander à l'agent ou chercher (Ctrl+K)">
+      <svg class="i"><use href="#i-loupe"/></svg><span>Demander à l'agent</span><kbd>⌘K</kbd>
+    </button>
+    <nav class="menu" aria-label="Écrans">
+      <button type="button" data-aller="bord"><svg class="i"><use href="#i-bord"/></svg><span>Tableau de bord</span></button>
+      <button type="button" data-aller="rapport" aria-current="page"><svg class="i"><use href="#i-doc"/></svg><span>Rapport</span></button>
+      <button type="button" data-aller="terrain"><svg class="i"><use href="#i-micro"/></svg><span>Terrain</span></button>
+      <button type="button" data-aller="memoire"><svg class="i"><use href="#i-memoire"/></svg><span>Mémoire</span></button>
+      <button type="button" data-aller="connecteurs"><svg class="i"><use href="#i-prise"/></svg><span>Connecteurs</span></button>
+      <button type="button" data-aller="partage"><svg class="i"><use href="#i-envoi"/></svg><span>Partage</span></button>
+    </nav>
+    <p class="fabrique">Fabriqué par Alcoria</p>
+  </aside>
+
+  <main class="scene-app" id="scene">
+
+    <section class="vue" id="vue-bord" hidden aria-labelledby="t-bord">
+      <header class="vue-tete">
+        <div>
+          <p class="fil">Lundi 7 décembre 2026</p>
+          <h1 id="t-bord">Bonjour Claire</h1>
+        </div>
+        <span class="qui"><span class="av av-c">C</span>Vue de Claire, dirigeante</span>
+      </header>
+      <div class="bord-grille">
+        <article class="carte resume">
+          <h2><svg class="i"><use href="#i-etoile"/></svg>Le résumé de ce matin</h2>
+          <ul>
+            <li><b>Vergers de Malaure</b> : le rapport final attend votre relecture. L'agent a vérifié les chiffres et Marc l'a relu hier.</li>
+            <li><b>Transports Ardevon</b> : Nadia termine le diagnostic. La remise est prévue jeudi.</li>
+            <li><b>Sorgalis</b> : la réponse à l'appel d'offres part vendredi. Paul a retrouvé quatre références.</li>
+            <li><b>Orvelin Emballages</b> n'a pas signé le bon de validation envoyé il y a six jours.</li>
+          </ul>
+          <p class="note">Préparé à 7 h 30 à partir de l'agenda, des rapports et de la facturation.</p>
+        </article>
+        <article class="carte relire">
+          <h2>À relire par vous</h2>
+          <ul class="liste-relire">
+            <li><div><b>Rapport final, Vergers de Malaure</b><small>Chiffres vérifiés · relu par Marc · 24 pages</small></div><button type="button" class="b-mini" data-toast="Le rapport des Vergers de Malaure s'ouvre dans la relecture. Dans cette démo, seul le rapport Ardevon est complet.">Relire</button></li>
+            <li><div><b>Proposition, Sorgalis</b><small>Préparée par Paul · quatre références citées</small></div><button type="button" class="b-mini" data-toast="La proposition Sorgalis s'ouvre dans la relecture. Dans cette démo, seul le rapport Ardevon est complet.">Relire</button></li>
+            <li id="relire-ardevon" hidden><div><b>Diagnostic, Transports Ardevon</b><small>Envoyé par Nadia à l'instant</small></div><button type="button" class="b-mini accent" data-aller="partage">Relire</button></li>
+          </ul>
+        </article>
+        <article class="carte missions">
+          <h2>Les missions en cours</h2>
+          <div class="table-defile">
+          <table>
+            <thead><tr><th>Client</th><th>Mission</th><th>Équipe</th><th>Avancement</th><th>Où en est-on</th></tr></thead>
+            <tbody>
+              <tr><td><b>Vergers de Malaure</b></td><td>Schéma directeur logistique</td><td><span class="avs"><span class="av">I</span><span class="av">L</span></span></td><td><span class="jauge" style="--p:95%"></span><span class="pc">95 %</span></td><td><span class="pastille attente">À relire</span></td></tr>
+              <tr><td><b>Transports Ardevon</b></td><td>Diagnostic de l'entrepôt</td><td><span class="avs"><span class="av">N</span><span class="av">M</span></span></td><td><span class="jauge" style="--p:80%"></span><span class="pc">80 %</span></td><td><span class="pastille" id="bord-ardevon">Rapport en rédaction</span></td></tr>
+              <tr><td><b>Orvelin Emballages</b></td><td>Réorganisation des achats</td><td><span class="avs"><span class="av">H</span></span></td><td><span class="jauge" style="--p:45%"></span><span class="pc">45 %</span></td><td><span class="pastille">Entretiens en cours</span></td></tr>
+              <tr><td><b>Menuiseries Castelroc</b></td><td>Plan de charge de l'atelier</td><td><span class="avs"><span class="av">S</span></span></td><td><span class="jauge" style="--p:20%"></span><span class="pc">20 %</span></td><td><span class="pastille">Démarrage</span></td></tr>
+              <tr><td><b>Sorgalis</b></td><td>Réponse à l'appel d'offres</td><td><span class="avs"><span class="av">P</span></span></td><td><span class="jauge" style="--p:60%"></span><span class="pc">60 %</span></td><td><span class="pastille">Due vendredi</span></td></tr>
+            </tbody>
+          </table>
+          </div>
+        </article>
+        <article class="carte temps">
+          <h2>Ce que l'outil a pris en charge cette semaine</h2>
+          <p class="gros"><span id="temps-total">53</span> h</p>
+          <ul class="barres">
+            <li style="--l:100%"><span>Mise en forme des rapports</span><b>29 h</b></li>
+            <li style="--l:41%"><span>Comptes rendus d'entretien</span><b>12 h</b></li>
+            <li style="--l:28%"><span>Temps recopiés vers la facturation</span><b>8 h</b></li>
+            <li style="--l:14%"><span>Recherche de références</span><b>4 h</b></li>
+          </ul>
+          <p class="note">Estimé à partir des tâches traitées. Chaque document a été relu par son auteur.</p>
+        </article>
+        <article class="carte signatures">
+          <h2>Signatures</h2>
+          <ul class="liste-relire">
+            <li><div><b>Orvelin Emballages</b><small>Bon de validation · envoyé le 1er décembre</small></div><span class="pastille attente">En attente</span></li>
+            <li><div><b>Menuiseries Castelroc</b><small>Lettre de mission · signée le 3 décembre</small></div><span class="pastille ok">Signée</span></li>
+          </ul>
+        </article>
+        <article class="carte couts">
+          <h2>Coût des modèles en décembre</h2>
+          <p class="gros">11,40 €</p>
+          <ul class="barres fin">
+            <li style="--l:100%"><span>Claude, rédaction</span><b>11,40 €</b></li>
+            <li style="--l:2%"><span>Mistral, sur votre serveur</span><b>0 €</b></li>
+          </ul>
+          <p class="note">Chaque appel est tracé avec son coût et sa durée.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="vue" id="vue-rapport" aria-labelledby="t-rapport">
+      <header class="vue-tete">
+        <div>
+          <p class="fil">Missions / Transports Ardevon</p>
+          <h1 id="t-rapport">Diagnostic de l'entrepôt principal</h1>
+        </div>
+        <span class="qui"><span class="av">N</span>Vue de Nadia, consultante<span class="pastille" id="doc-etat">Brouillon</span></span>
+      </header>
+      <div class="outils" role="toolbar" aria-label="Demander à l'agent">
+        <button type="button" data-action="mettreEnPage"><svg class="i"><use href="#i-page"/></svg>Mettre en page</button>
+        <button type="button" data-action="verifier"><svg class="i"><use href="#i-chiffres"/></svg>Vérifier les chiffres</button>
+        <button type="button" data-action="pdf"><svg class="i"><use href="#i-pdf"/></svg>Exporter en PDF</button>
+        <span class="pousse"></span>
+        <button type="button" class="primaire" data-action="relecture"><svg class="i"><use href="#i-envoi"/></svg>Envoyer en relecture</button>
+      </div>
+      <div class="feuille-zone" id="feuille-zone">
+        <article class="feuille brut" id="feuille">
+          <div class="balayage" aria-hidden="true"></div>
+          <header class="couv">
+            <p class="couv-marque"><span class="monogramme">M</span>Miralande Conseil</p>
+            <p class="couv-genre">Rapport de mission</p>
+            <p class="couv-titre">Diagnostic de l'entrepôt principal</p>
+            <p class="couv-client">Transports Ardevon · Décembre 2026 · Confidentiel</p>
+          </header>
+          <p class="brut-titre">Diagnostic entrepôt principal - Transports Ardevon (v3 Nadia)</p>
+
+          <section class="sec" id="sec-synthese">
+            <div class="sec-tete"><h2>Synthèse</h2><button type="button" class="b-ia" data-action="ameliorer" data-cible="synthese"><svg class="i"><use href="#i-etoile"/></svg>Améliorer cette section</button></div>
+            <div class="sec-corps"><p>Transports Ardevon nous a demandé de comprendre pourquoi les préparations de commandes prennent du retard depuis le printemps. Nous avons passé trois jours dans l'entrepôt, mené <span class="chf" data-n="1">neuf entretiens</span> et suivi deux tournées de préparation. <span id="phrase-synthese">Il apparaît que les retards sont principalement liés à des problématiques d'organisation au niveau du quai et du réapprovisionnement.</span> Les effectifs sont suffisants.</p></div>
+          </section>
+
+          <section class="sec" id="sec-constats">
+            <div class="sec-tete"><h2>Constats de terrain</h2><button type="button" class="b-ia" data-action="rediger"><svg class="i"><use href="#i-etoile"/></svg>Rédiger depuis les notes d'entretien</button></div>
+            <div class="sec-corps" id="constats">
+              <div class="notes">
+                <p class="notes-titre">Notes de Nadia</p>
+                <ul>
+                  <li>quai : ça bouchonne 9h-11h, 3 camions en même temps (cf. chef de quai)</li>
+                  <li>réappro des emplacements fait l'après-midi → vides le matin</li>
+                  <li>2 chariots pour 6 préparateurs !!</li>
+                  <li>atelier du 3/12 : voir la photo du tableau blanc</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <section class="sec" id="sec-chiffres">
+            <div class="sec-tete"><h2>Chiffres clés</h2></div>
+            <div class="sec-corps">
+              <p>En novembre, <span class="chf faux" data-n="3" id="chf-texte">18 %</span> des commandes sont parties en retard, contre <span class="chf" data-n="4">9 %</span> en mars.</p>
+              <table class="t-doc">
+                <thead><tr><th>Indicateur</th><th>Valeur</th><th>Source</th></tr></thead>
+                <tbody>
+                  <tr><td>Commandes préparées par jour</td><td><span class="chf" data-n="2">410</span></td><td>Logiciel d'entrepôt, novembre</td></tr>
+                  <tr><td>Commandes parties en retard</td><td><span class="chf faux" data-n="3" id="chf-table">18 %</span></td><td>Tableur de suivi, novembre</td></tr>
+                  <tr><td>Camions reçus entre 9 h et 11 h</td><td><span class="chf" data-n="5">7 sur 11</span></td><td>Observation des 2 et 3 décembre</td></tr>
+                  <tr><td>Chariots pour six préparateurs</td><td><span class="chf" data-n="6">2</span></td><td>Observation du 2 décembre</td></tr>
+                </tbody>
+              </table>
+              <div id="ecart"></div>
+            </div>
+          </section>
+
+          <section class="sec" id="sec-reco">
+            <div class="sec-tete"><h2>Recommandations</h2><button type="button" class="b-ia" data-action="ameliorer" data-cible="reco"><svg class="i"><use href="#i-etoile"/></svg>Améliorer cette section</button></div>
+            <div class="sec-corps">
+              <ol id="reco">
+                <li>Il serait souhaitable d'envisager un étalement des arrivées de camions sur la matinée.</li>
+                <li>Faire le réappro la veille au soir.</li>
+                <li>Voir pour un troisième chariot.</li>
+              </ol>
+            </div>
+          </section>
+          <footer class="pied-page"><span>Miralande Conseil · Confidentiel</span><span>Transports Ardevon · page 1 sur 6</span></footer>
+        </article>
+      </div>
+    </section>
+
+    <section class="vue" id="vue-terrain" hidden aria-labelledby="t-terrain">
+      <header class="vue-tete">
+        <div>
+          <p class="fil">Missions / Transports Ardevon</p>
+          <h1 id="t-terrain">Ce qui revient du terrain</h1>
+        </div>
+        <span class="qui"><span class="av">N</span>Vue de Nadia, consultante</span>
+      </header>
+      <div class="terrain-grille">
+        <article class="carte">
+          <div class="carte-tete">
+            <div><h2>Entretien avec le chef de quai</h2><p class="note">2 décembre · 42 minutes · enregistré avec son accord</p></div>
+            <button type="button" class="b-ia plein" data-action="transcrire"><svg class="i"><use href="#i-micro"/></svg>Transcrire</button>
+          </div>
+          <div class="onde" id="onde" aria-hidden="true"></div>
+          <div class="transcription" id="transcription" aria-live="polite"><p class="vide">La transcription reste sur le serveur du cabinet.</p></div>
+        </article>
+        <article class="carte">
+          <div class="carte-tete">
+            <div><h2>Tableau blanc de l'atelier</h2><p class="note">3 décembre · photo prise au téléphone</p></div>
+            <button type="button" class="b-ia plein" data-action="lirePhoto"><svg class="i"><use href="#i-photo"/></svg>Lire la photo</button>
+          </div>
+          <div class="photo" id="photo">
+            <svg viewBox="0 0 560 360" role="img" aria-label="Photo d'un tableau blanc couvert de notes au feutre">
+              <defs>
+                <linearGradient id="mur" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cfc8ba"/><stop offset="1" stop-color="#b3ab9c"/></linearGradient>
+                <linearGradient id="tableau" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fdfdfb"/><stop offset=".6" stop-color="#f1f1ec"/><stop offset="1" stop-color="#e4e4de"/></linearGradient>
+              </defs>
+              <rect width="560" height="360" fill="url(#mur)"/>
+              <g transform="rotate(-1.6 280 180)">
+                <rect x="26" y="22" width="508" height="308" rx="6" fill="#8d8f93"/>
+                <rect x="33" y="29" width="494" height="294" rx="3" fill="url(#tableau)"/>
+                <g font-family="Sora, sans-serif" font-style="italic" font-weight="500">
+                  <text x="58" y="70" font-size="25" fill="#1c2a6b" transform="rotate(-1.5 58 70)">Pourquoi les retards ?</text>
+                  <path d="M58 80c60-5 150-3 258-7" stroke="#1c2a6b" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+                  <text x="60" y="128" font-size="17" fill="#22252b">Quai saturé 9h - 11h</text>
+                  <text x="60" y="151" font-size="14" fill="#555a63">3 camions, 2 portes</text>
+                  <path d="M250 124c22-2 34 6 46 22" stroke="#b3261e" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+                  <path d="m288 141 9 6 1-11" stroke="#b3261e" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                  <text x="304" y="170" font-size="17" fill="#b3261e" transform="rotate(1.5 304 170)">palettes au sol</text>
+                  <text x="60" y="214" font-size="17" fill="#22252b" transform="rotate(-1 60 214)">Réappro l'après-midi</text>
+                  <text x="60" y="237" font-size="14" fill="#555a63" transform="rotate(-1 60 237)">→ emplacements vides le matin</text>
+                  <text x="60" y="290" font-size="17" fill="#22252b">2 chariots / 6 préparateurs</text>
+                  <ellipse cx="423" cy="252" rx="78" ry="34" fill="none" stroke="#1a7f52" stroke-width="2.6" transform="rotate(-5 423 252)"/>
+                  <text x="366" y="250" font-size="19" fill="#1a7f52" transform="rotate(-4 366 250)">16 % retards</text>
+                  <text x="388" y="270" font-size="13" fill="#1a7f52" transform="rotate(-4 388 270)">en novembre</text>
+                  <rect x="420" y="52" width="86" height="64" fill="#ffe27a" transform="rotate(4 463 84)"/>
+                  <text x="430" y="78" font-size="12.5" fill="#4a3d00" transform="rotate(4 463 84)">Réappro</text>
+                  <text x="430" y="94" font-size="12.5" fill="#4a3d00" transform="rotate(4 463 84)">la veille</text>
+                  <text x="430" y="110" font-size="12.5" fill="#4a3d00" transform="rotate(4 463 84)">au soir ?</text>
+                </g>
+                <path d="M33 29h494v294z" fill="#fff" opacity=".12"/>
+              </g>
+              <g class="reperes" fill="none" stroke-width="2">
+                <rect class="rep" x="50" y="104" width="196" height="56" rx="5"/>
+                <rect class="rep" x="50" y="192" width="252" height="54" rx="5"/>
+                <rect class="rep" x="50" y="268" width="250" height="34" rx="5"/>
+                <rect class="rep" x="338" y="208" width="170" height="80" rx="5"/>
+                <rect class="rep" x="412" y="42" width="104" height="86" rx="5"/>
+              </g>
+              <rect class="rayon" x="0" y="-40" width="560" height="40"/>
+            </svg>
+          </div>
+          <ul class="lus" id="lus" aria-live="polite"></ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="vue" id="vue-memoire" hidden aria-labelledby="t-memoire">
+      <header class="vue-tete">
+        <div>
+          <p class="fil">212 rapports, 480 comptes rendus, depuis 2019</p>
+          <h1 id="t-memoire">La mémoire du cabinet</h1>
+        </div>
+        <span class="qui"><span class="av av-p">P</span>Vue de Paul, développement commercial</span>
+      </header>
+      <form class="question" id="question" role="search">
+        <svg class="i"><use href="#i-loupe"/></svg>
+        <input type="text" id="q" autocomplete="off" aria-label="Votre question à la mémoire du cabinet" placeholder="Posez une question aux anciens rapports">
+        <button type="submit" class="primaire">Chercher</button>
+      </form>
+      <div class="suggestions" id="suggestions">
+        <button type="button" data-q="logistique">Nos références de missions en logistique</button>
+        <button type="button" data-q="orvelin">Ce que nous avons recommandé à Orvelin sur le réapprovisionnement</button>
+      </div>
+      <div class="memoire-grille" id="memoire-resultat" hidden>
+        <article class="carte reponse">
+          <h2><svg class="i"><use href="#i-etoile"/></svg>Réponse</h2>
+          <div id="reponse" aria-live="polite"></div>
+          <div class="reponse-pied" id="reponse-pied" hidden>
+            <span class="puce-modele"><svg class="i"><use href="#i-serveur"/></svg>Mistral, sur le serveur du cabinet</span>
+            <button type="button" class="b-mini" data-toast="Références copiées dans la réponse à l'appel d'offres Sorgalis. Paul relit avant l'envoi.">Copier dans la réponse à l'appel d'offres</button>
+          </div>
+        </article>
+        <aside class="sources" id="sources" aria-label="Sources"></aside>
+      </div>
+    </section>
+
+    <section class="vue" id="vue-connecteurs" hidden aria-labelledby="t-connecteurs">
+      <header class="vue-tete">
+        <div>
+          <p class="fil">Six logiciels branchés par MCP</p>
+          <h1 id="t-connecteurs">Les logiciels du cabinet</h1>
+        </div>
+        <span class="qui"><span class="av av-k">K</span>Vue de Karim, gestion et facturation</span>
+      </header>
+      <div class="connecteurs" id="connecteurs"></div>
+      <article class="carte flux">
+        <div class="carte-tete">
+          <div><h2>Les temps de novembre, Transports Ardevon</h2><p class="note">Saisis par les consultants dans l'agenda. Plus personne ne les recopie.</p></div>
+          <button type="button" class="b-ia plein" data-action="facture"><svg class="i"><use href="#i-etoile"/></svg>Préparer la facture</button>
+        </div>
+        <div class="flux-grille">
+          <table class="t-temps">
+            <thead><tr><th>Consultant</th><th>Jours</th><th>Montant HT</th></tr></thead>
+            <tbody>
+              <tr><td><span class="av">N</span>Nadia</td><td>6,5</td><td>6 175 €</td></tr>
+              <tr><td><span class="av">M</span>Marc</td><td>2</td><td>1 900 €</td></tr>
+              <tr><td><span class="av">H</span>Hugo</td><td>1,5</td><td>1 425 €</td></tr>
+            </tbody>
+            <tfoot><tr><td>Total</td><td>10</td><td>9 500 €</td></tr></tfoot>
+          </table>
+          <div class="facture vide" id="facture"><p class="vide">La facture se prépare ici. Karim la valide avant qu'elle parte.</p></div>
+        </div>
+      </article>
+    </section>
+
+    <section class="vue" id="vue-partage" hidden aria-labelledby="t-partage">
+      <header class="vue-tete">
+        <div>
+          <p class="fil">Missions / Transports Ardevon</p>
+          <h1 id="t-partage">Du brouillon à la signature</h1>
+        </div>
+        <span class="qui"><span class="av av-c">C</span>Vue de Claire, dirigeante</span>
+      </header>
+      <div class="partage-grille">
+        <article class="carte">
+          <h2>Le parcours du rapport</h2>
+          <ol class="parcours" id="parcours">
+            <li data-e="redige" class="fait"><b>Rédigé par Nadia</b><small>Avec l'agent, à partir de ses notes de terrain</small></li>
+            <li data-e="relecture"><b>Envoyé en relecture</b><small>Marc puis Claire relisent</small></li>
+            <li data-e="valide"><b>Validé par Claire</b><small>Rien ne part chez le client sans sa validation</small></li>
+            <li data-e="partage"><b>Partagé au client</b><small>Lien personnel, valable 30 jours</small></li>
+            <li data-e="ouvert"><b>Ouvert par le client</b><small>Chaque ouverture est notée</small></li>
+            <li data-e="signe"><b>Bon de validation signé</b><small>Signature électronique PAdES, horodatée</small></li>
+            <li data-e="memoire"><b>Versé à la mémoire du cabinet</b><small>Le prochain rapport pourra s'en servir</small></li>
+          </ol>
+          <button type="button" class="primaire large" id="etape-suivante" data-action="avancer">Envoyer en relecture</button>
+          <p class="note" id="etape-note">Nadia envoie le rapport quand elle l'a relu.</p>
+        </article>
+        <article class="carte portail-carte">
+          <h2>Ce que voit le client</h2>
+          <div class="portail verrou" id="portail">
+            <div class="portail-barre"><span></span><span></span><span></span><p>espace-client.miralande.example</p></div>
+            <div class="portail-corps">
+              <p class="portail-marque"><span class="monogramme">M</span>Miralande Conseil</p>
+              <p class="portail-titre">Votre rapport est prêt</p>
+              <p class="portail-txt">Diagnostic de l'entrepôt principal, 6 pages. Vous pouvez le lire ici ou le télécharger.</p>
+              <div class="portail-doc"><svg class="i"><use href="#i-doc"/></svg><div><b>Rapport-Ardevon.pdf</b><small>Version validée le 7 décembre 2026</small></div></div>
+              <div class="portail-signe" id="portail-signe"><svg class="i"><use href="#i-plume"/></svg><div><b>Bon de validation</b><small id="signe-etat">En attente de votre signature</small></div></div>
+            </div>
+            <p class="portail-verrou">Le lien n'existe pas encore. Claire doit d'abord valider le rapport.</p>
+          </div>
+          <h3>Journal des accès</h3>
+          <ul class="journal" id="journal"><li class="vide">Aucun accès pour l'instant.</li></ul>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <aside class="coulisses" id="coulisses" aria-label="Derrière l'écran">
+    <header class="cou-tete">
+      <h2><svg class="i"><use href="#i-trace"/></svg>Derrière l'écran</h2>
+      <button type="button" class="cou-fermer" id="fermer-coulisses" aria-label="Fermer le panneau"><svg class="i"><use href="#i-x"/></svg></button>
+    </header>
+    <div class="cou-onglets" role="tablist">
+      <button type="button" role="tab" aria-selected="true" aria-controls="cou-trace" id="o-trace">Trace des agents</button>
+      <button type="button" role="tab" aria-selected="false" aria-controls="cou-install" id="o-install">Installation</button>
+    </div>
+    <label class="bascule"><input type="checkbox" id="tout-local"><span class="glissiere" aria-hidden="true"></span><span>Mission confidentielle : tout traiter sur le serveur du cabinet</span></label>
+    <div class="cou-corps" id="cou-trace" role="tabpanel" aria-labelledby="o-trace"><ol class="runs" id="runs" aria-live="polite"></ol></div>
+    <div class="cou-corps" id="cou-install" role="tabpanel" aria-labelledby="o-install" hidden>
+      <dl class="install">
+        <div><dt>Agents</dt><dd>Un orchestrateur répartit le travail entre huit agents, chacun avec ses outils. Chaîne écrite avec LangChain.</dd></div>
+        <div><dt>Modèles</dt><dd><b>Claude</b> (Anthropic) pour la rédaction. <b>Mistral</b>, installé sur le serveur du cabinet, pour tout ce qui est confidentiel.</dd></div>
+        <div><dt>Mémoire</dt><dd>Recherche dans les documents du cabinet (RAG) : 212 rapports et 480 comptes rendus, indexés dans Postgres.</dd></div>
+        <div><dt>Terrain</dt><dd>Transcription des entretiens et lecture des photos de tableaux blancs par un modèle de vision.</dd></div>
+        <div><dt>Branchements</dt><dd>Messagerie, agenda, CRM, fichiers, facturation et signature, reliés par MCP. Connexion à la messagerie par OAuth.</dd></div>
+        <div><dt>Sorties</dt><dd>Export PDF au gabarit du cabinet. Signature électronique PAdES, horodatée.</dd></div>
+        <div><dt>Validation</dt><dd>Chaque envoi s'arrête devant une personne : l'auteur, puis Claire. Le parcours est versionné.</dd></div>
+        <div><dt>Suivi</dt><dd>Traces, coûts et temps de réponse de chaque appel dans Langfuse.</dd></div>
+        <div><dt>Hébergement</dt><dd>Sur le serveur du cabinet. Même installation possible chez un hébergeur européen.</dd></div>
+      </dl>
+    </div>
+    <footer class="cou-pied">
+      <div><small>Jetons</small><b id="tot-jetons">0</b></div>
+      <div><small>Coût</small><b id="tot-cout">0 €</b></div>
+      <div><small>Temps machine</small><b id="tot-duree">0 s</b></div>
+    </footer>
+  </aside>
+</div>
+
+<button type="button" class="pilule" id="pilule" aria-controls="coulisses" aria-expanded="false"><span class="pouls"></span><span id="pilule-txt">Derrière l'écran</span></button>
+
+<div class="voile" id="voile" hidden></div>
+<div class="palette" id="palette" role="dialog" aria-modal="true" aria-label="Demander à l'agent" hidden>
+  <div class="palette-saisie"><svg class="i"><use href="#i-etoile"/></svg><input type="text" id="palette-q" autocomplete="off" placeholder="Que voulez-vous faire ?" aria-label="Commande" aria-controls="palette-liste"><kbd>Échap</kbd></div>
+  <ul class="palette-liste" id="palette-liste" role="listbox"></ul>
+</div>
+
+<div class="bulle" id="bulle" role="dialog" aria-label="Source" hidden></div>
+<div class="visite" id="visite" hidden>
+  <div class="visite-prog" id="visite-prog"></div>
+  <p id="visite-txt" aria-live="polite"></p>
+  <button type="button" id="visite-stop">Arrêter</button>
+</div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<script src="demo.js"></script>
+</body>
+</html>
