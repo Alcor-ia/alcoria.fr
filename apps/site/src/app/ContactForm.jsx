@@ -51,7 +51,7 @@ export function ContactForm({ action }) {
     <form className="mx-auto grid w-full max-w-xl gap-5 text-left" action={action} method="post" onSubmit={envoyer}
       toolname="ecrire_a_alcoria" tooldescription="Envoie un message à Tom et Gabriel, d'Alcoria, qui répondent par e-mail. Seulement à la demande de la personne.">
       <div className="grid gap-5 sm:grid-cols-2">
-        <div className="grid gap-2"><Label htmlFor="c-nom">Nom</Label><Input id="c-nom" name="nom" toolparamdescription="Nom de la personne et de son entreprise" autoComplete="name" required maxLength={120} /></div>
+        <div className="grid gap-2"><Label htmlFor="c-nom">Nom et entreprise</Label><Input id="c-nom" name="nom" toolparamdescription="Nom de la personne et de son entreprise" autoComplete="name" required maxLength={120} /></div>
         <div className="grid gap-2"><Label htmlFor="c-email">E-mail</Label><Input id="c-email" name="email" toolparamdescription="Adresse e-mail où Alcoria répondra" type="email" autoComplete="email" required maxLength={200} /></div>
       </div>
       <div className="grid gap-2"><Label htmlFor="c-message">Message</Label><Textarea ref={message} id="c-message" name="message" toolparamdescription="Le message, relu par la personne" required maxLength={5000} /></div>
