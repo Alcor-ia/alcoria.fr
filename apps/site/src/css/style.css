@@ -920,3 +920,6 @@ p { text-wrap: pretty; }
 @media (prefers-reduced-motion: no-preference) {
   .agent-logos img:hover, .agent-connus li:hover img { animation: marque-tour .9s var(--ease); }
 }
+.frise-mois { margin-top: 10px; display: grid; gap: 8px; }
+.frise .frise-mois p { font-size: clamp(.92rem, 1vw, 1rem); line-height: 1.45; }
+.frise-mois b { font-weight: 600; color: var(--orfonce); }
