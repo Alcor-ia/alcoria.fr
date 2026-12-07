@@ -25,6 +25,7 @@ Site d'Alcoria (conseil et formation IA, Avignon). Monorepo bun, dépôt destin�
 
 ## Travailler à deux
 - Push direct sur `main` autorisé : c'est le site vitrine, la CI le met en ligne seulement si la construction et les tests passent, et un retour en arrière prend un clic (README, « En ligne : Cloudflare »). Raison : décision de Tom du 3 décembre 2026. Une PR reste utile pour avoir une adresse d'aperçu avant la mise en ligne. Son titre doit alors être lisible par un non-développeur, avec des captures pour tout changement visible.
+- **Un seul chantier ouvert pour le site.** Les améliorations du site vivent dans une seule PR, celle dont le titre commence par « Chantier site ». Tu pars de sa branche et tu y reviens : ta PR la vise comme base, jamais `main`, et elle y est fusionnée dès que ses tests passent. Pas de PR parallèle vers `main` pour le site. Raison : Tom, 7 décembre 2026 (« j'ai pas envie que ça se mélange entre plusieurs PR », « les agents d'une PR ils savent pas que c'est à jour dans une autre »).
 - Avant de commencer : `git pull`, lis les PR ouvertes. Si une PR touche les mêmes fichiers, travaille dessus ou attends sa fusion.
 - Qui relit : un article ou un post est validé par son auteur (`auteur:`). Les prix, l'offre et `product-marketing.md` par Gabriel. Le design, le code et l'outillage par Tom. Un changement de ces règles par les deux.
 - Le code, le design, la CI et l'outillage ne demandent l'accord de personne. Ce qui publie du contenu ou change un prix ou l'offre attend l'accord de son relecteur (ci-dessus).
