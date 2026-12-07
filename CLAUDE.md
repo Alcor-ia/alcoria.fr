@@ -5,6 +5,7 @@ Site d'Alcoria (conseil et formation IA, Avignon). Monorepo bun, dépôt destin�
 ## Carte
 - `apps/site/` : générateur statique (`build.js`), pages en React (`src/app/*.jsx`), données SEO (`site.config.json`).
 - `apps/site/content/` : `blog/`, `guides/`, `formations/`, `exemples/`, `metiers/`. Markdown + frontmatter YAML. Formats : `.claude/rules/contenu.md`. `blog/`, `guides/`, `formations/` et `metiers/` sont en pause (`enPause` dans `site.config.json`) : ni construits ni liés, à réactiver en retirant la rubrique de la liste. Seule la rubrique « Exemples » est construite. Raison : Tom, 7 décembre 2026 (l'offre et les livrables d'abord, le SEO plus tard).
+- `apps/site/public/demo/` : les démos montrées sur le site, `audit/` (le document remis après l'audit) et `outil/` (l'éditeur de rapports). Leur seule source est ici : tout ce que montre alcoria.fr vit dans ce dépôt (Tom, 7 décembre 2026).
 - `apps/worker/` : le site en ligne sur Cloudflare (fichiers statiques + formulaire de contact). Mise en ligne par la CI à chaque fusion sur `main`.
 - `apps/serveur/` : serveur bun (local ou autre hébergeur) ; `contact.js`, le formulaire, est partagé avec le Worker.
 - `docs/` : `audience.md` (pour qui on écrit), `seo/` (stratégie, mots-clés, programmatique, suivi AEO, calendrier).
