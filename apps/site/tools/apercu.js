@@ -5,7 +5,7 @@
 // Content pages (drafts included) are published as their own pages; a folder link (`blog/`, `../../#contact`)
 // becomes a link to its index.html, since the artifact host does not resolve folders.
 import fs from 'node:fs'; import path from 'node:path';
-const versIndex = h => h.replace(/href="(?![a-z]+:|#|\/)([^"#]*\/|\.\.?)?(#[^"]*)?"/g, (m, d = '', a = '') =>
+const versIndex = h => h.replace(/src="([^"#:]*demo\/outil\/)"/g, 'src="$1index.html"').replace(/href="(?![a-z]+:|#|\/)([^"#]*\/|\.\.?)?(#[^"]*)?"/g, (m, d = '', a = '') =>
   d || a ? `href="${d === '.' || d === '..' ? d + '/' : d}index.html${a}"` : m);
 const html = versIndex(fs.readFileSync('dist/index.html', 'utf8'));
 const head = html.match(/<head>([\s\S]*?)<\/head>/)[1];
