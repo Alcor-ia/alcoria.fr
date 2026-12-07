@@ -54,15 +54,13 @@ export function AnatomieAgent({ B = '' }) {
               <h3>Vous validez</h3>
               <p>Une personne de votre équipe relit la&nbsp;réponse.</p>
             </div>
-            <div className="agent-branche agent-non">
-              <i className="agent-noeud" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.800 6.900l10.300 10.200M17.200 6.700 6.900 17.100" /></svg></i>
-              <h3>Ce n'est pas bon</h3>
-              <p>Elle dit&nbsp;pourquoi.</p>
-            </div>
-            <div className="agent-apprend">
-              <i className="agent-noeud" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M18.6 9.3A7.1 7.1 0 1 0 19 13.6" /><path d="M19.300 4.600l-.5 5-4.800-.9" /></svg></i>
-              <h3>Il apprend</h3>
-              <p>Sa remarque va tout de suite dans la mémoire de l'agent, et il reprend la&nbsp;tâche.</p>
+            <div className="agent-refus">
+              <p className="agent-refus-dit"><b>Ce n'est pas bon</b>, elle dit&nbsp;pourquoi.</p>
+              <div className="agent-apprend">
+                <i className="agent-noeud" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M18.6 9.3A7.1 7.1 0 1 0 19 13.6" /><path d="M19.300 4.600l-.5 5-4.800-.9" /></svg></i>
+                <h3>Il apprend</h3>
+                <p>Sa remarque va tout de suite dans sa mémoire, et il reprend la&nbsp;tâche.</p>
+              </div>
             </div>
             <div className="agent-branche agent-oui">
               <i className="agent-noeud" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5.6 12.9c1.5 1.2 2.700 2.600 3.700 4.200 2.200-4.300 5-7.600 8.900-10.400" /></svg></i>
