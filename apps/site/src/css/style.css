@@ -715,7 +715,7 @@ p { text-wrap: pretty; }
 }
 .logiciels-ia { display: grid; gap: clamp(20px, 2.4vw, 32px); }
 .logiciels-ia .grand { max-width: 30em; }
-.bande { list-style: none; margin: 0; padding: clamp(10px, 1.2vw, 16px) 0 0; border-top: 1px solid var(--trait); display: flex; flex-wrap: wrap; align-items: center; gap: 4px clamp(12px, 2vw, 32px); font-size: clamp(10px, .95vw, 13.5px); }
+.bande { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px clamp(12px, 2vw, 32px); font-size: clamp(10px, .95vw, 13.5px); }
 .bande li { display: inline-flex; align-items: center; }
 .bande li > span:not(.sr) { font: 700 clamp(1.05rem, 1.4vw, 1.35rem)/1 var(--f-titre); letter-spacing: -.02em; margin-left: -.35em; }
 .logiciels-ia .lien-detail { margin-top: 0; }

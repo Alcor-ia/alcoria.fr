@@ -91,7 +91,7 @@ export function Accueil({ B, contact, pages }) {
       <section className="exemple" id="exemple" data-sommaire="Un exemple">
         <div className="wrap exemple-grid">
           <div className="exemple-txt">
-            <h2 className="h2">Ce que nous faisons, du premier rendez‑vous au&nbsp;suivi</h2>
+            <h2 className="h2">Un exemple, étape par&nbsp;étape</h2>
             <p className="exemple-note">Un exemple imaginé, pour un cabinet de conseil de dix personnes qui passait des heures à mettre ses rapports en&nbsp;forme.</p>
           </div>
           <ol className="frise">
