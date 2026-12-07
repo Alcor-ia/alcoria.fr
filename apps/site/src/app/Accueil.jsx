@@ -245,7 +245,7 @@ export function Accueil({ B, contact, pages }) {
               <p>Il connaît le fonctionnement des modèles, les systèmes d'agents et leur déploiement. Il réfléchit aussi à ce que l'IA change pour l'avenir des&nbsp;entreprises.</p>
               {/* his essay (Gabriel, 5 December 2026); the /regard-gabriel/ page once published, the essay on Fellow until then */}
               <p>{pages?.['regard-gabriel/']
-                ? <a href={`${B}regard-gabriel/`}>Ce qu'il pense de l'IA</a>
+                ? <a href={`${B}regard-gabriel/`}>Notre vision de l'IA, écrite par Gabriel</a>
                 : <a href="https://www.fellow.news/essai" rel="noopener">Son essai sur l'IA <span aria-hidden="true">↗</span></a>}</p>
               <p><a href="https://www.linkedin.com/in/gabriel-desbouis/" rel="noopener">Gabriel sur LinkedIn <span aria-hidden="true">↗</span></a></p>
             </div>
