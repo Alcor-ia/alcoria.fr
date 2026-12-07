@@ -91,9 +91,8 @@ export function Accueil({ B, contact, pages }) {
       <section className="exemple" id="exemple" data-sommaire="Un exemple">
         <div className="wrap exemple-grid">
           <div className="exemple-txt">
-            <h2 className="h2">Ce que nous faisons, du premier rendez-vous au&nbsp;suivi</h2>
-            <p className="grand">Un cabinet de conseil d'une dizaine de personnes. Ses consultants passaient beaucoup de temps à mettre leurs rapports en&nbsp;forme.</p>
-            <p className="exemple-note">C'est un exemple imaginé. Nous adaptons les étapes, leur ordre et leur durée à chaque&nbsp;entreprise.</p>
+            <h2 className="h2">Ce que nous faisons, du premier rendez‑vous au&nbsp;suivi</h2>
+            <p className="exemple-note">Un exemple imaginé, pour un cabinet de conseil de dix personnes qui passait des heures à mettre ses rapports en&nbsp;forme.</p>
           </div>
           <ol className="frise">
             <li><h3>Le premier rendez-vous</h3><p>Nous avons demandé au dirigeant ce qu'il pensait de l'IA. Puis nous lui avons montré ce que des agents pourraient préparer chez lui, comme les rapports, les comptes rendus de réunion ou les relances&nbsp;clients.</p></li>

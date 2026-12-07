@@ -19,7 +19,7 @@
   --f-marque: "Sora", "Helvetica Neue", Arial, sans-serif;
   --g: clamp(20px, 4.5vw, 72px);
   --gl: max(var(--g), env(safe-area-inset-left, 0px)); --gr: max(var(--g), env(safe-area-inset-right, 0px));
-  --sec: clamp(80px, 10.5vw, 160px);
+  --sec: clamp(60px, 7vw, 112px);
   --ease: cubic-bezier(.32, .72, 0, 1);
   color-scheme: light;
 }
@@ -36,7 +36,7 @@ h1, h2, h3, p { margin: 0; }
 h1, h2, h3 { font-family: var(--f-titre); text-wrap: balance; }
 p { text-wrap: pretty; }
 .wrap { width: 100%; max-width: 1600px; margin-inline: auto; padding-left: var(--gl); padding-right: var(--gr); }
-.h2 { font-weight: 800; font-size: clamp(2.3rem, 5.2vw, 5.4rem); line-height: .95; letter-spacing: -.03em; }
+.h2 { font-weight: 800; font-size: clamp(2rem, 3.7vw, 3.9rem); line-height: .95; letter-spacing: -.03em; }
 .grand { font: 500 clamp(1.25rem, 1.9vw, 1.9rem)/1.3 var(--f-titre); letter-spacing: -.015em; }
 .fort { font-weight: 700; }
 
@@ -723,7 +723,7 @@ p { text-wrap: pretty; }
 .logiciels-bandes { display: grid; gap: clamp(20px, 2.4vw, 32px); }
 @media (min-width: 1000px) {
   .logiciels-haut { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; gap: clamp(32px, 4vw, 72px); }
-  .logiciels-haut .h2 { font-size: clamp(2.3rem, 3.6vw, 3.9rem); max-width: 11em; }
+  .logiciels-haut .h2 { max-width: 11em; }
   .logiciels-haut .logos3d { margin: 0 calc(-1 * var(--gr)) 0 0; font-size: clamp(10px, .95vw, 15px); }
   .logiciels-ia { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: center; gap: clamp(32px, 4vw, 72px); margin-top: clamp(48px, 5vw, 88px); }
   .logiciels-ia .grand { grid-column: 2; grid-row: 1; }
@@ -756,7 +756,7 @@ p { text-wrap: pretty; }
 .frise-anim .frise-rond:not(.vu) { stroke: var(--trait); transform: scale(.82); }
 @media (min-width: 1000px) {
   .exemple-txt { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(40px, 6vw, 120px); align-items: start; }
-  .exemple-txt .h2 { grid-row: 1 / span 2; }
+  .exemple-txt { align-items: end; }
   .frise { --rg: clamp(28px, 3vw, 48px); grid-template-columns: repeat(3, minmax(0, 1fr)) calc(var(--r) + 2px); row-gap: var(--rg); }
   .frise li:nth-child(3n+1) { grid-column: 1; }
   .frise li:nth-child(3n+2) { grid-column: 2; }
