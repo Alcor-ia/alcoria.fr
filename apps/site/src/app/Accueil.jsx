@@ -1,7 +1,8 @@
 import { Button } from './ui/button.jsx';
 import { Scene } from './Scene.jsx';
 import { lien } from './Offre.jsx';
-import { ruche, sansLogo, fournisseurs, outilsIA } from './logos.js';
+import { logiciels, fournisseurs, outilsIA } from './logos.js';
+import tailles from './logos-tailles.json';
 
 // The landing as a path: the hook, two readers (the manager, then anyone who uses ChatGPT), the software the AI
 // plugs into, what Alcoria sets up, one section per offer, an example from first meeting to follow-up, the data,
@@ -65,10 +66,10 @@ export function Accueil({ B, contact, pages }) {
         <div className="wrap">
           <h2 className="h2">Nous branchons l'IA sur les logiciels que vous avez&nbsp;déjà</h2>
         </div>
-        <Ruche B={B} />
+        <Defile B={B} />
         <div className="wrap logiciels-ia">
           <p className="grand">Nous avons déjà travaillé avec ces IA et ces outils. S'ils sont chez vous, nous vous apprenons à en tirer le meilleur. Sinon, nous choisissons ensemble celui qui convient à votre&nbsp;entreprise.</p>
-          <Bande B={B} nom="Fournisseurs d'IA" items={fournisseurs} />
+          <Bande B={B} nom="Fournisseurs d'IA" items={fournisseurs} noms />
           <Bande B={B} nom="Outils d'IA" items={outilsIA} />
         </div>
       </section>
@@ -276,22 +277,22 @@ export function Accueil({ B, contact, pages }) {
   );
 }
 
-function Ruche({ B }) {
-  const tuiles = [...ruche.map(l => ({ ...l })), ...sansLogo.map(nom => ({ nom }))];
-  const rangs = [0, 1, 2].map(r => tuiles.filter((_, i) => i % 3 === r));
+function Logo({ B, id, nom }) {
+  const [l, h] = tailles[id];
+  return <img src={`${B}logos/${id}.webp`} alt="" title={nom} width={l} height={h} loading="lazy" decoding="async" style={{ width: `${l / 16}em` }} />;
+}
+
+function Defile({ B }) {
+  const rangs = [0, 1, 2].map(r => logiciels.filter((_, i) => i % 3 === r));
   return (
-    <div className="ruche">
-      <ul className="sr">{tuiles.map(t => <li key={t.nom}>{t.nom}</li>)}</ul>
-      <div className="ruche-rangs" aria-hidden="true">
+    <div className="logos3d">
+      <ul className="sr">{logiciels.map(t => <li key={t.id}>{t.nom}</li>)}</ul>
+      <div className="logos3d-rangs" aria-hidden="true">
         {rangs.map((rang, r) => (
-          <div className="ruche-rang" key={r}>
+          <div className="logos3d-rang" key={r}>
             {[0, 1].map(copie => (
-              <div className="ruche-suite" key={copie}>
-                {rang.map(t => (
-                  <span className="alveole" key={t.nom} title={t.nom}>
-                    {t.id ? <svg viewBox="0 0 24 24"><use href={`${B}logos/outils.svg#${t.id}`} /></svg> : <span className="alveole-nom">{t.nom}</span>}
-                  </span>
-                ))}
+              <div className="logos3d-suite" key={copie}>
+                {rang.map(t => <Logo B={B} key={t.id} {...t} />)}
               </div>
             ))}
           </div>
@@ -301,13 +302,13 @@ function Ruche({ B }) {
   );
 }
 
-function Bande({ B, nom, items }) {
+function Bande({ B, nom, items, noms }) {
   return (
     <ul className="bande" aria-label={nom}>
       {items.map(t => (
-        <li key={t.nom}>
-          {t.id && <svg viewBox="0 0 24 24" aria-hidden="true"><use href={`${B}logos/outils.svg#${t.id}`} /></svg>}
-          <span>{t.nom}</span>
+        <li key={t.id}>
+          <Logo B={B} {...t} />
+          <span className={noms && !t.typo ? undefined : 'sr'}>{t.nom}</span>
         </li>
       ))}
     </ul>
