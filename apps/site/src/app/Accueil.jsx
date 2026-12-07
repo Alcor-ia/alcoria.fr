@@ -42,7 +42,7 @@ export function Accueil({ B, contact, pages }) {
         <div className="wrap">
           <div className="deux">
             <div>
-              <h2 className="fort">Vous dirigez l'entreprise&nbsp;?</h2>
+              <h2 className="fort">Vous dirigez une entreprise ou une équipe&nbsp;?</h2>
               <p>Vos équipes perdent des heures entre deux services. Un mail attend sa réponse, un fichier est recopié d'un logiciel à l'autre. </p>
               <p>Certains de vos concurrents s'en servent déjà. Plus vous attendez, plus le retard sera dur à&nbsp;rattraper.</p>
               <p>Vous voulez aussi savoir où partent vos données. Entre les effets de mode et le manque de temps pour tester, difficile de savoir par où&nbsp;commencer.</p>
