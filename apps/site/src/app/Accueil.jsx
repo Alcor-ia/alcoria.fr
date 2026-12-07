@@ -234,7 +234,10 @@ export function Accueil({ B, contact, pages }) {
       <section className="equipe" id="equipe" data-sommaire="Les fondateurs">
         <div className="wrap">
           <h2 className="h2">Les fondateurs d'Alcoria</h2>
-          <p className="equipe-intro">Nous menons les audits ensemble et suivons ce qui sort en&nbsp;IA.</p>
+          <div className="equipe-intro">
+            <p>Nous menons les audits ensemble et suivons ce qui sort en&nbsp;IA.</p>
+            <Detail chemin="regard-gabriel/">Notre vision de l'IA</Detail>
+          </div>
           <div className="deux">
             <div>
               <h3 className="fort">Tom Andrieu</h3>
@@ -250,7 +253,6 @@ export function Accueil({ B, contact, pages }) {
               <p><a href="https://www.linkedin.com/in/gabriel-desbouis/" rel="noopener">Gabriel sur LinkedIn <span aria-hidden="true">↗</span></a></p>
             </div>
           </div>
-          <Detail chemin="regard-gabriel/">Notre vision de l'IA</Detail>
         </div>
       </section>
 
