@@ -17,7 +17,7 @@ const SRC = {
   e1: { g: 'entretien', n: 'Entretien · chef de quai', d: '2 décembre, 14e minute', x: "« Entre 9 h et 11 h, j'ai trois camions qui arrivent ensemble et deux portes. Je pose les palettes où je peux. »" },
   o1: { g: 'entretien', n: 'Notes de Nadia · 2 déc.', d: "Observation dans l'entrepôt", x: '« 10 h 05 : 46 palettes au sol devant les portes 1 et 2. Les préparateurs contournent. »' },
   t1: { g: 'photo', n: 'Tableau blanc · atelier du 3 déc.', d: 'Photo lue par le lecteur d\'images', x: "« Réappro l'après-midi → emplacements vides le matin »" },
-  r1: { g: 'rapport', n: 'Rapport 2024 · Orvelin Emballages', d: 'Page 14, validé par Claire', x: '« Le réapprovisionnement, déplacé à la veille au soir, a supprimé les attentes du matin. »' },
+  r1: { g: 'rapport', n: 'Rapport 2024 · Cartonnages Ferlanne', d: 'Page 14, validé par Claire', x: '« Le réapprovisionnement, déplacé à la veille au soir, a supprimé les attentes du matin. »' },
   x1: { g: 'tableur', n: 'Tableur de suivi · novembre', d: 'Fichier du client, onglet Retards', x: 'Commandes parties en retard : 1 328 sur 8 200, soit 16,2 %.' },
   s1: { g: 'rapport', n: 'Style du cabinet', d: 'Tiré de 12 rapports validés en 2026', x: 'Phrases courtes, à l\'actif. Une recommandation commence par un verbe et dit qui fait quoi.' },
 };
@@ -109,7 +109,7 @@ const ACTIONS = {
     const paras = [
       ["Le quai de réception reçoit l'essentiel des camions entre 9 h et 11 h. Trois véhicules s'y présentent souvent en même temps, pour deux portes. Les palettes attendent alors au sol et gênent le passage des préparateurs. ", s('e1'), s('o1')],
       ["Le réapprovisionnement des emplacements de préparation se fait l'après-midi. Le matin, quand les commandes sont les plus nombreuses, les préparateurs trouvent des emplacements vides et attendent un cariste. ", s('t1')],
-      ["L'entrepôt compte deux chariots pour six préparateurs. Le cabinet a rencontré la même situation chez Orvelin Emballages en 2024. Déplacer le réapprovisionnement à la veille au soir avait alors suffi. ", s('r1')],
+      ["L'entrepôt compte deux chariots pour six préparateurs. Le cabinet a rencontré la même situation chez Cartonnages Ferlanne en 2024. Déplacer le réapprovisionnement à la veille au soir avait alors suffi. ", s('r1')],
     ];
     const run = await tracer('Rédiger les constats depuis les notes', [
       { a: 'orchestrateur', t: 'Découpe la demande en trois tâches', m: 'm', j: 420, d: .6, w: 600 },
@@ -153,7 +153,7 @@ const ACTIONS = {
     const hote = el('<div class="propose"></div>');
     $('.sec-corps', sec).append(hote);
     voir(hote, 420);
-    hote.append(el(`<p>${cible === 'reco' ? 'Recommandations réécrites à l\'actif. La troisième reprend ce qui avait marché chez Orvelin Emballages.' : 'Phrase raccourcie, dans le style des rapports du cabinet.'} ${pastilleSrc(cible === 'reco' ? 'r1' : 's1')}</p>`));
+    hote.append(el(`<p>${cible === 'reco' ? 'Recommandations réécrites à l\'actif. La troisième reprend ce qui avait marché chez Cartonnages Ferlanne.' : 'Phrase raccourcie, dans le style des rapports du cabinet.'} ${pastilleSrc(cible === 'reco' ? 'r1' : 's1')}</p>`));
     const clore = porte(run, 'Nadia accepte ou refuse la réécriture');
     decision(hote, 'Le texte barré disparaît si vous acceptez.', 'Accepter', 'Refuser').then(ok => {
       VERSIONS.forEach(([n, apres], i) => { n.textContent = ok ? apres : avant[i]; });
@@ -341,25 +341,25 @@ const REPONSES = {
     q: 'Nos références de missions en logistique',
     paras: [
       ['Le cabinet a mené quatre missions en logistique depuis 2023. Marc en a dirigé trois.'],
-      ['Chez Orvelin Emballages, en 2024, la réorganisation de la préparation de commandes a porté sur un entrepôt de 8 000 m². ', 1, " Pour les Vergers de Malaure, le schéma directeur logistique de la coopérative se termine ce mois-ci. ", 2],
-      ["En 2023, Menuiseries Castelroc a confié au cabinet l'implantation de son magasin de pièces. ", 3, ' Le diagnostic en cours chez Transports Ardevon ne peut être cité qu\'avec leur accord. ', 4],
+      ['Chez Cartonnages Ferlanne, en 2024, la réorganisation de la préparation de commandes a porté sur un entrepôt de 8 000 m². ', 1, " Pour les Vergers de Malaure, le schéma directeur logistique de la coopérative se termine ce mois-ci. ", 2],
+      ["En 2023, Menuiseries Vauclarin a confié au cabinet l'implantation de son magasin de pièces. ", 3, ' Le diagnostic en cours chez Transports Ardevon ne peut être cité qu\'avec leur accord. ', 4],
     ],
     sources: [
-      ['Orvelin Emballages', 'Rapport final, 2024', '<mark>Réorganisation de la préparation de commandes</mark> de l\'entrepôt de 8 000 m², menée par Marc et Hugo sur quatre mois.', 'p. 3'],
+      ['Cartonnages Ferlanne', 'Rapport final, 2024', '<mark>Réorganisation de la préparation de commandes</mark> de l\'entrepôt de 8 000 m², menée par Marc et Hugo sur quatre mois.', 'p. 3'],
       ['Vergers de Malaure', 'Rapport final, décembre 2026', '<mark>Schéma directeur logistique</mark> de la coopérative : trois sites, une plateforme commune.', 'p. 2'],
-      ['Menuiseries Castelroc', 'Rapport de mission, 2023', '<mark>Implantation du magasin de pièces</mark> et règles de rangement, avec l\'équipe de l\'atelier.', 'p. 5'],
+      ['Menuiseries Vauclarin', 'Rapport de mission, 2023', '<mark>Implantation du magasin de pièces</mark> et règles de rangement, avec l\'équipe de l\'atelier.', 'p. 5'],
       ['Transports Ardevon', 'Lettre de mission, 2026', 'Clause 7 : le client <mark>autorise la citation de la mission après accord écrit</mark>.', 'p. 4'],
     ],
   },
-  orvelin: {
-    q: 'Ce que nous avons recommandé à Orvelin sur le réapprovisionnement',
+  ferlanne: {
+    q: 'Ce que nous avons recommandé à Ferlanne sur le réapprovisionnement',
     paras: [
-      ['En 2024, le cabinet a recommandé à Orvelin Emballages de déplacer le réapprovisionnement à la veille au soir. ', 1],
+      ['En 2024, le cabinet a recommandé à Cartonnages Ferlanne de déplacer le réapprovisionnement à la veille au soir. ', 1],
       ['Six mois plus tard, le compte rendu de suivi notait la fin des attentes du matin. La direction avait gardé un cariste en renfort le lundi. ', 2],
     ],
     sources: [
-      ['Orvelin Emballages', 'Rapport final, 2024', '<mark>Le réapprovisionnement, déplacé à la veille au soir</mark>, a supprimé les attentes du matin.', 'p. 14'],
-      ['Orvelin Emballages', 'Compte rendu de suivi, 2025', 'Plus d\'attente le matin. <mark>Un cariste reste en renfort le lundi</mark>, jour des plus grosses arrivées.', 'p. 1'],
+      ['Cartonnages Ferlanne', 'Rapport final, 2024', '<mark>Le réapprovisionnement, déplacé à la veille au soir</mark>, a supprimé les attentes du matin.', 'p. 14'],
+      ['Cartonnages Ferlanne', 'Compte rendu de suivi, 2025', 'Plus d\'attente le matin. <mark>Un cariste reste en renfort le lundi</mark>, jour des plus grosses arrivées.', 'p. 1'],
     ],
   },
 };
@@ -443,7 +443,7 @@ let choix = [], rang = 0;
 function listerPalette() {
   const q = sansAccent($('#palette-q').value.trim());
   choix = COMMANDES.filter(c => !q || q.split(/\s+/).every(m => sansAccent(c[1] + ' ' + c[0] + ' ' + (c[4] || '')).includes(m)));
-  if (!choix.length) choix = [['Agent', `Demander à la mémoire du cabinet : « ${$('#palette-q').value.trim()} »`, 'memoire', () => { const t = sansAccent($('#palette-q').value); aller('memoire'); chercher(/logist|referenc/.test(t) ? 'logistique' : /orvelin|reappro/.test(t) ? 'orvelin' : ''); }]];
+  if (!choix.length) choix = [['Agent', `Demander à la mémoire du cabinet : « ${$('#palette-q').value.trim()} »`, 'memoire', () => { const t = sansAccent($('#palette-q').value); aller('memoire'); chercher(/logist|referenc/.test(t) ? 'logistique' : /ferlanne|reappro/.test(t) ? 'ferlanne' : ''); }]];
   rang = Math.min(rang, choix.length - 1);
   let groupe = '';
   $('#palette-liste').innerHTML = choix.map((c, i) => `${c[0] !== groupe ? `<li class="groupe" role="presentation">${groupe = c[0]}</li>` : ''}<li role="option" id="cmd-${i}" data-i="${i}" aria-selected="${i === rang}">${ico(c[2])}<span>${c[1]}</span>${c[4] ? `<small>${c[4]}</small>` : ''}</li>`).join('');
@@ -511,7 +511,7 @@ document.addEventListener('click', ev => {
   const cmd = t.closest('#palette-liste [data-i]');
   if (cmd) return lancerCommande(+cmd.dataset.i);
 });
-$('#question').addEventListener('submit', ev => { ev.preventDefault(); const t = sansAccent($('#q').value); chercher(/logist|referenc/.test(t) ? 'logistique' : /orvelin|reappro/.test(t) ? 'orvelin' : ''); });
+$('#question').addEventListener('submit', ev => { ev.preventDefault(); const t = sansAccent($('#q').value); chercher(/logist|referenc/.test(t) ? 'logistique' : /ferlanne|reappro/.test(t) ? 'ferlanne' : ''); });
 $('#ouvrir-palette').addEventListener('click', ouvrirPalette);
 $('#palette-q').addEventListener('input', () => { rang = 0; listerPalette(); });
 $('#palette-q').addEventListener('keydown', ev => {
