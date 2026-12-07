@@ -140,7 +140,7 @@ export function Fin({ B, titre, bouton, demande }) {
       <div className="wrap">
         <h2 className="h2">{titre}</h2>
         <Contact B={B} demande={demande}>{bouton}</Contact>
-        <p className="relais">Nous vous répondons sous deux jours&nbsp;ouvrés.</p>
+        <p className="relais">Nous vous répondons sous 24&nbsp;heures.</p>
       </div>
     </section>
   );

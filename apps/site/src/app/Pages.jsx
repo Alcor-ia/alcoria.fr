@@ -68,7 +68,7 @@ export function Contact({ B, cfg, pages }) {
         <Fil B={B} />
         <header className="article-tete"><h1>Nous écrire</h1></header>
         <div className="prose">
-          <p>Dites-nous ce qui vous prend du temps. Nous vous répondons par e-mail sous deux jours&nbsp;ouvrés.</p>
+          <p>Dites-nous ce qui vous prend du temps. Nous vous répondons par e-mail sous 24&nbsp;heures.</p>
         </div>
       </div>
       <section className="contact contact-p-form">

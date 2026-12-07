@@ -15,7 +15,7 @@
 - **Données.** Un agent n'a que les accès dont sa tâche a besoin, anonymisés quand il doit travailler sur les vraies données sans les voir. L'IA se choisit tâche par tâche, selon la sensibilité des données : de petits modèles dédiés, au plus près des données du client, quand la tâche le permet ; un grand modèle quand la tâche le demande, en contrôlant ce qui part chez le fournisseur ; hébergement en Europe possible.
 - **Logiciels fermés.** Nous savons nous brancher sur les logiciels du client, et nous pouvons les remplacer par des outils à lui. Dit avec tact, sans nommer ni dénigrer un éditeur.
 - **Rubriques en pause.** Les fiches de formation et les pages métiers rejoignent le blog et les guides (`enPause`) : l'offre et les livrables d'abord, le SEO plus tard. Ce que la section 9 propose pour ces pages attend leur retour.
-- **Formulaire.** Le champ s'appelle « Nom et entreprise ».
+- **Formulaire.** Le champ s'appelle « Nom et entreprise ». Le délai de réponse annoncé est « sous 24 heures », partout (Tom, 7 décembre 2026).
 
 ## 1. L'essentiel
 

@@ -273,7 +273,7 @@ export function Accueil({ B, contact, pages }) {
         <div className="wrap">
           <h2 className="h2">Dites-nous ce qui vous prend du temps</h2>
           <div className="w-full" data-ile="contact" data-action={contact} />
-          <p className="relais">Nous vous répondons sous deux jours&nbsp;ouvrés.</p>
+          <p className="relais">Nous vous répondons sous 24&nbsp;heures.</p>
         </div>
       </section>
     </main>

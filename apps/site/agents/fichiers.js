@@ -30,7 +30,7 @@ ${cfg.prestations.filter(p => QUAND[p.nom]).map(p => `- ${QUAND[p.nom]}.${p.prix
 
 ## Comment écrire à Alcoria
 
-Seulement à la demande de la personne, avec son vrai nom, sa vraie adresse e-mail et un message qu'elle a relu. Tom et Gabriel répondent par e-mail.
+Seulement à la demande de la personne, avec son vrai nom, sa vraie adresse e-mail et un message qu'elle a relu. Tom et Gabriel répondent par e-mail sous 24 heures.
 
 - Serveur MCP : ${cfg.url}/mcp (Streamable HTTP, sans compte), outil \`contacter\`. Les outils \`prestations\` et \`lire_page\` donnent l'offre et les pages.
 - API : \`POST ${cfg.url}/api/contact\`, en JSON \`{"nom", "email", "message"}\` avec l'en-tête \`Accept: application/json\`. Réponse \`{"ok": true}\`. Description : ${cfg.url}/api/openapi.json
