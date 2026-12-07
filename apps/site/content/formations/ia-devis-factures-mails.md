@@ -11,7 +11,7 @@ faits: ["base:formation-initiale", "base:confidentialite"]
 brouillon: true
 ---
 
-Cette formation se fait dans vos locaux, sur vos propres cas. Elle s'adresse aux métiers manuels noyés sous l'administratif, quand devis, factures et relances débordent sur le soir. Nous regardons avec vous ce que l'IA peut reprendre dans cette paperasse, sur vos documents à vous.
+Cette formation se fait dans vos locaux, sur vos propres cas. Elle s'adresse aux métiers manuels noyés sous l'administratif, quand devis, factures et relances débordent sur le soir. Nous travaillons sur vos propres documents, et voyons avec vous ce que l'IA peut en reprendre.
 
 ## Pour qui
 
@@ -19,17 +19,21 @@ Pour un plombier qui finit ses devis le dimanche, ou une entreprise du bâtiment
 
 ## Le programme
 
+## Chacun fabrique son skill
+
+Un skill décrit votre façon de faire une tâche, pour que l'IA la refasse comme vous. Pendant la formation, chacun fabrique avec nous celui qui lui servira le plus, par exemple celui de ses devis. C'est [compris dans la formation](/formation-ia/#skill).
+
 ## Vos documents restent confidentiels
 
-Un accord de confidentialité est signé dès le départ (Gabriel). Le [guide IA et données confidentielles](/guides/ia-donnees-confidentielles/) dit ce qui peut sortir de chez vous.
+Nous signons un accord de confidentialité dès le départ. La page [Vos données et l'IA](/donnees-ia/) dit ce qui peut partir vers une IA en ligne, et ce qui reste chez vous.
 
 ## Questions fréquentes
 
 ### Combien coûte la formation ?
-Un prix à la journée, pour le groupe, affiché dans [nos tarifs](/#prix).
+Le prix d'une journée, donné en exemple, est sur la page [La formation](/formation-ia/#prix).
 
 ### Faut-il d'abord un audit ?
-Ce n'est pas obligatoire. [L'audit](/#audit) sert à savoir quoi confier à l'IA dans toute l'entreprise, et dans quel ordre.
+Nous commençons souvent par [l'audit](/audit/). Il dit quoi confier à l'IA dans toute l'entreprise, et dans quel ordre.
 
 ### Une prise en charge par l'OPCO est-elle possible ?
 Pas directement : Alcoria n'est pas certifiée Qualiopi, et l'OPCO l'exige de l'organisme de formation. Posez-nous la question au moment du devis.

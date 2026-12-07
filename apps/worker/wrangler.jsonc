@@ -10,7 +10,7 @@
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page",
     // pages and agent files go through the Worker (Markdown, headers, MCP); asset folders are served directly
-    "run_worker_first": ["/*", "!/f/*", "!/p/*", "!/v/*", "!/a/*", "!/js/*", "!/css/*", "!/favicon.svg", "!/og.png", "!/og/*", "!/apple-touch-icon.png", "!/icone-192.png", "!/icone-512.png", "!/site.webmanifest", "!/signature/*"]
+    "run_worker_first": ["/*", "!/f/*", "!/p/*", "!/v/*", "!/a/*", "!/js/*", "!/css/*", "!/favicon.svg", "!/logos/*", "!/og.png", "!/og/*", "!/partage.mp4", "!/apple-touch-icon.png", "!/icone-192.png", "!/icone-512.png", "!/site.webmanifest", "!/signature/*"]
   },
   "routes": [{ "pattern": "alcoria.fr/*", "zone_name": "alcoria.fr" }],
   "workers_dev": true,

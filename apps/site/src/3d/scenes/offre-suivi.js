@@ -1,64 +1,67 @@
-// OFFRE SUIVI — le suivi mensuel (page /suivi-ia/). Sur un plateau de plâtre (l'entreprise), les outils
-// déjà installés chez le client, quatre objets reconnaissables, chacun floqué du petit symbole d'or
-// d'Alcoria : une bibliothèque tournante pleine de classeurs (l'assistant sur vos documents), un poste avec
-// son écran, un classeur à fiches (le fichier clients), une armoire serveur claire à grilles (le modèle
-// installé chez vous). Des rails les relient : de temps en temps une fiche passe de l'un à l'autre (les
-// outils se parlent). Au fond, le temps : un tapis de douze tuiles (les mois) qui avance d'un cran par mois.
-// Chaque mois, la tuile du milieu se soulève et la newsletter s'en détache (une feuille pliée, le petit
-// symbole d'or dessus) ; elle vole jusqu'au bac à courrier, devant. Puis un outil reçoit son petit
-// ajustement, chacun à son tour : la bibliothèque pivote d'un cran, le classeur ouvre un tiroir et une
-// fiche y tombe, l'écran affiche une ligne de plus, l'armoire sort un tiroir et un module d'or s'y pose.
-// Sources : Tom (4 et 5 décembre 2026) : l'IA bouge vite ; chaque mois une newsletter et un point sur ce
-// qui est en place, les petits ajustements compris. Et, Tom, 5 décembre 2026 (deux messages) :
-//   « Vire les humains sur toutes les animations. Fais juste des systèmes agentiques, des systèmes avec
-//   versus sans l'IA, des systèmes d'anonymisation. Un truc clean, sans humains. »
-//   « Je n'aime pas que ce soit tout le temps Alcoria représenté par une boîte noire […]. Je préfère qu'on
-//   voie qu'on met plusieurs petits outils en place, et que le logo soit floqué sur des trucs qui existent.
-//   Par exemple une bibliothèque avec les documents, avec notre petit logo dessus. »
-// Donc plus de bloc de laque noire au centre ni de rails vers lui : des outils tangibles, reliés entre eux.
-// Pas de personne, pas de texte.
+// OFFRE SUIVI — le suivi mensuel (page /suivi-ia/). Deux plateaux de plâtre reliés par un convoyeur à
+// rouleaux. À gauche, l'atelier d'Alcoria : le symbole d'or debout, une table d'où montent les nouveautés
+// du mois (douze fiches), un calendrier à feuillets dont les jours se cochent. Trois fiches sont retenues
+// (une pastille d'or), les autres redescendent dans la table ; les trois retenues se rangent dans un
+// dossier, qui se referme sur le symbole d'or. Le calendrier tourne sa page : le dossier part sur les
+// rouleaux et arrive dans le bac à courrier de l'entreprise, à droite. Là, quatre outils déjà installés
+// (bibliothèque tournante, poste et son écran, classeur à fiches, armoire serveur), sans le symbole : ce sont
+// ceux du client. À chaque arrivée, un seul reçoit sa mise à jour, un différent chaque mois : la bibliothèque
+// pivote d'un cran, l'écran gagne une ligne, une fiche tombe dans le tiroir du classeur, un module d'or se
+// pose dans l'armoire. Pas de personne, pas de texte, pas de boîte noire.
 //
-// Boucle parfaite : une période P par mois, la durée vaut quatre mois (un ajustement par outil). Le tapis
-// compte douze tuiles identiques ; la bibliothèque a quatre faces pareilles (un quart de tour la remet
-// dans le même état) ; ce qui tombe dans un tiroir y reste caché une fois refermé ; les lignes de l'écran
-// défilent d'un cran. L'état ne dépend que de t modulo la durée. Finition studio : cyclorama papier, une
-// clé chaude à ombres douces, plâtre mat, or. Tuiles, marques et lignes d'écran : InstancedMesh.
+// Boucle parfaite : une période P par mois, quatre mois par boucle (un outil par mois). L'état ne dépend
+// que de t modulo la durée. Les feuillets du calendrier sont identiques, la bibliothèque a quatre faces
+// pareilles, ce qui tombe dans un tiroir y reste caché, les lignes de l'écran défilent d'un cran, le bac
+// descend d'une épaisseur de dossier. Le côté droit suit la même horloge, décalée de l'heure du départ.
+// En cadre étroit, l'atelier passe au fond et l'entreprise devant ; le convoyeur tourne d'un quart.
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { seg, smooth, smoother, TAU } from '../core/ease.js';
 import { look, cyclorama } from '../core/decor.js';
 import { flocage } from '../core/flocage.js';
-import { finish, blockGeometry, softShadows, DEG } from './_marque-conseil-kit.js';
+import { finish, blockGeometry, softShadows, symbolGeometry, FLAT, H0, DEG } from './_marque-conseil-kit.js';
 
-const P = 2.4, N = 4;
+const P = 3.75, N = 4;
 export const meta = {
-  title: 'Le suivi mensuel — les mois, la newsletter, les ajustements',
-  section: 'chaque mois, un point sur vos outils',
+  title: "Le suivi mensuel — l'atelier d'Alcoria, le calendrier, le dossier envoyé à l'entreprise",
+  section: 'chaque mois, un dossier part de chez nous',
   duration: P * N,
   loop: true,
-  poster: 1.4,                                        // la newsletter du mois vole vers le bac, au-dessus des outils
+  poster: 3.87,                                       // le dossier du mois est sur le convoyeur, le calendrier vient de tourner
   stage: { ...look('papier', { fogNear: 34, fogFar: 80 }), fov: 17, exposure: 0.94, envIntensity: 0.5,
     post: { ao: { radius: 0.45, intensity: 1.0 }, vignette: 0.2, grain: 0.028 } },
 };
 
-const Y0 = 0.1;                                       // dessus du plateau
-// deux dispositions : en large, les quatre outils en arc et le bac devant ; en colonne étroite, en U (les
-// deux grands au fond) et le bac devant. Plateau : [largeur, profondeur, centre en z]
-const LARGE = { tools: [[-1.85, 0.05], [-0.66, -0.3], [0.66, -0.3], [1.85, 0.05]], tray: [0, 0.88], plateau: [5.1, 2.45, 0.22] };
-const ETROIT = { tools: [[-0.8, -0.45], [-0.8, 0.8], [0.8, 0.8], [0.8, -0.45]], tray: [0, 1.75], plateau: [3.15, 3.45, 0.62] };
-const LINKS = [[0, 1], [1, 2], [2, 3]];               // les rails, d'un outil au suivant
-const HOPS = [[1, 0], [1, 2], [3, 2], [2, 1]];        // la fiche du mois k : d'un outil à l'autre
-const ORDER = [0, 2, 1, 3];                           // l'outil ajusté au mois k : bibliothèque, classeur, poste, armoire
-const LW = 0.42, LD = 0.3, LT = 0.007, LG = 0.016;   // la newsletter pliée : largeur, profondeur, épaisseur d'un feuillet, d'une lettre
-const K = 3;                                          // lettres dans le bac
-const CB = { z: -2.2, h: 0.4 }, SP = 0.55, NT = 12, NOW = 6;   // tapis : z, hauteur du socle ; pas, tuiles, case du mois
-const TS = 0.45, TH = 0.07;                           // tuile : côté, épaisseur
-const YT = CB.h + TH / 2;
+const Y0 = 0.1;                                       // dessus des plateaux
+const PW = 2.45, CWD = 2.65, PD = 2.6;                // plateaux : largeur de l'atelier, de l'entreprise, profondeur
+const ST = [0.795, 0.8];                              // le poste de départ du dossier, dans le repère de l'atelier
+const LTR = 1.41;                                     // du poste de départ au centre du bac
+// deux dispositions : A, centre de l'atelier ; C, centre de l'entreprise ; yaw, sens du convoyeur ; tools,
+// les quatre outils (bibliothèque, poste, classeur, armoire)
+const LARGE = { A: [-1.575, 0.15], C: [1.475, 0.15], yaw: 0, tools: [[0.95, -0.55], [1.62, 0.5], [2.47, 0.45], [2.15, -0.6]] };
+const ETROIT = { A: [0, -1.5], C: [0, 1.5], yaw: -Math.PI / 2, tools: [[-0.9, 0.85], [-0.6, 2.15], [0.72, 2.05], [-0.12, 0.8]] };
+const ORDER = [0, 1, 2, 3];                           // l'outil mis à jour au mois k
+const LW = 0.46, LD = 0.32, LT = 0.01, PG = 0.008;    // le dossier : largeur, profondeur, épaisseur d'un carton, des pages
+const HY = LT + PG + 0.016, RG = HY + LT;             // hauteur de la charnière, épaisseur du dossier fermé
+const K = 2;                                          // dossiers déjà dans le bac
+const FL = 0.05, WF = Y0 + FL, YR = WF + K * RG;      // fond du bac, son dessus ; dessus des rouleaux = dessus de la pile
+const TB = { x: -0.275, z: 0.05, w: 1.25, h: 0.26, d: 0.8 };   // la table des nouveautés
+const NC = 12, CW = 0.2, CH = 0.24, CT = 0.008;       // fiches : nombre, largeur, hauteur, épaisseur
+const SEL = [[1, 6, 8], [3, 4, 10], [0, 7, 9], [2, 5, 11]];    // les trois fiches retenues au mois k
+const CAL = { x: 0.6, z: -0.62, lean: 18 * DEG, cols: 7, rows: 4 };
+const ND = CAL.cols * CAL.rows;
 const OR = { color: '#e9ae38', roughness: 0.3, metalness: 0.85, envMapIntensity: 1.3, emissive: '#fabb3c', emissiveIntensity: 0.22 };
 const or = (o = {}) => finish.or({ ...OR, ...o });
 
-// en colonne étroite, la caméra monte et s'approche ; le tapis se resserre pour tenir dans la largeur
-const CAM = { look: [0, 0.4, -0.25], off: [0, 6.5, 11.6], haut: [0, 8.0, 7.6] };
+// un mois, côté atelier : les fiches montent, trois sont retenues, les autres redescendent, les trois
+// volent dans le dossier, il se ferme, le calendrier tourne, le dossier part
+const T_RISE = [0.1, 0.55], T_PICK = [1.3, 1.6], T_DROP = [1.65, 2.1], T_FLY = [1.85, 0.22, 0.55];
+const T_CLOSE = [2.75, 3.05], T_FLIP = [2.95, 3.5], T_DEP = 3.3;
+// côté entreprise, compté depuis le départ : trajet, descente du bac, mise à jour de l'outil
+const T_TRAVEL = 1.2, T_SINK = 1.45, T_AJ = [1.25, 2.3];
+const T_NEW = T_DEP + T_SINK - P;                     // le dossier suivant paraît au poste quand le précédent est rangé
+
+const CAM = { look: [0, 0.4, 0.05], off: [0, 6.5, 11.9], lookH: [0, 0.3, 0.25], haut: [0, 9.6, 8.6] };
 
 const v3 = (x, y, z) => new THREE.Vector3(x, y, z);
 const at = (g, x, y, z) => { g.translate(x, y, z); return g; };
@@ -163,24 +166,48 @@ function rack() {                                     // repère : avant fermé 
   return [merge(g), merge(mods)];
 }
 
-/** la newsletter : deux feuillets pliés, le symbole d'or sur celui du dessus. open : angle du dessus */
-function lettre(papier, encre, orL) {
+
+/** le dossier : un carton, quelques pages, une couverture à charnière qui porte le symbole d'or */
+function dossier(papier, pages, orL) {
   const g = new THREE.Group();
-  const bas = new THREE.Mesh(at(box(LW, LT, LD, 0.003), 0, LT / 2, 0), papier); bas.castShadow = bas.receiveShadow = true;
-  const haut = new THREE.Group(); haut.position.set(0, LT, -LD / 2);
-  const f = new THREE.Mesh(at(box(LW, LT, LD, 0.003), 0, LT / 2 + 0.0005, LD / 2), papier); f.castShadow = f.receiveShadow = true;
-  const fl = flocage({ size: 0.055, material: orL }); fl.position.set(-0.09, LT + 0.001, LD / 2 + 0.02);
-  const ln = new THREE.Mesh(merge([0.02, 0.05, 0.08].map((z, i) => at(new THREE.BoxGeometry(0.15 - 0.04 * (i % 2), 0.003, 0.014), 0.06, LT + 0.0015, LD / 2 - 0.05 + z))), encre);
-  haut.add(f, fl, ln); g.add(bas, haut);
+  const mk = (geo, mat, parent) => { const m = new THREE.Mesh(geo, mat); m.castShadow = m.receiveShadow = true; parent.add(m); return m; };
+  mk(merge([at(box(LW, LT, LD, 0.003), 0, LT / 2, 0), at(box(LW, HY - LT, 0.012, 0.003), 0, LT + (HY - LT) / 2, -LD / 2 + 0.006)]), papier, g);
+  mk(at(box(LW - 0.03, PG, LD - 0.03, 0.002), 0, LT + PG / 2, 0.003), pages, g);
+  const haut = new THREE.Group(); haut.position.set(0, HY, -LD / 2); g.add(haut);
+  mk(at(box(LW, LT, LD, 0.003), 0, LT / 2, LD / 2), papier, haut);
+  const fl = flocage({ size: 0.085, depth: 0.005, material: orL }); fl.position.set(0, LT, LD / 2); haut.add(fl);
   g.open = a => { haut.rotation.x = -a; };
   return g;
+}
+
+/** le calendrier : un chevalet, un bloc de feuillets, deux anneaux. Repère : pied avant en z = 0 */
+const CP = { w: 0.74, h: 0.58, y: 0.44, z: 0.0225 + 0.03, top: 0.735 };   // le bloc, dans le repère penché du chevalet
+const cell = (i) => [(i % CAL.cols - (CAL.cols - 1) / 2) * 0.092, 0.575 - Math.floor(i / CAL.cols) * 0.1];
+function chevalet() {
+  const lean = g => { g.rotateX(-CAL.lean); return g; };
+  const front = lean(at(box(0.84, 0.82, 0.045, 0.015), 0, 0.41, 0));
+  const back = at(box(0.84, 0.82, 0.045, 0.015), 0, 0.41, 0); back.rotateX(CAL.lean); back.translate(0, 0, -2 * 0.82 * Math.sin(CAL.lean));
+  const bloc = lean(at(box(CP.w, CP.h, 0.03, 0.006), 0, CP.y, 0.0225 + 0.015));
+  const rings = [-0.2, 0.2].map(x => lean(at(new THREE.TorusGeometry(0.04, 0.008, 10, 28).rotateY(Math.PI / 2), x, 0.775, -0.002)));
+  return [merge([front, back]), bloc, merge(rings)];
+}
+/** ce qui est imprimé sur un feuillet (z = 0 : sa face) : le bandeau, les cases ; full : tous les jours cochés */
+function feuillet(full) {
+  const bandeau = at(new THREE.BoxGeometry(CP.w, 0.085, 0.003), 0, CP.top - 0.0425 - 0.005, 0.0015);
+  const cases = [], coches = [];
+  for (let i = 0; i < ND; i++) {
+    const [x, y] = cell(i);
+    if (i < ND - 1) cases.push(at(new THREE.BoxGeometry(0.066, 0.066, 0.002), x, y, 0.001));
+    if (full && i < ND - 1) coches.push(at(new THREE.BoxGeometry(0.046, 0.046, 0.004), x, y, 0.002));
+  }
+  const [gx, gy] = cell(ND - 1);
+  return { encre: merge([bandeau, ...coches]), cases: merge(cases), jour: at(new THREE.BoxGeometry(0.066, 0.066, 0.004), gx, gy, 0.002) };
 }
 
 export function setup(ctx) {
   const { scene, camera } = ctx;
   scene.add(cyclorama({ tone: 'papier', color: '#ebe8e1', floorY: 0, wallZ: -11, radius: 7, width: 160 }));
 
-  // --- lumière : la clé chaude des scènes studio, haute à gauche ; ciel doux, contre-jour froid
   const key = new THREE.DirectionalLight('#fff1dd', 3.0);
   key.position.set(-6.0, 10.5, 2.0); key.target.position.set(0, 0, 0);
   key.castShadow = true; key.shadow.bias = -0.0006; key.shadow.normalBias = 0.03;
@@ -191,52 +218,85 @@ export function setup(ctx) {
   scene.add(key, key.target, sky, rim);
 
   const add = (geo, mat, { cast = true, parent = scene } = {}) => { const m = new THREE.Mesh(geo, mat); m.castShadow = cast; m.receiveShadow = true; parent.add(m); return m; };
+  const inst = (geo, mat, n, parent, cast = true) => { const m = new THREE.InstancedMesh(geo, mat, n); m.castShadow = cast; m.receiveShadow = true; m.frustumCulled = false; m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); parent.add(m); return m; };
   const platre = finish.platre('#efebe4', { roughness: 0.78 });
   const platre2 = finish.platre('#e2ddd4', { roughness: 0.8 });
+  const sombre = finish.platre('#d2ccc1');
   const papier = finish.platre('#ffffff', { roughness: 0.72, sheen: 0.25, sheenRoughness: 0.9 });
   const encre = finish.platre('#4f4c47', { roughness: 0.9 });
-  const orLogo = [0, 1, 2, 3].map(() => or());
-  const floque = (i, size, parent, { x = 0, y, z = 0, face = false }) => {
-    const f = flocage({ size, material: orLogo[i] });
-    if (face) f.rotation.x = Math.PI / 2;
-    f.position.set(x, y, z); parent.add(f); return f;
-  };
 
-  // --- le plateau, et les rails entre les outils
-  const sol = finish.platre('#e4e0d8'), railMat = finish.platre('#d2ccc1');
-  const decor = [LARGE, ETROIT].map(D => {
-    const [pw, pd, pz] = D.plateau;
-    const plateau = add(at(slab(pw, pd, Y0, 0.45), 0, 0, pz), sol);
-    const rails = add(merge(LINKS.map(([a, b]) => {
-      const [ax, az] = D.tools[a], [bx, bz] = D.tools[b], dx = bx - ax, dz = bz - az, L = Math.hypot(dx, dz);
-      const g = new THREE.BoxGeometry(0.13, 0.012, L); g.rotateY(Math.atan2(dx, dz));
-      return at(g, (ax + bx) / 2, Y0 + 0.006, (az + bz) / 2);
-    })), railMat, { cast: false });
-    return [plateau, rails];
-  });
+  // --- les deux plateaux
+  const sol = finish.platre('#e4e0d8');
+  const gA = new THREE.Group(), gC = new THREE.Group(); scene.add(gA, gC);
+  add(slab(PW, PD, Y0, 0.4), sol, { parent: gA });
+  add(slab(CWD, PD, Y0, 0.4), sol, { parent: gC });
 
-  // --- la bibliothèque tournante (pivote d'un quart de tour), le symbole sur le dessus
+  // --- l'atelier : le symbole d'or debout sur son socle
+  const SY = { x: -0.72, z: -0.82, s: 0.27, h: 0.1 };
+  add(at(box(0.66, SY.h, 0.3, 0.02), SY.x, Y0 + SY.h / 2, SY.z), platre2, { parent: gA });
+  const symbole = add(symbolGeometry({ depth: 0.3, bevel: 0.034 }), or({ metalness: 0.7, emissiveIntensity: 0.3 }), { parent: gA });
+  symbole.name = 'alcoria-symbol-solid';
+  symbole.scale.setScalar(SY.s); symbole.rotation.z = FLAT; symbole.position.set(SY.x, Y0 + SY.h + H0 * SY.s, SY.z);
+
+  // --- la table des nouveautés : douze fentes, douze fiches
+  const TOP = Y0 + TB.h;
+  const slot = i => [TB.x + (i % 4 - 1.5) * 0.28, TB.z + (Math.floor(i / 4) - 1) * 0.23];
+  add(at(blockGeometry(TB.w, TB.h, TB.d, { r: 0.03, joints: [0.55], gap: 0.014, inset: 0.02 }), TB.x, Y0 + TB.h / 2, TB.z), platre, { parent: gA });
+  add(merge(Array.from({ length: NC }, (_, i) => { const [x, z] = slot(i); return at(new THREE.BoxGeometry(CW + 0.03, 0.004, 0.026), x, TOP + 0.001, z); })), finish.platre('#b9b2a6'), { parent: gA, cast: false });
+  const fiches = inst(box(CW, CH, CT, 0.003), papier, NC, gA);
+  const fLignes = inst(merge([0.05, 0.01, -0.03].map((y, i) => at(new THREE.BoxGeometry(0.13 - 0.04 * (i % 2), 0.014, 0.003), -0.015 - 0.02 * (i % 2), y, CT / 2 + 0.001))), encre, NC, gA, false);
+  const fOr = inst(at(new THREE.CylinderGeometry(0.024, 0.024, 0.004, 24).rotateX(Math.PI / 2), 0.062, 0.082, CT / 2 + 0.002), or(), NC, gA, false);
+
+  // --- le calendrier : les jours se cochent, le feuillet du mois passe par-dessus le chevalet
+  const gCal = new THREE.Group(); gCal.position.set(CAL.x, Y0, CAL.z); gA.add(gCal);
+  const [chv, bloc, anneaux] = chevalet();
+  add(chv, platre2, { parent: gCal }); add(bloc, papier, { parent: gCal }); add(anneaux, encre, { parent: gCal });
+  const gPen = new THREE.Group(); gPen.rotation.x = -CAL.lean; gCal.add(gPen);       // le plan du bloc
+  const casesMat = finish.platre('#e6e1d8'), orJour = or();
+  const imprime = (parent, z, full) => { const f = feuillet(full); const g = new THREE.Group(); g.position.z = z; parent.add(g);
+    add(f.encre, encre, { parent: g, cast: false }); add(f.cases, casesMat, { parent: g, cast: false }); add(f.jour, orJour, { parent: g, cast: false }); return g; };
+  imprime(gPen, CP.z, false);
+  const coches = inst(new THREE.BoxGeometry(0.046, 0.046, 0.004), encre, ND - 1, gPen, false);
+  const gFlip = new THREE.Group(); gFlip.position.set(0, CP.top, CP.z + 0.006); gPen.add(gFlip);
+  add(at(box(CP.w, CP.h, 0.004, 0.001), 0, -CP.h / 2 + (CP.y + CP.h / 2 - CP.top), 0), papier, { parent: gFlip });
+  imprime(gFlip, 0.002, true).position.y = -CP.top;
+
+  // --- le convoyeur, du poste de départ au bac de l'entreprise ; x est le sens du trajet
+  const gTr = new THREE.Group(); scene.add(gTr);
+  const BW = LW + 0.08, BD = LD + 0.1, WALL = 0.035, RIMH = FL + K * RG + 0.03, RL = LD + 0.06;
+  const X0 = -LW / 2 - 0.08, X1 = LTR - BW / 2 - 0.012, LC = X1 - X0, NR = Math.floor(LC / 0.085);
+  add(merge([-1, 1].map(s => at(box(LC, 0.11, 0.03, 0.008), (X0 + X1) / 2, Y0 + 0.055, s * (RL / 2 + 0.015)))), sombre, { parent: gTr });
+  const rouleaux = inst(new THREE.CylinderGeometry(0.028, 0.028, RL, 20).rotateX(Math.PI / 2), platre, NR, gTr);
+  const M = new THREE.Matrix4();
+  for (let i = 0; i < NR; i++) rouleaux.setMatrixAt(i, M.makeTranslation(X0 + (i + 0.5) * LC / NR, YR - 0.03, 0));
+  add(merge([
+    at(box(BW, FL, BD, 0.012), 0, FL / 2, 0), at(box(WALL, RIMH, BD, 0.012), BW / 2 - WALL / 2, RIMH / 2, 0),
+    at(box(BW, RIMH, WALL, 0.012), 0, RIMH / 2, -BD / 2 + WALL / 2), at(box(BW, RIMH, WALL, 0.012), 0, RIMH / 2, BD / 2 - WALL / 2),
+  ]).translate(LTR, Y0, 0), platre2, { parent: gTr });
+  const pagesMat = finish.platre('#ece8df'), orL = or();
+  const pile = new THREE.Group(); gTr.add(pile);
+  for (let j = 0; j < K; j++) { const l = dossier(papier, pagesMat, orL); l.open(0); l.position.set(LTR, WF + j * RG, 0); pile.add(l); }
+  const vol = dossier(papier, pagesMat, orL); gTr.add(vol);
+
+  // --- l'entreprise : la bibliothèque tournante
   const gBib = new THREE.Group(); scene.add(gBib);
   const [bibBois, bibCl, bibEt] = bibliotheque();
   add(bibBois, platre, { parent: gBib }); add(bibCl, finish.platre('#cfc7b9', { roughness: 0.8 }), { parent: gBib }); add(bibEt, papier, { parent: gBib, cast: false });
-  floque(0, 0.15, gBib, { y: BQ.h + 0.0005 });
 
   // --- le poste et son écran
   const gPo = new THREE.Group(); scene.add(gPo);
   add(poste(), platre, { parent: gPo });
-  floque(1, 0.075, gPo, { y: PO.h * 0.28, z: PO.d / 2 + 0.0005, face: true });
   const ecran = new THREE.MeshPhysicalMaterial({ color: '#f6f0e4', roughness: 0.75, emissive: '#fff4dc', emissiveIntensity: 0.32 });
   const scr = new THREE.Group(); scr.position.set(0, SCR.y, SCR.z); scr.rotation.x = SCR.tilt; gPo.add(scr);
   add(new THREE.PlaneGeometry(PO.sw, PO.sh).translate(0, -0.003, 0.0165), ecran, { parent: scr, cast: false });
   const NL = 6, DY = 0.048;                           // lignes de l'écran : une de plus que ce qui se voit
-  const lignes = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 0.018, 0.002), or({ emissiveIntensity: 0.45 }), NL);
-  lignes.frustumCulled = false; scr.add(lignes);
+  const lignes = inst(new THREE.BoxGeometry(1, 0.018, 0.002), or({ emissiveIntensity: 0.45 }), NL, scr, false);
+  lignes.receiveShadow = false;
   const LWID = [0.34, 0.27, 0.36, 0.22, 0.31, 0.25];
 
-  // --- le classeur à fiches, le symbole sur le dessus
+  // --- le classeur à fiches
   const gCl = new THREE.Group(); scene.add(gCl);
   add(classeur(), platre, { parent: gCl });
-  floque(2, 0.11, gCl, { y: CL.h + 0.0005, z: -0.02 });
   const gTi = new THREE.Group(); gTi.position.set(0, CL.h - CL.dh - 0.005, CL.d / 2 + 0.005); gCl.add(gTi);
   const [tiG, tiF] = tiroir();
   add(tiG, platre, { parent: gTi }); add(tiF, papier, { parent: gTi, cast: false });
@@ -244,138 +304,119 @@ export function setup(ctx) {
   const ficheMk = add(new THREE.CylinderGeometry(0.018, 0.018, 0.004, 24).rotateX(Math.PI / 2), or(), { parent: fiche, cast: false });
   ficheMk.position.set(0.1, 0.03, 0.006);
 
-  // --- l'armoire serveur : grilles, le symbole sur le bandeau du haut ; son tiroir sort
+  // --- l'armoire serveur : grilles ; son tiroir sort
   const gSv = new THREE.Group(); scene.add(gSv);
   const outils = [gBib, gPo, gCl, gSv];
   const [svG, svGr] = armoire();
   add(svG, platre, { parent: gSv }); add(svGr, platre2, { parent: gSv });
-  floque(3, 0.13, gSv, { y: SV.h + 0.0005 });
   const gRk = new THREE.Group(); gRk.position.set(0, SV.h - 0.1 - SV.uh + 0.008, SV.d / 2 - 0.005); gSv.add(gRk);
   const [rkG, rkM] = rack();
   add(rkG, platre, { parent: gRk }); add(rkM, platre2, { parent: gRk });
   const module = add(box(0.09, 0.045, SV.d - 0.16, 0.008), or(), { parent: gRk });
 
-  // --- le bac à courrier, devant : un fond épais et quatre bords
-  const gTray = new THREE.Group(); scene.add(gTray);
-  const BW = LW + 0.1, BD = LD + 0.1, FL = 0.05, RIMH = FL + (K - 0.4) * LG, WALL = 0.035;
-  const WF = Y0 + FL;
-  add(merge([
-    at(box(BW, FL, BD, 0.012), 0, FL / 2, 0),
-    at(box(BW, RIMH, WALL, 0.012), 0, RIMH / 2, -BD / 2 + WALL / 2), at(box(BW, RIMH, WALL, 0.012), 0, RIMH / 2, BD / 2 - WALL / 2),
-    at(box(WALL, RIMH, BD, 0.012), -BW / 2 + WALL / 2, RIMH / 2, 0), at(box(WALL, RIMH, BD, 0.012), BW / 2 - WALL / 2, RIMH / 2, 0),
-  ]).translate(0, Y0, 0), platre2, { parent: gTray });
-  const orL = or();
-  const pile = new THREE.Group(); gTray.add(pile);
-  for (let j = 0; j < K; j++) { const l = lettre(papier, encre, orL); l.open(1.5 * DEG); l.position.set(0, WF + j * LG, 0); pile.add(l); }
-  const vol = lettre(papier, encre, orL); scene.add(vol);
-
-  // --- la fiche qui passe d'un outil à l'autre, sur les rails
-  const hop = new THREE.Group(); scene.add(hop);
-  add(at(box(0.2, 0.008, 0.26, 0.003), 0, 0.004, 0), papier, { parent: hop });
-  add(merge([0, 0.04, 0.08].map((z, i) => at(new THREE.BoxGeometry(0.13 - 0.04 * (i % 2), 0.003, 0.012), -0.015, 0.0095, -0.07 + z))), encre, { parent: hop, cast: false });
-  add(at(new THREE.CylinderGeometry(0.022, 0.022, 0.004, 24), 0.05, 0.01, 0.08), or(), { parent: hop, cast: false });
-
-  // --- le tapis des mois : un socle long, les tuiles s'y enfoncent aux deux bouts
-  const CW = NT * SP + TS + 0.1;                     // le socle couvre la course entière : une tuile ne dépasse jamais
-  const tapis = add(at(blockGeometry(CW, CB.h, TS + 0.22, { r: 0.04, joints: [0.78], gap: 0.014, inset: 0.02 }), 0, CB.h / 2, CB.z), finish.platre('#d3cdc2'));
-  const inst = (geo, mat, n, cast = true) => { const m = new THREE.InstancedMesh(geo, mat, n); m.castShadow = cast; m.receiveShadow = true; m.frustumCulled = false; m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); scene.add(m); return m; };
-  const tiles = inst(blockGeometry(TS, TH, TS, { r: 0.02, seg: 3 }), finish.platre('#f7f5f0', { roughness: 0.75, sheen: 0.25, sheenRoughness: 0.9 }), NT);
-  const ticks = inst(at(new THREE.CylinderGeometry(0.05, 0.05, 0.008, 24), 0, TH / 2 + 0.002, 0), finish.platre('#5a5650', { roughness: 0.9 }), NT, false);
-
-  // la course de la newsletter : de la tuile du mois jusqu'au bac, en passant entre le poste et le classeur
-  const SRC = v3(0, YT + TH / 2 + 0.01, CB.z);
-  const FLY = [LARGE, ETROIT].map(D => { const DST = v3(D.tray[0], WF + K * LG, D.tray[1]); return new THREE.CubicBezierCurve3(SRC, v3(0, SRC.y + 1.5, CB.z + 0.5), v3(0, DST.y + 1.2, DST.z - 0.9), DST); });
-
-  // un mois : le tapis avance (une fiche passe d'un outil à l'autre), la tuile se lève, la newsletter vole
-  // et se pose, la pile descend d'une lettre, puis l'outil du mois reçoit son ajustement
-  const T_MOVE = 0.75, T_FLY0 = 0.9, T_FLY1 = 1.6, T_SINK = 1.8, T_HOP = [0.1, 0.85], T_AJ = [1.65, 2.4];
-
-  const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), E = new THREE.Euler(), S3 = v3(1, 1, 1), Z0 = new THREE.Matrix4().makeScale(0, 0, 0), p = v3(), tg = v3();
+  const Q = new THREE.Quaternion(), Q2 = new THREE.Quaternion(), E = new THREE.Euler(), S3 = v3(1, 1, 1), Z0 = new THREE.Matrix4().makeScale(0, 0, 0);
+  const p = v3(), a0 = v3(), a1 = v3(), b0 = v3(), b1 = v3(), UP = v3(0, 1, 0);
+  const bez = (f) => { const g = 1 - f; return p.set(0, 0, 0).addScaledVector(a0, g * g * g).addScaledVector(a1, 3 * g * g * f).addScaledVector(b1, 3 * g * f * f).addScaledVector(b0, f * f * f); };
+  const YC = TOP + CH / 2 + 0.006;                    // centre d'une fiche sortie de sa fente
 
   return {
     update(time) {
       const T = meta.duration, t = ((time % T) + T) % T;
-      const k = Math.floor(t / P), tau = t - k * P;
+      const k = Math.floor(t / P) % N, tau = t - Math.floor(t / P) * P;
+      const tr = (((t - T_DEP) % T) + T) % T, kr = Math.floor(tr / P) % N, taur = tr - Math.floor(tr / P) * P;
 
-      // caméra : une respiration très lente, périodique ; plus haute et plus près en colonne étroite
-      const e = smooth(seg(16 / 9 - camera.aspect, 0, 0.9)), off = [0, 1, 2].map(j => CAM.off[j] + (CAM.haut[j] - CAM.off[j]) * e);
-      const w = TAU * t / T, cx = 0.16 * Math.sin(w), cy = 0.06 * Math.sin(2 * w);
-      camera.position.set(CAM.look[0] + off[0] + cx, CAM.look[1] + off[1] + cy, CAM.look[2] + off[2]);
-      camera.lookAt(CAM.look[0] + cx * 0.4, CAM.look[1], CAM.look[2]);
-      const sp = SP * (1 - 0.3 * e); tapis.scale.x = 1 - 0.3 * e;
-      // la disposition suit le cadre
-      const et = camera.aspect < 1.25, D = et ? ETROIT : LARGE, TOOLS = D.tools.map(([x, z]) => ({ x, z }));
-      decor.forEach(([pl, ra], j) => { pl.visible = ra.visible = (j === 1) === et; });
-      outils.forEach((g, i) => g.position.set(TOOLS[i].x, Y0, TOOLS[i].z));
-      gTray.position.set(D.tray[0], 0, D.tray[1]);
+      // caméra : une respiration très lente, périodique ; plus haute en cadre étroit
+      const e = smooth(seg(16 / 9 - camera.aspect, 0.25, 0.9)), L = (a, b) => [0, 1, 2].map(j => a[j] + (b[j] - a[j]) * e);
+      const lk = L(CAM.look, CAM.lookH), off = L(CAM.off, CAM.haut);
+      const w = TAU * t / T, cx = 0.14 * Math.sin(w), cy = 0.05 * Math.sin(2 * w);
+      camera.position.set(lk[0] + off[0] + cx, lk[1] + off[1] + cy, lk[2] + off[2]);
+      camera.lookAt(lk[0] + cx * 0.4, lk[1], lk[2]);
+      const D = camera.aspect < 1.25 ? ETROIT : LARGE;
+      gA.position.set(D.A[0], 0, D.A[1]); gC.position.set(D.C[0], 0, D.C[1]);
+      gTr.position.set(D.A[0] + ST[0], 0, D.A[1] + ST[1]); gTr.rotation.y = D.yaw;
+      outils.forEach((g, i) => g.position.set(D.tools[i][0], Y0, D.tools[i][1]));
 
-      // --- le tapis : u, la place de chaque tuile (0 = sous le socle à gauche, NOW = au milieu)
-      const adv = smoother(seg(tau, 0, T_MOVE)), lift = 0.09 * bump(tau, T_MOVE - 0.1, T_FLY0 + 0.45);
-      for (let i = 0; i < NT; i++) {
-        const u = (((i + k + adv) % NT) + NT) % NT;
-        const out = smooth(seg(u, 0, 0.7)) * (1 - smooth(seg(u, NT - 0.7, NT)));   // s'enfonce aux deux bouts
-        if (out <= 0.001) { tiles.setMatrixAt(i, Z0); ticks.setMatrixAt(i, Z0); continue; }
-        const x = (u - NOW) * sp, here = Math.abs(u - NOW) < 0.5;
-        const y = YT - (1 - out) * (TH + 0.02) + (here ? lift : 0);
-        M.makeTranslation(x, y, CB.z); M.scale(S3.set(1 - 0.3 * e, 1, 1 - 0.3 * e)); S3.set(1, 1, 1);
-        tiles.setMatrixAt(i, M);
-        const done = u > NOW + 0.02 || (here && tau >= T_FLY0 + 0.05);
-        ticks.setMatrixAt(i, done && out > 0.97 ? M : Z0);
+      // --- les fiches : elles montent de la table, trois sont retenues, les autres redescendent
+      const sel = SEL[k], cy0 = Math.cos(D.yaw), sy0 = Math.sin(D.yaw);
+      for (let i = 0; i < NC; i++) {
+        const [x, z] = slot(i), j = sel.indexOf(i), d = (i % 4 + Math.floor(i / 4) * 1.4) * 0.045;
+        const up = smoother(seg(tau, T_RISE[0] + d, T_RISE[0] + d + T_RISE[1]));
+        let mk = 0;
+        if (j < 0) {
+          const y = YC - (CH + 0.02) * (1 - up + smoother(seg(tau, T_DROP[0] + d * 0.5, T_DROP[1] + d * 0.5)));
+          M.makeTranslation(x, y, z);
+          if (up <= 0 || tau >= T_DROP[1] + 0.4) M.copy(Z0);
+        } else {
+          mk = smooth(seg(tau, T_PICK[0] + 0.08 * j, T_PICK[1] + 0.08 * j));
+          const f0 = T_FLY[0] + T_FLY[1] * j, f = smoother(seg(tau, f0, f0 + T_FLY[2]));
+          a0.set(x, YC - (CH + 0.02) * (1 - up) + 0.07 * mk, z);
+          // la place de la fiche dans le dossier, vue depuis l'atelier
+          const dx = (j - 1) * 0.115;
+          b0.set(ST[0] + cy0 * dx, YR + LT + PG + CT / 2 + j * 0.003, ST[1] - sy0 * dx);
+          a1.copy(a0).addScaledVector(UP, 0.42); b1.copy(b0).addScaledVector(UP, 0.6);
+          bez(f);
+          Q.setFromAxisAngle(UP, D.yaw * f).multiply(Q2.setFromEuler(E.set(-Math.PI / 2 * f, 0, 0)));
+          M.compose(p, Q, S3);
+          if (up <= 0 || tau >= T_CLOSE[1] - 0.03) M.copy(Z0);
+        }
+        fiches.setMatrixAt(i, M); fLignes.setMatrixAt(i, M);
+        if (mk > 0.01) M.scale(p.set(1, 1, mk)); else M.copy(Z0);
+        fOr.setMatrixAt(i, M);
+      }
+      for (const im of [fiches, fLignes, fOr]) im.instanceMatrix.needsUpdate = true;
+
+      // --- le calendrier : un jour de plus à chaque pas, puis le feuillet tourne
+      const ph = (tau - T_FLIP[0] + P) % P, flip = T_FLIP[1] - T_FLIP[0];
+      gFlip.visible = ph < flip;
+      gFlip.rotation.x = -(Math.PI * 2 - 2 * CAL.lean) * smoother(seg(ph, 0, flip));
+      for (let i = 0; i < ND - 1; i++) {
+        const ti = flip + 0.05 + i * (P - flip - 0.25) / (ND - 1), s = smooth(seg(ph, ti, ti + 0.1));
+        if (s <= 0.01) { coches.setMatrixAt(i, Z0); continue; }
+        const [x, y] = cell(i);
+        M.makeTranslation(x, y, CP.z + 0.002); M.scale(p.set(s, s, 1));
+        coches.setMatrixAt(i, M);
+      }
+      coches.instanceMatrix.needsUpdate = true;
+
+      // --- le dossier : il paraît au poste, reçoit les fiches, se ferme, part, se range dans le bac
+      const parti = tau >= T_DEP || tau < T_NEW;
+      const sink = parti ? smooth(seg(taur, T_TRAVEL, T_SINK)) : 0;
+      pile.position.y = -sink * RG;
+      pile.children[0].visible = sink < 0.98;
+      if (parti) {
+        vol.position.set(LTR * smoother(seg(taur, 0, T_TRAVEL)), YR - sink * RG, 0);
+        vol.scale.setScalar(1); vol.open(0);
+      } else {
+        vol.position.set(0, YR, 0);
+        vol.scale.setScalar(Math.max(0.001, smooth(seg(tau, T_NEW, T_NEW + 0.25))));
+        vol.open(105 * DEG * (1 - smoother(seg(tau, T_CLOSE[0], T_CLOSE[1]))));
       }
 
-      // --- la newsletter : en vol (elle s'entrouvre), puis posée ; la pile descend d'une lettre
-      const sink = smooth(seg(tau, T_FLY1, T_SINK));
-      pile.position.y = -sink * LG;
-      pile.children[0].visible = sink < 0.98;
-      if (tau >= T_FLY0 && tau < T_SINK) {
-        const f = smoother(seg(tau, T_FLY0, T_FLY1));
-        FLY[et ? 1 : 0].getPoint(f, p); FLY[et ? 1 : 0].getTangent(f, tg);
-        const s = Math.sin(Math.PI * f), pitch = Math.atan2(tg.y, Math.hypot(tg.x, tg.z)) * 0.3 * s, roll = 7 * DEG * Math.sin(TAU * f) * s;
-        vol.position.copy(p); vol.position.y -= sink * LG;
-        vol.rotation.set(-pitch, 0, roll);
-        vol.open((1.5 + 38 * s) * DEG);
-        vol.scale.setScalar(Math.max(0.001, smooth(seg(tau, T_FLY0, T_FLY0 + 0.12))));
-        vol.visible = true;
-      } else vol.visible = false;
-
-      // --- la fiche du mois : d'un outil à l'autre, sur le rail
-      const [ha, hb] = HOPS[k], A = TOOLS[ha], B = TOOLS[hb];
-      if (tau >= T_HOP[0] && tau < T_HOP[1]) {
-        const f = smoother(seg(tau, T_HOP[0], T_HOP[1])), r0 = 0.36, L = Math.hypot(B.x - A.x, B.z - A.z);
-        const s = (r0 + (L - 2 * r0) * f) / L;
-        hop.position.set(A.x + (B.x - A.x) * s, Y0 + 0.012, A.z + (B.z - A.z) * s);
-        hop.rotation.y = Math.atan2(B.x - A.x, B.z - A.z);
-        hop.scale.setScalar(Math.max(0.001, 1.25 * smooth(seg(f, 0, 0.12)) * (1 - smooth(seg(f, 0.88, 1)))));
-        hop.visible = true;
-      } else hop.visible = false;
-
-      // --- l'ajustement du mois
-      const m = ORDER[k], aj = seg(tau, T_AJ[0], T_AJ[1]);
-      orLogo.forEach((mat, i) => { mat.emissiveIntensity = OR.emissiveIntensity + 0.6 * (i === m ? bump(aj, 0, 1) : 0) + 0.4 * (i === ha || i === hb ? bump(tau, T_HOP[0], T_HOP[1] + 0.1) * 0.5 : 0); });
+      // --- la mise à jour du mois, chez l'entreprise
+      const m = ORDER[kr], aj = seg(taur, T_AJ[0], T_AJ[1]);
       // la bibliothèque se soulève, pivote d'un quart de tour, se repose
       const bOn = m === 0 ? aj : 0;
       gBib.rotation.y = bOn > 0 && bOn < 1 ? -90 * DEG * smoother(seg(bOn, 0.15, 0.85)) : 0;
       gBib.position.y = Y0 + 0.07 * Math.sin(Math.PI * bOn) ** 2;
+      // l'écran : ses lignes d'or montent d'un cran, une nouvelle entre par le bas
+      const sOn = m === 1 ? smoother(seg(aj, 0.15, 0.75)) : 0;
+      ecran.emissiveIntensity = 0.32 + 0.35 * (m === 1 ? bump(aj, 0.1, 0.9) : 0);
+      for (let i = 0; i < NL; i++) {
+        const sl = i - sOn;                           // 0 = ligne du haut ; NL - 1 = celle qui entre, cachée
+        const a = sl < 0 ? 1 + sl : sl > NL - 2 ? NL - 1 - sl : 1;
+        const j = Math.max(0, sl), j0 = Math.min(NL - 2, Math.floor(j)), wd = LWID[j0] + (LWID[j0 + 1] - LWID[j0]) * (j - j0);
+        if (a <= 0.01) { lignes.setMatrixAt(i, Z0); continue; }
+        M.compose(p.set(-(0.38 - wd) / 2, 0.11 - sl * DY, 0.018), Q.identity(), a0.set(wd * a, a, 1));
+        lignes.setMatrixAt(i, M);
+      }
+      lignes.instanceMatrix.needsUpdate = true;
       // le classeur : le tiroir du haut s'ouvre, une fiche y tombe, il se referme
       const cOn = m === 2 ? aj : 0, cOut = smoother(seg(cOn, 0, 0.28)) * (1 - smoother(seg(cOn, 0.72, 1)));
       gTi.position.z = CL.d / 2 + 0.005 + 0.3 * cOut;
       const cf = seg(cOn, 0.3, 0.6);
       fiche.visible = cOn > 0.25 && cOn < 1;
-      fiche.position.set(0, (CL.dh - 0.04) / 2 + 0.014 + 0.3 * (1 - cf * cf), -0.04 + 0.0 * cf);
+      fiche.position.set(0, (CL.dh - 0.04) / 2 + 0.014 + 0.3 * (1 - cf * cf), -0.04);
       fiche.scale.setScalar(Math.max(0.001, smooth(seg(cOn, 0.25, 0.32))));
-      // l'écran : ses lignes d'or montent d'un cran, une nouvelle entre par le bas
-      const sOn = m === 1 ? smoother(seg(aj, 0.15, 0.75)) : 0;
-      ecran.emissiveIntensity = 0.32 + 0.35 * (m === 1 ? bump(aj, 0.1, 0.9) : 0);
-      for (let i = 0; i < NL; i++) {
-        const slot = i - sOn;                         // 0 = ligne du haut ; NL - 1 = celle qui entre, cachée
-        const a = slot < 0 ? 1 + slot : slot > NL - 2 ? NL - 1 - slot : 1;
-        const j = Math.max(0, slot), j0 = Math.min(NL - 2, Math.floor(j)), wd = LWID[j0] + (LWID[j0 + 1] - LWID[j0]) * (j - j0);
-        if (a <= 0.01) { lignes.setMatrixAt(i, Z0); continue; }
-        M.compose(p.set(-(0.38 - wd) / 2, 0.11 - slot * DY, 0.018), Q.identity(), S3.set(wd * a, a, 1));
-        lignes.setMatrixAt(i, M);
-      }
-      S3.set(1, 1, 1);
-      lignes.instanceMatrix.needsUpdate = true;
       // l'armoire : le tiroir du haut sort, un module d'or s'y pose, il rentre
       const vOn = m === 3 ? aj : 0, vOut = smoother(seg(vOn, 0, 0.28)) * (1 - smoother(seg(vOn, 0.72, 1)));
       gRk.position.z = SV.d / 2 - 0.005 + 0.3 * vOut;
@@ -383,8 +424,6 @@ export function setup(ctx) {
       module.visible = vOn > 0.25 && vOn < 1;
       module.position.set(0.16, 0.012 + 0.0225 + 0.25 * (1 - vf * vf), -(SV.d - 0.06) / 2);
       module.scale.setScalar(Math.max(0.001, smooth(seg(vOn, 0.25, 0.32))));
-
-      for (const im of [tiles, ticks]) im.instanceMatrix.needsUpdate = true;
     },
   };
 }

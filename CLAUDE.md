@@ -4,7 +4,8 @@ Site d'Alcoria (conseil et formation IA, Avignon). Monorepo bun, dépôt destin�
 
 ## Carte
 - `apps/site/` : générateur statique (`build.js`), pages en React (`src/app/*.jsx`), données SEO (`site.config.json`).
-- `apps/site/content/` : `blog/`, `guides/`, `formations/`, `exemples/`, `metiers/`. Markdown + frontmatter YAML. Formats : `.claude/rules/contenu.md`.
+- `apps/site/content/` : `blog/`, `guides/`, `formations/`, `exemples/`, `metiers/`. Markdown + frontmatter YAML. Formats : `.claude/rules/contenu.md`. `blog/`, `guides/`, `formations/` et `metiers/` sont en pause (`enPause` dans `site.config.json`) : ni construits ni liés, à réactiver en retirant la rubrique de la liste. Seule la rubrique « Exemples » est construite. Raison : Tom, 7 décembre 2026 (l'offre et les livrables d'abord, le SEO plus tard).
+- `apps/site/public/demo/` : les démos montrées sur le site, `audit/` (le document remis après l'audit) et `outil/` (l'éditeur de rapports). Leur seule source est ici : tout ce que montre alcoria.fr vit dans ce dépôt (Tom, 7 décembre 2026).
 - `apps/worker/` : le site en ligne sur Cloudflare (fichiers statiques + formulaire de contact). Mise en ligne par la CI à chaque fusion sur `main`.
 - `apps/serveur/` : serveur bun (local ou autre hébergeur) ; `contact.js`, le formulaire, est partagé avec le Worker.
 - `docs/` : `audience.md` (pour qui on écrit), `seo/` (stratégie, mots-clés, programmatique, suivi AEO, calendrier).
@@ -20,10 +21,12 @@ Site d'Alcoria (conseil et formation IA, Avignon). Monorepo bun, dépôt destin�
 - **Tout texte visible** suit `.claude/rules/copy.md`, même une ligne.
 - **Le contenu naît en brouillon** (`brouillon: true`). Seul l'auteur nommé retire la ligne, après relecture.
 - **Logo, nom, texte ou information de l'entreprise qui change : partout à la fois.** Cela vaut pour la marque, le wording (phrase d'accueil, ton, « nous ») et les faits sur l'entreprise (offre, prix, statut, associés). Chaque endroit (dépôt, `Alcor-ia/.github`, LinkedIn, GitHub, Cloudflare, fichiers de marque) est listé dans `.claude/rules/marque.md` ; la PR les reprend tous. Raison : Tom, 6 décembre 2026.
+- **Aucun commentaire inutile dans le code.** Un commentaire ne dit que ce que le code ne peut pas dire (une contrainte, un pourquoi non évident) ; il ne raconte ni la demande, ni la date, ni qui l'a voulu : ça va dans le message de commit ou la PR. Avant une PR, relis le diff dans l'esprit du skill `no-comments` de pstack (poteto). Raison : Tom, 6 décembre 2026.
 - `bun test` vert avant chaque PR : il vérifie aussi le contenu (`apps/site/tools/contenu.test.js`). Ne contourne jamais un test : corrige le texte.
 
 ## Travailler à deux
 - Push direct sur `main` autorisé : c'est le site vitrine, la CI le met en ligne seulement si la construction et les tests passent, et un retour en arrière prend un clic (README, « En ligne : Cloudflare »). Raison : décision de Tom du 3 décembre 2026. Une PR reste utile pour avoir une adresse d'aperçu avant la mise en ligne. Son titre doit alors être lisible par un non-développeur, avec des captures pour tout changement visible.
+- **Un seul chantier ouvert pour le site.** Les améliorations du site vivent dans une seule PR, celle dont le titre commence par « Chantier site ». Tu pars de sa branche et tu y reviens : ta PR la vise comme base, jamais `main`, et elle y est fusionnée dès que ses tests passent. Pas de PR parallèle vers `main` pour le site. Raison : Tom, 7 décembre 2026 (« j'ai pas envie que ça se mélange entre plusieurs PR », « les agents d'une PR ils savent pas que c'est à jour dans une autre »).
 - Avant de commencer : `git pull`, lis les PR ouvertes. Si une PR touche les mêmes fichiers, travaille dessus ou attends sa fusion.
 - Qui relit : un article ou un post est validé par son auteur (`auteur:`). Les prix, l'offre et `product-marketing.md` par Gabriel. Le design, le code et l'outillage par Tom. Un changement de ces règles par les deux.
 - Le code, le design, la CI et l'outillage ne demandent l'accord de personne. Ce qui publie du contenu ou change un prix ou l'offre attend l'accord de son relecteur (ci-dessus).

@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<title>Carnet, l'outil de rapports de Miralande Conseil (démo)</title>
+<link rel="stylesheet" href="demo.css">
+</head>
+<body data-vue="rapport">
+
+<aside class="cote" aria-label="Carnet">
+  <div class="cote-tete">
+    <p class="marque">Carnet</p>
+    <p class="cabinet">Miralande Conseil</p>
+  </div>
+
+  <nav class="cote-nav" aria-label="Vues">
+    <button type="button" data-aller="jour">Aujourd'hui</button>
+    <button type="button" data-aller="rapport">Transports Ardevon</button>
+  </nav>
+
+  <div class="cote-groupe">
+    <p class="cote-titre">Agents</p>
+    <ul class="agents" id="agents">
+      <li><button type="button" data-agent="lecteur"><i></i><span><b>Lecteur</b><em data-repos="Entretiens et photos">Entretiens et photos</em></span></button></li>
+      <li><button type="button" data-agent="archiviste"><i></i><span><b>Archiviste</b><em data-repos="212 rapports en mémoire">212 rapports en mémoire</em></span></button></li>
+      <li><button type="button" data-agent="redacteur"><i></i><span><b>Rédacteur</b><em data-repos="Le style du cabinet">Le style du cabinet</em></span></button></li>
+      <li><button type="button" data-agent="verificateur"><i></i><span><b>Vérificateur</b><em data-repos="Chiffres et sources">Chiffres et sources</em></span></button></li>
+      <li><button type="button" data-agent="maquettiste"><i></i><span><b>Maquettiste</b><em data-repos="Gabarit et PDF">Gabarit et PDF</em></span></button></li>
+    </ul>
+    <button type="button" class="lien" data-ouvrir="capot">Comment ça marche</button>
+  </div>
+
+  <p class="mention">Démo. Le cabinet et ses données sont inventés, les réponses de l'IA préenregistrées. Fabriqué par Alcoria.</p>
+</aside>
+
+<script>if (/[?&]integre/.test(location.search)) document.documentElement.classList.add('integre')</script>
+<div class="zone">
+  <header class="barre">
+    <a class="retour" href="../../outils-sur-mesure/" aria-label="Retour au site d'Alcoria"><span aria-hidden="true">←</span> Alcoria</a>
+    <p class="barre-marque">Carnet</p>
+    <p class="fil" id="fil"><span>Transports Ardevon</span><span class="fil-titre">Diagnostic de l'entrepôt principal</span><span class="etat" id="etat">Brouillon</span></p>
+    <div class="barre-actions">
+      <button type="button" class="lien" id="visite">Visite guidée</button>
+      <span class="qui" title="Nadia, consultante" id="qui">N</span>
+      <button type="button" class="b-plein" id="envoyer" data-ouvrir="envoi">Envoyer<span class="lg"> en relecture</span></button>
+    </div>
+  </header>
+
+  <nav class="onglets" aria-label="Vues">
+    <button type="button" data-aller="jour">Aujourd'hui</button>
+    <button type="button" data-aller="rapport">Rapport</button>
+    <button type="button" data-ouvrir="capot">Agents</button>
+  </nav>
+
+  <main class="defile" id="defile">
+
+    <section class="vue vue-rapport" aria-label="Rapport">
+      <article class="feuille" id="doc" data-forme="brut">
+        <header class="bloc d-tete">
+          <p class="d-cabinet">Miralande Conseil · Rapport de mission</p>
+          <h1><span class="brut">Diagnostic entrepôt Ardevon, v3</span><span class="net">Diagnostic de l'entrepôt principal</span></h1>
+          <p class="d-meta"><span class="brut">Nadia · modifié à l'instant</span><span class="net">Transports Ardevon · Décembre 2026 · Confidentiel</span></p>
+        </header>
+
+        <section class="bloc" id="s-synthese">
+          <h2>Synthèse</h2>
+          <p>Transports Ardevon nous a demandé de comprendre pourquoi les préparations de commandes prennent du retard depuis le printemps. Nous avons passé trois jours dans l'entrepôt, mené neuf entretiens et suivi deux tournées de préparation. <span class="rev" id="rev-synthese"><del>Il apparaît que les retards sont principalement liés à des problématiques d'organisation au niveau du quai et du réapprovisionnement.</del><ins hidden></ins></span> Les effectifs sont suffisants.</p>
+          <aside class="marge" id="m-synthese" hidden>
+            <p class="marge-qui">Rédacteur</p>
+            <p>Phrase raccourcie, dans le style des rapports du cabinet.</p>
+            <p class="choix"><button type="button" class="oui" data-garder="synthese">Garder</button><button type="button" class="non" data-ecarter="synthese">Écarter</button></p>
+          </aside>
+        </section>
+
+        <section class="bloc" id="s-constats">
+          <h2>Constats de terrain</h2>
+          <div class="notes" id="notes">
+            <p class="notes-titre">Notes de Nadia, 2 décembre</p>
+            <ul>
+              <li>quai : ça bouchonne 9h-11h, 3 camions en même temps (cf. chef de quai)</li>
+              <li>réappro des emplacements fait l'après-midi → vides le matin</li>
+              <li>2 chariots pour 6 préparateurs !!</li>
+              <li>atelier du 3/12 : voir la photo du tableau blanc</li>
+            </ul>
+          </div>
+          <div class="constats" id="constats" hidden>
+            <div class="constat"><p></p><button type="button" class="source" hidden aria-expanded="false"><span>Entretien, chef de quai</span><small>2 déc. · 14<sup>e</sup> minute</small><q>Entre 9 h et 11 h, j'ai trois camions qui arrivent ensemble et deux portes. Je pose les palettes où je peux.</q></button></div>
+            <div class="constat"><p></p><button type="button" class="source" hidden aria-expanded="false"><span>Tableau blanc de l'atelier</span><small>Photo du 3 déc.</small><q>Réappro l'après-midi → emplacements vides le matin</q></button></div>
+            <div class="constat"><p></p><button type="button" class="source" hidden aria-expanded="false"><span>Rapport Cartonnages Ferlanne</span><small>2024 · page 12</small><q>Le réapprovisionnement passe en fin de journée. Les emplacements sont pleins à l'ouverture.</q></button></div>
+            <p class="choix choix-ligne" id="c-constats" hidden><span>Trois constats proposés à partir de vos notes.</span><button type="button" class="oui" data-garder="constats">Garder</button><button type="button" class="non" data-ecarter="constats">Écarter</button></p>
+          </div>
+        </section>
+
+        <section class="bloc" id="s-chiffres">
+          <h2>Chiffres clés</h2>
+          <p>En novembre, <span class="n" data-n><span class="rev" data-rev-chiffre><del>18&nbsp;%</del><ins hidden>16&nbsp;%</ins></span></span> des commandes sont parties en retard, contre <span class="n" data-n>9&nbsp;%</span> en mars.</p>
+          <table>
+            <thead><tr><th>Indicateur</th><th>Valeur</th><th>Source</th></tr></thead>
+            <tbody>
+              <tr><td>Commandes préparées par jour</td><td><span class="n" data-n>410</span></td><td>Logiciel d'entrepôt, novembre</td></tr>
+              <tr><td>Commandes parties en retard</td><td><span class="n" data-n><span class="rev" data-rev-chiffre><del>18&nbsp;%</del><ins hidden>16&nbsp;%</ins></span></span></td><td>Tableur de suivi, novembre</td></tr>
+              <tr><td>Camions reçus entre 9 h et 11 h</td><td><span class="n" data-n>7 sur 11</span></td><td>Observation des 2 et 3 décembre</td></tr>
+              <tr><td>Chariots pour six préparateurs</td><td><span class="n" data-n>2</span></td><td>Observation du 2 décembre</td></tr>
+            </tbody>
+          </table>
+          <aside class="marge" id="m-chiffres" hidden>
+            <p class="marge-qui">Vérificateur</p>
+            <p>Le tableur de suivi donne 16&nbsp;% en novembre. Le 18&nbsp;% vient du relevé d'octobre.</p>
+            <p class="choix"><button type="button" class="oui" data-garder="chiffres">Corriger</button><button type="button" class="non" data-ecarter="chiffres">Laisser 18&nbsp;%</button></p>
+          </aside>
+        </section>
+
+        <section class="bloc" id="s-reco">
+          <h2>Recommandations</h2>
+          <ol>
+            <li>Étaler les arrivées de camions sur la matinée.</li>
+            <li>Réapprovisionner les emplacements la veille au soir.</li>
+            <li>Ajouter un troisième chariot.</li>
+          </ol>
+        </section>
+
+        <footer class="d-pied"><span>Miralande Conseil · Confidentiel</span><span>Transports Ardevon · page 1 sur 6</span></footer>
+      </article>
+      <p class="mention mention-bas">Démo. Le cabinet et ses données sont inventés, les réponses de l'IA préenregistrées. Fabriqué par Alcoria.</p>
+    </section>
+
+    <section class="vue vue-jour" aria-label="Aujourd'hui" hidden>
+      <div class="feuille jour">
+        <p class="j-date">Lundi 7 décembre 2026</p>
+        <h1>Bonjour Claire</h1>
+        <div class="j-resume">
+          <p>Le rapport final de Vergers de Malaure attend votre relecture. Marc l'a relu hier et les chiffres sont vérifiés.</p>
+          <p>Nadia termine le diagnostic de Transports Ardevon. La remise est prévue jeudi.</p>
+          <p>La réponse à l'appel d'offres de Sorgalis part vendredi. Paul a retrouvé quatre références.</p>
+          <p>Cartonnages Ferlanne n'a pas signé le bon de validation envoyé il y a six jours.</p>
+          <p class="j-par">Résumé préparé à 7 h 30 par l'Archiviste, à partir de l'agenda, des rapports et de la facturation.</p>
+        </div>
+
+        <h2>Missions</h2>
+        <ul class="missions">
+          <li><span class="m-nom">Vergers de Malaure</span><span class="m-quoi">Schéma directeur logistique</span><span class="m-etat">À relire par vous</span><span class="m-jauge"><i style="width:95%"></i></span></li>
+          <li><button type="button" data-aller="rapport"><span class="m-nom">Transports Ardevon</span><span class="m-quoi">Diagnostic de l'entrepôt</span><span class="m-etat" id="j-etat">Rapport en rédaction</span><span class="m-jauge"><i style="width:80%"></i></span></button></li>
+          <li><span class="m-nom">Sorgalis</span><span class="m-quoi">Réponse à l'appel d'offres</span><span class="m-etat">Due vendredi</span><span class="m-jauge"><i style="width:60%"></i></span></li>
+          <li><span class="m-nom">Cartonnages Ferlanne</span><span class="m-quoi">Réorganisation des achats</span><span class="m-etat">Signature en attente</span><span class="m-jauge"><i style="width:45%"></i></span></li>
+          <li><span class="m-nom">Menuiseries Vauclarin</span><span class="m-quoi">Plan de charge de l'atelier</span><span class="m-etat">Démarrage</span><span class="m-jauge"><i style="width:20%"></i></span></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <div class="quai" id="quai">
+    <div class="quai-actions" id="quai-actions">
+      <button type="button" data-action="constats">Rédiger les constats</button>
+      <button type="button" data-action="chiffres">Vérifier les chiffres</button>
+      <button type="button" data-action="synthese">Améliorer la synthèse</button>
+      <button type="button" data-action="forme">Mettre en page</button>
+    </div>
+    <button type="button" class="quai-fin" id="quai-fin" data-ouvrir="envoi" hidden><span>Le rapport est prêt.</span><b>Envoyer en relecture</b></button>
+    <p class="quai-activite" id="activite" role="status" aria-live="polite" hidden><i></i><b></b><span></span></p>
+  </div>
+</div>
+
+<div class="voile" id="voile" hidden></div>
+
+<aside class="volet" id="volet-capot" aria-label="Comment ça marche" hidden>
+  <header><h2>Comment ça marche</h2><button type="button" class="fermer" data-fermer aria-label="Fermer">Fermer</button></header>
+  <div class="volet-corps">
+    <p class="chapo">Nadia voit un document et quatre boutons. Derrière, un orchestrateur confie chaque demande aux agents qu'il faut, puis attend sa décision.</p>
+
+    <div class="trace" id="trace" hidden>
+      <h3>Dernière demande</h3>
+      <ol id="trace-liste"></ol>
+    </div>
+
+    <h3>Les agents</h3>
+    <dl class="fiche">
+      <div data-fiche="lecteur"><dt>Lecteur</dt><dd>Transcrit les entretiens et lit les photos de tableaux blancs.<small>Mistral, sur le serveur du cabinet · transcription et vision</small></dd></div>
+      <div data-fiche="archiviste"><dt>Archiviste</dt><dd>Retrouve les passages utiles dans 212 rapports et 480 comptes rendus.<small>Mistral, sur le serveur du cabinet · RAG, index Postgres</small></dd></div>
+      <div data-fiche="redacteur"><dt>Rédacteur</dt><dd>Écrit dans le style du cabinet et cite chaque source.<small id="modele-redacteur">Claude, par l'API Anthropic</small></dd></div>
+      <div data-fiche="verificateur"><dt>Vérificateur</dt><dd>Compare chaque chiffre avec le tableur de suivi et le logiciel d'entrepôt.<small>Mistral, sur le serveur du cabinet · accès par MCP</small></dd></div>
+      <div data-fiche="maquettiste"><dt>Maquettiste</dt><dd>Applique le gabarit du cabinet et exporte en PDF.<small>Règles de mise en page, sans modèle</small></dd></div>
+    </dl>
+
+    <label class="bascule"><input type="checkbox" id="confidentiel"><span class="b-piste"></span><span><b>Mission confidentielle</b><small>Tout traiter sur le serveur du cabinet, rédaction comprise.</small></span></label>
+
+    <h3>Branché sur</h3>
+    <p>La messagerie (connexion OAuth), l'agenda, le CRM, les fichiers, la facturation et la signature. Chaque logiciel est relié par MCP.</p>
+
+    <h3>Gardé sous contrôle</h3>
+    <p>Rien n'entre dans le rapport sans l'accord de son auteur, et rien ne part sans celui de Claire. Chaque appel à un modèle est tracé dans Langfuse, avec sa durée et son coût. Les signatures sont au format PAdES et les rapports signés sont archivés 10 ans.</p>
+
+    <p class="pied-volet">Orchestration écrite avec LangChain. Démo fabriquée par Alcoria, avec des réponses préenregistrées.</p>
+  </div>
+</aside>
+
+<aside class="volet" id="volet-envoi" aria-label="Relecture et envoi" hidden>
+  <header><h2>Relecture et envoi</h2><button type="button" class="fermer" data-fermer aria-label="Fermer">Fermer</button></header>
+  <div class="volet-corps">
+    <ol class="parcours" id="parcours">
+      <li><b>Relu par Nadia</b><span>Elle a gardé ou écarté chaque proposition des agents.</span></li>
+      <li><b>Marc relit</b><span>L'Archiviste lui a préparé un résumé en cinq lignes.</span></li>
+      <li><b>Claire valide</b><span>Rien ne part chez le client sans son accord.</span></li>
+      <li><b>Transports Ardevon reçoit le rapport</b><span>Lien personnel, valable 30 jours. Chaque ouverture est notée.</span></li>
+      <li><b>Le client signe le bon de validation</b><span>Signature électronique PAdES, horodatée.</span></li>
+      <li><b>Archivé pour 10 ans</b><span>Les temps passés partent à la facturation. Le prochain rapport pourra s'appuyer sur celui-ci.</span></li>
+    </ol>
+    <button type="button" class="b-plein large" id="avancer">Envoyer à Marc</button>
+    <p class="pied-volet" id="envoi-note">Dans cette démo, vous tenez tous les rôles l'un après l'autre.</p>
+  </div>
+</aside>
+
+<script src="demo.js"></script>
+</body>
+</html>

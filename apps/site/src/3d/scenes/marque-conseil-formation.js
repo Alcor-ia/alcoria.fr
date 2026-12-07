@@ -21,6 +21,7 @@ export const meta = {
   poster: 6.92,
   // site version: transparent canvas, the shadows fall straight onto the section's own nuit
   stage: { transparent: true, fov: 23, exposure: 1.05, envIntensity: 0.85, shadows: true },
+  video: { fond: '#0e1733' },
 };
 
 const SB = 1, SM = 0.52;                            // le formateur, les champions

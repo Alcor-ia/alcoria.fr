@@ -6,7 +6,7 @@ niveau: pratique
 duree: "2 h"
 format: "Individuel"
 objectifs: []
-offre: coaching
+offre:   # sans ligne dans la grille : le coaching individuel est retiré (Tom, 7 décembre 2026)
 faits: ["base:formation-apres-tom"]
 brouillon: true
 ---
@@ -17,14 +17,11 @@ Le coaching dure deux heures, en individuel, pour un associé ou le référent I
 
 ## Le rôle du référent
 
-Après l'[initiation](/formations/initiation-ia-equipe/), Tom attend des participants qu'ils repèrent les tâches de « passe-plat » sur un logiciel. Ils en parlent alors au responsable ou à la personne formée de l'entreprise. Un commercial qui recopie ses commandes d'un mail vers le logiciel de gestion vient ainsi voir le référent.
+Pendant l'[initiation](/formations/initiation-ia-equipe/), nous apprenons à chacun à repérer les tâches de « passe-plat », celles où il recopie d'un logiciel à l'autre. Il en parle ensuite au responsable ou au référent. Un commercial qui recopie ses commandes d'un mail vers le logiciel de gestion vient ainsi le voir.
 
-Pour savoir quoi confier à l'IA dans toute l'entreprise, c'est l'objet de [l'audit](/#audit). Le [guide pour commencer avec l'IA en PME](/guides/ia-pme-par-ou-commencer/) donne les premiers pas.
+[L'audit](/audit/) dit quoi confier à l'IA dans toute l'entreprise, et dans quel ordre. Les formations en groupe sont sur la page [La formation](/formation-ia/).
 
 ## Questions fréquentes
-
-### Combien coûte une séance ?
-Le prix des deux heures est dans [nos tarifs](/#prix).
 
 ### Le coaching est-il finançable ?
 Non, ni par un OPCO ni par le CPF, faute de certification Qualiopi.

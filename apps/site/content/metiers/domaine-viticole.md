@@ -53,6 +53,7 @@ cadre:
 ne_pas_faire: "L'IA ne remplit pas la DRM, ne décide pas d'une mention d'étiquette et n'envoie aucun prix export sans votre accord."
 voisins: [paysagiste, transport-routier]
 formation: initiation-ia-equipe
+offres: [agent-ia, formation-ia]
 articles: []
 sources:
   - titre: "Réussir Vigne, Cave coopérative de vinification dans le Var : « L'IA me procure un gain de temps formidable »"
@@ -101,7 +102,13 @@ Ses notes de dégustation se ressemblent toutes, « fruits rouges, belle longueu
 
 ## Par où commencer
 
-Commencez par les fiches techniques avant les prochains salons, puis les mails de suivi. Gabriel met de côté le travail physique, où l'IA n'intervient pas encore. La taille et les vendanges restent hors du document. Le regard porte sur le bureau, ses fiches, ses mails d'export et ses commandes. La [formation d'initiation pour toute l'équipe](/formations/initiation-ia-equipe/) commence par le fonctionnement de l'IA et ses failles. Ensuite, chacun choisit une tâche, une fiche technique par exemple, et va au bout avec notre aide. Le [guide sur les données confidentielles](/guides/ia-donnees-confidentielles/) aide à décider où vont vos tarifs export. Le planning saisonnier d'un [paysagiste](/ia-pour/paysagiste/) pose des questions voisines. La visite est décrite sur [la page d'accueil](/#audit).
+Commencez par les fiches techniques avant les prochains salons, puis les mails de suivi.
+
+Nous commençons par un rendez-vous avec vous. Vous nous dites ce que vous attendez de l'IA au domaine. Nous vous montrons ce que des agents pourraient préparer au bureau. Nous laissons de côté le travail dans les vignes et au chai. L'[audit](/audit/) porte sur le bureau : les fiches, les mails d'export, les commandes.
+
+Après l'audit, nous construisons avec vous. La [formation d'initiation pour toute l'équipe](/formations/initiation-ia-equipe/) commence par le fonctionnement de l'IA et ses failles. Ensuite, chacun choisit une tâche, une fiche technique par exemple, et fabrique son skill avec notre aide. Pour les commandes qui arrivent par mail ou SMS, [un agent](/agent-ia/) peut les mettre en forme, et vous validez.
+
+Pour vos stocks et vos tarifs export, nous décidons avec vous de [ce qui peut sortir du domaine](/donnees-ia/). Le planning saisonnier d'un [paysagiste](/ia-pour/paysagiste/) pose des questions voisines.
 
 ## Questions fréquentes
 

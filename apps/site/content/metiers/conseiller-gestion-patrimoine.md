@@ -51,6 +51,7 @@ cadre:
 ne_pas_faire: "Choisir un support ou une enveloppe à la place du conseiller, recopier des frais sans les contrôler, ou écrire des motifs qui conviendraient à n'importe quel client."
 voisins: [courtier-assurance, cabinet-comptable]
 formation: coaching-ia-individuel
+offres: [outils-sur-mesure, demo/outil]
 exemple: skill-rapports-meme-format
 articles: []
 sources:
@@ -102,7 +103,15 @@ Les barèmes fiscaux changent chaque année. Un outil qui ne lit pas les textes 
 
 ## Par où commencer
 
-Partez du rapport d'adéquation, que vous écrivez pour chaque client. Si l'IA vous rend méfiant, Tom commence par un document simple, la fiche de revue d'un contrat dormant. Vous validez chaque étape, et l'outil ne décide de rien. Gabriel vous demande aussi quel rapport vous avez à votre métier, avant de proposer un changement. Le [coaching individuel](/formations/coaching-ia-individuel/) convient au conseiller seul comme à l'associé référent. L'[exemple d'outil qui met les rapports au même format](/exemples/skill-rapports-meme-format/) s'applique au rapport d'adéquation. Si vous placez aussi de la prévoyance, la page sur les [courtiers en assurance](/ia-pour/courtier-assurance/) traite des questionnaires de santé. Le déroulé de la visite est dans [l'audit](/#audit).
+Partez du rapport d'adéquation, que vous écrivez pour chaque client.
+
+Au premier rendez-vous, vous nous dites ce que vous pensez de l'IA. Nous vous expliquons comment un cabinet peut travailler avec des agents d'IA qui préparent les écrits. Nous prenons nos exemples chez vous, comme le bilan patrimonial ou la fiche d'un contrat sans opération.
+
+Nous passons ensuite du temps au cabinet, à deux. La page [Comment se passe l'audit](/audit/) décrit la suite, jusqu'au document que nous vous remettons.
+
+Après l'audit, nous construisons avec vous. Vous validez chaque étape, et l'IA ne décide de rien. Le plan de votre rapport d'adéquation tient dans un skill. L'[exemple de skill qui met les rapports au même format](/exemples/skill-rapports-meme-format/) le montre. Le [coaching individuel](/formations/coaching-ia-individuel/) convient au conseiller seul comme à l'associé référent. Si les commentaires du bilan partent des chiffres de votre logiciel, nous fabriquons un [outil sur mesure](/outils-sur-mesure/) branché sur lui.
+
+Si vous placez aussi de la prévoyance, la page sur les [courtiers en assurance](/ia-pour/courtier-assurance/) traite des questionnaires de santé. Pour les dossiers de vos clients, la page [Vos données et l'IA](/donnees-ia/) présente l'IA installée chez vous.
 
 ## Questions fréquentes
 

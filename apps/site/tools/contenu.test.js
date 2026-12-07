@@ -58,7 +58,7 @@ for (const { dossier, f, p } of fichiers) {
       if (m && !/\]\(https?:\/\//.test(para)) expect(`chiffre sans lien dans le même paragraphe : « ${m[0]} »`).toBeNull();
     }
     if (data.famille !== undefined) expect(dossier === 'metiers' ? ['manuel', 'dossier'] : ['manuel', 'dossier', 'tous'], 'famille inconnue').toContain(data.famille);
-    if (data.offre !== undefined) expect(Object.keys(config.offres || {}), `offre inconnue : ${data.offre}`).toContain(data.offre);
+    if (data.offre != null) expect(Object.keys(config.offres || {}), `offre inconnue : ${data.offre}`).toContain(data.offre);
     if (dossier === 'metiers') verifierMetier(data, corps);
     if (data.brouillon !== true) expect(Array.isArray(data.faits) && data.faits.length > 0, 'page publiée sans `faits:` (réponses de Tom ou Gabriel)').toBe(true);
   });
@@ -112,6 +112,50 @@ test('le dossier content/blog existe', () => {
 });
 
 const prefixes = { blog: 'blog', guides: 'guides', formations: 'formations', exemples: 'exemples', 'ia-pour': 'metiers' };
+// a section listed in "enPause" (site.config.json) is not built: a page that is built must not link to it
+test('rubriques en pause : blog, guides, fiches de formation et pages métiers', () => {
+  expect(config.enPause).toEqual(['blog', 'guides', 'formations', 'metiers']);
+});
+test('liens internes : aucun contenu construit ne lie une rubrique en pause', () => {
+  const enPause = config.enPause || [];
+  const liens = [];
+  for (const { dossier, f, p } of fichiers) {
+    if (enPause.includes(dossier)) continue;
+    const { data, corps } = frontMatter(readFileSync(p, 'utf8'));
+    for (const [, prefixe] of corps.matchAll(/\]\((?:https:\/\/alcoria\.fr)?\/(blog|guides|formations|ia-pour)\//g)) if (enPause.includes(prefixes[prefixe])) liens.push(`${dossier}/${f} → /${prefixe}/`);
+    for (const k of ['formation', 'voisins']) if (enPause.includes(k === 'formation' ? 'formations' : 'metiers') && data[k]?.length) liens.push(`${dossier}/${f} → ${k}: ${data[k]}`);
+    if (enPause.includes('blog') && data.articles?.length) liens.push(`${dossier}/${f} → articles: ${data.articles.join(', ')}`);
+  }
+  expect(liens).toEqual([]);
+});
+
+// one price, one place: a priced service (prestations) shows the amount of its line in the grid (offres), and the lines
+// Tom removed on 7 December 2026 stay out (any half-day, the pilot skill, the extra skill, the follow-up of skills,
+// individual coaching, the document assistant, the outsourced AI direction). A service without a price (« Vos données »)
+// has no line. Every price is an example and a minimum. No funding (OPCO, CPF) is mentioned anywhere.
+test('prix : les prestations suivent la grille, sans les lignes supprimées', () => {
+  const chiffrees = config.prestations.filter(p => p.prix);
+  for (const p of chiffrees) {
+    expect(config.offres[p.offre], `prestation « ${p.nom} » : offre inconnue`).toBeDefined();
+    expect(p.prixMin, `prestation « ${p.nom} » : montant différent de la grille`).toBe(config.offres[p.offre].montant);
+  }
+  const grille = JSON.stringify([config.prestations, Object.fromEntries(Object.entries(config.offres).filter(([k]) => !k.startsWith('_')))]);
+  expect(grille).not.toMatch(/demi-journ[ée]e|1\s500|pilote|coaching|assistant documentaire|direction IA|skill suppl[ée]mentaire|suivi des skills|\b3 mois|opco|cpf|qualiopi/i);
+  for (const [k, o] of Object.entries(config.offres)) if (!k.startsWith('_') && /\d/.test(o.prix)) expect(o.prix, `offre « ${k} » : un prix chiffré se dit « exemple »`).toMatch(/exemple/);
+  for (const p of chiffrees) {
+    expect(p.prix, `prestation « ${p.nom} » : un prix se dit « exemple »`).toMatch(/exemple/);
+    expect(p.prix, `prestation « ${p.nom} » : un prix est un minimum`).toMatch(/^à partir de/);
+  }
+  expect(config.prestations.map(p => p.nom)).toContain('Vos données');
+});
+
+test("prix : l'accueil écrit « à partir de » devant chaque montant", () => {
+  const accueil = readFileSync(path.join(import.meta.dir, '..', 'src', 'app', 'Accueil.jsx'), 'utf8');
+  const montants = accueil.match(/className="montant">/g) ?? [];
+  expect(montants.length).toBeGreaterThan(0);
+  expect(accueil.match(/className="montant"><small className="des">à partir de<\/small>/g) ?? []).toHaveLength(montants.length);
+});
+
 test('liens internes : chaque page visée existe', () => {
   const morts = [];
   for (const { dossier, f, p } of fichiers) {

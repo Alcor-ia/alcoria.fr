@@ -14,6 +14,9 @@ export const meta = {
   stage: {
     transparent: true, fov: 17, exposure: 1.0, envIntensity: 1.0, shadows: false,
   },
+  // the hero shows the middle square of the frame, about twice as large as the frame itself (style.css, v1.6):
+  // rendered at twice the size, so the poster and the square phone video stay sharp
+  video: { w: 2560, h: 1440, recadre: '1304:1304', taille: '1080:1080', fond: '#0e1733' },
 };
 
 const POOL = -1.3;

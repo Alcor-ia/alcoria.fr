@@ -1,6 +1,11 @@
 import { activerPlonge } from './plonge.js';
 import './ui.js';
+import './nav.js';
 import './webmcp.js';
+import './sommaire.js';
+import './frise.js';
+import './agent-schema.js';
+import './demo-echelle.js';
 
 // the contact form becomes interactive (React) only when its section comes near
 const ile = document.querySelector('[data-ile]');
@@ -12,7 +17,7 @@ if (ile) new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting
 //   live scene froze a phone for seconds (5 December 2026).
 // - Other desktops: the live three.js scenes (scenes3d.js), loaded once the page has loaded and is idle.
 // - Reduced motion, light mode: the posters stay, nothing is downloaded.
-// The swap is invisible: each video starts on the poster's pose (tools/videos-depart.js) and replaces it at
+// The swap is invisible: each video starts on the poster's pose (tools/rendu-scene.js) and replaces it at
 // once, on its first painted frame, with no fade (a fade over a moving video showed two images at once).
 const slots = [...document.querySelectorAll('[data-scene]')];
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -53,8 +58,8 @@ function videos() {
   const visible = new Set(), vids = [];
   const parked = v => v.parentElement.hasAttribute('data-layer') && !v.parentElement.classList.contains('now');
   // iOS refuses to start any video without a tap in Low Power Mode (Tom's iPhone, 5 December 2026: everything
-  // stayed still). The slot then gets the same loop as an animated AVIF, which iOS 16+ and the other browsers
-  // play on their own in every mode. It also starts on the poster's pose (tools/videos-depart.js).
+  // stayed still). The slot then gets the same loop as an animated WebP, which every browser plays on its own in
+  // every mode. Not AVIF: Safari shows an animated AVIF as a still image on some iPhones.
   const anime = v => {
     if (v.dataset.anim === 'oui' || !v.isConnected) return; v.dataset.anim = 'oui';
     const img = new Image(); img.className = 'vid'; img.alt = ''; img.decoding = 'async';
@@ -63,13 +68,16 @@ function videos() {
       if (!v.isConnected) return;
       v.parentElement.appendChild(img); visible.delete(v); v.pause(); v.removeAttribute('src'); v.load(); v.remove();
       requestAnimationFrame(() => img.classList.add('on'));
-    }).catch(() => {});   // no animated AVIF (older iOS): the poster stays, a tap starts the video
+    }).catch(() => {});
   };
   const tryPlay = v => {
     if (!v.src || !v.isConnected || document.hidden) return;
     if (parked(v)) { v.pause(); return; }
     const p = v.play();
     if (p && p.catch) p.catch(e => { if (e && e.name === 'NotAllowedError') anime(v); });
+    // a browser can also leave the video still without refusing anything
+    clearTimeout(v.attente);
+    v.attente = setTimeout(() => { if (v.paused && v.readyState >= 1 && visible.has(v) && !document.hidden && !parked(v)) anime(v); }, 2500);
   };
   // shown on the first frame actually painted (requestVideoFrameCallback), or a moment after 'playing' where it is missing
   const montre = v => {
@@ -108,7 +116,7 @@ function videos() {
     v.setAttribute('preload', 'auto'); v.disablePictureInPicture = true;
     v.setAttribute('disableremoteplayback', ''); v.setAttribute('aria-hidden', 'true'); v.tabIndex = -1;
     v.dataset.src = el.dataset.video || `v/${el.dataset.scene}.mp4`;
-    v.dataset.animSrc = el.dataset.anim || `a/${el.dataset.scene}.avif`;
+    v.dataset.animSrc = el.dataset.anim || `a/${el.dataset.scene}.webp`;
     v.className = 'vid';
     v.addEventListener('playing', () => montre(v));
     for (const ev of ['loadedmetadata', 'canplay']) v.addEventListener(ev, () => { if (visible.has(v) && v.paused) tryPlay(v); });

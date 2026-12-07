@@ -51,6 +51,7 @@ cadre:
 ne_pas_faire: "Choisir le contrat à la place du courtier, inventer un motif que le dossier ne justifie pas, ou recevoir un questionnaire de santé dans un outil qui garde les saisies."
 voisins: [conseiller-gestion-patrimoine, cabinet-comptable]
 formation: ia-redaction-rapports
+offres: [outils-sur-mesure, demo/outil]
 articles: []
 sources:
   - titre: "ACPR, recommandation 2024-R-02 sur le recueil des informations relatives au client pour le devoir de conseil"
@@ -105,7 +106,15 @@ Sans consigne, l'outil écrit des motifs vrais pour n'importe quel client, exact
 
 ## Par où commencer
 
-Commencez par une seule lettre de conseil, sur un type de contrat que vous placez souvent. Gabriel trie d'abord ce qui relève d'une règle et ce qui se vérifie par programme. Le devoir de conseil et les données de santé tombent dans le premier groupe. Un plafond recopié du document de l'assureur tombe dans le second. Le document qu'il remet dit quelles pièces du dossier peuvent quitter le cabinet. Tom et Gabriel ont déjà déployé des modèles qui gardent les données en interne. Le [guide sur les données confidentielles](/guides/ia-donnees-confidentielles/) compare les choix possibles. La [formation à la rédaction de rapports](/formations/ia-redaction-rapports/) se fait sur vos propres lettres. Si vous conseillez aussi en placement, voyez la page [conseiller en gestion de patrimoine](/ia-pour/conseiller-gestion-patrimoine/). La visite est décrite dans [l'audit](/#audit).
+Commencez par une seule lettre de conseil, sur un type de contrat que vous placez souvent.
+
+Le premier rendez-vous porte sur votre regard sur l'IA. Nous vous expliquons ensuite comment travaille un cabinet où des agents d'IA préparent une partie des écrits. Nous l'illustrons avec vos lettres de conseil et vos tableaux de garanties. Nous venons ensuite à deux au cabinet, passer du temps avec vos collaborateurs. Le [déroulé de l'audit](/audit/) est sur sa page.
+
+Après l'audit, nous construisons avec vous. La [formation à la rédaction de rapports](/formations/ia-redaction-rapports/) se fait sur vos propres lettres, et chacun y fabrique son skill. Pour comparer les propositions des assureurs, nous pouvons fabriquer un [outil sur mesure](/outils-sur-mesure/). C'est un écran simple, avec des agents derrière. [La démo d'un éditeur de rapports](/demo/outil/) montre le principe.
+
+Les questionnaires de santé restent sur une IA installée chez vous. Tom et Gabriel ont déjà déployé des modèles qui gardent les données en interne. La page [Vos données et l'IA](/donnees-ia/) détaille ce choix.
+
+Si vous conseillez aussi en placement, voyez la page [conseiller en gestion de patrimoine](/ia-pour/conseiller-gestion-patrimoine/).
 
 ## Questions fréquentes
 

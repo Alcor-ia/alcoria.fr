@@ -13,12 +13,12 @@ taches:
     outil: agent
   - tache: "Préparer les contrats d'entretien de l'année"
     ia: "Le contrat et le calendrier des passages (tontes, tailles, ramassage des feuilles) pour chaque jardin"
-    reste: "Le nombre de passages, le prix et ce qu'on accepte de faire"
+    reste: "Le nombre de passages, le prix et ce que vous acceptez de faire"
     donnees: internes
     outil: skill
   - tache: "Refaire le planning quand la météo change"
     ia: "Un planning recalé qui tient compte des passages reportés, et les messages aux clients décalés"
-    reste: "L'ordre des chantiers et ce qu'on dit à chaque client"
+    reste: "L'ordre des chantiers et ce que vous dites à chaque client"
     donnees: internes
     outil: assistant
   - tache: "Écrire la fiche de conseils remise au client"
@@ -48,6 +48,7 @@ cadre:
 ne_pas_faire: "L'IA ne choisit pas une plante pour un sol qu'elle n'a pas vu et ne dit pas à un client à quoi il a droit en impôts."
 voisins: [entreprise-batiment, entreprise-nettoyage, domaine-viticole]
 formation: ia-devis-factures-mails
+offres: [agent-ia, outils-sur-mesure]
 articles: []
 sources:
   - titre: "Batiweb, Entreprises du paysage : bilan du premier semestre 2026 (Unep)"
@@ -94,7 +95,13 @@ Elle connaît les plantes en général, pas votre terrain. Elle propose sans sou
 
 ## Par où commencer
 
-Commencez par les contrats d'entretien, qui reviennent chaque hiver et se ressemblent d'un jardin à l'autre. L'outil se construit avec vous, et vous l'essayez tout de suite sur les contrats de l'an dernier. Tom enchaîne ensuite les étapes : le calendrier des passages, puis les messages de report après la pluie. Vous validez chaque étape avant tout envoi au client. La [formation devis, factures et relances](/formations/ia-devis-factures-mails/) apprend à l'équipe à s'en servir l'hiver suivant. Pour les devis de maçonnerie paysagère, voyez aussi la page [entreprise du bâtiment](/ia-pour/entreprise-batiment/). Les prix sont sur [nos tarifs](/#prix), la démarche sur [la page d'accueil](/#audit).
+Commencez par les contrats d'entretien, qui reviennent chaque hiver et se ressemblent d'un jardin à l'autre.
+
+Nous commençons par un rendez-vous avec vous. Vous nous dites comment vous voyez l'IA dans votre entreprise, et nous vous montrons ce qu'elle pourrait y préparer. Nous prenons nos exemples chez vous, comme le calendrier des passages ou les messages de report après la pluie. Nous passons ensuite du temps avec vos équipes, comme le décrit la page [Comment se passe l'audit](/audit/).
+
+Après l'audit, nous construisons avec vous. Vous essayez l'outil sur les contrats de l'an dernier, et vous validez chaque étape avant tout envoi au client. La [formation devis, factures et relances](/formations/ia-devis-factures-mails/) apprend à l'équipe à s'en servir. Chacun y fabrique un skill, sa façon de faire une tâche écrite pour que l'IA la refasse. Quand le planning doit lire votre logiciel, nous fabriquons un [outil sur mesure](/outils-sur-mesure/) ou branchons [un agent](/agent-ia/).
+
+Pour les devis de maçonnerie paysagère, voyez aussi la page [entreprise du bâtiment](/ia-pour/entreprise-batiment/). Les attestations fiscales de vos clients restent chez vous. La page [Vos données et l'IA](/donnees-ia/) explique comment nous classons vos documents.
 
 ## Questions fréquentes
 
