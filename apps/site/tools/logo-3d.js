@@ -22,7 +22,7 @@ const TEINTES = {
   'or-papier':    { logo: '#fabb3c', tranche: '#a8600c', fond: PAPIER, ombre: '#6b5a36', gain: 1.08, rough: 0.48, reglages: { ep: 20, rx: -14, ry: -9, oy: 6, force: 55, lum: 125, deg: 55 } },
 };
 const cfg = JSON.parse(readFileSync(path.resolve('site.config.json'), 'utf8'));
-const OG = { titre: 'Trouvons ensemble où l’IA vous fait gagner du temps', phrase: cfg.titre.split(' · ')[1] };   // the home page's h1, the short phrase
+const OG = { titre: 'Trouvons ensemble où l’IA vous fait gagner du temps', phrase: cfg.titre.split(' · ')[1], offre: 'Audit · Formation · Outils sur mesure · Suivi' };   // the home page's h1, the short phrase, the offer as the price list names it
 
 const args = process.argv.slice(2);
 const essai = args.includes('--essai') ? args[args.indexOf('--essai') + 1].split(',') : null;   // --essai '#f5b53a,#ffb326' <dossier>: the gold-on-night logo in other golds
@@ -157,14 +157,17 @@ const seul = `data:image/png;base64,${(await logo('or-nuit', 512, { fond: false,
 ecrire(path.resolve('public/apple-touch-icon.png'), await logo('encre-blanc', 180));
 ecrire(path.resolve('public/icone-192.png'), await logo('encre-blanc', 192));
 ecrire(path.resolve('public/icone-512.png'), await logo('encre-blanc', 512));
-// the share image of a page (1200 × 630): the name, the page's title, the large symbol on the right
-const grand = `data:image/png;base64,${(await logo('or-nuit', 900, { fond: false, taille: 150, haut: 0 })).toString('base64')}`;
+// the share image of a page (1200 × 630): the name, the page's title, the cast-gold symbol of the home page on the right
+// (tools/symbole-or-coule.png: the fusion-or scene at its poster, `bun tools/rendu-scene.js fusion-or --images 5 --w 1920 --h 1080`, cropped)
 const esc = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
-const partage = (titre, fichier) => planche(`<img src="${grand}" alt="" style="position:absolute;right:24px;top:50%;width:560px;height:560px;transform:translateY(-50%)">
+const coule = `data:image/png;base64,${readFileSync(path.resolve('tools/symbole-or-coule.png')).toString('base64')}`;
+const partage = (titre, fichier, offre) => planche(`<div style="position:absolute;inset:0;background:radial-gradient(circle 820px at 918px 315px,#1b2a5c,#0e1733 50%,#090e22)"></div>
+<img src="${coule}" alt="" style="position:absolute;left:668px;top:65px;width:500px;height:500px">
 <div class="lockup" style="position:absolute;left:72px;top:64px;font-size:40px">Alcoria</div>
-<div style="position:absolute;left:72px;width:600px;bottom:112px;font:700 ${titre.length > 48 ? 50 : 60}px/1.1 'Sora';letter-spacing:-.03em;text-wrap:balance">${esc(titre)}</div>
+<div style="position:absolute;left:72px;width:600px;bottom:${offre ? 150 : 112}px;font:700 ${titre.length > 48 ? 50 : 60}px/1.1 'Sora';letter-spacing:-.03em;text-wrap:balance">${esc(titre)}</div>
+${offre ? `<div style="position:absolute;left:72px;bottom:100px;font:500 23px/1 'Red Hat Text';color:#efede8">${esc(offre)}</div>` : ''}
 <div style="position:absolute;left:72px;bottom:56px;font:400 23px/1 'Red Hat Text';color:#a9a8a3">${esc(OG.phrase)}</div>`, 1200, 630, fichier);
-await partage(OG.titre, path.resolve('public/og.png'));
+await partage(OG.titre, path.resolve('public/og.png'), OG.offre);
 // one per built page, named after its address (public/og/audit.png for /audit/); `bun run build` first
 if (existsSync('dist')) {
   rmSync('public/og', { recursive: true, force: true });

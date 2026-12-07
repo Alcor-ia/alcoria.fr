@@ -92,7 +92,11 @@ function page({ chemin, titre, description, corps, type = 'website', ld = [], ex
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="${esc(titre)}">
-<meta name="twitter:card" content="summary_large_image">
+${chemin || !existsSync('public/partage.mp4') ? '' : `<meta property="og:video" content="${URL0}/partage.mp4">
+<meta property="og:video:type" content="video/mp4">
+<meta property="og:video:width" content="1920">
+<meta property="og:video:height" content="1080">
+`}<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="${URL0}/${og}">
 <link rel="icon" href="${B}favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="${B}apple-touch-icon.png">
