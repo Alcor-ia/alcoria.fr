@@ -32,36 +32,36 @@ export const page = {
 export function Page({ B, pages }) {
   return (
     <main id="top" className="audit-p">
-      <Tete B={B} fil={page.fil} titre={<>Le suivi de l'IA chaque&nbsp;mois</>}
-        intro={<>Nous suivons les nouveautés de l'IA et regardons ce qu'elles changent aux outils mis en place chez&nbsp;vous.</>}
+      <Tete B={B} bouton="Parler de votre suivi" fil={page.fil} titre={<>Le suivi de l'IA et de vos outils, chaque&nbsp;mois</>}
+        intro={<>Nous suivons les nouveautés de l'IA et regardons ce qu'elles changent pour les outils installés chez&nbsp;vous.</>}
         scene={{ nom: 'offre-suivi', poster: 'offre-suivi.webp' }} />
 
       {/* newsletter: what changed in AI, useful skills (Gabriel) */}
       <Bloc id="newsletter" nom="La newsletter" titre={<>Une newsletter chaque&nbsp;mois</>}>
-        <p>Elle fait le tour de ce qui a changé dans l'IA et signale les skills qui pourraient vous&nbsp;servir.</p>
+        <p>Elle fait le tour de ce qui a changé dans l'IA. Elle signale aussi les skills qui pourraient vous servir, ces tâches écrites pour que l'IA les refasse comme&nbsp;vous.</p>
       </Bloc>
 
       {/* the point made for the company: training needed? what to add to the tools in place (Tom) */}
-      <Bloc id="point" nom="Le point" titre={<>Un point sur vos&nbsp;outils</>} fond>
-        <p>Nous vous disons si une équipe gagnerait à se former de nouveau, ou ce que nous pouvons ajouter à vos&nbsp;outils.</p>
+      <Bloc id="point" nom="Le point" titre={<>Chaque mois, un point sur vos&nbsp;outils</>} fond>
+        <p>Nous vous disons ce qu'il serait utile d'ajouter à vos outils, et si une équipe gagnerait à refaire une&nbsp;formation.</p>
       </Bloc>
 
       {/* small adjustments included, bigger change = a proposal (Tom, 4 and 5 December 2026) */}
-      <Bloc id="ajustements" nom="Les ajustements" titre={<>Les petits ajustements sont&nbsp;compris</>}>
-        <p>Pour faire évoluer un outil ou reformer une équipe, nous vous faisons une&nbsp;proposition.</p>
+      <Bloc id="ajustements" nom="Les ajustements" titre={<>Les petits ajustements sont compris dans le&nbsp;prix</>}>
+        <p>Pour faire évoluer un outil ou former une équipe de nouveau, nous vous faisons une&nbsp;proposition.</p>
         <Liens liens={[
           [lien(B, pages, 'outils-sur-mesure/', 'outils'), 'Les outils sur mesure'],
           [lien(B, pages, 'formation-ia/', 'formation'), 'La formation de vos équipes'],
         ]} />
       </Bloc>
 
-      <Prix B={B} note={<>Prix d'exemple.</>} lignes={[
+      <Prix B={B} note={<>Ce prix est donné à titre d'exemple.</>} lignes={[
         ['Le suivi', null, <><small>à partir de </small>300&nbsp;€<small>HT/mois</small></>],
       ]} />
 
       <Suite href={lien(B, pages, 'donnees-ia/', 'donnees')}>Vous savez ce qui peut sortir de chez&nbsp;vous</Suite>
 
-      <Fin B={B} titre={<>Vous voulez que nous suivions vos outils&nbsp;?</>} />
+      <Fin B={B} bouton="Demander le suivi" titre={<>Vous souhaitez un suivi de vos outils&nbsp;?</>} />
     </main>
   );
 }

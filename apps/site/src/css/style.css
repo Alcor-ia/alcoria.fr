@@ -817,3 +817,16 @@ p { text-wrap: pretty; }
   .nav-feuille-cta { width: 100%; margin-top: 4px; }
 }
 @supports not selector(:popover-open) { .nav-panneau, .nav-feuille, .nav-bouton, .nav-burger { display: none !important; } }
+
+/* a cited brand (Marque.jsx): its 3D logo before the name, one turn when the pointer or the focus comes on it */
+.marque { white-space: nowrap; }
+.marque img { display: inline-block; width: auto; height: 1.4em; max-width: none; margin: -.2em .04em -.2em -.06em; vertical-align: -.34em; }
+.prix-devis { margin-top: clamp(24px, 3vw, 40px); }
+@media (min-width: 900px) { .prix .prix-devis { grid-column: 2; } }
+@media (prefers-reduced-motion: no-preference) {
+  .marque:hover img, a:focus-visible .marque img { animation: marque-tour .9s var(--ease); }
+}
+@keyframes marque-tour {
+  40% { transform: perspective(12em) translateY(-.22em) rotateY(180deg) rotateX(12deg) scale(1.3); }
+  to { transform: perspective(12em) rotateY(360deg); }
+}

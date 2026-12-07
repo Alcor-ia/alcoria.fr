@@ -101,7 +101,7 @@ export function PageContenu({ type, c, auteur, offre, liens, lies, dateFr, iso }
         <Sources sources={c.sources} dateFr={dateFr} />
         <footer className="article-fin">
           <p>Vous voulez savoir ce que ça donnerait chez vous&nbsp;?</p>
-          <Button asChild><a href="../../#contact">Écrire à Tom et Gabriel <span className="fl" aria-hidden="true">→</span></a></Button>
+          <Button asChild><a href="../../#contact">{type === 'formations' ? 'Demander un devis' : type === 'metiers' ? 'Parlons de votre métier' : 'Parlons de votre entreprise'} <span className="fl" aria-hidden="true">→</span></a></Button>
         </footer>
       </article>
     </main>

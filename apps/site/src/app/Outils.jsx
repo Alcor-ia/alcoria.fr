@@ -38,33 +38,33 @@ export const page = {
 export function Page({ B, pages }) {
   return (
     <main id="top" className="audit-p">
-      <Tete B={B} fil={page.fil} titre={<>Des outils d'IA sur&nbsp;mesure</>}
-        intro={<>Tom et Gabriel fabriquent vos outils d'IA, du skill pour une seule tâche à la refonte de votre&nbsp;ERP.</>}
+      <Tete B={B} bouton="Parler de votre projet" fil={page.fil} titre={<>Des outils d'IA sur&nbsp;mesure</>}
+        intro={<>Tom et Gabriel fabriquent vos outils d'IA. Cela va d'un outil pour une seule tâche, comme vos rapports, à la refonte de votre logiciel de gestion&nbsp;(ERP).</>}
         scene={{ nom: 'offre-outils', poster: 'offre-outils.webp' }} />
 
       {/* the range: Tom's message of 5 December 2026; the skill as defined on the landing page */}
       <Bloc id="fabrication" nom="Ce que nous fabriquons" titre={<>Ce que nous&nbsp;fabriquons</>}>
-        <p>Un skill décrit une de vos tâches, un rapport par exemple, pour que l'IA la refasse comme&nbsp;vous.</p>
-        <p>Nous fabriquons aussi des applications complexes, jusqu'à repenser votre CRM, votre ERP ou tout votre système d'information autour de l'IA. Des agents font le lien entre ces outils et les logiciels que vous&nbsp;gardez.</p>
-        <p>Si vous ne voulez rien redévelopper, <a href={lien(B, pages, 'agent-ia/', 'outils')}>un agent au quotidien</a> se branche sur vos logiciels&nbsp;actuels.</p>
+        <p>Le plus petit outil que nous fabriquons est un skill. Il décrit une de vos tâches, un rapport par exemple, pour que l'IA la fasse comme&nbsp;vous.</p>
+        <p>Nous fabriquons aussi des applications plus grandes, jusqu'à repenser votre CRM ou votre ERP autour de l'IA. Des agents d'IA relient ces nouveaux outils aux logiciels que vous&nbsp;gardez.</p>
+        <p>Pour garder vos logiciels tels qu'ils sont, <a href={lien(B, pages, 'agent-ia/', 'outils')}>un agent au quotidien</a> peut s'y&nbsp;brancher.</p>
       </Bloc>
 
       {/* the central idea (Tom, 5 December 2026); the human review before sending (Accueil.jsx) */}
-      <Bloc id="supervision" nom="Vos équipes" titre={<>Vos équipes supervisent&nbsp;l'IA</>} fond>
-        <p>Nous organisons vos outils pour que l'IA fasse le travail d'exécution. La personne qui la supervise garde le savoir du métier, juge ce que l'IA produit et en porte la responsabilité. Par exemple, l'IA prépare un devis, et quelqu'un de chez vous le relit avant qu'il&nbsp;parte.</p>
+      <Bloc id="supervision" nom="Vos équipes" titre={<>Vos équipes gardent la main sur&nbsp;l'IA</>} fond>
+        <p>Nous organisons vos outils pour que l'IA prépare le travail. La personne qui la contrôle connaît le métier. Elle juge ce que l'IA produit et en reste responsable. Par exemple, l'IA prépare un devis, et quelqu'un de chez vous le relit avant qu'il&nbsp;parte.</p>
       </Bloc>
 
       {/* hosting (Tom, 5 December 2026: Alcoria hosts nothing itself), the Microsoft line (Accueil.jsx), the
           deployed models (.claude/rules/copy.md, rule 6) */}
-      <Bloc id="hebergement" nom="L'hébergement" titre={<>Où tournent vos&nbsp;outils</>}>
-        <p>Nous les installons sur votre serveur ou chez un hébergeur européen que nous mettons en place. Le choix dépend de <a href={lien(B, pages, 'donnees-ia/', 'donnees')}>ce qui est confidentiel chez&nbsp;vous</a>.</p>
-        <p>Un assistant sur vos documents peut aussi vous rendre indépendant de&nbsp;Microsoft.</p>
+      <Bloc id="hebergement" nom="L'hébergement" titre={<>Où sont installés vos&nbsp;outils</>}>
+        <p>Nous les installons sur votre serveur, ou chez un hébergeur européen où nous mettons tout en place. Le choix dépend de <a href={lien(B, pages, 'donnees-ia/', 'donnees')}>ce qui est confidentiel chez&nbsp;vous</a>.</p>
+        <p>Installé ainsi, un assistant sur vos documents peut vous rendre indépendant de&nbsp;Microsoft.</p>
       </Bloc>
 
       {/* applications in production (.claude/rules/copy.md, rule 6); the way of building is an untested intention
           (Base Alcoria, « Les outils sur mesure »): one sentence, no delay promised */}
-      <Bloc id="construction" nom="La construction" titre={<>Comment nous les&nbsp;construisons</>}>
-        <p>Tom et Gabriel ont déjà mis en production des applications d'IA. Nous commençons par fixer ensemble les objectifs, puis vous essayez l'outil pendant que nous le&nbsp;construisons.</p>
+      <Bloc id="construction" nom="La construction" titre={<>Comment nous construisons vos&nbsp;outils</>}>
+        <p>Tom et Gabriel ont déjà construit et mis en service des applications d'IA. Nous fixons d'abord les objectifs avec vous. Ensuite, vous essayez l'outil pendant que nous le&nbsp;construisons.</p>
       </Bloc>
 
       <Prix B={B} note={<>Prix d'exemple. Nous estimons le nombre de jours avec&nbsp;vous.</>} lignes={[[
@@ -75,7 +75,7 @@ export function Page({ B, pages }) {
 
       <Suite href={lien(B, pages, 'suivi-ia/', 'suivi')}>Et chaque mois, nous vous disons ce qui&nbsp;change</Suite>
 
-      <Fin B={B} titre={<>Dites-nous quel outil vous&nbsp;manque</>} />
+      <Fin B={B} bouton="Décrire votre besoin" titre={<>Dites-nous quel outil vous&nbsp;manque</>} />
     </main>
   );
 }

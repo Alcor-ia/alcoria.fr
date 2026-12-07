@@ -29,6 +29,7 @@ import { ContactForm } from './src/app/ContactForm.jsx';
 import { minifier, elaguer, motsDe, versionner } from './tools/vitesse.js';
 import { APropos, Contact, Confidentialite, Introuvable } from './src/app/Pages.jsx';
 import { pageVersMarkdown } from './agents/markdown.js';
+import { marquesHtml } from './src/app/Marque.jsx';
 import { fichiersAgents, quandFaireAppel } from './agents/fichiers.js';
 import { fichierHeaders } from '../serveur/agents.js';
 
@@ -144,7 +145,7 @@ async function lire(type) {
     if (['blog', 'guides'].includes(type)) for (const k of ['date', 'auteur']) if (!data[k]) throw new Error(`${type}/${f}: champ "${k}" manquant`);
     const slug = data.slug || slugify(f.replace(/\.md$/, '').replace(/^\d{4}-\d{2}-\d{2}-/, ''));
     // content links are written from the site root (/formations/...): made relative, every content page is two folders deep
-    const html = marked.parse(content).replace(/href="\/(?!\/)/g, 'href="../../');
+    const html = marquesHtml(marked.parse(content).replace(/href="\/(?!\/)/g, 'href="../../'), '../../');
     const mots = content.split(/\s+/).filter(Boolean).length;
     out.push({ ...data, type, slug, html, mots, faq: faq(content), minutes: ['blog', 'guides'].includes(type) ? Math.max(1, Math.round(mots / 220)) : null, tags: data.tags || [] });
   }

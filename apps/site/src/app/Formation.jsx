@@ -1,4 +1,5 @@
 import { Tete, Bloc, Prix, Suite, Fin, lien } from './Offre.jsx';
+import { Marque } from './Marque.jsx';
 import cfg from '../../site.config.json';
 
 // La formation, page /formation-ia/ (Tom, 5 décembre 2026 : « une page dédiée pour CHAQUE truc que l'on fait, avec des animations dédiées »).
@@ -49,31 +50,31 @@ const montant = s => {
 export function Page({ B, pages }) {
   return (
     <main id="top" className="audit-p">
-      <Tete B={B} fil={page.fil} titre={<>Former vos équipes à&nbsp;l'IA</>}
-        intro={<>Tom et Gabriel ont formé plus de 150 personnes à l'IA, du développement aux RH en passant par le marketing. Les participants leur ont donné 4,81 sur 5 en moyenne au questionnaire de fin de&nbsp;formation.</>}
+      <Tete B={B} bouton="Parler de votre formation" fil={page.fil} titre={<>Former vos équipes à&nbsp;l'IA</>}
+        intro={<>Tom et Gabriel ont formé plus de 150 personnes à l'IA, parmi des développeurs, des RH et des équipes marketing. En fin de formation, les participants leur ont donné en moyenne 4,81 sur&nbsp;5.</>}
         scene={{ nom: 'offre-formation', poster: 'offre-formation.webp' }} />
 
-      <Bloc id="deja" nom="Déjà donnée" titre={<>Une formation que nous avons déjà&nbsp;donnée</>}>
-        <p>La première partie expliquait comment marche l'IA, ce qu'elle fait bien et où elle se trompe. Chacun choisissait ensuite une de ses tâches et nous l'aidions à la mener au bout avec&nbsp;l'IA.</p>
+      <Bloc id="deja" nom="Déjà donnée" titre={<>Le déroulé d'une formation que nous avons&nbsp;donnée</>}>
+        <p>D'abord, nous expliquions comment marche l'IA, ce qu'elle fait bien et où elle se trompe. Ensuite, chacun choisissait une de ses tâches. Nous l'aidions à la mener à bien avec&nbsp;l'IA.</p>
       </Bloc>
 
-      <Bloc id="contenu" nom="Le contenu" fond titre={<>Le contenu dépend de votre&nbsp;entreprise</>}>
-        <p>Souvent après <a href={`${B}audit/`}>l'audit</a>, nous choisissons avec vous le contenu et l'outil. Nous formons sur Claude, ChatGPT, Mistral ou sur un modèle installé chez&nbsp;vous.</p>
+      <Bloc id="contenu" nom="Le contenu" fond titre={<>Le contenu de la formation dépend de votre&nbsp;entreprise</>}>
+        <p>Nous choisissons ensemble le contenu et l'outil d'IA, souvent après notre <a href={`${B}audit/`}>audit</a>. Nous formons vos équipes sur <Marque B={B} nom="claude">Claude</Marque>, <Marque B={B} nom="openai">ChatGPT</Marque>, <Marque B={B} nom="mistral">Mistral</Marque> ou une IA installée chez&nbsp;vous.</p>
       </Bloc>
 
-      <Bloc id="niveaux" nom="Les niveaux" titre={<>De la découverte aux outils sur&nbsp;mesure</>}>
-        <p>Une équipe peut découvrir l'IA et ses failles, choisir ses outils avec nous ou apprendre à s'en servir chaque&nbsp;jour. Si nous vous fabriquons des <a href={lien(B, pages, 'outils-sur-mesure/', 'outils')}>outils sur mesure</a>, nous formons ceux qui s'en servent, ou des référents qui aideront les&nbsp;autres.</p>
+      <Bloc id="niveaux" nom="Les niveaux" titre={<>Du premier pas avec l'IA aux outils sur&nbsp;mesure</>}>
+        <p>Votre équipe peut commencer par découvrir l'IA et voir où elle se trompe. Elle peut aussi choisir ses outils avec nous, ou apprendre à utiliser l'IA chaque jour dans son travail. Si nous fabriquons vos <a href={lien(B, pages, 'outils-sur-mesure/', 'outils')}>outils sur mesure</a>, nous formons ceux qui s'en serviront. Nous pouvons aussi former des référents, qui aideront ensuite les&nbsp;autres.</p>
       </Bloc>
 
       <Prix B={B}
         lignes={[
           ['Une journée de formation', null, montant(cfg.offres['formation-intra'].prix)],
         ]}
-        note={<>Prix d'exemple, par groupe de 8 personnes au&nbsp;plus.</>} />
+        note={<>Exemple de prix, par groupe de 8 personnes au&nbsp;plus.</>} />
 
       <Suite href={lien(B, pages, 'outils-sur-mesure/', 'outils')}>Puis nous fabriquons vos&nbsp;outils</Suite>
 
-      <Fin B={B} titre={<>Dites-nous qui vous voulez&nbsp;former</>} />
+      <Fin B={B} bouton="Demander une formation" titre={<>Dites-nous qui vous voulez&nbsp;former</>} />
     </main>
   );
 }

@@ -1,4 +1,5 @@
 import { Tete, Bloc, Liens, Suite, Fin, lien } from './Offre.jsx';
+import { Marque } from './Marque.jsx';
 
 // Vos données, page /donnees-ia/ (Tom, 5 décembre 2026 : « une page dédiée pour CHAQUE truc que l'on fait, avec des animations dédiées »).
 // Brouillon : construite seulement avec --drafts, en noindex, hors du sitemap et de llms.txt. Tom ou Gabriel
@@ -24,18 +25,18 @@ export const page = {
 export function Page({ B, pages }) {
   return (
     <main id="top" className="audit-p">
-      <Tete B={B} fil={page.fil} titre="Vos données et l'IA"
-        intro={<>Nous vous disons quelles données peuvent sortir de chez vous et lesquelles doivent rester sur une IA installée dans votre&nbsp;entreprise.</>}
+      <Tete B={B} bouton="Parler de vos données" fil={page.fil} titre="Vos données et l'IA"
+        intro={<>Certaines données peuvent aller sur une IA en ligne. D'autres doivent rester sur une IA installée chez vous. Nous vous disons&nbsp;lesquelles.</>}
         scene={{ nom: 'offre-donnees', poster: 'offre-donnees.webp' }} />
 
       {/* Tom, 4 December 2026: no single answer; the law named without legal detail (HDS: certified hosting for health data) */}
-      <Bloc id="entreprise" nom="Votre entreprise" titre={<>Tout dépend de votre&nbsp;entreprise</>}>
-        <p>La bonne solution dépend de ce que vous jugez confidentiel, de vos valeurs et de votre budget. Le RGPD s'applique à tous, et les données de santé demandent un hébergeur certifié&nbsp;HDS.</p>
+      <Bloc id="entreprise" nom="Votre entreprise" titre={<>La bonne IA dépend de votre&nbsp;entreprise</>}>
+        <p>Tout dépend de ce que vous jugez confidentiel, de vos valeurs et de votre budget. Le RGPD s'applique à toutes les entreprises. Les données de santé doivent aller chez un hébergeur certifié HDS (hébergeur de données de&nbsp;santé).</p>
       </Bloc>
 
       {/* Gabriel, Base Alcoria: NDA from the start, the company's document classification followed */}
-      <Bloc id="reperage" nom="Le repérage" fond titre={<>Nous repérons d'abord ce qui est&nbsp;confidentiel</>}>
-        <p>L'accord de confidentialité est signé dès le départ. Pendant l'audit, puis pour chaque outil, nous repérons avec vous les dossiers confidentiels. Si vos documents sont déjà classés, nous suivons votre&nbsp;classement.</p>
+      <Bloc id="reperage" nom="Le repérage" fond titre={<>Avec vous, nous repérons ce qui est&nbsp;confidentiel</>}>
+        <p>Nous signons un accord de confidentialité dès le départ. Pendant l'audit, puis pour chaque outil, nous repérons avec vous les dossiers confidentiels. Si vous avez déjà classé vos documents par niveau de confidentialité, nous suivons ce&nbsp;classement.</p>
         <Liens liens={[
           [lien(B, pages, 'audit/', 'audit'), "L'audit"],
           [lien(B, pages, 'outils-sur-mesure/', 'outils'), 'Les outils sur mesure'],
@@ -43,22 +44,22 @@ export function Page({ B, pages }) {
       </Bloc>
 
       {/* Tom, 4 December 2026: two rails; past facts from .claude/rules/copy.md rule 6 and sources §0 */}
-      <Bloc id="chez-vous" nom="Chez vous" titre={<>Le confidentiel reste chez&nbsp;vous</>}>
-        <p>Ces dossiers passent par une IA installée chez vous. Les autres peuvent être anonymisés avant de partir vers une IA en&nbsp;ligne.</p>
-        <p>Tom et Gabriel ont déjà déployé des modèles qui gardent les données dans l'entreprise, et des outils qui anonymisent les documents avant&nbsp;envoi.</p>
+      <Bloc id="chez-vous" nom="Chez vous" titre={<>Vos dossiers confidentiels restent chez&nbsp;vous</>}>
+        <p>Ces dossiers passent par une IA installée chez vous. Les autres peuvent être anonymisés, puis envoyés à une IA en&nbsp;ligne.</p>
+        <p>Tom et Gabriel ont déjà installé des IA qui gardent les données dans l'entreprise. Ils ont aussi mis en place des outils qui anonymisent les documents avant leur&nbsp;envoi.</p>
       </Bloc>
 
       {/* Tom, 4 December 2026 and Base Alcoria: Mistral, Claude and ChatGPT through AWS or Azure in Europe, training off.
           Public facts, checked 5 December 2026: Claude on Amazon Bedrock in EU regions (https://aws.amazon.com/about-aws/whats-new/2025/04/anthropics-claude-3-7-sonnet-amazon-bedrock-europe),
           OpenAI models on Azure with EU data zones (https://azure.microsoft.com/en-us/blog/enterprise-trust-in-azure-openai-service-strengthened-with-data-zones). */}
-      <Bloc id="europe" nom="En Europe" titre={<>Pour le reste, des IA hébergées en&nbsp;Europe</>} fond>
-        <p>Nous pouvons prendre Mistral, une IA française. Les modèles d'Anthropic (Claude) et d'OpenAI (ChatGPT) sont aussi proposés en Europe, chez AWS ou&nbsp;Azure.</p>
-        <p>Nous choisissons une offre où l'IA ne s'entraîne pas sur vos&nbsp;données.</p>
+      <Bloc id="europe" nom="En Europe" titre={<>Les autres données passent par des IA hébergées en&nbsp;Europe</>} fond>
+        <p>Nous pouvons utiliser <Marque B={B} nom="mistral">Mistral</Marque>, une IA française. Les modèles d'Anthropic (<Marque B={B} nom="claude">Claude</Marque>) et d'<Marque B={B} nom="openai">OpenAI</Marque> (ChatGPT) sont aussi hébergés en Europe, chez Amazon (AWS) ou Microsoft&nbsp;(<Marque B={B} nom="azure">Azure</Marque>).</p>
+        <p>Nous choisissons une formule où vos données ne servent pas à entraîner&nbsp;l'IA.</p>
       </Bloc>
 
       <Suite href={lien(B, pages, 'audit/', 'audit')}>D'abord, nous passons du temps avec vos&nbsp;équipes</Suite>
 
-      <Fin B={B} titre={<>Vous voulez savoir ce qui peut sortir de chez&nbsp;vous&nbsp;?</>} />
+      <Fin B={B} bouton="Poser votre question" titre={<>Vous vous demandez quelles données vous pouvez confier à une&nbsp;IA&nbsp;?</>} />
     </main>
   );
 }

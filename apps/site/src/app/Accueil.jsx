@@ -3,6 +3,7 @@ import { Scene } from './Scene.jsx';
 import { lien } from './Offre.jsx';
 import { logiciels, fournisseurs, outilsIA } from './logos.js';
 import tailles from './logos-tailles.json';
+import { Marque } from './Marque.jsx';
 
 // The landing as a path: the hook, two readers (the manager, then anyone who uses ChatGPT), the software the AI
 // plugs into, what Alcoria sets up, one section per offer, an example from first meeting to follow-up, the data,
@@ -23,7 +24,7 @@ export function Accueil({ B, contact, pages }) {
               <h1>Trouvons ensemble où l'IA vous fait gagner du&nbsp;temps</h1>
               <p className="sous">Conseil et formation IA, dans le Vaucluse et alentours. Nous commençons par un audit, puis formons vos équipes et, si besoin, fabriquons vos&nbsp;outils.</p>
               <div className="hero-cta">
-                <Button asChild><a href="#contact">Écrire à Tom et Gabriel <span className="fl" aria-hidden="true">→</span></a></Button>
+                <Button asChild><a href="#contact">Discutons de votre projet <span className="fl" aria-hidden="true">→</span></a></Button>
                 {/* the proof, up from the training section (Tom, 6 December 2026): the two figures of .claude/rules/copy.md rule 6 */}
                 <a className="preuve" href="#formation">
                   <span className="preuve-note">
@@ -54,7 +55,7 @@ export function Accueil({ B, contact, pages }) {
               <p>Vous voulez aussi savoir où partent vos données. Entre les effets de mode et le manque de temps pour tester, difficile de savoir par où&nbsp;commencer.</p>
             </div>
             <div>
-              <h2 className="fort">Vous utilisez déjà ChatGPT&nbsp;?</h2>
+              <h2 className="fort">Vous utilisez déjà <Marque B={B} nom="openai">ChatGPT</Marque>&nbsp;?</h2>
               <p>Vous lui posez une question, puis vous recopiez sa réponse ailleurs. Une IA peut aussi faire le travail elle-même, puis vous demander de&nbsp;valider.</p>
               <p>Vous avez peut-être peur qu'elle vous remplace. Vos tâches vont changer, et votre travail sera de la guider, de juger ce qu'elle produit et d'en&nbsp;répondre.</p>
             </div>
@@ -64,7 +65,7 @@ export function Accueil({ B, contact, pages }) {
 
       <section className="logiciels" id="logiciels" data-sommaire="Vos logiciels">
         <div className="wrap">
-          <h2 className="h2">Nous branchons l'IA sur les logiciels que vous avez&nbsp;déjà</h2>
+          <h2 className="h2">Nous branchons l'IA sur vos logiciels, ou les remplaçons par des outils à&nbsp;vous</h2>
         </div>
         <Defile B={B} />
         <div className="wrap logiciels-ia">
@@ -217,7 +218,7 @@ export function Accueil({ B, contact, pages }) {
               <li>Nous montrons à vos équipes ce qu'elles peuvent confier à une IA en&nbsp;ligne.</li>
               <li>Un agent n'a que les accès dont sa tâche a besoin. Il lit les mails du support, sans pouvoir en supprimer ni ouvrir les&nbsp;autres.</li>
               <li>Les dossiers confidentiels restent sur une IA installée chez vous, qui vous&nbsp;appartient.</li>
-              <li>Pour le reste, nous prenons Mistral, ou Claude et ChatGPT hébergés en Europe. Vos données ne servent pas à les&nbsp;entraîner.</li>
+              <li>Pour le reste, nous prenons <Marque B={B} nom="mistral">Mistral</Marque>, ou <Marque B={B} nom="claude">Claude</Marque> et <Marque B={B} nom="openai">ChatGPT</Marque> hébergés en Europe. Vos données ne servent pas à les&nbsp;entraîner.</li>
             </ul>
             <p>L'accord de confidentialité est signé dès le départ. Tom et Gabriel ont déjà déployé des modèles qui gardent les données en&nbsp;interne.</p>
             <Detail chemin="donnees-ia/">Le détail sur vos données</Detail>
@@ -239,7 +240,7 @@ export function Accueil({ B, contact, pages }) {
             </div>
             <div>
               <h3 className="fort">Gabriel Desbouis</h3>
-              <p>Président. Passionné de sciences et de philosophie, il a choisi l'informatique parce qu'elle ouvre sur tout le reste. Il s'est tourné vers l'IA juste avant la sortie de&nbsp;ChatGPT.</p>
+              <p>Président. Passionné de sciences et de philosophie, il a choisi l'informatique parce qu'elle ouvre sur tout le reste. Il s'est tourné vers l'IA juste avant la sortie de&nbsp;<Marque B={B} nom="openai">ChatGPT</Marque>.</p>
               <p>Il connaît le fonctionnement des modèles, les systèmes d'agents et leur déploiement. Il réfléchit aussi à ce que l'IA change pour l'avenir des&nbsp;entreprises.</p>
               {/* his essay (Gabriel, 5 December 2026); the /regard-gabriel/ page once published, the essay on Fellow until then */}
               <p>{pages?.['regard-gabriel/']
@@ -262,6 +263,7 @@ export function Accueil({ B, contact, pages }) {
             <li><div><h3>Le suivi</h3><p>La newsletter, un point chaque mois sur vos outils et leurs petits&nbsp;ajustements.</p><p className="tarif-lien"><a href={L('suivi-ia/', 'suivi')}>Ce que comprend le suivi <span aria-hidden="true">→</span></a></p></div><span className="montant">300&nbsp;€<small>/mois</small></span></li>
           </ul>
           <p className="tarifs-note">Prix hors&nbsp;taxes.</p>
+          <p className="prix-devis"><Button asChild><a href="#contact">Demander un devis <span className="fl" aria-hidden="true">→</span></a></Button></p>
         </div>
       </section>
 

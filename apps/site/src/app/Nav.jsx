@@ -52,7 +52,7 @@ export function Nav({ B, hubs = {}, pages = {}, chemin = '' }) {
           <button type="button" className="nav-lien nav-bouton" popoverTarget="menu-offre">L'offre<Chevron /></button>
           {lire.length > 1 && <button type="button" className="nav-lien nav-bouton" popoverTarget="menu-lire">À lire<Chevron /></button>}
           {[...(lire.length === 1 ? lire : []), ...autres].map(l => <a key={l.nom} className="nav-lien" href={l.href} aria-current={l.ici}>{l.nom}</a>)}
-          <Button asChild variant="petit"><a href={`${B}#contact`}><span className="long">Écrire à Tom et Gabriel</span><span className="court">Nous écrire</span></a></Button>
+          <Button asChild variant="petit"><a href={`${B}#contact`}><span className="long">Demander un rendez-vous</span><span className="court">Nous écrire</span></a></Button>
           <button type="button" className="nav-burger" popoverTarget="menu"><span className="nav-burger-ic" aria-hidden="true"></span>Menu</button>
         </nav>
       </div>
@@ -63,7 +63,7 @@ export function Nav({ B, hubs = {}, pages = {}, chemin = '' }) {
           <Groupe id="menu-t-offre" nom="L'offre" liens={offre} i={0} />
           {lire.length > 0 && <Groupe id="menu-t-lire" nom="À lire" liens={lire} i={1} />}
           <Groupe liens={autres} i={2} />
-          <Button asChild className="nav-feuille-cta"><a href={`${B}#contact`} style={{ '--i': 3 }}>Écrire à Tom et Gabriel</a></Button>
+          <Button asChild className="nav-feuille-cta"><a href={`${B}#contact`} style={{ '--i': 3 }}>Demander un rendez-vous</a></Button>
         </div>
       </div>
     </header>

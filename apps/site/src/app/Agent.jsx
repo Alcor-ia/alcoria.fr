@@ -27,30 +27,30 @@ export const page = {
 
 // the tasks: Tom's message of 5 December 2026
 const TACHES = [
-  'Le tri des demandes de vos clients et les\u00a0réponses.',
-  'La gestion des\u00a0commandes.',
-  'Le suivi des\u00a0fournisseurs.',
-  'La\u00a0prospection.',
-  'Des tâches de\u00a0marketing.',
+  'Trier les demandes de vos clients et y\u00a0répondre.',
+  'Gérer les\u00a0commandes.',
+  'Suivre vos\u00a0fournisseurs.',
+  'Chercher de nouveaux\u00a0clients.',
+  'Prendre en charge des tâches de\u00a0marketing.',
 ];
 
 export function Agent({ B, pages }) {
   return (
     <main id="top" className="audit-p">
-      <Tete B={B} fil="Un agent au quotidien" titre={<>Un agent au&nbsp;quotidien</>}
-        intro={<>Un agent d'IA reprend des tâches complexes dans les logiciels que vous utilisez&nbsp;déjà.</>}
+      <Tete B={B} bouton="Parler de votre agent" fil="Un agent au quotidien" titre={<>Un agent au&nbsp;quotidien</>}
+        intro={<>Un agent d'IA est un programme qui fait certaines de vos tâches, dans les logiciels que vous utilisez&nbsp;déjà.</>}
         scene={{ nom: 'agent-logiciels', poster: 'agent-logiciels.webp' }} />
 
-      <Bloc id="taches" nom="Ses tâches" titre={<>Ce que vous pouvez lui&nbsp;confier</>}>
+      <Bloc id="taches" nom="Ses tâches" titre={<>Ce que vous pouvez confier à un&nbsp;agent</>}>
         <Liste items={TACHES.map(t => [null, t])} />
-        <p><a href={lien(B, pages, 'audit/', 'audit')}>L'audit</a> repère les tâches qu'il peut reprendre chez&nbsp;vous.</p>
+        <p>Pendant <a href={lien(B, pages, 'audit/', 'audit')}>l'audit</a>, nous repérons les tâches qu'un agent peut reprendre chez&nbsp;vous.</p>
       </Bloc>
 
       {/* Tom, 5 December 2026: no redevelopment, the agent is plugged in the right places; it runs on the
           client's server or at a European cloud host Alcoria sets up (Alcoria hosts nothing itself) */}
-      <Bloc id="logiciels" nom="Vos logiciels" fond titre={<>Il se branche sur vos&nbsp;logiciels</>}>
-        <p>Il tourne sur votre serveur ou chez un hébergeur cloud européen que nous mettons en&nbsp;place.</p>
-        <p>Avant de le brancher, nous regardons avec vous <a href={lien(B, pages, 'donnees-ia/', 'donnees')}>ce qui est confidentiel</a>.</p>
+      <Bloc id="logiciels" nom="Vos logiciels" fond titre={<>L'agent se branche sur vos&nbsp;logiciels</>}>
+        <p>Il fonctionne sur votre serveur. Sinon, nous l'installons chez un hébergeur&nbsp;européen.</p>
+        <p>Avant de le brancher, nous faisons le point avec vous sur <a href={lien(B, pages, 'donnees-ia/', 'donnees')}>vos données confidentielles</a>.</p>
       </Bloc>
 
       {/* how Tom teaches a task to an agent (Base Alcoria): written here in broad strokes only, since no agent
@@ -60,8 +60,8 @@ export function Agent({ B, pages }) {
       </Bloc>
 
       {/* Tom's comments on the landing page (n° 9 and 20): the AI executes, the human supervises, judges and is responsible */}
-      <Bloc id="validation" nom="Votre validation" titre={<>Vous validez ce qu'il&nbsp;prépare</>}>
-        <p>Une personne de votre équipe valide son travail et en porte la responsabilité. L'agent peut attendre son accord avant de répondre à un&nbsp;client.</p>
+      <Bloc id="validation" nom="Votre validation" titre={<>Vous validez ce que l'agent&nbsp;prépare</>}>
+        <p>Une personne de votre équipe vérifie son travail et en reste responsable. L'agent peut attendre son accord avant de répondre à un&nbsp;client.</p>
       </Bloc>
 
       {/* QUESTION: (Gabriel) que comprend le prix mensuel (mise en place, hébergement, ajustements) ? Y a-t-il des frais
@@ -70,7 +70,7 @@ export function Agent({ B, pages }) {
 
       <Suite href={lien(B, pages, 'suivi-ia/', 'suivi')}>Et chaque mois, nous vous disons ce qui&nbsp;change</Suite>
 
-      <Fin B={B} titre={<>Quelle tâche voulez-vous lui&nbsp;confier&nbsp;?</>} />
+      <Fin B={B} bouton="Décrire votre tâche" titre={<>Quelle tâche voulez-vous confier à un&nbsp;agent&nbsp;?</>} />
     </main>
   );
 }

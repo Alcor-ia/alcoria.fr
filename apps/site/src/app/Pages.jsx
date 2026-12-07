@@ -3,6 +3,7 @@
 // the form, the legal texts (Legal.jsx). Layout of the content pages (.article-page).
 import { Button } from './ui/button.jsx';
 import { Scene } from './Scene.jsx';
+import { Marque } from './Marque.jsx';
 import { TexteMentions, TexteDonnees } from './Legal.jsx';
 
 const Fil = ({ B }) => <nav className="fil" aria-label="Fil d'Ariane"><a href={B}>Accueil</a></nav>;
@@ -10,7 +11,7 @@ const Fil = ({ B }) => <nav className="fil" aria-label="Fil d'Ariane"><a href={B
 const Ecrire = ({ B }) => (
   <footer className="article-fin">
     <p>Vous voulez savoir ce que ça donnerait chez vous&nbsp;?</p>
-    <Button asChild><a href={`${B}contact/`}>Écrire à Tom et Gabriel <span className="fl" aria-hidden="true">→</span></a></Button>
+    <Button asChild><a href={`${B}contact/`}>Demander un rendez-vous <span className="fl" aria-hidden="true">→</span></a></Button>
   </footer>
 );
 
@@ -30,7 +31,7 @@ export function APropos({ B, cfg }) {
           <p>Il expérimente et met en production des systèmes d'agents qui modèrent des contenus ou passent des&nbsp;appels.</p>
           <p><a href={tom.linkedin} rel="noopener">Tom sur LinkedIn</a></p>
           <h3>{gabriel.nom}</h3>
-          <p>{gabriel.role}. Passionné de sciences et de philosophie, il a choisi l'informatique parce qu'elle ouvre sur tout le reste. Il s'est tourné vers l'IA juste avant la sortie de&nbsp;ChatGPT.</p>
+          <p>{gabriel.role}. Passionné de sciences et de philosophie, il a choisi l'informatique parce qu'elle ouvre sur tout le reste. Il s'est tourné vers l'IA juste avant la sortie de&nbsp;<Marque B={B} nom="openai">ChatGPT</Marque>.</p>
           <p>Il connaît le fonctionnement des modèles, les systèmes d'agents et leur déploiement. Il réfléchit aussi à ce que l'IA change pour l'avenir des&nbsp;entreprises.</p>
           <p><a href={gabriel.linkedin} rel="noopener">Gabriel sur LinkedIn</a></p>
           <h2>L'entreprise</h2>
