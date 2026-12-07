@@ -301,24 +301,95 @@
     b.click();
   }
 
+  const pointeur = (classe, nom) => {
+    const el = document.createElement('div');
+    el.className = `pointeur ${classe}`;
+    el.hidden = true;
+    el.setAttribute('aria-hidden', 'true');
+    el.innerHTML = '<svg viewBox="0 0 16 20" width="16" height="20"><path d="M1.5 1.5v14.2l3.9-3.6 2.6 6 2.5-1.1-2.6-5.9h5.4z"/></svg><span></span>';
+    $('span', el).textContent = nom;
+    document.body.append(el);
+    return { el, x: innerWidth / 2, y: innerHeight * 0.8, tx: innerWidth / 2, ty: innerHeight * 0.8 };
+  };
+  const humain = pointeur('humain', 'Nadia');
+  const robot = pointeur('robot', '');
+  let boucle = 0;
+
+  function cibleAgent() {
+    const caret = $('.caret');
+    if (caret) { const r = caret.getBoundingClientRect(); return [r.right + 2, r.bottom - 4, caret.dataset.drapeau]; }
+    const vise = $('[data-drapeau]');
+    if (vise) { const r = vise.getBoundingClientRect(); return [r.left + Math.min(r.width, 40), r.top + Math.min(r.height / 2, 14), vise.dataset.drapeau]; }
+    const actif = $('.agents .actif');
+    if (!actif || !etat.occupe) return null;
+    const lieu = { lecteur: '#notes', archiviste: etat.occupe && $('#rev-synthese.attente, [data-action="synthese"][data-cours]') ? '#s-synthese' : '#notes' }[actif.dataset.agent];
+    const el = lieu && $(lieu);
+    if (!el || el.hidden) return null;
+    const r = el.getBoundingClientRect();
+    const t = performance.now() / 900;
+    return [r.left + r.width * (0.35 + 0.25 * Math.sin(t)), r.top + Math.min(r.height, 160) * (0.5 + 0.3 * Math.cos(t * 1.3)), AGENTS[actif.dataset.agent]];
+  }
+
+  function animer() {
+    const c = etat.visite ? cibleAgent() : null;
+    robot.el.hidden = !c;
+    if (c) {
+      if (robot.el.dataset.vu !== '1') { robot.x = c[0] + 60; robot.y = c[1] + 40; robot.el.dataset.vu = '1'; }
+      [robot.tx, robot.ty] = c;
+      $('span', robot.el).textContent = c[2] || '';
+    } else delete robot.el.dataset.vu;
+    for (const [p, k] of [[humain, 0.14], [robot, 0.24]]) {
+      p.x += (p.tx - p.x) * k;
+      p.y += (p.ty - p.y) * k;
+      p.el.style.transform = `translate(${p.x}px, ${p.y}px)`;
+    }
+    boucle = etat.visite ? requestAnimationFrame(animer) : 0;
+  }
+
+  async function cliquer(b) {
+    if (!b || !etat.visite) return;
+    const r0 = b.getBoundingClientRect();
+    if (r0.bottom > innerHeight || r0.top < 0) { b.scrollIntoView({ block: 'center', behavior: calme ? 'auto' : 'smooth' }); await attendre(450); }
+    const r = b.getBoundingClientRect();
+    humain.el.hidden = false;
+    humain.tx = r.left + Math.min(r.width * 0.6, r.width - 8);
+    humain.ty = r.top + r.height * 0.6;
+    await attendre(calme ? 60 : 650);
+    humain.el.classList.add('clic');
+    await presser(b);
+    await attendre(160);
+    humain.el.classList.remove('clic');
+  }
+
+  async function lancer(nom) {
+    await cliquer(bouton(nom));
+    await attendre(80);
+    while (etat.visite && etat.occupe) await attendre(120);
+  }
+
   async function visite() {
     if (etat.sale) { location.hash = 'visite'; location.reload(); return; }
     etat.visite = true;
+    document.documentElement.classList.add('en-visite');
     $('#visite').textContent = 'Arrêter la visite';
+    if (!boucle) animer();
     const suite = [
-      () => actions.constats(), 2200, () => presser($('[data-garder="constats"]')), 1200,
-      () => actions.chiffres(), 2400, () => presser($('[data-garder="chiffres"]')), 1200,
-      () => actions.synthese(), 2400, () => presser($('[data-garder="synthese"]')), 1200,
-      () => actions.forme(), 1600,
-      () => ouvrir('envoi'), 1400,
-      () => presser($('#avancer')), 1300, () => presser($('#avancer')), 1300, () => presser($('#avancer')), 1300,
-      () => presser($('#avancer')), 1300, () => presser($('#avancer')),
+      () => lancer('constats'), 1600, () => cliquer($('[data-garder="constats"]')), 1000,
+      () => lancer('chiffres'), 1800, () => cliquer($('[data-garder="chiffres"]')), 1000,
+      () => lancer('synthese'), 1800, () => cliquer($('[data-garder="synthese"]')), 1000,
+      () => lancer('forme'), 1400,
+      () => cliquer($('#envoyer')), 1200,
+      () => cliquer($('#avancer')), 1100, () => cliquer($('#avancer')), 1100, () => cliquer($('#avancer')), 1100,
+      () => cliquer($('#avancer')), 1100, () => cliquer($('#avancer')), 900,
     ];
     for (const pas of suite) {
       if (!etat.visite) break;
       await (typeof pas === 'number' ? attendre(pas) : pas());
     }
     etat.visite = false;
+    document.documentElement.classList.remove('en-visite');
+    humain.el.hidden = true;
+    robot.el.hidden = true;
     $('#visite').textContent = 'Revoir la visite';
   }
 
