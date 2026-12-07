@@ -64,7 +64,7 @@ Tout est construit au build depuis `site.config.json`, rien n'est écrit à la m
 - Vérifier : `curl -i -H 'Accept: text/markdown' https://alcoria.fr/` (Markdown, `Vary: Accept`) et `curl -i https://alcoria.fr/nulle-part -H 'Accept: text/markdown'` (404 en Markdown).
 
 ## Les scènes 3D
-`src/3d/scenes/<nom>.js`, fonction du temps seulement. Pour les téléphones et l'affiche : `bun tools/rendu-scene.js <nom>` (vidéo `public/v`, affiche `public/p`), puis `bun tools/videos-depart.js <nom>` et `bun tools/videos-anim.js <nom>`. `--images 0,2,4` pour quelques images de contrôle. Le film de partage (`public/partage.mp4`, la balise `og:video` de l'accueil) se refait avec `bun tools/video-partage.js`, les images de partage avec `bun tools/logo-3d.js` après `bun run build`.
+`src/3d/scenes/<nom>.js`, fonction du temps seulement. Pour les téléphones et l'affiche : `bun tools/rendu-scene.js <nom>` (vidéo `public/v`, affiche `public/p`), puis `bun tools/videos-depart.js <nom>` et `bun tools/videos-anim.js <nom>`. `--images 0,2,4` pour quelques images de contrôle. Le film de partage (`public/partage.mp4`, la balise `og:video` de l'accueil) se refait avec `bun tools/video-partage.js`, les images de partage avec `bun tools/logo-3d.js`, tous deux après `bun run build`.
 
 ## Le serveur bun (`apps/serveur`)
 Il sert les fichiers de `apps/site/dist` et reçoit le formulaire, comme le Worker. Utile pour tester en local ou pour héberger ailleurs que sur Cloudflare.
