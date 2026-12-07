@@ -1,5 +1,6 @@
 import { Button } from './ui/button.jsx';
 import { Scene } from './Scene.jsx';
+import cfg from '../../site.config.json';
 
 // Building blocks shared by the offer pages (/formation-ia/, /outils-sur-mesure/, /agent-ia/, /suivi-ia/,
 // /donnees-ia/), on the layout of /audit/: the header has the text on the left and the scene on the right
@@ -73,17 +74,24 @@ export const Liens = ({ liens }) => (
   <ul className="audit-p-liens">{liens.map(([href, t]) => <li key={href}><a href={href}>{t}</a></li>)}</ul>
 );
 
-/** price block, figures from site.config.json only (rendered by the page with the config passed in); the note
-    (« prix d'exemple ») comes first, as on the landing, then the lines, then the link to all the prices */
+/** an amount of the grid (site.config.json, offres.<cle>: montant, par, des), written as on the landing */
+export function Montant({ cle }) {
+  const o = cfg.offres[cle];
+  return <>{o.des && <small>à partir de </small>}{o.montant.toLocaleString('fr-FR').replace(/\s/g, '\u00a0')}&nbsp;€<small>HT{o.par ? `/${o.par}` : ''}</small></>;
+}
+
+/** price block: every price is an example (Tom, 6 and 7 December 2026), so the landing's sentence always comes
+    first, then the page's own note, the lines [title, text, key of the grid] and the link to all the prices */
 export function Prix({ B, lignes, note }) {
   return (
     <section className="audit-p-sec audit-p-prix" id="prix" data-sommaire="Le prix">
       <div className="wrap audit-p-grid">
         <h2 className="audit-p-h2">Le prix</h2>
         <div className="audit-p-txt">
+          <p>Ce sont des prix d'exemple. Nous chiffrons le vôtre avec vous, selon votre taille et vos&nbsp;besoins.</p>
           {note && <p>{note}</p>}
           <ul className="tarifs">
-            {lignes.map(([h, p, montant]) => <li key={h}><div><h3>{h}</h3>{p && <p>{p}</p>}</div><span className="montant">{montant}</span></li>)}
+            {lignes.map(([h, p, cle]) => <li key={h}><div><h3>{h}</h3>{p && <p>{p}</p>}</div><span className="montant"><Montant cle={cle} /></span></li>)}
           </ul>
           <p className="lien-detail"><a href={`${B}#prix`}>Tous nos prix <span aria-hidden="true">→</span></a></p>
           <p className="prix-devis"><Contact B={B}>Demander un devis</Contact></p>

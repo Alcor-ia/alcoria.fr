@@ -45,7 +45,7 @@ function Fiche({ type, c, offre }) {
       {type === 'formations' && c.objectifs?.length > 0 && (
         <div><dt>Vous saurez</dt><dd><ul>{c.objectifs.map(o => <li key={o}>{o}</li>)}</ul></dd></div>
       )}
-      {offre && <div><dt>Prix</dt><dd>{offre.nom} : {offre.prix}</dd></div>}
+      {offre && <div><dt>Prix</dt><dd>{type === 'exemples' && <>Ce skill se fabrique pendant la formation, c'est compris. </>}{offre.nom} : {offre.prix}</dd></div>}
     </dl>
   );
 }

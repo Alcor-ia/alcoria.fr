@@ -4,7 +4,7 @@ description: "Exemple de skill : il transforme vos notes de réunion en compte r
 pour: "Bureaux d'études, maîtres d'œuvre, cabinets, et toute équipe qui tient des réunions de chantier, de client ou d'équipe."
 famille: tous
 outil: skill
-offre: skill-pilote
+offre: formation-intra
 faits: ["base:skill-definition-tom", "base:formation-profils-tom", "base:construire-cocreation-gabriel", "base:construire-iterer-tom", "base:outils-recommandes"]
 brouillon: true
 ---

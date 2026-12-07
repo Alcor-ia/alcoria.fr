@@ -58,7 +58,7 @@ for (const { dossier, f, p } of fichiers) {
       if (m && !/\]\(https?:\/\//.test(para)) expect(`chiffre sans lien dans le même paragraphe : « ${m[0]} »`).toBeNull();
     }
     if (data.famille !== undefined) expect(dossier === 'metiers' ? ['manuel', 'dossier'] : ['manuel', 'dossier', 'tous'], 'famille inconnue').toContain(data.famille);
-    if (data.offre !== undefined) expect(Object.keys(config.offres || {}), `offre inconnue : ${data.offre}`).toContain(data.offre);
+    if (data.offre != null) expect(Object.keys(config.offres || {}), `offre inconnue : ${data.offre}`).toContain(data.offre);
     if (dossier === 'metiers') verifierMetier(data, corps);
     if (data.brouillon !== true) expect(Array.isArray(data.faits) && data.faits.length > 0, 'page publiée sans `faits:` (réponses de Tom ou Gabriel)').toBe(true);
   });
@@ -122,6 +122,19 @@ test('liens internes : aucun contenu construit ne lie une rubrique en pause', ()
     if (enPause.includes('blog') && data.articles?.length) liens.push(`${dossier}/${f} → articles: ${data.articles.join(', ')}`);
   }
   expect(liens).toEqual([]);
+});
+
+// one price, one place: a service (prestations) shows the amount of its line in the grid (offres), and the lines Tom
+// removed on 7 December 2026 stay out (the half-day at 500 €, the pilot skill at 1 500 €, the half-day of consulting)
+test('prix : les prestations suivent la grille, sans les lignes supprimées', () => {
+  for (const p of config.prestations) {
+    expect(config.offres[p.offre], `prestation « ${p.nom} » : offre inconnue`).toBeDefined();
+    expect(p.prixMin, `prestation « ${p.nom} » : montant différent de la grille`).toBe(config.offres[p.offre].montant);
+  }
+  const grille = JSON.stringify([config.prestations, Object.fromEntries(Object.entries(config.offres).filter(([k]) => !k.startsWith('_')))]);
+  expect(grille).not.toMatch(/demi-journ[ée]e|1\s500|pilote/i);
+  for (const [k, o] of Object.entries(config.offres)) if (!k.startsWith('_') && /\d/.test(o.prix)) expect(o.prix, `offre « ${k} » : un prix chiffré se dit « exemple »`).toMatch(/exemple/);
+  for (const p of config.prestations) expect(p.prix, `prestation « ${p.nom} » : un prix se dit « exemple »`).toMatch(/exemple/);
 });
 
 const prefixes = { blog: 'blog', guides: 'guides', formations: 'formations', exemples: 'exemples', 'ia-pour': 'metiers' };

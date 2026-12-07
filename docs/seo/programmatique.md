@@ -156,7 +156,7 @@ outils: [claude]           # claude, vibe, chatgpt, copilot… (nom vérifié en
 prerequis: "…"
 objectifs:                 # verbes observables
   - "…"
-offre: formation-intra     # identifiant d'une ligne de la grille (les formations écrites utilisent formation-intra et atelier-decouverte ; ces identifiants doivent exister dans site.config.json, qui n'en porte pas encore au 3 décembre 2026)
+offre: formation-intra     # identifiant d'une ligne de la grille (les formations écrites utilisent formation-intra et coaching ; ces identifiants doivent exister dans site.config.json, qui n'en porte pas encore au 3 décembre 2026)
 brouillon: true
 ---
 ```

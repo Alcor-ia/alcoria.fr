@@ -169,7 +169,7 @@ const descriptionsHub = {
 
 const urlDe = c => `${TYPES[c.type].url}/${c.slug}/`;
 // offer pages written as React components (src/app), outside content/: same draft rule as the Markdown pages
-// each module exports `page` (chemin, titre, fil, description, brouillon, prix for JSON-LD) and `Page`
+// each module exports `page` (chemin, titre, fil, description, brouillon, offre: its line of the grid, for JSON-LD) and `Page`
 const MODULES = [formationIa, outilsSurMesure, agentIa, suiviIa, donneesIa, regardGabriel];
 const offres = MODULES.map(m => ({ ...m.page, Page: m.Page })).filter(o => !o.brouillon || DRAFTS);
 const pagesNav = { 'audit/': true, ...Object.fromEntries(offres.map(o => [o.chemin, true])) };
@@ -203,7 +203,8 @@ ${Object.values(cfg.auteurs).map(a => `- ${a.nom}, ${a.role} : ${a.linkedin}`).j
 
 ## Pages
 - [Accueil](${URL0}/) : présentation, audit, prestations, prix, contact
-- [L'audit](${URL0}/audit/) : ce que Tom et Gabriel font pendant l'audit, le document remis, la suite et le prix
+- [L'audit](${URL0}/audit/) : le premier rendez-vous, les deux jours avec les équipes, le document remis, la suite et un prix d'exemple
+- [Exemple de document d'audit](${URL0}/demo/audit/) : le document remis après l'audit, pour un cabinet inventé
 - [À propos](${URL0}/a-propos/) : l'entreprise et ses deux fondateurs
 - [Nous écrire](${URL0}/contact/) : le formulaire, l'e-mail, les zones où Alcoria intervient
 - [Données personnelles et mentions légales](${URL0}/confidentialite/)
@@ -277,14 +278,15 @@ async function pages() {
   const audit = cfg.prestations.find(p => p.nom === "Audit d'entreprise");
   await mkdir('dist/audit', { recursive: true });
   await writeFile('dist/audit/index.html', page({ chemin: 'audit/', titre: `Comment se passe l'audit IA · ${cfg.nom}`, hubs,
-    description: "Ce que Tom et Gabriel font pendant l'audit, dans vos locaux et avec vos équipes, le document qu'ils vous remettent, puis la suite.",
+    description: "Comment se passe l'audit : un premier rendez-vous, deux jours dans vos locaux avec vos équipes, le document que nous vous remettons, puis la suite.",
     corps: B => <Audit B={B} pages={pagesBuilt} />,
     ld: [...ldBase, { '@type': 'Service', '@id': `${URL0}/audit/#service`, name: audit.nom, url: `${URL0}/audit/`, provider: { '@id': ORG_ID }, areaServed: cfg.zones.map(z => ({ '@type': 'AdministrativeArea', name: z })),
       offers: { '@type': 'Offer', price: audit.prixMin, priceCurrency: 'EUR', priceSpecification: { '@type': 'PriceSpecification', price: audit.prixMin, priceCurrency: 'EUR', valueAddedTaxIncluded: false }, description: audit.prix } },
       { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Accueil', item: `${URL0}/` }, { '@type': 'ListItem', position: 2, name: "L'audit", item: `${URL0}/audit/` }] }] }));
   for (const o of offres) {
     const url = `${URL0}/${o.chemin}`;
-    const prix = o.prix ? { offers: { '@type': 'Offer', priceSpecification: { '@type': o.prix.mois ? 'UnitPriceSpecification' : 'PriceSpecification', minPrice: o.prix.min, priceCurrency: 'EUR', valueAddedTaxIncluded: false, ...(o.prix.mois ? { unitText: 'mois' } : {}) } } } : {};
+    const g = cfg.offres[o.offre];
+    const prix = g ? { offers: { '@type': 'Offer', description: g.prix, priceSpecification: { '@type': g.par ? 'UnitPriceSpecification' : 'PriceSpecification', minPrice: g.montant, priceCurrency: 'EUR', valueAddedTaxIncluded: false, ...(g.par ? { unitText: g.par } : {}) } } } : {};
     await mkdir(`dist/${o.chemin}`, { recursive: true });
     await writeFile(`dist/${o.chemin}index.html`, page({ chemin: o.chemin, titre: `${o.titre} · ${cfg.nom}`, description: o.description, hubs,
       extraHead: o.brouillon ? '<meta name="robots" content="noindex">\n' : '',

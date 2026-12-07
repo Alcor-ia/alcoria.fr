@@ -20,7 +20,7 @@ Nom de fichier = adresse : minuscules, sans accents, tirets. Les fichiers `_*.md
 
 **Rubriques en pause.** `blog/` et `guides/` ne sont ni construits ni liés, même avec `--drafts` : leurs noms sont dans `enPause` (`apps/site/site.config.json`). Les fichiers restent et `bun test` les vérifie toujours. Une page construite ne lie pas une rubrique en pause : le build et `bun test` échouent sinon. Pour réactiver une rubrique, retire son nom de `enPause`. Raison : Tom, 7 décembre 2026 (« tu peux virer la partie blog et guide, ça on l'activera plus tard quand on aura vraiment des articles à écrire »).
 
-`offre` renvoie à une ligne de la grille dans `site.config.json` : ne recopie jamais un prix dans le corps.
+`offre` renvoie à une ligne de la grille dans `site.config.json` : ne recopie jamais un prix dans le corps. Tous les prix de la grille sont des prix d'exemple et le disent. Un exemple de skill porte `offre: formation-intra` : le skill se fabrique pendant la formation, c'est compris. Une fiche sans ligne dans la grille laisse `offre:` vide. Lignes supprimées, à ne pas recréer : la demi-journée de découverte à 500 €, le « pilote : un skill » à 1 500 €, le conseil décompté à la demi-journée. `bun test` vérifie que les prestations et la grille donnent les mêmes montants. Raison : Tom, 7 décembre 2026 (« ce sont tous des prix d'exemple », « le skill, on peut le construire pendant la formation, c'est inclus »).
 
 ## Structure d'une page
 Premier paragraphe : la réponse à la question du titre, 40 à 60 mots, compréhensible seule. Un `##` par sous-question, qui commence par sa réponse. `## Questions fréquentes` avec des `### Question ?` (le build en tire le FAQPage). 3 à 10 liens internes à ancre descriptive, tous vérifiés.

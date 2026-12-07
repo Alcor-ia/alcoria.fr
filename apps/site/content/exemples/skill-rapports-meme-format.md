@@ -4,7 +4,7 @@ description: "Exemple de skill : il fait écrire chaque rapport du cabinet avec 
 pour: "Cabinets de conseil, bureaux d'études, courtiers, conseillers en patrimoine : tout métier qui rend des rapports."
 famille: dossier
 outil: skill
-offre: skill-pilote
+offre: formation-intra
 faits: ["base:skill-definition-tom", "base:skill-search-console-tom", "base:construire-cocreation-gabriel", "base:construire-iterer-tom", "base:outils-recommandes"]
 brouillon: true
 ---

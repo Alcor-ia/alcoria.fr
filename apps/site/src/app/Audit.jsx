@@ -62,11 +62,12 @@ export function Audit({ B, pages }) {
       </Bloc>
       </div>
 
-      {/* price: Gabriel's grid (site.config.json, « Audit d'entreprise »), wording asked by Tom on 5 December 2026 */}
-      {/* QUESTION: Gabriel valide-t-il « 2 400 € HT, peut être déduit si des outils sur mesure suivent » ? La grille
-          (offres.diagnostic-dirigeant) dit encore « déduit de la mise en place si elle est signée dans les 3 mois ». */}
-      <Prix B={B} note={<>C'est un exemple. Dans une entreprise plus grande, l'audit dure plus longtemps, donc il coûte&nbsp;plus.</>} lignes={[
-        ["L'audit", <>Nous passons deux jours chez vous, tous les deux, pour une entreprise d'une dizaine de personnes. Si des outils sur mesure suivent, l'audit peut être déduit de leur&nbsp;prix.</>, <>2&nbsp;400&nbsp;€<small>HT</small></>],
+      {/* price: the grid (site.config.json, offres.diagnostic-dirigeant). Why a bigger company pays more: Tom,
+          7 December 2026 (« + de jours d'audit, + de process à mapper »). */}
+      {/* QUESTION: (Gabriel) « peut être déduit si des outils sur mesure suivent » ou, comme la grille, « déduit de la
+          mise en place si elle est signée dans les 3 mois » ? La tournure se décide avec lui (copy.md, règle 15). */}
+      <Prix B={B} note={<>Une entreprise plus grande demande plus de jours d'audit, et plus de process à&nbsp;cartographier.</>} lignes={[
+        ["L'audit", <>Par exemple, deux jours chez vous, à deux, pour une entreprise d'une dizaine de personnes. Si des outils sur mesure suivent, l'audit peut être déduit de leur&nbsp;prix.</>, 'diagnostic-dirigeant'],
       ]} />
 
       <Suite href={lien(B, pages, 'formation-ia/', 'formation')}>Ensuite, nous formons vos&nbsp;équipes</Suite>

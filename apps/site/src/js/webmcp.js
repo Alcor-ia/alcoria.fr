@@ -7,7 +7,7 @@ if (mc?.registerTool) {
   const outils = [
     {
       name: 'lire_page',
-      description: "Lit une page du site d'Alcoria en Markdown. Chemin depuis la racine : / (accueil), /audit/, /a-propos/, /contact/. La liste est dans /llms.txt.",
+      description: "Lit une page du site d'Alcoria en Markdown. Chemin depuis la racine : / (accueil), /audit/, /agent-ia/, /a-propos/, /contact/. La liste est dans /llms.txt.",
       inputSchema: { type: 'object', properties: { chemin: { type: 'string', description: 'Chemin de la page, par exemple /audit/' } }, required: ['chemin'] },
       annotations: { readOnlyHint: true },
       async execute({ chemin }) {

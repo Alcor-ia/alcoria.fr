@@ -6,7 +6,7 @@ niveau: initiation
 duree: "3 h"
 format: "Dans vos locaux"
 objectifs: []
-offre: atelier-decouverte
+offre:   # sans ligne dans la grille : la demi-journée de découverte est supprimée (Tom, 7 décembre 2026)
 faits: ["base:faits-fondateurs"]
 brouillon: true
 ---

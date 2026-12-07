@@ -11,7 +11,8 @@ import { AGENTS } from './agents-connus.js';
 // cloud européen qu'Alcoria met en place), la Base Alcoria (comment Tom apprend une tâche à un agent :
 // accès, tâche écrite comme il la fait, exemples, corrections jusqu'au bon résultat, validation humaine à
 // chaque étape ; un outil testé presque le jour même) et ses commentaires sur l'accueil (n° 9 et 20 : l'IA
-// exécute, l'humain supervise, juge et porte la responsabilité). Prix : celui de l'accueil, à valider par Gabriel.
+// exécute, l'humain supervise, juge et porte la responsabilité). Prix : site.config.json, offres.agent-quotidien,
+// donné comme exemple ; Gabriel ne l'a pas encore validé.
 // Les agents du marché et le sur-mesure : commentaire de Tom sur cette page (7 décembre 2026 : « rajouter les
 // logos de tous les types d'agents », « on peut aussi en construire des sur mesure adaptés au besoin ») et son
 // message du 2 décembre 2026 (quand un skill ne suffit pas, Alcoria construit une interface, un serveur ou des
@@ -29,7 +30,7 @@ export const page = {
   chemin: 'agent-ia/',
   titre: 'Agent IA au quotidien, branché sur vos logiciels',
   fil: 'Un agent au quotidien',
-  prix: { min: 390, mois: true },
+  offre: 'agent-quotidien',
   description: "Ce qu'est un agent d'IA, de quoi il est fait et ce qu'il fait dans vos logiciels. Nous branchons un agent du marché ou en construisons un sur mesure.",
   brouillon: false,
 };
@@ -103,8 +104,9 @@ export function Agent({ B, pages }) {
       </Bloc>
 
       {/* QUESTION: (Gabriel) que comprend le prix mensuel (mise en place, hébergement, ajustements) ? Y a-t-il des frais
-          de départ ? Rien n'est écrit tant qu'il n'a pas répondu. Le prix vient de l'accueil (#prix), à valider par Gabriel. */}
-      <Prix B={B} lignes={[["Un agent au quotidien", null, <><small>à partir de </small>390&nbsp;€<small> HT par mois</small></>]]} />
+          de départ ? Rien n'est écrit tant qu'il n'a pas répondu. 390 € est aussi l'abonnement de l'assistant documentaire
+          de la grille : est-ce le bon prix d'exemple pour un agent ? */}
+      <Prix B={B} lignes={[["Un agent au quotidien", null, 'agent-quotidien']]} />
 
       <Suite href={lien(B, pages, 'suivi-ia/', 'suivi')}>Et chaque mois, nous vous disons ce qui&nbsp;change</Suite>
 

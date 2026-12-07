@@ -27,23 +27,23 @@ import { Button } from './ui/button.jsx';
 // - la relecture humaine avant envoi (Accueil.jsx, section des outils).
 // La façon de construire (cocréation, objectifs fixés ensemble, itérations rapides) est une intention non éprouvée
 // chez un client (consigne de Tom du 5 décembre 2026) : une phrase, sans délai ni étapes.
-// Prix : site.config.json, prestation « Outils sur mesure » (800 € HT par jour et par personne, au temps passé).
+// Prix : site.config.json, offres.journee-conseil (800 € HT par jour, au temps passé, prix d'exemple ; plus de
+// décompte à la demi-journée : Tom, 7 décembre 2026).
 //
 // QUESTION: (Tom) qui maintient un outil après sa livraison ? La Base Alcoria dit qu'Alcoria ne prend pas la
 //   maintenance lourde ni l'astreinte, et l'accueil que les petits ajustements sont compris dans le suivi.
 //   Faut-il l'écrire ici, avec un lien vers /suivi-ia/ ?
 // QUESTION: (Tom) combien de temps prend un outil comme l'éditeur de rapports ? « D'une demi-journée à quelques
 //   jours » (Base Alcoria) valait pour un skill ou un petit outil : la page ne donne aucun délai.
-// QUESTION: (Gabriel) la grille garde « Pilote : un skill, 1 500 € HT » et « Skill supplémentaire, 800 € HT »
-//   (site.config.json, offres). Un skill se fabrique maintenant pendant la formation : ces deux lignes
-//   restent-elles ? La page n'en affiche aucune.
+// QUESTION: (Gabriel) la grille disait « 800 € HT par jour et par personne » : par personne d'Alcoria ? L'accueil
+//   affiche « 800 €/jour », la page et la grille aussi désormais.
 export const page = {
   chemin: 'outils-sur-mesure/',
   titre: "Des outils d'IA sur mesure pour votre entreprise",
   fil: 'Les outils sur mesure',
-  description: "Un logiciel fait pour votre métier, où des agents d'IA font l'essentiel du travail. Fabriqué près d'Avignon par Tom et Gabriel, 800 € HT par jour.",
+  description: "Un logiciel fait pour votre métier, où des agents d'IA font l'essentiel du travail. Fabriqué près d'Avignon par Tom et Gabriel.",
   brouillon: true,
-  prix: { min: 800 },
+  offre: 'journee-conseil',
 };
 
 // the report editor, feature by feature (Tom, 7 December 2026)
@@ -115,10 +115,10 @@ export function Page({ B, pages }) {
         <p>Pour garder vos logiciels tels qu'ils sont, <a href={lien(B, pages, 'agent-ia/', 'outils')}>un agent au quotidien</a> peut s'y&nbsp;brancher.</p>
       </Bloc>
 
-      <Prix B={B} note={<>Prix d'exemple. Nous estimons le nombre de jours avec&nbsp;vous.</>} lignes={[[
+      <Prix B={B} lignes={[[
         'La fabrication de vos outils',
-        <>Au temps passé, par jour et par&nbsp;personne.</>,
-        <>800&nbsp;€<small>HT/jour</small></>,
+        <>Au temps passé. Nous estimons le nombre de jours avec&nbsp;vous.</>,
+        'journee-conseil',
       ]]} />
 
       <Suite href={lien(B, pages, 'suivi-ia/', 'suivi')}>Et chaque mois, nous vous disons ce qui&nbsp;change</Suite>

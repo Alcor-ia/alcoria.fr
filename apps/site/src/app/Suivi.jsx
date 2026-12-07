@@ -15,7 +15,7 @@ import { Marque } from './Marque.jsx';
 //   d'autres formations etc... Donne des exemples ici de suivi genre mois 1, mois 2 »).
 // Consigne de Tom du 5 décembre 2026 : le contenu exact de la newsletter et du point n'est pas éprouvé. Donc ni
 // rubriques, ni fréquence de rendez-vous, ni livrable, ni durée.
-// Prix : site.config.json, prestation « Suivi » (« à partir de 300 € HT par mois »).
+// Prix : site.config.json, offres.suivi (300 € HT par mois, prix d'exemple, comme l'accueil).
 //
 // QUESTION: (Tom) le suivi est-il ouvert à une entreprise qui n'a encore rien mis en place avec Alcoria, ou
 //   seulement après une formation ou un outil ? La page laisse entendre la seconde réponse.
@@ -28,9 +28,9 @@ export const page = {
   chemin: 'suivi-ia/',
   titre: "Le suivi de l'IA chaque mois",
   fil: 'Le suivi',
-  description: "Chaque mois, une newsletter sur les nouveautés de l'IA et un point sur ce qu'elles changent chez vous. Petits ajustements compris, dès 300 € HT.",
+  description: "Chaque mois, une newsletter sur les nouveautés de l'IA et un point sur ce qu'elles changent chez vous. Petits ajustements compris.",
   brouillon: true,
-  prix: { min: 300, mois: true },
+  offre: 'suivi',
 };
 
 export function Page({ B, pages }) {
@@ -90,8 +90,8 @@ export function Page({ B, pages }) {
         </ol>
       </Bloc>
 
-      <Prix B={B} note={<>Ce prix est donné à titre d'exemple.</>} lignes={[
-        ['Le suivi', null, <><small>à partir de </small>300&nbsp;€<small>HT/mois</small></>],
+      <Prix B={B} lignes={[
+        ['Le suivi', <>La newsletter, un point chaque mois sur vos outils et leurs petits&nbsp;ajustements.</>, 'suivi'],
       ]} />
 
       <Suite href={lien(B, pages, 'donnees-ia/', 'donnees')}>Vous savez ce qui peut sortir de chez&nbsp;vous</Suite>
