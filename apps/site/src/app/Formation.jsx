@@ -3,9 +3,9 @@ import { Marque } from './Marque.jsx';
 
 // La formation, page /formation-ia/. Brouillon : construite seulement avec --drafts, en noindex.
 // Sources de chaque fait :
-// - une journée par groupe de 8 au plus, jamais de demi-journée, toujours dans les bureaux du client, à distance
-//   possible pour les personnes en télétravail (sur place préféré, plus efficace), prix indépendant du nombre de
-//   formateurs, but d'autonomie sur les petits skills, aide aux personnes peu techniques : réponses de Tom du
+// - une journée par groupe de 8 au plus, jamais de demi-journée, dans les bureaux du client de préférence (plus
+//   efficace) ; à distance possible, au choix de l'entreprise, mais alors pour tout le groupe : pas de groupe
+//   moitié sur place, moitié à distance ; prix indépendant du nombre de formateurs, but d'autonomie sur les petits skills, aide aux personnes peu techniques : réponses de Tom du
 //   7 décembre 2026 ;
 // - le déroulé déjà donné (théorie puis pratique accompagnée) et les exemples par profil (développeurs, RH,
 //   marketing) : Base Alcoria, repris des fiches de formation, en pause depuis le 7 décembre 2026 ;
@@ -30,7 +30,8 @@ export function Page({ B, pages }) {
 
       <Bloc id="journee" nom="La journée" titre={<>Une journée par groupe, dans vos&nbsp;bureaux</>}>
         <p>Nous formons par groupes de 8 personnes au plus. Chaque groupe a sa journée&nbsp;entière.</p>
-        <p>Nous venons toujours dans vos bureaux. Une personne en télétravail peut suivre à distance, mais nous préférons former sur place, où la journée est plus&nbsp;efficace.</p>
+        <p>Nous préférons venir dans vos bureaux, où la journée est plus efficace. La formation peut aussi se faire à distance. C'est vous qui&nbsp;choisissez.</p>
+        <p>Tout le groupe est alors sur place, ou tout le groupe à distance. Nous évitons de mélanger les&nbsp;deux.</p>
       </Bloc>
 
       <Bloc id="deja" nom="Le déroulé" fond titre={<>Le déroulé d'une formation que nous avons&nbsp;donnée</>}>
