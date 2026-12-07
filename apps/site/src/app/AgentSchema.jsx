@@ -66,7 +66,7 @@ export function AnatomieAgent({ B = '' }) {
             <div className="agent-branche agent-oui">
               <i className="agent-noeud" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5.6 12.9c1.5 1.2 2.700 2.600 3.700 4.200 2.200-4.300 5-7.600 8.900-10.400" /></svg></i>
               <h3>C'est bon</h3>
-              <p>La réponse part chez votre client.</p>
+              <p>L'agent envoie la réponse à votre&nbsp;client.</p>
             </div>
           </div>
         </div>
