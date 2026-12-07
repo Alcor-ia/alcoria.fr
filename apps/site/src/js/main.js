@@ -1,5 +1,6 @@
 import { activerPlonge } from './plonge.js';
 import './ui.js';
+import './nav.js';
 import './webmcp.js';
 import './sommaire.js';
 import './frise.js';

@@ -4,7 +4,8 @@ import { Scene } from './Scene.jsx';
 // Building blocks shared by the offer pages (/formation-ia/, /outils-sur-mesure/, /agent-ia/, /suivi-ia/,
 // /donnees-ia/), on the layout of /audit/: the header has the text on the left and the scene on the right
 // (Tom, 5 December 2026: « met l'animation à droite du header tjrs »), then one section per block, the title
-// on the left (sticky on desktop), the text on the right. Styles: .audit-p-* in style.css.
+// on the left (sticky on desktop), the text on the right, the price, the way to the next offer and the contact
+// band. Each section names itself for the side index, as on the landing. Styles: .audit-p-* in style.css.
 
 export const Contact = ({ B, children = 'Écrire à Tom et Gabriel' }) => (
   <Button asChild><a href={`${B}#contact`}>{children} <span className="fl" aria-hidden="true">→</span></a></Button>
@@ -13,7 +14,7 @@ export const Contact = ({ B, children = 'Écrire à Tom et Gabriel' }) => (
 /** header: breadcrumb, h1, one paragraph, the contact button (contact={false} drops it); the scene on the right */
 export function Tete({ B, fil, titre, intro, scene, contact = true }) {
   return (
-    <section className="audit-p-tete">
+    <section className="audit-p-tete" data-sommaire={fil}>
       <div className="audit-p-tete-grid">
         <div className="audit-p-tete-txt">
           <nav className="fil" aria-label="Fil d'Ariane"><a href={B || './'}>Accueil</a> / {fil}</nav>
@@ -29,10 +30,11 @@ export function Tete({ B, fil, titre, intro, scene, contact = true }) {
   );
 }
 
-/** one section: title on the left, content on the right; fond = the light grey background */
-export function Bloc({ id, titre, fond, children }) {
+/** one section: title on the left, content on the right; fond = the light grey background; large = the content
+    under the title, on the full width; nom = its name in the side index (js/sommaire.js) */
+export function Bloc({ id, nom, titre, fond, large, children }) {
   return (
-    <section className={`audit-p-sec${fond ? ' audit-p-doc' : ''}`} id={id}>
+    <section className={`audit-p-sec${fond ? ' audit-p-doc' : ''}${large ? ' audit-p-large' : ''}`} id={id} data-sommaire={nom}>
       <div className="wrap audit-p-grid">
         <h2 className="audit-p-h2">{titre}</h2>
         <div className="audit-p-txt">{children}</div>
@@ -53,30 +55,40 @@ export const Liens = ({ liens }) => (
   <ul className="audit-p-liens">{liens.map(([href, t]) => <li key={href}><a href={href}>{t}</a></li>)}</ul>
 );
 
-/** price block, figures from site.config.json only (rendered by the page with the config passed in) */
-export function Prix({ lignes, note }) {
+/** price block, figures from site.config.json only (rendered by the page with the config passed in); the note
+    (« prix d'exemple ») comes first, as on the landing, then the lines, then the link to all the prices */
+export function Prix({ B, lignes, note }) {
   return (
-    <section className="audit-p-sec audit-p-prix" id="prix">
+    <section className="audit-p-sec audit-p-prix" id="prix" data-sommaire="Le prix">
       <div className="wrap audit-p-grid">
         <h2 className="audit-p-h2">Le prix</h2>
         <div className="audit-p-txt">
+          {note && <p>{note}</p>}
           <ul className="tarifs">
             {lignes.map(([h, p, montant]) => <li key={h}><div><h3>{h}</h3>{p && <p>{p}</p>}</div><span className="montant">{montant}</span></li>)}
           </ul>
-          {note && <p>{note}</p>}
+          <p className="lien-detail"><a href={`${B}#prix`}>Tous nos prix <span aria-hidden="true">→</span></a></p>
         </div>
       </div>
     </section>
   );
 }
 
+/** the way to the next offer: one line, the landing's own title for it */
+export const Suite = ({ href, children }) => (
+  <section className="audit-p-suite">
+    <a className="wrap" href={href}><span>{children}</span><span className="fl" aria-hidden="true">→</span></a>
+  </section>
+);
+
 /** the dark closing band with the contact button */
 export function Fin({ B, titre }) {
   return (
-    <section className="contact audit-p-fin">
+    <section className="contact audit-p-fin" id="ecrire" data-sommaire="Nous écrire">
       <div className="wrap">
         <h2 className="h2">{titre}</h2>
         <Contact B={B} />
+        <p className="relais">Nous vous répondons sous deux jours&nbsp;ouvrés.</p>
       </div>
     </section>
   );

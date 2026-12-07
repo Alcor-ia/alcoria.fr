@@ -1,4 +1,4 @@
-import { Tete, Bloc, Liens, Prix, Fin, lien } from './Offre.jsx';
+import { Tete, Bloc, Liens, Prix, Suite, Fin, lien } from './Offre.jsx';
 
 // Le suivi, page /suivi-ia/ (Tom, 5 décembre 2026 : « une page dédiée pour CHAQUE truc que l'on fait, avec des animations dédiées »).
 // Faits, tous écrits par Tom ou Gabriel :
@@ -37,17 +37,17 @@ export function Page({ B, pages }) {
         scene={{ nom: 'offre-suivi', poster: 'offre-suivi.webp' }} />
 
       {/* newsletter: what changed in AI, useful skills (Gabriel) */}
-      <Bloc id="newsletter" titre="Une newsletter chaque&nbsp;mois">
+      <Bloc id="newsletter" nom="La newsletter" titre={<>Une newsletter chaque&nbsp;mois</>}>
         <p>Elle fait le tour de ce qui a changé dans l'IA et signale les skills qui pourraient vous&nbsp;servir.</p>
       </Bloc>
 
       {/* the point made for the company: training needed? what to add to the tools in place (Tom) */}
-      <Bloc id="point" titre="Un point sur vos&nbsp;outils">
+      <Bloc id="point" nom="Le point" titre={<>Un point sur vos&nbsp;outils</>} fond>
         <p>Nous vous disons si une équipe gagnerait à se former de nouveau, ou ce que nous pouvons ajouter à vos&nbsp;outils.</p>
       </Bloc>
 
       {/* small adjustments included, bigger change = a proposal (Tom, 4 and 5 December 2026) */}
-      <Bloc id="ajustements" titre="Les petits ajustements sont&nbsp;compris">
+      <Bloc id="ajustements" nom="Les ajustements" titre={<>Les petits ajustements sont&nbsp;compris</>}>
         <p>Pour faire évoluer un outil ou reformer une équipe, nous vous faisons une&nbsp;proposition.</p>
         <Liens liens={[
           [lien(B, pages, 'outils-sur-mesure/', 'outils'), 'Les outils sur mesure'],
@@ -55,9 +55,11 @@ export function Page({ B, pages }) {
         ]} />
       </Bloc>
 
-      <Prix note={<>Prix d'exemple.</>} lignes={[
+      <Prix B={B} note={<>Prix d'exemple.</>} lignes={[
         ['Le suivi', null, <><small>à partir de </small>300&nbsp;€<small>HT/mois</small></>],
       ]} />
+
+      <Suite href={lien(B, pages, 'donnees-ia/', 'donnees')}>Vous savez ce qui peut sortir de chez&nbsp;vous</Suite>
 
       <Fin B={B} titre={<>Vous voulez que nous suivions vos outils&nbsp;?</>} />
     </main>

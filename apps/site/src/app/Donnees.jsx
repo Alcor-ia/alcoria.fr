@@ -1,4 +1,4 @@
-import { Tete, Bloc, Liens, Fin, lien } from './Offre.jsx';
+import { Tete, Bloc, Liens, Suite, Fin, lien } from './Offre.jsx';
 
 // Vos données, page /donnees-ia/ (Tom, 5 décembre 2026 : « une page dédiée pour CHAQUE truc que l'on fait, avec des animations dédiées »).
 // Brouillon : construite seulement avec --drafts, en noindex, hors du sitemap et de llms.txt. Tom ou Gabriel
@@ -29,12 +29,12 @@ export function Page({ B, pages }) {
         scene={{ nom: 'offre-donnees', poster: 'offre-donnees.webp' }} />
 
       {/* Tom, 4 December 2026: no single answer; the law named without legal detail (HDS: certified hosting for health data) */}
-      <Bloc titre="Tout dépend de votre&nbsp;entreprise">
+      <Bloc id="entreprise" nom="Votre entreprise" titre={<>Tout dépend de votre&nbsp;entreprise</>}>
         <p>La bonne solution dépend de ce que vous jugez confidentiel, de vos valeurs et de votre budget. Le RGPD s'applique à tous, et les données de santé demandent un hébergeur certifié&nbsp;HDS.</p>
       </Bloc>
 
       {/* Gabriel, Base Alcoria: NDA from the start, the company's document classification followed */}
-      <Bloc titre="Nous repérons d'abord ce qui est&nbsp;confidentiel">
+      <Bloc id="reperage" nom="Le repérage" fond titre={<>Nous repérons d'abord ce qui est&nbsp;confidentiel</>}>
         <p>L'accord de confidentialité est signé dès le départ. Pendant l'audit, puis pour chaque outil, nous repérons avec vous les dossiers confidentiels. Si vos documents sont déjà classés, nous suivons votre&nbsp;classement.</p>
         <Liens liens={[
           [lien(B, pages, 'audit/', 'audit'), "L'audit"],
@@ -43,7 +43,7 @@ export function Page({ B, pages }) {
       </Bloc>
 
       {/* Tom, 4 December 2026: two rails; past facts from .claude/rules/copy.md rule 6 and sources §0 */}
-      <Bloc titre="Le confidentiel reste chez&nbsp;vous">
+      <Bloc id="chez-vous" nom="Chez vous" titre={<>Le confidentiel reste chez&nbsp;vous</>}>
         <p>Ces dossiers passent par une IA installée chez vous. Les autres peuvent être anonymisés avant de partir vers une IA en&nbsp;ligne.</p>
         <p>Tom et Gabriel ont déjà déployé des modèles qui gardent les données dans l'entreprise, et des outils qui anonymisent les documents avant&nbsp;envoi.</p>
       </Bloc>
@@ -51,10 +51,12 @@ export function Page({ B, pages }) {
       {/* Tom, 4 December 2026 and Base Alcoria: Mistral, Claude and ChatGPT through AWS or Azure in Europe, training off.
           Public facts, checked 5 December 2026: Claude on Amazon Bedrock in EU regions (https://aws.amazon.com/about-aws/whats-new/2025/04/anthropics-claude-3-7-sonnet-amazon-bedrock-europe),
           OpenAI models on Azure with EU data zones (https://azure.microsoft.com/en-us/blog/enterprise-trust-in-azure-openai-service-strengthened-with-data-zones). */}
-      <Bloc titre="Pour le reste, des IA hébergées en&nbsp;Europe" fond>
+      <Bloc id="europe" nom="En Europe" titre={<>Pour le reste, des IA hébergées en&nbsp;Europe</>} fond>
         <p>Nous pouvons prendre Mistral, une IA française. Les modèles d'Anthropic (Claude) et d'OpenAI (ChatGPT) sont aussi proposés en Europe, chez AWS ou&nbsp;Azure.</p>
         <p>Nous choisissons une offre où l'IA ne s'entraîne pas sur vos&nbsp;données.</p>
       </Bloc>
+
+      <Suite href={lien(B, pages, 'audit/', 'audit')}>D'abord, nous passons du temps avec vos&nbsp;équipes</Suite>
 
       <Fin B={B} titre={<>Vous voulez savoir ce qui peut sortir de chez&nbsp;vous&nbsp;?</>} />
     </main>

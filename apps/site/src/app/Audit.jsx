@@ -1,4 +1,4 @@
-import { Tete, Bloc, Liste, Liens, Prix, Fin, lien } from './Offre.jsx';
+import { Tete, Bloc, Liste, Liens, Prix, Suite, Fin, lien } from './Offre.jsx';
 
 // /audit/ : what Alcoria does during and after the audit (asked by Tom, 5 December 2026).
 // Facts, all from Tom's and Gabriel's written answers (Base Alcoria, « L'audit d'entreprise », « Les outils sur
@@ -29,21 +29,23 @@ export function Audit({ B, pages }) {
         intro={<>Tom et Gabriel viennent dans vos locaux et passent du temps avec vos équipes. Ensuite, ils vous remettent la carte de votre entreprise et la même carte avec&nbsp;l'IA.</>}
         scene={{ nom: 'audit-carte', poster: 'audit-carte.webp', zoom: '1.1' }} />
 
-      <Bloc id="dirigeant" titre="Nous commençons par une conversation avec vous">
+      {/* the four steps, numbered along one gold line (style.css, .audit-p-etapes) */}
+      <div className="audit-p-etapes">
+      <Bloc id="dirigeant" nom="Avec vous" titre="Nous commençons par une conversation avec vous">
         <p>Vous nous dites ce que vous pensez de l'IA et ce que vous êtes prêt à changer dans votre organisation. Si vous êtes méfiant, nous commençons par vous montrer l'IA sur une tâche&nbsp;simple.</p>
       </Bloc>
 
-      <Bloc id="equipes" titre="Puis nous nous asseyons à côté de vos équipes">
+      <Bloc id="equipes" nom="Avec vos équipes" titre="Puis nous nous asseyons à côté de vos équipes">
         <p>Nous regardons vos salariés travailler. Chacun nous dit quelles tâches lui prennent du temps et lesquelles lui pèsent. Recopier un montant d'un logiciel à l'autre, par exemple, est une tâche que l'IA peut&nbsp;reprendre.</p>
         <p>Avec vos responsables, nous regardons si les priorités de la direction sont aussi celles des&nbsp;équipes.</p>
       </Bloc>
 
-      <Bloc id="document" titre={<>Le document que nous vous&nbsp;remettons</>} fond>
+      <Bloc id="document" nom="Le document" titre={<>Le document que nous vous&nbsp;remettons</>} fond large>
         <Liste items={DOCUMENT} />
       </Bloc>
 
       {/* after the audit: objectives, measures and the teams' opinion (Gabriel), building fast with the client (Tom) */}
-      <Bloc id="apres" titre={<>Si vous continuez avec&nbsp;nous</>}>
+      <Bloc id="apres" nom="La suite" titre={<>Si vous continuez avec&nbsp;nous</>}>
         <p>Nous fixons d'abord avec vous les objectifs et ce que nous mesurerons. Vous essayez ensuite chaque outil pendant que nous le&nbsp;construisons.</p>
         <Liens liens={[
           [lien(B, pages, 'formation-ia/', 'formation'), 'La formation de vos équipes'],
@@ -51,13 +53,16 @@ export function Audit({ B, pages }) {
           [lien(B, pages, 'suivi-ia/', 'suivi'), 'Le suivi chaque mois'],
         ]} />
       </Bloc>
+      </div>
 
       {/* price: Gabriel's grid (site.config.json, « Audit d'entreprise »), wording asked by Tom on 5 December 2026 */}
       {/* QUESTION: Gabriel valide-t-il « 2 400 € HT, peut être déduit si des outils sur mesure suivent » ? La grille
           (offres.diagnostic-dirigeant) dit encore « déduit de la mise en place si elle est signée dans les 3 mois ». */}
-      <Prix note={<>C'est un prix d'exemple. Pour une entreprise plus grande, le prix&nbsp;augmente.</>} lignes={[
+      <Prix B={B} note={<>C'est un prix d'exemple. Pour une entreprise plus grande, le prix&nbsp;augmente.</>} lignes={[
         ["L'audit", <>Deux jours chez vous, à deux, pour une entreprise d'une dizaine de personnes. Il peut être déduit si des outils sur mesure&nbsp;suivent.</>, <>2&nbsp;400&nbsp;€<small>HT</small></>],
       ]} />
+
+      <Suite href={lien(B, pages, 'formation-ia/', 'formation')}>Ensuite, nous formons vos&nbsp;équipes</Suite>
 
       <Fin B={B} titre={<>Vous voulez que nous venions chez&nbsp;vous&nbsp;?</>} />
     </main>

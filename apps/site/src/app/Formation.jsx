@@ -1,4 +1,4 @@
-import { Tete, Bloc, Prix, Fin, lien } from './Offre.jsx';
+import { Tete, Bloc, Prix, Suite, Fin, lien } from './Offre.jsx';
 import cfg from '../../site.config.json';
 
 // La formation, page /formation-ia/ (Tom, 5 décembre 2026 : « une page dédiée pour CHAQUE truc que l'on fait, avec des animations dédiées »).
@@ -53,23 +53,25 @@ export function Page({ B, pages }) {
         intro={<>Tom et Gabriel ont formé plus de 150 personnes à l'IA, du développement aux RH en passant par le marketing. Les participants leur ont donné 4,81 sur 5 en moyenne au questionnaire de fin de&nbsp;formation.</>}
         scene={{ nom: 'offre-formation', poster: 'offre-formation.webp' }} />
 
-      <Bloc id="deja" titre={<>Une formation que nous avons déjà&nbsp;donnée</>}>
+      <Bloc id="deja" nom="Déjà donnée" titre={<>Une formation que nous avons déjà&nbsp;donnée</>}>
         <p>La première partie expliquait comment marche l'IA, ce qu'elle fait bien et où elle se trompe. Chacun choisissait ensuite une de ses tâches et nous l'aidions à la mener au bout avec&nbsp;l'IA.</p>
       </Bloc>
 
-      <Bloc id="contenu" titre={<>Le contenu dépend de votre&nbsp;entreprise</>}>
+      <Bloc id="contenu" nom="Le contenu" fond titre={<>Le contenu dépend de votre&nbsp;entreprise</>}>
         <p>Souvent après <a href={`${B}audit/`}>l'audit</a>, nous choisissons avec vous le contenu et l'outil. Nous formons sur Claude, ChatGPT, Mistral ou sur un modèle installé chez&nbsp;vous.</p>
       </Bloc>
 
-      <Bloc id="niveaux" titre={<>De la découverte aux outils sur&nbsp;mesure</>}>
+      <Bloc id="niveaux" nom="Les niveaux" titre={<>De la découverte aux outils sur&nbsp;mesure</>}>
         <p>Une équipe peut découvrir l'IA et ses failles, choisir ses outils avec nous ou apprendre à s'en servir chaque&nbsp;jour. Si nous vous fabriquons des <a href={lien(B, pages, 'outils-sur-mesure/', 'outils')}>outils sur mesure</a>, nous formons ceux qui s'en servent, ou des référents qui aideront les&nbsp;autres.</p>
       </Bloc>
 
-      <Prix
+      <Prix B={B}
         lignes={[
           ['Une journée de formation', null, montant(cfg.offres['formation-intra'].prix)],
         ]}
         note={<>Prix d'exemple, par groupe de 8 personnes au&nbsp;plus.</>} />
+
+      <Suite href={lien(B, pages, 'outils-sur-mesure/', 'outils')}>Puis nous fabriquons vos&nbsp;outils</Suite>
 
       <Fin B={B} titre={<>Dites-nous qui vous voulez&nbsp;former</>} />
     </main>

@@ -1,4 +1,4 @@
-import { Tete, Bloc, Prix, Fin, lien } from './Offre.jsx';
+import { Tete, Bloc, Liste, Prix, Suite, Fin, lien } from './Offre.jsx';
 
 // « Un agent au quotidien », page /agent-ia/ (demandée par Tom le 5 décembre 2026).
 // Faits : le message de Tom du 5 décembre 2026 (« automatiser des tâches complexes : trier et répondre au
@@ -36,38 +36,39 @@ const TACHES = [
 
 export function Agent({ B, pages }) {
   return (
-    <main id="top" className="agent-p">
+    <main id="top" className="audit-p">
       <Tete B={B} fil="Un agent au quotidien" titre={<>Un agent au&nbsp;quotidien</>}
         intro={<>Un agent d'IA reprend des tâches complexes dans les logiciels que vous utilisez&nbsp;déjà.</>}
         scene={{ nom: 'agent-logiciels', poster: 'agent-logiciels.webp' }} />
 
-      <Bloc id="taches" titre={<>Ce que vous pouvez lui&nbsp;confier</>}>
-        <ul className="audit-p-liste">{TACHES.map(t => <li key={t}><p>{t}</p></li>)}</ul>
+      <Bloc id="taches" nom="Ses tâches" titre={<>Ce que vous pouvez lui&nbsp;confier</>}>
+        <Liste items={TACHES.map(t => [null, t])} />
         <p><a href={lien(B, pages, 'audit/', 'audit')}>L'audit</a> repère les tâches qu'il peut reprendre chez&nbsp;vous.</p>
       </Bloc>
 
       {/* Tom, 5 December 2026: no redevelopment, the agent is plugged in the right places; it runs on the
           client's server or at a European cloud host Alcoria sets up (Alcoria hosts nothing itself) */}
-      <Bloc id="logiciels" titre={<>Il se branche sur vos&nbsp;logiciels</>}>
+      <Bloc id="logiciels" nom="Vos logiciels" fond titre={<>Il se branche sur vos&nbsp;logiciels</>}>
         <p>Il tourne sur votre serveur ou chez un hébergeur cloud européen que nous mettons en&nbsp;place.</p>
         <p>Avant de le brancher, nous regardons avec vous <a href={lien(B, pages, 'donnees-ia/', 'donnees')}>ce qui est confidentiel</a>.</p>
       </Bloc>
 
       {/* how Tom teaches a task to an agent (Base Alcoria): written here in broad strokes only, since no agent
           has been set up at a client yet (Tom, 5 December 2026: hypotheses, do not freeze them) */}
-      <Bloc id="mise-en-place" titre={<>Comment nous le mettons en&nbsp;place</>}>
+      <Bloc id="mise-en-place" nom="La mise en place" titre={<>Comment nous le mettons en&nbsp;place</>}>
         <p>Nous lui apprenons la tâche comme vous la faites, à partir de vos exemples. Puis nous le corrigeons jusqu'à ce que le résultat vous&nbsp;convienne.</p>
       </Bloc>
 
       {/* Tom's comments on the landing page (n° 9 and 20): the AI executes, the human supervises, judges and is responsible */}
-      <Bloc id="validation" titre={<>Vous validez ce qu'il&nbsp;prépare</>}>
+      <Bloc id="validation" nom="Votre validation" titre={<>Vous validez ce qu'il&nbsp;prépare</>}>
         <p>Une personne de votre équipe valide son travail et en porte la responsabilité. L'agent peut attendre son accord avant de répondre à un&nbsp;client.</p>
       </Bloc>
 
       {/* QUESTION: (Gabriel) que comprend le prix mensuel (mise en place, hébergement, ajustements) ? Y a-t-il des frais
           de départ ? Rien n'est écrit tant qu'il n'a pas répondu. Le prix vient de l'accueil (#prix), à valider par Gabriel. */}
-      <Prix lignes={[["Un agent au quotidien", null, <><small>à partir de </small>390&nbsp;€<small> HT par mois</small></>]]}
-        note={<a href={`${B}#prix`}>Tous nos prix</a>} />
+      <Prix B={B} lignes={[["Un agent au quotidien", null, <><small>à partir de </small>390&nbsp;€<small> HT par mois</small></>]]} />
+
+      <Suite href={lien(B, pages, 'suivi-ia/', 'suivi')}>Et chaque mois, nous vous disons ce qui&nbsp;change</Suite>
 
       <Fin B={B} titre={<>Quelle tâche voulez-vous lui&nbsp;confier&nbsp;?</>} />
     </main>

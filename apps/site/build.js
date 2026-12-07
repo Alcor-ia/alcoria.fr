@@ -70,7 +70,7 @@ function page({ chemin, titre, description, corps, type = 'website', ld = [], ex
   const ogPage = `og/${chemin.replace(/\/$/, '').replaceAll('/', '--')}.png`;
   const og = chemin && existsSync(`public/${ogPage}`) ? ogPage : 'og.png';
   const nbArticles = hubs.blog;
-  const body = ile(renderToStaticMarkup(<><Symbole /><Nav B={B} hubs={hubs} />{corps(B)}<Pied B={B} hubs={hubs} /></>));
+  const body = ile(renderToStaticMarkup(<><Symbole /><Nav B={B} hubs={hubs} pages={pagesNav} chemin={chemin} />{corps(B)}<Pied B={B} hubs={hubs} /></>));
   return `<!doctype html>
 <html lang="fr">
 <head>
@@ -166,6 +166,7 @@ const urlDe = c => `${TYPES[c.type].url}/${c.slug}/`;
 // each module exports `page` (chemin, titre, fil, description, brouillon, prix for JSON-LD) and `Page`
 const MODULES = [formationIa, outilsSurMesure, agentIa, suiviIa, donneesIa, regardGabriel];
 const offres = MODULES.map(m => ({ ...m.page, Page: m.Page })).filter(o => !o.brouillon || DRAFTS);
+const pagesNav = { 'audit/': true, ...Object.fromEntries(offres.map(o => [o.chemin, true])) };
 const publies = l => l.filter(c => !c.brouillon);
 
 const rss = articles => `<?xml version="1.0" encoding="UTF-8"?>
