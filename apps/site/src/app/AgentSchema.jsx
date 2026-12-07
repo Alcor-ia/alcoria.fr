@@ -3,7 +3,7 @@ import tailles from './logos-tailles.json';
 // The two figures of /agent-ia/ (Tom, 7 December 2026: « des diagrammes […] qui montrent comment se construit et
 // de quoi est fait un agent, qu'est-ce que l'agentivité », « les logos de tous les types d'agents »).
 // AnatomieAgent: the four parts of an agent feed one column (look, decide, act, check), then a person validates.
-// C'est bon: the answer leaves. Ce n'est pas bon: the person says why, the remark goes into the memory and the agent starts the
+// C'est bon: straight down, the answer leaves. Ce n'est pas bon: a branch to the side, the person says why, the remark goes into the memory and the agent starts the
 // task again; that refusal is the feedback loop (Tom, 7 December 2026: « c'est plutôt quand l'humain valide […]
 // si l'humain n'est pas satisfait il dit pourquoi et l'agent s'améliore et alimente en live sa mémoire »).
 // The text is in the page from the start; js/agent-schema.js draws the gold lines by hand over it, as js/frise.js
@@ -44,8 +44,8 @@ export function AnatomieAgent({ B = '' }) {
       </ul>
       <div className="agent-marche">
         <div className="agent-tour">
-          <p className="agent-encore">Tant que vous n'êtes pas satisfait, il&nbsp;recommence.</p>
           <div className="agent-colonne">
+            <p className="agent-encore">Tant que vous n'êtes pas satisfait, il&nbsp;recommence.</p>
             <ol className="agent-pas">
               {PAS.map(([t, p]) => <li key={t}><h3>{t}</h3><p>{p}</p></li>)}
             </ol>
@@ -53,11 +53,6 @@ export function AnatomieAgent({ B = '' }) {
               <i className="agent-noeud" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2.8 12.2c2.300-3.900 5.500-5.900 9.200-5.900s6.900 2 9.200 5.900c-2.300 3.800-5.500 5.700-9.200 5.700s-6.900-1.900-9.200-5.700z" /><circle cx="12" cy="12.1" r="2.900" /></svg></i>
               <h3>Vous validez</h3>
               <p>Une personne de votre équipe relit la&nbsp;réponse.</p>
-            </div>
-            <div className="agent-branche agent-oui">
-              <i className="agent-noeud" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5.6 12.9c1.5 1.2 2.700 2.600 3.700 4.200 2.200-4.300 5-7.600 8.900-10.400" /></svg></i>
-              <h3>C'est bon</h3>
-              <p>La réponse part chez votre client.</p>
             </div>
             <div className="agent-branche agent-non">
               <i className="agent-noeud" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.800 6.900l10.300 10.200M17.200 6.700 6.900 17.100" /></svg></i>
@@ -68,6 +63,11 @@ export function AnatomieAgent({ B = '' }) {
               <i className="agent-noeud" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M18.6 9.3A7.1 7.1 0 1 0 19 13.6" /><path d="M19.300 4.600l-.5 5-4.800-.9" /></svg></i>
               <h3>Il apprend</h3>
               <p>Sa remarque va tout de suite dans la mémoire de l'agent, et il reprend la&nbsp;tâche.</p>
+            </div>
+            <div className="agent-branche agent-oui">
+              <i className="agent-noeud" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5.6 12.9c1.5 1.2 2.700 2.600 3.700 4.200 2.200-4.300 5-7.600 8.900-10.400" /></svg></i>
+              <h3>C'est bon</h3>
+              <p>La réponse part chez votre client.</p>
             </div>
           </div>
         </div>

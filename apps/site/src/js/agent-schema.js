@@ -1,10 +1,10 @@
 // The agent's anatomy on /agent-ia/ (AgentSchema.jsx), drawn over the text as js/frise.js draws the landing's
-// steps: gold lines by hand from the four parts to the column, the column down to the person who validates, the
-// way out when the answer is yes, and under « Il apprend » a fork: left, the loop back up to the first step;
-// right, the way to the memory. An arrow head on each line says which way it goes. With motion allowed, the lines
-// draw themselves when the figure comes on screen, then a point runs the column, is refused, goes back up while a
-// second point carries the remark to the memory, runs the column again and leaves by « C'est bon », its own track; each step lights
-// as the point reaches it. Pointing at the loop plays it again.
+// steps: gold lines by hand from the four parts to the column, the column down to the person who validates and on
+// to « C'est bon ». « Ce n'est pas bon » leaves the column on its own track, through « Il apprend », then climbs
+// back up the side: into the first step, and to the memory. An arrow head on each line says which way it goes.
+// With motion allowed, the lines draw themselves when the figure comes on screen, then a point runs the column, is
+// refused, learns, climbs back while a second point carries the remark to the memory, runs the column again and
+// ends on « C'est bon »; each step lights as the point reaches it. Pointing at the loop plays it again.
 const racine = document.querySelector('[data-agent-schema]');
 if (racine && 'ResizeObserver' in window && 'IntersectionObserver' in window) {
   const ns = 'http://www.w3.org/2000/svg';
@@ -32,7 +32,7 @@ if (racine && 'ResizeObserver' in window && 'IntersectionObserver' in window) {
   const [flecheTour, flecheMemoire, flecheOui] = fleches.slice(parts.length);
   const ronds = cibles.map((c, i) => el('path', { class: `agent-rond${i < parts.length ? ' agent-rond-part' : c === valide || c === apprend || c === oui || c === non ? ' agent-rond-valide' : ''}` }, svg));
   const point = el('circle', { class: 'agent-point', r: 5 }, svg), point2 = el('circle', { class: 'agent-point', r: 4 }, svg);
-  let fils = {}, arrets = [], lJ = 0, lOui = 0, lYoui = 0, etat = 'attente', enVue = false;
+  let fils = {}, arrets = {}, lJ = 0, lD = 0, etat = 'attente', enVue = false;
 
   const droite = (pts, x2, y2) => {
     const [x1, y1] = pts.at(-1), k = Math.max(1, Math.round(Math.hypot(x2 - x1, y2 - y1) / 3));
@@ -91,21 +91,19 @@ if (racine && 'ResizeObserver' in window && 'IntersectionObserver' in window) {
     return `M${pt(-5.5, -6.5)}L${pt(3.5, .4)}L${pt(-6.5, 6)}`;
   };
 
-  const montrer = (nom, l) => { const p = fils[nom]; p.el.style.strokeDashoffset = Math.max(0, p.total - l); };
+  const montrer = (nom, l) => { const p = fils[nom]; p.vu = l; p.el.style.strokeDashoffset = Math.max(0, p.total - l); };
   const toutMontrer = () => { for (const nom in fils) montrer(nom, fils[nom].total); };
 
   const dessiner = () => {
     const o = racine.getBoundingClientRect(), q = Math.PI / 2;
     const boite = e => { const r = e.getBoundingClientRect(); return { x: r.left - o.left, y: r.top - o.top, l: r.width, h: r.height }; };
     const centre = e => { const b = boite(e); return [b.x + b.l / 2, b.y + b.h / 2]; };
-    const n = parseFloat(getComputedStyle(tour).getPropertyValue('--n')), t = boite(tour);
-    const xs = boite(liste).x, rho = Math.min(parseFloat(getComputedStyle(tour).getPropertyValue('--rho')), (xs - t.x) / 2 - 4);
-    const xg = t.x + 3, yh = t.y, yb = t.y + t.h;
+    const n = parseFloat(getComputedStyle(tour).getPropertyValue('--n')), nb = parseFloat(getComputedStyle(tour).getPropertyValue('--nb')), t = boite(tour);
+    const xs = boite(liste).x, rho = parseFloat(getComputedStyle(tour).getPropertyValue('--rho')), yh = t.y;
     const P = parts.map(p => centre(p.querySelector('.agent-noeud')));
-    const nb = parseFloat(getComputedStyle(tour).getPropertyValue('--nb'));
-    const N = pas.map(p => [xs, boite(p).y + n / 2]), V = [xs, boite(valide).y + n / 2], A = [xs, boite(apprend).y + n / 2];
-    const bo = boite(oui), Y = [bo.x, bo.y + nb / 2], X = [xs, boite(non).y + nb / 2], D = [xs, boite(valide).y + boite(valide).h + 4];
-    const S = [xs, yh - 6], J = [xs, yh + rho], rf = Math.min(rho, 26), F = [xs, yb - rf];
+    const N = pas.map(p => [xs, boite(p).y + n / 2]), V = [xs, boite(valide).y + n / 2];
+    const bn = boite(non), ba = boite(apprend), X = [bn.x, bn.y + nb / 2], A = [ba.x, ba.y + n / 2], Y = [xs, boite(oui).y + nb / 2];
+    const S = [xs, yh - 6], J = [xs, yh + rho], D = [xs, boite(valide).y + boite(valide).h + 4], E = [A[0], ba.y + ba.h + 12];
 
     const chemins = {};
     const enRang = Math.abs(P[0][1] - P.at(-1)[1]) < 4;
@@ -121,26 +119,28 @@ if (racine && 'ResizeObserver' in window && 'IntersectionObserver' in window) {
       P.forEach((p, i) => fleches[i].setAttribute('d', pointe(chemins.entree0, i < P.length - 1 ? (p[1] + P[i + 1][1]) / 2 - y0 : (bas - y0 + total) / 2)));
     }
     if (enRang) P.forEach((p, i) => fleches[i].setAttribute('d', pointe(chemins[`entree${i}`], 38)));
-    const epine = [S]; droite(epine, ...F);
-    chemins.epine = aLaMain(epine, [J, ...N, V, D, X, A], 2, 3.1);
-    const retour = [F];
-    arc(retour, xs - rf, yb - rf, rf, 0, q); droite(retour, xg + rho, yb);
-    arc(retour, xg + rho, yb - rho, rho, q, 2 * q); droite(retour, xg, yh + rho);
-    arc(retour, xg + rho, yh + rho, rho, 2 * q, 3 * q); droite(retour, xs - rho, yh);
-    arc(retour, xs - rho, yh + rho, rho, -q, 0);
+    // « C'est bon » goes on straight down the column to the end
+    const epine = [S]; droite(epine, ...Y);
+    chemins.epine = aLaMain(epine, [J, ...N, V, D, Y], 2, 3.1);
+    // « Ce n'est pas bon » leaves the column under the person, on its own track, through « Il apprend »
+    const branche = [D]; coule(branche, ...X, .5, .5); droite(branche, ...A); droite(branche, ...E);
+    chemins.non = aLaMain(branche, [X, A], 1.8, 4.4);
+    // from there it climbs back: right, up the side, and left into the first step
+    const m = boite(marche), r = Math.min(rho, 26);
+    const xl = m.x + m.l - 8;
+    const retour = [E];
+    arc(retour, E[0] + r, E[1], r, Math.PI, Math.PI / 2); droite(retour, xl - r, E[1] + r);
+    arc(retour, xl - r, E[1], r, Math.PI / 2, 0); droite(retour, xl, yh + r);
+    arc(retour, xl - r, yh + r, r, 0, -Math.PI / 2); droite(retour, xs + rho, yh);
+    arc(retour, xs + rho, yh + rho, rho, -Math.PI / 2, -Math.PI);
     chemins.retour = aLaMain(retour, [], 2.6, 5.7);
-    // « C'est bon » leaves the column just under the person and runs on its own track to its node: the answer leaves there
-    const sortie = [D];
-    coule(sortie, ...Y, .5, .5);
-    chemins.oui = aLaMain(sortie, [], 1.6, 8.2);
-    // to the memory: right at the fork, up a corridor on the right of the loop, then left to the memory's logo
-    const m = boite(marche), lm = boite(logoMemoire), r = 22;
-    const xm = lm.x + lm.l - 2, ym = lm.y + lm.h * .44;
-    const xc = enRang ? Math.min(o.width - 5, Math.max(m.x + m.l + 22, xm + 66)) : m.x + m.l - 8;
-    const memoire = [F];
-    arc(memoire, xs + rf, yb - rf, rf, 2 * q, q); droite(memoire, xc - r, yb);
-    arc(memoire, xc - r, yb - r, r, q, 0); droite(memoire, xc, ym + r);
-    arc(memoire, xc - r, ym + r, r, 0, -q); droite(memoire, xm, ym);
+    // the remark climbs to the memory along the same side
+    const lm = boite(logoMemoire), xm = lm.x + lm.l - 2, ym = lm.y + lm.h * .44;
+    const xc = enRang ? Math.min(o.width - 5, Math.max(m.x + m.l + 22, xm + 66)) : xl;
+    const memoire = [E];
+    arc(memoire, E[0] + r, E[1], r, Math.PI, Math.PI / 2); droite(memoire, xc - r, E[1] + r);
+    arc(memoire, xc - r, E[1], r, Math.PI / 2, 0); droite(memoire, xc, ym + r);
+    arc(memoire, xc - r, ym + r, r, 0, -Math.PI / 2); droite(memoire, xm, ym);
     chemins.memoire = aLaMain(memoire, [], 2.4, 6.6);
 
     // each line under its own mask: a wide stroke along it, uncovered as the line is drawn
@@ -156,13 +156,14 @@ if (racine && 'ResizeObserver' in window && 'IntersectionObserver' in window) {
     });
     svg.setAttribute('width', o.width); svg.setAttribute('height', o.height);
     const sur = p => (p[1] - S[1]) * fils.epine.echelle;
-    arrets = [...pas.map((c, i) => [sur(N[i]), c, 420]), [sur(V), valide, 900], [sur(X), non, 700], [sur(A), apprend, 520]];
-    lJ = sur(J); lOui = sur(D);
-    flecheTour.setAttribute('d', pointe(chemins.retour, (rf + rho) * q + (xs - xg - rf - rho) + (yb - yh) / 2 - rho));
+    const surNon = p => { const c = chemins.non; let k = 0, dm = Infinity; c.main.forEach((v, i) => { const d = Math.hypot(v[0] - p[0], v[1] - p[1]); if (d < dm) { dm = d; k = i; } }); return c.long[k] * fils.non.echelle; };
+    arrets = { epine: [...pas.map((c, i) => [sur(N[i]), c, 420]), [sur(V), valide, 900], [fils.epine.total, oui, 600]], non: [[surNon(X), non, 700], [surNon(A), apprend, 520]] };
+    lJ = sur(J); lD = sur(D);
+    const haut = chemins.retour.main.reduce((k, v, i, a) => (Math.abs(v[1] - yh) < 3 && Math.abs(v[0] - (xl + xs) / 2) < Math.abs(a[k][0] - (xl + xs) / 2) ? i : k), 0);
+    flecheTour.setAttribute('d', pointe(chemins.retour, chemins.retour.long[haut]));
     flecheMemoire.setAttribute('d', pointe(chemins.memoire, chemins.memoire.long.at(-1) - 4));
-    flecheOui.setAttribute('d', pointe(chemins.oui, chemins.oui.long.at(-1) - nb / 2 - 4));
-    { const c = chemins.oui; let m = 0, dm = Infinity; c.main.forEach((p, i) => { const d = Math.hypot(p[0] - Y[0], p[1] - Y[1]); if (d < dm) { dm = d; m = i; } }); lYoui = c.long[m] * fils.oui.echelle; }
-    [...P, ...N, V, Y, X, A].forEach(([x, y], i) => ronds[i].setAttribute('d', rond(x, y, i < P.length ? 6.5 : [Y, X].some(v => v[1] === y && v[0] === x) ? nb / 2 - 1 : n / 2 - 1, i * 1.9 + .6)));
+    flecheOui.setAttribute('d', pointe(chemins.epine, chemins.epine.long.at(-1) - nb / 2 - 4));
+    [...P, ...N, V, Y, X, A].forEach(([x, y], i) => ronds[i].setAttribute('d', rond(x, y, i < P.length ? 6.5 : i === P.length + N.length + 1 || i === P.length + N.length + 2 ? nb / 2 - 1 : n / 2 - 1, i * 1.9 + .6)));
     if (etat !== 'attente') finir(); else for (const nom in fils) montrer(nom, 0);
   };
 
@@ -179,11 +180,11 @@ if (racine && 'ResizeObserver' in window && 'IntersectionObserver' in window) {
     point.style.opacity = point2.style.opacity = 0;
   };
 
-  // the point's run: down the column to the person, who says not yet; at the fork the remark leaves for the
-  // memory and the point goes back up; down again, and this time out by « C'est bon »
+  // the point's run: down the column to the person, who says not yet; it leaves by « Ce n'est pas bon », learns,
+  // climbs back while a second point carries the remark to the memory, runs the column again and ends on « C'est bon »
   const course = premier => {
-    const { epine, retour, memoire } = fils;
-    const etapes = [['epine', 0, epine.total], ['retour', 0, retour.total], ['epine', lJ, lOui], ['oui', 0, fils.oui.total]];
+    const { retour, memoire } = fils;
+    const etapes = [['epine', 0, lD], ['non', 0, fils.non.total], ['retour', 0, retour.total], ['epine', lJ, fils.epine.total]];
     let k = 0, l = 0, pause = 0, avant = 0, vus = 0;
     etat = 'course';
     point.style.opacity = 1;
@@ -192,26 +193,27 @@ if (racine && 'ResizeObserver' in window && 'IntersectionObserver' in window) {
       if (etat !== 'course') return;
       const dt = Math.min(48, t - (avant || t)); avant = t;
       if (pause > 0) { pause -= dt; return requestAnimationFrame(image); }
-      const [nom, de, a] = etapes[k];
+      const [nom, de, a] = etapes[k], ici = arrets[nom] || [];
       l = Math.max(l, de) + dt * .3;
-      if (nom === 'epine' && vus < arrets.length && arrets[vus][0] <= a && l >= arrets[vus][0]) {
-        const [v, c, duree] = arrets[vus++];
+      while (vus < ici.length && ici[vus][0] < de) vus++;
+      if (vus < ici.length && ici[vus][0] <= a && l >= ici[vus][0]) {
+        const [v, c, duree] = ici[vus++];
         l = v; pause = duree; allumer(c, true);
       }
       const fin = l >= a;
       if (fin) l = a;
-      if (premier && k !== 2) montrer(nom, l);
+      if (premier) montrer(nom, Math.max(l, fils[nom].vu || 0));
       place(point, nom, l);
-      if (k === 1) {
+      if (nom === 'retour') {
         const v = memoire.total * l / retour.total;
         if (premier) montrer('memoire', v);
         place(point2, 'memoire', v);
         point2.style.opacity = fin ? 0 : 1;
-        if (l > retour.total * .5) flecheTour.classList.add('vu');
+        if (l > retour.total * .6) flecheTour.classList.add('vu');
         if (fin) flecheMemoire.classList.add('vu');
       }
-      if (k === 3 && l >= lYoui) allumer(oui, false);
       if (fin) {
+        if (k === 3) flecheOui.classList.add('vu');
         if (++k === etapes.length) return finir();
         l = 0; vus = 0;
       }
