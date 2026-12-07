@@ -8,7 +8,7 @@
 // loops (a/) give way to the scene's WebP poster, and the SVG favicon, the manifest and the server files stay out.
 import fs from 'node:fs'; import path from 'node:path';
 const sansAvif = h => h.replace(/(\/?)a\/([\w-]+)\.avif(\?v=\w+)?/g, '$1p/$2.webp').replace(/<link rel="(icon|manifest)"[^>]*>\n?/g, '');
-const versIndex = h => sansAvif(h).replace(/src="([^"#:]*demo\/outil\/)(\?[^"]*)?"/g, 'src="$1index.html$2"').replace(/href="(?![a-z]+:|#|\/)([^"#]*\/|\.\.?)?(#[^"]*)?"/g, (m, d = '', a = '') =>
+const versIndex = h => sansAvif(h).replace(/src="([^"#:]*demo\/[\w-]+\/)(\?[^"]*)?"/g, 'src="$1index.html$2"').replace(/href="(?![a-z]+:|#|\/)([^"#]*\/|\.\.?)?(#[^"]*)?"/g, (m, d = '', a = '') =>
   d || a ? `href="${d === '.' || d === '..' ? d + '/' : d}index.html${a}"` : m);
 const html = versIndex(fs.readFileSync('dist/index.html', 'utf8'));
 const head = html.match(/<head>([\s\S]*?)<\/head>/)[1];
