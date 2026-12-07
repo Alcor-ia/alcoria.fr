@@ -4,8 +4,8 @@
 //   bun run build --drafts     also builds articles marked `brouillon: true`
 // Bun only (no npm, no esbuild): Bun.build bundles the JS, Bun.YAML reads the article front matter.
 // Pages are React components (src/app), rendered to plain HTML here; only the contact form is made
-// interactive in the browser (js/contact.js). src/app/Accueil.jsx -> /index.html ; src/app/{Formation,Outils,Agent,Suivi,Donnees,Regard}.jsx -> one page each ; content/blog/*.md -> /blog/<slug>/index.html,
-// /blog/index.html, /blog/rss.xml. SEO files: sitemap.xml, robots.txt, llms.txt, JSON-LD on every page.
+// interactive in the browser (js/contact.js). src/app/Accueil.jsx -> /index.html ; src/app/{Formation,Outils,Agent,Suivi,Donnees,Regard}.jsx -> one page each ; content/<type>/*.md -> /<hub>/<slug>/index.html
+// and /<hub>/index.html (the blog and the guides are paused: "enPause" in site.config.json). SEO files: sitemap.xml, robots.txt, llms.txt, JSON-LD on every page.
 // All internal links are relative (B = path back to the root), so dist/ also works from a sub-folder.
 // CSS: style.css (the house design system) + ui.css (Tailwind, for the shadcn components) -> one file.
 import { cp, rm, mkdir, readFile, writeFile, readdir } from 'node:fs/promises';
@@ -134,7 +134,10 @@ function frontMatter(txt) {
 
 // content/<type>/*.md -> items. Drafts are built only with --drafts (then noindex, and never in the
 // sitemap, llms.txt or RSS). The full format checks live in tools/contenu.test.js.
+// A type listed in site.config.json "enPause" is read as empty: no page, no hub, no link, no RSS, drafts included
+// (Tom, 7 December 2026: the blog and the guides wait for real articles).
 async function lire(type) {
+  if (cfg.enPause?.includes(type)) return [];
   let files = [];
   try { files = (await readdir(`content/${type}`)).filter(f => f.endsWith('.md') && !f.startsWith('_')); } catch {}
   const out = [];
@@ -146,6 +149,7 @@ async function lire(type) {
     if (['blog', 'guides'].includes(type)) for (const k of ['date', 'auteur']) if (!data[k]) throw new Error(`${type}/${f}: champ "${k}" manquant`);
     const slug = data.slug || slugify(f.replace(/\.md$/, '').replace(/^\d{4}-\d{2}-\d{2}-/, ''));
     // content links are written from the site root (/formations/...): made relative, every content page is two folders deep
+    for (const r of cfg.enPause || []) if (new RegExp(`\\]\\(/${TYPES[r].url}/`).test(content)) throw new Error(`${type}/${f}: lien vers /${TYPES[r].url}/, rubrique en pause (site.config.json, enPause)`);
     const html = marquesHtml(marked.parse(content).replace(/href="\/(?!\/)/g, 'href="../../'), '../../');
     const mots = content.split(/\s+/).filter(Boolean).length;
     out.push({ ...data, type, slug, html, mots, faq: faq(content), minutes: ['blog', 'guides'].includes(type) ? Math.max(1, Math.round(mots / 220)) : null, tags: data.tags || [] });

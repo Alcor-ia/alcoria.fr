@@ -111,6 +111,19 @@ test('le dossier content/blog existe', () => {
   expect(existsSync(path.join(racine, 'blog'))).toBe(true);
 });
 
+// a section listed in "enPause" (site.config.json) is not built: a page that is built must not link to it
+test('liens internes : aucun contenu construit ne lie une rubrique en pause', () => {
+  const enPause = config.enPause || [];
+  const liens = [];
+  for (const { dossier, f, p } of fichiers) {
+    if (enPause.includes(dossier)) continue;
+    const { data, corps } = frontMatter(readFileSync(p, 'utf8'));
+    for (const [, rubrique] of corps.matchAll(/\]\((?:https:\/\/alcoria\.fr)?\/(blog|guides)\//g)) if (enPause.includes(rubrique)) liens.push(`${dossier}/${f} → /${rubrique}/`);
+    if (enPause.includes('blog') && data.articles?.length) liens.push(`${dossier}/${f} → articles: ${data.articles.join(', ')}`);
+  }
+  expect(liens).toEqual([]);
+});
+
 const prefixes = { blog: 'blog', guides: 'guides', formations: 'formations', exemples: 'exemples', 'ia-pour': 'metiers' };
 test('liens internes : chaque page visée existe', () => {
   const morts = [];

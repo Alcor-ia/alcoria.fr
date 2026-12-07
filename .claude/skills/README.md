@@ -5,7 +5,7 @@ En cas de conflit, les règles du projet (`CLAUDE.md`, `.claude/rules/`) gagnent
 ## Alcoria
 | Skill | Rôle |
 |---|---|
-| `blog-alcoria` | Article du blog (depuis un post X de Tom, un post LinkedIn de Gabriel ou une idée) et sa version LinkedIn |
+| `blog-alcoria` | Article du blog (depuis un post X de Tom, un post LinkedIn de Gabriel ou une idée) et sa version LinkedIn. Blog et guides en pause : à réactiver en retirant la rubrique de `enPause` (`site.config.json`) |
 | `pages-metiers` | Pages « L'IA pour [métier] » (SEO programmatique) |
 | `suivi-seo` | Relevé AEO mensuel, pas SEO de la semaine |
 

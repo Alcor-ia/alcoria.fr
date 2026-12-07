@@ -19,7 +19,7 @@ Le coaching dure deux heures, en individuel, pour un associé ou le référent I
 
 Après l'[initiation](/formations/initiation-ia-equipe/), Tom attend des participants qu'ils repèrent les tâches de « passe-plat » sur un logiciel. Ils en parlent alors au responsable ou à la personne formée de l'entreprise. Un commercial qui recopie ses commandes d'un mail vers le logiciel de gestion vient ainsi voir le référent.
 
-Pour savoir quoi confier à l'IA dans toute l'entreprise, c'est l'objet de [l'audit](/#audit). Le [guide pour commencer avec l'IA en PME](/guides/ia-pme-par-ou-commencer/) donne les premiers pas.
+Pour savoir quoi confier à l'IA dans toute l'entreprise, c'est l'objet de [l'audit](/#audit).
 
 ## Questions fréquentes
 

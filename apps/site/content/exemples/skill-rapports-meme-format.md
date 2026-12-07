@@ -25,7 +25,7 @@ L'outil d'IA du cabinet suit le skill chaque fois qu'on lui demande ce type de r
 
 ## Où il tourne et où vont les données
 
-Le skill fonctionne dans votre outil d'IA, par exemple Claude, ChatGPT ou un modèle européen. Les données vont là où cet outil les envoie. Le skill vous appartient et marche sans nous. Le [guide IA et données confidentielles](/guides/ia-donnees-confidentielles/) compare ces outils.
+Le skill fonctionne dans votre outil d'IA, par exemple Claude, ChatGPT ou un modèle européen. Les données vont là où cet outil les envoie. Le skill vous appartient et marche sans nous. La page [Vos données et l'IA](/donnees-ia/) dit ce qui peut partir vers une IA en ligne, et ce qui reste chez vous.
 
 ## Ce qu'il ne fait pas
 

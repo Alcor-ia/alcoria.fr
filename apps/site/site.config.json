@@ -8,6 +8,8 @@
     "https://github.com/Alcor-ia"
   ],
   "langue": "fr-FR",
+  "enPause": ["blog", "guides"],
+  "_enPause_note": "Rubriques ni construites ni liées, même avec --drafts. Leurs fichiers restent dans content/. Pour en réactiver une, retirer son nom de la liste (Tom, 7 décembre 2026).",
   "titre": "Alcoria · Conseil et formation IA près d'Avignon",
   "description": "Conseil et formation IA près d'Avignon. Nous trouvons avec vous où l'IA vous fait gagner du temps, puis formons votre équipe.",
   "resume": "Alcoria est une société de conseil et de formation en intelligence artificielle installée près d'Avignon (Vaucluse). Elle fait des audits d'entreprise sur place, avec les équipes, pour décider où l'IA a sa place et dans quel ordre, des formations (de la découverte à la pratique sur les outils choisis, où chaque participant fabrique un skill pour une de ses tâches), des outils sur mesure (des logiciels simples à utiliser, où des agents d'IA font l'essentiel du travail, jusqu'à la refonte d'un CRM ou d'un ERP), des agents branchés sur les logiciels de l'entreprise, et un suivi mensuel des nouveautés de l'IA.",

@@ -13,8 +13,6 @@ const LIRE = [
   { nom: 'Formations', hub: 'formations', chemin: 'formations/', texte: 'Dans vos locaux, par groupes de 8 personnes au plus.' },
   { nom: "L'IA par métier", hub: 'metiers', chemin: 'ia-pour/', texte: "Ce que l'IA peut reprendre dans votre métier, des artisans aux cabinets." },
   { nom: "Exemples d'outils", hub: 'exemples', chemin: 'exemples/', texte: "Des outils d'IA que nous pouvons fabriquer pour une PME, montrés sur des données fictives." },
-  { nom: 'Guides', hub: 'guides', chemin: 'guides/', texte: "Pour une PME qui démarre avec l'IA." },
-  { nom: 'Blog', hub: 'blog', chemin: 'blog/', texte: "Articles de Tom Andrieu et Gabriel Desbouis sur l'IA en entreprise." },
   { nom: 'Le regard de Gabriel', page: true, chemin: 'regard-gabriel/', texte: "Quatre idées de son essai personnel sur ce que l'IA change pour nous." },
 ];
 

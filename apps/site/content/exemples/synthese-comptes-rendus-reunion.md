@@ -25,7 +25,7 @@ Le compte rendu de sprint fait partie des exemples que Tom prend avec les dével
 
 ## Où il tourne et où vont les données
 
-Le skill fonctionne dans votre outil d'IA, par exemple Claude, ChatGPT ou un modèle européen. Les notes vont là où cet outil les envoie. Le skill vous appartient. Le [guide IA et données confidentielles](/guides/ia-donnees-confidentielles/) dit ce qui peut sortir de chez vous.
+Le skill fonctionne dans votre outil d'IA, par exemple Claude, ChatGPT ou un modèle européen. Les notes vont là où cet outil les envoie. Le skill vous appartient. La page [Vos données et l'IA](/donnees-ia/) dit ce qui peut partir vers une IA en ligne, et ce qui reste chez vous.
 
 ## Ce qu'il ne fait pas
 

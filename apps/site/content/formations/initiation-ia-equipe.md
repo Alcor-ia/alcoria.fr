@@ -42,7 +42,7 @@ Tom distingue deux profils. Un profil technique sait créer des skills et automa
 
 ## Vos documents restent confidentiels
 
-Pour Gabriel, un accord de confidentialité se signe dès le départ. La classification de vos documents est respectée, selon le RGPD ou les règles des données de santé. Pour Tom, la gouvernance, les modèles locaux, l'anonymisation et la connaissance des fournisseurs répondent au besoin de chaque entreprise. Le détail est dans le [guide IA et données confidentielles](/guides/ia-donnees-confidentielles/).
+Pour Gabriel, un accord de confidentialité se signe dès le départ. La classification de vos documents est respectée, selon le RGPD ou les règles des données de santé. Pour Tom, la gouvernance, les modèles locaux, l'anonymisation et la connaissance des fournisseurs répondent au besoin de chaque entreprise. La page [Vos données et l'IA](/donnees-ia/) dit ce qui peut partir vers une IA en ligne, et ce qui reste chez vous.
 
 ## Questions fréquentes
 
@@ -55,10 +55,10 @@ Le prix à la journée est dans [nos tarifs](/#prix).
 Non. Tom et Gabriel ont formé aussi bien des développeurs que des RH ou des équipes marketing. Les exemples suivent le métier de chacun.
 
 ### Faut-il former son équipe à cause de l'AI Act ?
-Pour Gabriel, l'AI Act demande aux entreprises de former leurs équipes à l'IA. Le [guide de l'AI Act pour les PME](/guides/ai-act-pme/) détaille ce que dit l'article 4 depuis sa réécriture de juillet 2026.
+Pour Gabriel, l'AI Act demande aux entreprises de former leurs équipes à l'IA.
 
 ### Une prise en charge par l'OPCO est-elle possible ?
-Pas directement : Alcoria n'est pas certifiée Qualiopi, et l'OPCO l'exige de l'organisme de formation. Le [guide pour financer une formation IA](/guides/financer-formation-ia/) donne les autres pistes. Posez-nous la question au moment du devis.
+Pas directement : Alcoria n'est pas certifiée Qualiopi, et l'OPCO l'exige de l'organisme de formation. Posez-nous la question au moment du devis.
 
 ### Et après la formation ?
 Si vous voulez savoir quoi confier à l'IA dans toute l'entreprise, c'est l'objet de [l'audit](/#audit). Pour une équipe qui travaille déjà avec Claude, il existe une [journée Claude](/formations/claude-pour-equipe/).

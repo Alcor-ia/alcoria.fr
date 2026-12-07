@@ -96,7 +96,7 @@ Elle ne sent pas l'odeur de gaz et n'entend pas le brûleur qui claque. Sur une 
 
 ## Par où commencer
 
-Commencez par les attestations : elles tombent toutes à l'automne et se ressemblent d'une chaudière à l'autre. Pour Gabriel, une tâche plus rapide mais plus pénible pour le technicien est une mauvaise solution. Après l'essai, nous lui demandons donc le temps passé sur une attestation, et aussi ce qu'il en pense. Le document remis dit où votre fichier d'entretiens peut aller, et où il reste. Le [guide sur les données confidentielles](/guides/ia-donnees-confidentielles/) compare ces options. La [formation devis, factures et relances](/formations/ia-devis-factures-mails/) se fait sur vos propres attestations et devis. Pour les tableaux et les attestations de conformité, voyez la page [électricien](/ia-pour/electricien/). La démarche est décrite sur [la page d'accueil](/#audit).
+Commencez par les attestations : elles tombent toutes à l'automne et se ressemblent d'une chaudière à l'autre. Pour Gabriel, une tâche plus rapide mais plus pénible pour le technicien est une mauvaise solution. Après l'essai, nous lui demandons donc le temps passé sur une attestation, et aussi ce qu'il en pense. Le document remis dit où votre fichier d'entretiens peut aller, et où il reste. La page [Vos données et l'IA](/donnees-ia/) dit ce qui peut partir vers une IA en ligne, et ce qui reste chez vous. La [formation devis, factures et relances](/formations/ia-devis-factures-mails/) se fait sur vos propres attestations et devis. Pour les tableaux et les attestations de conformité, voyez la page [électricien](/ia-pour/electricien/). La démarche est décrite sur [la page d'accueil](/#audit).
 
 ## Questions fréquentes
 

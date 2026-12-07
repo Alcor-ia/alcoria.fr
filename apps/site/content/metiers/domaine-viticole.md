@@ -101,7 +101,7 @@ Ses notes de dégustation se ressemblent toutes, « fruits rouges, belle longueu
 
 ## Par où commencer
 
-Commencez par les fiches techniques avant les prochains salons, puis les mails de suivi. Gabriel met de côté le travail physique, où l'IA n'intervient pas encore. La taille et les vendanges restent hors du document. Le regard porte sur le bureau, ses fiches, ses mails d'export et ses commandes. La [formation d'initiation pour toute l'équipe](/formations/initiation-ia-equipe/) commence par le fonctionnement de l'IA et ses failles. Ensuite, chacun choisit une tâche, une fiche technique par exemple, et va au bout avec notre aide. Le [guide sur les données confidentielles](/guides/ia-donnees-confidentielles/) aide à décider où vont vos tarifs export. Le planning saisonnier d'un [paysagiste](/ia-pour/paysagiste/) pose des questions voisines. La visite est décrite sur [la page d'accueil](/#audit).
+Commencez par les fiches techniques avant les prochains salons, puis les mails de suivi. Gabriel met de côté le travail physique, où l'IA n'intervient pas encore. La taille et les vendanges restent hors du document. Le regard porte sur le bureau, ses fiches, ses mails d'export et ses commandes. La [formation d'initiation pour toute l'équipe](/formations/initiation-ia-equipe/) commence par le fonctionnement de l'IA et ses failles. Ensuite, chacun choisit une tâche, une fiche technique par exemple, et va au bout avec notre aide. La page [Vos données et l'IA](/donnees-ia/) dit ce qui peut partir vers une IA en ligne, et ce qui reste chez vous. Le planning saisonnier d'un [paysagiste](/ia-pour/paysagiste/) pose des questions voisines. La visite est décrite sur [la page d'accueil](/#audit).
 
 ## Questions fréquentes
 

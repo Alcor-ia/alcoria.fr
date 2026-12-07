@@ -101,7 +101,7 @@ L'outil ignore aussi que tel dirigeant préfère le téléphone, ou que tel autr
 
 ## Par où commencer
 
-Commencez par les relances de pièces, le texte le plus répétitif du cabinet. Gabriel cite la comptabilité parmi les métiers qu'il connaît. Sa méthode part de la journée de chaque collaborateur, racontée par lui. Il dit les mails reçus, les pièces attendues et le temps de chaque tâche. Le document remis classe ces tâches, en tête celles qui se confient facilement et pèsent le plus. Il dit aussi quelles données peuvent quitter le cabinet. Le déroulé est sur [ce que nous regardons chez vous](/#audit), et le [guide sur les données confidentielles](/guides/ia-donnees-confidentielles/) détaille les choix d'outil. Pendant la [formation d'initiation pour toute l'équipe](/formations/initiation-ia-equipe/), chacun choisit une tâche, une relance par exemple. Nous l'aidons à aller au bout.
+Commencez par les relances de pièces, le texte le plus répétitif du cabinet. Gabriel cite la comptabilité parmi les métiers qu'il connaît. Sa méthode part de la journée de chaque collaborateur, racontée par lui. Il dit les mails reçus, les pièces attendues et le temps de chaque tâche. Le document remis classe ces tâches, en tête celles qui se confient facilement et pèsent le plus. Il dit aussi quelles données peuvent quitter le cabinet. Le déroulé est sur [ce que nous regardons chez vous](/#audit). La page [Vos données et l'IA](/donnees-ia/) dit ce qui peut partir vers une IA en ligne, et ce qui reste chez vous. Pendant la [formation d'initiation pour toute l'équipe](/formations/initiation-ia-equipe/), chacun choisit une tâche, une relance par exemple. Nous l'aidons à aller au bout.
 
 ## Questions fréquentes
 

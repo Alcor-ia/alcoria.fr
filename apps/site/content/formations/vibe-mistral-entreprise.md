@@ -34,4 +34,4 @@ Par défaut, les utilisateurs de Vibe entraînent les modèles et peuvent le cou
 Mistral héberge par défaut vos données dans l'Espace économique européen. Selon les fonctions utilisées, des données peuvent partir un temps hors de l'UE, chez des sous-traitants. Les clients Enterprise peuvent couper ces transferts ([Mistral, où sont stockées mes données](https://help.mistral.ai/en/articles/347629-where-do-you-store-my-data-or-my-organization-s-data)).
 
 ### Où en savoir plus sur les données ?
-Le [guide IA et données confidentielles](/guides/ia-donnees-confidentielles/) compare Vibe, Claude et ChatGPT.
+La page [Vos données et l'IA](/donnees-ia/) dit ce qui peut partir vers une IA en ligne, et ce qui reste chez vous.

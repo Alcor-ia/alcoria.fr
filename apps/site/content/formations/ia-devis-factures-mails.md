@@ -21,7 +21,7 @@ Pour un plombier qui finit ses devis le dimanche, ou une entreprise du bâtiment
 
 ## Vos documents restent confidentiels
 
-Un accord de confidentialité est signé dès le départ (Gabriel). Le [guide IA et données confidentielles](/guides/ia-donnees-confidentielles/) dit ce qui peut sortir de chez vous.
+Un accord de confidentialité est signé dès le départ (Gabriel). La page [Vos données et l'IA](/donnees-ia/) dit ce qui peut partir vers une IA en ligne, et ce qui reste chez vous.
 
 ## Questions fréquentes
 

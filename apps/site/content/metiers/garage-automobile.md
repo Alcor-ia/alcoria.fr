@@ -91,7 +91,7 @@ Elle ne diagnostique pas. Elle propose une piste à partir d'un bruit décrit au
 
 ## Par où commencer
 
-Commencez par la demande d'accord pour les travaux en plus. La première conversation part de ce que vous pensez de l'IA, méfiant ou curieux. Avec un garagiste méfiant, Tom montre d'abord l'outil sur cette seule demande d'accord. Chaque message passe par vous avant de partir chez le client. Le document remis dit ce que la plaque, le kilométrage et vos remises peuvent ou non quitter le garage. Le [guide sur les données confidentielles](/guides/ia-donnees-confidentielles/) détaille les options. La [formation devis, factures et relances](/formations/ia-devis-factures-mails/) se fait sur vos propres devis d'atelier. Le déroulé de la visite est sur [la page d'accueil](/#audit).
+Commencez par la demande d'accord pour les travaux en plus. La première conversation part de ce que vous pensez de l'IA, méfiant ou curieux. Avec un garagiste méfiant, Tom montre d'abord l'outil sur cette seule demande d'accord. Chaque message passe par vous avant de partir chez le client. Le document remis dit ce que la plaque, le kilométrage et vos remises peuvent ou non quitter le garage. La page [Vos données et l'IA](/donnees-ia/) dit ce qui peut partir vers une IA en ligne, et ce qui reste chez vous. La [formation devis, factures et relances](/formations/ia-devis-factures-mails/) se fait sur vos propres devis d'atelier. Le déroulé de la visite est sur [la page d'accueil](/#audit).
 
 ## Questions fréquentes
 

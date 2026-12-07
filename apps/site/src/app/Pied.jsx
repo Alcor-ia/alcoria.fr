@@ -20,8 +20,6 @@ export function Pied({ B, hubs = {} }) {
           {hubs.formations > 0 && <a href={`${B}formations/`}>Formations</a>}
           {hubs.metiers > 0 && <a href={`${B}ia-pour/`}>L'IA par métier</a>}
           {hubs.exemples > 0 && <a href={`${B}exemples/`}>Exemples d'outils</a>}
-          {hubs.guides > 0 && <a href={`${B}guides/`}>Guides</a>}
-          {hubs.blog > 0 && <a href={`${B}blog/`}>Blog</a>}
           <a href={`${B}a-propos/`}>À propos</a>
         </nav>
         <div className="pied-col">

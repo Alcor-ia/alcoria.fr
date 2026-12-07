@@ -35,7 +35,7 @@ Les skills écrits pendant la journée vous appartiennent. Les services se les p
 
 ## Vos documents restent confidentiels
 
-Un accord de confidentialité est signé dès le départ, et la classification de vos documents est respectée (Gabriel). Le [guide IA et données confidentielles](/guides/ia-donnees-confidentielles/) compare les offres de Claude et des autres outils.
+Un accord de confidentialité est signé dès le départ, et la classification de vos documents est respectée (Gabriel). La page [Vos données et l'IA](/donnees-ia/) dit ce qui peut partir vers une IA en ligne, et ce qui reste chez vous.
 
 ## Questions fréquentes
 
@@ -49,4 +49,4 @@ Un prix à la journée, affiché dans [nos tarifs](/#prix). Les abonnements Clau
 Pas directement : Alcoria n'est pas certifiée Qualiopi, et l'OPCO l'exige de l'organisme de formation. Posez-nous la question au moment du devis.
 
 ### Nos échanges servent-ils à entraîner les modèles ?
-Sur Claude Team et Enterprise, Anthropic n'entraîne pas par défaut ses modèles sur vos échanges ([Anthropic, mise à jour du 18 août 2026](https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-training)). Le détail des offres est dans notre [guide IA et données confidentielles](/guides/ia-donnees-confidentielles/).
+Sur Claude Team et Enterprise, Anthropic n'entraîne pas par défaut ses modèles sur vos échanges ([Anthropic, mise à jour du 18 août 2026](https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-training)). La page [Vos données et l'IA](/donnees-ia/) dit ce qui peut partir vers une IA en ligne, et ce qui reste chez vous.

@@ -18,6 +18,8 @@ Nom de fichier = adresse : minuscules, sans accents, tirets. Les fichiers `_*.md
 | `exemples/` | `/exemples/<slug>/` | titre, description, pour, famille (`manuel`, `dossier`, `tous`), outil, offre | idem |
 | `metiers/` | `/ia-pour/<slug>/` | voir `docs/seo/programmatique.md` | `pages-metiers` |
 
+**Rubriques en pause.** `blog/` et `guides/` ne sont ni construits ni liés, même avec `--drafts` : leurs noms sont dans `enPause` (`apps/site/site.config.json`). Les fichiers restent et `bun test` les vérifie toujours. Une page construite ne lie pas une rubrique en pause : le build et `bun test` échouent sinon. Pour réactiver une rubrique, retire son nom de `enPause`. Raison : Tom, 7 décembre 2026 (« tu peux virer la partie blog et guide, ça on l'activera plus tard quand on aura vraiment des articles à écrire »).
+
 `offre` renvoie à une ligne de la grille dans `site.config.json` : ne recopie jamais un prix dans le corps.
 
 ## Structure d'une page
