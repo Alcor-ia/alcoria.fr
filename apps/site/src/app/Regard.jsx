@@ -71,7 +71,7 @@ export function Page({ B, pages }) {
         <p><a href={page.essai} rel="noopener">Lire l'essai complet, 30&nbsp;minutes <span aria-hidden="true">↗</span></a></p>
       </Bloc>
 
-      <Fin B={B} titre="Parlons de votre&nbsp;entreprise" />
+      <Fin B={B} bouton="Écrivez-nous" titre="Parlons de votre&nbsp;entreprise" />
     </main>
   );
 }

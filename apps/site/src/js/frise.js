@@ -1,5 +1,5 @@
-const frise = document.querySelector('.frise');
-if (frise && 'ResizeObserver' in window && 'IntersectionObserver' in window) {
+// every frise of the page (the landing's example, the six months of /suivi-ia/) gets its own hand-drawn line
+if ('ResizeObserver' in window && 'IntersectionObserver' in window) document.querySelectorAll('.frise').forEach((frise, no) => {
   const etapes = [...frise.children];
   const large = matchMedia('(min-width: 1000px)');
   const ns = 'http://www.w3.org/2000/svg';
@@ -14,9 +14,9 @@ if (frise && 'ResizeObserver' in window && 'IntersectionObserver' in window) {
   const f = v => v.toFixed(1);
 
   const svg = el('svg', { class: 'frise-trace', 'aria-hidden': 'true' });
-  const masque = el('mask', { id: 'frise-masque', maskUnits: 'userSpaceOnUse' }, svg);
+  const masque = el('mask', { id: `frise-masque-${no}`, maskUnits: 'userSpaceOnUse' }, svg);
   const fil = el('path', { fill: 'none', stroke: '#fff', 'stroke-width': 18 }, masque);
-  const trait = el('path', { class: 'frise-trait', mask: 'url(#frise-masque)' }, svg);
+  const trait = el('path', { class: 'frise-trait', mask: `url(#frise-masque-${no})` }, svg);
   const ronds = etapes.map(() => el('path', { class: 'frise-rond' }, svg));
   const point = el('circle', { class: 'frise-point', r: 5 }, svg);
 
@@ -205,4 +205,4 @@ if (frise && 'ResizeObserver' in window && 'IntersectionObserver' in window) {
   large.addEventListener('change', caler);
   new ResizeObserver(caler).observe(frise);
   caler();
-}
+});

@@ -1,6 +1,6 @@
 import { Button } from './ui/button.jsx';
 import { Scene } from './Scene.jsx';
-import { lien } from './Offre.jsx';
+import { lien, Preuve } from './Offre.jsx';
 import { logiciels, fournisseurs, outilsIA } from './logos.js';
 import tailles from './logos-tailles.json';
 import { Marque } from './Marque.jsx';
@@ -24,15 +24,8 @@ export function Accueil({ B, contact, pages }) {
               <h1>Trouvons ensemble où l'IA vous fait gagner du&nbsp;temps</h1>
               <p className="sous">Conseil et formation IA, dans le Vaucluse et alentours. Nous commençons par un audit, puis formons vos équipes et, si besoin, fabriquons vos&nbsp;outils.</p>
               <div className="hero-cta">
-                <Button asChild><a href="#contact">Discutons de votre projet <span className="fl" aria-hidden="true">→</span></a></Button>
-                {/* the proof, up from the training section (Tom, 6 December 2026): the two figures of .claude/rules/copy.md rule 6 */}
-                <a className="preuve" href="#formation">
-                  <span className="preuve-note">
-                    <span className="etoiles" aria-hidden="true">★★★★★</span>
-                    <span><strong>4,8</strong><small>/5</small><span className="sr"> de note moyenne en fin de formation</span></span>
-                  </span>
-                  <span className="preuve-nb"><strong>+150</strong><small>personnes&nbsp;formées</small></span>
-                </a>
+                <Button asChild><a href="#contact">Parlons de votre projet <span className="fl" aria-hidden="true">→</span></a></Button>
+                <Preuve href="#formation" />
               </div>
             </div>
             <div className="hero-sym" aria-hidden="true">
@@ -109,7 +102,7 @@ export function Accueil({ B, contact, pages }) {
             <li><h3>L'outil</h3><p>Nous avons ensuite construit l'éditeur de rapports du cabinet. Le consultant cliquait sur «&nbsp;Mettre en page&nbsp;» ou «&nbsp;Améliorer cette section&nbsp;», et des agents faisaient le travail. L'éditeur reprenait seul les comptes rendus de mission et envoyait un résumé de chaque rapport au dirigeant. Les consultants l'essayaient au fur et à&nbsp;mesure.</p></li>
             <li><h3>La mesure</h3><p>Nous avons redemandé à chacun le temps que prenait la tâche, et s'il préférait la nouvelle façon de&nbsp;faire.</p></li>
             {/* GPT-Live-1: openai.com/index/introducing-gpt-live-1-in-the-api/ (2026-09-10); Claude Opus 5.5: anthropic.com/news/claude-opus-5-5 (2026-09-22); Voxtral 3: docs.mistral.ai/resources/release-note/2026-10-20-voxtral-3-audio-family-release (2026-10-20) */}
-            <li><h3>Le suivi</h3><p className="frise-duree">Chaque mois</p><p>Chaque mois, nous avons dit au cabinet ce qui changeait pour ses outils et son&nbsp;équipe.</p><div className="frise-mois"><p><b>Mois 1.</b> OpenAI a sorti GPT‑Live‑1, une voix qui écoute et parle en même temps. Nous avons proposé de l'essayer pour l'accueil&nbsp;téléphonique.</p><p><b>Mois 2.</b> Anthropic a sorti Claude Opus 5.5, plus doué pour le design. Nous avons montré aux consultants comment animer leurs&nbsp;présentations.</p><p><b>Mois 3.</b> Mistral a sorti Voxtral 3, qui transcrit les réunions. Nous l'avons proposé pour les comptes rendus clients, avec une heure de&nbsp;formation.</p></div></li>
+            <li><h3>Le suivi</h3><p className="frise-duree">Chaque mois</p><p>Chaque mois, nous avons dit au cabinet ce qui changeait pour ses outils et son&nbsp;équipe.</p><div className="frise-mois"><p><b>Mois 1.</b> OpenAI a sorti GPT‑Live‑1, une voix qui écoute et parle en même temps. Nous avons proposé de l'essayer pour l'accueil&nbsp;téléphonique.</p><p><b>Mois 2.</b> Anthropic a sorti Claude Opus 5.5. Nous avons montré aux consultants comment lui confier leurs&nbsp;présentations.</p><p><b>Mois 3.</b> Mistral a sorti Voxtral 3, qui transcrit les réunions. Nous l'avons proposé pour les comptes rendus clients, avec une heure de&nbsp;formation.</p></div></li>
           </ol>
         </div>
       </section>

@@ -25,7 +25,7 @@ const DOCUMENT = [
 export function Audit({ B, pages }) {
   return (
     <main id="top" className="audit-p">
-      <Tete B={B} bouton="Parler de votre audit" fil="L'audit" titre="Comment se passe l'audit"
+      <Tete B={B} bouton="Demander un audit" fil="L'audit" titre="Comment se passe l'audit"
         intro={<>Tom et Gabriel viennent dans vos locaux et passent du temps avec vos équipes. Ensuite, ils vous remettent un document. Il montre comment votre entreprise travaille aujourd'hui, puis ce que l'IA peut&nbsp;reprendre.</>}
         scene={{ nom: 'audit-carte', poster: 'audit-carte.webp', zoom: '1.1' }} />
 
@@ -65,7 +65,7 @@ export function Audit({ B, pages }) {
 
       <Suite href={lien(B, pages, 'formation-ia/', 'formation')}>Ensuite, nous formons vos&nbsp;équipes</Suite>
 
-      <Fin B={B} bouton="Demander un rendez-vous" titre={<>Parlons de l'audit de votre&nbsp;entreprise</>} />
+      <Fin B={B} bouton="Demander un audit" titre={<>Parlons de l'audit de votre&nbsp;entreprise</>} />
     </main>
   );
 }

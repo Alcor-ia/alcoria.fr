@@ -58,7 +58,7 @@ const EDITEUR = [
 export function Page({ B, pages }) {
   return (
     <main id="top" className="audit-p">
-      <Tete B={B} bouton="Parler de votre projet" fil={page.fil} titre={<>Des outils d'IA sur&nbsp;mesure</>}
+      <Tete B={B} bouton="Parlons de votre projet" fil={page.fil} titre={<>Des outils d'IA sur&nbsp;mesure</>}
         intro={<>Un outil sur mesure est un logiciel fait pour votre métier. Vos salariés donnent leurs consignes sur un écran simple, et des agents d'IA font l'essentiel du&nbsp;travail.</>}
         scene={{ nom: 'offre-outils', poster: 'offre-outils.webp' }} />
 
@@ -123,7 +123,7 @@ export function Page({ B, pages }) {
 
       <Suite href={lien(B, pages, 'suivi-ia/', 'suivi')}>Et chaque mois, nous vous disons ce qui&nbsp;change</Suite>
 
-      <Fin B={B} bouton="Décrire votre besoin" titre={<>Dites-nous quel outil vous&nbsp;manque</>} />
+      <Fin B={B} bouton="Décrivez votre besoin" titre={<>Dites-nous quel outil vous&nbsp;manque</>} />
     </main>
   );
 }

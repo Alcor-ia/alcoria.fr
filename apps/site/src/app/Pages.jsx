@@ -11,7 +11,7 @@ const Fil = ({ B }) => <nav className="fil" aria-label="Fil d'Ariane"><a href={B
 const Ecrire = ({ B }) => (
   <footer className="article-fin">
     <p>Vous voulez savoir ce que ça donnerait chez vous&nbsp;?</p>
-    <Button asChild><a href={`${B}contact/`}>Demander un rendez-vous <span className="fl" aria-hidden="true">→</span></a></Button>
+    <Button asChild><a href={`${B}contact/`}>Parlons de votre projet <span className="fl" aria-hidden="true">→</span></a></Button>
   </footer>
 );
 
