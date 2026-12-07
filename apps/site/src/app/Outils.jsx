@@ -79,7 +79,7 @@ export function Page({ B, pages }) {
       <Bloc id="demo" nom="La démo" titre={<>Essayez cet éditeur de&nbsp;rapports</>} large>
         <p>Chaque bouton fonctionne. Le cabinet Miralande et ses données sont&nbsp;inventés.</p>
         <div className="demo-outil">
-          <iframe src={`${B}demo/outil/`} title="Démo : l'outil de rapports de Miralande Conseil" loading="lazy"></iframe>
+          <iframe src={`${B}demo/outil/?integre`} title="Démo : l'outil de rapports de Miralande Conseil" loading="lazy"></iframe>
         </div>
         <p className="lien-detail demo-outil-lien"><a href={`${B}demo/outil/`} target="_blank" rel="noopener">Ouvrir la démo en plein écran <span aria-hidden="true">→</span></a></p>
         <p className="demo-outil-tel"><Button asChild><a href={`${B}demo/outil/`}>Ouvrir la démo <span className="fl" aria-hidden="true">→</span></a></Button></p>
