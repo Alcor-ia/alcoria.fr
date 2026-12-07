@@ -16,7 +16,7 @@
   const ETATS = ['Brouillon', 'En relecture', 'Relu par Marc', 'Validé par Claire', 'Partagé au client', 'Signé et archivé'];
 
   const doc = $('#doc'), defile = $('#defile'), quaiActions = $('#quai-actions'), activite = $('#activite');
-  const etat = { occupe: false, visite: false, attente: new Set(), envoi: 0, trace: [], depuis: 0, sale: false };
+  const etat = { appel: true, occupe: false, visite: false, attente: new Set(), envoi: 0, trace: [], depuis: 0, sale: false };
 
   const bouton = (nom) => $(`[data-action="${nom}"]`);
   const voir = (el, bloc = 'center') => el.scrollIntoView({ block: bloc, behavior: calme ? 'auto' : 'smooth' });
@@ -334,8 +334,22 @@
     return [r.left + r.width * (0.35 + 0.25 * Math.sin(t)), r.top + Math.min(r.height, 160) * (0.5 + 0.3 * Math.cos(t * 1.3)), etiquette(AGENTS[actif.dataset.agent])];
   }
 
+  function cibleAppel() {
+    const r = $('#visite').getBoundingClientRect();
+    if (!r.width) return null;
+    const t = calme ? 0 : performance.now() / 650;
+    return [r.left + r.width * 0.55 + 18 * Math.cos(t), r.bottom - 6 + 7 * Math.sin(t * 2), 'Je vous montre ?'];
+  }
+
+  function arreterAppel() {
+    if (!etat.appel) return;
+    etat.appel = false;
+    $('#visite').classList.remove('appel');
+    if (!etat.visite) robot.el.hidden = true;
+  }
+
   function animer() {
-    const c = etat.visite ? cibleAgent() : null;
+    const c = etat.visite ? cibleAgent() : etat.appel ? cibleAppel() : null;
     robot.el.hidden = !c;
     if (c) {
       if (robot.el.dataset.vu !== '1') { robot.x = c[0] + 60; robot.y = c[1] + 40; robot.el.dataset.vu = '1'; }
@@ -347,7 +361,7 @@
       p.y += (p.ty - p.y) * k;
       p.el.style.transform = `translate(${p.x}px, ${p.y}px)`;
     }
-    boucle = etat.visite ? requestAnimationFrame(animer) : 0;
+    boucle = etat.visite || etat.appel ? requestAnimationFrame(animer) : 0;
   }
 
   async function cliquer(b) {
@@ -373,6 +387,7 @@
 
   async function visite() {
     if (etat.sale) { location.hash = 'visite'; location.reload(); return; }
+    arreterAppel();
     etat.visite = true;
     document.documentElement.classList.add('en-visite');
     $('#visite').textContent = 'Arrêter la visite';
@@ -425,6 +440,10 @@
   $('#confidentiel').addEventListener('change', (e) => {
     $('#modele-redacteur').textContent = e.target.checked ? 'Mistral, sur le serveur du cabinet' : "Claude, par l'API Anthropic";
   });
+
+  document.addEventListener('pointerdown', (e) => { if (!e.target.closest('#visite')) arreterAppel(); });
+  $('#visite').classList.add('appel');
+  setTimeout(() => { if (etat.appel && !boucle) animer(); }, 1200);
 
   if (location.hash === '#visite') {
     history.replaceState(null, '', location.pathname);

@@ -40,6 +40,8 @@ body[data-vue="jour"] .cote-nav [data-aller="jour"], body[data-vue="rapport"] .c
 @keyframes pouls { 50% { opacity: .35; } }
 .lien { color: var(--t2); padding: 6px 10px; border-radius: 7px; transition: color .15s; }
 .lien:hover { color: var(--encre); }
+.lien.appel { color: var(--encre); background: #fdf1d4; box-shadow: inset 0 0 0 1px #f3d48a; font-weight: 600; animation: appel 2.4s ease-in-out infinite; }
+@keyframes appel { 0%, 100% { box-shadow: inset 0 0 0 1px #f3d48a, 0 0 0 0 rgba(250, 187, 60, .45); } 50% { box-shadow: inset 0 0 0 1px #f3d48a, 0 0 0 6px rgba(250, 187, 60, 0); } }
 .mention { margin-top: auto; padding: 0 10px; color: var(--t3); font-size: 12px; line-height: 1.5; }
 
 .zone { position: relative; display: flex; flex-direction: column; min-width: 0; min-height: 0; height: 100dvh; }
