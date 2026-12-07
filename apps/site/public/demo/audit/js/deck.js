@@ -1,3 +1,4 @@
+if (window.top !== window.self) document.documentElement.classList.add('integre');
 // Slide engine: keyboard, buttons, progress line, wheel, swipe, steps inside a slide, address #slide.step.
 (function () {
   const slides = [...document.querySelectorAll('.slide')], N = slides.length, body = document.body;
@@ -8,7 +9,7 @@
   for (const sel of ['.moments li', '.sommaire li', '.obj', '.frise-l', '.reseau-col.entre li', '.reseau-col.sort li']) document.querySelectorAll(sel).forEach((e, k) => e.style.setProperty('--i', k));
 
   const carte1 = Carte(document.getElementById('carte-1'), document.getElementById('fiche-1'));
-  const carte2 = Carte(document.getElementById('carte-2'), document.getElementById('fiche-2'), { ia: true, aller: n => va(i, n) });
+  const carte2 = Carte(document.getElementById('carte-2'), document.getElementById('fiche-2'), { aller: n => { if (slides[i].id === 's-carte-ia') va(i, n); } });
 
   const rang = id => slides.findIndex(x => x.id === id);
   Outil.monter({ aller: n => va(rang('s-outil'), n) });
@@ -25,9 +26,9 @@
     (function f(t) { const k = Math.min(1, (t - t0) / 900); b.textContent = Math.round(but * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(f); })(t0);
   }
 
-  function etapes(sl) {
+  function etapes(sl, change) {
     sl.querySelectorAll('[data-step]').forEach(e => e.classList.toggle('on', +e.dataset.step <= s));
-    if (sl.id === 's-carte-ia') carte2.etape(s);
+    if (sl.id === 's-carte-ia') carte2.etat(s >= 1, change);
     if (sl.id === 's-priorites') Pentes.on(s >= 1);
     if (sl.id === 's-outil') Outil.etape(s);
     if (sl.id === 's-annees') sl.querySelector('.annees-axe i').style.setProperty('--av', [.2, .62, 1][s]);
@@ -40,9 +41,11 @@
     body.classList.toggle('sur-nuit', sl.classList.contains('nuit')); body.classList.toggle('sur-couv', i === 0);
     [...fil.children].forEach((b, j) => { b.classList.toggle('ici', j === i); b.classList.toggle('vu', j < i); });
     ou.textContent = (i + 1) + ' / ' + N; prec.disabled = i === 0 && s === 0; suiv.disabled = i === N - 1 && s === pas(sl);
-    etapes(sl);
+    etapes(sl, change);
     if (change) {
       sl.scrollTop = 0;
+      if (sl.id === 's-carte') { carte1.etat(false, true); carte1.arrive(); }
+      if (sl.id === 's-carte-ia') carte2.arrive(s === 0);
       sl.querySelectorAll('[data-compte]').forEach(compte);
       if (sl.id === 's-priorites') Pentes.dessine();
       if (sl.id === 's-connexions') Outil.fils();
