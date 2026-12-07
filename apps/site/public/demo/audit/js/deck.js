@@ -65,6 +65,11 @@ if (window.top !== window.self) document.documentElement.classList.add('integre'
     else if (k === 'f' || k === 'F') { if (document.fullscreenElement) document.exitFullscreen(); else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {}); }
   });
 
+  addEventListener('message', ev => {
+    if (ev.source !== parent || ev.origin !== location.origin) return;
+    if (ev.data === 'deck:suiv') avance(); else if (ev.data === 'deck:prec') recule();
+  });
+
   // wheel: one notch, one step, unless the slide itself has to scroll
   let repos = 0, somme = 0;
   addEventListener('wheel', ev => {
