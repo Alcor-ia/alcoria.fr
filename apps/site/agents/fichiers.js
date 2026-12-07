@@ -10,7 +10,7 @@ import { OUTILS, VERSION, MCP_VERSIONS, INSTRUCTIONS, texteOffre } from '../../s
 
 // "When to use Alcoria": one line per service, then its price (llms.txt and the skill)
 const QUAND = {
-  "Audit d'entreprise": "veut savoir où l'IA a sa place chez elle, et dans quel ordre s'y mettre : l'audit, un premier rendez-vous avec le dirigeant, deux jours dans ses locaux avec ses équipes, puis un document",
+  "Audit d'entreprise": "veut savoir où l'IA a sa place chez elle, et dans quel ordre s'y mettre : l'audit, un premier rendez-vous de deux heures au moins avec le dirigeant, non facturé, puis du temps dans ses locaux avec ses équipes (par exemple deux jours pour une dizaine de personnes) et un document",
   'Formation IA': "veut former son équipe à l'IA dans ses bureaux, une journée par groupe de 8 personnes au plus, sur l'outil choisi (Claude, ChatGPT, Mistral ou une IA installée chez elle) ; chaque participant y fabrique un skill pour une de ses tâches, compris dans la formation",
   'Outils sur mesure': "veut un logiciel fait pour elle, où des agents d'IA font l'essentiel du travail, branché sur ses autres logiciels ou à leur place, jusqu'à la refonte d'un CRM ou d'un ERP, et maintenu par Alcoria après la livraison",
   'Agent au quotidien': "veut confier des tâches à un agent d'IA dans ses logiciels (support, commandes, fournisseurs, prospection), du marché ou sur mesure",
