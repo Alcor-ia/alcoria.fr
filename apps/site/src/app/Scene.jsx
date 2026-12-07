@@ -5,7 +5,7 @@ export function Scene({ B, nom, poster, dpr, zoom, plein, differe }) {
   const url = `url(${B}p/${poster})`;
   return (
     <div className="scene" data-scene={nom} data-plein={plein ? '' : undefined} data-dpr={dpr} data-zoom={zoom}
-      data-video={`${B}v/${nom}.mp4`} data-anim={`${B}a/${nom}.avif`} data-poster={differe ? url : undefined}
+      data-video={`${B}v/${nom}.mp4`} data-anim={`${B}a/${nom}.webp`} data-poster={differe ? url : undefined}
       style={differe ? undefined : { backgroundImage: url }} />
   );
 }

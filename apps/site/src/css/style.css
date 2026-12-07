@@ -204,11 +204,9 @@ p { text-wrap: pretty; }
 /* v1.6: bigger hero symbol (live scene zoomed via data-zoom; videos and poster scaled) */
 /* The poster, the phone video and the live scene draw the symbol at the same size, so nothing jumps or shows
    twice when one replaces the other. The box is square; the live scene uses data-zoom 1.75 times
-   (1 / (16/9))^0.8 (scenes3d.js, resize), which is 1.105: the 16:9 video, in cover, is scaled by that much, and
-   the poster, sized on the width, by 1.105 × 16/9 = 196%. (On phones the video stays in place until the live
-   scene replaces it, scenes3d.js, relais and frame.) */
+   (1 / (16/9))^0.8 (scenes3d.js, resize), which is 1.105: the 16:9 poster, sized on the width, is scaled by
+   1.105 × 16/9 = 196%. The video is that middle square already (meta.video of fusion-or.js). */
 .hero-sym .scene { background-size: 196%; -webkit-mask-image: radial-gradient(closest-side, #000 78%, transparent); mask-image: radial-gradient(closest-side, #000 78%, transparent); }
-.hero-sym .scene .vid { transform: scale(1.105); }
 
 /* v1.7 blog: article pages and index. Reading column ~68ch, same type and palette as the landing. */
 .nav-droite { display: flex; align-items: center; gap: clamp(14px, 2.4vw, 28px); }
@@ -869,7 +867,7 @@ p { text-wrap: pretty; }
 .agent-anatomie .scene { position: absolute; inset: 0; background-color: var(--papier); -webkit-mask-image: radial-gradient(closest-side, #000 74%, transparent); mask-image: radial-gradient(closest-side, #000 74%, transparent); }
 @media (max-width: 900px) { .agent-anatomie { width: auto; max-width: none; margin-inline: calc(-1 * var(--gl)) calc(-1 * var(--gr)); } }
 @media (max-width: 700px) and (orientation: portrait) {
-  .hero-sym { display: none; }
+  .hero-sym { width: min(52vw, 24svh); margin-bottom: clamp(4px, 1.5svh, 16px); }
   .hero-grid { align-content: center; padding-bottom: clamp(104px, 16svh, 140px); }
 }
 
