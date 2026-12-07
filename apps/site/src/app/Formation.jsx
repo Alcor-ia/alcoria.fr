@@ -7,8 +7,10 @@ import cfg from '../../site.config.json';
 // passent `brouillon` à false après relecture (CLAUDE.md, « Le contenu naît en brouillon »).
 //
 // Sources de chaque fait :
-// - En-tête : plus de 150 personnes formées, du développement aux RH en passant par le marketing, note moyenne
-//   de 4,81/5 au questionnaire de fin de formation (.claude/rules/copy.md règle 6, chiffres de l'accueil).
+// - En-tête : la phrase ne dit que qui a été formé (développeurs, RH, marketing : chiffres de l'accueil, Base
+//   Alcoria). Le nombre (plus de 150) et la note (4,81/5, .claude/rules/copy.md règle 6) sont dans le bloc de
+//   preuve de l'accueil, à côté du bouton (Tom, 7 décembre 2026 : « le nombre et la moyenne remet le social
+//   proof comme landing page »).
 // - « Une formation qu'on a déjà donnée » : Base Alcoria, 3 décembre 2026 (formation donnée en interne : théorie
 //   sur le fonctionnement d'un modèle de langue, ses capacités, biais et failles, puis pratique accompagnée où
 //   chacun mène une de ses tâches au bout ; profils développeurs, RH, marketing ; après, chacun sait quelles
@@ -56,8 +58,8 @@ const montant = s => {
 export function Page({ B, pages }) {
   return (
     <main id="top" className="audit-p">
-      <Tete B={B} bouton="Parler de votre formation" fil={page.fil} titre={<>Former vos équipes à&nbsp;l'IA</>}
-        intro={<>Tom et Gabriel ont formé plus de 150 personnes à l'IA, parmi des développeurs, des RH et des équipes marketing. En fin de formation, les participants leur ont donné en moyenne 4,81 sur&nbsp;5.</>}
+      <Tete B={B} preuve bouton="Demander une formation" fil={page.fil} titre={<>Former vos équipes à&nbsp;l'IA</>}
+        intro={<>Tom et Gabriel ont déjà formé à l'IA des développeurs, des RH et des équipes&nbsp;marketing.</>}
         scene={{ nom: 'offre-formation', poster: 'offre-formation.webp' }} />
 
       <Bloc id="deja" nom="Déjà donnée" titre={<>Le déroulé d'une formation que nous avons&nbsp;donnée</>}>

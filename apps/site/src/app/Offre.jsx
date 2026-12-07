@@ -7,12 +7,30 @@ import { Scene } from './Scene.jsx';
 // on the left (sticky on desktop), the text on the right, the price, the way to the next offer and the contact
 // band. Each section names itself for the side index, as on the landing. Styles: .audit-p-* in style.css.
 
-export const Contact = ({ B, children = 'Demander un rendez-vous' }) => (
+// Button labels: .claude/rules/copy.md rule 14 (« Demander… », « Parlons de… » or an imperative, 2 to 4 words).
+export const Contact = ({ B, children = 'Parlons de votre projet' }) => (
   <Button asChild><a href={`${B}#contact`}>{children} <span className="fl" aria-hidden="true">→</span></a></Button>
 );
 
-/** header: breadcrumb, h1, one paragraph, the contact button (bouton = its label, contact={false} drops it); the scene on the right */
-export function Tete({ B, fil, titre, intro, scene, contact = true, bouton }) {
+/** the proof of the landing's hero (Tom, 6 and 7 December 2026): the rating (4,8, Tom's rounding of 4,81) and the
+    number of people trained, the two figures of .claude/rules/copy.md rule 6. Plain text, gold figures, no border
+    or fill. A link when href is given. Styles: .preuve */
+export function Preuve({ href }) {
+  const E = href ? 'a' : 'p';
+  return (
+    <E className="preuve" href={href}>
+      <span className="preuve-note">
+        <span className="etoiles" aria-hidden="true">★★★★★</span>
+        <span><strong>4,8</strong><small>/5</small><span className="sr"> de note moyenne en fin de formation</span></span>
+      </span>
+      <span className="preuve-nb"><strong>+150</strong><small>personnes&nbsp;formées</small></span>
+    </E>
+  );
+}
+
+/** header: breadcrumb, h1, one paragraph, the contact button (bouton = its label, contact={false} drops it) with
+    the proof next to it when preuve is set; the scene on the right */
+export function Tete({ B, fil, titre, intro, scene, contact = true, bouton, preuve }) {
   return (
     <section className="audit-p-tete" data-sommaire={fil}>
       <div className="audit-p-tete-grid">
@@ -20,7 +38,7 @@ export function Tete({ B, fil, titre, intro, scene, contact = true, bouton }) {
           <nav className="fil" aria-label="Fil d'Ariane"><a href={B || './'}>Accueil</a> / {fil}</nav>
           <h1>{titre}</h1>
           {intro && <p className="grand">{intro}</p>}
-          {contact && <p><Contact B={B}>{bouton}</Contact></p>}
+          {contact && <div className="hero-cta"><Contact B={B}>{bouton}</Contact>{preuve && <Preuve />}</div>}
         </div>
         <div className="audit-p-sym" aria-hidden="true">
           <Scene B={B} dpr="1.5" {...scene} />
