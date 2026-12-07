@@ -8,4 +8,3 @@ export const logiciels = [
 ].map(([nom, id]) => ({ nom, id }));
 export const fournisseurs = [{ nom: 'Anthropic', id: 'anthropic', typo: true }, { nom: 'OpenAI', id: 'openai' }, { nom: 'Mistral AI', id: 'mistral' }, { nom: 'Gemini', id: 'gemini' }, { nom: 'Llama', id: 'meta' }, { nom: 'Hugging Face', id: 'huggingface' }];
 export const outilsIA = [{ nom: 'Claude Code', id: 'claude' }, { nom: 'Codex', id: 'codex' }, { nom: 'Cursor', id: 'cursor' }, { nom: 'Antigravity', id: 'antigravity' }, { nom: 'Ollama', id: 'ollama' }];
-export const agents = [{ nom: 'Hermes Agent', id: 'hermesagent' }, { nom: 'OpenClaw', id: 'openclaw' }, { nom: 'Manus', id: 'manus' }, { nom: 'Grok Bot', id: 'grokbot' }];

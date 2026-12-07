@@ -2,17 +2,21 @@
 // becomes a thin slab, slightly tilted, softly lit, on a transparent background.
 //   bun tools/logos-3d.js            writes public/logos/<id>.webp (2x) and src/app/logos-tailles.json (displayed sizes)
 //   bun tools/logos-3d.js --planche fichier.png   also one sheet with every logo, to check them by eye
-// The list comes from src/app/logos.js. Chromium: CHROME_PATH, like tools/logo-3d.js.
-import { mkdirSync, writeFileSync, rmSync, existsSync, readdirSync } from 'node:fs';
+//   bun tools/logos-3d.js --seuls hermes,grok     only these, the others keep their file and their size
+// The list comes from src/app/logos.js and from the agents of src/app/agents-connus.js. Chromium: CHROME_PATH,
+// like tools/logo-3d.js.
+import { mkdirSync, writeFileSync, readFileSync, rmSync, existsSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { chromium } from 'playwright';
-import { logiciels, fournisseurs, outilsIA, agents } from '../src/app/logos.js';
+import { logiciels, fournisseurs, outilsIA } from '../src/app/logos.js';
+import { AGENTS } from '../src/app/agents-connus.js';
 
 // sizes in CSS pixels as displayed; the files are twice that
 const REGLAGES = { base: 64, rx: -13, ry: -15, ep: 7, biseau: 1.3, marge: [12, 16, 26, 16], qualite: 0.86 };
 const sources = path.resolve('tools/logos'), sortie = path.resolve('public/logos');
 const args = process.argv.slice(2);
 const planche = args.includes('--planche') ? path.resolve(args[args.indexOf('--planche') + 1]) : null;
+const seuls = args.includes('--seuls') ? args[args.indexOf('--seuls') + 1].split(',') : null;
 
 const tmp = path.resolve('.rendu/logos-3d');
 rmSync(tmp, { recursive: true, force: true }); mkdirSync(tmp, { recursive: true });
@@ -152,8 +156,11 @@ pg.on('pageerror', e => console.error('erreur de page :', e.message));
 await pg.goto(`http://127.0.0.1:${srv.port}/`);
 await pg.waitForFunction(() => window.__logo, null, { timeout: 120000 });
 
-const ids = [...new Set([...logiciels, ...fournisseurs, ...outilsIA, ...agents].map(l => l.id))];
-const fichiers = readdirSync(sources), tailles = {}, vues = [];
+// made for the agents' page and not named in a list yet
+const AUTRES = ['claudecode'];
+const fichierTailles = path.resolve('src/app/logos-tailles.json');
+const ids = [...new Set([...logiciels, ...fournisseurs, ...outilsIA].map(l => l.id).concat(AGENTS.map(a => a.logo), AUTRES))].filter(id => !seuls || seuls.includes(id));
+const fichiers = readdirSync(sources), tailles = seuls ? JSON.parse(readFileSync(fichierTailles, 'utf8')) : {}, vues = [];
 let total = 0;
 mkdirSync(sortie, { recursive: true });
 for (const id of ids) {
@@ -164,7 +171,7 @@ for (const id of ids) {
   writeFileSync(path.join(sortie, `${id}.webp`), buf);
   tailles[id] = [l, h]; total += buf.length; vues.push(`<img src="${url}" width="${l}" height="${h}" title="${id}">`);
 }
-writeFileSync(path.resolve('src/app/logos-tailles.json'), `${JSON.stringify(tailles)}\n`);
+writeFileSync(fichierTailles, `${JSON.stringify(tailles)}\n`);
 console.log(`${ids.length} logos, ${Math.round(total / 1024)} ko`);
 if (planche) {
   await pg.setViewportSize({ width: 1400, height: 900 });

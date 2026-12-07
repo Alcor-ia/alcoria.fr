@@ -1,7 +1,8 @@
 import { Tete, Bloc, Liste, Prix, Suite, Fin, lien } from './Offre.jsx';
+import { Marque } from './Marque.jsx';
 import { Scene } from './Scene.jsx';
-import { AgentSchema } from './AgentSchema.jsx';
-import { AgentsConnus } from './AgentsConnus.jsx';
+import { AnatomieAgent, AgentsConnus } from './AgentSchema.jsx';
+import { AGENTS } from './agents-connus.js';
 
 // « Un agent au quotidien », page /agent-ia/ (demandée par Tom le 5 décembre 2026).
 // Faits : le message de Tom du 5 décembre 2026 (« automatiser des tâches complexes : trier et répondre au
@@ -11,6 +12,11 @@ import { AgentsConnus } from './AgentsConnus.jsx';
 // accès, tâche écrite comme il la fait, exemples, corrections jusqu'au bon résultat, validation humaine à
 // chaque étape ; un outil testé presque le jour même) et ses commentaires sur l'accueil (n° 9 et 20 : l'IA
 // exécute, l'humain supervise, juge et porte la responsabilité). Prix : celui de l'accueil, à valider par Gabriel.
+// Les agents du marché et le sur-mesure : commentaire de Tom sur cette page (7 décembre 2026 : « rajouter les
+// logos de tous les types d'agents », « on peut aussi en construire des sur mesure adaptés au besoin ») et son
+// message du 2 décembre 2026 (quand un skill ne suffit pas, Alcoria construit une interface, un serveur ou des
+// agents sur mesure, par exemple avec un Mistral hébergé chez le client, puis forme l'équipe). Les faits sur
+// chaque agent du marché sont dans agents-connus.js, avec leur source.
 //
 // Brouillon : construite seulement avec --drafts, en noindex, hors du sitemap et de llms.txt. Tom ou Gabriel
 // passent `brouillon` à false après relecture (CLAUDE.md, « Le contenu naît en brouillon »).
@@ -19,22 +25,12 @@ import { AgentsConnus } from './AgentsConnus.jsx';
 //   marketing ? Un exemple de tâche par ligne rendrait la liste plus parlante.
 // QUESTION: (Tom) certaines tâches peuvent-elles tourner sans validation humaine, ou la personne valide-t-elle tout ?
 // QUESTION: (Tom) « vous le testez presque le jour même » (Base Alcoria, outils sur mesure) vaut-il aussi pour un agent ?
-//
-// Sections « De quoi est fait un agent », « Les agents qui existent déjà » et « Ou un agent fait pour vous » :
-// demandées par Tom le 7 décembre 2026 (« les logos de tous les types d'agents […] en expliquant qu'on peut aussi en
-// construire des sur mesure adaptés au besoin »). La définition de l'agent est publique ; la liste vient des pages
-// des éditeurs, lues le 7 décembre 2026 (liens dans AGENTS).
-// QUESTION: (Tom) quand conseillez-vous un agent du marché, et quand en construisez-vous un ?
-// QUESTION: (Tom) mettez-vous en place des agents qui tournent chez leur éditeur (Dots, Grok Bot) ? Le bloc
-//   « logiciels » dit qu'il fonctionne sur votre serveur ou chez un hébergeur européen.
-// QUESTION: (Tom) l'agent sur mesure part-il d'un outil de la liste (Hermes Agent, OpenClaw, n8n, Claude Code) ?
-// QUESTION: (Gabriel) « à partir de 390 € HT par mois » vaut-il aussi pour un agent sur mesure ?
 export const page = {
   chemin: 'agent-ia/',
   titre: 'Agent IA au quotidien, branché sur vos logiciels',
   fil: 'Un agent au quotidien',
   prix: { min: 390, mois: true },
-  description: "Un agent d'IA branché sur vos logiciels trie le support et y répond, suit commandes et fournisseurs, prospecte. Vous validez son travail.",
+  description: "Ce qu'est un agent d'IA, de quoi il est fait et ce qu'il fait dans vos logiciels. Nous branchons un agent du marché ou en construisons un sur mesure.",
   brouillon: false,
 };
 
@@ -47,19 +43,6 @@ const TACHES = [
   'Prendre en charge des tâches de\u00a0marketing.',
 ];
 
-const AGENTS = [
-  { nom: 'Hermes Agent', editeur: 'Nous Research', id: 'hermesagent', etiquette: 'Chez vous', texte: 'Un assistant qui garde la mémoire de son travail et se pilote par\u00a0messagerie.', lien: 'https://hermes-agent.nousresearch.com' },
-  { nom: 'OpenClaw', editeur: 'OpenClaw Foundation', id: 'openclaw', etiquette: 'Chez vous', texte: 'Un assistant installé sur votre ordinateur, que vous pilotez depuis WhatsApp ou\u00a0Slack.', lien: 'https://openclaw.ai' },
-  { nom: 'Claude Code', editeur: 'Anthropic', id: 'claude', etiquette: "Chez vous ou chez l'éditeur", texte: 'Un agent qui travaille surtout sur du code et des\u00a0fichiers.', lien: 'https://code.claude.com/docs/en/overview' },
-  { nom: 'Claude Cowork', editeur: 'Anthropic', id: 'claude', etiquette: "Chez vous ou chez l'éditeur", texte: 'Il travaille dans les dossiers et les logiciels que vous\u00a0choisissez.', lien: 'https://claude.com/product/cowork' },
-  { nom: 'Dots', editeur: 'OpenAI', id: 'openai', etiquette: "Chez l'éditeur", texte: 'Des agents toujours en marche, reliés à vos\u00a0applications.', lien: 'https://openai.com/index/introducing-dots/' },
-  { nom: 'Codex', editeur: 'OpenAI', id: 'codex', etiquette: "Chez vous ou chez l'éditeur", texte: 'Un agent pour le\u00a0code.', lien: 'https://github.com/openai/codex' },
-  { nom: 'Grok Bot', id: 'grokbot', etiquette: "Chez l'éditeur", texte: 'Des agents qui travaillent dans vos applications et vous demandent votre\u00a0accord.', lien: 'https://x.ai/news/introducing-grok-bot' },
-  { nom: 'Vibe', editeur: 'Mistral AI', id: 'mistral', etiquette: "Chez vous ou chez l'éditeur", texte: 'Un agent pour le bureau et le code, qui présente son plan avant de\u00a0commencer.', lien: 'https://mistral.ai/fr/products/vibe/' },
-  { nom: 'Manus', id: 'manus', etiquette: "Chez l'éditeur", texte: "Un agent qui mène une tâche jusqu'au\u00a0bout.", lien: 'https://manus.im/docs/introduction/welcome' },
-  { nom: 'n8n', id: 'n8n', etiquette: "Chez vous ou chez l'éditeur", texte: 'Un atelier pour assembler vos propres agents et les relier à vos\u00a0logiciels.', lien: 'https://github.com/n8n-io/n8n' },
-];
-
 export function Agent({ B, pages }) {
   return (
     <main id="top" className="audit-p">
@@ -67,38 +50,48 @@ export function Agent({ B, pages }) {
         intro={<>Un agent d'IA est un programme qui fait certaines de vos tâches, dans les logiciels que vous utilisez&nbsp;déjà.</>}
         scene={{ nom: 'agent-logiciels', poster: 'agent-logiciels.webp' }} />
 
+      {/* what an agent is, on a task from Tom's list (support, orders) */}
+      <Bloc id="agent" nom="Un agent" titre={<>Ce qu'est un&nbsp;agent</>}>
+        <p>Vous posez une question à <Marque B={B} nom="openai">ChatGPT</Marque>, il vous répond. Un agent reçoit une tâche et la mène jusqu'au&nbsp;bout.</p>
+        <p>Prenez une demande de client reçue par mail. L'agent la lit, retrouve la commande dans votre logiciel et prépare la réponse. Puis il vous la&nbsp;soumet.</p>
+        <p>Il décide lui-même de l'étape suivante et vérifie son résultat. Cette capacité s'appelle l'agentivité.</p>
+      </Bloc>
+
+      <Bloc id="anatomie" nom="De quoi il est fait" fond large titre={<>De quoi est fait un&nbsp;agent</>}>
+        <AnatomieAgent B={B} />
+        <div className="agent-anatomie" aria-hidden="true"><Scene B={B} nom="agent-anatomie" poster="agent-anatomie.webp" differe /></div>
+      </Bloc>
+
       <Bloc id="taches" nom="Ses tâches" titre={<>Ce que vous pouvez confier à un&nbsp;agent</>}>
         <Liste items={TACHES.map(t => [null, t])} />
         <p>Pendant <a href={lien(B, pages, 'audit/', 'audit')}>l'audit</a>, nous repérons les tâches qu'un agent peut reprendre chez&nbsp;vous.</p>
       </Bloc>
 
-      <Bloc id="pieces" nom="Ses pièces" fond large titre={<>De quoi est fait un&nbsp;agent</>}>
-        <p>ChatGPT répond à une question, puis attend la suivante. Un agent reçoit un but et choisit lui-même les étapes pour l'atteindre. Cette capacité s'appelle l'agentivité.</p>
-        <AgentSchema />
-        <div className="agent-anatomie" aria-hidden="true"><Scene B={B} nom="agent-anatomie" poster="agent-anatomie.webp" differe /></div>
-      </Bloc>
-
-      <Bloc id="agents-existants" nom="Ceux qui existent" large titre={<>Les agents qui existent&nbsp;déjà</>}>
-        <p>Certains s'installent sur votre ordinateur ou votre serveur. D'autres travaillent sur les machines de leur&nbsp;éditeur.</p>
+      {/* the agents on the market (agents-connus.js); Alcoria first plugs into what the client already has */}
+      <Bloc id="marche" nom="Les agents du marché" fond large titre={<>Les agents qui existent&nbsp;déjà</>}>
+        <p>Plusieurs éditeurs proposent des agents prêts à l'emploi.</p>
         <AgentsConnus B={B} items={AGENTS} />
-        <p>Chez l'éditeur, vos messages et vos dossiers passent par ses machines. Installé chez vous, l'agent garde sa mémoire sur place. Mais s'il appelle une IA en ligne, ce qu'il lit part chez son&nbsp;fournisseur.</p>
+        <p>Si votre équipe en utilise déjà un, nous partons de&nbsp;celui-là.</p>
       </Bloc>
 
-      <Bloc id="sur-mesure" nom="Sur mesure" fond titre={<>Ou un agent fait pour&nbsp;vous</>}>
-        <p>Nous pouvons aussi construire un agent pour une de vos&nbsp;tâches.</p>
-        <p>Il est fait des mêmes pièces. Nous écrivons ses instructions et réglons ses accès, par exemple pour suivre vos&nbsp;commandes.</p>
+      {/* Tom, 7 December 2026 (custom agents, fitted to the need) and 2 December 2026 (a self-hosted Mistral
+          when the data must stay in, then the team is trained) */}
+      <Bloc id="sur-mesure" nom="Sur mesure" titre={<>Nous construisons aussi des agents sur&nbsp;mesure</>}>
+        <p>Un agent du marché ne couvre pas toujours votre besoin. Nous en <a href={lien(B, pages, 'outils-sur-mesure/', 'outils')}>construisons alors un</a> pour votre&nbsp;tâche.</p>
+        <p>Si vos données doivent rester chez vous, il peut fonctionner avec un modèle <Marque B={B} nom="mistral">Mistral</Marque> installé sur votre&nbsp;serveur.</p>
+        <p>Ensuite, nous formons votre équipe à travailler avec&nbsp;lui.</p>
       </Bloc>
 
       {/* Tom, 5 December 2026: no redevelopment, the agent is plugged in the right places; it runs on the
           client's server or at a European cloud host Alcoria sets up (Alcoria hosts nothing itself) */}
-      <Bloc id="logiciels" nom="Vos logiciels" titre={<>L'agent se branche sur vos&nbsp;logiciels</>}>
-        <p>Il fonctionne sur votre serveur. Sinon, nous l'installons chez un hébergeur&nbsp;européen.</p>
+      <Bloc id="logiciels" nom="Vos logiciels" fond titre={<>L'agent se branche sur vos&nbsp;logiciels</>}>
+        <p>L'agent que nous installons fonctionne sur votre serveur, ou chez un hébergeur&nbsp;européen.</p>
         <p>Avant de le brancher, nous faisons le point avec vous sur <a href={lien(B, pages, 'donnees-ia/', 'donnees')}>vos données confidentielles</a>.</p>
       </Bloc>
 
       {/* how Tom teaches a task to an agent (Base Alcoria): written here in broad strokes only, since no agent
           has been set up at a client yet (Tom, 5 December 2026: hypotheses, do not freeze them) */}
-      <Bloc id="mise-en-place" nom="La mise en place" fond titre={<>Comment nous le mettons en&nbsp;place</>}>
+      <Bloc id="mise-en-place" nom="La mise en place" titre={<>Comment nous le mettons en&nbsp;place</>}>
         <p>Nous lui apprenons la tâche comme vous la faites, à partir de vos exemples. Puis nous le corrigeons jusqu'à ce que le résultat vous&nbsp;convienne.</p>
       </Bloc>
 

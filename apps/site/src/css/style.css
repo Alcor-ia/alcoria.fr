@@ -830,53 +830,87 @@ p { text-wrap: pretty; }
   40% { transform: perspective(12em) translateY(-.22em) rotateY(180deg) rotateX(12deg) scale(1.3); }
   to { transform: perspective(12em) rotateY(360deg); }
 }
-/* /agent-ia/: the agents on the market (AgentsConnus.jsx), no frame and no shadow: a rule above each, the 3D logo, the name */
-.agents-connus { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15em), 1fr)); gap: clamp(28px, 3vw, 48px) clamp(24px, 3vw, 56px); }
-.agents-connus li { border-top: 1px solid var(--trait); padding-top: clamp(10px, 1.2vw, 16px); }
-.agents-connus-logo { display: flex; align-items: center; height: 6.8em; margin-left: -1em; font-size: clamp(10px, .95vw, 13px); }
-.agents-connus-logo img { flex: none; height: auto; max-width: none; }
-.agents-connus h3 { font: 800 clamp(1.2rem, 1.6vw, 1.55rem)/1.1 var(--f-titre); letter-spacing: -.03em; }
-.agents-connus h3 a { text-decoration: none; }
-.agents-connus h3 a:hover { color: var(--orfonce); }
-.agents-connus p { margin-top: 8px; color: var(--texte2); font-size: clamp(.98rem, 1.1vw, 1.1rem); max-width: 26em; }
-.agents-connus .agents-connus-ed { margin-top: 4px; font: 600 .86rem/1.3 var(--f-texte); color: var(--gris); }
-.agents-connus-ed span + span::before { content: "\00a0· "; }
-@media (max-width: 560px) {
-  .agents-connus { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .agents-connus-ed span { display: block; }
-  .agents-connus-ed span + span::before { content: none; }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .agents-connus li:hover img, .agents-connus li:focus-within img { animation: marque-tour .9s var(--ease); }
-}
 /* /agent-ia/: the frame of the scene agent-anatomie, inside a section */
 .agent-anatomie { position: relative; width: 100%; max-width: min(1100px, 130svh); aspect-ratio: 16 / 9; margin-top: clamp(16px, 2vw, 32px); }
 .agent-anatomie .scene { position: absolute; inset: 0; background-color: var(--papier); -webkit-mask-image: radial-gradient(closest-side, #000 74%, transparent); mask-image: radial-gradient(closest-side, #000 74%, transparent); }
 @media (max-width: 900px) { .agent-anatomie { width: auto; max-width: none; margin-inline: calc(-1 * var(--gl)) calc(-1 * var(--gr)); } }
-/* /agent-ia/: what an agent is made of (AgentSchema.jsx). Two drawings, the container's width shows one. */
-.agent-schema { margin: clamp(16px, 2vw, 32px) 0 0; container-type: inline-size; }
-.agent-schema svg { display: block; width: 100%; height: auto; overflow: visible; }
-.agent-schema .agent-schema-large { display: none; }
-.agent-schema-haut { max-width: 400px; }
-@container (min-width: 820px) { .agent-schema .agent-schema-large { display: block; } .agent-schema .agent-schema-haut { display: none; } }
-.agent-schema-t { font: 700 19px/1 var(--f-titre); letter-spacing: -.02em; fill: var(--encre); }
-.agent-schema-p { font: 400 15.5px/1 var(--f-texte); fill: var(--texte2); }
-.agent-schema-e { font: 600 15px/1 var(--f-texte); fill: var(--encre); }
-.agent-schema-c { font: 700 14px/1 var(--f-titre); fill: var(--orfonce); }
-.agent-schema-n { fill: var(--fond, var(--papier)); stroke: var(--or); stroke-width: 1.5; }
-.agent-schema-fin { fill: var(--or); }
-.agent-schema-fil, .agent-schema-tour, .agent-schema-piste, .agent-schema-lien { fill: none; stroke-linecap: round; stroke-linejoin: round; }
-.agent-schema-fil { stroke: var(--or); stroke-width: 2; }
-.agent-schema-piste { stroke: var(--trait); stroke-width: 2; }
-.agent-schema-tour { stroke: var(--or); stroke-width: 3; }
-.agent-schema-lien { stroke: var(--gris); stroke-width: 1.4; stroke-dasharray: .1 6; }
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .agent-schema-tour { stroke-dasharray: 1; animation: agent-schema-tour linear both; animation-timeline: view(); animation-range: entry 25% cover 55%; }
-  }
-}
-@keyframes agent-schema-tour { from { stroke-dashoffset: 1; } }
 @media (max-width: 700px) and (orientation: portrait) {
   .hero-sym { display: none; }
   .hero-grid { align-content: center; padding-bottom: clamp(104px, 16svh, 140px); }
+}
+
+/* /agent-ia/: what an agent is made of and the loop it runs (AnatomieAgent), the agents sold by others
+   (AgentsConnus), in AgentSchema.jsx. The text is there from the start and never moves. js/agent-schema.js draws
+   the gold lines by hand over it (.agent-main) and, with motion allowed (.agent-anim), lights the steps in turn.
+   Without the script the circles below stand alone. Narrow: the parts in a column, their line on the left.
+   Wide (the figure itself, not the screen): the four parts in a row, their lines flowing down into the loop. */
+.agent-schema { container-type: inline-size; position: relative; --n: 38px; }
+.agent-schema ul, .agent-schema ol, .agent-connus ul { list-style: none; margin: 0; padding: 0; }
+.agent-schema h3 { font: 800 clamp(1.15rem, 1.45vw, 1.45rem)/1.12 var(--f-titre); letter-spacing: -.03em; margin-bottom: 6px; }
+.agent-schema p { color: var(--texte2); font-size: clamp(.98rem, 1.1vw, 1.1rem); max-width: 24em; }
+.agent-trace { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
+.agent-trait { fill: var(--or); stroke: var(--or); stroke-width: .8; stroke-linejoin: round; }
+.agent-fleche { fill: none; stroke: var(--or); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.agent-rond { fill: var(--fond, var(--papier)); stroke: var(--or); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; transform-box: fill-box; transform-origin: center; transition: stroke .4s ease, fill .4s ease, transform .5s var(--ease); }
+.agent-rond-part { fill: var(--or); }
+.agent-rond-valide.vu, .agent-schema:not(.agent-anim) .agent-rond-valide { fill: var(--or); }
+.agent-rond.actif { fill: var(--orpale); transform: scale(1.12); }
+.agent-point { fill: var(--or); opacity: 0; transition: opacity .5s ease; }
+.agent-parts, .agent-marche { position: relative; }
+
+.agent-parts > li { position: relative; padding: 0 0 26px 34px; }
+.agent-noeud { position: absolute; left: 0; top: .12em; width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid var(--or); background: var(--or); }
+.agent-main .agent-noeud { border-color: transparent; background: none; }
+.agent-schema .agent-logos { display: flex; align-items: center; gap: 2px; margin: 8px 0 -8px -10px; }
+.agent-logos img { width: auto; height: 54px; max-width: none; }
+
+.agent-marche { --lw: 136px; --rho: 40px; margin-top: 62px; }
+.agent-tour { --n: 38px; display: grid; grid-template-columns: var(--lw) minmax(0, 1fr); align-items: center; padding-block: calc(var(--rho) + 14px) calc(var(--rho) - 4px); }
+.agent-schema .agent-encore { padding-inline: 10px 20px; text-align: center; font: 500 .8rem/1.3 var(--f-titre); letter-spacing: -.01em; color: var(--encre); }
+.agent-pas { counter-reset: agent-pas; display: grid; row-gap: 22px; }
+.agent-pas > li, .agent-valide { position: relative; padding-left: calc(var(--n) / 2 + 14px); min-height: var(--n); }
+.agent-pas > li { counter-increment: agent-pas; }
+.agent-pas h3, .agent-valide h3 { padding-top: calc((var(--n) - 1.12em) / 2); }
+.agent-pas > li::before, .agent-valide .agent-noeud { position: absolute; left: calc(var(--n) / -2); top: 0; width: var(--n); height: var(--n); border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--or); background: var(--fond, var(--papier)); z-index: 1; }
+.agent-pas > li::before { content: counter(agent-pas); font: 700 1rem/1 var(--f-titre); color: var(--orfonce); transition: color .4s ease, transform .5s var(--ease); }
+.agent-valide { margin: 40px 0 0 var(--lw); }
+.agent-valide .agent-noeud { background: var(--or); }
+.agent-valide .agent-noeud svg { width: 22px; height: 22px; fill: none; stroke: var(--encre); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: opacity .4s ease; }
+.agent-main .agent-pas > li::before, .agent-main .agent-valide .agent-noeud { border-color: transparent; background: none; }
+.agent-anim .agent-rond:not(.vu) { stroke: var(--trait); transform: scale(.82); }
+.agent-anim .agent-rond-part:not(.vu) { fill: var(--fond, var(--papier)); }
+.agent-anim .agent-pas > li:not(.vu)::before { color: var(--gris); transform: scale(.82); }
+.agent-anim .agent-pas > li.actif::before { color: var(--encre); }
+.agent-anim .agent-valide:not(.vu) .agent-noeud svg { opacity: .28; }
+.agent-anim:not(.agent-trace-finie) .agent-fleche { opacity: 0; }
+.agent-fleche { transition: opacity .5s ease; }
+
+@container (min-width: 760px) {
+  .agent-parts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: clamp(20px, 3.4cqw, 52px); }
+  .agent-parts > li { padding: 0 0 36px; }
+  .agent-parts .agent-noeud { top: auto; bottom: 0; }
+  .agent-marche { --lw: 250px; --rho: 62px; width: min(100%, 700px); margin: clamp(84px, 10cqw, 124px) auto 0; }
+  .agent-pas { row-gap: 26px; }
+  .agent-schema .agent-encore { padding-inline: 30px 34px; font-size: clamp(1.05rem, 1.3vw, 1.25rem); }
+  .agent-valide { margin-top: 46px; }
+}
+
+.agent-connus { container-type: inline-size; }
+.agent-connus ul { display: grid; column-gap: clamp(24px, 3.4cqw, 56px); }
+.agent-connus li { display: grid; grid-template-columns: 64px minmax(0, 1fr); column-gap: 14px; align-content: start; padding-block: 18px 20px; border-top: 1px solid var(--trait); }
+.agent-connu-logo { grid-row: span 2; display: grid; place-items: center start; height: 64px; margin: -4px 0 0 -8px; }
+.agent-connu-logo img { width: auto; height: auto; max-height: 76px; max-width: 76px; }
+.agent-connus h3 { font: 800 clamp(1.15rem, 1.45vw, 1.45rem)/1.12 var(--f-titre); letter-spacing: -.03em; margin-bottom: 6px; }
+.agent-connus h3 small { display: block; margin-top: 5px; font: 500 .84rem/1.2 var(--f-texte); letter-spacing: 0; color: var(--gris); }
+.agent-connus p { grid-column: 2; color: var(--texte2); font-size: clamp(.98rem, 1.1vw, 1.1rem); max-width: 26em; }
+@container (min-width: 620px) {
+  .agent-connus ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .agent-connus li { grid-template-columns: minmax(0, 1fr); padding-block: 14px 30px; }
+  .agent-connu-logo { grid-row: auto; height: 84px; margin: 0 0 4px -12px; }
+  .agent-connu-logo img { max-height: 96px; max-width: 170px; }
+  .agent-connus p { grid-column: auto; }
+}
+@container (min-width: 1000px) { .agent-connus ul { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (prefers-reduced-motion: no-preference) {
+  .agent-logos img:hover, .agent-connus li:hover img { animation: marque-tour .9s var(--ease); }
 }
