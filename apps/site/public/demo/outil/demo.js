@@ -5,6 +5,7 @@
   const attendre = (ms) => new Promise((r) => setTimeout(r, calme ? ms / 6 : ms));
 
   const AGENTS = { lecteur: 'Lecteur', archiviste: 'Archiviste', redacteur: 'Rédacteur', verificateur: 'Vérificateur', maquettiste: 'Maquettiste' };
+  const etiquette = (nom) => nom && `Agent ${nom.toLowerCase()}`;
   const CONSTATS = [
     "Le quai de réception reçoit l'essentiel des camions entre 9 h et 11 h. Trois véhicules s'y présentent souvent en même temps, pour deux portes. Les palettes attendent alors au sol et gênent le passage des préparateurs.",
     "Le réapprovisionnement des emplacements de préparation se fait l'après-midi. Le matin, quand les commandes sont les plus nombreuses, les préparateurs trouvent des emplacements vides et attendent un cariste.",
@@ -96,7 +97,7 @@
     const noeud = document.createTextNode('');
     const caret = document.createElement('span');
     caret.className = 'caret';
-    caret.dataset.drapeau = nom;
+    caret.dataset.drapeau = etiquette(nom);
     cible.hidden = false;
     cible.append(noeud, caret);
     for (let i = 0; i < texte.length; i += 3) {
@@ -145,7 +146,7 @@
         const n = nombres[i];
         dire('verificateur', `Vérifie les chiffres, ${i + 1} sur ${nombres.length}`, i > 0);
         n.classList.add('vise');
-        n.dataset.drapeau = AGENTS.verificateur;
+        n.dataset.drapeau = etiquette(AGENTS.verificateur);
         await attendre(620);
         n.classList.remove('vise');
         delete n.dataset.drapeau;
@@ -180,7 +181,7 @@
       dire('maquettiste', 'Applique le gabarit du cabinet');
       await attendre(700);
       for (const bloc of $$('.bloc', doc)) {
-        bloc.dataset.drapeau = AGENTS.maquettiste;
+        bloc.dataset.drapeau = etiquette(AGENTS.maquettiste);
         bloc.scrollIntoView({ block: 'nearest' });
         await attendre(380);
         bloc.classList.add('fait');
@@ -301,13 +302,19 @@
     b.click();
   }
 
+  const FLECHE = '<svg class="fleche" viewBox="0 0 16 20" width="16" height="20"><path d="M1.5 1.5v14.2l3.9-3.6 2.6 6 2.5-1.1-2.6-5.9h5.4z"/></svg>';
+  const PALES = 'M84.00 16.00 L93.19 52.87 A38 38 0 0 1 47.13 25.20Z M84.00 84.00 L47.13 93.19 A38 38 0 0 1 74.80 47.13Z M16.00 84.00 L6.81 47.13 A38 38 0 0 1 52.87 74.80Z';
+  const LOGO = /[?&]curseur=pointe/.test(location.search)
+    ? `<svg class="logo" viewBox="4.8 4.8 90.4 90.4" width="28" height="28"><path d="M8 8 L48 24 L31 31 L24 48Z ${PALES}"/></svg>`
+    : `<svg class="logo" viewBox="4.8 4.8 90.4 90.4" width="28" height="28"><path d="M16.00 16.00 L52.87 6.81 A38 38 0 0 1 25.20 52.87Z ${PALES}"/></svg>`;
+  const PERSONNE = '<svg viewBox="0 0 12 12" width="11" height="11"><circle cx="6" cy="3.6" r="2.3"/><path d="M1.6 11.2c.4-2.6 2.2-4.1 4.4-4.1s4 1.5 4.4 4.1z"/></svg>';
   const pointeur = (classe, nom) => {
     const el = document.createElement('div');
     el.className = `pointeur ${classe}`;
     el.hidden = true;
     el.setAttribute('aria-hidden', 'true');
-    el.innerHTML = '<svg viewBox="0 0 16 20" width="16" height="20"><path d="M1.5 1.5v14.2l3.9-3.6 2.6 6 2.5-1.1-2.6-5.9h5.4z"/></svg><span></span>';
-    $('span', el).textContent = nom;
+    el.innerHTML = `${classe === 'robot' ? LOGO : FLECHE}<span>${classe === 'humain' ? PERSONNE : ''}<b></b></span>`;
+    $('b', el).textContent = nom;
     document.body.append(el);
     return { el, x: innerWidth / 2, y: innerHeight * 0.8, tx: innerWidth / 2, ty: innerHeight * 0.8 };
   };
@@ -327,7 +334,7 @@
     if (!el || el.hidden) return null;
     const r = el.getBoundingClientRect();
     const t = performance.now() / 900;
-    return [r.left + r.width * (0.35 + 0.25 * Math.sin(t)), r.top + Math.min(r.height, 160) * (0.5 + 0.3 * Math.cos(t * 1.3)), AGENTS[actif.dataset.agent]];
+    return [r.left + r.width * (0.35 + 0.25 * Math.sin(t)), r.top + Math.min(r.height, 160) * (0.5 + 0.3 * Math.cos(t * 1.3)), etiquette(AGENTS[actif.dataset.agent])];
   }
 
   function animer() {
@@ -336,7 +343,7 @@
     if (c) {
       if (robot.el.dataset.vu !== '1') { robot.x = c[0] + 60; robot.y = c[1] + 40; robot.el.dataset.vu = '1'; }
       [robot.tx, robot.ty] = c;
-      $('span', robot.el).textContent = c[2] || '';
+      $('b', robot.el).textContent = c[2] || '';
     } else delete robot.el.dataset.vu;
     for (const [p, k] of [[humain, 0.14], [robot, 0.24]]) {
       p.x += (p.tx - p.x) * k;
