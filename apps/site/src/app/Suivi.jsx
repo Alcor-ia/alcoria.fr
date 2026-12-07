@@ -39,7 +39,7 @@ export function Page({ B, pages }) {
       </Bloc>
 
       <Bloc id="compris" nom="Ce qui est compris" titre={<>Ce que comprend le&nbsp;suivi</>}>
-        <p>Le suivi comprend la newsletter et notre avis. Selon ce que nous avons convenu avec vous, une formation ou une mise à jour peut être comprise dans son&nbsp;prix.</p>
+        <p>Le suivi comprend la newsletter et notre avis. Selon ce que nous avons convenu, une formation ou une mise à jour peut être comprise dans son&nbsp;prix.</p>
         <p>La maintenance de vos <a href={lien(B, pages, 'outils-sur-mesure/', 'outils')}>outils sur mesure</a> ne fait pas partie du suivi. Nous l'assurons à&nbsp;part.</p>
         <Liens liens={[
           [lien(B, pages, 'outils-sur-mesure/', 'outils'), 'Les outils sur mesure'],
