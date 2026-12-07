@@ -2,7 +2,7 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const attendre = (ms) => new Promise((r) => setTimeout(r, calme ? ms / 6 : ms));
+  const attendre = (ms) => new Promise((r) => setTimeout(r, (calme ? ms / 6 : ms) * (etat.visite ? 2.2 : 1)));
 
   const AGENTS = { lecteur: 'Lecteur', archiviste: 'Archiviste', redacteur: 'Rédacteur', verificateur: 'Vérificateur', maquettiste: 'Maquettiste' };
   const etiquette = (nom) => nom && `Agent ${nom.toLowerCase()}`;
@@ -310,7 +310,7 @@
     el.className = `pointeur ${classe}`;
     el.hidden = true;
     el.setAttribute('aria-hidden', 'true');
-    el.innerHTML = `${FLECHE}<span>${classe === 'humain' ? PERSONNE : ALCORIA}<b></b></span>`;
+    el.innerHTML = `${FLECHE}<div class="etiquette"><span>${classe === 'humain' ? PERSONNE : ALCORIA}<b></b></span><p class="bulle" hidden></p></div>`;
     $('b', el).textContent = nom;
     document.body.append(el);
     return { el, x: innerWidth / 2, y: innerHeight * 0.8, tx: innerWidth / 2, ty: innerHeight * 0.8 };
@@ -348,8 +348,22 @@
     if (!etat.visite) robot.el.hidden = true;
   }
 
+  async function parler(id, lieu, texte) {
+    const el = $(lieu);
+    if (!el || !etat.visite) return;
+    if (el.getBoundingClientRect().top > innerHeight * 0.6 || el.getBoundingClientRect().bottom < 0) { el.scrollIntoView({ block: 'center', behavior: calme ? 'auto' : 'smooth' }); await attendre(300); }
+    const r = el.getBoundingClientRect();
+    etat.parole = [Math.max(8, Math.min(r.left + 60, innerWidth - 330)), Math.max(r.top + 24, 80), etiquette(AGENTS[id])];
+    const bulle = $('.bulle', robot.el);
+    bulle.textContent = texte;
+    bulle.hidden = false;
+    await attendre(Math.max(1600, texte.length * 30));
+    bulle.hidden = true;
+    etat.parole = null;
+  }
+
   function animer() {
-    const c = etat.visite ? cibleAgent() : etat.appel ? cibleAppel() : null;
+    const c = etat.parole || (etat.visite ? cibleAgent() : etat.appel ? cibleAppel() : null);
     robot.el.hidden = !c;
     if (c) {
       if (robot.el.dataset.vu !== '1') { robot.x = c[0] + 60; robot.y = c[1] + 40; robot.el.dataset.vu = '1'; }
@@ -393,13 +407,19 @@
     $('#visite').textContent = 'Arrêter la visite';
     if (!boucle) animer();
     const suite = [
+      () => parler('lecteur', '#notes', "Je lis les notes de Nadia, l'enregistrement de l'entretien et la photo du tableau blanc."),
+      () => parler('redacteur', '#s-constats', "Avec ce qu'il a lu, j'écris les constats dans le style des rapports du cabinet. Nadia relit et garde ce qui lui va."),
       () => lancer('constats'), 1600, () => cliquer($('[data-garder="constats"]')), 1000,
+      () => parler('verificateur', '#s-chiffres', "Je compare chaque chiffre du rapport avec le tableur de suivi. S'il y a un écart, je le signale à Nadia."),
       () => lancer('chiffres'), 1800, () => cliquer($('[data-garder="chiffres"]')), 1000,
+      () => parler('archiviste', '#s-synthese', "Je retrouve les synthèses que Claire a déjà validées, pour que celle-ci leur ressemble."),
       () => lancer('synthese'), 1800, () => cliquer($('[data-garder="synthese"]')), 1000,
+      () => parler('maquettiste', '#s-synthese', "Je mets le rapport au gabarit du cabinet et je prépare le PDF."),
       () => lancer('forme'), 1400,
       () => cliquer($('#envoyer')), 1200,
       () => cliquer($('#avancer')), 1100, () => cliquer($('#avancer')), 1100, () => cliquer($('#avancer')), 1100,
       () => cliquer($('#avancer')), 1100, () => cliquer($('#avancer')), 900,
+      () => parler('archiviste', '#avancer', "Le client a signé. Je range le rapport avec les autres : il servira pour les prochains."),
     ];
     for (const pas of suite) {
       if (!etat.visite) break;

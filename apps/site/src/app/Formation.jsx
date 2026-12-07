@@ -1,7 +1,7 @@
 import { Tete, Bloc, Liste, Voisins, Prix, Suite, Fin, lien } from './Offre.jsx';
 import { Marque } from './Marque.jsx';
 
-// La formation, page /formation-ia/. Brouillon : construite seulement avec --drafts, en noindex.
+// La formation, page /formation-ia/.
 // Sources de chaque fait :
 // - une journée par groupe de 8 au plus, jamais de demi-journée, dans les bureaux du client de préférence (plus
 //   efficace) ; à distance possible, au choix de l'entreprise, mais alors pour tout le groupe : pas de groupe
@@ -17,7 +17,7 @@ export const page = {
   titre: "Formation IA pour vos équipes, près d'Avignon",
   fil: 'La formation',
   description: "Formation à l'IA dans vos bureaux, une journée par groupe de 8 personnes au plus, sur Claude, ChatGPT, Mistral ou une IA installée chez vous.",
-  brouillon: true,
+  brouillon: false,
   offre: 'formation-intra',
 };
 

@@ -748,8 +748,8 @@ p { text-wrap: pretty; }
 .frise p { color: var(--texte2); font-size: clamp(.98rem, 1.1vw, 1.1rem); max-width: 30em; }
 .frise .frise-duree { position: absolute; left: calc(var(--n) + 12px); right: 0; bottom: calc(100% - var(--y) + 9px); font: 600 .82rem/1.25 var(--f-texte); color: var(--orfonce); }
 .frise-trace { position: absolute; overflow: visible; pointer-events: none; }
-.frise-trait { fill: var(--or); stroke: var(--or); stroke-width: .8; stroke-linejoin: round; }
-.frise-rond { fill: var(--papier); stroke: var(--or); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; transform-box: fill-box; transform-origin: center; transition: stroke .4s ease, transform .5s var(--ease); }
+.frise-trait { fill: var(--or); }
+.frise-rond { fill: var(--papier); stroke: var(--or); stroke-width: 1.5; transform-box: fill-box; transform-origin: center; transition: stroke .4s ease, transform .5s var(--ease); }
 .frise-point { fill: var(--or); transition: opacity .5s ease; }
 .frise:not(.frise-anim) .frise-point { opacity: 0; }
 .frise-main.frise li:nth-child(n)::before { border-color: transparent; background: none; }
