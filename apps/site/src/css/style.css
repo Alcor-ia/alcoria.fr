@@ -820,7 +820,7 @@ p { text-wrap: pretty; }
 
 /* a cited brand (Marque.jsx): its 3D logo before the name, one turn when the pointer or the focus comes on it */
 .marque { white-space: nowrap; }
-.marque img { display: inline-block; width: auto; height: 1.4em; max-width: none; margin: -.2em .04em -.2em -.06em; vertical-align: -.34em; }
+.marque img { display: inline-block; width: auto; height: 1.4em; max-width: none; margin: -.2em .04em -.2em -.06em; vertical-align: -.15em; }
 .prix-devis { margin-top: clamp(24px, 3vw, 40px); }
 @media (min-width: 900px) { .prix .prix-devis { grid-column: 2; } }
 @media (prefers-reduced-motion: no-preference) {
