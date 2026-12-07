@@ -37,12 +37,12 @@ export function Accueil({ B, contact, pages }) {
         </section>
       </div>
 
-      {/* 2. two readers: the manager (friction, the fear of missing out, the data), then anyone who uses ChatGPT */}
+      {/* 2. two readers: whoever manages people (friction, the fear of missing out, the data), then anyone who uses ChatGPT */}
       <section className="pourqui" id="pour-vous" data-sommaire="Pour vous">
         <div className="wrap">
           <div className="deux">
             <div>
-              <h2 className="fort">Vous dirigez l'entreprise&nbsp;?</h2>
+              <h2 className="fort">Vous dirigez une entreprise ou une&nbsp;équipe&nbsp;?</h2>
               <p>Vos équipes perdent des heures entre deux services. Un mail attend sa réponse, un fichier est recopié d'un logiciel à l'autre. </p>
               <p>Certains de vos concurrents s'en servent déjà. Plus vous attendez, plus le retard sera dur à&nbsp;rattraper.</p>
               <p>Vous voulez aussi savoir où partent vos données. Entre les effets de mode et le manque de temps pour tester, difficile de savoir par où&nbsp;commencer.</p>
