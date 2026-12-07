@@ -97,7 +97,7 @@ export function Accueil({ B, contact, pages }) {
           </div>
           <ol className="frise">
             <li><h3>Le premier rendez-vous</h3><p>Nous avons demandé au dirigeant ce qu'il pensait de l'IA. Puis nous lui avons montré ce que des agents pourraient préparer chez lui, comme les rapports, les comptes rendus de réunion ou les relances&nbsp;clients.</p></li>
-            <li><h3>L'audit, dans vos locaux</h3><p className="frise-duree">Deux jours, à deux</p><p>Nous avons passé plusieurs heures avec un consultant, puis avec l'assistante. Chacun nous a raconté sa journée, ce qu'il aimait faire et ce qui lui pesait. Puis nous avons comparé avec ce que le dirigeant pensait de leur&nbsp;travail.</p></li>
+            <li><h3>L'audit, dans vos locaux</h3><p>Nous avons passé plusieurs heures avec un consultant, puis avec l'assistante. Chacun nous a raconté sa journée, ce qu'il aimait faire et ce qui lui pesait. Puis nous avons comparé avec ce que le dirigeant pensait de leur&nbsp;travail.</p></li>
             <li><h3>Le document et sa présentation</h3><p>Le document montrait qui faisait quoi, puis la même carte avec l'IA. Il classait les tâches à confier à l'IA, en commençant par la mise en forme des rapports. Le dirigeant a choisi ce qu'il&nbsp;lançait.</p></li>
             <li><h3>La formation</h3><p className="frise-duree">Une journée par groupe</p><p>Une journée de pratique par groupe de huit. Chacun y a fabriqué avec nous un skill, sa façon de faire une tâche écrite pour que l'IA la refasse. L'assistante a choisi ses comptes rendus de&nbsp;réunion.</p></li>
             {/* the tool as Tom described it on 7 December 2026: a report editor, a few buttons, agents behind, plugged into the firm's other software */}
