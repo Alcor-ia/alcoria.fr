@@ -57,14 +57,16 @@ export function Accueil({ B, contact, pages }) {
       </section>
 
       <section className="logiciels" id="logiciels" data-sommaire="Vos logiciels">
-        <div className="wrap">
+        <div className="wrap logiciels-haut">
           <h2 className="h2">Nous branchons l'IA sur vos logiciels, ou les remplaçons par des outils à&nbsp;vous</h2>
+          <Defile B={B} />
         </div>
-        <Defile B={B} />
         <div className="wrap logiciels-ia">
           <p className="grand">Nous avons déjà travaillé avec ces IA et ces outils. S'ils sont chez vous, nous vous apprenons à en tirer le meilleur. Sinon, nous choisissons ensemble celui qui convient à votre&nbsp;entreprise.</p>
-          <Bande B={B} nom="Fournisseurs d'IA" items={fournisseurs} noms />
-          <Bande B={B} nom="Outils d'IA" items={outilsIA} />
+          <div className="logiciels-bandes">
+            <Bande B={B} nom="Fournisseurs d'IA" items={fournisseurs} noms />
+            <Bande B={B} nom="Outils d'IA" items={outilsIA} />
+          </div>
         </div>
       </section>
 
