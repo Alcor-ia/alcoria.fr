@@ -71,8 +71,10 @@ if (window.top !== window.self) document.documentElement.classList.add('integre'
   });
 
   // wheel: one notch, one step, unless the slide itself has to scroll
-  let repos = 0, somme = 0;
+  let repos = 0, somme = 0, dansLaPage = false;
+  try { dansLaPage = !!(window.frameElement && window.frameElement.closest('.demo-audit')); } catch (err) { /* cross-origin frame */ }
   addEventListener('wheel', ev => {
+    if (dansLaPage && !document.fullscreenElement) return;
     const sl = slides[i], dy = ev.deltaY, f = ev.target.closest && ev.target.closest('.fiche');
     if (f && f.scrollHeight > f.clientHeight + 2) return;
     if (sl.scrollHeight > sl.clientHeight + 2) { const bas = sl.scrollTop + sl.clientHeight >= sl.scrollHeight - 2, hautS = sl.scrollTop <= 0; if (!(dy > 0 && bas) && !(dy < 0 && hautS)) return; }
