@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Exemple fictif du document remis après l'audit</title>
+<link rel="preload" href="../../f/sora-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/deck.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="alc" viewBox="4.8 4.8 90.4 90.4"><path fill="currentColor" d="M16.00 16.00 L52.87 6.81 A38 38 0 0 1 25.20 52.87Z M84.00 16.00 L93.19 52.87 A38 38 0 0 1 47.13 25.20Z M84.00 84.00 L47.13 93.19 A38 38 0 0 1 74.80 47.13Z M16.00 84.00 L6.81 47.13 A38 38 0 0 1 52.87 74.80Z"/></symbol>
+</defs></svg>
+
+<main class="deck" id="deck" aria-live="polite">
+
+  <!-- cover -->
+  <section class="slide nuit couv" data-titre="Couverture">
+    <p class="couv-nom">Alcoria</p>
+    <div class="couv-txt">
+      <p class="fictif-grand">Exemple fictif</p>
+      <h1>L'audit de Miralande&nbsp;Conseil</h1>
+      <p class="couv-intro">Voici le document que nous remettons après un audit. Miralande Conseil est un cabinet de dix personnes que nous avons inventé, avec ses tâches et ses&nbsp;chiffres.</p>
+      <p class="couv-aide"><span class="touche">←</span><span class="touche">→</span> Avancez avec les flèches du clavier ou les boutons en&nbsp;bas.</p>
+    </div>
+    <div class="couv-symbole" id="scene-couv">
+      <svg class="symbole-plat" viewBox="0 0 100 100" aria-hidden="true"><use href="#alc"/></svg>
+    </div>
+  </section>
+
+  <!-- what we did -->
+  <section class="slide" data-titre="Deux jours chez vous">
+    <h2>Nous avons passé deux jours dans vos&nbsp;locaux</h2>
+    <div class="jours">
+      <div class="compteurs">
+        <p><b data-compte="2">2</b><span>jours, à deux</span></p>
+        <p><b data-compte="10">10</b><span>personnes rencontrées</span></p>
+        <p><b data-compte="30">30</b><span>tâches relevées</span></p>
+      </div>
+      <ol class="moments">
+        <li><time>Jour 1, le matin</time><h3>Avec vous, Claire</h3><p>Vous nous avez dit ce que vous pensez de l'IA et ce que vous êtes prête à changer dans le&nbsp;cabinet.</p></li>
+        <li><time>Jour 1, l'après-midi</time><h3>Avec les consultants</h3><p>Chacun nous a montré ses tâches, le temps qu'elles prennent et celles qui lui&nbsp;pèsent.</p></li>
+        <li><time>Jour 2, le matin</time><h3>Avec Julie, Karim et Paul</h3><p>Nous nous sommes assis à côté d'eux, devant leurs logiciels, pour le même&nbsp;relevé.</p></li>
+        <li><time>Jour 2, l'après-midi</time><h3>Avec Marc</h3><p>Nous avons vu avec lui ce que chacun tient à garder de son métier. Nous n'imposons rien à l'équipe au nom du rendement. Le travail va changer, et chacun doit encore y trouver son&nbsp;compte.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- contents -->
+  <section class="slide" data-titre="Les quatre parties">
+    <h2>Ce document a quatre&nbsp;parties</h2>
+    <ol class="sommaire">
+      <li><a href="#s-carte" data-aller="s-carte"><b>1</b><h3>La carte de votre entreprise</h3><p>Chaque personne, sa semaine et ce qu'elle échange avec les&nbsp;autres.</p></a></li>
+      <li><a href="#s-carte-ia" data-aller="s-carte-ia"><b>2</b><h3>La même carte avec l'IA</h3><p>Les agents placés sur la carte, et ce qu'ils changent dans la semaine de&nbsp;chacun.</p></a></li>
+      <li><a href="#s-annees" data-aller="s-annees"><b>3</b><h3>Les années qui viennent</h3><p>Ce que l'IA pourrait changer dans votre organisation et dans votre&nbsp;marché.</p></a></li>
+      <li><a href="#s-objectifs" data-aller="s-objectifs"><b>4</b><h3>La suite</h3><p>Les travaux que nous vous&nbsp;proposons.</p></a></li>
+    </ol>
+  </section>
+
+  <!-- part 1: the map -->
+  <section class="slide s-carte" data-titre="1. La carte" data-partie id="s-carte">
+    <h2>1. La carte de votre&nbsp;entreprise</h2>
+    <div class="carte-grille">
+      <div class="carte" id="carte-1"></div>
+      <aside class="fiche" id="fiche-1"></aside>
+    </div>
+  </section>
+
+  <!-- where time goes -->
+  <section class="slide" data-titre="Où part le temps" id="s-temps">
+    <h2>Chaque semaine, 36&nbsp;heures partent dans la mise en forme des&nbsp;rapports</h2>
+    <div class="barres" id="barres"></div>
+    <p class="legende"><i class="pt-pese"></i> Une tâche que les personnes nous ont dit trouver pesante. Heures par semaine, pour tout le&nbsp;cabinet.</p>
+  </section>
+
+  <!-- management and teams -->
+  <section class="slide" data-titre="Vos priorités, celles de l'équipe" data-steps="1" id="s-priorites">
+    <h2>Vous pensiez d'abord aux appels d'offres, vos équipes parlent des&nbsp;rapports</h2>
+    <div class="pentes" id="pentes"></div>
+    <p class="legende" data-step="1">Sept personnes sur dix citent la mise en forme des rapports. Une seule cite les appels&nbsp;d'offres.</p>
+  </section>
+
+  <!-- part 2: the same map with the agents -->
+  <section class="slide s-carte" data-titre="2. La carte avec l'IA" data-steps="4" data-partie id="s-carte-ia">
+    <h2>2. La même carte avec&nbsp;l'IA</h2>
+    <div class="carte-grille">
+      <div class="carte" id="carte-2"></div>
+      <aside class="fiche" id="fiche-2"></aside>
+    </div>
+  </section>
+
+  <!-- priorities -->
+  <section class="slide" data-titre="Par où commencer" id="s-matrice">
+    <h2>D'abord le plus simple, puis ce qui prend le plus&nbsp;d'heures</h2>
+    <div class="matrice-grille">
+      <div class="matrice" id="matrice"></div>
+      <aside class="fiche" id="fiche-matrice"></aside>
+    </div>
+  </section>
+
+  <!-- the made-to-measure tool: a mock screen, one click per step -->
+  <section class="slide" data-titre="L'éditeur de rapports" data-steps="4" id="s-outil">
+    <h2>Pour les rapports, nous proposons un outil sur&nbsp;mesure</h2>
+    <div class="outil-grille">
+      <div class="mock" id="mock" role="group" aria-label="Maquette de l'éditeur de rapports">
+        <div class="mock-tete"><span class="mock-pts" aria-hidden="true"><i></i><i></i><i></i></span><b>Éditeur de rapports</b><span class="mock-org">Miralande Conseil</span><em>Maquette</em></div>
+        <div class="mock-outils">
+          <button type="button" data-e="1">Insérer les données</button>
+          <button type="button" data-e="2">Améliorer cette section</button>
+          <button type="button" data-e="3">Mettre en page</button>
+          <button type="button" data-e="4">Partager au client</button>
+        </div>
+        <div class="mock-corps">
+          <div class="mock-page">
+            <p class="pg-tete"><span>Miralande Conseil</span><span>Rapport de mission</span></p>
+            <p class="pg-titre">Diagnostic de l'atelier d'expédition</p>
+            <p class="pg-h">2. Ce que nous avons constaté</p>
+            <p class="pg-p brut">Les commandes partent en retard surtout le lundi parce que les bons de préparation sont imprimés le vendredi et que personne ne les met à jour ensuite, ce qui fait que les préparateurs refont une partie du travail.</p>
+            <p class="pg-p mieux">Le lundi, une commande sur quatre part en retard. Les bons de préparation sont imprimés le vendredi, puis plus personne ne les met à jour. Les préparateurs refont alors une partie du travail.</p>
+            <div class="pg-table">
+              <p><span>Jour</span><span>Commandes en retard</span></p>
+              <p><span>Lundi</span><span>26 %</span></p>
+              <p><span>Mardi</span><span>9 %</span></p>
+              <p><span>Autres jours</span><span>6 %</span></p>
+              <small>Relevé du 12 mars, chez le client</small>
+            </div>
+            <p class="pg-pied"><span>Miralande Conseil</span><span>4</span></p>
+          </div>
+          <div class="mock-cote">
+            <h4>Sources de la mission</h4>
+            <ul>
+              <li class="src-1">Relevé des expéditions<small>12 mars, chez le client</small></li>
+              <li>Compte rendu d'entretien<small>Chef d'atelier, 12 mars</small></li>
+              <li>Rapport de l'an dernier<small>Même client</small></li>
+            </ul>
+            <p class="mock-etat"><span class="et-0">Brouillon</span><span class="et-3">À la charte du cabinet</span><span class="et-4">Lien sécurisé envoyé, signature en attente</span></p>
+          </div>
+        </div>
+      </div>
+      <aside class="outil-txt">
+        <p class="aide">Le consultant écrit dans un écran simple. Quand il veut de l'aide, il clique sur un bouton.</p>
+        <ol class="outil-pas">
+          <li data-e="1"><b>1</b><h3>Insérer les données</h3><p>Les chiffres relevés chez le client arrivent dans le rapport, avec leur source.</p></li>
+          <li data-e="2"><b>2</b><h3>Améliorer cette section</h3><p>Un agent propose un texte plus clair. Le consultant le garde ou revient au sien.</p></li>
+          <li data-e="3"><b>3</b><h3>Mettre en page</h3><p>Le rapport prend la charte du cabinet en quelques secondes.</p></li>
+          <li data-e="4"><b>4</b><h3>Partager au client</h3><p>Le client reçoit un lien sécurisé. L'éditeur suit la signature.</p></li>
+        </ol>
+        <p class="note">Derrière chaque bouton, des agents font le travail. Nous choisissons ou entraînons leurs modèles pour le cabinet.</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- what the tool is connected to -->
+  <section class="slide" data-titre="Les connexions de l'éditeur" id="s-connexions">
+    <h2>L'éditeur est relié aux autres outils du&nbsp;cabinet</h2>
+    <div class="reseau" id="reseau">
+      <svg class="reseau-fils" aria-hidden="true"></svg>
+      <div class="reseau-col entre">
+        <h3>Ce qui le nourrit</h3>
+        <ul>
+          <li>Les comptes rendus de terrain<small>Ce qui a été fait chez le client</small></li>
+          <li>Les données relevées chez le client<small>Chiffres, entretiens, documents</small></li>
+          <li>Les anciens rapports du cabinet<small>Chaque rapport sert aux suivants</small></li>
+          <li>La charte et le modèle de rapport<small>Fixés une fois par le cabinet</small></li>
+        </ul>
+      </div>
+      <div class="reseau-coeur"><div><b>Éditeur de rapports</b><span>Un écran simple, et des agents qui font l'essentiel du travail</span></div></div>
+      <div class="reseau-col sort">
+        <h3>Ce qu'il rend</h3>
+        <ul>
+          <li>Un résumé de chaque rapport<small>Pour Claire et Marc, sans le demander</small></li>
+          <li>L'avancement de chaque mission<small>Rapport commencé, relu, envoyé</small></li>
+          <li>Un fichier clients plus complet<small>Enrichi à chaque rapport</small></li>
+          <li>Le partage sécurisé au client<small>Un lien, à la place d'une pièce jointe</small></li>
+          <li>Le suivi des signatures<small>Julie voit ce qui reste à signer</small></li>
+        </ul>
+      </div>
+    </div>
+    <p class="legende">Les rapports et les données de vos clients passent seulement par une IA hébergée en&nbsp;Europe.</p>
+  </section>
+
+  <!-- two kinds of gain on a report: time, quality -->
+  <section class="slide" data-titre="Du temps et de la qualité" data-steps="2" id="s-rapport">
+    <h2>L'éditeur apporte deux gains, du temps et de la&nbsp;qualité</h2>
+    <div class="gains">
+      <div class="gain">
+        <h3>Un gain de temps</h3>
+        <p class="gain-cas">Quand le consultant soigne la forme, un rapport lui prend treize&nbsp;heures.</p>
+        <div class="aa-ligne">
+          <h4>Aujourd'hui <b>13 h 10</b></h4>
+          <div class="aa-barre">
+            <i style="--w:360" class="c1"></i><i style="--w:300" class="c2"></i><i style="--w:70" class="c3"></i><i style="--w:60" class="c4"></i>
+          </div>
+          <ul class="aa-etapes">
+            <li class="c1"><b>6 h</b>Le consultant écrit le rapport</li>
+            <li class="c2"><b>5 h</b>Il le met à la forme du cabinet</li>
+            <li class="c3"><b>1 h 10</b>Julie reprend la mise en page</li>
+            <li class="c4"><b>1 h</b>Claire relit avant l'envoi</li>
+          </ul>
+        </div>
+        <div class="aa-ligne" data-step="1">
+          <h4>Avec l'éditeur <b>7 h 50</b> <small>estimation</small></h4>
+          <div class="aa-barre">
+            <i style="--w:360" class="c1"></i><i style="--w:5" class="c5"></i><i style="--w:30" class="c2"></i><i style="--w:15" class="c3"></i><i style="--w:60" class="c4"></i>
+          </div>
+          <ul class="aa-etapes">
+            <li class="c1"><b>6 h</b>Le consultant écrit le rapport</li>
+            <li class="c5"><b>5 min</b>L'éditeur le met à la charte du cabinet</li>
+            <li class="c2"><b>30 min</b>Le consultant relit le résultat</li>
+            <li class="c3"><b>15 min</b>Julie vérifie que rien ne manque</li>
+            <li class="c4"><b>1 h</b>Claire relit avant l'envoi</li>
+          </ul>
+        </div>
+      </div>
+      <div class="gain" data-step="2">
+        <h3>Un gain de qualité</h3>
+        <p class="gain-cas">Quand la mission finit en retard, la forme est faite en une heure et le rapport part&nbsp;inégal.</p>
+        <div class="pages">
+          <figure class="page-mini bacle">
+            <div aria-hidden="true"><i class="t" style="--l:58%"></i><i style="--l:96%"></i><i style="--l:88%"></i><i class="t2" style="--l:34%"></i><i style="--l:92%;--m:9%"></i><i style="--l:70%;--m:9%"></i><span class="tb"><b></b><b></b><b></b><b></b><b></b><b></b></span><i class="t3" style="--l:46%"></i><i style="--l:97%"></i><i style="--l:62%"></i></div>
+            <figcaption><b>Aujourd'hui, quand le temps manque</b>Des titres qui changent d'une page à l'autre et un tableau qui&nbsp;déborde.</figcaption>
+          </figure>
+          <figure class="page-mini propre">
+            <div aria-hidden="true"><em></em><i class="t" style="--l:58%"></i><i style="--l:96%"></i><i style="--l:88%"></i><i class="t2" style="--l:34%"></i><i style="--l:92%"></i><i style="--l:70%"></i><span class="tb"><b></b><b></b><b></b><b></b><b></b><b></b></span><i class="t2" style="--l:46%"></i><i style="--l:97%"></i><u></u></div>
+            <figcaption><b>Avec l'éditeur</b>La même charte sur chaque rapport, même en fin de&nbsp;mission.</figcaption>
+          </figure>
+        </div>
+        <p class="gain-mesure"><b>7 sur 12</b>Les rapports du dernier trimestre partis avec la charte complète. Nous visons 12 sur&nbsp;12.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- data -->
+  <section class="slide" data-titre="Vos données" data-steps="2" id="s-donnees">
+    <h2>Vous gardez la main sur vos&nbsp;données</h2>
+    <div class="donnees">
+      <div>
+        <h3>Peut être partagé avec une&nbsp;IA</h3>
+        <ul><li>Le modèle de rapport du cabinet</li><li>Les appels d'offres publics</li><li>Les textes déjà publiés sur votre site</li></ul>
+      </div>
+      <div data-step="1">
+        <h3>Seulement avec une IA hébergée en&nbsp;Europe</h3>
+        <ul><li>Les rapports remis aux clients</li><li>Les comptes rendus d'entretien</li><li>Les anciennes missions</li></ul>
+        <p>Mistral, une IA française, ou un autre modèle hébergé dans l'Union&nbsp;européenne.</p>
+      </div>
+      <div data-step="2">
+        <h3>Reste chez&nbsp;vous</h3>
+        <ul><li>La paie et les dossiers du personnel</li><li>Les relevés bancaires</li><li>Les contrats signés avec vos clients</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- part 3: the coming years -->
+  <section class="slide" data-titre="3. Les années qui viennent" data-steps="2" data-partie id="s-annees">
+    <h2>3. Les années qui&nbsp;viennent</h2>
+    <div class="annees">
+      <div class="annees-axe" aria-hidden="true"><i></i></div>
+      <div class="annees-tete"><span></span><h3>Dans votre cabinet</h3><h3>Dans votre marché</h3></div>
+      <div class="annees-rang">
+        <time>D'ici un an</time>
+        <p>Les consultants pourraient passer chez les clients les heures prises par la mise en&nbsp;forme.</p>
+        <p>D'autres cabinets pourraient répondre à un appel d'offres en deux jours au lieu de&nbsp;cinq.</p>
+      </div>
+      <div class="annees-rang" data-step="1">
+        <time>D'ici trois ans</time>
+        <p>Julie pourrait relire le fond des rapports, et un nouveau consultant apprendre la méthode du cabinet avec ses&nbsp;skills.</p>
+        <p>Vos clients pourraient faire eux-mêmes une partie des analyses avec l'IA et vous demander plus de présence sur le&nbsp;terrain.</p>
+      </div>
+      <div class="annees-rang" data-step="2">
+        <time>Au-delà</time>
+        <p>Le cabinet pourrait accepter plus de missions avec la même&nbsp;équipe.</p>
+        <p>Le prix d'un rapport pourrait baisser, et celui d'une recommandation portée devant le client se&nbsp;maintenir.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- part 4: objectives -->
+  <section class="slide" data-titre="4. La suite" data-partie id="s-objectifs">
+    <h2>4. La suite. Nous fixons d'abord les objectifs et ce que nous&nbsp;mesurons</h2>
+    <div class="objectifs">
+      <div class="obj-tete"><span>Le travail</span><span>Ce que nous mesurons</span><span>Aujourd'hui</span><span>Objectif</span></div>
+      <div class="obj"><h3>Les skills du quotidien<small>Fabriqués pendant la formation</small></h3><p>Le temps de rédaction des comptes rendus, par consultant et par semaine</p><b>3 h</b><b class="vise">1 h</b></div>
+      <div class="obj"><h3>L'éditeur de rapports<small>Outil sur mesure</small></h3><p>Le temps de mise en forme, par consultant et par semaine</p><b>5 h</b><b class="vise">1 h</b></div>
+      <div class="obj"><h3>L'éditeur de rapports<small>Outil sur mesure</small></h3><p>Les rapports envoyés avec la charte complète, sur un trimestre</p><b>7 sur 12</b><b class="vise">12 sur 12</b></div>
+      <div class="obj"><h3>Les temps vers la facturation<small>Agent commun</small></h3><p>Le temps que Karim passe à recopier, par semaine</p><b>4 h</b><b class="vise">30 min</b></div>
+    </div>
+    <p class="legende">Après chaque travail, nous redemandons aussi à chacun s'il préfère la nouvelle façon de&nbsp;faire.</p>
+  </section>
+
+  <!-- calendar -->
+  <section class="slide" data-titre="Le calendrier" id="s-calendrier">
+    <h2>Les travaux que nous vous proposons, sur deux&nbsp;mois</h2>
+    <div class="frise" id="frise">
+      <div class="frise-sem"><span></span><div><i>S1</i><i>S2</i><i>S3</i><i>S4</i><i>S5</i><i>S6</i><i>S7</i><i>S8</i><i>ensuite</i></div></div>
+      <div class="frise-l" style="--d:1;--f:2"><h3>La formation, pour tous</h3><span class="quand">Semaine 1</span><div><i></i></div><p>Une demi-journée avec toute l'équipe.</p></div>
+      <div class="frise-l" style="--d:2;--f:3"><h3>La formation, en pratique</h3><span class="quand">Semaine 2</span><div><i></i></div><p>Une journée par groupe de huit au plus. Chacun mène une tâche au bout avec l'IA et fabrique ses premiers skills.</p></div>
+      <div class="frise-l" style="--d:2;--f:4"><h3>L'éditeur, la maquette</h3><span class="quand">Semaines 2 et 3</span><div><i></i></div><p>Nous dessinons l'écran avec les consultants et Julie.</p></div>
+      <div class="frise-l" style="--d:4;--f:8"><h3>L'éditeur, la construction</h3><span class="quand">Semaines 4 à 7</span><div><i></i></div><p>Les consultants l'essaient sur leurs rapports pendant que nous le construisons.</p></div>
+      <div class="frise-l fin-l" style="--d:6;--f:9"><h3>L'éditeur, les connexions</h3><span class="quand">Semaines 6 à 8</span><div><i></i></div><p>Nous le relions aux comptes rendus, au fichier clients et au partage sécurisé.</p></div>
+      <div class="frise-l fin-l" style="--d:5;--f:8"><h3>Les temps vers la facturation</h3><span class="quand">Semaines 5 à 7</span><div><i></i></div><p>Karim essaie l'agent sur les temps d'une semaine avant de s'en servir.</p></div>
+      <div class="frise-l fin-l" style="--d:8;--f:9"><h3>La mesure</h3><span class="quand">Semaine 8</span><div><i></i></div><p>Nous redemandons à chacun le temps que prend la tâche.</p></div>
+      <div class="frise-l fin-l suivi" style="--d:9;--f:10"><h3>Le suivi</h3><span class="quand">Ensuite, chaque mois</span><div><i></i></div><p>Chaque mois, nous vous disons ce qui sort en IA et ce que ça change pour vos outils.</p></div>
+    </div>
+  </section>
+
+  <!-- end -->
+  <section class="slide nuit fin" data-titre="Fin">
+    <div class="fin-txt">
+      <h2>Vous choisissez ce que vous&nbsp;lancez</h2>
+      <p>Miralande Conseil n'existe pas. Ses personnes, ses tâches, ses heures et ses estimations sont inventées pour montrer la forme du&nbsp;document.</p>
+      <p class="marque"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#alc"/></svg>Alcoria</p>
+    </div>
+  </section>
+
+</main>
+
+<p class="badge" aria-label="Ce document est un exemple fictif">Exemple fictif</p>
+
+<nav class="barre" aria-label="Navigation dans la présentation">
+  <div class="fil" id="fil"></div>
+  <p class="ou" id="ou"></p>
+  <button type="button" id="prec" aria-label="Diapositive précédente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button>
+  <button type="button" id="suiv" aria-label="Diapositive suivante"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button>
+</nav>
+
+<script src="js/data.js"></script>
+<script src="js/carte.js"></script>
+<script src="js/graphes.js"></script>
+<script src="js/outil.js"></script>
+<script src="js/deck.js"></script>
+</body>
+</html>

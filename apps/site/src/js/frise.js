@@ -41,7 +41,7 @@ if ('ResizeObserver' in window && 'IntersectionObserver' in window) document.que
     const xd = frise.clientWidth - 3, q = Math.PI / 2;
     const centres = [];
     rangs.forEach((rang, i) => {
-      const yi = rang[0].offsetTop + y, droite = i % 2 === 0;
+      const yi = rang[0].offsetTop + y;
       rang.forEach(e => centres.push([cx(e), yi]));
       if (!i) pts.push([cx(rang[0]), yi]);
       const suivant = rangs[i + 1];
@@ -49,16 +49,15 @@ if ('ResizeObserver' in window && 'IntersectionObserver' in window) document.que
         const dernier = rang.at(-1), queue = Math.min(dernier.offsetWidth * .62, 230);
         vers(cx(dernier), yi);
         centres.fin = pts.length - 1;
-        vers(cx(dernier) + (droite ? queue : -queue), yi);
+        vers(cx(dernier) + queue, yi);
         return;
       }
-      const yj = suivant[0].offsetTop + y, ray = Math.min(r * (droite ? 1.1 : .84), (yj - yi) / 2);
-      if (droite) {
-        vers(xd - ray, yi); arc(xd - ray, yi + ray, ray, -q, 0); vers(xd, yj - ray); arc(xd - ray, yj - ray, ray, 0, q);
-      } else {
-        const xg = n / 2 - ray - 16;
-        vers(xg + ray, yi); arc(xg + ray, yi + ray, ray, -q, -2 * q); vers(xg, yj - ray); arc(xg + ray, yj - ray, ray, 2 * q, q);
-      }
+      // every row reads from left to right: the line goes back under the row it leaves, then down into the next one
+      const bas = Math.max(...rang.map(e => e.offsetTop + e.offsetHeight)), yj = suivant[0].offsetTop + y;
+      const ym = (bas + suivant[0].offsetTop) / 2, xg = n / 2 - r - 16;
+      const r1 = Math.min(r * 1.1, (ym - yi) / 2), r2 = Math.min(r * .84, (yj - ym) / 2);
+      vers(xd - r1, yi); arc(xd - r1, yi + r1, r1, -q, 0); vers(xd, ym - r1); arc(xd - r1, ym - r1, r1, 0, q);
+      vers(xg + r2, ym); arc(xg + r2, ym + r2, r2, -q, -2 * q); vers(xg, yj - r2); arc(xg + r2, yj - r2, r2, 2 * q, q);
     });
     return { pts, centres, n };
   };

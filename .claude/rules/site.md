@@ -10,3 +10,4 @@ paths:
 - Tout le SEO (title, meta, canonical, JSON-LD) est produit en HTML au build, jamais injecté en JavaScript. Une page de contenu ajoutée apparaît dans le sitemap, `llms.txt` et le maillage interne.
 - `site.config.json` est la source unique du nom, du domaine, des prestations, des prix et des auteurs.
 - Après un changement visible : `bun run build`, vérification en navigateur sur ordinateur et téléphone, `bun run test:ecrans`, captures avant et après dans la PR.
+- Une frise en serpentin se lit toujours de gauche à droite : à la fin d'une ligne, le trait repasse sous elle et repart à gauche avec l'étape suivante (`src/js/frise.js`). Raison : Tom, 7 décembre 2026 (« sinon on lit de droite à gauche la seconde ligne, c'est bizarre »).

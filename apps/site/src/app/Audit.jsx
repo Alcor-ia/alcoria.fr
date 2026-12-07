@@ -43,10 +43,16 @@ export function Audit({ B, pages }) {
 
       <Bloc id="document" nom="Le document" titre={<>Le document que nous vous remettons après&nbsp;l'audit</>} fond large>
         <Liste items={DOCUMENT} />
+        {/* the example deck lives in public/demo/audit/: Miralande Conseil and its figures are invented */}
+        <p>Voici un exemple, pour un cabinet que nous avons&nbsp;inventé.</p>
+        <div className="demo-audit">
+          <iframe src={`${B}demo/audit/`} title="Exemple fictif du document remis après l'audit" loading="lazy"></iframe>
+        </div>
+        <p className="lien-detail"><a href={`${B}demo/audit/`} target="_blank" rel="noopener">Ouvrir l'exemple en plein écran <span aria-hidden="true">→</span></a></p>
       </Bloc>
 
       {/* after the audit: objectives, measures and the teams' opinion (Gabriel), building fast with the client (Tom) */}
-      <Bloc id="apres" nom="La suite" titre={<>Si vous continuez après&nbsp;l'audit</>}>
+      <Bloc id="apres" nom="La suite" titre={<>Après l'audit, nous construisons avec&nbsp;vous</>}>
         <p>D'abord, nous décidons ensemble de ce que vous voulez obtenir et de ce que nous mesurerons. Ensuite, vous essayez chaque outil pendant que nous le&nbsp;construisons.</p>
         <Liens liens={[
           [lien(B, pages, 'formation-ia/', 'formation'), 'La formation de vos équipes'],
