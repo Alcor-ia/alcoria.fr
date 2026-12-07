@@ -8,6 +8,7 @@ Site d'Alcoria (conseil et formation IA, Avignon). Monorepo bun, dépôt destin�
 - `apps/site/public/demo/` : les démos montrées sur le site, `audit/` (le document remis après l'audit) et `outil/` (l'éditeur de rapports). Leur seule source est ici : tout ce que montre alcoria.fr vit dans ce dépôt (Tom, 7 décembre 2026).
 - `apps/worker/` : le site en ligne sur Cloudflare (fichiers statiques + formulaire de contact). Mise en ligne par la CI à chaque fusion sur `main`.
 - `apps/serveur/` : serveur bun (local ou autre hébergeur) ; `contact.js`, le formulaire, est partagé avec le Worker.
+- `DESIGN.md` : le système visuel (couleurs, polices, formes, mouvement, composants), à lire avant de dessiner une page, une image ou un document.
 - `docs/` : `audience.md` (pour qui on écrit), `seo/` (stratégie, mots-clés, programmatique, suivi AEO, calendrier).
 - `.claude/` : `product-marketing.md` (faits et interdits), `rules/`, `skills/`, `agents/`.
 

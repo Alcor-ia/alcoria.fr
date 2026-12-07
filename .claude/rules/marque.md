@@ -43,6 +43,7 @@ Les textes et les données :
 - `apps/site/src/js/webmcp.js`, `apps/site/src/app/ContactForm.jsx` (description de l'outil), `apps/site/src/app/Pages.jsx` (page À propos), `apps/serveur/contact.js` (titre de la page de réponse).
 - `apps/worker/wrangler.jsonc` nomme `/favicon.svg`, `/og.png`, `/og/*`, `/partage.mp4`, les trois icônes PNG et `/site.webmanifest` (fichiers servis sans le Worker) ; `apps/serveur/agents.js` nomme `/favicon.svg` (cache d'un an, son lien porte une empreinte). Un fichier renommé ou ajouté s'ajoute au premier.
 - `apps/worker/wrangler.jsonc` et `.env.example` : nom d'expéditeur des e-mails, « Site Alcoria ».
+- `DESIGN.md` : le système visuel au format DESIGN.md de Google Labs (couleurs, polices, formes, mouvement, composants, ton) pour les agents qui construisent une page ou une image. `apps/site/tools/design.test.js` vérifie que ses couleurs restent celles de `style.css` et de `brand.js`. L'artefact « Design system Alcoria » en est la présentation (lien dans la mémoire du projet Claude, note `marque-emplacements`).
 - `README.md`, `.claude/rules/site.md` (code couleur du logo), `.claude/product-marketing.md`.
 
 ### Les textes et les informations de l'entreprise, partout dans le dépôt
