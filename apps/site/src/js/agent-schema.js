@@ -1,7 +1,9 @@
 // The agent's anatomy on /agent-ia/ (AgentSchema.jsx), drawn over the text as js/frise.js draws the landing's
 // steps: gold lines by hand from the four parts to the loop, the loop itself, the way out to the person who
-// validates. With motion allowed, the lines draw themselves when the figure comes on screen, then a point runs
-// the loop twice and leaves; each step lights as the point reaches it. Pointing at the loop plays it again.
+// validates, then the way back from « Il apprend » up to the memory. An arrow head on each line says which way it
+// feeds. With motion allowed, the lines draw themselves when the figure comes on screen, then a point runs the loop
+// twice, leaves and goes back up to the memory; each step lights as the point reaches it. Pointing at the loop
+// plays it again.
 const racine = document.querySelector('[data-agent-schema]');
 if (racine && 'ResizeObserver' in window && 'IntersectionObserver' in window) {
   const ns = 'http://www.w3.org/2000/svg';
@@ -17,13 +19,16 @@ if (racine && 'ResizeObserver' in window && 'IntersectionObserver' in window) {
 
   const parts = [...racine.querySelectorAll('.agent-parts > li')];
   const tour = racine.querySelector('.agent-tour'), liste = racine.querySelector('.agent-pas');
-  const pas = [...liste.children], valide = racine.querySelector('.agent-valide');
-  const cibles = [...parts, ...pas, valide];
+  const pas = [...liste.children], valide = racine.querySelector('.agent-valide'), apprend = racine.querySelector('.agent-apprend');
+  const marche = racine.querySelector('.agent-marche'), logoMemoire = parts.at(-1).querySelector('.agent-logos img');
+  const cibles = [...parts, ...pas, valide, apprend];
 
   const svg = el('svg', { class: 'agent-trace', 'aria-hidden': 'true' });
   const traits = el('g', {}, svg);
-  const fleche = el('path', { class: 'agent-fleche' }, svg);
-  const ronds = cibles.map((c, i) => el('path', { class: `agent-rond${i < parts.length ? ' agent-rond-part' : c === valide ? ' agent-rond-valide' : ''}` }, svg));
+  // one arrow head under each part, one on the loop's way back up, one where the corrections reach the memory
+  const fleches = [...parts, 'tour', 'memoire'].map(() => el('path', { class: 'agent-fleche' }, svg));
+  const flecheTour = fleches[parts.length], flecheMemoire = fleches[parts.length + 1];
+  const ronds = cibles.map((c, i) => el('path', { class: `agent-rond${i < parts.length ? ' agent-rond-part' : c === valide || c === apprend ? ' agent-rond-valide' : ''}` }, svg));
   const point = el('circle', { class: 'agent-point', r: 5 }, svg);
   let fils = {}, seuils = [], lJ = 0, etat = 'attente', enVue = false;
 
@@ -74,6 +79,16 @@ if (racine && 'ResizeObserver' in window && 'IntersectionObserver' in window) {
     return `M${c.join('L')}`;
   };
 
+  // an arrow head across the line c, its tip a little after the length s, turned the way the line goes
+  const pointe = ({ main, long }, s) => {
+    let i = long.findIndex(v => v >= s);
+    if (i < 0) i = main.length - 1;
+    const a = main[Math.max(i - 3, 0)], b = main[Math.min(i + 3, main.length - 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+    const [x, y] = main[i], tx = (b[0] - a[0]) / l, ty = (b[1] - a[1]) / l;
+    const pt = (u, v) => `${f(x + tx * u - ty * v)} ${f(y + ty * u + tx * v)}`;
+    return `M${pt(-5.5, -6.5)}L${pt(3.5, .4)}L${pt(-6.5, 6)}`;
+  };
+
   const montrer = (nom, l) => { const p = fils[nom]; p.el.style.strokeDashoffset = Math.max(0, p.total - l); };
   const toutMontrer = () => { for (const nom in fils) montrer(nom, fils[nom].total); };
 
@@ -85,7 +100,7 @@ if (racine && 'ResizeObserver' in window && 'IntersectionObserver' in window) {
     const xs = boite(liste).x, rho = Math.min(parseFloat(getComputedStyle(tour).getPropertyValue('--rho')), (xs - t.x) / 2 - 4);
     const xg = t.x + 3, yh = t.y, yb = t.y + t.h;
     const P = parts.map(p => centre(p.querySelector('.agent-noeud')));
-    const N = pas.map(p => [xs, boite(p).y + n / 2]), V = [xs, boite(valide).y + n / 2];
+    const N = pas.map(p => [xs, boite(p).y + n / 2]), V = [xs, boite(valide).y + n / 2], A = [xs, boite(apprend).y + n / 2];
     const S = [xs, yh - 6], J = [xs, yh + rho], F = [xs, yb - rho];
 
     const chemins = {};
@@ -94,10 +109,14 @@ if (racine && 'ResizeObserver' in window && 'IntersectionObserver' in window) {
     else {
       const pts = [P[0]];
       P.slice(1).forEach(p => droite(pts, ...p));
-      droite(pts, P.at(-1)[0], boite(parts.at(-1)).y + boite(parts.at(-1)).h);
+      const bas = boite(parts.at(-1)).y + boite(parts.at(-1)).h;
+      droite(pts, P.at(-1)[0], bas);
       coule(pts, ...S, .6, .6);
       chemins.entree0 = aLaMain(pts, P, 2.4, .4);
+      const total = chemins.entree0.long.at(-1), y0 = P[0][1];
+      P.forEach((p, i) => fleches[i].setAttribute('d', pointe(chemins.entree0, i < P.length - 1 ? (p[1] + P[i + 1][1]) / 2 - y0 : (bas - y0 + total) / 2)));
     }
+    if (enRang) P.forEach((p, i) => fleches[i].setAttribute('d', pointe(chemins[`entree${i}`], 38)));
     const epine = [S]; droite(epine, ...F);
     chemins.epine = aLaMain(epine, [J, ...N], 2, 3.1);
     const retour = [F];
@@ -108,6 +127,17 @@ if (racine && 'ResizeObserver' in window && 'IntersectionObserver' in window) {
     chemins.retour = aLaMain(retour, [], 2.6, 5.7);
     const sortie = [F]; droite(sortie, ...V);
     chemins.sortie = aLaMain(sortie, [], 1.6, 8.2);
+    const suite = [V]; droite(suite, ...A);
+    chemins.suite = aLaMain(suite, [], 1.6, 2.9);
+    // back to the memory: under « Il apprend », up a corridor on the right of the loop, then left to the memory's logo
+    const a = boite(apprend), m = boite(marche), lm = boite(logoMemoire), r = 22;
+    const ya = a.y + a.h - 8, xm = lm.x + lm.l - 2, ym = lm.y + lm.h * .44;
+    const xc = enRang ? Math.min(o.width - 5, Math.max(m.x + m.l + 22, xm + 66)) : m.x + m.l - 6;
+    const memoire = [A];
+    droite(memoire, xs, ya - r); arc(memoire, xs + r, ya - r, r, 2 * q, q); droite(memoire, xc - r, ya);
+    arc(memoire, xc - r, ya - r, r, q, 0); droite(memoire, xc, ym + r);
+    arc(memoire, xc - r, ym + r, r, 0, -q); droite(memoire, xm, ym);
+    chemins.memoire = aLaMain(memoire, [], 2.4, 6.6);
 
     // each line under its own mask: a wide stroke along it, uncovered as the line is drawn
     traits.replaceChildren();
@@ -123,10 +153,9 @@ if (racine && 'ResizeObserver' in window && 'IntersectionObserver' in window) {
     svg.setAttribute('width', o.width); svg.setAttribute('height', o.height);
     seuils = N.map(p => (p[1] - S[1]) * fils.epine.echelle);
     lJ = (J[1] - S[1]) * fils.epine.echelle;
-    // an arrow head on the way back up
-    const ym = (yh + yb) / 2, xm = xg + 2.6 * bruit((yb - ym) + rho * q * 2 + (xs - xg), 5.7);
-    fleche.setAttribute('d', `M${f(xm - 6.5)} ${f(ym + 5.5)}L${f(xm + .4)} ${f(ym - 3.5)}L${f(xm + 6)} ${f(ym + 6.5)}`);
-    [...P, ...N, V].forEach(([x, y], i) => ronds[i].setAttribute('d', rond(x, y, i < P.length ? 6.5 : n / 2 - 1, i * 1.9 + .6)));
+    flecheTour.setAttribute('d', pointe(chemins.retour, rho * q * 2 + (xs - xg - 2 * rho) + (yb - yh) / 2 - rho));
+    flecheMemoire.setAttribute('d', pointe(chemins.memoire, chemins.memoire.long.at(-1) - 4));
+    [...P, ...N, V, A].forEach(([x, y], i) => ronds[i].setAttribute('d', rond(x, y, i < P.length ? 6.5 : n / 2 - 1, i * 1.9 + .6)));
     if (etat !== 'attente') finir(); else for (const nom in fils) montrer(nom, 0);
   };
 
@@ -139,14 +168,14 @@ if (racine && 'ResizeObserver' in window && 'IntersectionObserver' in window) {
     etat = 'fini';
     toutMontrer();
     cibles.forEach(c => allumer(c, false));
-    racine.classList.add('agent-trace-finie');
+    fleches.forEach(e => e.classList.add('vu'));
     point.style.opacity = 0;
   };
 
-  // the point's run: down the spine, back up by the loop, down again, then out
+  // the point's run: down the spine, back up by the loop, down again, out, then back up to the memory, faster
   const course = premier => {
-    const { epine, retour, sortie } = fils;
-    const etapes = [['epine', 0, epine.total], ['retour', 0, retour.total], ['epine', lJ, epine.total], ['sortie', 0, sortie.total]];
+    const { epine, retour, sortie, suite, memoire } = fils;
+    const etapes = [['epine', 0, epine.total], ['retour', 0, retour.total], ['epine', lJ, epine.total], ['sortie', 0, sortie.total], ['suite', 0, suite.total], ['memoire', 0, memoire.total, 2.2]];
     let k = 0, l = 0, pause = 0, avant = 0, vus = 0;
     etat = 'course';
     point.style.opacity = 1;
@@ -154,17 +183,19 @@ if (racine && 'ResizeObserver' in window && 'IntersectionObserver' in window) {
       if (etat !== 'course') return;
       const dt = Math.min(48, t - (avant || t)); avant = t;
       if (pause > 0) { pause -= dt; return requestAnimationFrame(image); }
-      const [nom, de, a] = etapes[k];
-      l = Math.max(l, de) + dt * .3;
+      const [nom, de, a, allure = 1] = etapes[k];
+      l = Math.max(l, de) + dt * .3 * allure;
       if (nom === 'epine' && vus < seuils.length && l >= seuils[vus]) { l = seuils[vus]; allumer(pas[vus], true); vus++; pause = 420; }
       const fin = l >= a;
       if (fin) l = a;
       if (premier && (k !== 2)) montrer(nom, l);
-      if (premier && k === 1 && l > retour.total * .5) racine.classList.add('agent-trace-finie');
+      if (k === 1 && l > retour.total * .5) flecheTour.classList.add('vu');
       const p = fils[nom].el.getPointAtLength(l);
       point.setAttribute('cx', p.x); point.setAttribute('cy', p.y);
       if (fin) {
-        if (++k === etapes.length) { allumer(valide, false); return finir(); }
+        if (nom === 'sortie') allumer(valide, false);
+        if (nom === 'suite') allumer(apprend, false);
+        if (++k === etapes.length) return finir();
         l = 0; vus = 0;
       }
       requestAnimationFrame(image);
@@ -194,6 +225,7 @@ if (racine && 'ResizeObserver' in window && 'IntersectionObserver' in window) {
         noms.forEach(nom => montrer(nom, fils[nom].total * e));
         parts.forEach((c, i) => { if (e >= (noms.length > 1 ? i * .06 : i * .2)) allumer(c, false); });
         if (p < 1) return requestAnimationFrame(image);
+        parts.forEach((_, i) => fleches[i].classList.add('vu'));
         etat = 'pret';
         if (enVue) course(true);
       };
