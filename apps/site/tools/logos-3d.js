@@ -157,10 +157,12 @@ await pg.goto(`http://127.0.0.1:${srv.port}/`);
 await pg.waitForFunction(() => window.__logo, null, { timeout: 120000 });
 
 // used outside the lists: the agents' page, and brands cited in the texts
-const AUTRES = ['claudecode', 'instructions', 'memoire', 'alcoria', 'microsoft', 'aws', 'google', 'resend', 'cloudflare'];
+const AUTRES = ['claudecode', 'instructions', 'memoire', 'microsoft', 'aws', 'google', 'resend', 'cloudflare'];
 const fichierTailles = path.resolve('src/app/logos-tailles.json');
 const ids = [...new Set([...logiciels, ...fournisseurs, ...outilsIA].map(l => l.id).concat(AGENTS.map(a => a.logo), AUTRES))].filter(id => !seuls || seuls.includes(id));
-const fichiers = readdirSync(sources), tailles = seuls ? JSON.parse(readFileSync(fichierTailles, 'utf8')) : {}, vues = [];
+// alcoria.webp comes from tools/logo-3d.js (.claude/rules/marque.md): its size is kept, never re-rendered here
+const existantes = JSON.parse(readFileSync(fichierTailles, 'utf8'));
+const fichiers = readdirSync(sources), tailles = seuls ? existantes : { alcoria: existantes.alcoria }, vues = [];
 let total = 0;
 mkdirSync(sortie, { recursive: true });
 for (const id of ids) {

@@ -14,7 +14,7 @@ const brandJs = nom => brand.match(new RegExp(`${nom}:\\s*'([^']+)'`))?.[1].toLo
 
 const PAIRES = [
   ['encre', 'encre'], ['papier', 'papier'], ['papier-2', 'papier2'], ['nuit', 'nuit'], ['or', 'or'],
-  ['or-pale', 'orpale'], ['or-fonce', 'orfonce'], ['gris', 'gris'], ['texte-2', 'texte2'],
+  ['or-pale', 'orpale'], ['gris', 'gris'], ['texte-2', 'texte2'],
   ['trait', 'trait'], ['trait-nuit', 'traitn'],
 ];
 
@@ -22,6 +22,10 @@ test('les couleurs de DESIGN.md sont celles de style.css', () => {
   const ecarts = PAIRES.filter(([d, c]) => couleur(d)?.replace(/\s+/g, '') !== variable(c))
     .map(([d, c]) => `${d} ${couleur(d)} ≠ --${c} ${variable(c)}`);
   expect(ecarts).toEqual([]);
+});
+
+test('DESIGN.md et le site n\'ont pas d\'or foncé', () => {
+  expect(design + css).not.toMatch(/or-?fonce|8f6a17/i);
 });
 
 test('les couleurs de marque de DESIGN.md sont celles de brand.js', () => {

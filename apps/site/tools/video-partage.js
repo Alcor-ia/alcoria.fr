@@ -82,7 +82,7 @@ page(THREE, createStage, { ${scenes.map((s, i) => `'${s}': s${i}`).join(', ')} }
 
 // Runs in the browser. window.__film.image(t) -> PNG data URL of the film at t.
 function page(THREE, createStage, MODS, FILM, W, H) {
-  const ENCRE = '#151514', TEXTE2 = '#4f4e48', GRIS = '#8a8984', PAPIER = '#efede8', OR = '#fabb3c', ORFONCE = '#8f6a17';
+  const ENCRE = '#151514', TEXTE2 = '#4f4e48', GRIS = '#8a8984', PAPIER = '#efede8', OR = '#fabb3c';
   const SYMBOLE = new Path2D('M16.00 16.00 L52.87 6.81 A38 38 0 0 1 25.20 52.87Z M84.00 16.00 L93.19 52.87 A38 38 0 0 1 47.13 25.20Z M84.00 84.00 L47.13 93.19 A38 38 0 0 1 74.80 47.13Z M16.00 84.00 L6.81 47.13 A38 38 0 0 1 52.87 74.80Z');
   const seg = (t, a, b) => Math.min(1, Math.max(0, (t - a) / (b - a)));
   const sortie = x => 1 - Math.pow(1 - x, 3), lisse = x => x * x * (3 - 2 * x), rebond = x => 1 + 2.7 * Math.pow(x - 1, 3) + 1.7 * Math.pow(x - 1, 2);
@@ -268,10 +268,10 @@ function page(THREE, createStage, MODS, FILM, W, H) {
       if (k <= 0) return;
       g.save(); g.translate(x, y); g.scale(e, e);
       g.beginPath(); g.arc(0, 0, 22, 0, 7); g.fillStyle = '#f4efe5'; g.fill(); g.lineWidth = 2.5; g.strokeStyle = OR; g.stroke();
-      g.font = "600 20px 'Sora'"; g.letterSpacing = '0px'; g.fillStyle = ORFONCE; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(String(i + 1), 0, 1.5);
+      g.font = "600 20px 'Sora'"; g.letterSpacing = '0px'; g.fillStyle = ENCRE; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(String(i + 1), 0, 1.5);
       g.restore(); g.textAlign = 'left'; g.textBaseline = 'alphabetic';
       ecrit(nomEtape, x - 22, y + 74, { graisse: 600, taille: 33, interligne: 40, couleur: ENCRE, largeur: 540, t, debut: q + 0.05, pas: 0.04 });
-      if (p.reperes[i]) ecrit(p.reperes[i], x + 38, y - 18, { graisse: 500, taille: 21, famille: 'Red Hat Text', interligne: 26, couleur: ORFONCE, largeur: 400, t, debut: q + 0.2, pas: 0.03 });
+      if (p.reperes[i]) ecrit(p.reperes[i], x + 38, y - 18, { graisse: 500, taille: 21, famille: 'Red Hat Text', interligne: 26, couleur: ENCRE, largeur: 400, t, debut: q + 0.2, pas: 0.03 });
     });
   }
 

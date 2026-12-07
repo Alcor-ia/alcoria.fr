@@ -10,7 +10,6 @@ colors:
   nuit: "#0E1733"
   or: "#FABB3C"
   or-pale: "#F6E7BD"
-  or-fonce: "#8F6A17"
   gris: "#6B6A64"
   gris-marque: "#8A8984"
   texte-2: "#4F4E48"
@@ -159,7 +158,7 @@ components:
     textColor: "{colors.or}"
   lockup-papier:
     backgroundColor: "{colors.papier}"
-    textColor: "{colors.or-fonce}"
+    textColor: "{colors.or}"
   preuve-nuit:
     backgroundColor: "{colors.nuit}"
     textColor: "{colors.or}"
@@ -210,9 +209,9 @@ La retenue fait partie de la marque. Une page qui montre tous ses effets ressemb
 - **Papier (#EFEDE8) :** le fond de la page. Plus chaud qu'un blanc pur.
 - **Papier 2 (#F6F5F1) :** une bande claire qui se détache du papier (audit, prix), séparée par un trait.
 - **Nuit (#0E1733) :** les bandes sombres (accueil, contact, pied de page), le fond des images de partage et des bannières.
-- **Or (#FABB3C) :** le bouton principal, les chiffres de preuve, les numéros, le symbole sur nuit. Une seule teinte d'or partout (site, scènes 3D, logo 3D, bannières). Illisible sur papier (1,5:1) : sur fond clair, l'or devient `or-fonce`.
+- **Or (#FABB3C) :** le bouton principal, le symbole, les chiffres et les numéros sur nuit. Une seule teinte d'or partout (site, scènes 3D, logo 3D, bannières). Sur papier, l'or ne colore que des formes (symbole, cercles et traits des étapes, puces, étoiles) : du texte or y serait illisible (1,5:1), alors le texte reste en encre.
 - **Or pâle (#F6E7BD) :** le survol du bouton or.
-- **Or foncé (#8F6A17) :** l'or posé sur papier (symbole de la barre claire, chiffres, flèches, puces). 4,2:1 sur papier : à réserver aux grands corps (24 px et plus, ou gras) et aux signes, pas au texte courant.
+- **Pas d'or foncé.** Il n'existe pas d'autre or que #FABB3C : un or assombri fait marron. Raison : Tom, 8 décembre 2026 (« on devrait JAMAIS l'utiliser, c'est assez moche »).
 - **Gris (#6B6A64) :** les notes et légendes sur papier (4,6:1).
 - **Texte 2 (#4F4E48) :** les paragraphes sous un titre sur papier (7,1:1).
 - **Texte nuit (rgba(239,237,232,.74), ≈ #B9BAB9) :** les paragraphes sur nuit.
@@ -273,20 +272,20 @@ Tout texte visible suit `.claude/rules/copy.md`. L'essentiel :
 - **Bouton or** (`button-primary`) : l'action principale de la section, une par écran. Pilule de 54 px, flèche à droite.
 - **Bouton ligne** (`button-ligne`) : l'action secondaire sur nuit, filet `trait-nuit` qui s'éclaire au survol.
 - **Petit bouton** (`button-petit`) : « Nous écrire » dans la barre du haut.
-- **Lockup** (`lockup`) : symbole + « Alcoria » en Sora 500. Symbole or sur nuit, or foncé sur papier.
-- **Preuve** (`preuve-nuit`) : à côté du bouton de l'accueil, la note et le nombre de personnes formées, chiffres en or Sora 700, sans bordure ni fond.
+- **Lockup** (`lockup`) : symbole + « Alcoria » en Sora 500. Symbole or, sur nuit comme sur papier.
+- **Preuve** (`preuve-nuit`) : à côté du bouton de l'accueil, la note et le nombre de personnes formées, chiffres en Sora 700, en or sur nuit et en encre sur papier, sans bordure ni fond.
 - **Liste de prix** (`tarifs`) : nom à gauche, montant à droite en Sora 800, filets entre les lignes, note « prix d'exemple » dessous.
 - **Liste d'offres** : titres h3 séparés par des filets, une phrase sous chacun.
 - **Étapes** : numéros dans des cercles cerclés d'or, reliés par un trait or que le défilement dessine.
 - **Champ** (`champ`) : sur nuit, filet `trait-nuit`, rayon 14 px, l'or au focus.
-- **Lien suite** : grand lien Sora 800 vers l'offre suivante, soulignement or au survol, flèche or foncé.
+- **Lien suite** : grand lien Sora 800 vers l'offre suivante, soulignement or au survol, flèche en encre.
 - **Marque citée** : quand le texte nomme un logiciel, son petit logo 3D le précède et tourne une fois au survol (`apps/site/src/app/Marque.jsx`).
 
 ## Do's and Don'ts
 
 - Do : alterner papier et nuit par grandes bandes, et laisser de l'espace.
 - Do : garder l'or pour une action ou un chiffre par écran.
-- Do : passer à `or-fonce` dès que l'or touche un fond clair.
+- Do : sur papier, l'or pour les formes et l'encre pour le texte (chiffres, flèches, numéros, liens).
 - Do : poser le symbole or seulement sur ce qu'Alcoria a refait ou intègre chez le client, jamais sur l'IA d'un fournisseur.
 - Do : vérifier chaque changement visible sur ordinateur et téléphone (`bun run test:ecrans`).
 - Don't : cartes, ombres, dégradés décoratifs, effets d'apparition sur le texte.
