@@ -73,7 +73,7 @@ export function Page({ B, pages }) {
           <li><h3>Voxtral 3</h3><p className="frise-duree">Mois 3</p><p><Marque B={B} nom="mistral">Mistral</Marque> a sorti des modèles qui transcrivent une réunion et notent qui parle. Nous les avons proposés pour les comptes rendus clients, avec une heure de&nbsp;formation.</p></li>
           <li><h3>GPT‑6.2 Astra</h3><p className="frise-duree">Mois 4</p><p><Marque B={B} nom="openai">OpenAI</Marque> a sorti un modèle 20&nbsp;% moins cher que le précédent. Nous avons proposé de le brancher sur l'éditeur de rapports. Le dirigeant a&nbsp;accepté.</p></li>
           <li><h3>Grok Build</h3><p className="frise-duree">Mois 5</p><p><Marque B={B} nom="cursor">Cursor</Marque>, un outil pour les développeurs, a pris ce nom. Le cabinet n'écrit pas de code. Nous n'avons rien&nbsp;changé.</p></li>
-          <li><h3>Gemini 4 Live Translate</h3><p className="frise-duree">Mois 6</p><p>Google a sorti un modèle <Marque B={B} nom="gemini">Gemini</Marque> qui traduit une conversation en direct, dans plus de 70 langues. Nous avons proposé de l'essayer avec les clients&nbsp;étrangers.</p></li>
+          <li><h3>Gemini 4 Live Translate</h3><p className="frise-duree">Mois 6</p><p><Marque B={B} nom="google">Google</Marque> a sorti un modèle <Marque B={B} nom="gemini">Gemini</Marque> qui traduit une conversation en direct, dans plus de 70 langues. Nous avons proposé de l'essayer avec les clients&nbsp;étrangers.</p></li>
         </ol>
       </Bloc>
 

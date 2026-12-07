@@ -8,7 +8,7 @@ export function Marque({ B = '', nom, children }) {
 
 const NOMS = {
   'Claude Code': 'claude', 'Claude Duet': 'claude', Claude: 'claude', 'Hermes Agent': 'hermes', OpenClaw: 'openclaw', Manus: 'manus', 'Grok Bot': 'grok', ChatGPT: 'openai', OpenAI: 'openai', 'Mistral AI': 'mistral', Mistral: 'mistral', Gemini: 'gemini', Codex: 'codex', Cursor: 'cursor', Ollama: 'ollama',
-  'Hugging Face': 'huggingface', Azure: 'azure', GitHub: 'github', Teams: 'teams', Outlook: 'outlook', Excel: 'excel', SharePoint: 'sharepoint', Gmail: 'gmail', Notion: 'notion', Slack: 'slack', WhatsApp: 'whatsapp', Telegram: 'telegram',
+  'Hugging Face': 'huggingface', Azure: 'azure', AWS: 'aws', Microsoft: 'microsoft', 'Google Drive': 'googledrive', 'Google Sheets': 'googlesheets', 'Google Docs': 'googledocs', 'Google Calendar': 'googlecalendar', 'Google Meet': 'googlemeet', Google: 'google', Cloudflare: 'cloudflare', Resend: 'resend', GitHub: 'github', Teams: 'teams', Outlook: 'outlook', Excel: 'excel', SharePoint: 'sharepoint', Gmail: 'gmail', Notion: 'notion', Slack: 'slack', WhatsApp: 'whatsapp', Telegram: 'telegram',
 };
 const RE = new RegExp(`(?<![\\p{L}\\p{N}])(${Object.keys(NOMS).join('|')})(?![\\p{L}\\p{N}])`, 'gu');
 

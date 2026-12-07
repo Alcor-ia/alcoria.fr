@@ -105,9 +105,9 @@ export function Confidentialite({ B, pages }) {
         <div className="prose">
           <p>Cette page parle des données que ce site reçoit. Pour celles de votre entreprise, voyez <a href={versPage(B, pages, 'donnees-ia/').href}>Vos données et l'IA</a>.</p>
           <h2 id="donnees">Données personnelles</h2>
-          <TexteDonnees />
+          <TexteDonnees B={B} />
           <h2 id="mentions">Mentions légales</h2>
-          <TexteMentions />
+          <TexteMentions B={B} />
         </div>
       </article>
     </main>

@@ -74,7 +74,7 @@ export function Page({ B, pages }) {
           Public facts, checked 5 December 2026: Claude on Amazon Bedrock in EU regions (https://aws.amazon.com/about-aws/whats-new/2025/04/anthropics-claude-3-7-sonnet-amazon-bedrock-europe),
           OpenAI models on Azure with EU data zones (https://azure.microsoft.com/en-us/blog/enterprise-trust-in-azure-openai-service-strengthened-with-data-zones). */}
       <Bloc id="europe" nom="En Europe" titre={<>Les autres données passent par des IA hébergées en&nbsp;Europe</>}>
-        <p>Nous pouvons utiliser <Marque B={B} nom="mistral">Mistral</Marque>, une IA française. Les modèles d'Anthropic (<Marque B={B} nom="claude">Claude</Marque>) et d'<Marque B={B} nom="openai">OpenAI</Marque> (ChatGPT) sont aussi hébergés en Europe, chez Amazon (AWS) ou Microsoft&nbsp;(<Marque B={B} nom="azure">Azure</Marque>).</p>
+        <p>Nous pouvons utiliser <Marque B={B} nom="mistral">Mistral</Marque>, une IA française. Les modèles d'Anthropic (<Marque B={B} nom="claude">Claude</Marque>) et d'<Marque B={B} nom="openai">OpenAI</Marque> (ChatGPT) sont aussi hébergés en Europe, chez Amazon (<Marque B={B} nom="aws">AWS</Marque>) ou <Marque B={B} nom="microsoft">Microsoft</Marque>&nbsp;(<Marque B={B} nom="azure">Azure</Marque>).</p>
         <p>Nous choisissons une formule où vos données ne servent pas à entraîner&nbsp;l'IA.</p>
       </Bloc>
 

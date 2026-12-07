@@ -180,7 +180,7 @@ export function Accueil({ B, contact, pages }) {
             </div>
             <ul className="outils-liste">
               <li><h3>Un éditeur de rapports</h3><p>Il prépare le rapport à partir de ce que vous avez relevé chez le client, puis le met en page. Votre salarié relit et&nbsp;signe.</p></li>
-              <li><h3>Un assistant sur vos documents</h3><p>Il peut vous rendre indépendant de Microsoft. Il tourne sur votre serveur ou chez un hébergeur&nbsp;européen.</p></li>
+              <li><h3>Un assistant sur vos documents</h3><p>Il peut vous rendre indépendant de <Marque B={B} nom="microsoft">Microsoft</Marque>. Il tourne sur votre serveur ou chez un hébergeur&nbsp;européen.</p></li>
               <li><h3>Des applications sur mesure</h3><p>Nous en fabriquons une ou plusieurs, que des agents relient aux logiciels que vous&nbsp;gardez.</p></li>
               <li><h3><a href={L('agent-ia/', 'outils')}>Un agent au quotidien</a></h3><p>Branché sur vos logiciels actuels, sans rien redévelopper, il répond au support, suit les commandes, relance les fournisseurs ou&nbsp;prospecte.</p></li>
             </ul>

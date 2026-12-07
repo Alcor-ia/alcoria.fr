@@ -41,12 +41,12 @@ export function Pied({ B, hubs = {}, pages = {} }) {
       {/* legal notice and privacy: native popovers, no JavaScript; the texts are in Legal.jsx (also on /confidentialite/) */}
       <div className="fiche" id="f-mentions" popover="auto">
         <h2>Mentions légales</h2>
-        <TexteMentions />
+        <TexteMentions B={B} />
         <button type="button" className="fermer" popoverTarget="f-mentions" popoverTargetAction="hide">Fermer</button>
       </div>
       <div className="fiche" id="f-donnees" popover="auto">
         <h2>Données personnelles</h2>
-        <TexteDonnees />
+        <TexteDonnees B={B} />
         <button type="button" className="fermer" popoverTarget="f-donnees" popoverTargetAction="hide">Fermer</button>
       </div>
     </footer>
