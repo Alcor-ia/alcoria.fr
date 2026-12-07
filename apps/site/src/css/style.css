@@ -761,7 +761,7 @@ p { text-wrap: pretty; }
   .frise li:nth-child(3n+1) { grid-column: 1; }
   .frise li:nth-child(3n+2) { grid-column: 2; }
   .frise li:nth-child(3n) { grid-column: 3; }
-  .frise li:nth-child(7) { grid-area: 3 / 1; background: repeating-linear-gradient(to right, var(--or) 0 8px, transparent 8px 16px) var(--n) calc(var(--y) - 1px) / 50% 2px no-repeat; }
+  .frise li:last-child { background: repeating-linear-gradient(to right, var(--or) 0 8px, transparent 8px 16px) var(--n) calc(var(--y) - 1px) / 50% 2px no-repeat; }
   .frise::after { content: ""; grid-area: 1 / 4; margin: calc(var(--y) - 1px) 0 calc(-1 * var(--rg)); border: solid var(--or); border-width: 2px 2px 0 0; border-radius: 0 var(--r) 0 0; }
   .frise::before { content: ""; grid-area: 2 / 4; height: calc(var(--y) + 1px); border: solid var(--or); border-width: 0 2px 2px 0; border-radius: 0 0 var(--r) 0; }
 }
@@ -971,9 +971,6 @@ p { text-wrap: pretty; }
 @media (prefers-reduced-motion: no-preference) {
   .agent-logos img:hover, .agent-connus li:hover img { animation: marque-tour .9s var(--ease); }
 }
-.frise-mois { margin-top: 10px; display: grid; gap: 8px; }
-.frise .frise-mois p { font-size: clamp(.92rem, 1vw, 1rem); line-height: 1.45; }
-.frise-mois b { font-weight: 600; color: var(--orfonce); }
 
 /* /outils-sur-mesure/: the Miralande demo (public/demo/outil/) in a frame on a computer, behind a button on a phone,
    where a frame inside the page would scroll badly (asked by Tom, 7 December 2026) */
