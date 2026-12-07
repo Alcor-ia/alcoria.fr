@@ -2,8 +2,6 @@ import { Tete, Bloc, Liste, Voisins, Prix, Suite, Fin, lien } from './Offre.jsx'
 import { Button } from './ui/button.jsx';
 
 // Les outils sur mesure, page /outils-sur-mesure/ (Tom, 5 décembre 2026 : « une page dédiée pour CHAQUE truc que l'on fait, avec des animations dédiées »).
-// Brouillon : construite seulement avec --drafts, en noindex, hors du sitemap et de llms.txt. Tom ou Gabriel
-// passent `brouillon` à false après relecture (CLAUDE.md, « Le contenu naît en brouillon »).
 //
 // Faits, tous écrits par Tom ou Gabriel :
 // - ce qu'est un outil sur mesure (Tom, 7 décembre 2026) : un logiciel avec une interface simple et, derrière, des
@@ -40,7 +38,7 @@ export const page = {
   titre: "Des outils d'IA sur mesure pour votre entreprise",
   fil: 'Les outils sur mesure',
   description: "Un logiciel fait pour votre métier, où des agents d'IA font l'essentiel du travail. Fabriqué près d'Avignon par Alcoria.",
-  brouillon: true,
+  brouillon: false,
   offre: 'journee-conseil',
 };
 

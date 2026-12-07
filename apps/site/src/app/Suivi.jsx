@@ -1,7 +1,7 @@
 import { Tete, Bloc, Liens, Voisins, Prix, Suite, Fin, lien } from './Offre.jsx';
 import { Marque } from './Marque.jsx';
 
-// Le suivi, page /suivi-ia/. Brouillon : construite seulement avec --drafts, en noindex.
+// Le suivi, page /suivi-ia/.
 // Faits, tous de Tom ou de Gabriel :
 // - le suivi est le suivi des nouveautés de l'IA : une newsletter chaque mois (jamais « lettre »), ce qui a changé
 //   et les skills utiles (Gabriel) ; ce qui se vend est une présentation faite sur mesure pour l'entreprise : elle
@@ -18,7 +18,7 @@ export const page = {
   titre: "Le suivi de l'IA chaque mois",
   fil: 'Le suivi',
   description: "Une newsletter chaque mois sur les nouveautés de l'IA, et une présentation faite pour votre entreprise : comment les appliquer chez vous. Vous décidez.",
-  brouillon: true,
+  brouillon: false,
   offre: 'suivi',
 };
 
