@@ -5,32 +5,41 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#ffffff">
-<title>Carnet, l'outil de rapports de Miralande Conseil (démo)</title>
+<title>Carnet, démo d'un outil sur mesure · Alcoria</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="demo.css">
 </head>
 <body data-vue="rapport">
 
 <aside class="cote" aria-label="Carnet">
   <div class="cote-tete">
+    <svg class="logo" viewBox="-6 -11.16 82 82" aria-hidden="true"><path fill="currentColor" d="M16 16 L52.87 6.81 A38 38 0 0 1 25.2 52.87Z"/></svg>
     <p class="marque">Carnet</p>
     <p class="cabinet">Miralande Conseil</p>
   </div>
 
   <nav class="cote-nav" aria-label="Vues">
-    <button type="button" data-aller="jour">Aujourd'hui</button>
-    <button type="button" data-aller="rapport">Transports Ardevon</button>
+    <button type="button" data-aller="jour"><svg class="ic" aria-hidden="true"><use href="icones.svg#jour"/></svg><span>Aujourd'hui</span></button>
   </nav>
+
+  <div class="cote-groupe">
+    <p class="cote-titre">Rapport en cours</p>
+    <nav class="cote-nav" aria-label="Rapport en cours">
+      <button type="button" data-aller="rapport"><svg class="ic" aria-hidden="true"><use href="icones.svg#rapport"/></svg><span class="nav-rapport"><span>Transports Ardevon</span><span class="tag etat">Brouillon</span></span></button>
+    </nav>
+  </div>
 
   <div class="cote-groupe">
     <p class="cote-titre">Agents</p>
     <ul class="agents" id="agents">
-      <li><button type="button" data-agent="lecteur"><i></i><span><b>Lecteur</b><em data-repos="Entretiens et photos">Entretiens et photos</em></span></button></li>
-      <li><button type="button" data-agent="archiviste"><i></i><span><b>Archiviste</b><em data-repos="212 rapports en mémoire">212 rapports en mémoire</em></span></button></li>
-      <li><button type="button" data-agent="redacteur"><i></i><span><b>Rédacteur</b><em data-repos="Le style du cabinet">Le style du cabinet</em></span></button></li>
-      <li><button type="button" data-agent="verificateur"><i></i><span><b>Vérificateur</b><em data-repos="Chiffres et sources">Chiffres et sources</em></span></button></li>
-      <li><button type="button" data-agent="maquettiste"><i></i><span><b>Maquettiste</b><em data-repos="Gabarit et PDF">Gabarit et PDF</em></span></button></li>
+      <li><button type="button" data-agent="lecteur"><i><svg class="ic" aria-hidden="true"><use href="icones.svg#lecteur"/></svg></i><span><b>Lecteur</b><em data-repos="Entretiens et photos">Entretiens et photos</em></span></button></li>
+      <li><button type="button" data-agent="archiviste"><i><svg class="ic" aria-hidden="true"><use href="icones.svg#archiviste"/></svg></i><span><b>Archiviste</b><em data-repos="212 rapports en mémoire">212 rapports en mémoire</em></span></button></li>
+      <li><button type="button" data-agent="redacteur"><i><svg class="ic" aria-hidden="true"><use href="icones.svg#redacteur"/></svg></i><span><b>Rédacteur</b><em data-repos="Le style du cabinet">Le style du cabinet</em></span></button></li>
+      <li><button type="button" data-agent="verificateur"><i><svg class="ic" aria-hidden="true"><use href="icones.svg#verificateur"/></svg></i><span><b>Vérificateur</b><em data-repos="Chiffres et sources">Chiffres et sources</em></span></button></li>
+      <li><button type="button" data-agent="maquettiste"><i><svg class="ic" aria-hidden="true"><use href="icones.svg#maquettiste"/></svg></i><span><b>Maquettiste</b><em data-repos="Gabarit et PDF">Gabarit et PDF</em></span></button></li>
     </ul>
-    <button type="button" class="lien" data-ouvrir="capot">Comment ça marche</button>
+    <button type="button" class="lien aide" data-ouvrir="capot"><svg class="ic" aria-hidden="true"><use href="icones.svg#info"/></svg>Comment ça marche</button>
   </div>
 
   <p class="mention">Démo. Le cabinet et ses données sont inventés, les réponses de l'IA préenregistrées. Fabriqué par Alcoria.</p>
@@ -39,13 +48,13 @@
 <script>if (/[?&]integre/.test(location.search)) document.documentElement.classList.add('integre')</script>
 <div class="zone">
   <header class="barre">
-    <a class="retour" href="../../outils-sur-mesure/" aria-label="Retour au site d'Alcoria"><span aria-hidden="true">←</span> Alcoria</a>
+    <a class="retour" href="../../outils-sur-mesure/" aria-label="Retour au site d'Alcoria"><svg class="ic" aria-hidden="true"><use href="icones.svg#retour"/></svg>Alcoria</a>
     <p class="barre-marque">Carnet</p>
-    <p class="fil" id="fil"><span>Transports Ardevon</span><span class="fil-titre">Diagnostic de l'entrepôt principal</span><span class="etat" id="etat">Brouillon</span></p>
+    <p class="fil" id="fil"><span class="fil-rapport"><span class="fil-parent"><svg class="ic" aria-hidden="true"><use href="icones.svg#dossier"/></svg>Transports Ardevon</span><svg class="ic fil-sep" aria-hidden="true"><use href="icones.svg#chevron"/></svg><span class="fil-titre">Diagnostic de l'entrepôt principal</span><span class="tag etat" id="etat">Brouillon</span></span><span class="fil-jour"><span class="fil-titre">Aujourd'hui</span></span></p>
     <div class="barre-actions">
       <button type="button" class="lien" id="visite">Visite guidée</button>
-      <span class="qui" title="Nadia, consultante" id="qui">N</span>
-      <button type="button" class="b-plein" id="envoyer" data-ouvrir="envoi">Envoyer<span class="lg"> en relecture</span></button>
+      <p class="qui" id="qui"><i aria-hidden="true">N</i><span><b>Nadia</b><small>Consultante</small></span></p>
+      <button type="button" class="b-plein" id="envoyer" data-ouvrir="envoi"><svg class="ic" aria-hidden="true"><use href="icones.svg#envoyer"/></svg><span>Envoyer<span class="lg"> en relecture</span></span></button>
     </div>
   </header>
 
@@ -62,6 +71,7 @@
         <header class="bloc d-tete">
           <p class="d-cabinet">Miralande Conseil · Rapport de mission</p>
           <h1><span class="brut">Diagnostic entrepôt Ardevon, v3</span><span class="net">Diagnostic de l'entrepôt principal</span></h1>
+          <p class="d-etat"><span class="tag etat">Brouillon</span></p>
           <p class="d-meta"><span class="brut">Nadia · modifié à l'instant</span><span class="net">Transports Ardevon · Décembre 2026 · Confidentiel</span></p>
         </header>
 
@@ -69,16 +79,16 @@
           <h2>Synthèse</h2>
           <p>Transports Ardevon nous a demandé de comprendre pourquoi les préparations de commandes prennent du retard depuis le printemps. Nous avons passé trois jours dans l'entrepôt, mené neuf entretiens et suivi deux tournées de préparation. <span class="rev" id="rev-synthese"><del>Il apparaît que les retards sont principalement liés à des problématiques d'organisation au niveau du quai et du réapprovisionnement.</del><ins hidden></ins></span> Les effectifs sont suffisants.</p>
           <aside class="marge" id="m-synthese" hidden>
-            <p class="marge-qui">Rédacteur</p>
+            <p class="marge-qui"><svg class="ic" aria-hidden="true"><use href="icones.svg#redacteur"/></svg>Rédacteur<span class="tag" data-ton="fait">Proposition</span></p>
             <p>Phrase raccourcie, dans le style des rapports du cabinet.</p>
-            <p class="choix"><button type="button" class="oui" data-garder="synthese">Garder</button><button type="button" class="non" data-ecarter="synthese">Écarter</button></p>
+            <p class="choix"><button type="button" class="oui" data-garder="synthese"><svg class="ic" aria-hidden="true"><use href="icones.svg#coche"/></svg>Garder</button><button type="button" class="non" data-ecarter="synthese"><svg class="ic" aria-hidden="true"><use href="icones.svg#fermer"/></svg>Écarter</button></p>
           </aside>
         </section>
 
         <section class="bloc" id="s-constats">
           <h2>Constats de terrain</h2>
           <div class="notes" id="notes">
-            <p class="notes-titre">Notes de Nadia, 2 décembre</p>
+            <p class="notes-titre"><svg class="ic" aria-hidden="true"><use href="icones.svg#note"/></svg>Notes de Nadia, 2 décembre</p>
             <ul>
               <li>quai : ça bouchonne 9h-11h, 3 camions en même temps (cf. chef de quai)</li>
               <li>réappro des emplacements fait l'après-midi → vides le matin</li>
@@ -87,10 +97,10 @@
             </ul>
           </div>
           <div class="constats" id="constats" hidden>
-            <div class="constat"><p></p><button type="button" class="source" hidden aria-expanded="false"><span>Entretien, chef de quai</span><small>2 déc. · 14<sup>e</sup> minute</small><q>Entre 9 h et 11 h, j'ai trois camions qui arrivent ensemble et deux portes. Je pose les palettes où je peux.</q></button></div>
-            <div class="constat"><p></p><button type="button" class="source" hidden aria-expanded="false"><span>Tableau blanc de l'atelier</span><small>Photo du 3 déc.</small><q>Réappro l'après-midi → emplacements vides le matin</q></button></div>
-            <div class="constat"><p></p><button type="button" class="source" hidden aria-expanded="false"><span>Rapport Cartonnages Ferlanne</span><small>2024 · page 12</small><q>Le réapprovisionnement passe en fin de journée. Les emplacements sont pleins à l'ouverture.</q></button></div>
-            <p class="choix choix-ligne" id="c-constats" hidden><span>Trois constats proposés à partir de vos notes.</span><button type="button" class="oui" data-garder="constats">Garder</button><button type="button" class="non" data-ecarter="constats">Écarter</button></p>
+            <div class="constat"><p></p><button type="button" class="source" hidden aria-expanded="false"><span><svg class="ic" aria-hidden="true"><use href="icones.svg#micro"/></svg>Entretien, chef de quai</span><small>2 déc. · 14<sup>e</sup> minute</small><q>Entre 9 h et 11 h, j'ai trois camions qui arrivent ensemble et deux portes. Je pose les palettes où je peux.</q><em class="source-voir"></em></button></div>
+            <div class="constat"><p></p><button type="button" class="source" hidden aria-expanded="false"><span><svg class="ic" aria-hidden="true"><use href="icones.svg#tableau"/></svg>Tableau blanc de l'atelier</span><small>Photo du 3 déc.</small><q>Réappro l'après-midi → emplacements vides le matin</q><em class="source-voir"></em></button></div>
+            <div class="constat"><p></p><button type="button" class="source" hidden aria-expanded="false"><span><svg class="ic" aria-hidden="true"><use href="icones.svg#rapport"/></svg>Rapport Cartonnages Ferlanne</span><small>2024 · page 12</small><q>Le réapprovisionnement passe en fin de journée. Les emplacements sont pleins à l'ouverture.</q><em class="source-voir"></em></button></div>
+            <p class="choix choix-ligne" id="c-constats" hidden><span><svg class="ic" aria-hidden="true"><use href="icones.svg#redacteur"/></svg>Trois constats proposés à partir de vos notes.</span><button type="button" class="oui" data-garder="constats"><svg class="ic" aria-hidden="true"><use href="icones.svg#coche"/></svg>Garder</button><button type="button" class="non" data-ecarter="constats"><svg class="ic" aria-hidden="true"><use href="icones.svg#fermer"/></svg>Écarter</button></p>
           </div>
         </section>
 
@@ -107,9 +117,9 @@
             </tbody>
           </table>
           <aside class="marge" id="m-chiffres" hidden>
-            <p class="marge-qui">Vérificateur</p>
+            <p class="marge-qui"><svg class="ic" aria-hidden="true"><use href="icones.svg#verificateur"/></svg>Vérificateur<span class="tag" data-ton="cours">Écart</span></p>
             <p>Le tableur de suivi donne 16&nbsp;% en novembre. Le 18&nbsp;% vient du relevé d'octobre.</p>
-            <p class="choix"><button type="button" class="oui" data-garder="chiffres">Corriger</button><button type="button" class="non" data-ecarter="chiffres">Laisser 18&nbsp;%</button></p>
+            <p class="choix"><button type="button" class="oui" data-garder="chiffres"><svg class="ic" aria-hidden="true"><use href="icones.svg#coche"/></svg>Corriger</button><button type="button" class="non" data-ecarter="chiffres">Laisser 18&nbsp;%</button></p>
           </aside>
         </section>
 
@@ -132,6 +142,7 @@
         <p class="j-date">Lundi 7 décembre 2026</p>
         <h1>Bonjour Claire</h1>
         <div class="j-resume">
+          <p class="marge-qui"><svg class="ic" aria-hidden="true"><use href="icones.svg#archiviste"/></svg>Archiviste<span class="tag" data-ton="fait">Résumé du matin</span></p>
           <p>Le rapport final de Vergers de Malaure attend votre relecture. Marc l'a relu hier et les chiffres sont vérifiés.</p>
           <p>Nadia termine le diagnostic de Transports Ardevon. La remise est prévue jeudi.</p>
           <p>La réponse à l'appel d'offres de Sorgalis part vendredi. Paul a retrouvé quatre références.</p>
@@ -141,11 +152,12 @@
 
         <h2>Missions</h2>
         <ul class="missions">
-          <li><span class="m-nom">Vergers de Malaure</span><span class="m-quoi">Schéma directeur logistique</span><span class="m-etat">À relire par vous</span><span class="m-jauge"><i style="width:95%"></i></span></li>
-          <li><button type="button" data-aller="rapport"><span class="m-nom">Transports Ardevon</span><span class="m-quoi">Diagnostic de l'entrepôt</span><span class="m-etat" id="j-etat">Rapport en rédaction</span><span class="m-jauge"><i style="width:80%"></i></span></button></li>
-          <li><span class="m-nom">Sorgalis</span><span class="m-quoi">Réponse à l'appel d'offres</span><span class="m-etat">Due vendredi</span><span class="m-jauge"><i style="width:60%"></i></span></li>
-          <li><span class="m-nom">Cartonnages Ferlanne</span><span class="m-quoi">Réorganisation des achats</span><span class="m-etat">Signature en attente</span><span class="m-jauge"><i style="width:45%"></i></span></li>
-          <li><span class="m-nom">Menuiseries Vauclarin</span><span class="m-quoi">Plan de charge de l'atelier</span><span class="m-etat">Démarrage</span><span class="m-jauge"><i style="width:20%"></i></span></li>
+          <li class="missions-tete" aria-hidden="true"><span>Client</span><span>Mission</span><span>État</span><span>Avancement</span></li>
+          <li><span class="m-nom">Vergers de Malaure</span><span class="m-quoi">Schéma directeur logistique</span><span class="m-etat"><span class="tag" data-ton="cours">À relire par vous</span></span><span class="m-jauge"><i style="width:95%"></i></span></li>
+          <li><button type="button" data-aller="rapport"><span class="m-nom">Transports Ardevon<svg class="ic" aria-hidden="true"><use href="icones.svg#suite"/></svg></span><span class="m-quoi">Diagnostic de l'entrepôt</span><span class="m-etat"><span class="tag" id="j-etat">Rapport en rédaction</span></span><span class="m-jauge"><i style="width:80%"></i></span></button></li>
+          <li><span class="m-nom">Sorgalis</span><span class="m-quoi">Réponse à l'appel d'offres</span><span class="m-etat"><span class="tag">Due vendredi</span></span><span class="m-jauge"><i style="width:60%"></i></span></li>
+          <li><span class="m-nom">Cartonnages Ferlanne</span><span class="m-quoi">Réorganisation des achats</span><span class="m-etat"><span class="tag">Signature en attente</span></span><span class="m-jauge"><i style="width:45%"></i></span></li>
+          <li><span class="m-nom">Menuiseries Vauclarin</span><span class="m-quoi">Plan de charge de l'atelier</span><span class="m-etat"><span class="tag">Démarrage</span></span><span class="m-jauge"><i style="width:20%"></i></span></li>
         </ul>
       </div>
     </section>
@@ -153,12 +165,13 @@
 
   <div class="quai" id="quai">
     <div class="quai-actions" id="quai-actions">
-      <button type="button" data-action="constats">Rédiger les constats</button>
-      <button type="button" data-action="chiffres">Vérifier les chiffres</button>
-      <button type="button" data-action="synthese">Améliorer la synthèse</button>
-      <button type="button" data-action="forme">Mettre en page</button>
+      <p class="quai-titre">Confier aux agents</p>
+      <button type="button" data-action="constats"><svg class="ic" aria-hidden="true"><use href="icones.svg#redacteur"/></svg>Rédiger les constats</button>
+      <button type="button" data-action="chiffres"><svg class="ic" aria-hidden="true"><use href="icones.svg#verificateur"/></svg>Vérifier les chiffres</button>
+      <button type="button" data-action="synthese"><svg class="ic" aria-hidden="true"><use href="icones.svg#reecrire"/></svg>Améliorer la synthèse</button>
+      <button type="button" data-action="forme"><svg class="ic" aria-hidden="true"><use href="icones.svg#maquettiste"/></svg>Mettre en page</button>
     </div>
-    <button type="button" class="quai-fin" id="quai-fin" data-ouvrir="envoi" hidden><span>Le rapport est prêt.</span><b>Envoyer en relecture</b></button>
+    <button type="button" class="quai-fin" id="quai-fin" data-ouvrir="envoi" hidden><span>Le rapport est prêt.</span><b><svg class="ic" aria-hidden="true"><use href="icones.svg#envoyer"/></svg>Envoyer en relecture</b></button>
     <p class="quai-activite" id="activite" role="status" aria-live="polite" hidden><i></i><b></b><span></span></p>
   </div>
 </div>
@@ -166,7 +179,7 @@
 <div class="voile" id="voile" hidden></div>
 
 <aside class="volet" id="volet-capot" aria-label="Comment ça marche" hidden>
-  <header><h2>Comment ça marche</h2><button type="button" class="fermer" data-fermer aria-label="Fermer">Fermer</button></header>
+  <header><h2>Comment ça marche</h2><button type="button" class="fermer" data-fermer aria-label="Fermer"><svg class="ic" aria-hidden="true"><use href="icones.svg#fermer"/></svg></button></header>
   <div class="volet-corps">
     <p class="chapo">Nadia voit un document et quatre boutons. Derrière, un orchestrateur confie chaque demande aux agents qu'il faut, puis attend sa décision.</p>
 
@@ -177,11 +190,11 @@
 
     <h3>Les agents</h3>
     <dl class="fiche">
-      <div data-fiche="lecteur"><dt>Lecteur</dt><dd>Transcrit les entretiens et lit les photos de tableaux blancs.<small>Mistral, sur le serveur du cabinet · transcription et vision</small></dd></div>
-      <div data-fiche="archiviste"><dt>Archiviste</dt><dd>Retrouve les passages utiles dans 212 rapports et 480 comptes rendus.<small>Mistral, sur le serveur du cabinet · RAG, index Postgres</small></dd></div>
-      <div data-fiche="redacteur"><dt>Rédacteur</dt><dd>Écrit dans le style du cabinet et cite chaque source.<small id="modele-redacteur">Claude, par l'API Anthropic</small></dd></div>
-      <div data-fiche="verificateur"><dt>Vérificateur</dt><dd>Compare chaque chiffre avec le tableur de suivi et le logiciel d'entrepôt.<small>Mistral, sur le serveur du cabinet · accès par MCP</small></dd></div>
-      <div data-fiche="maquettiste"><dt>Maquettiste</dt><dd>Applique le gabarit du cabinet et exporte en PDF.<small>Règles de mise en page, sans modèle</small></dd></div>
+      <div data-fiche="lecteur"><dt><svg class="ic" aria-hidden="true"><use href="icones.svg#lecteur"/></svg>Lecteur</dt><dd>Transcrit les entretiens et lit les photos de tableaux blancs.<small>Mistral, sur le serveur du cabinet · transcription et vision</small></dd></div>
+      <div data-fiche="archiviste"><dt><svg class="ic" aria-hidden="true"><use href="icones.svg#archiviste"/></svg>Archiviste</dt><dd>Retrouve les passages utiles dans 212 rapports et 480 comptes rendus.<small>Mistral, sur le serveur du cabinet · RAG, index Postgres</small></dd></div>
+      <div data-fiche="redacteur"><dt><svg class="ic" aria-hidden="true"><use href="icones.svg#redacteur"/></svg>Rédacteur</dt><dd>Écrit dans le style du cabinet et cite chaque source.<small id="modele-redacteur">Claude, par l'API Anthropic</small></dd></div>
+      <div data-fiche="verificateur"><dt><svg class="ic" aria-hidden="true"><use href="icones.svg#verificateur"/></svg>Vérificateur</dt><dd>Compare chaque chiffre avec le tableur de suivi et le logiciel d'entrepôt.<small>Mistral, sur le serveur du cabinet · accès par MCP</small></dd></div>
+      <div data-fiche="maquettiste"><dt><svg class="ic" aria-hidden="true"><use href="icones.svg#maquettiste"/></svg>Maquettiste</dt><dd>Applique le gabarit du cabinet et exporte en PDF.<small>Règles de mise en page, sans modèle</small></dd></div>
     </dl>
 
     <label class="bascule"><input type="checkbox" id="confidentiel"><span class="b-piste"></span><span><b>Mission confidentielle</b><small>Tout traiter sur le serveur du cabinet, rédaction comprise.</small></span></label>
@@ -197,7 +210,7 @@
 </aside>
 
 <aside class="volet" id="volet-envoi" aria-label="Relecture et envoi" hidden>
-  <header><h2>Relecture et envoi</h2><button type="button" class="fermer" data-fermer aria-label="Fermer">Fermer</button></header>
+  <header><h2>Relecture et envoi</h2><button type="button" class="fermer" data-fermer aria-label="Fermer"><svg class="ic" aria-hidden="true"><use href="icones.svg#fermer"/></svg></button></header>
   <div class="volet-corps">
     <ol class="parcours" id="parcours">
       <li><b>Relu par Nadia</b><span>Elle a gardé ou écarté chaque proposition des agents.</span></li>

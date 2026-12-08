@@ -246,6 +246,7 @@ Aucune ombre, aucune carte. La profondeur vient des scènes 3D et de l'alternanc
 
 - **Le symbole :** quatre pales (quarts de disque de rayon 38, coins en 16 et 84, tournés de 14°), l'étoile creuse au centre. Tracé SVG unique dans `apps/site/src/app/Symbole.jsx` (`#alc`), repris par le favicon. Dans le lockup, il mesure 1,18 em, à gauche du nom.
 - **En 3D :** le même symbole épaissi et à peine incliné, d'une seule pièce. Noir sur blanc pour l'usage courant (icônes, avatars, logo des comptes), or sur nuit pour les bannières et les endroits à part.
+- **Icônes :** deux familles, jamais mélangées dans un même bloc. Pour présenter (une offre, une étape, un schéma, une page), une icône 3D faite pour Alcoria, rendue comme les logos des marques (`apps/site/tools/logos-3d.js`) ou les scènes, dans les couleurs de la marque. Pour l'interface pure (démos, menus, boutons, champs, étiquettes, petites aides de 14 à 24 px), Centralicons, dans un seul style : `@central-icons-react/round-outlined-radius-2-stroke-1.5` (trait fin, arrondi, jamais plein), en `currentColor`, de la couleur du texte qu'elle accompagne. Une icône aide à lire, elle ne décore pas : pas d'icône devant chaque ligne. Raison : Tom, 8 décembre 2026.
 - **Formes de l'interface :** boutons en pilule (`full`), menus, champs et cadres de démo à 14 px (`md`), fiche à 18 px (`lg`), petits détails à 4 px (`sm`). Puces et numéros d'étape en cercle, cerclés d'or.
 
 ## Motion & Micro-interaction
@@ -290,6 +291,7 @@ Tout texte visible suit `.claude/rules/copy.md`. L'essentiel :
 - Do : vérifier chaque changement visible sur ordinateur et téléphone (`bun run test:ecrans`).
 - Don't : cartes, ombres, dégradés décoratifs, effets d'apparition sur le texte.
 - Don't : plus de trois symboles par page (le flocage des scènes ne compte pas), ni de symbole bicolore.
+- Don't : une icône d'une autre bibliothèque, un emoji à la place d'une icône, ou un second style de Centralicons.
 - Don't : une police chargée depuis un service externe, ou une autre famille que Sora et Red Hat.
 - Don't : reprendre l'ancienne charte v1 (Instrument Serif, Mizar et Alcor, tissage) : elle est périmée.
 - Don't : changer le nom, le logo, une couleur ou une phrase de marque à un seul endroit. Tous les endroits sont listés dans `.claude/rules/marque.md`.

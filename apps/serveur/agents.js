@@ -98,7 +98,7 @@ Il n'y a pas de page à l'adresse \`${chemin.replace(/`/g, '')}\` sur le site d'
 `;
 
 // old or common addresses of the trust pages
-export const REDIRECTIONS = { '/about': '/a-propos/', '/about/': '/a-propos/', '/privacy': '/confidentialite/', '/privacy/': '/confidentialite/', '/mentions-legales': '/confidentialite/#mentions' };
+export const REDIRECTIONS = { '/about': '/a-propos/', '/about/': '/a-propos/', '/privacy': '/confidentialite/', '/privacy/': '/confidentialite/', '/mentions-legales': '/confidentialite/#mentions', '/favicon.ico': '/favicon.svg' };
 
 // The static site with what agents need. lire(path, req) returns the stored file (or a 404) as a Response.
 export async function servirSite(req, lire) {
