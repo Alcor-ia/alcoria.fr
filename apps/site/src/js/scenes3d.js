@@ -1,6 +1,7 @@
 // Live three.js scenes (desktops with a real GPU only, see main.js; phones get videos). One WebGL context per visible slot, released off screen.
 import * as THREE from 'three';
 import { createStage } from '../3d/core/stage.js';
+import { FORMATS, formatDe } from './formats.js';
 import * as fusionOr from '../3d/scenes/fusion-or.js';
 import * as formation from '../3d/scenes/marque-conseil-formation.js';
 import * as audit from '../3d/scenes/marque-conseil-audit.js';
@@ -92,9 +93,11 @@ class Slot {
       this.w = w; this.h = h; this.lastP = -1; this.cadre(); this.lastT = -1;
       return;
     }
-    // the same framing as the poster and the video: a 16:9 frame that covers the slot, cropped in its middle
-    const vw = a < base ? h * base : w, vh = a < base ? h : w / base;
-    cam.aspect = base; cam.zoom = this.meta.video?.zoom || 1;
+    // the same framing as the poster and the video: a frame of their shape (16:9, or the slot's format) that
+    // covers the slot, cropped in its middle; a frame narrower than 16:9 is zoomed out like tools/rendu-scene.js
+    const f = formatDe(this.el), r = f ? FORMATS[f].r : base;
+    const vw = a < r ? h * r : w, vh = a < r ? h : w / r;
+    cam.aspect = r; cam.zoom = (this.meta.video?.zoom || 1) * (r < base ? Math.max(0.42, Math.pow(r / base, 0.8)) : 1);
     cam.setViewOffset(vw, vh, (vw - w) / 2, (vh - h) / 2, w, h);
     this.stage.finishPass?.uniforms.cadre.value.set((vw - w) / 2 / vw, (vh - h) / 2 / vh, w / vw, h / vh);
     cam.updateProjectionMatrix();
