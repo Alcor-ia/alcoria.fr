@@ -57,6 +57,7 @@
     <p class="barre-marque">Carnet</p>
     <p class="fil" id="fil"></p>
     <div class="barre-actions">
+      <button type="button" class="lien b-comm" id="b-commentaires" data-ouvrir="commentaires" aria-label="Commentaires"><svg class="ic" aria-hidden="true"><use href="icones.svg#commentaire"/></svg><span id="n-commentaires"></span></button>
       <button type="button" class="lien" id="visite">Visite guidée</button>
       <button type="button" class="b-plein" id="envoyer" data-ouvrir="envoi"><svg class="ic" aria-hidden="true"><use href="icones.svg#envoyer"/></svg><span>Envoyer<span class="lg"> en relecture</span></span></button>
     </div>
@@ -91,15 +92,7 @@
 
         <section class="bloc" id="s-constats">
           <h2>Constats de terrain</h2>
-          <div class="notes" id="notes">
-            <p class="notes-titre"><svg class="ic" aria-hidden="true"><use href="icones.svg#note"/></svg>Notes de Nadia, 2 décembre</p>
-            <ul>
-              <li>quai : ça bouchonne 9h-11h, 3 camions en même temps (cf. chef de quai)</li>
-              <li>réappro des emplacements fait l'après-midi → vides le matin</li>
-              <li>2 chariots pour 6 préparateurs !!</li>
-              <li>atelier du 3/12 : voir la photo du tableau blanc</li>
-            </ul>
-          </div>
+          <p class="vide" id="vide-constats">À rédiger.</p>
           <div class="constats" id="constats" hidden>
             <div class="constat"><p></p><button type="button" class="source" hidden aria-expanded="false"><span><svg class="ic" aria-hidden="true"><use href="icones.svg#micro"/></svg>Entretien, chef de quai</span><small>2 déc. · 14<sup>e</sup> minute</small><q>Entre 9 h et 11 h, j'ai trois camions qui arrivent ensemble et deux portes. Je pose les palettes où je peux.</q><em class="source-voir"></em></button></div>
             <div class="constat"><p></p><button type="button" class="source" hidden aria-expanded="false"><span><svg class="ic" aria-hidden="true"><use href="icones.svg#tableau"/></svg>Tableau blanc de l'atelier</span><small>Photo du 3 déc.</small><q>Réappro l'après-midi → emplacements vides le matin</q><em class="source-voir"></em></button></div>
@@ -220,6 +213,11 @@
 <aside class="volet" id="volet-agent" aria-label="Réglages de l'agent" hidden>
   <header><h2 id="agent-titre"></h2><button type="button" class="fermer" data-fermer aria-label="Fermer"><svg class="ic" aria-hidden="true"><use href="icones.svg#fermer"/></svg></button></header>
   <div class="volet-corps" id="agent-corps"></div>
+</aside>
+
+<aside class="volet" id="volet-commentaires" aria-label="Commentaires" hidden>
+  <header><h2>Commentaires</h2><button type="button" class="fermer" data-fermer aria-label="Fermer"><svg class="ic" aria-hidden="true"><use href="icones.svg#fermer"/></svg></button></header>
+  <div class="volet-corps"><ul class="comm-liste" id="liste-commentaires"></ul></div>
 </aside>
 
 <aside class="volet" id="volet-envoi" aria-label="Relecture et envoi" hidden>
