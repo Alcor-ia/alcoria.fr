@@ -11,7 +11,6 @@ if (window.top !== window.self) document.documentElement.classList.add('integre'
   const carte1 = Carte(document.getElementById('carte-1'), document.getElementById('fiche-1'));
 
   const rang = id => slides.findIndex(x => x.id === id);
-  Outil.monter({ aller: n => va(rang('s-outil'), n) });
   slides.forEach((sl, k) => {
     const b = document.createElement('button'); b.type = 'button'; b.title = sl.dataset.titre; b.setAttribute('aria-label', (k + 1) + '. ' + sl.dataset.titre);
     if (sl.hasAttribute('data-partie')) b.className = 'partie';
@@ -28,7 +27,6 @@ if (window.top !== window.self) document.documentElement.classList.add('integre'
   function etapes(sl, change) {
     sl.querySelectorAll('[data-step]').forEach(e => e.classList.toggle('on', +e.dataset.step <= s));
     if (sl.id === 's-priorites') Pentes.on(s >= 1);
-    if (sl.id === 's-outil') Outil.etape(s);
     if (sl.id === 's-annees') sl.querySelector('.annees-axe i').style.setProperty('--av', [.2, .62, 1][s]);
   }
 
@@ -45,6 +43,7 @@ if (window.top !== window.self) document.documentElement.classList.add('integre'
       if (sl.id === 's-carte') { carte1.etat(false, true); carte1.arrive(); }
       sl.querySelectorAll('[data-compte]').forEach(compte);
       if (sl.id === 's-priorites') Pentes.dessine();
+      if (sl.id === 's-outil') Outil.charge();
       if (sl.id === 's-connexions') Outil.fils();
       if (scene) scene.actif(i === 0);
     }

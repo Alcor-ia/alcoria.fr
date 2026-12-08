@@ -1,17 +1,10 @@
-// The made-to-measure tool of the example: a mock screen of the report editor (one button per step)
+// The made-to-measure tool of the example: the Carnet demo, loaded when its slide first shows,
 // and the diagram of what it is connected to. Everything shown is invented.
 window.Outil = (function () {
-  const mock = document.getElementById('mock'), pas = [...document.querySelectorAll('.outil-pas li')];
-  const boutons = [...mock.querySelectorAll('.mock-outils button')];
+  const carnet = document.querySelector('.carnet iframe');
   const reseau = document.getElementById('reseau'), fils = reseau.querySelector('.reseau-fils');
-  let aller = null, ici = 0;
 
-  function etape(n) {
-    ici = n;
-    for (let e = 1; e <= 4; e++) mock.classList.toggle('e' + e, n >= e);
-    boutons.forEach(b => { const e = +b.dataset.e; b.classList.toggle('fait', e <= n); b.classList.toggle('suivant', e === n + 1); b.setAttribute('aria-pressed', e <= n); });
-    pas.forEach(li => { const e = +li.dataset.e; li.classList.toggle('on', e <= n); li.classList.toggle('ici', e === n); });
-  }
+  function charge() { if (!carnet.src) carnet.src = carnet.dataset.src; }
   // curved lines between the lists and the editor; on a narrow screen the blocks stack and CSS draws the links
   function dessineFils() {
     const W = reseau.offsetWidth, H = reseau.offsetHeight; if (!W) return;
@@ -28,13 +21,5 @@ window.Outil = (function () {
   }
   new ResizeObserver(dessineFils).observe(reseau);
 
-  return {
-    monter(o) {
-      aller = o.aller;
-      boutons.forEach(b => b.addEventListener('click', () => { const e = +b.dataset.e; aller(e <= ici ? e - 1 : e); }));
-      pas.forEach(li => li.addEventListener('click', () => aller(+li.dataset.e)));
-      etape(0);
-    },
-    etape, fils: dessineFils,
-  };
+  return { charge, fils: dessineFils };
 })();
