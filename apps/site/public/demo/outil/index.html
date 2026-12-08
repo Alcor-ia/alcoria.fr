@@ -19,30 +19,35 @@
     <p class="cabinet">Miralande Conseil</p>
   </div>
 
-  <nav class="cote-nav" aria-label="Vues">
-    <button type="button" data-aller="jour"><svg class="ic" aria-hidden="true"><use href="icones.svg#jour"/></svg><span>Aujourd'hui</span></button>
-  </nav>
-
-  <div class="cote-groupe">
-    <p class="cote-titre">Rapport en cours</p>
-    <nav class="cote-nav" aria-label="Rapport en cours">
-      <button type="button" data-aller="rapport"><svg class="ic" aria-hidden="true"><use href="icones.svg#rapport"/></svg><span class="nav-rapport"><span>Transports Ardevon</span><span class="tag etat">Brouillon</span></span></button>
+  <div class="cote-corps">
+    <nav class="cote-groupe cote-nav" aria-label="Vues">
+      <button type="button" data-aller="jour"><svg class="ic" aria-hidden="true"><use href="icones.svg#jour"/></svg><span>Aujourd'hui</span></button>
     </nav>
+
+    <nav class="cote-groupe cote-nav" aria-label="Rapport en cours">
+      <p class="cote-titre">Rapport en cours</p>
+      <button type="button" data-aller="rapport"><svg class="ic" aria-hidden="true"><use href="icones.svg#rapport"/></svg><span>Transports Ardevon</span><span class="cote-etat etat">Brouillon</span></button>
+    </nav>
+
+    <div class="cote-groupe">
+      <p class="cote-titre">Agents</p>
+      <ul class="cote-nav agents" id="agents">
+        <li><button type="button" data-agent="lecteur"><i><svg class="ic" aria-hidden="true"><use href="icones.svg#lecteur"/></svg></i><b>Lecteur</b><em data-repos="Entretiens et photos">Entretiens et photos</em></button></li>
+        <li><button type="button" data-agent="archiviste"><i><svg class="ic" aria-hidden="true"><use href="icones.svg#archiviste"/></svg></i><b>Archiviste</b><em data-repos="212 rapports en mémoire">212 rapports en mémoire</em></button></li>
+        <li><button type="button" data-agent="redacteur"><i><svg class="ic" aria-hidden="true"><use href="icones.svg#redacteur"/></svg></i><b>Rédacteur</b><em data-repos="Le style du cabinet">Le style du cabinet</em></button></li>
+        <li><button type="button" data-agent="verificateur"><i><svg class="ic" aria-hidden="true"><use href="icones.svg#verificateur"/></svg></i><b>Vérificateur</b><em data-repos="Chiffres et sources">Chiffres et sources</em></button></li>
+        <li><button type="button" data-agent="maquettiste"><i><svg class="ic" aria-hidden="true"><use href="icones.svg#maquettiste"/></svg></i><b>Maquettiste</b><em data-repos="Gabarit et PDF">Gabarit et PDF</em></button></li>
+      </ul>
+    </div>
   </div>
 
-  <div class="cote-groupe">
-    <p class="cote-titre">Agents</p>
-    <ul class="agents" id="agents">
-      <li><button type="button" data-agent="lecteur"><i><svg class="ic" aria-hidden="true"><use href="icones.svg#lecteur"/></svg></i><span><b>Lecteur</b><em data-repos="Entretiens et photos">Entretiens et photos</em></span></button></li>
-      <li><button type="button" data-agent="archiviste"><i><svg class="ic" aria-hidden="true"><use href="icones.svg#archiviste"/></svg></i><span><b>Archiviste</b><em data-repos="212 rapports en mémoire">212 rapports en mémoire</em></span></button></li>
-      <li><button type="button" data-agent="redacteur"><i><svg class="ic" aria-hidden="true"><use href="icones.svg#redacteur"/></svg></i><span><b>Rédacteur</b><em data-repos="Le style du cabinet">Le style du cabinet</em></span></button></li>
-      <li><button type="button" data-agent="verificateur"><i><svg class="ic" aria-hidden="true"><use href="icones.svg#verificateur"/></svg></i><span><b>Vérificateur</b><em data-repos="Chiffres et sources">Chiffres et sources</em></span></button></li>
-      <li><button type="button" data-agent="maquettiste"><i><svg class="ic" aria-hidden="true"><use href="icones.svg#maquettiste"/></svg></i><span><b>Maquettiste</b><em data-repos="Gabarit et PDF">Gabarit et PDF</em></span></button></li>
-    </ul>
-    <button type="button" class="lien aide" data-ouvrir="capot"><svg class="ic" aria-hidden="true"><use href="icones.svg#info"/></svg>Comment ça marche</button>
+  <div class="cote-pied">
+    <nav class="cote-groupe cote-nav" aria-label="Aide">
+      <button type="button" data-ouvrir="capot"><svg class="ic" aria-hidden="true"><use href="icones.svg#info"/></svg><span>Comment ça marche</span></button>
+    </nav>
+    <p class="mention">Démo. Le cabinet et ses données sont inventés, les réponses de l'IA préenregistrées. Fabriqué par Alcoria.</p>
+    <p class="qui" id="qui"><i aria-hidden="true">N</i><span><b>Nadia</b><small>Consultante</small></span></p>
   </div>
-
-  <p class="mention">Démo. Le cabinet et ses données sont inventés, les réponses de l'IA préenregistrées. Fabriqué par Alcoria.</p>
 </aside>
 
 <script>if (/[?&]integre/.test(location.search)) document.documentElement.classList.add('integre')</script>
@@ -53,7 +58,6 @@
     <p class="fil" id="fil"><span class="fil-rapport"><span class="fil-parent"><svg class="ic" aria-hidden="true"><use href="icones.svg#dossier"/></svg>Transports Ardevon</span><svg class="ic fil-sep" aria-hidden="true"><use href="icones.svg#chevron"/></svg><span class="fil-titre">Diagnostic de l'entrepôt principal</span><span class="tag etat" id="etat">Brouillon</span></span><span class="fil-jour"><span class="fil-titre">Aujourd'hui</span></span></p>
     <div class="barre-actions">
       <button type="button" class="lien" id="visite">Visite guidée</button>
-      <p class="qui" id="qui"><i aria-hidden="true">N</i><span><b>Nadia</b><small>Consultante</small></span></p>
       <button type="button" class="b-plein" id="envoyer" data-ouvrir="envoi"><svg class="ic" aria-hidden="true"><use href="icones.svg#envoyer"/></svg><span>Envoyer<span class="lg"> en relecture</span></span></button>
     </div>
   </header>
