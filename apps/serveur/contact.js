@@ -22,7 +22,7 @@ export function lireMessage(d) {
 // fetch() from the page asks for JSON; a plain form post (no JavaScript) gets a short page
 const reponse = (corps, status, enJson) => enJson
   ? Response.json(corps, { status, headers: ENTETES })
-  : new Response(page(corps.ok ? ENVOYE : ECHEC), { status, headers: { ...ENTETES, 'content-type': 'text/html; charset=utf-8' } });
+  : new Response(page(corps.ok ? ENVOYE : ECHEC, corps.ok ? 'Message envoyé' : 'Message non envoyé'), { status, headers: { ...ENTETES, 'content-type': 'text/html; charset=utf-8' } });
 
 // req: the POST request; envoyer(m) mails the message; depasse() resolves true when this visitor sent too much
 export async function traiterContact(req, { envoyer, depasse }) {
@@ -48,4 +48,4 @@ export async function traiterContact(req, { envoyer, depasse }) {
 }
 
 // the page shown after sending without JavaScript
-const page = texte => `<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Alcoria</title><link rel="stylesheet" href="/css/style.css"><body class="contact" style="min-height:100vh;display:grid;place-items:center;text-align:center"><div class="wrap" style="display:grid;gap:24px;justify-items:center"><p class="grand">${texte}</p><p><a class="btn or" href="/">Retour au site</a></p><p><a href="/audit/">Comment se passe l'audit</a></p></div></body></html>`;
+const page = (texte, titre) => `<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${titre} · Alcoria</title><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="stylesheet" href="/css/style.css"><body class="contact" style="min-height:100vh;display:grid;place-items:center;text-align:center"><div class="wrap" style="display:grid;gap:24px;justify-items:center"><p class="grand">${texte}</p><p><a class="btn or" href="/">Retour au site</a></p><p><a href="/audit/">Comment se passe l'audit</a></p></div></body></html>`;

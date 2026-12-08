@@ -445,6 +445,10 @@ async function versions() {
     const page = enLigne(t, elaguer(css, motsDe(t, ...scripts))).replace(/(href="[^"]*css\/style\.css)"/g, `$1?v=${vCss}"`);
     await writeFile(f, await versionner(page, 'dist'));
   }
+  const vIcone = await h('dist/favicon.svg');
+  for (const f of (await readdir('dist/demo', { recursive: true })).filter(n => n.endsWith('.html')).map(n => path.join('dist/demo', n))) {
+    await writeFile(f, (await readFile(f, 'utf8')).replaceAll('href="/favicon.svg"', `href="/favicon.svg?v=${vIcone}"`));
+  }
 }
 if (!WATCH) await versions();
 
