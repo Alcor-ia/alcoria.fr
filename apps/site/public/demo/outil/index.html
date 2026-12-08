@@ -24,10 +24,10 @@
       <button type="button" data-aller="jour"><svg class="ic" aria-hidden="true"><use href="icones.svg#jour"/></svg><span>Aujourd'hui</span></button>
     </nav>
 
-    <nav class="cote-groupe cote-nav" aria-label="Rapport en cours">
-      <p class="cote-titre">Rapport en cours</p>
-      <button type="button" data-aller="rapport"><svg class="ic" aria-hidden="true"><use href="icones.svg#rapport"/></svg><span>Transports Ardevon</span><span class="cote-etat etat">Brouillon</span></button>
-    </nav>
+    <div class="cote-groupe">
+      <p class="cote-titre">Missions</p>
+      <nav class="cote-nav" id="cote-missions" aria-label="Missions"></nav>
+    </div>
 
     <div class="cote-groupe">
       <p class="cote-titre">Agents</p>
@@ -55,7 +55,7 @@
   <header class="barre">
     <a class="retour" href="../../outils-sur-mesure/" aria-label="Retour au site d'Alcoria"><svg class="ic" aria-hidden="true"><use href="icones.svg#retour"/></svg>Alcoria</a>
     <p class="barre-marque">Carnet</p>
-    <p class="fil" id="fil"><span class="fil-rapport"><span class="fil-parent"><svg class="ic" aria-hidden="true"><use href="icones.svg#dossier"/></svg>Transports Ardevon</span><svg class="ic fil-sep" aria-hidden="true"><use href="icones.svg#chevron"/></svg><span class="fil-titre">Diagnostic de l'entrepôt principal</span><span class="tag etat" id="etat">Brouillon</span></span><span class="fil-jour"><span class="fil-titre">Aujourd'hui</span></span></p>
+    <p class="fil" id="fil"></p>
     <div class="barre-actions">
       <button type="button" class="lien" id="visite">Visite guidée</button>
       <button type="button" class="b-plein" id="envoyer" data-ouvrir="envoi"><svg class="ic" aria-hidden="true"><use href="icones.svg#envoyer"/></svg><span>Envoyer<span class="lg"> en relecture</span></span></button>
@@ -147,23 +147,27 @@
         <h1>Bonjour Claire</h1>
         <div class="j-resume">
           <p class="marge-qui"><svg class="ic" aria-hidden="true"><use href="icones.svg#archiviste"/></svg>Archiviste<span class="tag" data-ton="fait">Résumé du matin</span></p>
-          <p>Le rapport final de Vergers de Malaure attend votre relecture. Marc l'a relu hier et les chiffres sont vérifiés.</p>
-          <p>Nadia termine le diagnostic de Transports Ardevon. La remise est prévue jeudi.</p>
-          <p>La réponse à l'appel d'offres de Sorgalis part vendredi. Paul a retrouvé quatre références.</p>
-          <p>Cartonnages Ferlanne n'a pas signé le bon de validation envoyé il y a six jours.</p>
+          <p>Le rapport final de <button type="button" class="lien-texte" data-mission="malaure">Vergers de Malaure</button> attend votre relecture. Marc l'a relu hier et les chiffres sont vérifiés.</p>
+          <p>Nadia termine le diagnostic de <button type="button" class="lien-texte" data-mission="ardevon">Transports Ardevon</button>. La remise est prévue jeudi.</p>
+          <p>La réponse à l'appel d'offres de <button type="button" class="lien-texte" data-mission="sorgalis">Sorgalis</button> part vendredi. Paul a retrouvé quatre références.</p>
+          <p><button type="button" class="lien-texte" data-mission="ferlanne">Cartonnages Ferlanne</button> n'a pas signé le bon de validation envoyé il y a six jours.</p>
           <p class="j-par">Résumé préparé à 7 h 30 par l'Archiviste, à partir de l'agenda, des rapports et de la facturation.</p>
         </div>
 
+        <h2>À faire</h2>
+        <ul class="taches" id="j-taches"></ul>
+
         <h2>Missions</h2>
-        <ul class="missions">
-          <li class="missions-tete" aria-hidden="true"><span>Client</span><span>Mission</span><span>État</span><span>Avancement</span></li>
-          <li><span class="m-nom">Vergers de Malaure</span><span class="m-quoi">Schéma directeur logistique</span><span class="m-etat"><span class="tag" data-ton="cours">À relire par vous</span></span><span class="m-jauge"><i style="width:95%"></i></span></li>
-          <li><button type="button" data-aller="rapport"><span class="m-nom">Transports Ardevon<svg class="ic" aria-hidden="true"><use href="icones.svg#suite"/></svg></span><span class="m-quoi">Diagnostic de l'entrepôt</span><span class="m-etat"><span class="tag" id="j-etat">Rapport en rédaction</span></span><span class="m-jauge"><i style="width:80%"></i></span></button></li>
-          <li><span class="m-nom">Sorgalis</span><span class="m-quoi">Réponse à l'appel d'offres</span><span class="m-etat"><span class="tag">Due vendredi</span></span><span class="m-jauge"><i style="width:60%"></i></span></li>
-          <li><span class="m-nom">Cartonnages Ferlanne</span><span class="m-quoi">Réorganisation des achats</span><span class="m-etat"><span class="tag">Signature en attente</span></span><span class="m-jauge"><i style="width:45%"></i></span></li>
-          <li><span class="m-nom">Menuiseries Vauclarin</span><span class="m-quoi">Plan de charge de l'atelier</span><span class="m-etat"><span class="tag">Démarrage</span></span><span class="m-jauge"><i style="width:20%"></i></span></li>
-        </ul>
+        <ul class="missions" id="j-missions"></ul>
       </div>
+    </section>
+
+    <section class="vue vue-mission" aria-label="Mission" hidden>
+      <div class="feuille jour page" id="mission"></div>
+    </section>
+
+    <section class="vue vue-piece" aria-label="Document" hidden>
+      <div class="feuille" id="piece"></div>
     </section>
   </main>
 
@@ -194,11 +198,11 @@
 
     <h3>Les agents</h3>
     <dl class="fiche">
-      <div data-fiche="lecteur"><dt><svg class="ic" aria-hidden="true"><use href="icones.svg#lecteur"/></svg>Lecteur</dt><dd>Transcrit les entretiens et lit les photos de tableaux blancs.<small>Mistral, sur le serveur du cabinet · transcription et vision</small></dd></div>
-      <div data-fiche="archiviste"><dt><svg class="ic" aria-hidden="true"><use href="icones.svg#archiviste"/></svg>Archiviste</dt><dd>Retrouve les passages utiles dans 212 rapports et 480 comptes rendus.<small>Mistral, sur le serveur du cabinet · RAG, index Postgres</small></dd></div>
-      <div data-fiche="redacteur"><dt><svg class="ic" aria-hidden="true"><use href="icones.svg#redacteur"/></svg>Rédacteur</dt><dd>Écrit dans le style du cabinet et cite chaque source.<small id="modele-redacteur">Claude, par l'API Anthropic</small></dd></div>
-      <div data-fiche="verificateur"><dt><svg class="ic" aria-hidden="true"><use href="icones.svg#verificateur"/></svg>Vérificateur</dt><dd>Compare chaque chiffre avec le tableur de suivi et le logiciel d'entrepôt.<small>Mistral, sur le serveur du cabinet · accès par MCP</small></dd></div>
-      <div data-fiche="maquettiste"><dt><svg class="ic" aria-hidden="true"><use href="icones.svg#maquettiste"/></svg>Maquettiste</dt><dd>Applique le gabarit du cabinet et exporte en PDF.<small>Règles de mise en page, sans modèle</small></dd></div>
+      <div data-fiche="lecteur"><dt><svg class="ic" aria-hidden="true"><use href="icones.svg#lecteur"/></svg>Lecteur</dt><dd>Transcrit les entretiens et lit les photos de tableaux blancs.<small><span data-modele="lecteur">Mistral, sur le serveur du cabinet</span> · transcription et vision</small><button type="button" class="lien-texte" data-agent="lecteur">Régler cet agent</button></dd></div>
+      <div data-fiche="archiviste"><dt><svg class="ic" aria-hidden="true"><use href="icones.svg#archiviste"/></svg>Archiviste</dt><dd>Retrouve les passages utiles dans 212 rapports et 480 comptes rendus.<small><span data-modele="archiviste">Mistral, sur le serveur du cabinet</span> · RAG, index Postgres</small><button type="button" class="lien-texte" data-agent="archiviste">Régler cet agent</button></dd></div>
+      <div data-fiche="redacteur"><dt><svg class="ic" aria-hidden="true"><use href="icones.svg#redacteur"/></svg>Rédacteur</dt><dd>Écrit dans le style du cabinet et cite chaque source.<small><span data-modele="redacteur">Claude, par l'API Anthropic</span></small><button type="button" class="lien-texte" data-agent="redacteur">Régler cet agent</button></dd></div>
+      <div data-fiche="verificateur"><dt><svg class="ic" aria-hidden="true"><use href="icones.svg#verificateur"/></svg>Vérificateur</dt><dd>Compare chaque chiffre avec le tableur de suivi et le logiciel d'entrepôt.<small><span data-modele="verificateur">Mistral, sur le serveur du cabinet</span> · accès par MCP</small><button type="button" class="lien-texte" data-agent="verificateur">Régler cet agent</button></dd></div>
+      <div data-fiche="maquettiste"><dt><svg class="ic" aria-hidden="true"><use href="icones.svg#maquettiste"/></svg>Maquettiste</dt><dd>Applique le gabarit du cabinet et exporte en PDF.<small><span data-modele="maquettiste">Règles de mise en page, sans modèle</span></small><button type="button" class="lien-texte" data-agent="maquettiste">Régler cet agent</button></dd></div>
     </dl>
 
     <label class="bascule"><input type="checkbox" id="confidentiel"><span class="b-piste"></span><span><b>Mission confidentielle</b><small>Tout traiter sur le serveur du cabinet, rédaction comprise.</small></span></label>
@@ -211,6 +215,11 @@
 
     <p class="pied-volet">Orchestration écrite avec LangChain. Démo fabriquée par Alcoria, avec des réponses préenregistrées.</p>
   </div>
+</aside>
+
+<aside class="volet" id="volet-agent" aria-label="Réglages de l'agent" hidden>
+  <header><h2 id="agent-titre"></h2><button type="button" class="fermer" data-fermer aria-label="Fermer"><svg class="ic" aria-hidden="true"><use href="icones.svg#fermer"/></svg></button></header>
+  <div class="volet-corps" id="agent-corps"></div>
 </aside>
 
 <aside class="volet" id="volet-envoi" aria-label="Relecture et envoi" hidden>

@@ -15,7 +15,7 @@ html, body { height: 100%; }
 body { margin: 0; display: grid; grid-template-columns: 268px minmax(0, 1fr); background: var(--blanc); color: var(--encre); font: 400 13.5px/1.45 var(--police); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; overflow: hidden; }
 h1, h2, h3, p, ul, ol, dl, dd, dt { margin: 0; padding: 0; font-weight: inherit; }
 ul, ol { list-style: none; }
-button, input { font: inherit; color: inherit; }
+button, input, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; border: 0; background: none; padding: 0; text-align: left; -webkit-tap-highlight-color: transparent; }
 button:disabled { cursor: default; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
@@ -43,16 +43,13 @@ em, i { font-style: normal; }
 .cote-nav button > span:not(.etat), .agents b { min-width: 0; overflow: hidden; text-overflow: ellipsis; font-weight: 450; }
 .cote-nav button:hover { background: rgba(27,27,25,.05); color: var(--encre); }
 .cote-nav button:hover > .ic, .cote-nav button:hover i { color: var(--encre); }
-body[data-vue="jour"] [data-aller="jour"], body[data-vue="rapport"] .cote-nav [data-aller="rapport"], body[data-vue="rapport"] .onglets [data-aller="rapport"] { color: var(--encre); }
-body[data-vue="jour"] .cote-nav [data-aller="jour"], body[data-vue="rapport"] .cote-nav [data-aller="rapport"] { background: rgba(27,27,25,.065); }
-body[data-vue="jour"] .cote-nav [data-aller="jour"] > span, body[data-vue="rapport"] .cote-nav [data-aller="rapport"] > span:not(.etat), body[data-vue="jour"] .onglets [data-aller="jour"], body[data-vue="rapport"] .onglets [data-aller="rapport"] { font-weight: 600; }
-body[data-vue="jour"] .cote-nav [data-aller="jour"] > .ic, body[data-vue="rapport"] .cote-nav [data-aller="rapport"] > .ic { color: var(--encre); }
-.cote-etat, .agents em { flex: none; margin-left: auto; color: var(--t3); font-size: 12px; }
-.cote-etat { flex: 0 1 auto; min-width: 0; padding-left: 14px; position: relative; overflow: hidden; text-overflow: ellipsis; color: var(--t2); }
-.cote-nav [data-aller="rapport"] > span:not(.etat) { flex: none; }
-.cote-etat::before { content: ""; position: absolute; left: 3px; top: 50%; width: 6px; height: 6px; margin-top: -3px; border-radius: 50%; background: var(--t3); }
-.cote-etat[data-ton="cours"]::before { background: #fabb3c; }
-.cote-etat[data-ton="fait"]::before { background: var(--accent); }
+.agents em { flex: none; margin-left: auto; color: var(--t3); font-size: 12px; }
+.cote-nav [aria-current] { background: rgba(27,27,25,.065); color: var(--encre); }
+.cote-nav [aria-current] > span { font-weight: 600; }
+.cote-nav [aria-current] > .ic { color: var(--encre); }
+body[data-vue="jour"] .onglets [data-aller="jour"], body[data-vue="rapport"] .onglets [data-aller="rapport"] { color: var(--encre); font-weight: 600; }
+.cote-point { flex: none; width: 7px; height: 7px; margin-left: auto; border-radius: 50%; background: #fabb3c; }
+.cote-point[data-ton="fait"] { background: var(--accent); }
 .agents em { flex: 0 1 auto; min-width: 0; padding-left: 4px; overflow: hidden; text-overflow: ellipsis; }
 .agents b { flex: none; color: inherit; }
 .agents .actif { color: var(--encre); }
@@ -78,10 +75,9 @@ body[data-vue="jour"] .cote-nav [data-aller="jour"] > .ic, body[data-vue="rappor
 .retour:hover { color: inherit; }
 .integre .retour { display: none; }
 .barre-marque { display: none; font: 600 15.5px/1.25 var(--titre); letter-spacing: -.02em; }
-.fil { min-width: 0; color: var(--t2); white-space: nowrap; }
-.fil > span { display: flex; align-items: center; gap: 6px; min-width: 0; }
-body[data-vue="jour"] .fil-rapport, body[data-vue="rapport"] .fil-jour { display: none; }
-.fil-parent { display: inline-flex; align-items: center; gap: 7px; }
+.fil { display: flex; align-items: center; gap: 6px; min-width: 0; color: var(--t2); white-space: nowrap; }
+.fil button { flex: none; display: inline-flex; align-items: center; gap: 7px; margin: 0 -6px; padding: 4px 6px; border-radius: 6px; transition: background .15s, color .15s; }
+.fil button:hover { background: rgba(27,27,25,.05); color: var(--encre); }
 .fil-sep { width: 14px; height: 14px; color: var(--t3); }
 .fil-titre { color: var(--encre); font-weight: 600; overflow: hidden; text-overflow: ellipsis; }
 .fil .tag { margin-left: 6px; }
@@ -218,7 +214,7 @@ td:nth-child(2) { min-width: 132px; white-space: nowrap; font-variant-numeric: t
 .m-jauge i { display: block; height: 100%; background: var(--encre); border-radius: 2px; }
 
 .quai { position: absolute; left: 50%; bottom: 22px; z-index: 5; transform: translateX(-50%); max-width: calc(100% - 24px); padding: 6px; border: 1px solid var(--trait2); border-radius: 14px; background: rgba(255,255,255,.96); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 1px 2px rgba(27,27,25,.04), 0 10px 28px -18px rgba(27,27,25,.28); transition: opacity .2s, transform .25s var(--ease); }
-body[data-vue="jour"] .quai { opacity: 0; pointer-events: none; transform: translate(-50%, 8px); }
+body:not([data-vue="rapport"]) .quai { opacity: 0; pointer-events: none; transform: translate(-50%, 8px); }
 .quai-actions { display: grid; grid-template-columns: repeat(4, auto); gap: 2px; }
 .quai-titre { grid-column: 1 / -1; padding: 3px 11px 5px; color: var(--t3); font-size: 11.5px; font-weight: 600; letter-spacing: .02em; }
 .quai-actions button { display: flex; align-items: center; gap: 7px; padding: 8px 12px 8px 10px; border-radius: 9px; font-weight: 550; white-space: nowrap; transition: background .15s, color .15s; }
@@ -284,6 +280,73 @@ body[data-vue="jour"] .quai { opacity: 0; pointer-events: none; transform: trans
 .parcours .ici span { color: var(--t2); }
 .parcours .ici::before { background: var(--accent); box-shadow: 0 0 0 1.5px var(--accent), 0 0 0 5px var(--accent-pale); }
 
+.lien-texte { display: inline; padding: 0; text-decoration: underline; text-decoration-color: var(--trait2); text-decoration-thickness: 1.5px; text-underline-offset: 3px; transition: text-decoration-color .15s; }
+.lien-texte:hover { text-decoration-color: var(--encre); }
+.j-resume .lien-texte { font-weight: 550; }
+.fiche .lien-texte { display: block; margin-top: 7px; color: var(--t2); font-size: 12.5px; font-weight: 550; }
+.fiche .lien-texte:hover { color: var(--encre); }
+
+.taches { font-size: 14px; line-height: 1.4; }
+.taches li { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto 104px; gap: 12px; align-items: center; padding: 10px 0; border-top: 1px solid var(--trait); }
+.taches li:last-child { border-bottom: 1px solid var(--trait); }
+.case { width: 18px; height: 18px; border-radius: 6px; box-shadow: inset 0 0 0 1.5px var(--trait2); transition: box-shadow .15s, background .15s; }
+.case:hover { box-shadow: inset 0 0 0 1.5px var(--t3); }
+.case[aria-checked="true"] { box-shadow: none; background: var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.5 4.8 9.2 10 3.4' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 11px no-repeat; }
+.t-texte { justify-self: start; max-width: 100%; font-weight: 550; text-decoration: underline transparent; text-underline-offset: 3px; transition: text-decoration-color .15s; }
+.t-texte:hover { text-decoration-color: var(--trait2); }
+.faite .t-texte { color: var(--t3); font-weight: 450; text-decoration: line-through var(--trait2); }
+.t-client, .t-qui { color: var(--t2); font-size: 13px; }
+.t-client:hover { color: var(--encre); }
+.t-quand { color: var(--t3); font-size: 13px; text-align: right; }
+
+.page-retour { display: none; align-items: center; gap: 6px; margin-bottom: 18px; color: var(--t2); font-size: 13.5px; font-weight: 500; }
+.page-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin-top: 16px; color: var(--t2); font-size: 13.5px; }
+.page-meta .m-jauge { width: 72px; }
+.pieces { font-size: 14px; line-height: 1.4; }
+.pieces li { border-top: 1px solid var(--trait); }
+.pieces li:last-child { border-bottom: 1px solid var(--trait); }
+.pieces button { display: grid; grid-template-columns: 16px minmax(0, 1fr) auto auto 14px; gap: 12px; align-items: center; width: 100%; padding: 12px 0; transition: background .15s; }
+.pieces button:hover { background: var(--fond); }
+.pieces button > .ic:first-child { color: var(--t2); }
+.p-titre { font-weight: 600; }
+.p-type { color: var(--t2); font-size: 13px; }
+.p-suite { width: 14px; height: 14px; color: var(--t3); }
+.journal { font-size: 13.5px; line-height: 1.45; }
+.journal li { display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: 12px; padding: 8px 0; border-top: 1px solid var(--trait); }
+.journal li:last-child { border-bottom: 1px solid var(--trait); }
+.journal span { color: var(--t3); }
+.journal b { font-weight: 600; }
+.volet .journal li { grid-template-columns: 52px minmax(0, 1fr); font-variant-numeric: tabular-nums; }
+
+.piece-barre { display: flex; align-items: center; gap: 12px; min-height: 36px; margin-bottom: 40px; }
+.piece-barre .b-plein { margin-left: auto; }
+.piece { counter-reset: s; }
+.piece .d-pied { display: flex; justify-content: space-between; gap: 16px; margin-top: 56px; color: var(--t3); font-size: 12.5px; }
+.piece blockquote { margin: 16px 0 0; padding-left: 16px; border-left: 2px solid var(--trait2); }
+.piece blockquote footer { color: var(--t3); font-size: 13px; }
+.piece sup { font-size: .7em; line-height: 0; }
+.relance { margin-top: 44px; padding-left: 16px; border-left: 2px solid var(--accent); font-size: 14.5px; line-height: 1.6; animation: entre .28s var(--ease); }
+.relance-texte { white-space: pre-line; }
+
+#agent-titre { display: flex; align-items: center; gap: 9px; }
+.radio { display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; border-top: 1px solid var(--trait); cursor: pointer; }
+.radio:last-of-type { border-bottom: 1px solid var(--trait); }
+.radio input { position: absolute; opacity: 0; pointer-events: none; }
+.r-rond { flex: none; width: 16px; height: 16px; margin-top: 3px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--trait2); transition: box-shadow .15s; }
+.radio input:checked + .r-rond { box-shadow: inset 0 0 0 5px var(--accent); }
+.radio input:focus-visible + .r-rond { outline: 2px solid var(--accent); outline-offset: 2px; }
+.radio input:disabled ~ span { opacity: .45; }
+.radio b { display: block; color: var(--encre); font-weight: 550; }
+.radio small { font-size: 12.5px; color: var(--t3); }
+.note { margin-top: 10px; font-size: 12.5px; }
+.bascule > span:not(.b-piste) { flex: 1; min-width: 0; }
+.acces { margin-top: 10px; }
+.acces .bascule { align-items: center; margin-top: 0; padding: 9px 0; border-top: 1px solid var(--trait); }
+.acces .bascule:last-child { border-bottom: 1px solid var(--trait); }
+.acces img { flex: none; width: 32px; height: 32px; margin: -2px 0 -2px -4px; object-fit: contain; }
+#consignes { display: block; width: 100%; padding: 10px 12px; border: 1px solid var(--trait2); border-radius: 8px; background: var(--fond); color: var(--encre); font-size: 13.5px; line-height: 1.55; resize: vertical; }
+#consignes:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+
 @container (min-width: 900px) {
   .vue-rapport .feuille { margin-left: max(56px, calc((100% - 620px - 280px) / 2)); }
   .marge, .source { position: absolute; left: calc(100% + 44px); width: 226px; margin-top: 0; }
@@ -323,12 +386,20 @@ body[data-vue="jour"] .quai { opacity: 0; pointer-events: none; transform: trans
   .bloc[data-drapeau]::after { left: -12px; }
   .jour h1 { font-size: 27px; }
   .missions-tete { display: none !important; }
+  .page-retour { display: inline-flex; }
+  .taches li { grid-template-columns: 20px minmax(0, 1fr) auto; gap: 2px 12px; }
+  .t-client, .t-qui { grid-column: 2; grid-row: 2; justify-self: start; }
+  .t-quand { grid-column: 3; grid-row: 1; }
+  .p-type { display: none; }
+  .pieces button { grid-template-columns: 16px minmax(0, 1fr) auto 14px; }
+  .journal li { grid-template-columns: 96px minmax(0, 1fr); }
+  .piece-barre { flex-wrap: wrap; margin-bottom: 28px; }
   .missions li:not(:has(button)), .missions button { grid-template-columns: minmax(0, 1fr) 56px; gap: 3px 16px; }
   .m-quoi { grid-column: 1; }
   .m-etat { grid-column: 1; margin-top: 3px; }
   .m-jauge { grid-column: 2; grid-row: 1; }
   .quai { left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); transform: none; max-width: none; }
-  body[data-vue="jour"] .quai { transform: translateY(8px); }
+  body:not([data-vue="rapport"]) .quai { transform: translateY(8px); }
   .quai-activite { min-width: 0; }
   .quai-actions { display: grid; grid-template-columns: 1fr 1fr; }
   .quai-actions button { padding: 10px 6px 10px 9px; gap: 6px; font-size: 13px; }
