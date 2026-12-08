@@ -1,6 +1,6 @@
-// LE REGARD DE GABRIEL (page /regard-gabriel/) — quatre idées, quatre quarts d'un plateau de plâtre qui
+// LE REGARD DE GABRIEL (page /vision/) — quatre idées, quatre quarts d'un plateau de plâtre qui
 // tourne d'un quart de tour toutes les quatre secondes. Le quart qui arrive devant joue sa petite scène,
-// dans l'ordre des quatre blocs de la page (src/app/Regard.jsx, seule source : ce que la page dit déjà) :
+// dans l'ordre des quatre blocs de la page (src/app/Vision.jsx, seule source : ce que la page dit déjà) :
 //   0. « J'avais tort sur mon propre métier » : un écran et un clavier. Les touches s'enfoncent seules,
 //      le code s'écrit ligne après ligne.
 //   1. « Louer une IA ou la posséder » : un nuage (l'IA du fournisseur, sans symbole) et une armoire vitrée
@@ -26,7 +26,7 @@ import { finish, blockGeometry, softShadows } from './_marque-conseil-kit.js';
 const BEAT = 4, TURN = 1.25;
 export const meta = {
   title: 'Le regard de Gabriel : quatre idées sur un plateau qui tourne',
-  section: 'regard-gabriel',
+  section: 'vision',
   duration: 16,
   loop: true,
   poster: 2.9,                                        // l'écran devant, quatre lignes de code déjà écrites

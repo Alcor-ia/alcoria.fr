@@ -1,6 +1,6 @@
 import { Tete, Bloc, Liens, Fin, lien } from './Offre.jsx';
 
-// La vision d'Alcoria sur l'IA, page /regard-gabriel/ (Gabriel, 5 décembre 2026 : « Pour remplir un peu plus le
+// La vision d'Alcoria sur l'IA, page /vision/ (Gabriel, 5 décembre 2026 : « Pour remplir un peu plus le
 // site, tu peux t'inspirer de mon manifeste, lisible ici : https://www.fellow.news/essai »).
 // Source unique : son essai « Ce que l'IA révèle de notre condition humaine » (fellow.news/essai, 2026), qu'il a
 // désigné. Page signée Gabriel, à la première personne. Dans le menu, c'est l'onglet « Vision » : la vision
@@ -18,12 +18,12 @@ import { Tete, Bloc, Liens, Fin, lien } from './Offre.jsx';
 // (XIII à XV), les relations avec les IA (VI à VIII), le coût d'un poste face à l'IA et les inégalités (IV, X,
 // XVII, XVIII). Raison : .claude/rules/copy.md, règle 4 (pas de peur) et le lecteur, un dirigeant de PME.
 //
-// La scène de l'en-tête (src/3d/scenes/regard-gabriel.js, Tom, 6 décembre 2026) montre les quatre blocs dans l'ordre,
+// La scène de l'en-tête (src/3d/scenes/vision.js, Tom, 6 décembre 2026) montre les quatre blocs dans l'ordre,
 // sans rien ajouter au texte : si un bloc change, sa part de la scène change aussi.
 //
 // Publiée : Gabriel, auteur, a relu les captures de la PR 14 et validé le 5 décembre 2026 (« Ok vasy merge »).
 export const page = {
-  chemin: 'regard-gabriel/',
+  chemin: 'vision/',
   titre: "La vision d'Alcoria sur l'IA, par Gabriel Desbouis",
   fil: 'Vision',
   description: "Comment Alcoria voit l'IA, dans l'humanité et dans la société. Gabriel Desbouis, cofondateur, reprend quatre idées de son essai personnel.",
@@ -38,7 +38,7 @@ export function Page({ B, pages }) {
       {/* no contact button up top: the reader has read nothing yet (copy-cutter and story-reviewer, 5 December 2026) */}
       <Tete B={B} fil={page.fil} titre={<>Notre vision de&nbsp;l'IA</>} contact={false}
         intro={<>Cette page dit comment nous voyons l'IA, dans l'humanité et dans la société. Elle part d'un essai personnel de Gabriel, cofondateur d'Alcoria, dont Tom partage la vision. Gabriel en reprend ici quatre&nbsp;idées.</>}
-        scene={{ nom: 'regard-gabriel', poster: 'regard-gabriel.webp' }} />
+        scene={{ nom: 'vision', poster: 'vision.webp' }} />
 
       {/* essai : préambule (« j'admets que j'ai eu tort »), II (les ingénieurs qui délèguent leur code, 2025),
           IV §4 (tâches plus simples que nous le pensions), X §3 (textes rédigés selon des conventions, analyses

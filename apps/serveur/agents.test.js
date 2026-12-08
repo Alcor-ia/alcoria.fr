@@ -81,6 +81,14 @@ test('les anciennes adresses about et privacy redirigent', async () => {
   expect((await get('/privacy')).headers.get('location')).toBe('https://alcoria.fr/confidentialite/');
 });
 
+test("l'ancienne adresse de la page vision redirige vers /vision/", async () => {
+  for (const c of ['/regard-gabriel', '/regard-gabriel/']) {
+    const r = await get(c);
+    expect(r.status).toBe(301);
+    expect(r.headers.get('location')).toBe('https://alcoria.fr/vision/');
+  }
+});
+
 // ---------- MCP ----------
 const recus = [];
 let limite = false;
