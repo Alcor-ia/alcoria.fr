@@ -571,11 +571,9 @@ p { text-wrap: pretty; }
 }
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
-    .audit-p-liste li, .audit-p-liens li, .audit-p-prix .tarifs li { position: relative; border-bottom-color: transparent; }
-    .audit-p-liste li::after, .audit-p-liens li::after, .audit-p-prix .tarifs li::after { content: ""; position: absolute; inset: auto 0 -1px; height: 1px; background: var(--trait); transform-origin: left; animation: audit-p-regle linear both; animation-timeline: view(); animation-range: entry 0% cover 30%; }
     @media (min-width: 901px) {
-      .audit-p-large .audit-p-liste li { border-top-color: transparent; }
-      .audit-p-large .audit-p-liste li::after { inset: -2px 0 auto; height: 2px; background: var(--or); }
+      .audit-p-large .audit-p-liste li { position: relative; border-top-color: transparent; }
+      .audit-p-large .audit-p-liste li::after { content: ""; position: absolute; inset: -2px 0 auto; height: 2px; background: var(--or); transform-origin: left; animation: audit-p-regle linear both; animation-timeline: view(); animation-range: entry 0% cover 30%; }
       .audit-p-etapes .audit-p-grid::after { --ligne: calc(110px + 2 * var(--marge) + var(--n) / 2); animation: audit-p-fil linear both; animation-timeline: view(block var(--ligne) calc(100% - var(--ligne))); }
     }
   }
