@@ -46,7 +46,7 @@ export function Tete({ B, fil, titre, intro, scene, contact = true, bouton, preu
           {contact && <div className="hero-cta"><Contact B={B} demande={demande}>{bouton}</Contact>{preuve && <Preuve />}</div>}
         </div>
         <div className="audit-p-sym" aria-hidden="true">
-          <Scene B={B} dpr="1.5" {...scene} />
+          <Scene B={B} dpr="1.5" format="carre" {...scene} />
         </div>
       </div>
     </section>

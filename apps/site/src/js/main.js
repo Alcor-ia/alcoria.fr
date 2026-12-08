@@ -6,6 +6,7 @@ import './sommaire.js';
 import './frise.js';
 import './agent-schema.js';
 import './demo-echelle.js';
+import { formatDe } from './formats.js';
 
 // the contact form becomes interactive (React) only when its section comes near
 const ile = document.querySelector('[data-ile]');
@@ -31,6 +32,7 @@ if (differes.length) {
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return;
     e.target.style.backgroundImage = e.target.dataset.poster; io.unobserve(e.target);
+    if (e.target.dataset.posterFormat) e.target.style.setProperty('--pf', e.target.dataset.posterFormat);
   }), { rootMargin: '200% 0px' });
   differes.forEach(el => io.observe(el));
 }
@@ -115,8 +117,9 @@ function videos() {
     v.setAttribute('autoplay', '');
     v.setAttribute('preload', 'auto'); v.disablePictureInPicture = true;
     v.setAttribute('disableremoteplayback', ''); v.setAttribute('aria-hidden', 'true'); v.tabIndex = -1;
-    v.dataset.src = el.dataset.video || `v/${el.dataset.scene}.mp4`;
-    v.dataset.animSrc = el.dataset.anim || `a/${el.dataset.scene}.webp`;
+    const f = formatDe(el);
+    v.dataset.src = (f && el.dataset.videoFormat) || el.dataset.video || `v/${el.dataset.scene}.mp4`;
+    v.dataset.animSrc = (f && el.dataset.animFormat) || el.dataset.anim || `a/${el.dataset.scene}.webp`;
     v.className = 'vid';
     v.addEventListener('playing', () => montre(v));
     for (const ev of ['loadedmetadata', 'canplay']) v.addEventListener(ev, () => { if (visible.has(v) && v.paused) tryPlay(v); });
