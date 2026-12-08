@@ -133,7 +133,7 @@ function videos() {
 
 // what is not on the first screen starts once the page has loaded: the first paint does not wait for it
 // (one idle moment each, so none of them makes a long task with the others)
-apresChargement(() => import('./essaim.js').then(() => apresChargement(() => import('./pied.js').then(() => apresChargement(() => import('./compagnon.js'))))));
+apresChargement(() => import('./essaim.js').then(() => apresChargement(() => import('./pied.js'))));
 
 // light mode is known at once on phones; elsewhere the GPU check waits for the page to have loaded
 // ?3d=1 or ?3d=0 forces one mode, to check either on any machine

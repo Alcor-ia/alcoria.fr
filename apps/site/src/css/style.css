@@ -278,18 +278,6 @@ p { text-wrap: pretty; }
 .montant small { font-size: .5em; font-weight: 600; color: var(--gris); letter-spacing: 0; margin-left: .15em; }
 .montant .des { margin-left: 0; }
 .tarifs-note { margin-top: 20px; color: var(--gris); font-size: .95rem; }
-/* v1.12 the companion (src/js/compagnon.js): the symbol following the pointer from a distance */
-.compagnon { position: fixed; z-index: 40; left: 0; top: 0; width: 22px; height: 22px; pointer-events: none; opacity: 0; transition: opacity .5s ease;
-  --lg: var(--papier); will-change: transform; transition: color .3s; }
-.compagnon.on { opacity: 1; }
-.compagnon.clair { --lg: var(--encre); }
-/* the logo's colours carry a meaning: gold = someone already working with AI (us, or a manager), black = someone
-   not hooked yet, white = a client's team not trained yet. The companion is the visitor: white on dark, black on
-   light, and gold while it points at a link (one step from getting in touch). */
-.compagnon.or { --lg: var(--or); }
-.compagnon.or.clair { --lg: var(--or); }
-.compagnon .cp-corps { width: 100%; height: 100%; }
-.compagnon path, .compagnon circle { transition: fill .35s ease; }
 
 /* v1.13 the star dive: the hero stays pinned (plonge.js sets the exact heights); the text leaves, the camera
    flies through the star (desktop) or the video opens on it (phones). The next section already sits under the
@@ -748,8 +736,8 @@ p { text-wrap: pretty; }
 .frise p { color: var(--texte2); font-size: clamp(.98rem, 1.1vw, 1.1rem); max-width: 30em; }
 .frise .frise-duree { position: absolute; left: calc(var(--n) + 12px); right: 0; bottom: calc(100% - var(--y) + 9px); font: 600 .82rem/1.25 var(--f-texte); color: var(--encre); }
 .frise-trace { position: absolute; overflow: visible; pointer-events: none; }
-.frise-trait { fill: var(--or); }
-.frise-rond { fill: var(--papier); stroke: var(--or); stroke-width: 1.5; transform-box: fill-box; transform-origin: center; transition: stroke .4s ease, transform .5s var(--ease); }
+.frise-trait { fill: var(--or); stroke: var(--or); stroke-width: .8; stroke-linejoin: round; }
+.frise-rond { fill: var(--papier); stroke: var(--or); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; transform-box: fill-box; transform-origin: center; transition: stroke .4s ease, transform .5s var(--ease); }
 .frise-point { fill: var(--or); transition: opacity .5s ease; }
 .frise:not(.frise-anim) .frise-point { opacity: 0; }
 .frise-main.frise li:nth-child(n)::before { border-color: transparent; background: none; }

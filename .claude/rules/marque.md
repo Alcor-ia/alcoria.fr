@@ -20,13 +20,13 @@ La PR reprend chaque ligne de ce fichier, cochée ou marquée « sans objet ». 
 Les sources, à changer d'abord :
 - `apps/site/src/3d/core/brand.js` : couleurs, géométrie du symbole, police du nom, pour toute la 3D.
 - `apps/site/src/3d/core/` : `logo.js`, `fused.js`, `solid.js`, `flocage.js`, `fx.js` (l'étoile seule), `materials.js` construisent le symbole depuis `brand.js`. À relire si la forme change.
-- `apps/site/src/app/Symbole.jsx` : le tracé SVG du symbole (`#alc`), repris par la barre du haut, l'essaim et le compagnon.
+- `apps/site/src/app/Symbole.jsx` : le tracé SVG du symbole (`#alc`), repris par la barre du haut et l'essaim.
 - `apps/site/public/favicon.svg` : le même tracé, en or.
-- `apps/site/src/css/style.css` : `--or`, `--orfonce`, `--lg`, `--f-marque`, `.lockup`, `.compagnon`, `.essaim`, le grand nom du pied.
+- `apps/site/src/css/style.css` : `--or`, `--orfonce`, `--lg`, `--f-marque`, `.lockup`, `.essaim`, le grand nom du pied.
 - `apps/site/public/f/sora-latin-wght-normal.woff2` : la police du nom et des titres (Sora variable, 100 à 800, licence OFL). Sora n'a pas d'italique : les deux lignes en italique gardent Red Hat Display (`style.css`).
 
 Les pages et le navigateur :
-- `apps/site/src/app/Nav.jsx` (logo de la barre), `apps/site/src/app/Pied.jsx` (nom, ©), `apps/site/src/app/offres.js` (nom et phrase de chaque offre, des démos et des rubriques, pour le menu, le pied et les liens), `apps/site/src/js/pied.js`, `apps/site/src/js/essaim.js`, `apps/site/src/js/compagnon.js`.
+- `apps/site/src/app/Nav.jsx` (logo de la barre), `apps/site/src/app/Pied.jsx` (nom, ©), `apps/site/src/app/offres.js` (nom et phrase de chaque offre, des démos et des rubriques, pour le menu, le pied et les liens), `apps/site/src/js/pied.js`, `apps/site/src/js/essaim.js`.
 
 Les images :
 - `apps/site/public/signature/` : images de la signature d'e-mail (logo noir en 3D, copie de `icone-192.png`, et symbole et nom à plat en PNG transparents, 3x), appelées par https://alcoria.fr/signature/ depuis les signatures. Sources et HTML dans le dossier partagé du projet Claude de Gabriel, `alcoria-signature/` (`source/assets.py` refait les PNG à plat). À refaire si le logo change, puis recoller la signature dans chaque boîte mail.

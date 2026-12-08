@@ -236,7 +236,7 @@ export function Accueil({ B, contact, pages }) {
           <h2 className="h2">Les fondateurs d'Alcoria</h2>
           <div className="equipe-intro">
             <p>Nous menons les audits ensemble et suivons ce qui sort en&nbsp;IA.</p>
-            <Detail chemin="regard-gabriel/">Notre vision de l'IA</Detail>
+            <Detail chemin="vision/">Notre vision de l'IA</Detail>
           </div>
           <div className="deux">
             <div>
@@ -249,7 +249,7 @@ export function Accueil({ B, contact, pages }) {
               <h3 className="fort">Gabriel Desbouis</h3>
               <p>Président. Passionné de sciences et de philosophie, il a choisi l'informatique parce qu'elle ouvre sur tout le reste. Il s'est tourné vers l'IA juste avant la sortie de&nbsp;<Marque B={B} nom="openai">ChatGPT</Marque>.</p>
               <p>Il connaît le fonctionnement des modèles, les systèmes d'agents et leur déploiement. Il réfléchit aussi à ce que l'IA change pour l'avenir des&nbsp;entreprises.</p>
-              {!pages?.['regard-gabriel/'] && <p><a href="https://www.fellow.news/essai" rel="noopener">Son essai sur l'IA <span aria-hidden="true">↗</span></a></p>}
+              {!pages?.['vision/'] && <p><a href="https://www.fellow.news/essai" rel="noopener">Son essai sur l'IA <span aria-hidden="true">↗</span></a></p>}
               <p><a href="https://www.linkedin.com/in/gabriel-desbouis/" rel="noopener">Gabriel sur LinkedIn <span aria-hidden="true">↗</span></a></p>
             </div>
           </div>
