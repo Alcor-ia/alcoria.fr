@@ -17,7 +17,9 @@ if (window.top !== window.self) document.documentElement.classList.add('integre'
     b.addEventListener('click', () => va(k, 0)); fil.appendChild(b);
   });
 
-  const pas = sl => +sl.dataset.steps || 0;
+  const telephone = matchMedia('(max-width: 860px)');
+  slides.forEach(sl => { sl.pages = Math.max(0, ...[...sl.querySelectorAll('[data-m]')].flatMap(e => e.dataset.m.split(' ').map(Number))); });
+  const pas = sl => Math.max(+sl.dataset.steps || 0, telephone.matches ? sl.pages : 0);
 
   function compte(b) {
     const but = +b.dataset.compte, t0 = performance.now();
@@ -26,6 +28,8 @@ if (window.top !== window.self) document.documentElement.classList.add('integre'
 
   function etapes(sl, change) {
     sl.querySelectorAll('[data-step]').forEach(e => e.classList.toggle('on', +e.dataset.step <= s));
+    sl.dataset.ici = s;
+    if (!change && sl.pages && telephone.matches) sl.scrollTop = 0;
     if (sl.id === 's-priorites') Pentes.on(s >= 1);
     if (sl.id === 's-annees') sl.querySelector('.annees-axe i').style.setProperty('--av', [.2, .62, 1][s]);
   }
@@ -36,6 +40,7 @@ if (window.top !== window.self) document.documentElement.classList.add('integre'
     slides.forEach((x, j) => { x.classList.toggle('actif', j === i); x.classList.toggle('passe', j < i); x.inert = j !== i; });
     body.classList.toggle('sur-nuit', sl.classList.contains('nuit')); body.classList.toggle('sur-couv', i === 0);
     [...fil.children].forEach((b, j) => { b.classList.toggle('ici', j === i); b.classList.toggle('vu', j < i); });
+    fil.children[i].style.setProperty('--sous', (s + 1) / (pas(sl) + 1));
     ou.textContent = (i + 1) + ' / ' + N; prec.disabled = i === 0 && s === 0; suiv.disabled = i === N - 1 && s === pas(sl);
     etapes(sl, change);
     if (change) {
@@ -92,6 +97,7 @@ if (window.top !== window.self) document.documentElement.classList.add('integre'
 
   function depuisAdresse() { const m = /^#(\d+)(?:\.(\d+))?$/.exec(location.hash); va(m ? +m[1] - 1 : 0, m ? +m[2] || 0 : 0); }
   addEventListener('hashchange', depuisAdresse);
+  telephone.addEventListener('change', () => va(i, Math.min(s, pas(slides[i]))));
   depuisAdresse();
 
   // the cover symbol in 3D, loaded after the first paint; the flat symbol stays if WebGL or modules are missing

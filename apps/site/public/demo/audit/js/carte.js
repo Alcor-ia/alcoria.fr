@@ -144,7 +144,7 @@ window.Carte = function (boite, fiche, opts) {
   function dessine() {
     const w = plan.clientWidth, h = plan.clientHeight; if (!w || !h) return;
     if (svg && Math.abs(w - W) < 2 && Math.abs(h - H) < 2) return;
-    W = w; H = h; etroit = H > W; C = D.carte[etroit ? 'M' : 'L']; sx = W / C.cadre[0]; sy = H / C.cadre[1];
+    W = w; H = h; etroit = H > W || W < 560; C = D.carte[etroit ? 'M' : 'L']; sx = W / C.cadre[0]; sy = H / C.cadre[1];
     g = etroit ? 1 : Math.max(.8, Math.min(1.45, Math.min(W / 800, H / 440)));
     R = etroit ? 13 : 15 * g; RI = etroit ? 9.5 : R * .72;
     cancelAnimationFrame(raf); plan.innerHTML = ''; els = {}; parts = {}; obstacles = [];
@@ -329,6 +329,9 @@ window.Carte = function (boite, fiche, opts) {
   // ---- the card of a node or of a flow
   const flux = (l, f, mot) => l.length ? `<h4>${mot}</h4><ul class="flux">${l.map(x => `<li data-id="${x.id}" role="button" tabindex="0"${parAgent(x.v) ? ' class="ia"' : ''}><span><b>${esc(x.v.obj)}</b> ${f(x.v)}</span></li>`).join('')}</ul>` : '';
   function carteDe() {
+    const grille = boite.parentNode;
+    if (choix && etroit && !diapo.classList.contains('c-ouverte')) grille.style.height = grille.offsetHeight + 'px';
+    if (!choix) grille.style.height = '';
     diapo.classList.toggle('c-ouverte', !!choix);
     if (!choix) { bulle.hidden = true; return; }
     const k = +avec, vs = F.filter(f => f[V[k]]).map(f => ({ id: f.id, v: f[V[k]] })); let h;

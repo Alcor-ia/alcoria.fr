@@ -16,11 +16,12 @@
   const ETAPES = ['Envoyer à Marc', 'Relire à la place de Marc', 'Valider à la place de Claire', 'Partager au client', 'Signer à la place du client'];
   const ETATS = ['Brouillon', 'En relecture', 'Relu par Marc', 'Validé par Claire', 'Partagé au client', 'Signé et archivé'];
 
-  const doc = $('#doc'), defile = $('#defile'), quaiActions = $('#quai-actions'), activite = $('#activite');
+  const doc = $('#doc'), defile = $('#defile'), quaiActions = $('#quai-actions'), activite = $('#activite'), ligne = $('#ligne');
+  const serre = matchMedia('(max-width: 760px), (max-height: 560px)');
   const etat = { appel: true, occupe: false, visite: false, attente: new Set(), envoi: 0, trace: [], depuis: 0, sale: false };
 
   const bouton = (nom) => $(`[data-action="${nom}"]`);
-  
+
   function statut(id, texte, actif) {
     const b = $(`.agents [data-agent="${id}"]`);
     b.classList.toggle('actif', !!actif);
@@ -36,7 +37,24 @@
     if (t && t.ms == null) t.ms = performance.now() - etat.depuis;
   }
 
-  function dire(id, texte, suite) {
+  function annoncer(texte, marque) {
+    const roule = $('.ligne-roule', ligne), avant = roule.lastElementChild;
+    $('.ligne-n', ligne).textContent = etat.pas?.fait ? `${Math.min(etat.pas.fait, etat.pas.total)}/${etat.pas.total}` : '';
+    ligne.dataset.etat = 'actif';
+    if (avant?.dataset.texte === texte) return;
+    const neuve = document.createElement('span');
+    neuve.className = 'ligne-pas';
+    neuve.dataset.texte = texte;
+    neuve.innerHTML = `<span class="ligne-logo">${marque}</span><span class="ligne-texte"></span>`;
+    $('.ligne-texte', neuve).textContent = texte;
+    for (const vieille of $$('.ligne-pas', roule)) {
+      vieille.classList.add('sort');
+      setTimeout(() => vieille.remove(), calme ? 0 : 340);
+    }
+    roule.append(neuve);
+  }
+
+  function dire(id, texte, suite, marque = svg('tete')) {
     if (!suite) clore();
     $$('.agents .actif').forEach((b) => repos(b.dataset.agent));
     statut(id, texte, true);
@@ -47,14 +65,19 @@
     activite.classList.remove('change');
     void activite.offsetWidth;
     activite.classList.add('change');
+    annoncer(texte, marque);
   }
 
   function debut(nom) {
     etat.occupe = true;
     etat.sale = true;
     etat.trace = [];
+    etat.pas = { fait: 0, total: TOTAUX[nom] };
     quaiActions.hidden = true;
     activite.hidden = false;
+    $('.ligne-roule', ligne).replaceChildren();
+    annoncer('Réfléchit…', svg('tete'));
+    ligne.hidden = false;
     $$('button', quaiActions).forEach((b) => { b.disabled = true; });
     $$('.source[aria-expanded="true"]').forEach((s) => { s.setAttribute('aria-expanded', 'false'); s.parentElement.style.minHeight = ''; });
     fermerCommentaire();
@@ -73,7 +96,9 @@
     }
     delete bouton(nom).dataset.cours;
     etat.occupe = false;
+    etat.pas = null;
     activite.hidden = true;
+    ligne.hidden = true;
     liberer();
     rafraichir();
     tracer();
@@ -149,7 +174,9 @@
     range: 'Le client a signé. Je range le rapport avec les autres : il servira pour les prochains.',
   };
 
-  function reflechir(hote, id, pas, sources) {
+  const TOTAUX = { constats: PENSEES.lecteur.pas.length + PENSEES.redacteur.pas.length + CITES.length, chiffres: PREUVES.length, synthese: PENSEES.archiviste.pas.length, forme: GABARIT.length + 1 };
+
+  function carteReflexion(hote, pas, sources) {
     const carte = document.createElement('div'), seul = pas.length === 1;
     carte.className = seul ? 'pensee seule' : 'pensee';
     carte.innerHTML = `${seul ? '' : `<p class="pensee-tete">${svg('tete')}<span class="miroir">Réflexion</span></p>`}<ol class="pensee-pas"></ol>${sources ? `<p class="pensee-sources" hidden>${sources} source${sources > 1 ? 's' : ''} utilisée${sources > 1 ? 's' : ''}</p>` : ''}`;
@@ -164,29 +191,34 @@
       return li;
     });
     hote.append(carte);
-    return (async () => {
-      const t0 = performance.now();
-      for (let i = 0; i < pas.length; i++) {
-        const p = pas[i], li = lignes[i];
-        li.className = 'actif';
-        dire(id, p.titre);
-        await attendre(seul ? 520 : 800);
-        for (const [l, texte] of p.res || []) {
-          const b = document.createElement('span');
-          b.className = 'badge';
-          b.innerHTML = l ? logo(l) : '';
-          b.append(texte);
-          $('.pas-res', li).append(b);
-          await attendre(220);
-        }
-        li.className = 'fait';
-        await attendre(140);
+    return { carte, lignes };
+  }
+
+  async function reflechir(hote, id, pas, sources) {
+    const seul = pas.length === 1, { carte, lignes = [] } = hote ? carteReflexion(hote, pas, sources) : {};
+    const t0 = performance.now();
+    for (let i = 0; i < pas.length; i++) {
+      const p = pas[i], li = lignes[i];
+      if (li) li.className = 'actif';
+      if (etat.pas) etat.pas.fait += 1;
+      dire(id, p.titre, false, p.logo ? logo(p.logo) : svg(p.icone));
+      await attendre(seul ? 520 : 800);
+      for (const [l, texte] of (li && p.res) || []) {
+        const b = document.createElement('span');
+        b.className = 'badge';
+        b.innerHTML = l ? logo(l) : '';
+        b.append(texte);
+        $('.pas-res', li).append(b);
+        await attendre(220);
       }
-      if (seul) return;
-      $('.miroir', carte).textContent = `Réfléchi pendant ${Math.max(1, Math.round((performance.now() - t0) / 1000))} s`;
-      $('.miroir', carte).classList.remove('miroir');
-      if (sources) $('.pensee-sources', carte).hidden = false;
-    })();
+      if (li) li.className = 'fait';
+      ligne.dataset.etat = 'fait';
+      await attendre(li ? 140 : 380);
+    }
+    if (seul || !carte) return;
+    $('.miroir', carte).textContent = `Réfléchi pendant ${Math.max(1, Math.round((performance.now() - t0) / 1000))} s`;
+    $('.miroir', carte).classList.remove('miroir');
+    if (sources) $('.pensee-sources', carte).hidden = false;
   }
 
   const HALO = 12;
@@ -259,6 +291,17 @@
     const dit = etat.visite && texte;
     if (!dit && !pas.length) return;
     await attendre(260);
+    if (serre.matches) {
+      ligne.hidden = false;
+      if (dit) {
+        annoncer('Réfléchit…', svg('tete'));
+        await attendre(900);
+      }
+      await reflechir(null, agent, pas);
+      await attendre(dit || pas.length > 1 ? 420 : 120);
+      ligne.hidden = !etat.occupe;
+      return;
+    }
     const dedans = ouvrirBulle();
     const travaux = [];
     if (dit) {
@@ -281,7 +324,7 @@
       await arret('lecteur', $('#comm-carte'), { texte: PAROLES.lecteur, ...PENSEES.lecteur });
       fermerCommentaire();
       await arret('redacteur', $('#s-constats'), { texte: PAROLES.redacteur, ...PENSEES.redacteur });
-      dire('redacteur', 'Écrit trois constats à partir des notes');
+      dire('redacteur', 'Écrit trois constats à partir des notes', false, svg('plume'));
       $('#vide-constats').hidden = true;
       zone.hidden = false;
       zone.classList.add('attente');
@@ -324,7 +367,7 @@
       debut('synthese');
       const rev = $('#rev-synthese'), ins = $('ins', rev);
       await arret('archiviste', $('#s-synthese'), { texte: PAROLES.archiviste, ...PENSEES.archiviste });
-      dire('redacteur', 'Raccourcit une phrase');
+      dire('redacteur', 'Raccourcit une phrase', false, svg('plume'));
       viser(rev);
       rev.classList.add('attente');
       ins.textContent = '';
@@ -458,18 +501,34 @@
   }
 
   const LIEUX = {
-    serveur: ['Sur le serveur du cabinet', 'Rien ne sort du cabinet.', 'sur le serveur du cabinet'],
-    europe: ['Par une API, en Europe', "Le texte passe par l'API du fournisseur, sur des serveurs en Europe.", 'par une API en Europe'],
+    local: { nom: 'Chez vous', icone: 'serveur', court: 'sur le serveur du cabinet', quoi: 'Le modèle tourne sur le serveur du cabinet. Toutes les données peuvent y passer.' },
+    europe: { nom: 'En Europe', icone: 'europe', court: 'hébergé en Europe', quoi: 'Le texte est traité dans des centres de données en Europe, dans le cadre du RGPD. Les données de santé demandent un hébergeur certifié HDS.' },
+    usa: { nom: 'Cloud américain', icone: 'nuage', court: 'sur un cloud américain', quoi: "Le traitement peut se faire hors d'Europe. À réserver à ce qui n'est ni personnel ni confidentiel." },
   };
-  const FOURNISSEURS = { mistral: 'Mistral', claude: 'Anthropic', gemini: 'Google', aws: 'AWS', azure: 'Azure', google: 'Google Cloud' };
+  const CLAUDE = ['Faible', 'Moyen', 'Élevé', 'Très élevé', 'Maximal'];
+  const GEMINI = ['Minimal', 'Faible', 'Moyen', 'Élevé'];
+  const OUVERT = 'Poids ouverts, licence Apache 2.0';
+  const FOURNISSEURS = {
+    mistral: { nom: 'Mistral', logo: 'mistral', effort: 'Réflexion' },
+    anthropic: { nom: 'Anthropic', logo: 'claude', effort: 'Effort' },
+    google: { nom: 'Google', logo: 'gemini', effort: 'Niveau de réflexion' },
+    openai: { nom: 'OpenAI', logo: 'openai', effort: 'Effort de raisonnement' },
+  };
   const MODELES = {
-    'mistral-small': { nom: 'Mistral Small', par: 'mistral', lieu: 'serveur', pour: 'Lire, classer, retrouver' },
-    'mistral-large': { nom: 'Mistral Large', par: 'mistral', lieu: 'serveur', pour: 'Rédiger et comparer' },
-    'claude-sonnet': { nom: 'Claude Sonnet 5.5', par: 'claude', lieu: 'europe', chez: ['aws', 'azure'], pour: 'Rédiger dans le style du cabinet' },
-    'claude-opus': { nom: 'Claude Opus 5.5', par: 'claude', lieu: 'europe', chez: ['aws', 'azure'], pour: 'Les rapports longs' },
-    'gemini-flash': { nom: 'Gemini Flash', par: 'gemini', lieu: 'europe', chez: ['google'], pour: 'Lire les photos et les schémas' },
+    'mistral-small': { nom: 'Mistral Small 4', par: 'mistral', lieu: 'local', via: OUVERT, pour: 'Lire, classer, retrouver', niveaux: ['Aucune', 'Poussée'], effort: 0 },
+    'mistral-large': { nom: 'Mistral Large 4', par: 'mistral', lieu: 'europe', via: "API de Mistral, point d'accès européen", pour: 'Rédiger et comparer' },
+    'claude-haiku': { nom: 'Claude Haiku 5.5', par: 'anthropic', lieu: 'europe', via: 'Amazon Bedrock, profil européen', pour: 'Trier et résumer vite', niveaux: CLAUDE, effort: 1 },
+    'claude-sonnet': { nom: 'Claude Sonnet 5.5', par: 'anthropic', lieu: 'europe', via: 'Amazon Bedrock, profil européen', pour: 'Rédiger dans le style du cabinet', niveaux: CLAUDE, effort: 1 },
+    'claude-opus': { nom: 'Claude Opus 5.5', par: 'anthropic', lieu: 'europe', via: 'Amazon Bedrock, profil européen', pour: 'Les rapports longs', niveaux: CLAUDE, effort: 1 },
+    'claude-fable': { nom: 'Claude Fable 5.2', par: 'anthropic', lieu: 'usa', via: 'Amazon Bedrock, routage mondial', pour: 'Les raisonnements les plus difficiles', niveaux: CLAUDE, effort: 2 },
+    'gemini-flash': { nom: 'Gemini 3.8 Flash', par: 'google', lieu: 'europe', via: "Vertex AI, point d'accès européen", pour: 'Lire les photos et les schémas', niveaux: GEMINI, effort: 1 },
+    'gemini-neon': { nom: 'Gemini 4 Neon', par: 'google', lieu: 'usa', via: "Vertex AI, point d'accès mondial", pour: 'Rédiger et comparer', niveaux: GEMINI, effort: 2 },
+    gemma: { nom: 'Gemma 4', par: 'google', lieu: 'local', via: OUVERT, pour: 'Lire les photos sur place' },
+    'gpt-oss': { nom: 'gpt-oss-120b', par: 'openai', lieu: 'local', via: OUVERT, pour: 'Rédiger et comparer sur place', niveaux: ['Faible', 'Moyen', 'Élevé'], effort: 1 },
+    'gpt-astra': { nom: 'GPT-6.2 Astra', par: 'openai', lieu: 'usa', via: "API d'OpenAI", pour: 'Les rapports longs', niveaux: ['Faible', 'Moyen', 'Élevé'], effort: 1 },
   };
-  const marque = (nom, taille = 20) => `<img src="logos/${nom}.webp" alt="${FOURNISSEURS[nom]}" title="${FOURNISSEURS[nom]}" width="${taille}" height="${taille}">`;
+  const SECOURS = 'mistral-small';
+  const lieu = (l, seul) => `<span class="lieu${seul ? ' seul' : ''}" data-lieu="${l}"${seul ? ` title="${LIEUX[l].nom}"` : ''}>${ic(LIEUX[l].icone)}${seul ? '' : LIEUX[l].nom}</span>`;
   const OUTILS = { teams: 'Teams', sharepoint: 'SharePoint', outlook: 'Outlook', excel: 'Excel', odoo: 'Odoo' };
   const REGLAGES = {
     lecteur: { role: 'Transcrit les entretiens et lit les photos de tableaux blancs.', modele: 'mistral-small', acces: { teams: 'Enregistrements des entretiens', sharepoint: 'Photos et fichiers de la mission', outlook: "Messagerie de l'auteur du rapport" }, consignes: "Transcrire mot pour mot, sans corriger.\nNoter la minute de chaque passage.\nSignaler ce qui est inaudible.", accord: ["Montrer la transcription à l'auteur avant de s'en servir", false] },
@@ -651,25 +710,48 @@
     peindreListes();
   }
 
+  function modeleDe(id) {
+    const r = REGLAGES[id];
+    if (!r.modele) return [];
+    const cle = $('#confidentiel').checked && MODELES[r.modele].lieu !== 'local' ? SECOURS : r.modele;
+    return [cle, MODELES[cle]];
+  }
+
+  function selecteur(id) {
+    const r = REGLAGES[id], secret = $('#confidentiel').checked, [cle, m] = modeleDe(id);
+    const ferme = (o) => secret && o.lieu !== 'local';
+    const liste = Object.entries(MODELES);
+    const etape = (n, titre) => `<p class="mod-etape"><i>${n}</i>${titre}</p>`;
+    const carte = ([k, f]) => {
+      const siens = liste.filter(([, o]) => o.par === k).map(([, o]) => o);
+      return `<button type="button" role="radio" data-fournisseur="${k}" aria-checked="${k === m.par}"${siens.every(ferme) ? ' disabled' : ''}><img src="logos/${f.logo}.webp" alt="" width="30" height="30"><b>${f.nom}</b><span class="mod-lieux">${Object.keys(LIEUX).filter((l) => siens.some((o) => o.lieu === l)).map((l) => lieu(l, true)).join('')}</span></button>`;
+    };
+    const rangee = ([k, o]) => `<button type="button" role="radio" data-modele-choix="${k}" aria-checked="${k === cle}"${ferme(o) ? ' disabled' : ''}><span class="mod-nom"><b>${o.nom}</b><small>${o.pour}</small></span>${lieu(o.lieu)}<small class="mod-via">${ferme(o) ? `${ic('alerte')}Fermé pour une mission confidentielle` : o.via}</small></button>`;
+    const choisi = r.effort ?? m.effort;
+    const effort = m.niveaux
+      ? `<div class="mod-effort" role="radiogroup" aria-label="${FOURNISSEURS[m.par].effort}">${m.niveaux.map((n, i) => `<button type="button" role="radio" data-effort="${i}" aria-checked="${i === choisi}">${n}</button>`).join('')}</div>`
+      : `<p class="note">Carnet ne règle pas l'effort de ${m.nom}.</p>`;
+    return `<div class="mod">
+      ${secret ? `<p class="mod-secret">${ic('alerte')}<span>Mission confidentielle. Seuls les modèles installés chez vous restent ouverts${cle === r.modele ? '' : `, et cet agent passe sur ${m.nom}`}.</span></p>` : ''}
+      ${etape(1, 'Fournisseur')}
+      <div class="mod-fours" role="radiogroup" aria-label="Fournisseur">${Object.entries(FOURNISSEURS).map(carte).join('')}</div>
+      ${etape(2, 'Modèle')}
+      <div class="mod-modeles" role="radiogroup" aria-label="Modèle">${liste.filter(([, o]) => o.par === m.par).map(rangee).join('')}</div>
+      ${etape(3, FOURNISSEURS[m.par].effort)}
+      ${effort}
+      <dl class="mod-legende" aria-label="Où tourne le modèle">${Object.entries(LIEUX).map(([l, o]) => `<div${l === m.lieu ? ' class="ici"' : ''}><dt>${lieu(l)}</dt><dd>${o.quoi}</dd></div>`).join('')}</dl>
+    </div>`;
+  }
+
   function peindreAgent(id) {
-    const r = REGLAGES[id], secret = $('#confidentiel').checked;
-    const cle = r.modele && secret && MODELES[r.modele].lieu !== 'serveur' ? 'mistral-large' : r.modele, m = MODELES[cle];
-    $$(`[data-modele="${id}"]`).forEach((e) => { e.textContent = m ? `${m.nom}, ${LIEUX[m.lieu][2]}` : 'Règles de mise en page, sans modèle'; });
+    const r = REGLAGES[id], [, m] = modeleDe(id);
+    $$(`[data-modele="${id}"]`).forEach((e) => { e.textContent = m ? `${m.nom}, ${LIEUX[m.lieu].court}` : 'Règles de mise en page, sans modèle'; });
     if (etat.agent !== id) return;
     $('#agent-titre').innerHTML = `${ic(id)}${AGENTS[id]}`;
-    const ligne = ([k, o]) => `<button type="button" role="option" data-modele-choix="${k}" data-cherche="${`${o.nom} ${FOURNISSEURS[o.par]}`.toLowerCase()}" aria-selected="${k === cle}"${secret && o.lieu !== 'serveur' ? ' disabled' : ''}>${marque(o.par)}<span><b>${o.nom}</b><small>${o.pour}</small></span><span class="ms-chez">${o.chez ? o.chez.map((c) => marque(c, 18)).join('') : ic('base')}</span>${ic('coche')}</button>`;
-    const selecteur = () => `<div class="ms">
-      <button type="button" class="ms-bouton" data-modeles aria-haspopup="listbox" aria-expanded="false">${marque(m.par)}<span><b>${m.nom}</b><small>${LIEUX[m.lieu][0]}</small></span>${ic('chevron-bas')}</button>
-      <div class="ms-liste" id="ms-liste" hidden>
-        <label class="ms-cherche">${ic('cherche')}<input type="search" id="ms-cherche" placeholder="Chercher un modèle" aria-label="Chercher un modèle" autocomplete="off"></label>
-        <div class="ms-choix" role="listbox" aria-label="Modèles">${Object.entries(LIEUX).map(([l, [titre]]) => `<div class="ms-groupe"><p>${titre}</p>${Object.entries(MODELES).filter(([, o]) => o.lieu === l).map(ligne).join('')}</div>`).join('')}<p class="ms-vide" hidden>Aucun modèle à ce nom.</p></div>
-      </div>
-    </div>
-    <p class="note">${secret ? 'Mission confidentielle : seuls les modèles du serveur du cabinet restent ouverts.' : LIEUX[m.lieu][1]}</p>`;
     const passe = etat.trace.filter((t) => t.id === id);
     $('#agent-corps').innerHTML = `<p class="chapo">${r.role}</p>
       <h3>Modèle</h3>
-      ${m ? selecteur() : '<p>Cet agent applique des règles de mise en page. Il ne fait appel à aucun modèle.</p>'}
+      ${m ? selecteur(id) : '<p>Cet agent applique des règles de mise en page. Il ne fait appel à aucun modèle.</p>'}
       <h3>Accès</h3>
       <p>Un agent n'ouvre que ce que sa tâche demande.</p>
       <div class="acces">${Object.entries(OUTILS).map(([o, nom]) => `<label class="bascule"><img src="logos/${o}.webp" alt="" width="18" height="18"><span><b>${nom}</b><small>${r.acces[o] || 'Aucun accès'}</small></span><input type="checkbox" data-acces="${o}"${r.ouverts.has(o) ? ' checked' : ''}><span class="b-piste"></span></label>`).join('')}</div>
@@ -682,24 +764,23 @@
       <p class="pied-volet">Ces réglages restent le temps de la démo. Les réponses des agents sont préenregistrées et ne changent pas.</p>`;
   }
 
-  function modeles(ouvert) {
-    const liste = $('#ms-liste');
-    if (!liste) return;
-    liste.hidden = !ouvert;
-    $('[data-modeles]').setAttribute('aria-expanded', ouvert);
-    if (ouvert) $('#ms-cherche').focus();
+  function choisirModele(d) {
+    const r = REGLAGES[etat.agent], secret = $('#confidentiel').checked, haut = $('#agent-corps').parentElement.scrollTop;
+    if (d.effort) r.effort = +d.effort;
+    else {
+      r.modele = d.modeleChoix || Object.keys(MODELES).find((k) => MODELES[k].par === d.fournisseur && !(secret && MODELES[k].lieu !== 'local'));
+      delete r.effort;
+    }
+    peindreAgent(etat.agent);
+    $('#agent-corps').parentElement.scrollTop = haut;
+    const attr = d.effort ? 'data-effort' : d.modeleChoix ? 'data-modele-choix' : 'data-fournisseur';
+    $(`#agent-corps [${attr}][aria-checked="true"]`)?.focus({ preventScroll: true });
   }
 
   function reglerAgent(e) {
     const r = REGLAGES[etat.agent], c = e.target;
     if (!r || !c.closest('#agent-corps')) return;
-    if (c.id === 'ms-cherche') {
-      const mot = c.value.trim().toLowerCase();
-      $$('#ms-liste [role="option"]').forEach((o) => { o.hidden = !o.dataset.cherche.includes(mot); });
-      $$('#ms-liste .ms-groupe').forEach((g) => { g.hidden = !g.querySelector('[role="option"]:not([hidden])'); });
-      $('#ms-liste .ms-vide').hidden = !!$('#ms-liste [role="option"]:not([hidden])');
-    }
-    else if (c.dataset.acces) r.ouverts[c.checked ? 'add' : 'delete'](c.dataset.acces);
+    if (c.dataset.acces) r.ouverts[c.checked ? 'add' : 'delete'](c.dataset.acces);
     else if ('accord' in c.dataset) r.accord[1] = c.checked;
     else if (c.id === 'consignes') r.consignes = c.value;
   }
@@ -834,9 +915,11 @@
 
   function place() {
     const p = etat.poste && etat.poste();
-    if (!p) return etat.poste ? [robot.tx, robot.ty, etat.nom] : etat.appel ? cibleAppel() : null;
     const ecran = document.documentElement, large = (etat.bulle ? dedans.offsetWidth : bulle.offsetWidth) + 26, haut = etat.bulle ? dedans.offsetHeight + 70 : 44;
-    return [Math.max(8, Math.min(p[0], ecran.clientWidth - large)), Math.max(70, Math.min(p[1], ecran.clientHeight - haut)), etat.nom];
+    const borner = ([x, y, nom], sol = 70) => [Math.max(8, Math.min(x, ecran.clientWidth - large)), Math.max(sol, Math.min(y, ecran.clientHeight - haut - (ligne.hidden ? 0 : 58))), nom];
+    const appel = !p && !etat.poste && etat.appel && cibleAppel();
+    if (!p) return etat.poste ? [robot.tx, robot.ty, etat.nom] : appel ? borner(appel, 0) : null;
+    return borner([...p, etat.nom]);
   }
 
   function encadrer() {
@@ -852,7 +935,7 @@
 
   function cibleAppel() {
     const r = $('#visite').getBoundingClientRect();
-    if (!r.width) return null;
+    if (!r.width || serre.matches) return null;
     const t = calme ? 0 : performance.now() / 650;
     return [r.left + r.width * 0.55 + 18 * Math.cos(t), r.bottom - 6 + 7 * Math.sin(t * 2), 'Je vous montre ?'];
   }
@@ -887,7 +970,7 @@
     if (r0.bottom > innerHeight || r0.top < 0) { b.scrollIntoView({ block: 'center', behavior: calme ? 'auto' : 'smooth' }); await attendre(450); }
     const r = b.getBoundingClientRect();
     humain.el.hidden = false;
-    humain.tx = r.left + Math.min(r.width * 0.6, r.width - 8);
+    humain.tx = Math.min(r.left + Math.min(r.width * 0.6, r.width - 8), document.documentElement.clientWidth - humain.el.offsetWidth - 6);
     humain.ty = r.top + r.height * 0.6;
     await attendre(calme ? 60 : 650);
     humain.el.classList.add('clic');
@@ -902,6 +985,10 @@
     while (etat.visite && etat.occupe) await attendre(120);
   }
 
+  function nommerVisite(icone, court, suite) {
+    $('#visite').innerHTML = `${ic(icone)}<span>${court}<span class="lg">${suite}</span></span>`;
+  }
+
   async function visite() {
     if (etat.sale) { location.hash = 'visite'; location.reload(); return; }
     arreterAppel();
@@ -909,7 +996,7 @@
     fermer();
     etat.visite = true;
     document.documentElement.classList.add('en-visite');
-    $('#visite').textContent = 'Arrêter la visite';
+    nommerVisite('arret', 'Arrêter', ' la visite');
     if (!boucle) animer();
     const suite = [
       () => lancer('constats'), 1600, () => cliquer($('[data-garder="constats"]')), 1000,
@@ -930,17 +1017,15 @@
     humain.el.hidden = true;
     liberer();
     robot.el.hidden = true;
-    $('#visite').textContent = 'Revoir la visite';
+    nommerVisite('visite', 'Revoir', ' la visite');
   }
 
   document.addEventListener('click', (e) => {
     const b = e.target.closest('button, #voile');
-    if (!e.target.closest('.ms')) modeles(false);
     if (!e.target.closest('.comm-carte, [data-commentaire]') && !etat.occupe) fermerCommentaire();
     if (!b) return;
     const d = b.dataset;
-    if ('modeles' in d) return modeles($('#ms-liste').hidden);
-    if (d.modeleChoix) { REGLAGES[etat.agent].modele = d.modeleChoix; return peindreAgent(etat.agent); }
+    if (d.fournisseur || d.modeleChoix || d.effort) return choisirModele(d);
     if (b.id === 'voile' || 'fermer' in d) return fermer();
     if (d.action && !etat.occupe) return actions[d.action]();
     if (d.commentaire) return allerCommentaire(b);
@@ -962,18 +1047,18 @@
     }
     if (b.id === 'avancer') return avancer();
     if (b.id === 'visite') {
-      if (etat.visite) { etat.visite = false; b.textContent = 'Visite guidée'; return; }
+      if (etat.visite) { etat.visite = false; nommerVisite('visite', 'Visite', ' guidée'); return; }
       return visite();
     }
   });
 
   document.addEventListener('keydown', (e) => {
-    const liste = $('#ms-liste');
-    if (e.key === 'Escape') return liste && !liste.hidden ? modeles(false) : fermer();
-    if (e.key === 'Enter' && e.target.id === 'ms-cherche') liste.querySelector('[role="option"]:not([hidden]):not(:disabled)')?.click();
+    if (e.key === 'Escape') fermer();
   });
 
-  $('#confidentiel').addEventListener('change', () => Object.keys(REGLAGES).forEach(peindreAgent));
+  const peindreAgents = () => Object.keys(REGLAGES).forEach(peindreAgent);
+  $('#confidentiel').addEventListener('change', peindreAgents);
+  peindreAgents();
   document.addEventListener('change', reglerAgent);
   document.addEventListener('input', reglerAgent);
   Object.assign(etat, { vue: 'rapport' });
