@@ -343,7 +343,7 @@ body:not([data-vue="rapport"]) .quai { opacity: 0; pointer-events: none; transfo
 .acces { margin-top: 10px; }
 .acces .bascule { align-items: center; margin-top: 0; padding: 9px 0; border-top: 1px solid var(--trait); }
 .acces .bascule:last-child { border-bottom: 1px solid var(--trait); }
-.acces img { flex: none; width: 18px; height: 18px; object-fit: contain; }
+.acces img { flex: none; width: 32px; height: 32px; margin: -2px 0 -2px -4px; object-fit: contain; }
 #consignes { display: block; width: 100%; padding: 10px 12px; border: 1px solid var(--trait2); border-radius: 8px; background: var(--fond); color: var(--encre); font-size: 13.5px; line-height: 1.55; resize: vertical; }
 #consignes:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
 
