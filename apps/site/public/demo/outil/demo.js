@@ -2,7 +2,8 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const attendre = (ms) => new Promise((r) => setTimeout(r, (calme ? ms / 6 : ms) * (etat.visite ? 1.6 : 1)));
+  const allure = () => (etat.visite ? 1.6 : 1);
+  const attendre = (ms) => new Promise((r) => setTimeout(r, (calme ? ms / 6 : ms) * allure()));
 
   const AGENTS = { lecteur: 'Lecteur', archiviste: 'Archiviste', redacteur: 'Rédacteur', verificateur: 'Vérificateur', maquettiste: 'Maquettiste' };
   const etiquette = (nom) => nom && `Agent ${nom.toLowerCase()}`;
@@ -19,8 +20,7 @@
   const etat = { appel: true, occupe: false, visite: false, attente: new Set(), envoi: 0, trace: [], depuis: 0, sale: false };
 
   const bouton = (nom) => $(`[data-action="${nom}"]`);
-  const voir = (el, bloc = 'center') => el.scrollIntoView({ block: bloc, behavior: calme ? 'auto' : 'smooth' });
-
+  
   function statut(id, texte, actif) {
     const b = $(`.agents [data-agent="${id}"]`);
     b.classList.toggle('actif', !!actif);
@@ -57,6 +57,7 @@
     activite.hidden = false;
     $$('button', quaiActions).forEach((b) => { b.disabled = true; });
     $$('.source[aria-expanded="true"]').forEach((s) => { s.setAttribute('aria-expanded', 'false'); s.parentElement.style.minHeight = ''; });
+    fermerCommentaire();
     if (document.body.dataset.vue !== 'rapport') aller('rapport');
     bouton(nom).dataset.cours = '1';
   }
@@ -73,6 +74,7 @@
     delete bouton(nom).dataset.cours;
     etat.occupe = false;
     activite.hidden = true;
+    liberer();
     rafraichir();
     tracer();
   }
@@ -93,7 +95,7 @@
     $('#trace').hidden = !etat.trace.length;
   }
 
-  const ICONES = { tete: 'tete', cherche: 'cherche', compare: 'compare', plume: 'redacteur', pdf: 'pdf', base: 'base', chevron: 'chevron-bas' };
+  const ICONES = { tete: 'tete', cherche: 'cherche', compare: 'compare', plume: 'redacteur', pdf: 'pdf', base: 'base', chevron: 'chevron-bas', page: 'maquettiste', liste: 'rapport' };
   const svg = (n, t = 14) => `<svg width="${t}" height="${t}" aria-hidden="true"><use href="icones.svg#${ICONES[n]}"/></svg>`;
   const logo = (n) => `<img src="logos/${n}.webp" alt="" width="16" height="16">`;
   const PENSEES = {
@@ -106,18 +108,9 @@
       { icone: 'cherche', titre: "Demande à l'Archiviste des cas proches", detail: '212 rapports du cabinet', res: [['sharepoint', 'Cartonnages Ferlanne, 2024, p. 12'], ['sharepoint', 'Menuiseries Vauclarin, 2025']] },
       { icone: 'plume', titre: 'Reprend le style du cabinet', detail: '8 rapports récents de Nadia' },
     ] },
-    verificateur: { sources: 2, pas: [
-      { logo: 'excel', titre: 'Ouvre le tableur de suivi', detail: 'Suivi commandes 2026.xlsx, onglet Novembre', res: [['excel', 'Retards de novembre : 16 %']] },
-      { logo: 'odoo', titre: "Interroge le logiciel d'entrepôt", detail: 'Odoo Inventaire, commandes de novembre', res: [['odoo', '410 commandes par jour']] },
-      { icone: 'compare', titre: 'Compare avec le rapport', detail: '4 chiffres', res: [[null, '1 écart à montrer à Nadia']] },
-    ] },
     archiviste: { sources: 14, pas: [
       { logo: 'sharepoint', titre: 'Cherche les synthèses validées par Claire', detail: 'Missions › Rapports signés', res: [['sharepoint', '14 synthèses']] },
       { icone: 'tete', titre: "Repère ce qu'elles ont en commun", detail: 'Phrases courtes, la cause en premier' },
-    ] },
-    maquettiste: { sources: 1, pas: [
-      { logo: 'sharepoint', titre: 'Prend le gabarit du cabinet', detail: 'Gabarit Miralande 2026.dotx' },
-      { icone: 'pdf', titre: 'Prépare le PDF', detail: '6 pages, sommaire et numéros de page' },
     ] },
     range: { sources: 1, pas: [
       { logo: 'sharepoint', titre: 'Range le rapport signé', detail: 'Missions › Ardevon › Rapport signé.pdf' },
@@ -125,99 +118,181 @@
     ] },
   };
 
-  async function reflechir(hote, cles) {
-    const pas = cles.flatMap((c) => PENSEES[c].pas.map((p) => ({ ...p, agent: c in AGENTS ? c : 'archiviste' })));
-    const sources = cles.reduce((n, c) => n + PENSEES[c].sources, 0);
-    const carte = document.createElement('div');
-    carte.className = 'pensee';
-    carte.innerHTML = `<p class="pensee-tete">${svg('tete')}<span class="miroir">Réflexion</span>${svg('chevron', 13)}</p><ol class="pensee-pas"></ol><p class="pensee-sources" hidden>${sources} source${sources > 1 ? 's' : ''} utilisée${sources > 1 ? 's' : ''}</p>`;
-    const liste = $('ol', carte), t0 = performance.now();
+  const TABLEUR = (onglet, res) => ({ logo: 'excel', titre: 'Ouvre le tableur de suivi', detail: `Suivi commandes 2026.xlsx, onglet ${onglet}`, res: [['excel', res]] });
+  const RELEVE = (res) => ({ logo: 'sharepoint', titre: "Relit le relevé d'observation", detail: 'Missions › Ardevon › releve-quai.xlsx', res: [['sharepoint', res]] });
+  const PREUVES = [
+    TABLEUR('Novembre', 'Retards de novembre : 16 %'),
+    TABLEUR('Mars', 'Retards de mars : 9 %'),
+    { logo: 'odoo', titre: "Interroge le logiciel d'entrepôt", detail: 'Odoo Inventaire, commandes de novembre', res: [['odoo', '410 commandes par jour']] },
+    TABLEUR('Novembre', 'Retards de novembre : 16 %'),
+    RELEVE('7 camions sur 11'),
+    RELEVE('2 chariots'),
+  ];
+  const CITES = [
+    { logo: 'teams', titre: "Cite l'entretien avec le chef de quai", res: [['teams', '14ᵉ minute']] },
+    { logo: 'sharepoint', titre: 'Cite la photo du tableau blanc', res: [['sharepoint', 'Photo du 3 déc.']] },
+    { logo: 'sharepoint', titre: 'Cite le rapport Cartonnages Ferlanne', res: [['sharepoint', '2024, page 12']] },
+  ];
+  const GABARIT = [
+    ['.d-tete', { logo: 'sharepoint', titre: "Pose l'en-tête du gabarit", detail: 'Gabarit Miralande 2026.dotx' }],
+    ['#s-synthese', { icone: 'page', titre: 'Numérote les titres' }],
+    ['#s-constats', { icone: 'page', titre: 'Aligne les constats et leurs sources' }],
+    ['#s-chiffres', { icone: 'page', titre: 'Met le tableau en forme' }],
+    ['#s-reco', { icone: 'liste', titre: 'Numérote les recommandations' }],
+  ];
+  const PAROLES = {
+    lecteur: "Je lis les notes de Nadia, l'enregistrement de l'entretien et la photo du tableau blanc.",
+    redacteur: "Avec ce qu'il a lu, j'écris les constats dans le style des rapports du cabinet. Nadia relit et garde ce qui lui va.",
+    verificateur: "Je compare chaque chiffre du rapport avec sa source. S'il y a un écart, je le signale à Nadia.",
+    archiviste: 'Je retrouve les synthèses que Claire a déjà validées, pour que celle-ci leur ressemble.',
+    maquettiste: 'Je mets le rapport au gabarit du cabinet et je prépare le PDF.',
+    range: 'Le client a signé. Je range le rapport avec les autres : il servira pour les prochains.',
+  };
+
+  function reflechir(hote, id, pas, sources) {
+    const carte = document.createElement('div'), seul = pas.length === 1;
+    carte.className = seul ? 'pensee seule' : 'pensee';
+    carte.innerHTML = `${seul ? '' : `<p class="pensee-tete">${svg('tete')}<span class="miroir">Réflexion</span></p>`}<ol class="pensee-pas"></ol>${sources ? `<p class="pensee-sources" hidden>${sources} source${sources > 1 ? 's' : ''} utilisée${sources > 1 ? 's' : ''}</p>` : ''}`;
+    const liste = $('ol', carte);
     const lignes = pas.map((p) => {
       const li = document.createElement('li');
       li.className = 'attente';
       li.innerHTML = `<span class="pas-icone">${p.logo ? logo(p.logo) : svg(p.icone)}</span><div><p class="pas-titre"></p><div class="pas-suite"><p class="pas-detail"></p><p class="pas-res"></p></div></div><i class="pas-etat"></i>`;
       $('.pas-titre', li).textContent = p.titre;
-      $('.pas-detail', li).textContent = p.detail;
+      $('.pas-detail', li).textContent = p.detail || '';
       liste.append(li);
       return li;
     });
     hote.append(carte);
-    for (let i = 0; i < pas.length; i++) {
-      const p = pas[i], li = lignes[i];
-      li.className = 'actif';
-      dire(p.agent, p.titre);
-      await attendre(800);
-      for (const [l, texte] of p.res || []) {
-        const b = document.createElement('span');
-        b.className = 'badge';
-        b.innerHTML = l ? logo(l) : '';
-        b.append(texte);
-        $('.pas-res', li).append(b);
-        await attendre(220);
+    return (async () => {
+      const t0 = performance.now();
+      for (let i = 0; i < pas.length; i++) {
+        const p = pas[i], li = lignes[i];
+        li.className = 'actif';
+        dire(id, p.titre);
+        await attendre(seul ? 520 : 800);
+        for (const [l, texte] of p.res || []) {
+          const b = document.createElement('span');
+          b.className = 'badge';
+          b.innerHTML = l ? logo(l) : '';
+          b.append(texte);
+          $('.pas-res', li).append(b);
+          await attendre(220);
+        }
+        li.className = 'fait';
+        await attendre(140);
       }
-      li.className = 'fait';
-      await attendre(140);
-    }
-    $('.miroir', carte).textContent = `Réfléchi pendant ${Math.max(1, Math.round((performance.now() - t0) / 1000))} s`;
-    $('.miroir', carte).classList.remove('miroir');
-    $('.pensee-sources', carte).hidden = false;
-    return carte;
+      if (seul) return;
+      $('.miroir', carte).textContent = `Réfléchi pendant ${Math.max(1, Math.round((performance.now() - t0) / 1000))} s`;
+      $('.miroir', carte).classList.remove('miroir');
+      if (sources) $('.pensee-sources', carte).hidden = false;
+    })();
   }
 
-  async function prononcer(cible, texte) {
-    const dit = document.createElement('span'), reste = document.createElement('span');
-    reste.className = 'a-dire';
-    cible.replaceChildren(dit, reste);
-    let n = 0;
-    for (const mot of texte.split(/(?<= )/)) {
-      n += mot.length;
-      dit.textContent = texte.slice(0, n);
-      reste.textContent = texte.slice(n);
-      await attendre(mot.length * 26);
+  const HALO = 12;
+  async function fondre(cible, texte, msParLettre, suivre) {
+    if (calme) { cible.textContent = texte; return; }
+    const lettres = [];
+    cible.textContent = '';
+    cible.classList.add('fondu');
+    for (const mot of texte.split(/(\s+)/)) {
+      if (!mot.trim()) { cible.append(mot); continue; }
+      const m = document.createElement('span');
+      m.className = 'mot';
+      for (const signe of mot) {
+        const u = document.createElement('span');
+        u.className = 'u';
+        u.textContent = signe;
+        u.style.setProperty('--i', lettres.length);
+        lettres.push(u);
+        m.append(u);
+      }
+      cible.append(m);
     }
-    cible.classList.add('dite');
+    const n = lettres.length, duree = (n + HALO) * msParLettre * allure(), t0 = performance.now();
+    cible.style.setProperty('--n', n);
+    let vues = 0, nettes = 0;
+    await new Promise((fini) => {
+      const image = () => {
+        const p = Math.min(1, (performance.now() - t0) / duree), x = p * (n + HALO);
+        cible.style.setProperty('--p', p.toFixed(4));
+        while (vues < n && vues < x) lettres[vues++].classList.add('a');
+        while (nettes < n && nettes < x - HALO) lettres[nettes++].className = 'u nette';
+        if (suivre) etat.front = lettres[Math.max(0, vues - 1)];
+        if (p < 1) requestAnimationFrame(image); else fini();
+      };
+      image();
+    });
   }
 
   async function ecrire(cible, texte, nom) {
-    const noeud = document.createTextNode('');
-    const caret = document.createElement('span');
-    caret.className = 'caret';
-    caret.dataset.drapeau = etiquette(nom);
     cible.hidden = false;
-    cible.append(noeud, caret);
-    for (let i = 0; i < texte.length; i += 3) {
-      noeud.data = texte.slice(0, i + 3);
-      if (i % 60 === 0) caret.scrollIntoView({ block: 'nearest' });
-      await attendre(16);
-    }
-    await attendre(260);
-    caret.remove();
+    poster(() => {
+      if (!etat.front?.isConnected) return null;
+      const r = etat.front.getBoundingClientRect();
+      return [r.right + 2, r.bottom - 4];
+    }, nom);
+    await fondre(cible, texte, 9, true);
+    etat.front = null;
+    cible.classList.remove('fondu');
+    cible.textContent = texte;
+    cible.scrollIntoView({ block: 'nearest' });
+    await attendre(200);
   }
 
-  async function penserSeul(cles) {
-    if (etat.visite) return;
-    const carte = await reflechir($('#quai'), cles);
-    await attendre(700);
-    carte.classList.add('part');
-    setTimeout(() => carte.remove(), 260);
+  async function montrer(el) {
+    if (!defile.contains(el)) return;
+    const r = el.getBoundingClientRect(), d = defile.getBoundingClientRect();
+    if (r.top - d.top > 50 && r.bottom < d.bottom - 300) return;
+    defile.scrollTo({ top: defile.scrollTop + r.top - d.top - 80, behavior: calme ? 'auto' : 'smooth' });
+    await attendre(420);
+  }
+
+  async function arret(id, el, { texte, pas = [], sources, cadre = el } = {}) {
+    const agent = id in AGENTS ? id : 'archiviste';
+    await montrer(el);
+    viser(cadre);
+    poster(() => {
+      const r = el.getBoundingClientRect();
+      return r.width < 140 ? [r.left + r.width / 2 - 6, r.bottom + 3] : [r.left + 22, r.bottom - 8];
+    }, AGENTS[agent]);
+    const dit = etat.visite && texte;
+    if (!dit && !pas.length) return;
+    await attendre(260);
+    const dedans = ouvrirBulle();
+    const travaux = [];
+    if (dit) {
+      const phrase = document.createElement('p');
+      phrase.className = 'parole';
+      dedans.append(phrase);
+      travaux.push(fondre(phrase, texte, 24));
+    }
+    if (pas.length) travaux.push(reflechir(dedans, agent, pas, sources));
+    await Promise.all(travaux);
+    await attendre(dit || pas.length > 1 ? 1300 : 480);
+    await fermerBulle();
   }
 
   const actions = {
     async constats() {
       debut('constats');
-      await penserSeul(['lecteur', 'redacteur']);
-      const zone = $('#constats'), notes = $('#notes');
-      voir($('#s-constats'), 'start');
-      notes.classList.add('lue');
+      const zone = $('#constats');
+      ouvrirCommentaire('notes');
+      await arret('lecteur', $('#comm-carte'), { texte: PAROLES.lecteur, ...PENSEES.lecteur });
+      fermerCommentaire();
+      await arret('redacteur', $('#s-constats'), { texte: PAROLES.redacteur, ...PENSEES.redacteur });
       dire('redacteur', 'Écrit trois constats à partir des notes');
-      await attendre(350);
+      $('#vide-constats').hidden = true;
       zone.hidden = false;
       zone.classList.add('attente');
       const blocs = $$('.constat', zone);
       for (let i = 0; i < blocs.length; i++) {
+        await montrer(blocs[i]);
+        viser(blocs[i]);
         await ecrire($('p', blocs[i]), CONSTATS[i], AGENTS.redacteur);
+        await arret('redacteur', blocs[i], { pas: [CITES[i]] });
         $('.source', blocs[i]).hidden = false;
-        await attendre(240);
+        await attendre(200);
       }
       $('#c-constats').hidden = false;
       $('#c-constats').scrollIntoView({ block: 'nearest' });
@@ -226,18 +301,14 @@
 
     async chiffres() {
       debut('chiffres');
-      await penserSeul(['verificateur']);
-      voir($('#s-chiffres'));
+      await arret('verificateur', $('#s-chiffres'), { texte: PAROLES.verificateur });
       const nombres = $$('[data-n]');
       let ecart = false;
       for (let i = 0; i < nombres.length; i++) {
         const n = nombres[i];
-        dire('verificateur', `Vérifie les chiffres, ${i + 1} sur ${nombres.length}`, i > 0);
         n.classList.add('vise');
-        n.dataset.drapeau = etiquette(AGENTS.verificateur);
-        await attendre(520);
+        await arret('verificateur', n, { pas: [PREUVES[i]], cadre: n.closest('tr') || n });
         n.classList.remove('vise');
-        delete n.dataset.drapeau;
         const faux = !!$('[data-rev-chiffre]:not(.garde)', n);
         n.classList.add(faux ? 'faux' : 'juste');
         ecart = ecart || faux;
@@ -251,11 +322,10 @@
 
     async synthese() {
       debut('synthese');
-      await penserSeul(['archiviste']);
       const rev = $('#rev-synthese'), ins = $('ins', rev);
-      voir($('#s-synthese'));
+      await arret('archiviste', $('#s-synthese'), { texte: PAROLES.archiviste, ...PENSEES.archiviste });
       dire('redacteur', 'Raccourcit une phrase');
-      await attendre(350);
+      viser(rev);
       rev.classList.add('attente');
       ins.textContent = '';
       await ecrire(ins, SYNTHESE, AGENTS.redacteur);
@@ -265,21 +335,16 @@
 
     async forme() {
       debut('forme');
-      await penserSeul(['maquettiste']);
       defile.scrollTo({ top: 0, behavior: calme ? 'auto' : 'smooth' });
-      dire('maquettiste', 'Applique le gabarit du cabinet');
-      await attendre(350);
-      for (const bloc of $$('.bloc', doc)) {
-        bloc.dataset.drapeau = etiquette(AGENTS.maquettiste);
-        bloc.scrollIntoView({ block: 'nearest' });
-        await attendre(380);
+      for (const [lieu, pas] of GABARIT) {
+        const bloc = $(lieu, doc);
+        await arret('maquettiste', bloc, { texte: lieu === '.d-tete' && PAROLES.maquettiste, pas: [pas] });
         bloc.classList.add('fait');
-        await attendre(420);
-        delete bloc.dataset.drapeau;
+        await attendre(320);
       }
       doc.classList.add('net');
-      dire('maquettiste', 'Prépare le PDF, 6 pages');
-      await attendre(1100);
+      defile.scrollTo({ top: 0, behavior: calme ? 'auto' : 'smooth' });
+      await arret('maquettiste', $('.d-tete', doc), { pas: [{ icone: 'pdf', titre: 'Prépare le PDF', detail: '6 pages, sommaire et numéros de page' }], cadre: doc });
       fin('forme');
     },
   };
@@ -289,11 +354,11 @@
       const zone = $('#constats');
       $('#c-constats').hidden = true;
       zone.classList.remove('attente');
-      if (garde) { $('#notes').hidden = true; return; }
+      if (garde) return;
       zone.hidden = true;
+      $('#vide-constats').hidden = false;
       $$('.constat p', zone).forEach((p) => { p.textContent = ''; });
       $$('.source', zone).forEach((s) => { s.hidden = true; });
-      $('#notes').classList.remove('lue');
     },
     chiffres(garde) {
       $('#m-chiffres').hidden = true;
@@ -318,6 +383,7 @@
   function decider(nom, garde) {
     if (!etat.attente.has(nom)) return;
     decisions[nom](garde);
+    if (garde) resoudre({ constats: 'notes' }[nom] || nom, true);
     etat.attente.delete(nom);
     repos(nom === 'chiffres' ? 'verificateur' : 'redacteur');
     bouton(nom).classList.toggle('fini', garde || nom === 'chiffres');
@@ -336,6 +402,7 @@
     $('#qui small').textContent = role;
     $('#envoyer').hidden = vue !== 'rapport';
     defile.scrollTop = 0;
+    peindreCommentaires();
   }
 
   function ouvrir(nom, agent) {
@@ -417,7 +484,7 @@
     malaure: { client: 'Vergers de Malaure', quoi: 'Schéma directeur logistique', etat: 'À relire par vous', ton: 'cours', avance: 95, responsable: 'Marc', echeance: 'Remise le mercredi 9 décembre',
       point: "Le rapport final est prêt. Marc l'a relu hier et le Vérificateur a contrôlé ses 23 chiffres. Il ne manque que votre validation avant l'envoi au client.",
       taches: [{ texte: 'Relire et valider le rapport final', qui: 'Claire', quand: "Aujourd'hui", piece: 'malaure-rapport' }, { texte: 'Préparer la réunion de restitution', qui: 'Marc', quand: 'Mercredi' }, { texte: 'Relire le rapport', qui: 'Marc', quand: 'Hier', fait: true }],
-      pieces: ['malaure-rapport', 'malaure-relecture'],
+      pieces: ['malaure-rapport'],
       journal: [['Hier, 17 h 40', 'Marc', 'a terminé sa relecture'], ['Hier, 17 h 42', 'Vérificateur', 'a contrôlé 23 chiffres, sans écart'], ['Ce matin, 7 h 30', 'Archiviste', 'a préparé le résumé pour Claire']] },
     ardevon: { client: 'Transports Ardevon', quoi: "Diagnostic de l'entrepôt", etat: 'Rapport en rédaction', ton: '', avance: 80, responsable: 'Nadia', echeance: 'Remise le jeudi 10 décembre',
       point: 'Nadia termine le rapport. Les constats, les chiffres et la synthèse restent à confier aux agents. Marc relira ensuite.',
@@ -453,8 +520,6 @@
         ['Chiffres clés', { table: [['Commandes expédiées par jour, en saison', '320', "Logiciel d'expédition, octobre"], ['Navettes entre les deux sites', '4 par jour', 'Observation des 12 et 13 novembre'], ['Commandes préparées sur deux sites', '1 sur 5', "Logiciel d'expédition, octobre"]] }],
         ['Recommandations', { ol: ['Regrouper la préparation des commandes sur le site de Malaure.', 'Réserver le second site au stockage long.', 'Recevoir la récolte le matin.'] }],
       ] },
-    'malaure-relecture': { mission: 'malaure', titre: 'Relecture de Marc', type: 'Compte rendu', etat: 'Terminé', ton: 'fait', icone: 'note', meta: 'Dimanche 6 décembre · Trois remarques',
-      corps: [['Remarques', { p: ['Marc a relu le rapport final hier. Ses trois remarques sont reprises dans le rapport.'], ol: ['Page 4 : préciser que les 320 commandes par jour valent pour la saison.', 'Page 9 : dire qui décide du calendrier des réceptions.', 'Page 12 : raccourcir la conclusion.'] }]] },
     'sorgalis-memoire': { mission: 'sorgalis', titre: 'Mémoire technique', type: "Réponse à l'appel d'offres", etat: 'Brouillon', ton: '', icone: 'rapport', meta: 'Sorgalis · Dépôt le 11 décembre à midi',
       corps: [
         ['Ce que demande Sorgalis', { p: ["Sorgalis veut réorganiser son magasin de pièces détachées, qui sert trois ateliers de maintenance. L'appel d'offres demande un diagnostic, puis un plan d'action sous trois mois."] }],
@@ -525,7 +590,7 @@
 
   function peindrePiece(id) {
     const p = PIECES[id], m = MISSIONS[p.mission];
-    const section = ([titre, c]) => `<section class="bloc fait"><h2>${titre}</h2>${(c.p || []).map((t) => `<p>${t}</p>`).join('')}`
+    const section = ([titre, c], i) => `<section class="bloc fait" data-s="${i}"><h2>${titre}</h2>${(c.p || []).map((t) => `<p>${t}</p>`).join('')}`
       + (c.citations ? c.citations.map(([ou, t]) => `<blockquote><p>« ${t} »</p><footer>${ou}</footer></blockquote>`).join('') : '')
       + (c.table ? `<table><thead><tr>${(c.tete || ['Indicateur', 'Valeur', 'Source']).map((t) => `<th>${t}</th>`).join('')}</tr></thead><tbody>${c.table.map((l) => `<tr>${l.map((v) => `<td>${v}</td>`).join('')}</tr>`).join('')}</tbody></table>` : '')
       + (c.ol ? `<ol>${c.ol.map((t) => `<li>${t}</li>`).join('')}</ol>` : '') + '</section>';
@@ -535,6 +600,7 @@
       <article class="piece"><header class="bloc d-tete fait"><p class="d-cabinet">Miralande Conseil · ${p.type}</p><h1>${p.titre}</h1><p class="d-meta">${p.meta}</p></header>${p.corps.map(section).join('')}
       <div class="relance" id="relance" ${p.relance ? '' : 'hidden'}><p class="marge-qui">${ic('redacteur')}Rédacteur${tag(p.relance === 'envoyee' ? 'Relance envoyée' : 'Proposition', p.relance === 'envoyee' ? 'fait' : 'cours')}</p><p class="relance-texte">${p.relance ? RELANCE : ''}</p><p class="choix" ${p.relance === 'prete' ? '' : 'hidden'}><button type="button" class="oui" data-relance="envoyer">${ic('envoyer')}Envoyer la relance</button><button type="button" class="non" data-relance="ecarter">${ic('fermer')}Écarter</button></p></div>
       <footer class="d-pied"><span>Miralande Conseil</span><span>${m.client}</span></footer></article>`;
+    if (etat.vue === 'piece' && etat.id === id) peindreCommentaires();
   }
 
   function cocher(cle) {
@@ -568,6 +634,7 @@
       zone.textContent = '';
       $('#relance').scrollIntoView({ block: 'nearest', behavior: calme ? 'auto' : 'smooth' });
       await ecrire(zone, RELANCE, AGENTS.redacteur);
+      liberer();
       repos('redacteur');
       etat.occupe = false;
       p.relance = 'prete';
@@ -637,6 +704,70 @@
     else if (c.id === 'consignes') r.consignes = c.value;
   }
 
+  const COMMENTAIRES = [
+    { id: 'synthese', doc: 'rapport', ancre: '#s-synthese', qui: 'Paul', quand: 'Vendredi', texte: 'Je me perds dans la troisième phrase. Tu peux la raccourcir ?' },
+    { id: 'notes', doc: 'rapport', ancre: '#s-constats', qui: 'Nadia', quand: '2 déc.', texte: "Mes notes de l'entrepôt, à rédiger :\n– quai : ça bouchonne 9h-11h, 3 camions en même temps (cf. chef de quai)\n– réappro des emplacements fait l'après-midi → vides le matin\n– 2 chariots pour 6 préparateurs !!\n– atelier du 3/12 : voir la photo du tableau blanc" },
+    { id: 'chiffres', doc: 'rapport', ancre: '#s-chiffres', qui: 'Claire', quand: "Aujourd'hui, 8 h 40", texte: '18 % de retards en novembre, ça me paraît beaucoup. Tu peux vérifier ?' },
+    { id: 'malaure-1', doc: 'malaure-rapport', ancre: '[data-s="2"]', qui: 'Marc', quand: 'Hier', resolu: true, texte: 'Préciser que les 320 commandes par jour valent pour la saison.' },
+    { id: 'malaure-2', doc: 'malaure-rapport', ancre: '[data-s="3"]', qui: 'Marc', quand: 'Hier', resolu: true, texte: 'Dire qui décide du calendrier des réceptions.' },
+    { id: 'malaure-3', doc: 'malaure-rapport', ancre: '[data-s="0"]', qui: 'Marc', quand: 'Hier', resolu: true, texte: 'Raccourcir la synthèse.' },
+  ];
+  const docVu = () => (etat.vue === 'rapport' ? 'rapport' : etat.vue === 'piece' ? etat.id : null);
+  const commentaire = (id) => COMMENTAIRES.find((c) => c.id === id);
+  const teteCommentaire = (c) => `<p class="comm-tete"><i aria-hidden="true">${c.qui[0]}</i><b>${c.qui}</b><small>${c.quand}</small>${c.resolu ? tag('Résolu', 'fait') : ''}</p>`;
+
+  function peindreCommentaires() {
+    const racine = etat.vue === 'rapport' ? doc : $('#piece'), ici = COMMENTAIRES.filter((c) => c.doc === docVu());
+    fermerCommentaire();
+    $$('.pin').forEach((p) => p.remove());
+    for (const c of ici) {
+      const titre = $(`${c.ancre} h2`, racine);
+      if (titre) titre.insertAdjacentHTML('beforeend', `<button type="button" class="pin${c.resolu ? ' resolu' : ''}" data-commentaire="${c.id}" aria-label="Commentaire de ${c.qui}" aria-expanded="false">${c.qui[0]}</button>`);
+    }
+    const ouverts = ici.filter((c) => !c.resolu).length;
+    $('#b-commentaires').hidden = !ici.length;
+    $('#n-commentaires').textContent = ouverts || '';
+    $('#liste-commentaires').innerHTML = ici.map((c) => `<li><button type="button" data-commentaire="${c.id}">${teteCommentaire(c)}<p class="comm-ou">${$(`${c.ancre} h2`, racine)?.firstChild.textContent || ''}</p><p class="comm-texte"></p></button></li>`).join('');
+    $$('#liste-commentaires .comm-texte').forEach((p, i) => { p.textContent = ici[i].texte; });
+  }
+
+  function ouvrirCommentaire(id) {
+    const c = commentaire(id), pin = $(`.pin[data-commentaire="${id}"]`);
+    fermerCommentaire();
+    if (!pin) return;
+    const bloc = pin.closest('.bloc'), carte = document.createElement('div');
+    carte.className = 'comm-carte';
+    carte.id = 'comm-carte';
+    carte.innerHTML = `${teteCommentaire(c)}<p class="comm-texte"></p><p class="comm-pied"><button type="button" data-resoudre="${id}">${c.resolu ? 'Rouvrir' : `${ic('coche')}Résoudre`}</button></p>`;
+    $('.comm-texte', carte).textContent = c.texte;
+    bloc.append(carte);
+    const p = pin.getBoundingClientRect(), b = bloc.getBoundingClientRect();
+    carte.style.top = `${p.bottom - b.top + 8}px`;
+    carte.style.left = `${Math.max(0, Math.min(p.left - b.left - 14, b.width - carte.offsetWidth))}px`;
+    pin.setAttribute('aria-expanded', 'true');
+  }
+
+  function fermerCommentaire() {
+    $('#comm-carte')?.remove();
+    $$('.pin[aria-expanded="true"]').forEach((p) => p.setAttribute('aria-expanded', 'false'));
+  }
+
+  function resoudre(id, oui) {
+    const c = commentaire(id);
+    if (!c) return;
+    c.resolu = oui ?? !c.resolu;
+    peindreCommentaires();
+  }
+
+  function allerCommentaire(b) {
+    const id = b.dataset.commentaire;
+    if (!b.closest('.volet')) return b.getAttribute('aria-expanded') === 'true' ? fermerCommentaire() : ouvrirCommentaire(id);
+    fermer();
+    const pin = $(`.pin[data-commentaire="${id}"]`);
+    pin.scrollIntoView({ block: 'center', behavior: 'auto' });
+    ouvrirCommentaire(id);
+  }
+
   const FLECHE = '<svg class="fleche" viewBox="0 0 16 20" width="16" height="20"><path d="M1.5 1.5v14.2l3.9-3.6 2.6 6 2.5-1.1-2.6-5.9h5.4z"/></svg>';
   const ALCORIA = '<img src="agent.webp" alt="" width="14" height="14">';
   const PERSONNE = '<svg viewBox="0 0 12 12" width="11" height="11"><circle cx="6" cy="3.6" r="2.3"/><path d="M1.6 11.2c.4-2.6 2.2-4.1 4.4-4.1s4 1.5 4.4 4.1z"/></svg>';
@@ -645,7 +776,7 @@
     el.className = `pointeur ${classe}`;
     el.hidden = true;
     el.setAttribute('aria-hidden', 'true');
-    el.innerHTML = `${FLECHE}<div class="etiquette"><span>${classe === 'humain' ? PERSONNE : ALCORIA}<b></b></span><div class="bulle" hidden></div></div>`;
+    el.innerHTML = `${FLECHE}<div class="etiquette"><span class="nom">${classe === 'humain' ? PERSONNE : ALCORIA}<b></b></span>${classe === 'robot' ? '<div class="corps"><div class="corps-dedans"></div></div>' : ''}</div>`;
     $('b', el).textContent = nom;
     document.body.append(el);
     return { el, x: innerWidth / 2, y: innerHeight * 0.8, tx: innerWidth / 2, ty: innerHeight * 0.8 };
@@ -654,19 +785,69 @@
   const robot = pointeur('robot', '');
   let boucle = 0;
 
-  function cibleAgent() {
-    const caret = $('.caret');
-    if (caret) { const r = caret.getBoundingClientRect(); return [r.right + 2, r.bottom - 4, caret.dataset.drapeau]; }
-    const vise = $('[data-drapeau]');
-    if (vise) { const r = vise.getBoundingClientRect(); return [r.left + Math.min(r.width, 40), r.top + Math.min(r.height / 2, 14), vise.dataset.drapeau]; }
-    const actif = $('.agents .actif');
-    if (!actif || !etat.occupe) return null;
-    const lieu = { lecteur: '#notes', archiviste: etat.occupe && $('#rev-synthese.attente, [data-action="synthese"][data-cours]') ? '#s-synthese' : '#notes' }[actif.dataset.agent];
-    const el = lieu && $(lieu);
-    if (!el || el.hidden) return null;
-    const r = el.getBoundingClientRect();
-    const t = performance.now() / 900;
-    return [r.left + r.width * (0.35 + 0.25 * Math.sin(t)), r.top + Math.min(r.height, 160) * (0.5 + 0.3 * Math.cos(t * 1.3)), etiquette(AGENTS[actif.dataset.agent])];
+  const bulle = $('.etiquette', robot.el), corps = $('.corps', robot.el), dedans = $('.corps-dedans', robot.el);
+  const cadre = document.createElement('div');
+  cadre.className = 'cadre';
+  cadre.setAttribute('aria-hidden', 'true');
+  defile.append(cadre);
+  new ResizeObserver(() => { if (etat.bulle) corps.style.height = `${dedans.offsetHeight}px`; }).observe(dedans);
+
+  function ouvrirBulle() {
+    const large = Math.min(340, document.documentElement.clientWidth - 40);
+    dedans.replaceChildren();
+    dedans.style.width = `${large}px`;
+    bulle.style.width = `${bulle.offsetWidth}px`;
+    void bulle.offsetWidth;
+    etat.bulle = true;
+    bulle.classList.add('ouverte');
+    bulle.style.width = `${large}px`;
+    return dedans;
+  }
+
+  async function fermerBulle() {
+    etat.bulle = false;
+    bulle.classList.remove('ouverte');
+    corps.style.height = '0px';
+    bulle.style.width = `${$('.nom', bulle).offsetWidth}px`;
+    await new Promise((r) => setTimeout(r, calme ? 0 : 380));
+    if (etat.bulle) return;
+    dedans.replaceChildren();
+    dedans.style.width = '';
+    bulle.style.width = '';
+  }
+
+  function poster(ou, nom) {
+    etat.poste = ou;
+    etat.nom = etiquette(nom);
+    if (!boucle) animer();
+  }
+
+  function viser(el) {
+    etat.cible = el && defile.contains(el) ? el : null;
+    cadre.classList.toggle('vu', !!etat.cible);
+  }
+
+  function liberer() {
+    etat.poste = null;
+    viser(null);
+  }
+
+  function place() {
+    const p = etat.poste && etat.poste();
+    if (!p) return etat.poste ? [robot.tx, robot.ty, etat.nom] : etat.appel ? cibleAppel() : null;
+    const ecran = document.documentElement, large = (etat.bulle ? dedans.offsetWidth : bulle.offsetWidth) + 26, haut = etat.bulle ? dedans.offsetHeight + 70 : 44;
+    return [Math.max(8, Math.min(p[0], ecran.clientWidth - large)), Math.max(70, Math.min(p[1], ecran.clientHeight - haut)), etat.nom];
+  }
+
+  function encadrer() {
+    const el = etat.cible;
+    if (!el?.isConnected) return;
+    const r = el.getBoundingClientRect(), d = defile.getBoundingClientRect(), jeu = r.height < 40 ? 5 : 10;
+    const but = [r.left - d.left + defile.scrollLeft - jeu, r.top - d.top + defile.scrollTop - jeu, r.width + 2 * jeu, r.height + 2 * jeu];
+    const c = etat.cadre && cadre.dataset.pose === '1' ? etat.cadre.map((v, i) => v + (but[i] - v) * (calme ? 1 : 0.2)) : but;
+    etat.cadre = c;
+    cadre.dataset.pose = '1';
+    Object.assign(cadre.style, { left: `${c[0]}px`, top: `${c[1]}px`, width: `${c[2]}px`, height: `${c[3]}px` });
   }
 
   function cibleAppel() {
@@ -680,40 +861,24 @@
     if (!etat.appel) return;
     etat.appel = false;
     $('#visite').classList.remove('appel');
-    if (!etat.visite) robot.el.hidden = true;
-  }
-
-  async function parler(id, lieu, texte, cles) {
-    const el = $(lieu);
-    if (!el || !etat.visite) return;
-    if (el.getBoundingClientRect().top > innerHeight * 0.6 || el.getBoundingClientRect().bottom < 0) { el.scrollIntoView({ block: 'center', behavior: calme ? 'auto' : 'smooth' }); await attendre(300); }
-    const r = el.getBoundingClientRect();
-    etat.parole = [Math.max(8, Math.min(r.left + 60, innerWidth - (cles ? 380 : 330))), Math.max(80, Math.min(r.top + 24, innerHeight - (cles ? 470 : 200))), etiquette(AGENTS[id])];
-    const bulle = $('.bulle', robot.el), phrase = document.createElement('p');
-    phrase.className = 'parole';
-    bulle.replaceChildren(phrase);
-    bulle.hidden = false;
-    await Promise.all([prononcer(phrase, texte), reflechir(bulle, cles)]);
-    await attendre(1500);
-    bulle.hidden = true;
-    etat.parole = null;
-    repos(cles[0] in AGENTS ? cles[0] : id);
+    if (!etat.visite && !etat.poste) robot.el.hidden = true;
   }
 
   function animer() {
-    const c = etat.parole || (etat.visite ? cibleAgent() : etat.appel ? cibleAppel() : null);
+    const c = place();
     robot.el.hidden = !c;
     if (c) {
       if (robot.el.dataset.vu !== '1') { robot.x = c[0] + 60; robot.y = c[1] + 40; robot.el.dataset.vu = '1'; }
       [robot.tx, robot.ty] = c;
-      $('b', robot.el).textContent = c[2] || '';
+      if ($('b', robot.el).textContent !== (c[2] || '')) $('b', robot.el).textContent = c[2] || '';
     } else delete robot.el.dataset.vu;
-    for (const [p, k] of [[humain, 0.14], [robot, 0.24]]) {
+    if (etat.cible) encadrer(); else delete cadre.dataset.pose;
+    for (const [p, k] of [[humain, 0.14], [robot, calme ? 1 : 0.2]]) {
       p.x += (p.tx - p.x) * k;
       p.y += (p.ty - p.y) * k;
       p.el.style.transform = `translate(${p.x}px, ${p.y}px)`;
     }
-    boucle = etat.visite || etat.appel ? requestAnimationFrame(animer) : 0;
+    boucle = etat.visite || etat.appel || etat.poste || etat.cible ? requestAnimationFrame(animer) : 0;
   }
 
   async function cliquer(b) {
@@ -747,19 +912,14 @@
     $('#visite').textContent = 'Arrêter la visite';
     if (!boucle) animer();
     const suite = [
-      () => parler('lecteur', '#notes', "Je lis les notes de Nadia, l'enregistrement de l'entretien et la photo du tableau blanc.", ['lecteur']),
-      () => parler('redacteur', '#s-constats', "Avec ce qu'il a lu, j'écris les constats dans le style des rapports du cabinet. Nadia relit et garde ce qui lui va.", ['redacteur']),
       () => lancer('constats'), 1600, () => cliquer($('[data-garder="constats"]')), 1000,
-      () => parler('verificateur', '#s-chiffres', "Je compare chaque chiffre du rapport avec le tableur de suivi. S'il y a un écart, je le signale à Nadia.", ['verificateur']),
       () => lancer('chiffres'), 1800, () => cliquer($('[data-garder="chiffres"]')), 1000,
-      () => parler('archiviste', '#s-synthese', "Je retrouve les synthèses que Claire a déjà validées, pour que celle-ci leur ressemble.", ['archiviste']),
       () => lancer('synthese'), 1800, () => cliquer($('[data-garder="synthese"]')), 1000,
-      () => parler('maquettiste', '#s-synthese', "Je mets le rapport au gabarit du cabinet et je prépare le PDF.", ['maquettiste']),
       () => lancer('forme'), 1400,
       () => cliquer($('#envoyer')), 1200,
       () => cliquer($('#avancer')), 1100, () => cliquer($('#avancer')), 1100, () => cliquer($('#avancer')), 1100,
       () => cliquer($('#avancer')), 1100, () => cliquer($('#avancer')), 900,
-      () => parler('archiviste', '#avancer', "Le client a signé. Je range le rapport avec les autres : il servira pour les prochains.", ['range']),
+      () => arret('range', $('#avancer'), { texte: PAROLES.range, ...PENSEES.range }),
     ];
     for (const pas of suite) {
       if (!etat.visite) break;
@@ -768,6 +928,7 @@
     etat.visite = false;
     document.documentElement.classList.remove('en-visite');
     humain.el.hidden = true;
+    liberer();
     robot.el.hidden = true;
     $('#visite').textContent = 'Revoir la visite';
   }
@@ -775,12 +936,15 @@
   document.addEventListener('click', (e) => {
     const b = e.target.closest('button, #voile');
     if (!e.target.closest('.ms')) modeles(false);
+    if (!e.target.closest('.comm-carte, [data-commentaire]') && !etat.occupe) fermerCommentaire();
     if (!b) return;
     const d = b.dataset;
     if ('modeles' in d) return modeles($('#ms-liste').hidden);
     if (d.modeleChoix) { REGLAGES[etat.agent].modele = d.modeleChoix; return peindreAgent(etat.agent); }
     if (b.id === 'voile' || 'fermer' in d) return fermer();
     if (d.action && !etat.occupe) return actions[d.action]();
+    if (d.commentaire) return allerCommentaire(b);
+    if (d.resoudre) return resoudre(d.resoudre);
     if (d.garder) return decider(d.garder, true);
     if (d.ecarter) return decider(d.ecarter, false);
     if (d.aller) return aller(d.aller);
@@ -815,6 +979,7 @@
   Object.assign(etat, { vue: 'rapport' });
   for (const [m, mission] of Object.entries(MISSIONS)) mission.taches.forEach((t, i) => Object.assign(t, { m, i }));
   peindreListes();
+  peindreCommentaires();
 
   document.addEventListener('pointerdown', (e) => { if (!e.target.closest('#visite')) arreterAppel(); });
   $('#visite').classList.add('appel');

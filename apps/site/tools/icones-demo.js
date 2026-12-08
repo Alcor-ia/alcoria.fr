@@ -10,7 +10,7 @@ export const ICONES_OUTIL = {
   lecteur: 'IconEyeOpen', archiviste: 'IconArchive1', redacteur: 'IconPencil', verificateur: 'IconMagnifyingGlassCheck', maquettiste: 'IconLayoutTopbar',
   reecrire: 'IconRewrite', info: 'IconCircleInfo', envoyer: 'IconPaperPlane',
   fermer: 'IconCrossMedium', retour: 'IconArrowLeft', suite: 'IconArrowRight', chevron: 'IconChevronRightSmall', 'chevron-bas': 'IconChevronDownSmall',
-  coche: 'IconCheckmark1Small', micro: 'IconMicrophone', tableau: 'IconImages1',
+  coche: 'IconCheckmark1Small', micro: 'IconMicrophone', tableau: 'IconImages1', commentaire: 'IconBubble2',
   tete: 'IconBrain', cherche: 'IconMagnifyingGlass', compare: 'IconDoubleCheckmark1', pdf: 'IconFilePdf', base: 'IconStorage',
 };
 
