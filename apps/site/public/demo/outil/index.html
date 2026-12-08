@@ -53,13 +53,13 @@
 <script>if (/[?&]integre/.test(location.search)) document.documentElement.classList.add('integre')</script>
 <div class="zone">
   <header class="barre">
-    <a class="retour" href="../../outils-sur-mesure/" aria-label="Retour au site d'Alcoria"><svg class="ic" aria-hidden="true"><use href="icones.svg#retour"/></svg>Alcoria</a>
+    <a class="retour" href="../../outils-sur-mesure/" aria-label="Retour au site d'Alcoria"><svg class="ic" aria-hidden="true"><use href="icones.svg#retour"/></svg><span>Alcoria</span></a>
     <p class="barre-marque">Carnet</p>
     <p class="fil" id="fil"></p>
     <div class="barre-actions">
       <button type="button" class="lien b-comm" id="b-commentaires" data-ouvrir="commentaires" aria-label="Commentaires"><svg class="ic" aria-hidden="true"><use href="icones.svg#commentaire"/></svg><span id="n-commentaires"></span></button>
-      <button type="button" class="lien" id="visite">Visite guidée</button>
-      <button type="button" class="b-plein" id="envoyer" data-ouvrir="envoi"><svg class="ic" aria-hidden="true"><use href="icones.svg#envoyer"/></svg><span>Envoyer<span class="lg"> en relecture</span></span></button>
+      <button type="button" class="lien b-visite" id="visite"><svg class="ic" aria-hidden="true"><use href="icones.svg#visite"/></svg><span>Visite<span class="lg"> guidée</span></span></button>
+      <button type="button" class="b-plein" id="envoyer" data-ouvrir="envoi" aria-label="Envoyer en relecture"><svg class="ic" aria-hidden="true"><use href="icones.svg#envoyer"/></svg><span>Envoyer<span class="lg"> en relecture</span></span></button>
     </div>
   </header>
 
@@ -177,6 +177,8 @@
   </div>
 </div>
 
+<p class="ligne" id="ligne" hidden><img src="agent.webp" alt="" width="16" height="16"><span class="ligne-n"></span><span class="ligne-roule"></span><i class="ligne-etat"></i></p>
+
 <div class="voile" id="voile" hidden></div>
 
 <aside class="volet" id="volet-capot" aria-label="Comment ça marche" hidden>
@@ -191,14 +193,14 @@
 
     <h3>Les agents</h3>
     <dl class="fiche">
-      <div data-fiche="lecteur"><dt><svg class="ic" aria-hidden="true"><use href="icones.svg#lecteur"/></svg>Lecteur</dt><dd>Transcrit les entretiens et lit les photos de tableaux blancs.<small><span data-modele="lecteur">Mistral Small, sur le serveur du cabinet</span> · transcription et vision</small><button type="button" class="lien-texte" data-agent="lecteur">Régler cet agent</button></dd></div>
-      <div data-fiche="archiviste"><dt><svg class="ic" aria-hidden="true"><use href="icones.svg#archiviste"/></svg>Archiviste</dt><dd>Retrouve les passages utiles dans 212 rapports et 480 comptes rendus.<small><span data-modele="archiviste">Mistral Small, sur le serveur du cabinet</span> · RAG, index Postgres</small><button type="button" class="lien-texte" data-agent="archiviste">Régler cet agent</button></dd></div>
-      <div data-fiche="redacteur"><dt><svg class="ic" aria-hidden="true"><use href="icones.svg#redacteur"/></svg>Rédacteur</dt><dd>Écrit dans le style du cabinet et cite chaque source.<small><span data-modele="redacteur">Claude Sonnet 5.5, par une API en Europe</span></small><button type="button" class="lien-texte" data-agent="redacteur">Régler cet agent</button></dd></div>
-      <div data-fiche="verificateur"><dt><svg class="ic" aria-hidden="true"><use href="icones.svg#verificateur"/></svg>Vérificateur</dt><dd>Compare chaque chiffre avec le tableur de suivi et le logiciel d'entrepôt.<small><span data-modele="verificateur">Mistral Small, sur le serveur du cabinet</span> · accès par MCP</small><button type="button" class="lien-texte" data-agent="verificateur">Régler cet agent</button></dd></div>
+      <div data-fiche="lecteur"><dt><svg class="ic" aria-hidden="true"><use href="icones.svg#lecteur"/></svg>Lecteur</dt><dd>Transcrit les entretiens et lit les photos de tableaux blancs.<small><span data-modele="lecteur">Mistral Small 4, sur le serveur du cabinet</span> · transcription et vision</small><button type="button" class="lien-texte" data-agent="lecteur">Régler cet agent</button></dd></div>
+      <div data-fiche="archiviste"><dt><svg class="ic" aria-hidden="true"><use href="icones.svg#archiviste"/></svg>Archiviste</dt><dd>Retrouve les passages utiles dans 212 rapports et 480 comptes rendus.<small><span data-modele="archiviste">Mistral Small 4, sur le serveur du cabinet</span> · RAG, index Postgres</small><button type="button" class="lien-texte" data-agent="archiviste">Régler cet agent</button></dd></div>
+      <div data-fiche="redacteur"><dt><svg class="ic" aria-hidden="true"><use href="icones.svg#redacteur"/></svg>Rédacteur</dt><dd>Écrit dans le style du cabinet et cite chaque source.<small><span data-modele="redacteur">Claude Sonnet 5.5, hébergé en Europe</span></small><button type="button" class="lien-texte" data-agent="redacteur">Régler cet agent</button></dd></div>
+      <div data-fiche="verificateur"><dt><svg class="ic" aria-hidden="true"><use href="icones.svg#verificateur"/></svg>Vérificateur</dt><dd>Compare chaque chiffre avec le tableur de suivi et le logiciel d'entrepôt.<small><span data-modele="verificateur">Mistral Small 4, sur le serveur du cabinet</span> · accès par MCP</small><button type="button" class="lien-texte" data-agent="verificateur">Régler cet agent</button></dd></div>
       <div data-fiche="maquettiste"><dt><svg class="ic" aria-hidden="true"><use href="icones.svg#maquettiste"/></svg>Maquettiste</dt><dd>Applique le gabarit du cabinet et exporte en PDF.<small><span data-modele="maquettiste">Règles de mise en page, sans modèle</span></small><button type="button" class="lien-texte" data-agent="maquettiste">Régler cet agent</button></dd></div>
     </dl>
 
-    <label class="bascule"><input type="checkbox" id="confidentiel"><span class="b-piste"></span><span><b>Mission confidentielle</b><small>Tout traiter sur le serveur du cabinet, rédaction comprise.</small></span></label>
+    <label class="bascule"><input type="checkbox" id="confidentiel"><span class="b-piste"></span><span><b>Mission confidentielle</b><small>Tout traiter sur le serveur du cabinet, rédaction comprise. Les modèles hébergés ailleurs se ferment.</small></span></label>
 
     <h3>Branché sur</h3>
     <p>La messagerie (connexion OAuth), l'agenda, le CRM, les fichiers, la facturation et la signature. Chaque logiciel est relié par MCP.</p>

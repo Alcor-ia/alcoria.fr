@@ -12,6 +12,7 @@ export const ICONES_OUTIL = {
   fermer: 'IconCrossMedium', retour: 'IconArrowLeft', suite: 'IconArrowRight', chevron: 'IconChevronRightSmall', 'chevron-bas': 'IconChevronDownSmall',
   coche: 'IconCheckmark1Small', micro: 'IconMicrophone', tableau: 'IconImages1', commentaire: 'IconBubble2',
   tete: 'IconBrain', cherche: 'IconMagnifyingGlass', compare: 'IconDoubleCheckmark1', pdf: 'IconFilePdf', base: 'IconStorage',
+  visite: 'IconPlay', arret: 'IconStop', serveur: 'IconServer1', europe: 'IconEuropeanUnion', nuage: 'IconCloudSimple', alerte: 'IconExclamationTriangle',
 };
 
 export async function plancheIcones(icones) {

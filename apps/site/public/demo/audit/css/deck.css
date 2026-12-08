@@ -199,6 +199,7 @@ i.k0 { background: var(--k0); } i.k1 { background: var(--k1); } i.k2 { backgroun
 .c-bulle { --txt: var(--encre); --txt2: var(--texte2); --trait: rgba(21,21,20,.14); position: relative; z-index: 3; max-height: 100%; overflow-y: auto; background: #fff; color: var(--encre); border-radius: 12px; padding: 14px 18px 12px; box-shadow: 0 14px 44px rgba(14,23,51,.16); animation: carte .35s var(--doux); font-size: 14px; line-height: 1.4; }
 .c-bulle[hidden] { display: none; }
 @keyframes carte { from { opacity: 0; transform: translateY(8px); } }
+@keyframes page { from { opacity: 0; transform: translateY(10px); } }
 .c-bulle h3 { font-size: 19px; color: var(--encre); margin-bottom: 2px; padding-right: 30px; }
 .c-bulle p { color: var(--texte2); }
 .c-bulle .role { margin-bottom: 8px; padding-right: 30px; }
@@ -432,13 +433,20 @@ i.k0 { background: var(--k0); } i.k1 { background: var(--k1); } i.k2 { backgroun
 .marque { display: flex; align-items: center; gap: .32em; font: 500 clamp(24px, 2.2vw, 32px)/1 var(--f-titre) !important; letter-spacing: -.035em; color: var(--papier) !important; margin-top: clamp(40px, 9vh, 96px) !important; }
 .marque svg { width: 1.18em; height: 1.18em; color: var(--papier); }
 
-/* ---------- small screens: slides scroll, layouts stack ---------- */
+/* ---------- small screens: layouts stack, long slides split into pages (data-m) that each fit the screen ---------- */
 @media (max-width: 860px) {
-  body { font-size: 16.5px; }
-  .slide { padding-top: 70px; padding-bottom: 96px; gap: 22px; }
-  .couv { grid-template-columns: 1fr; grid-template-rows: auto 1fr; align-items: start; padding-top: 76px; }
+  body { font-size: 16px; }
+  .slide { top: 58px; bottom: 74px; padding: 4px var(--mx) 10px; gap: 16px; }
+  .slide > h2 { font-size: 24px; }
+  .slide.couv, .slide.fin { top: 0; bottom: 0; padding-top: 76px; padding-bottom: 84px; }
+  [data-ici="0"] [data-m]:not([data-m~="0"]), [data-ici="1"] [data-m]:not([data-m~="1"]), [data-ici="2"] [data-m]:not([data-m~="2"]), [data-ici="3"] [data-m]:not([data-m~="3"]) { display: none !important; }
+  [data-m] { animation: page .45s var(--doux); }
+  .fil button.ici::before { opacity: .3; }
+  .fil button.ici::after { content: ""; position: absolute; left: 0; top: 50%; height: 4px; margin-top: -2px; width: calc(var(--sous, 1) * 100%); background: currentColor; transition: width .4s var(--doux); }
+  .sur-nuit .fil button.ici::after { background: var(--or); }
+  .couv { grid-template-columns: 1fr; grid-template-rows: auto 1fr; align-items: start; }
   .couv-symbole { order: -1; height: 30vh; }
-  .jours, .carte-grille, .matrice-grille { grid-template-columns: 1fr; gap: 26px; flex: none; }
+  .jours, .carte-grille, .matrice-grille { grid-template-columns: 1fr; gap: 14px; }
   .compteurs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
   .compteurs p { flex-direction: column; gap: 4px; border-bottom: 0 !important; }
   .moments { grid-template-columns: 1fr; }
@@ -447,18 +455,15 @@ i.k0 { background: var(--k0); } i.k1 { background: var(--k1); } i.k2 { backgroun
   .s-carte .carte, .s-carte .fiche, .s-carte .c-bulle { grid-column: 1; grid-row: auto; }
   .c-bascule { flex: 1 1 100%; max-width: 420px; }
   .c-bascule button { min-height: 44px; }
-  .c-plan { flex: none; aspect-ratio: 1000 / 600; }
   .c-legende { font-size: 13px; gap: 4px 14px; }
   .c-bulle { position: fixed; z-index: 4; left: 12px; right: 12px; bottom: 74px; max-height: 44vh; max-height: 44dvh; border: 1px solid var(--trait); box-shadow: 0 -6px 34px rgba(14,23,51,.2); }
   .c-bulle .flux li { min-height: 40px; display: flex; align-items: center; }
   .slide.c-ouverte { padding-bottom: 56vh; }
   .fiche { max-height: none; overflow: visible; }
   .barres { flex: none; gap: 16px; } .barres div { grid-template-columns: 1fr; gap: 5px; }
-  .pentes { flex: none; height: 430px; }
   .pentes text { font-size: 13.5px; }
-  .gains, .reseau, .donnees, .annees, .objectifs, .frise { flex: none; margin-block: 0; }
+  .gains, .reseau, .donnees, .annees, .objectifs, .frise { flex: 1; min-height: 0; margin-block: 0; align-content: start; }
   .gains { grid-template-columns: 1fr; gap: 30px; }
-  .carnet { flex: none; height: 78svh; }
   .reseau { grid-template-columns: 1fr; gap: 0; }
   .reseau-fils { display: none; }
   .reseau-coeur { padding: 26px 0; position: relative; margin: 14px 0; }
@@ -490,10 +495,107 @@ i.k0 { background: var(--k0); } i.k1 { background: var(--k1); } i.k2 { backgroun
   .sur-nuit .barre::before { background: var(--nuit); }
   .fil { gap: 2px; } .fil button.partie { margin-left: 4px; }
 }
-@media (max-width: 700px) {
-  .c-plan { aspect-ratio: 360 / 600; }
-}
-@media (max-width: 630px) {
+@media (max-width: 860px) {
+  [data-step] { transform: none; }
+  .slide p, .legende { font-size: 15px; }
+  .slide h3 { font-size: 17.5px; }
+  .jours { align-content: start; gap: 18px; }
+  .compteurs p { padding: 4px 0 0; }
+  .compteurs b { font-size: 40px; }
+  .compteurs span { font-size: 14px; line-height: 1.25; }
+  .moments { gap: 18px; }
+  .moments li { padding-top: 12px; }
+  .moments time { font-size: 14px; margin-bottom: 4px; }
+  .moments h3 { margin-bottom: 4px; }
+  .sommaire { gap: 18px 20px; align-content: start; }
+  .sommaire a { padding-top: 12px; }
+  .sommaire b { font-size: 44px; margin-bottom: 10px; }
+  .sommaire h3 { font-size: 17.5px; margin-bottom: 6px; }
+  .sommaire p { font-size: 14px; line-height: 1.4; }
+  .s-carte .carte-grille { flex: 1; min-height: 0; grid-template-rows: minmax(0, 1fr); }
+  .carte { height: 100%; }
+  .c-plan { flex: 1; min-height: 0; }
+  .c-legende { font-size: 12.5px; gap: 2px 12px; }
+  .s-carte[data-ici="0"] .c-legende, .s-carte[data-ici="1"] .c-tete, .s-carte[data-ici="1"] .c-plan { display: none; }
+  .s-carte[data-ici="1"] #carte-1 { display: flex !important; height: auto; }
+  .s-carte[data-ici="1"] .carte-grille { grid-template-rows: none; align-content: start; }
+  .c-bascule button { min-height: 40px; }
+  .s-carte .fiche { align-self: start; }
+  .fiche .aide { margin-bottom: 14px; }
+  .slide.c-ouverte { padding-bottom: 46vh; }
+  .slide.c-ouverte .carte-grille { flex: none; }
+  .c-bulle { bottom: 74px; max-height: 46dvh; }
+  .t-haut { flex-wrap: wrap; gap: 8px 14px; margin-bottom: 0; }
+  .t-haut .c-bascule { width: 100%; max-width: none; }
+  .t-haut .c-compte { font-size: 14px; }
+  .t-haut .c-compte b { font-size: 19px; }
+  .barres { flex: 1; min-height: 0; gap: 8px; align-content: start; }
+  .barres div { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; align-items: baseline; }
+  .barres p { display: contents; }
+  .barres span { font-size: 14px; line-height: 1.25; }
+  .barres small, #s-temps .legende { display: none; }
+  .barres i, .barres div:first-child i { grid-column: 1 / -1; grid-row: 2; height: 8px; width: calc(var(--p) * 100%); }
+  .barres b, .barres div:first-child b { grid-column: 2; grid-row: 1; font-size: 15px; letter-spacing: 0; }
+  .pentes { flex: 1; min-height: 0; }
+  .matrice-grille { flex: 1; min-height: 0; grid-template-rows: auto 1fr; gap: 0; }
+  .matrice { height: auto; max-height: none; aspect-ratio: 1.3; margin: 0 0 26px 26px; }
+  .m-axe { font-size: 12px; }
+  .m-axe.x { white-space: nowrap; bottom: -24px; }
+  .m-coin { font-size: 12px; padding: 6px 8px; }
+  .m-pt { width: 40px; height: 40px; margin: -20px; font-size: 15px; }
+  .m-axe.y { left: -26px; }
+  .liste-m { display: none; }
+  #fiche-matrice { overflow: visible; }
+  #fiche-matrice .ordre { font-size: 13px; margin-bottom: 4px; }
+  #fiche-matrice h3 { margin-bottom: 6px; }
+  #fiche-matrice .heures { margin-top: 6px; font-size: 14px; }
+  #s-outil { gap: 12px; }
+  .carnet { flex: 1; min-height: 0; border-radius: 12px; }
+  .carnet-pied { justify-content: flex-start; }
+  .carnet-pied > span { display: none; }
+  .reseau { align-content: start; }
+  .reseau-col h3 { margin-bottom: 4px; }
+  .reseau-col li { padding: 7px 0; font-size: 15.5px; }
+  .reseau-col small { font-size: 13px; margin-top: 0; }
+  .reseau-coeur { padding: 20px 0; margin: 8px 0; }
+  .reseau-coeur::before, .reseau-coeur::after { height: 20px; }
+  .reseau-coeur > div { padding: 16px; }
+  .reseau-coeur b { font-size: 20px; }
+  .reseau-coeur span { font-size: 13.5px; margin-top: 6px; }
+  .gains { gap: 0; }
+  .gain > h3 { padding-top: 10px; font-size: 19px; }
+  .gain-cas { font-size: 15px; margin-bottom: 12px; }
+  .aa-ligne + .aa-ligne { margin-top: 18px; }
+  .aa-ligne h4 { margin-bottom: 6px; }
+  .aa-ligne h4 b { font-size: 24px; }
+  .aa-barre { height: 22px; }
+  .aa-etapes, .aa-etapes b { font-size: 13.5px; }
+  .aa-etapes { gap: 3px; margin-top: 8px; }
+  .page-mini > div { aspect-ratio: 5 / 3.4; }
+  .page-mini figcaption { font-size: 13px; }
+  .page-mini figcaption b { font-size: 14px; }
+  .gain-mesure { font-size: 14px; gap: 12px; }
+  .gain-mesure b { font-size: 24px; }
+  .donnees > div { padding-top: 14px; }
+  .donnees h3 { font-size: 20px; margin-bottom: 10px; }
+  .donnees li { padding: 10px 0; font-size: 16px; }
+  .annees { gap: 0; }
+  .annees-rang { padding-top: 14px; gap: 14px; }
+  .annees-rang p { font-size: 16.5px; max-width: none; }
+  .annees-rang p::before { display: block; font: 500 13px var(--f-titre); color: var(--texte2); margin-bottom: 4px; }
+  .annees-rang p:first-of-type::before { content: "Dans votre cabinet"; }
+  .annees-rang p:last-of-type::before { content: "Dans votre marché"; }
+  .objectifs { align-content: start; }
+  .obj { padding: 12px 0; gap: 6px 16px; }
+  .obj h3 small { font-size: 13px; margin-top: 2px; }
+  .obj p { font-size: 14.5px; }
+  .obj b { font-size: 24px; }
+  .obj b.vise { padding-bottom: 6px; }
+  .objectifs + .legende { font-size: 14px; }
+  .frise { align-content: start; }
+  .frise-l { padding: 10px 0 11px; gap: 6px 12px; }
+  .frise-l h3 { font-size: 16px; }
+  .frise-l p { font-size: 13.5px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: .01s !important; transition-delay: 0s !important; animation: none !important; }
@@ -504,3 +606,6 @@ i.k0 { background: var(--k0); } i.k1 { background: var(--k1); } i.k2 { backgroun
 .retour:hover { color: var(--encre); }
 .sur-nuit .retour:hover { color: #fff; }
 .integre .retour { display: none; }
+@media (max-width: 860px) and (max-height: 680px) {
+  .s-carte .c-compte { display: none; }
+}
