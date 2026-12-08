@@ -851,9 +851,9 @@ p { text-wrap: pretty; }
   to { transform: perspective(12em) rotateY(360deg); }
 }
 /* the frame of a scene inside a section: modeles-locaux on /donnees-ia/ */
-.agent-anatomie { position: relative; width: 100%; max-width: min(1100px, 130svh); aspect-ratio: 16 / 9; margin-top: clamp(16px, 2vw, 32px); }
-.agent-anatomie .scene { position: absolute; inset: 0; background-color: var(--papier); -webkit-mask-image: radial-gradient(closest-side, #000 74%, transparent); mask-image: radial-gradient(closest-side, #000 74%, transparent); }
-@media (max-width: 900px) { .agent-anatomie { width: auto; max-width: none; margin-inline: calc(-1 * var(--gl)) calc(-1 * var(--gr)); } }
+.audit-p-scene { position: relative; aspect-ratio: 16 / 9; }
+.audit-p-scene .scene { position: absolute; inset: 0; background-color: var(--papier); -webkit-mask-image: radial-gradient(closest-side, #000 74%, transparent); mask-image: radial-gradient(closest-side, #000 74%, transparent); }
+@media (max-width: 900px) { .audit-p-scene { margin-inline: calc(-1 * var(--gl)) calc(-1 * var(--gr)); } }
 @media (max-width: 700px) and (orientation: portrait) {
   .hero-sym { width: min(52vw, 24svh); margin-bottom: clamp(4px, 1.5svh, 16px); }
   .hero-grid { align-content: center; padding-bottom: clamp(104px, 16svh, 140px); }

@@ -55,9 +55,9 @@ export function Page({ B, pages }) {
       </Bloc>
 
       {/* Tom, 4 December 2026: two rails; past facts from .claude/rules/copy.md rule 6 and sources §0 */}
-      <Bloc id="chez-vous" nom="Chez vous" large titre={<>Vos dossiers confidentiels restent chez&nbsp;vous</>}>
+      <Bloc id="chez-vous" nom="Chez vous" titre={<>Vos dossiers confidentiels restent chez&nbsp;vous</>}>
         <p>Ces dossiers passent par une IA installée chez vous, qui vous appartient. Les autres peuvent être anonymisés, puis envoyés à une IA en&nbsp;ligne.</p>
-        <div className="agent-anatomie" aria-hidden="true"><Scene B={B} nom="modeles-locaux" poster="modeles-locaux.webp" differe /></div>
+        <div className="audit-p-scene" aria-hidden="true"><Scene B={B} nom="modeles-locaux" poster="modeles-locaux.webp" differe /></div>
         <p>Nous avons déjà installé des IA qui gardent les données dans l'entreprise. Nous avons aussi mis en place des outils qui anonymisent les documents avant leur&nbsp;envoi.</p>
       </Bloc>
 
