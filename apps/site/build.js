@@ -424,8 +424,13 @@ await assets();
 // with a high priority. The CSS file stays in dist/ for the preview and for anyone who links it.
 function enLigne(html, css) {
   html = html.replace(/<link rel="stylesheet" href="([^"]*)css\/style\.css">/, (_, B) => `<style>${css.replace(/url\(\.\.\//g, `url(${B}`)}</style>`);
-  const poster = html.match(/class="scene"[^>]*style="background-image:url\(([^)]+)\)"/)?.[1];
-  return poster ? html.replace('<link rel="preload"', `<link rel="preload" href="${poster}" as="image" fetchpriority="high">\n<link rel="preload"`) : html;
+  const [, poster, format] = html.match(/class="scene"[^>]*style="background-image:url\(([^)]+)\)(?:;--pf:url\(([^)]+)\))?"/) || [];
+  if (!poster) return html;
+  // a slot with a format shows another poster on a computer (src/js/formats.js): each screen preloads only its own
+  const liens = format
+    ? `<link rel="preload" href="${poster}" as="image" fetchpriority="high" media="(max-width: 900px)">\n<link rel="preload" href="${format}" as="image" fetchpriority="high" media="(min-width: 901px)">`
+    : `<link rel="preload" href="${poster}" as="image" fetchpriority="high">`;
+  return html.replace('<link rel="preload"', `${liens}\n<link rel="preload"`);
 }
 
 // Versioned URLs: every font, image, video and script is linked with ?v=<hash of its content>

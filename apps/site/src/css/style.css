@@ -49,6 +49,8 @@ p { text-wrap: pretty; }
    main.js adds later (PageSpeed: "LCP request discovery", 5 December 2026) */
 .scene .vid { inset: .5px; width: calc(100% - 1px); height: calc(100% - 1px); }
 .scene canvas.on, .scene .vid.on { opacity: 1; }
+/* a slot with its own format on a computer (src/js/formats.js): its poster has that shape (--pf, set by Scene.jsx or main.js) */
+@media (min-width: 901px) { .scene[data-format] { background-image: var(--pf) !important; } }
 
 /* buttons */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: .6em; min-height: 54px; padding: 0 1.6em; border-radius: 999px; font: 600 1.02rem/1 var(--f-texte); text-decoration: none; white-space: nowrap; transition: background-color .25s ease, color .25s ease, border-color .25s ease; }
