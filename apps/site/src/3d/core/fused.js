@@ -1,7 +1,5 @@
-// The symbol as ONE seamless solid (or a few seamless pieces): the blades are merged in 2D
-// (boolean union) before extrusion, so no edge or joint shows between them.
-//   createFusedLogo({ material })                         -> one piece, the star stays a hole
-//   createFusedLogo({ groups: [[0,1],[2,3]], materials })  -> two pieces, each a union of two blades
+// The symbol as ONE seamless solid: the blades are merged in 2D (boolean union) before extrusion,
+// so no edge or joint shows between them. The star in the middle stays a hole.
 import * as THREE from 'three';
 import polygonClipping from '../lib/polygon-clipping/index.js';
 import { bladeFrame } from './logo.js';
@@ -35,24 +33,4 @@ export function fusedGeometry(blades = [0, 1, 2, 3], { depth = 0.14, bevel = 0.0
   g.translate(0, 0, -depth / 2);
   g.computeVertexNormals();
   return g;
-}
-
-/**
- * groups: which blades form each piece. Default one piece. [[0,1],[2,3]] = two pieces.
- * Each piece: { root (Group, origin at the logo centre, free to animate), mesh, blades, centroid }.
- */
-export function createFusedLogo({ groups = [[0, 1, 2, 3]], material, materials, depth = 0.14, bevel = 0.03, castShadow = true } = {}) {
-  const mats = materials || groups.map(() => material);
-  if (!mats[0]) throw new Error('createFusedLogo: pass material or materials');
-  const group = new THREE.Group(); group.name = 'alcoria-symbol-fused';
-  const pieces = groups.map((bl, i) => {
-    const geo = fusedGeometry(bl, { depth, bevel });
-    geo.computeBoundingBox();
-    const centroid = new THREE.Vector3(); geo.boundingBox.getCenter(centroid); centroid.z = 0;
-    const root = new THREE.Group(), mesh = new THREE.Mesh(geo, mats[i % mats.length]);
-    mesh.castShadow = castShadow; mesh.receiveShadow = true;
-    root.add(mesh); group.add(root);
-    return { root, mesh, blades: bl, centroid };
-  });
-  return { group, pieces, dispose() { pieces.forEach(p => p.mesh.geometry.dispose()); } };
 }

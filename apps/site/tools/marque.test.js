@@ -44,3 +44,10 @@ test('les chemins cités dans .claude/rules/marque.md existent', () => {
     .filter(l => { try { statSync(path.join(racine, l)); return false; } catch { return true; } });
   expect(absents).toEqual([]);
 });
+
+const PALES_SEPAREES = /\b(createLogo|bladeGeometry|bladeShape|createFusedLogo|splitPolygons)\b/;
+test('le symbole en 3D est toujours fusionné, jamais en pales séparées', () => {
+  const code = fichiers(path.join(racine, 'apps')).filter(f => /\.(jsx?|html)$/.test(f) && !f.endsWith('.test.js'));
+  expect(code.filter(f => PALES_SEPAREES.test(readFileSync(path.join(racine, f), 'utf8')))).toEqual([]);
+  expect(readFileSync(path.join(racine, 'apps/site/public/demo/audit/js/symbole3d.js'), 'utf8')).toContain('polygonClipping.union(');
+});

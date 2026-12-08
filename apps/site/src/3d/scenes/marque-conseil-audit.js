@@ -69,7 +69,7 @@ export function setup(ctx) {
     scene.add(m); return m;
   });
 
-  const logo = dress(createSolidLogo({ material: finish.or(), pitchDeg: 3, depth: 0.18, bevel: 0.03 }), null, { depth: 0.18, bevel: 0.036 });
+  const logo = dress(createSolidLogo({ material: finish.or(), depth: 0.18, bevel: 0.03 }), null, { depth: 0.18, bevel: 0.036 });
   scene.add(logo.group);
   // bond c : part à c*STEP+T0 de la colonne c-1, atterrit sur la colonne c
   const events = [];

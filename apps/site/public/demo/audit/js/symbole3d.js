@@ -1,21 +1,29 @@
-// The Alcoria symbol in 3D for the cover: four quarter-discs of radius 38, corners on a square, each turned by 14°
-// (same geometry as apps/site/src/3d/core/logo.js). One gold for the four blades.
-// The blades fly in and lock together; a click sends them out and back; the symbol follows the pointer a little.
+// The Alcoria symbol in 3D for the cover, in one piece: the four quarter-discs of radius 38 (corners on a square,
+// turned by 14°, same geometry as apps/site/src/3d/core/logo.js) are merged before extrusion, as core/fused.js does.
+// The symbol turns in and settles; a click plays it again; it follows the pointer a little.
 import * as THREE from '../lib/three.module.min.js';
+import polygonClipping from '../lib/polygon-clipping.js';
 
 const S = 45, R = 38 / S, DEG = Math.PI / 180, COINS = [[16, 16], [84, 16], [84, 84], [16, 84]];
 
-function pale(k) {
+function pale(k, pas = 192) {
   const cx = (COINS[k][0] - 50) / S, cy = -(COINS[k][1] - 50) / S;
-  const a0 = -(-14 + 90 * k) * DEG, a1 = a0 - 90 * DEG, mid = (a0 + a1) / 2, d = (4 * Math.SQRT2 * R) / (3 * Math.PI);
-  const gx = cx + d * Math.cos(mid), gy = cy + d * Math.sin(mid);
-  const s = new THREE.Shape();
-  s.moveTo(cx - gx, cy - gy); s.lineTo(cx - gx + R * Math.cos(a0), cy - gy + R * Math.sin(a0));
-  s.absarc(cx - gx, cy - gy, R, a0, a1, true); s.lineTo(cx - gx, cy - gy);
+  const a0 = -(-14 + 90 * k) * DEG, a1 = a0 - 90 * DEG, pts = [[cx, cy]];
+  for (let i = 0; i <= pas; i++) { const a = a0 + (a1 - a0) * i / pas; pts.push([cx + R * Math.cos(a), cy + R * Math.sin(a)]); }
+  pts.push([cx, cy]);
+  return [[pts]];
+}
+
+function symbole() {
+  const formes = polygonClipping.union(...[0, 1, 2, 3].map(k => pale(k))).map(([dehors, ...trous]) => {
+    const f = new THREE.Shape(dehors.slice(0, -1).map(([x, y]) => new THREE.Vector2(x, y)));
+    for (const t of trous) f.holes.push(new THREE.Path(t.slice(0, -1).map(([x, y]) => new THREE.Vector2(x, y))));
+    return f;
+  });
   const prof = .2, biseau = .024;
-  const g = new THREE.ExtrudeGeometry(s, { depth: prof, curveSegments: 72, bevelEnabled: true, bevelThickness: biseau, bevelSize: biseau, bevelOffset: -biseau, bevelSegments: 4 });
+  const g = new THREE.ExtrudeGeometry(formes, { depth: prof, curveSegments: 1, bevelEnabled: true, bevelThickness: biseau, bevelSize: biseau, bevelOffset: -biseau, bevelSegments: 4 });
   g.translate(0, 0, -prof / 2); g.computeVertexNormals();
-  return { g, centre: new THREE.Vector3(gx, gy, 0) };
+  return g;
 }
 
 // a small studio drawn on a canvas, used as the reflection of the gold
@@ -39,12 +47,7 @@ export function monter(boite) {
   const cle = new THREE.DirectionalLight('#fff4dc', 2.2); cle.position.set(-2.5, 3, 4); scene.add(cle);
   const or = new THREE.MeshStandardMaterial({ color: '#fabb3c', metalness: 1, roughness: .32, envMapIntensity: 1.5 });
   const groupe = new THREE.Group(); scene.add(groupe);
-  const pales = [0, 1, 2, 3].map(k => {
-    const { g, centre } = pale(k), racine = new THREE.Group(), m = new THREE.Mesh(g, or);
-    m.quaternion.setFromAxisAngle(centre.clone().normalize(), 4 * DEG); // slight pitch: each blade sits on the next
-    racine.add(m); groupe.add(racine);
-    return { racine, centre, axe: centre.clone().normalize() };
-  });
+  const logo = new THREE.Mesh(symbole(), or); groupe.add(logo);
 
   const vise = { x: 0, y: 0 }, vu = { x: 0, y: 0 };
   let t0 = performance.now(), actif = false, boucle = 0, pret = false;
@@ -55,11 +58,8 @@ export function monter(boite) {
 
   function image(t) {
     const tps = (t - t0) / 1000;
-    pales.forEach((p, k) => {
-      const a = fixe ? 1 : sortie(Math.min(1, Math.max(0, (tps - k * .12) / 1.5))), loin = 1 - a;
-      p.racine.position.copy(p.centre).addScaledVector(p.axe, loin * 2.2); p.racine.position.z = loin * 1.4;
-      p.racine.rotation.set(loin * 1.1, loin * -.9, loin * 2.4);
-    });
+    const a = fixe ? 1 : sortie(Math.min(1, Math.max(0, tps / 1.6))), loin = 1 - a;
+    logo.position.z = -loin * 2.4; logo.rotation.set(loin * .5, loin * -.6, loin * 1.6);
     vu.x += (vise.x - vu.x) * .06; vu.y += (vise.y - vu.y) * .06;
     groupe.rotation.y = -.3 + (fixe ? 0 : Math.sin(tps * .45) * .16) + vu.x * .35;
     groupe.rotation.x = .16 + (fixe ? 0 : Math.sin(tps * .31) * .05) + vu.y * .22;
