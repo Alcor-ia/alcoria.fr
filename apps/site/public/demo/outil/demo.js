@@ -2,7 +2,7 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const attendre = (ms) => new Promise((r) => setTimeout(r, (calme ? ms / 6 : ms) * (etat.visite ? 2.2 : 1)));
+  const attendre = (ms) => new Promise((r) => setTimeout(r, (calme ? ms / 6 : ms) * (etat.visite ? 1.6 : 1)));
 
   const AGENTS = { lecteur: 'Lecteur', archiviste: 'Archiviste', redacteur: 'Rédacteur', verificateur: 'Vérificateur', maquettiste: 'Maquettiste' };
   const etiquette = (nom) => nom && `Agent ${nom.toLowerCase()}`;
@@ -134,36 +134,56 @@
   };
 
   async function reflechir(hote, cles) {
-    const pas = cles.flatMap((c) => PENSEES[c].pas);
+    const pas = cles.flatMap((c) => PENSEES[c].pas.map((p) => ({ ...p, agent: c in AGENTS ? c : 'archiviste' })));
     const sources = cles.reduce((n, c) => n + PENSEES[c].sources, 0);
     const carte = document.createElement('div');
     carte.className = 'pensee';
     carte.innerHTML = `<p class="pensee-tete">${svg('tete')}<span class="miroir">Réflexion</span>${svg('chevron', 13)}</p><ol class="pensee-pas"></ol><p class="pensee-sources" hidden>${sources} source${sources > 1 ? 's' : ''} utilisée${sources > 1 ? 's' : ''}</p>`;
-    hote.append(carte);
     const liste = $('ol', carte), t0 = performance.now();
-    for (const p of pas) {
+    const lignes = pas.map((p) => {
       const li = document.createElement('li');
-      li.className = 'actif';
-      li.innerHTML = `<span class="pas-icone">${p.logo ? logo(p.logo) : svg(p.icone)}</span><div><p class="pas-titre"></p><p class="pas-detail"></p><p class="pas-res"></p></div>`;
+      li.className = 'attente';
+      li.innerHTML = `<span class="pas-icone">${p.logo ? logo(p.logo) : svg(p.icone)}</span><div><p class="pas-titre"></p><div class="pas-suite"><p class="pas-detail"></p><p class="pas-res"></p></div></div><i class="pas-etat"></i>`;
       $('.pas-titre', li).textContent = p.titre;
       $('.pas-detail', li).textContent = p.detail;
       liste.append(li);
-      await attendre(900);
+      return li;
+    });
+    hote.append(carte);
+    for (let i = 0; i < pas.length; i++) {
+      const p = pas[i], li = lignes[i];
+      li.className = 'actif';
+      dire(p.agent, p.titre);
+      await attendre(800);
       for (const [l, texte] of p.res || []) {
         const b = document.createElement('span');
         b.className = 'badge';
         b.innerHTML = l ? logo(l) : '';
         b.append(texte);
         $('.pas-res', li).append(b);
-        await attendre(250);
+        await attendre(220);
       }
       li.className = 'fait';
-      await attendre(250);
+      await attendre(140);
     }
     $('.miroir', carte).textContent = `Réfléchi pendant ${Math.max(1, Math.round((performance.now() - t0) / 1000))} s`;
     $('.miroir', carte).classList.remove('miroir');
     $('.pensee-sources', carte).hidden = false;
     return carte;
+  }
+
+  async function prononcer(cible, texte) {
+    const dit = document.createElement('span'), reste = document.createElement('span');
+    reste.className = 'a-dire';
+    cible.replaceChildren(dit, reste);
+    let n = 0;
+    for (const mot of texte.split(/(?<= )/)) {
+      n += mot.length;
+      dit.textContent = texte.slice(0, n);
+      reste.textContent = texte.slice(n);
+      await attendre(mot.length * 26);
+    }
+    cible.classList.add('dite');
   }
 
   async function ecrire(cible, texte, nom) {
@@ -184,9 +204,8 @@
 
   async function penserSeul(cles) {
     if (etat.visite) return;
-    dire(cles[0], 'Cherche les informations dans les outils du cabinet');
     const carte = await reflechir($('#quai'), cles);
-    await attendre(1200);
+    await attendre(700);
     carte.classList.add('part');
     setTimeout(() => carte.remove(), 260);
   }
@@ -197,14 +216,9 @@
       await penserSeul(['lecteur', 'redacteur']);
       const zone = $('#constats'), notes = $('#notes');
       voir($('#s-constats'), 'start');
-      dire('lecteur', "Relit l'entretien avec le chef de quai, 42 minutes");
       notes.classList.add('lue');
-      await attendre(1500);
-      dire('lecteur', 'Lit la photo du tableau blanc');
-      await attendre(1200);
-      dire('archiviste', 'Cherche des cas proches dans 212 rapports');
-      await attendre(1400);
       dire('redacteur', 'Écrit trois constats à partir des notes');
+      await attendre(350);
       zone.hidden = false;
       zone.classList.add('attente');
       const blocs = $$('.constat', zone);
@@ -222,8 +236,6 @@
       debut('chiffres');
       await penserSeul(['verificateur']);
       voir($('#s-chiffres'));
-      dire('verificateur', 'Ouvre le tableur de suivi et le logiciel d\'entrepôt');
-      await attendre(1200);
       const nombres = $$('[data-n]');
       let ecart = false;
       for (let i = 0; i < nombres.length; i++) {
@@ -231,7 +243,7 @@
         dire('verificateur', `Vérifie les chiffres, ${i + 1} sur ${nombres.length}`, i > 0);
         n.classList.add('vise');
         n.dataset.drapeau = etiquette(AGENTS.verificateur);
-        await attendre(620);
+        await attendre(520);
         n.classList.remove('vise');
         delete n.dataset.drapeau;
         const faux = !!$('[data-rev-chiffre]:not(.garde)', n);
@@ -250,9 +262,8 @@
       await penserSeul(['archiviste']);
       const rev = $('#rev-synthese'), ins = $('ins', rev);
       voir($('#s-synthese'));
-      dire('archiviste', 'Relit des synthèses déjà validées par Claire');
-      await attendre(1400);
       dire('redacteur', 'Raccourcit une phrase');
+      await attendre(350);
       rev.classList.add('attente');
       ins.textContent = '';
       await ecrire(ins, SYNTHESE, AGENTS.redacteur);
@@ -265,7 +276,7 @@
       await penserSeul(['maquettiste']);
       defile.scrollTo({ top: 0, behavior: calme ? 'auto' : 'smooth' });
       dire('maquettiste', 'Applique le gabarit du cabinet');
-      await attendre(700);
+      await attendre(350);
       for (const bloc of $$('.bloc', doc)) {
         bloc.dataset.drapeau = etiquette(AGENTS.maquettiste);
         bloc.scrollIntoView({ block: 'nearest' });
@@ -440,13 +451,15 @@
     if (el.getBoundingClientRect().top > innerHeight * 0.6 || el.getBoundingClientRect().bottom < 0) { el.scrollIntoView({ block: 'center', behavior: calme ? 'auto' : 'smooth' }); await attendre(300); }
     const r = el.getBoundingClientRect();
     etat.parole = [Math.max(8, Math.min(r.left + 60, innerWidth - (cles ? 380 : 330))), Math.max(80, Math.min(r.top + 24, innerHeight - (cles ? 470 : 200))), etiquette(AGENTS[id])];
-    const bulle = $('.bulle', robot.el);
-    bulle.textContent = texte;
+    const bulle = $('.bulle', robot.el), phrase = document.createElement('p');
+    phrase.className = 'parole';
+    bulle.replaceChildren(phrase);
     bulle.hidden = false;
-    await attendre(Math.max(1600, texte.length * 30));
-    if (cles) { await reflechir(bulle, cles); await attendre(1400); }
+    await Promise.all([prononcer(phrase, texte), reflechir(bulle, cles)]);
+    await attendre(1500);
     bulle.hidden = true;
     etat.parole = null;
+    repos(cles[0] in AGENTS ? cles[0] : id);
   }
 
   function animer() {
