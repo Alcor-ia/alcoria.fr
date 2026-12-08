@@ -26,7 +26,9 @@ if (sections.length > 2) {
     let i = 0;
     sections.forEach((s, k) => { if (s.getBoundingClientRect().top <= mi) i = k; });
     liens.forEach((a, k) => a.toggleAttribute('aria-current', k === i));
-    const sous = document.elementsFromPoint(innerWidth - 20, mi).find(e => e.matches?.('section, footer'));
+    const pile = document.elementsFromPoint(innerWidth - 20, mi);
+    const sous = pile.find(e => e.matches?.('section, footer'));
+    nav.classList.toggle('cache', pile.some(e => e.closest?.('.demo-outil, .demo-audit')));
     nav.classList.toggle('sombre', sous ? sombre(sous) : sombre(sections[i]));
   };
   const demande = () => { if (!attente) { attente = true; requestAnimationFrame(maj); } };

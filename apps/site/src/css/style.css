@@ -666,10 +666,13 @@ p { text-wrap: pretty; }
 @media (max-height: 560px) { .defile { display: none; } }
 
 /* the side index: one tick per section, names on hover */
-.sommaire { position: fixed; z-index: 30; right: max(10px, env(safe-area-inset-right, 0px)); top: 50%; transform: translateY(-50%); display: grid; gap: 2px; padding: 10px 8px; border-radius: 14px; --c: var(--encre); transition: background-color .3s ease, box-shadow .3s ease; }
+.sommaire { position: fixed; z-index: 30; right: max(10px, env(safe-area-inset-right, 0px)); top: 50%; transform: translateY(-50%); display: grid; gap: 2px; padding: 10px 8px; border-radius: 14px; --c: var(--encre); pointer-events: none; transition: background-color .3s ease, box-shadow .3s ease, opacity .3s ease; }
+.sommaire.cache { opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility 0s .3s; }
+.sommaire:hover, .sommaire:focus-within { pointer-events: auto; }
 .sommaire.sombre { --c: var(--papier); }
 .sommaire a { display: flex; align-items: center; justify-content: flex-end; gap: 12px; min-height: 22px; text-decoration: none; color: var(--c); }
-.sommaire-trait { flex: none; width: 12px; height: 2px; border-radius: 2px; background: var(--c); opacity: .3; transition: width .3s var(--ease), opacity .3s ease, background-color .3s ease; }
+.sommaire-trait { position: relative; flex: none; width: 12px; height: 2px; border-radius: 2px; background: var(--c); opacity: .3; pointer-events: auto; transition: width .3s var(--ease), opacity .3s ease, background-color .3s ease; }
+.sommaire-trait::after { content: ""; position: absolute; inset: -10px -8px; }
 .sommaire a:hover .sommaire-trait { opacity: .7; }
 .sommaire a[aria-current] .sommaire-trait { width: 24px; opacity: 1; background: var(--or); }
 .sommaire-nom { font: 500 .86rem/1 var(--f-texte); white-space: nowrap; opacity: 0; transform: translateX(6px); transition: opacity .25s ease, transform .3s var(--ease); pointer-events: none; }
