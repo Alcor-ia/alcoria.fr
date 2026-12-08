@@ -97,8 +97,8 @@ Il n'y a pas de page à l'adresse \`${chemin.replace(/`/g, '')}\` sur le site d'
 - Pour les agents, ce que fait Alcoria et comment lui écrire : ${origine}/llms.txt
 `;
 
-// old or common addresses of the trust pages
-export const REDIRECTIONS = { '/about': '/a-propos/', '/about/': '/a-propos/', '/privacy': '/confidentialite/', '/privacy/': '/confidentialite/', '/mentions-legales': '/confidentialite/#mentions' };
+// old or common addresses: the trust pages, and the vision page first published at /regard-gabriel/
+export const REDIRECTIONS = { '/about': '/a-propos/', '/about/': '/a-propos/', '/privacy': '/confidentialite/', '/privacy/': '/confidentialite/', '/mentions-legales': '/confidentialite/#mentions', '/regard-gabriel': '/vision/', '/regard-gabriel/': '/vision/' };
 
 // The static site with what agents need. lire(path, req) returns the stored file (or a 404) as a Response.
 export async function servirSite(req, lire) {
