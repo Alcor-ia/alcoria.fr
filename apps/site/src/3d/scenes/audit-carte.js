@@ -37,6 +37,7 @@ const T = 10, PD = 2.5;                                   // boucle, période d'
 const A_OUT = [4.1, 5.0], TOOLS_UP = [4.55, 5.45], LOGO_ON = [5.25, 6.0], B_IN = [5.75, 6.55];
 const B_OUT = [8.9, 9.45], TOOLS_DOWN = [9.05, 9.75], A_IN = [9.35, 10.0];
 export const meta = {
+  video: { zoom: 1.1 },
   title: 'Audit — la carte de qui fait quoi',
   section: "l'audit : la carte d'aujourd'hui, puis la même avec l'IA",
   duration: T,
