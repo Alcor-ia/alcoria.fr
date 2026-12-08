@@ -390,13 +390,25 @@
     b.click();
   }
 
-  const SERVEUR = 'Mistral, sur le serveur du cabinet', API = "Claude, par l'API Anthropic";
+  const LIEUX = {
+    serveur: ['Sur le serveur du cabinet', 'Rien ne sort du cabinet.', 'sur le serveur du cabinet'],
+    europe: ['Par une API, en Europe', "Le texte passe par l'API du fournisseur, sur des serveurs en Europe.", 'par une API en Europe'],
+  };
+  const FOURNISSEURS = { mistral: 'Mistral', claude: 'Anthropic', gemini: 'Google', aws: 'AWS', azure: 'Azure', google: 'Google Cloud' };
+  const MODELES = {
+    'mistral-small': { nom: 'Mistral Small', par: 'mistral', lieu: 'serveur', pour: 'Lire, classer, retrouver' },
+    'mistral-large': { nom: 'Mistral Large', par: 'mistral', lieu: 'serveur', pour: 'Rédiger et comparer' },
+    'claude-sonnet': { nom: 'Claude Sonnet 5.5', par: 'claude', lieu: 'europe', chez: ['aws', 'azure'], pour: 'Rédiger dans le style du cabinet' },
+    'claude-opus': { nom: 'Claude Opus 5.5', par: 'claude', lieu: 'europe', chez: ['aws', 'azure'], pour: 'Les rapports longs' },
+    'gemini-flash': { nom: 'Gemini Flash', par: 'gemini', lieu: 'europe', chez: ['google'], pour: 'Lire les photos et les schémas' },
+  };
+  const marque = (nom, taille = 20) => `<img src="logos/${nom}.webp" alt="${FOURNISSEURS[nom]}" title="${FOURNISSEURS[nom]}" width="${taille}" height="${taille}">`;
   const OUTILS = { teams: 'Teams', sharepoint: 'SharePoint', outlook: 'Outlook', excel: 'Excel', odoo: 'Odoo' };
   const REGLAGES = {
-    lecteur: { role: 'Transcrit les entretiens et lit les photos de tableaux blancs.', modele: SERVEUR, acces: { teams: 'Enregistrements des entretiens', sharepoint: 'Photos et fichiers de la mission', outlook: "Messagerie de l'auteur du rapport" }, consignes: "Transcrire mot pour mot, sans corriger.\nNoter la minute de chaque passage.\nSignaler ce qui est inaudible.", accord: ["Montrer la transcription à l'auteur avant de s'en servir", false] },
-    archiviste: { role: 'Retrouve les passages utiles dans 212 rapports et 480 comptes rendus.', modele: SERVEUR, acces: { sharepoint: 'Rapports signés et comptes rendus', outlook: 'Agenda du cabinet', odoo: 'Facturation' }, consignes: "Chercher d'abord dans les rapports signés.\nDonner le client, l'année et la page.\nNe rien citer d'un rapport confidentiel.", accord: ['Ranger un rapport signé sans demander', true] },
-    redacteur: { role: 'Écrit dans le style du cabinet et cite chaque source.', modele: API, acces: { sharepoint: 'Rapports récents du cabinet' }, consignes: "Phrases courtes, la cause en premier.\nUne source pour chaque constat.\nPas de jargon de consultant.", accord: ["Attendre l'accord de l'auteur avant d'écrire dans le rapport", true] },
-    verificateur: { role: "Compare chaque chiffre avec le tableur de suivi et le logiciel d'entrepôt.", modele: SERVEUR, acces: { excel: 'Tableurs de suivi', odoo: "Logiciel d'entrepôt du client" }, consignes: "Comparer chaque chiffre avec sa source.\nMontrer l'écart, ne pas corriger seul.\nDire d'où vient le chiffre faux.", accord: ["Corriger un chiffre seulement avec l'accord de l'auteur", true] },
+    lecteur: { role: 'Transcrit les entretiens et lit les photos de tableaux blancs.', modele: 'mistral-small', acces: { teams: 'Enregistrements des entretiens', sharepoint: 'Photos et fichiers de la mission', outlook: "Messagerie de l'auteur du rapport" }, consignes: "Transcrire mot pour mot, sans corriger.\nNoter la minute de chaque passage.\nSignaler ce qui est inaudible.", accord: ["Montrer la transcription à l'auteur avant de s'en servir", false] },
+    archiviste: { role: 'Retrouve les passages utiles dans 212 rapports et 480 comptes rendus.', modele: 'mistral-small', acces: { sharepoint: 'Rapports signés et comptes rendus', outlook: 'Agenda du cabinet', odoo: 'Facturation' }, consignes: "Chercher d'abord dans les rapports signés.\nDonner le client, l'année et la page.\nNe rien citer d'un rapport confidentiel.", accord: ['Ranger un rapport signé sans demander', true] },
+    redacteur: { role: 'Écrit dans le style du cabinet et cite chaque source.', modele: 'claude-sonnet', acces: { sharepoint: 'Rapports récents du cabinet' }, consignes: "Phrases courtes, la cause en premier.\nUne source pour chaque constat.\nPas de jargon de consultant.", accord: ["Attendre l'accord de l'auteur avant d'écrire dans le rapport", true] },
+    verificateur: { role: "Compare chaque chiffre avec le tableur de suivi et le logiciel d'entrepôt.", modele: 'mistral-small', acces: { excel: 'Tableurs de suivi', odoo: "Logiciel d'entrepôt du client" }, consignes: "Comparer chaque chiffre avec sa source.\nMontrer l'écart, ne pas corriger seul.\nDire d'où vient le chiffre faux.", accord: ["Corriger un chiffre seulement avec l'accord de l'auteur", true] },
     maquettiste: { role: 'Applique le gabarit du cabinet et exporte en PDF.', modele: null, acces: { sharepoint: 'Gabarits du cabinet' }, consignes: "Gabarit Miralande 2026.\nUn sommaire à partir de quatre pages.\nNuméroter les pages.", accord: ['Mettre en page sans demander', true] },
   };
   for (const r of Object.values(REGLAGES)) r.ouverts = new Set(Object.keys(r.acces));
@@ -574,15 +586,23 @@
 
   function peindreAgent(id) {
     const r = REGLAGES[id], secret = $('#confidentiel').checked;
-    const modele = r.modele && secret ? SERVEUR : r.modele;
-    $$(`[data-modele="${id}"]`).forEach((e) => { e.textContent = modele || 'Règles de mise en page, sans modèle'; });
+    const cle = r.modele && secret && MODELES[r.modele].lieu !== 'serveur' ? 'mistral-large' : r.modele, m = MODELES[cle];
+    $$(`[data-modele="${id}"]`).forEach((e) => { e.textContent = m ? `${m.nom}, ${LIEUX[m.lieu][2]}` : 'Règles de mise en page, sans modèle'; });
     if (etat.agent !== id) return;
     $('#agent-titre').innerHTML = `${ic(id)}${AGENTS[id]}`;
-    const choix = (valeur, detail) => `<label class="radio"><input type="radio" name="modele" value="${valeur}"${modele === valeur ? ' checked' : ''}${secret && valeur === API ? ' disabled' : ''}><span class="r-rond"></span><span><b>${valeur}</b><small>${detail}</small></span></label>`;
+    const ligne = ([k, o]) => `<button type="button" role="option" data-modele-choix="${k}" data-cherche="${`${o.nom} ${FOURNISSEURS[o.par]}`.toLowerCase()}" aria-selected="${k === cle}"${secret && o.lieu !== 'serveur' ? ' disabled' : ''}>${marque(o.par)}<span><b>${o.nom}</b><small>${o.pour}</small></span><span class="ms-chez">${o.chez ? o.chez.map((c) => marque(c, 18)).join('') : ic('base')}</span>${ic('coche')}</button>`;
+    const selecteur = () => `<div class="ms">
+      <button type="button" class="ms-bouton" data-modeles aria-haspopup="listbox" aria-expanded="false">${marque(m.par)}<span><b>${m.nom}</b><small>${LIEUX[m.lieu][0]}</small></span>${ic('chevron-bas')}</button>
+      <div class="ms-liste" id="ms-liste" hidden>
+        <label class="ms-cherche">${ic('cherche')}<input type="search" id="ms-cherche" placeholder="Chercher un modèle" aria-label="Chercher un modèle" autocomplete="off"></label>
+        <div class="ms-choix" role="listbox" aria-label="Modèles">${Object.entries(LIEUX).map(([l, [titre]]) => `<div class="ms-groupe"><p>${titre}</p>${Object.entries(MODELES).filter(([, o]) => o.lieu === l).map(ligne).join('')}</div>`).join('')}<p class="ms-vide" hidden>Aucun modèle à ce nom.</p></div>
+      </div>
+    </div>
+    <p class="note">${secret ? 'Mission confidentielle : seuls les modèles du serveur du cabinet restent ouverts.' : LIEUX[m.lieu][1]}</p>`;
     const passe = etat.trace.filter((t) => t.id === id);
     $('#agent-corps').innerHTML = `<p class="chapo">${r.role}</p>
       <h3>Modèle</h3>
-      ${r.modele ? `${choix(SERVEUR, 'Rien ne sort du cabinet.')}${choix(API, "Le texte passe par l'API d'Anthropic.")}${secret ? '<p class="note">Mission confidentielle : tout reste sur le serveur du cabinet.</p>' : ''}` : '<p>Cet agent applique des règles de mise en page. Il ne fait appel à aucun modèle.</p>'}
+      ${m ? selecteur() : '<p>Cet agent applique des règles de mise en page. Il ne fait appel à aucun modèle.</p>'}
       <h3>Accès</h3>
       <p>Un agent n'ouvre que ce que sa tâche demande.</p>
       <div class="acces">${Object.entries(OUTILS).map(([o, nom]) => `<label class="bascule"><img src="logos/${o}.webp" alt="" width="18" height="18"><span><b>${nom}</b><small>${r.acces[o] || 'Aucun accès'}</small></span><input type="checkbox" data-acces="${o}"${r.ouverts.has(o) ? ' checked' : ''}><span class="b-piste"></span></label>`).join('')}</div>
@@ -595,10 +615,23 @@
       <p class="pied-volet">Ces réglages restent le temps de la démo. Les réponses des agents sont préenregistrées et ne changent pas.</p>`;
   }
 
+  function modeles(ouvert) {
+    const liste = $('#ms-liste');
+    if (!liste) return;
+    liste.hidden = !ouvert;
+    $('[data-modeles]').setAttribute('aria-expanded', ouvert);
+    if (ouvert) $('#ms-cherche').focus();
+  }
+
   function reglerAgent(e) {
     const r = REGLAGES[etat.agent], c = e.target;
     if (!r || !c.closest('#agent-corps')) return;
-    if (c.name === 'modele') { r.modele = c.value; peindreAgent(etat.agent); }
+    if (c.id === 'ms-cherche') {
+      const mot = c.value.trim().toLowerCase();
+      $$('#ms-liste [role="option"]').forEach((o) => { o.hidden = !o.dataset.cherche.includes(mot); });
+      $$('#ms-liste .ms-groupe').forEach((g) => { g.hidden = !g.querySelector('[role="option"]:not([hidden])'); });
+      $('#ms-liste .ms-vide').hidden = !!$('#ms-liste [role="option"]:not([hidden])');
+    }
     else if (c.dataset.acces) r.ouverts[c.checked ? 'add' : 'delete'](c.dataset.acces);
     else if ('accord' in c.dataset) r.accord[1] = c.checked;
     else if (c.id === 'consignes') r.consignes = c.value;
@@ -741,8 +774,11 @@
 
   document.addEventListener('click', (e) => {
     const b = e.target.closest('button, #voile');
+    if (!e.target.closest('.ms')) modeles(false);
     if (!b) return;
     const d = b.dataset;
+    if ('modeles' in d) return modeles($('#ms-liste').hidden);
+    if (d.modeleChoix) { REGLAGES[etat.agent].modele = d.modeleChoix; return peindreAgent(etat.agent); }
     if (b.id === 'voile' || 'fermer' in d) return fermer();
     if (d.action && !etat.occupe) return actions[d.action]();
     if (d.garder) return decider(d.garder, true);
@@ -767,7 +803,11 @@
     }
   });
 
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') fermer(); });
+  document.addEventListener('keydown', (e) => {
+    const liste = $('#ms-liste');
+    if (e.key === 'Escape') return liste && !liste.hidden ? modeles(false) : fermer();
+    if (e.key === 'Enter' && e.target.id === 'ms-cherche') liste.querySelector('[role="option"]:not([hidden]):not(:disabled)')?.click();
+  });
 
   $('#confidentiel').addEventListener('change', () => Object.keys(REGLAGES).forEach(peindreAgent));
   document.addEventListener('change', reglerAgent);
