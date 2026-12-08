@@ -93,16 +93,8 @@
     $('#trace').hidden = !etat.trace.length;
   }
 
-  const ICONES = {
-    tete: '<path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/><path d="M12 5v13"/>',
-    cherche: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
-    compare: '<path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/>',
-    plume: '<path d="M12 20h9"/><path d="M16.4 3.6a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4Z"/>',
-    pdf: '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v5h5"/><path d="M9 13h6M9 17h4"/>',
-    base: '<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
-    chevron: '<path d="m6 9 6 6 6-6"/>',
-  };
-  const svg = (n, t = 14) => `<svg viewBox="0 0 24 24" width="${t}" height="${t}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONES[n]}</svg>`;
+  const ICONES = { tete: 'tete', cherche: 'cherche', compare: 'compare', plume: 'redacteur', pdf: 'pdf', base: 'base', chevron: 'chevron-bas' };
+  const svg = (n, t = 14) => `<svg width="${t}" height="${t}" aria-hidden="true"><use href="icones.svg#${ICONES[n]}"/></svg>`;
   const logo = (n) => `<img src="logos/${n}.webp" alt="" width="16" height="16">`;
   const PENSEES = {
     lecteur: { sources: 3, pas: [
@@ -336,11 +328,10 @@
     document.body.dataset.vue = vue;
     $('.vue-rapport').hidden = vue !== 'rapport';
     $('.vue-jour').hidden = vue !== 'jour';
-    $('#fil').innerHTML = vue === 'jour'
-      ? '<span>Claire, dirigeante</span>'
-      : `<span>Transports Ardevon</span><span class="fil-titre">Diagnostic de l'entrepôt principal</span><span class="etat" id="etat">${ETATS[etat.envoi]}</span>`;
-    $('#qui').textContent = vue === 'jour' ? 'C' : 'N';
-    $('#qui').title = vue === 'jour' ? 'Claire, dirigeante' : 'Nadia, consultante';
+    const [nom, role] = vue === 'jour' ? ['Claire', 'Dirigeante'] : ['Nadia', 'Consultante'];
+    $('#qui i').textContent = nom[0];
+    $('#qui b').textContent = nom;
+    $('#qui small').textContent = role;
     $('#envoyer').hidden = vue === 'jour';
     defile.scrollTop = 0;
   }
@@ -375,8 +366,9 @@
     b.disabled = etat.envoi >= 5;
     b.textContent = ETAPES[etat.envoi] || 'Rapport signé et archivé';
     const libelle = ETATS[Math.min(etat.envoi, 5)];
-    if ($('#etat')) $('#etat').textContent = libelle;
-    $('#j-etat').textContent = etat.envoi ? libelle : 'Rapport en rédaction';
+    const ton = ['', 'cours'][etat.envoi] ?? 'fait';
+    $$('.etat, #j-etat').forEach((e) => { e.textContent = libelle; e.dataset.ton = ton; });
+    if (!etat.envoi) $('#j-etat').textContent = 'Rapport en rédaction';
   }
 
   async function avancer() {
