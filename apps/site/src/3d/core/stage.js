@@ -9,13 +9,14 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 
-// film finish: vignette + fine grain (grain follows stage.time, so video renders stay deterministic)
+// film finish: vignette + fine grain (grain follows stage.time, so video renders stay deterministic). cadre: the part of
+// the full frame the canvas shows (x, y, width, height), so a cropped canvas keeps the vignette of the full frame
 const FinishShader = {
-  uniforms: { tDiffuse: { value: null }, vignette: { value: 0.3 }, grain: { value: 0.035 }, seed: { value: 0 } },
+  uniforms: { tDiffuse: { value: null }, vignette: { value: 0.3 }, grain: { value: 0.035 }, seed: { value: 0 }, cadre: { value: new THREE.Vector4(0, 0, 1, 1) } },
   vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.); }',
-  fragmentShader: `uniform sampler2D tDiffuse; uniform float vignette, grain, seed; varying vec2 vUv;
+  fragmentShader: `uniform sampler2D tDiffuse; uniform float vignette, grain, seed; uniform vec4 cadre; varying vec2 vUv;
     float h(vec2 p){ return fract(sin(dot(p, vec2(12.9898,78.233)) + seed) * 43758.5453); }
-    void main(){ vec4 c = texture2D(tDiffuse, vUv); vec2 d = vUv - .5; float v = 1. - vignette * smoothstep(.25, .85, length(d * vec2(1.1, 1.)));
+    void main(){ vec4 c = texture2D(tDiffuse, vUv); vec2 d = cadre.xy + vUv * cadre.zw - .5; float v = 1. - vignette * smoothstep(.25, .85, length(d * vec2(1.1, 1.)));
       c.rgb *= v; c.rgb += (h(gl_FragCoord.xy) - .5) * grain; gl_FragColor = c; }`,
 };
 

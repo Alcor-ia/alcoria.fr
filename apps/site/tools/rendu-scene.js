@@ -7,7 +7,7 @@
 //   public/p/<scene>.webp  the poster: frame 0 of the loop, so the video replaces it on the very same image
 // The loop starts at meta.poster. The film grain of the live scenes is left out: invisible at phone size, it
 // made every frame different and the encoder smeared the image to keep the weight down.
-// meta.video can set { w, h } (render size), recadre ('w:h', a centred crop for the video and the WebP, then
+// meta.video can set { w, h } (render size), zoom (the camera's, live scene included), recadre ('w:h', a centred crop for the video and the WebP, then
 // scaled to taille 'w:h') and fond (the colour of the page behind a transparent scene: a video has no alpha).
 //   bun tools/rendu-scene.js introuvable                 everything
 //   bun tools/rendu-scene.js introuvable --images 0,2.5,5 stills only, in .rendu/<scene>/ (quick check)
@@ -43,7 +43,7 @@ const c = document.getElementById('c');
 const stage = createStage(c, { ...meta.stage, pixelRatio: 1 });
 stage.setSize(${W}, ${H});
 // a frame narrower than 16:9 gets the zoom of the live slot (src/js/scenes3d.js), so a still shows what the page shows
-if (${W / H} < 16 / 9) { stage.camera.zoom = Math.max(0.42, Math.pow(${W / H} / (16 / 9), 0.8)); stage.camera.updateProjectionMatrix(); }
+stage.camera.zoom = (meta.video?.zoom || 1) * (${W / H} < 16 / 9 ? Math.max(0.42, Math.pow(${W / H} / (16 / 9), 0.8)) : 1); stage.camera.updateProjectionMatrix();
 const ctx = { THREE, stage, scene: stage.scene, camera: stage.camera, renderer: stage.renderer, params: {}, meta };
 const inst = (await mod.setup(ctx)) || {};
 window.__rendu = { meta, at(t) { stage.time = t; inst.update?.(t, ctx); stage.render(); return true; } };

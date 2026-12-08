@@ -30,6 +30,7 @@ import { armoire, effaceuse } from './_armoire-kit.js';
 const P = 1.6, PATTERN = [0, 1, 0, 0, 1];             // un départ toutes les P secondes ; 1 = confidentiel
 const V = 0.95, A0 = 0.45, DWELL = 0.5;               // vitesse, mise en route, ralenti sous le rouleau
 export const meta = {
+  video: { zoom: 1.2 },
   title: 'Modèles locaux — deux rails',
   section: 'vos données restent chez vous',
   duration: P * PATTERN.length,

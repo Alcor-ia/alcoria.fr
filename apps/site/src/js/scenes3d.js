@@ -32,6 +32,8 @@ class Slot {
   constructor(el) {
     this.el = el; this.name = el.dataset.scene; this.mod = SCENES[this.name];
     this.meta = { duration: 8, loop: true, poster: 0, stage: {}, ...this.mod.meta };
+    // without the film grain, like the poster and the video (tools/rendu-scene.js): the swap shows no change of texture
+    if (this.meta.stage.post) this.meta.stage = { ...this.meta.stage, post: { ...this.meta.stage.post, grain: 0 } };
     this.scrub = el.closest('[data-scrub]');
     this.from = +(el.dataset.from ?? 0); this.to = +(el.dataset.to ?? this.meta.duration);
     this.t = this.meta.poster || 0; this.lastT = -1;
@@ -90,11 +92,11 @@ class Slot {
       this.w = w; this.h = h; this.lastP = -1; this.cadre(); this.lastT = -1;
       return;
     }
-    let zoom = a < base ? Math.max(0.42, Math.pow(a / base, 0.8)) : 1;
-    zoom *= +(this.el.dataset.zoom || 1);
-    cam.zoom = zoom;
-    const shift = w > 900 ? +(this.el.dataset.shift || 0) : 0;
-    if (shift) cam.setViewOffset(w, h, -shift * w, 0, w, h); else cam.clearViewOffset();
+    // the same framing as the poster and the video: a 16:9 frame that covers the slot, cropped in its middle
+    const vw = a < base ? h * base : w, vh = a < base ? h : w / base;
+    cam.aspect = base; cam.zoom = this.meta.video?.zoom || 1;
+    cam.setViewOffset(vw, vh, (vw - w) / 2, (vh - h) / 2, w, h);
+    this.stage.finishPass?.uniforms.cadre.value.set((vw - w) / 2 / vw, (vh - h) / 2 / vh, w / vw, h / vh);
     cam.updateProjectionMatrix();
     this.lastT = -1;
   }

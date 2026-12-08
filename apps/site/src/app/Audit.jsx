@@ -32,7 +32,7 @@ export function Audit({ B, pages }) {
     <main id="top" className="audit-p">
       <Tete B={B} demande="audit" bouton="Demander un audit" fil="L'audit" titre="Comment se passe l'audit"
         intro={<>Nous venons dans vos locaux et passons du temps avec vos équipes. Ensuite, nous vous remettons un document. Il montre comment votre entreprise travaille aujourd'hui, puis ce que l'IA peut&nbsp;reprendre.</>}
-        scene={{ nom: 'audit-carte', poster: 'audit-carte.webp', zoom: '1.1' }} />
+        scene={{ nom: 'audit-carte', poster: 'audit-carte.webp' }} />
 
       {/* the four steps, numbered along one gold line (style.css, .audit-p-etapes) */}
       <div className="audit-p-etapes">
