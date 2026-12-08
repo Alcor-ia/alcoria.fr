@@ -1,7 +1,6 @@
 // Aides partagées des scènes marque-conseil-* : le symbole debout sur le sol, traité comme un petit
 // solide lourd. Tous les appuis sont exacts : quand il penche, il pivote sur le coin qui touche le sol
-// (pas de glissement), quand il saute il retombe sur une arête et encaisse (pales qui s'écartent un
-// instant, petit roulis amorti). Tout est fonction de t.
+// (pas de glissement), quand il saute il retombe sur une arête et encaisse (petit roulis amorti). Tout est fonction de t.
 import * as THREE from 'three';
 import { toCreasedNormals, mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
@@ -46,11 +45,11 @@ export function rock(a) {
  * Un personnage-symbole. events (triés par t), en unités monde :
  *   { type:'hop', t, d, dx, h, q }   saut balistique de durée d, q quarts de tour (négatif = sens horaire)
  *   { type:'rock', t, d, fn }        fn(tau) -> angle de penché (rad), en appui
- * at(t) -> { x, y, th, puff }
+ * at(t) -> { x, y, th }
  */
 export function makeActor({ x0 = 0, scale = 1, events = [], ant = 0.28, antDeg = 7 }) {
   return function at(t) {
-    let x = x0, qn = 0, a = 0, puff = 0, air = null;
+    let x = x0, qn = 0, a = 0, air = null;
     for (const e of events) {
       if (e.type === 'rock') { if (t >= e.t && t <= e.t + e.d) a += e.fn(t - e.t); continue; }
       const sgn = Math.sign(e.q) || -1, an = e.ant ?? ant;
@@ -61,25 +60,23 @@ export function makeActor({ x0 = 0, scale = 1, events = [], ant = 0.28, antDeg =
         x += e.dx; qn += e.q;
         const tau = t - (e.t + e.d), k = e.land ?? 1;
         a += sgn * k * 5.5 * DEG * Math.exp(-7.5 * tau) * Math.abs(Math.sin(11.5 * tau));
-        puff += k * Math.min(1, tau / 0.045) * Math.exp(-6.5 * tau) * (0.62 + 0.38 * Math.cos(17 * tau));
       }
     }
     if (air) {
       const u = (t - air.t) / air.d;
       const th = FLAT + (qn + air.q * sg(u, 0.1, 0.9)) * Q;
       const y = Math.max(H0 + (4 * air.h * u * (1 - u)) / scale, low(th).y);
-      return { x: x + air.dx * u, y: y * scale, th, puff: 0.45 * Math.sin(Math.PI * u) ** 3 };
+      return { x: x + air.dx * u, y: y * scale, th };
     }
     const r = rock(a);
-    return { x: x + r.dx * scale, y: r.y * scale, th: FLAT + qn * Q + a, puff };
+    return { x: x + r.dx * scale, y: r.y * scale, th: FLAT + qn * Q + a };
   };
 }
 
-export function pose(logo, p, scale = 1, z = 0, spread = 0.085) {
+export function pose(logo, p, scale = 1, z = 0) {
   logo.group.position.set(p.x, p.y, z);
   logo.group.rotation.z = p.th;
   logo.group.scale.setScalar(scale);
-  for (const b of logo.blades) b.root.position.copy(b.home).addScaledVector(b.radial, spread * p.puff);
 }
 
 /** lumière principale + caméra qui suivent un point (dx) : ombres stables pendant un travelling */

@@ -182,7 +182,7 @@ i.k0 { background: var(--k0); } i.k1 { background: var(--k1); } i.k2 { backgroun
 .s-a .sym { color: var(--or); }
 .s-a .anneau { stroke: var(--nuit); }
 .s-a:hover .sym { color: #ffd16b; }
-.c-plan svg:not(.avec) .c-noeud.s-a { opacity: 0; pointer-events: none; }
+.c-plan svg:not(.avec) .c-noeud.s-a, .c-plan svg.estompe:not(.avec) .c-noeud.s-a { opacity: 0; pointer-events: none; }
 .c-pop2 { transform-box: fill-box; transform-origin: center; transform: scale(.15) rotate(-200deg); transition: transform .9s cubic-bezier(.3, 1.35, .5, 1); }
 .avec .c-pop2 { transform: none; }
 

@@ -3,7 +3,6 @@
 // (B = symbole entier moins A) qui s'emboîtent sans recouvrement.
 import * as THREE from 'three';
 import { toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
-import polygonClipping from '../lib/polygon-clipping/index.js';
 import { unionPolygons } from '../core/fused.js';
 
 function shapesOf(multi) {
@@ -75,12 +74,6 @@ export function solidFromPolygons(multi, { depth = 0.18, bevel = 0.03, bevelSegm
 
 /** Le symbole entier, une seule pièce. depth = épaisseur totale (biseaux compris). */
 export function fusedSolid(opts = {}) { return solidFromPolygons(unionPolygons([0, 1, 2, 3], opts.steps || 192), opts); }
-
-/** Deux pièces complémentaires : A = union des pales `a`, B = le reste du symbole. */
-export function splitPolygons(a = [0, 1], steps = 192) {
-  const all = unionPolygons([0, 1, 2, 3], steps), A = unionPolygons(a, steps);
-  return [A, polygonClipping.difference(all, A)];
-}
 
 export function meshOf(geo, material, { cast = true } = {}) {
   const m = new THREE.Mesh(geo, material); m.castShadow = cast; m.receiveShadow = true; return m;

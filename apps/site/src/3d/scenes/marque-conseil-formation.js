@@ -56,7 +56,7 @@ export function setup(ctx) {
 
   // --- le formateur (or)
   const GEO = { depth: 0.18, bevel: 0.038 };
-  const big = dress(createSolidLogo({ material: finish.or(), pitchDeg: 3, depth: 0.18, bevel: 0.03 }), null, GEO);
+  const big = dress(createSolidLogo({ material: finish.or(), depth: 0.18, bevel: 0.03 }), null, GEO);
   scene.add(big.group);
   const IN = 2.6;                                    // longueur d'un bond d'entrée
   const bigAt = makeActor({ x0: XB - 2 * IN, scale: SB, events: [
@@ -71,7 +71,7 @@ export function setup(ctx) {
   const tries = [31, 40, 24, 43];                    // jusqu'où chacun se hisse au premier essai (degrés)
   const ceram = finish.ceramique(), GEO_MINI = { depth: 0.2, bevel: 0.046, steps: 64 };
   const minis = XM.map((x, i) => {
-    const logo = dress(createSolidLogo({ material: ceram, pitchDeg: 3, depth: 0.2, bevel: 0.03, curveSegments: 24 }), null, GEO_MINI);
+    const logo = dress(createSolidLogo({ material: ceram, depth: 0.2, bevel: 0.03 }), null, GEO_MINI);
     scene.add(logo.group);
     const A = tries[i] * DEG, up = 0.36, hold = 0.14 + 0.05 * (i % 2), down = 0.3;
     const at = makeActor({ x0: x, scale: SM, events: [
@@ -102,7 +102,7 @@ export function setup(ctx) {
       const px = 1.25 * alone + 0.12 * Math.sin(TAU * t / T), pz = -0.9 * alone;
       camera.position.set(CAM.pos[0] + px, CAM.pos[1], CAM.pos[2] + pz); camera.lookAt(CAM.look[0] + px, CAM.look[1], CAM.look[2]);
       pose(big, bigAt(t), SB, 0);
-      for (const m of minis) pose(m.logo, m.at(t), SM, 0.25, 0.1);
+      for (const m of minis) pose(m.logo, m.at(t), SM, 0.25);
     },
   };
 }
