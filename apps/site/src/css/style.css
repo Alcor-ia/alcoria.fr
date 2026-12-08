@@ -793,12 +793,10 @@ p { text-wrap: pretty; }
 .nav .btn.petit .court, .nav-burger { display: none; }
 
 .nav-panneau, .nav-feuille { position: fixed; inset: var(--nav-h) 0 auto; width: 100%; max-width: none; height: auto; margin: 0; padding: 0; border: 0; overflow: visible; color: inherit; background: var(--nav-fond); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
-  opacity: 0; transform: translateY(-6px); transition: opacity .18s ease, transform .18s ease, display .18s allow-discrete, overlay .18s allow-discrete; }
-.nav-panneau:popover-open, .nav-feuille:popover-open { opacity: 1; transform: none; transition: opacity .3s ease, transform .5s var(--ease), display .3s allow-discrete, overlay .3s allow-discrete; }
-@starting-style { .nav-panneau:popover-open, .nav-feuille:popover-open { opacity: 0; transform: translateY(-6px); } }
-.nav-panneau::backdrop { background: linear-gradient(to bottom, transparent var(--nav-h), rgba(14,23,51,.32) var(--nav-h)); opacity: 0; transition: opacity .18s ease, display .18s allow-discrete, overlay .18s allow-discrete; }
-.nav-panneau:popover-open::backdrop { opacity: 1; transition-duration: .3s; }
-@starting-style { .nav-panneau:popover-open::backdrop { opacity: 0; } }
+  opacity: 0; transition: opacity .18s ease, display .18s allow-discrete, overlay .18s allow-discrete; }
+.nav-panneau:popover-open, .nav-feuille:popover-open { opacity: 1; transition: opacity .25s ease, display .25s allow-discrete, overlay .25s allow-discrete; }
+@starting-style { .nav-panneau:popover-open, .nav-feuille:popover-open { opacity: 0; } }
+.nav-panneau::after { content: ""; position: absolute; top: 100%; left: 0; right: 0; height: 100vh; background: rgba(14,23,51,.32); pointer-events: none; }
 .nav-panneau .wrap { padding-top: 14px; padding-bottom: clamp(22px, 2.6vw, 36px); }
 .nav-grille { list-style: none; margin: 0 -18px; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px clamp(8px, 1.4vw, 24px); }
 .nav-grille li, .nav-groupe, .nav-feuille-cta { opacity: 0; transform: translateY(10px); }
