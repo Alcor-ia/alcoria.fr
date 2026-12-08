@@ -324,59 +324,12 @@ i.k0 { background: var(--k0); } i.k1 { background: var(--k1); } i.k2 { backgroun
 .gain-mesure { display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: center; margin-top: clamp(12px, 2.4vh, 20px); padding-top: 12px; border-top: 1px solid var(--trait); font-size: 14.5px; line-height: 1.35; }
 .gain-mesure b { font: 500 clamp(24px, 2.4vw, 36px)/1 var(--f-titre); letter-spacing: -.03em; color: var(--encre); white-space: nowrap; }
 
-/* ---------- the tool: mock screen ---------- */
-.outil-grille { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) clamp(280px, 27vw, 400px); gap: 3.5vw; align-items: center; }
-.mock { background: #fff; border: 1px solid var(--trait); border-radius: 14px; box-shadow: 0 18px 50px rgba(14,23,51,.13); overflow: hidden; display: flex; flex-direction: column; max-height: 100%; min-height: 0; }
-.mock-tete { flex: none; display: flex; align-items: center; gap: 10px; padding: 10px 14px; background: var(--nuit); color: var(--papier); font-size: 13.5px; }
-.mock-tete b { font: 500 14px var(--f-titre); }
-.mock-org { opacity: .7; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.mock-tete em { margin-left: auto; font: 500 11.5px var(--f-titre); color: var(--nuit); background: var(--or); border-radius: 99px; padding: 4px 9px; }
-.mock-pts { display: flex; gap: 5px; } .mock-pts i { width: 9px; height: 9px; border-radius: 50%; background: rgba(239,237,232,.3); }
-.mock-outils { flex: none; display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 14px; border-bottom: 1px solid var(--trait); background: var(--papier); }
-.mock-outils button { font: 500 12.5px var(--f-titre); padding: 0 10px; min-height: 38px; white-space: nowrap; border-radius: 8px; border: 1px solid rgba(21,21,20,.28); background: #fff; color: var(--encre); transition: background .3s, color .3s, border-color .3s, box-shadow .3s; }
-.mock-outils button:hover { border-color: var(--encre); }
-.mock-outils button.suivant { border-color: var(--encre); animation: appel 1.8s ease-in-out infinite; }
-.mock-outils button.fait { background: var(--encre); color: var(--papier); border-color: var(--encre); }
-.mock-outils button.fait::before { content: "✓"; color: var(--or); margin-right: 5px; }
-@keyframes appel { 0%, 100% { box-shadow: 0 0 0 0 rgba(250,187,60,.9); } 50% { box-shadow: 0 0 0 5px rgba(250,187,60,.35); } }
-.mock-corps { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) clamp(150px, 15vw, 200px); background: #e3e1da; }
-.mock-page { margin: clamp(10px, 1.4vw, 18px); background: #fff; padding: clamp(14px, 1.6vw, 24px) clamp(16px, 2vw, 28px); font: 400 12.5px/1.5 "Courier New", Courier, monospace; box-shadow: 0 1px 4px rgba(0,0,0,.14); display: flex; flex-direction: column; gap: 9px; min-height: clamp(270px, 44vh, 400px); overflow: hidden; }
-.mock-page p { color: var(--encre); }
-.mock.e3 .mock-page { font: 400 13px/1.45 var(--f-texte); gap: 8px; }
-.pg-tete, .pg-pied { display: none; justify-content: space-between; font: 500 11px var(--f-titre); }
-.mock-page .pg-tete, .mock-page .pg-pied { color: var(--gris); }
-.mock.e3 .pg-tete { display: flex; border-bottom: 2px solid var(--or); padding-bottom: 8px; animation: arrive .6s var(--doux); }
-.mock.e3 .pg-pied { display: flex; margin-top: auto; border-top: 1px solid var(--trait); padding-top: 6px; }
-.pg-titre { font-weight: 700; }
-.mock.e3 .pg-titre { font: 500 clamp(19px, 1.8vw, 25px)/1.1 var(--f-titre); letter-spacing: -.03em; animation: arrive .6s var(--doux); }
-.mock.e3 .mock-page .pg-h { font: 500 15px var(--f-titre); color: var(--encre); }
-.pg-p.mieux, .mock.e2 .pg-p.brut { display: none; }
-.mock.e2 .pg-p.mieux { display: block; animation: arrive .7s var(--doux); }
-.mock.e2:not(.e3) .pg-p.mieux { background: var(--orpale); box-shadow: 0 0 0 5px var(--orpale); }
-.pg-table { display: none; }
-.mock.e1 .pg-table { display: block; animation: arrive .7s var(--doux); }
-.pg-table p { display: grid; grid-template-columns: 12em 1fr; }
-.pg-table small { display: block; font-size: 11.5px; color: var(--gris); margin-top: 4px; }
-.mock.e3 .pg-table p { grid-template-columns: 1fr 1fr; padding: 2px 9px; border-bottom: 1px solid var(--trait); }
-.mock.e3 .pg-table p:first-child { background: var(--encre); color: var(--papier); font-weight: 500; border: 0; }
-@keyframes arrive { from { opacity: 0; transform: translateY(8px); } }
-.mock-cote { background: #fff; border-left: 1px solid var(--trait); padding: 14px; font-size: 12.5px; line-height: 1.35; }
-.mock-cote h4 { font: 500 12px var(--f-titre); color: var(--gris); margin-bottom: 8px; }
-.mock-cote li { padding: 7px 0; border-top: 1px solid var(--trait); color: var(--encre); transition: box-shadow .4s, padding .4s; }
-.mock-cote small { display: block; color: var(--gris); font-size: 11.5px; }
-.mock.e1 .src-1 { box-shadow: inset 3px 0 0 var(--or); padding-left: 9px; }
-.mock-etat { margin-top: 12px; font: 500 12px/1.3 var(--f-titre); }
-.mock-etat span { display: none; padding: 6px 9px; border-radius: 8px; background: var(--papier); color: var(--encre); }
-.mock-etat .et-0, .mock.e3 .et-3, .mock.e4 .et-4 { display: inline-block; }
-.mock.e3 .et-0, .mock.e4 .et-3 { display: none; }
-.mock-etat .et-4 { background: var(--or); color: var(--nuit); animation: arrive .6s var(--doux); }
-.outil-txt .aide { font-size: 17px; margin-bottom: 16px; max-width: 32ch; }
-.outil-pas li { display: grid; grid-template-columns: 30px 1fr; gap: 2px 8px; padding: 11px 0 12px; border-top: 1px solid var(--trait); cursor: pointer; opacity: .55; transition: opacity .5s; }
-.outil-pas li.on { opacity: 1; }
-.outil-pas li > b { font: 500 16px var(--f-titre); color: var(--encre); grid-row: span 2; }
-.outil-pas h3 { font-size: 17.5px; letter-spacing: -.015em; }
-.outil-pas p { font-size: 15px; line-height: 1.4; }
-.outil-txt .note { font-size: 14.5px; padding-top: 12px; border-top: 1px solid var(--trait); }
+/* ---------- the tool: the Carnet demo ---------- */
+#s-outil { gap: clamp(12px, 2.2vh, 24px); }
+.carnet { flex: 1; min-height: 0; background: #fff; border: 1px solid var(--trait); border-radius: 14px; box-shadow: 0 18px 50px rgba(14,23,51,.13); overflow: hidden; }
+.carnet iframe { display: block; width: 100%; height: 100%; border: 0; }
+.carnet-pied { flex: none; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; font-size: 14.5px; line-height: 1.4; color: var(--texte2); }
+.carnet-pied a { font: 500 14.5px var(--f-titre); color: var(--encre); white-space: nowrap; }
 
 /* ---------- the tool: what it is connected to ---------- */
 .reseau { flex: 1; min-height: 0; position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(190px, .62fr) minmax(0, 1fr); gap: 0 clamp(56px, 8vw, 130px); align-items: center; max-width: 1320px; }
@@ -503,10 +456,9 @@ i.k0 { background: var(--k0); } i.k1 { background: var(--k1); } i.k2 { backgroun
   .barres { flex: none; gap: 16px; } .barres div { grid-template-columns: 1fr; gap: 5px; }
   .pentes { flex: none; height: 430px; }
   .pentes text { font-size: 13.5px; }
-  .gains, .outil-grille, .reseau, .donnees, .annees, .objectifs, .frise { flex: none; margin-block: 0; }
-  .gains, .outil-grille { grid-template-columns: 1fr; gap: 30px; }
-  .mock { max-height: none; }
-  .mock-org { display: none; }
+  .gains, .reseau, .donnees, .annees, .objectifs, .frise { flex: none; margin-block: 0; }
+  .gains { grid-template-columns: 1fr; gap: 30px; }
+  .carnet { flex: none; height: 78svh; }
   .reseau { grid-template-columns: 1fr; gap: 0; }
   .reseau-fils { display: none; }
   .reseau-coeur { padding: 26px 0; position: relative; margin: 14px 0; }
@@ -542,11 +494,6 @@ i.k0 { background: var(--k0); } i.k1 { background: var(--k1); } i.k2 { backgroun
   .c-plan { aspect-ratio: 360 / 600; }
 }
 @media (max-width: 630px) {
-  .mock-corps { grid-template-columns: 1fr; }
-  .mock-cote { border-left: 0; border-top: 1px solid var(--trait); }
-  .mock-page { min-height: 0; margin: 10px; }
-  .mock-outils button { flex: 1 1 calc(50% - 8px); padding: 0 8px; font-size: 13px; }
-  .pg-table p { grid-template-columns: 9em 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: .01s !important; transition-delay: 0s !important; animation: none !important; }
