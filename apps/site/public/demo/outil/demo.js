@@ -18,7 +18,7 @@
 
   const doc = $('#doc'), defile = $('#defile'), quaiActions = $('#quai-actions'), activite = $('#activite'), ligne = $('#ligne');
   const serre = matchMedia('(max-width: 760px), (max-height: 560px)');
-  const etat = { appel: true, occupe: false, visite: false, attente: new Set(), envoi: 0, trace: [], depuis: 0, sale: false };
+  const etat = { occupe: false, visite: false, attente: new Set(), envoi: 0, trace: [], depuis: 0, sale: false };
 
   const bouton = (nom) => $(`[data-action="${nom}"]`);
 
@@ -120,7 +120,7 @@
     $('#trace').hidden = !etat.trace.length;
   }
 
-  const ICONES = { tete: 'tete', cherche: 'cherche', compare: 'compare', plume: 'redacteur', pdf: 'pdf', base: 'base', chevron: 'chevron-bas', page: 'maquettiste', liste: 'rapport' };
+  const ICONES = { alerte: 'alerte', tete: 'tete', cherche: 'cherche', compare: 'compare', plume: 'redacteur', pdf: 'pdf', base: 'base', chevron: 'chevron-bas', page: 'maquettiste', liste: 'rapport' };
   const svg = (n, t = 14) => `<svg width="${t}" height="${t}" aria-hidden="true"><use href="icones.svg#${ICONES[n]}"/></svg>`;
   const logo = (n) => `<img src="logos/${n}.webp" alt="" width="16" height="16">`;
   const PENSEES = {
@@ -153,6 +153,7 @@
     RELEVE('7 camions sur 11'),
     RELEVE('2 chariots'),
   ];
+  const SANS_ODOO = { icone: 'alerte', titre: "Ne peut pas ouvrir le logiciel d'entrepôt", detail: 'Accès fermé dans les réglages du Vérificateur' };
   const CITES = [
     { logo: 'teams', titre: "Cite l'entretien avec le chef de quai", res: [['teams', '14ᵉ minute']] },
     { logo: 'sharepoint', titre: 'Cite la photo du tableau blanc', res: [['sharepoint', 'Photo du 3 déc.']] },
@@ -350,8 +351,10 @@
       for (let i = 0; i < nombres.length; i++) {
         const n = nombres[i];
         n.classList.add('vise');
-        await arret('verificateur', n, { pas: [PREUVES[i]], cadre: n.closest('tr') || n });
+        const preuve = PREUVES[i], ferme = preuve.logo === 'odoo' && !REGLAGES.verificateur.ouverts.has('odoo');
+        await arret('verificateur', n, { pas: [ferme ? SANS_ODOO : preuve], cadre: n.closest('tr') || n });
         n.classList.remove('vise');
+        if (ferme) continue;
         const faux = !!$('[data-rev-chiffre]:not(.garde)', n);
         n.classList.add(faux ? 'faux' : 'juste');
         ecart = ecart || faux;
@@ -439,13 +442,16 @@
     for (const v of ['rapport', 'jour', 'mission', 'piece']) $(`.vue-${v}`).hidden = v !== vue;
     if (vue === 'piece') peindrePiece(id);
     peindreListes();
-    const [nom, role] = vue === 'rapport' ? ['Nadia', 'Consultante'] : ['Claire', 'Dirigeante'];
-    $('#qui i').textContent = nom[0];
-    $('#qui b').textContent = nom;
-    $('#qui small').textContent = role;
+    incarner(...(vue === 'rapport' ? ['Nadia', 'Consultante'] : ['Claire', 'Dirigeante']));
     $('#envoyer').hidden = vue !== 'rapport';
     defile.scrollTop = 0;
     peindreCommentaires();
+  }
+
+  function incarner(nom, role) {
+    $('#qui i').textContent = nom[0];
+    $('#qui b').textContent = nom;
+    $('#qui small').textContent = role;
   }
 
   function ouvrir(nom, agent) {
@@ -524,7 +530,7 @@
     'gemini-flash': { nom: 'Gemini 3.8 Flash', par: 'google', lieu: 'europe', via: "Vertex AI, point d'accès européen", pour: 'Lire les photos et les schémas', niveaux: GEMINI, effort: 1 },
     'gemini-neon': { nom: 'Gemini 4 Neon', par: 'google', lieu: 'usa', via: "Vertex AI, point d'accès mondial", pour: 'Rédiger et comparer', niveaux: GEMINI, effort: 2 },
     gemma: { nom: 'Gemma 4', par: 'google', lieu: 'local', via: OUVERT, pour: 'Lire les photos sur place' },
-    'gpt-oss': { nom: 'gpt-oss-120b', par: 'openai', lieu: 'local', via: OUVERT, pour: 'Rédiger et comparer sur place', niveaux: ['Faible', 'Moyen', 'Élevé'], effort: 1 },
+    'gpt-oss': { nom: 'gpt-oss-120b', par: 'openai', lieu: 'local', via: 'Installé cette semaine par Alcoria', neuf: true, pour: 'Rédiger et comparer sur place', niveaux: ['Faible', 'Moyen', 'Élevé'], effort: 1 },
     'gpt-astra': { nom: 'GPT-6.2 Astra', par: 'openai', lieu: 'usa', via: "API d'OpenAI", pour: 'Les rapports longs', niveaux: ['Faible', 'Moyen', 'Élevé'], effort: 1 },
   };
   const SECOURS = 'mistral-small';
@@ -534,10 +540,10 @@
     lecteur: { role: 'Transcrit les entretiens et lit les photos de tableaux blancs.', modele: 'mistral-small', acces: { teams: 'Enregistrements des entretiens', sharepoint: 'Photos et fichiers de la mission', outlook: "Messagerie de l'auteur du rapport" }, consignes: "Transcrire mot pour mot, sans corriger.\nNoter la minute de chaque passage.\nSignaler ce qui est inaudible.", accord: ["Montrer la transcription à l'auteur avant de s'en servir", false] },
     archiviste: { role: 'Retrouve les passages utiles dans 212 rapports et 480 comptes rendus.', modele: 'mistral-small', acces: { sharepoint: 'Rapports signés et comptes rendus', outlook: 'Agenda du cabinet', odoo: 'Facturation' }, consignes: "Chercher d'abord dans les rapports signés.\nDonner le client, l'année et la page.\nNe rien citer d'un rapport confidentiel.", accord: ['Ranger un rapport signé sans demander', true] },
     redacteur: { role: 'Écrit dans le style du cabinet et cite chaque source.', modele: 'claude-sonnet', acces: { sharepoint: 'Rapports récents du cabinet' }, consignes: "Phrases courtes, la cause en premier.\nUne source pour chaque constat.\nPas de jargon de consultant.", accord: ["Attendre l'accord de l'auteur avant d'écrire dans le rapport", true] },
-    verificateur: { role: "Compare chaque chiffre avec le tableur de suivi et le logiciel d'entrepôt.", modele: 'mistral-small', acces: { excel: 'Tableurs de suivi', odoo: "Logiciel d'entrepôt du client" }, consignes: "Comparer chaque chiffre avec sa source.\nMontrer l'écart, ne pas corriger seul.\nDire d'où vient le chiffre faux.", accord: ["Corriger un chiffre seulement avec l'accord de l'auteur", true] },
+    verificateur: { role: 'Compare chaque chiffre du rapport avec sa source.', modele: 'mistral-small', verrou: 'odoo', acces: { excel: 'Tableurs de suivi', odoo: "Logiciel d'entrepôt du client" }, consignes: "Comparer chaque chiffre avec sa source.\nMontrer l'écart, ne pas corriger seul.\nDire d'où vient le chiffre faux.", accord: ["Corriger un chiffre seulement avec l'accord de l'auteur", true] },
     maquettiste: { role: 'Applique le gabarit du cabinet et exporte en PDF.', modele: null, acces: { sharepoint: 'Gabarits du cabinet' }, consignes: "Gabarit Miralande 2026.\nUn sommaire à partir de quatre pages.\nNuméroter les pages.", accord: ['Mettre en page sans demander', true] },
   };
-  for (const r of Object.values(REGLAGES)) r.ouverts = new Set(Object.keys(r.acces));
+  for (const r of Object.values(REGLAGES)) r.ouverts = new Set(Object.keys(r.acces).filter((o) => o !== r.verrou));
 
   const MISSIONS = {
     malaure: { client: 'Vergers de Malaure', quoi: 'Schéma directeur logistique', etat: 'À relire par vous', ton: 'cours', avance: 95, responsable: 'Marc', echeance: 'Remise le mercredi 9 décembre',
@@ -717,6 +723,19 @@
     return [cle, MODELES[cle]];
   }
 
+  function verrou(id) {
+    const r = REGLAGES[id], [, m] = modeleDe(id);
+    if (!r.verrou || (m.lieu === 'local' && m.neuf)) return null;
+    return m.lieu === 'local' ? "L'interroger demande un modèle plus capable, installé chez vous." : 'Les données du client ne sortent pas du cabinet.';
+  }
+
+  function noteAcces(id, ferme) {
+    const r = REGLAGES[id], [, m] = modeleDe(id), outil = OUTILS[r.verrou];
+    if (ferme) return `<p class="acces-note" data-ton="ferme">${ic('alerte')}<span>${outil} reste fermé à cet agent. ${ferme}</span></p>`;
+    if (!r.ouverts.has(r.verrou)) return `<p class="acces-note">${ic('serveur')}<span>${m.nom} tourne sur le serveur du cabinet. Vous pouvez lui ouvrir ${outil}.</span></p>`;
+    return `<p class="acces-note" data-ton="fait">${ic('coche')}<span><b>Nouvelle mission.</b> Le ${AGENTS[id]} compare aussi les chiffres avec le logiciel d'entrepôt du client. Les données restent sur le serveur du cabinet.</span></p>`;
+  }
+
   function selecteur(id) {
     const r = REGLAGES[id], secret = $('#confidentiel').checked, [cle, m] = modeleDe(id);
     const ferme = (o) => secret && o.lieu !== 'local';
@@ -724,9 +743,9 @@
     const etape = (n, titre) => `<p class="mod-etape"><i>${n}</i>${titre}</p>`;
     const carte = ([k, f]) => {
       const siens = liste.filter(([, o]) => o.par === k).map(([, o]) => o);
-      return `<button type="button" role="radio" data-fournisseur="${k}" aria-checked="${k === m.par}"${siens.every(ferme) ? ' disabled' : ''}><img src="logos/${f.logo}.webp" alt="" width="30" height="30"><b>${f.nom}</b><span class="mod-lieux">${Object.keys(LIEUX).filter((l) => siens.some((o) => o.lieu === l)).map((l) => lieu(l, true)).join('')}</span></button>`;
+      return `<button type="button" role="radio" data-fournisseur="${k}" aria-checked="${k === m.par}"${siens.every(ferme) ? ' disabled' : ''}${siens.some((o) => o.neuf) ? ' data-neuf title="Nouveau modèle installé au cabinet"' : ''}><img src="logos/${f.logo}.webp" alt="" width="30" height="30"><b>${f.nom}</b><span class="mod-lieux">${Object.keys(LIEUX).filter((l) => siens.some((o) => o.lieu === l)).map((l) => lieu(l, true)).join('')}</span></button>`;
     };
-    const rangee = ([k, o]) => `<button type="button" role="radio" data-modele-choix="${k}" aria-checked="${k === cle}"${ferme(o) ? ' disabled' : ''}><span class="mod-nom"><b>${o.nom}</b><small>${o.pour}</small></span>${lieu(o.lieu)}<small class="mod-via">${ferme(o) ? `${ic('alerte')}Fermé pour une mission confidentielle` : o.via}</small></button>`;
+    const rangee = ([k, o]) => `<button type="button" role="radio" data-modele-choix="${k}" aria-checked="${k === cle}"${ferme(o) ? ' disabled' : ''}><span class="mod-nom"><b>${o.nom}${o.neuf ? tag('Nouveau', 'cours') : ''}</b><small>${o.pour}</small></span>${lieu(o.lieu)}<small class="mod-via">${ferme(o) ? `${ic('alerte')}Fermé pour une mission confidentielle` : o.via}</small></button>`;
     const choisi = r.effort ?? m.effort;
     const effort = m.niveaux
       ? `<div class="mod-effort" role="radiogroup" aria-label="${FOURNISSEURS[m.par].effort}">${m.niveaux.map((n, i) => `<button type="button" role="radio" data-effort="${i}" aria-checked="${i === choisi}">${n}</button>`).join('')}</div>`
@@ -744,7 +763,8 @@
   }
 
   function peindreAgent(id) {
-    const r = REGLAGES[id], [, m] = modeleDe(id);
+    const r = REGLAGES[id], [, m] = modeleDe(id), ferme = verrou(id);
+    if (ferme) r.ouverts.delete(r.verrou);
     $$(`[data-modele="${id}"]`).forEach((e) => { e.textContent = m ? `${m.nom}, ${LIEUX[m.lieu].court}` : 'Règles de mise en page, sans modèle'; });
     if (etat.agent !== id) return;
     $('#agent-titre').innerHTML = `${ic(id)}${AGENTS[id]}`;
@@ -754,7 +774,8 @@
       ${m ? selecteur(id) : '<p>Cet agent applique des règles de mise en page. Il ne fait appel à aucun modèle.</p>'}
       <h3>Accès</h3>
       <p>Un agent n'ouvre que ce que sa tâche demande.</p>
-      <div class="acces">${Object.entries(OUTILS).map(([o, nom]) => `<label class="bascule"><img src="logos/${o}.webp" alt="" width="18" height="18"><span><b>${nom}</b><small>${r.acces[o] || 'Aucun accès'}</small></span><input type="checkbox" data-acces="${o}"${r.ouverts.has(o) ? ' checked' : ''}><span class="b-piste"></span></label>`).join('')}</div>
+      <div class="acces">${Object.entries(OUTILS).map(([o, nom]) => `<label class="bascule${ferme && o === r.verrou ? ' verrou' : ''}"><img src="logos/${o}.webp" alt="" width="18" height="18"><span><b>${nom}</b><small>${r.acces[o] || 'Aucun accès'}</small></span><input type="checkbox" data-acces="${o}"${r.ouverts.has(o) ? ' checked' : ''}${ferme && o === r.verrou ? ' disabled' : ''}><span class="b-piste"></span></label>`).join('')}</div>
+      ${r.verrou ? noteAcces(id, ferme) : ''}
       <h3>Consignes</h3>
       <textarea id="consignes" rows="4" aria-label="Consignes de l'agent" spellcheck="false">${r.consignes}</textarea>
       <h3>Accord</h3>
@@ -780,7 +801,12 @@
   function reglerAgent(e) {
     const r = REGLAGES[etat.agent], c = e.target;
     if (!r || !c.closest('#agent-corps')) return;
-    if (c.dataset.acces) r.ouverts[c.checked ? 'add' : 'delete'](c.dataset.acces);
+    if (c.dataset.acces) {
+      r.ouverts[c.checked ? 'add' : 'delete'](c.dataset.acces);
+      if (c.dataset.acces !== r.verrou) return;
+      peindreAgent(etat.agent);
+      $(`#agent-corps [data-acces="${r.verrou}"]`).focus({ preventScroll: true });
+    }
     else if ('accord' in c.dataset) r.accord[1] = c.checked;
     else if (c.id === 'consignes') r.consignes = c.value;
   }
@@ -863,6 +889,7 @@
     return { el, x: innerWidth / 2, y: innerHeight * 0.8, tx: innerWidth / 2, ty: innerHeight * 0.8 };
   };
   const humain = pointeur('humain', 'Nadia');
+  const claire = pointeur('humain', 'Claire');
   const robot = pointeur('robot', '');
   let boucle = 0;
 
@@ -916,10 +943,8 @@
   function place() {
     const p = etat.poste && etat.poste();
     const ecran = document.documentElement, large = (etat.bulle ? dedans.offsetWidth : bulle.offsetWidth) + 26, haut = etat.bulle ? dedans.offsetHeight + 70 : 44;
-    const borner = ([x, y, nom], sol = 70) => [Math.max(8, Math.min(x, ecran.clientWidth - large)), Math.max(sol, Math.min(y, ecran.clientHeight - haut - (ligne.hidden ? 0 : 58))), nom];
-    const appel = !p && !etat.poste && etat.appel && cibleAppel();
-    if (!p) return etat.poste ? [robot.tx, robot.ty, etat.nom] : appel ? borner(appel, 0) : null;
-    return borner([...p, etat.nom]);
+    if (!p) return etat.poste ? [robot.tx, robot.ty, etat.nom] : null;
+    return [Math.max(8, Math.min(p[0], ecran.clientWidth - large)), Math.max(70, Math.min(p[1], ecran.clientHeight - haut - (ligne.hidden ? 0 : 44))), etat.nom];
   }
 
   function encadrer() {
@@ -933,20 +958,6 @@
     Object.assign(cadre.style, { left: `${c[0]}px`, top: `${c[1]}px`, width: `${c[2]}px`, height: `${c[3]}px` });
   }
 
-  function cibleAppel() {
-    const r = $('#visite').getBoundingClientRect();
-    if (!r.width || serre.matches) return null;
-    const t = calme ? 0 : performance.now() / 650;
-    return [r.left + r.width * 0.55 + 18 * Math.cos(t), r.bottom - 6 + 7 * Math.sin(t * 2), 'Je vous montre ?'];
-  }
-
-  function arreterAppel() {
-    if (!etat.appel) return;
-    etat.appel = false;
-    $('#visite').classList.remove('appel');
-    if (!etat.visite && !etat.poste) robot.el.hidden = true;
-  }
-
   function animer() {
     const c = place();
     robot.el.hidden = !c;
@@ -956,27 +967,106 @@
       if ($('b', robot.el).textContent !== (c[2] || '')) $('b', robot.el).textContent = c[2] || '';
     } else delete robot.el.dataset.vu;
     if (etat.cible) encadrer(); else delete cadre.dataset.pose;
-    for (const [p, k] of [[humain, 0.14], [robot, calme ? 1 : 0.2]]) {
+    for (const [p, k] of [[humain, 0.14], [claire, 0.14], [robot, calme ? 1 : 0.2]]) {
       p.x += (p.tx - p.x) * k;
       p.y += (p.ty - p.y) * k;
       p.el.style.transform = `translate(${p.x}px, ${p.y}px)`;
     }
-    boucle = etat.visite || etat.appel || etat.poste || etat.cible ? requestAnimationFrame(animer) : 0;
+    if (!ligne.hidden && !robot.el.hidden) {
+      const ecran = document.documentElement, l = ligne.offsetWidth;
+      const x = Math.max(8, Math.min(robot.x + 12, ecran.clientWidth - l - 8));
+      ligne.style.translate = `${x}px ${Math.min(robot.y + 14 + bulle.offsetHeight + 4, ecran.clientHeight - ligne.offsetHeight - 8)}px`;
+    }
+    boucle = etat.visite || etat.poste || etat.cible ? requestAnimationFrame(animer) : 0;
   }
 
-  async function cliquer(b) {
-    if (!b || !etat.visite) return;
+  async function approcher(b, qui) {
     const r0 = b.getBoundingClientRect();
     if (r0.bottom > innerHeight || r0.top < 0) { b.scrollIntoView({ block: 'center', behavior: calme ? 'auto' : 'smooth' }); await attendre(450); }
     const r = b.getBoundingClientRect();
-    humain.el.hidden = false;
-    humain.tx = Math.min(r.left + Math.min(r.width * 0.6, r.width - 8), document.documentElement.clientWidth - humain.el.offsetWidth - 6);
-    humain.ty = r.top + r.height * 0.6;
+    qui.el.hidden = false;
+    qui.tx = Math.min(r.left + Math.min(r.width * 0.6, r.width - 8), document.documentElement.clientWidth - qui.el.offsetWidth - 6);
+    qui.ty = r.top + r.height * 0.6;
     await attendre(calme ? 60 : 650);
-    humain.el.classList.add('clic');
+  }
+
+  async function cliquer(b, qui = humain) {
+    if (!b || !etat.visite) return;
+    await approcher(b, qui);
+    qui.el.classList.add('clic');
     await presser(b);
     await attendre(160);
-    humain.el.classList.remove('clic');
+    qui.el.classList.remove('clic');
+  }
+
+  const REPLIQUES = {
+    nadia: "18 % de retards ? Il faudrait comparer avec le {logicel>logiciel} d'entrepôt d'Ardevon. Mais le Vérificateur n'y a pas accès…",
+    claire: "Alcoria vient d'installer un modèle plus capable sur notre serveur. Les données d'Ardevon restent ici, je peux ouvrir l'accès.",
+  };
+  const pause = (ms) => new Promise((r) => setTimeout(r, calme ? ms / 4 : ms));
+
+  async function parler(qui, role, texte) {
+    const nom = $('b', qui.el).textContent, net = texte.replace(/\{[^>]*>([^}]*)\}/g, '$1');
+    const el = document.createElement('div');
+    el.className = 'dit';
+    el.innerHTML = `<p class="dit-qui"><i>${nom[0]}</i><b>${nom}</b><small>${role}</small></p><p class="dit-texte"><span></span></p>`;
+    const zone = $('.dit-texte span', el), ecran = document.documentElement;
+    qui.el.append(el);
+    zone.textContent = net;
+    el.style.setProperty('--dx', `${Math.max(8, Math.min(qui.tx + 12, ecran.clientWidth - el.offsetWidth - 8)) - qui.tx}px`);
+    el.classList.toggle('dessus', qui.ty - el.offsetHeight - 16 > 110 || qui.ty + 30 + el.offsetHeight > ecran.clientHeight - 8);
+    zone.textContent = calme ? net : '';
+    const frapper = async (lettres) => {
+      for (const l of lettres) {
+        if (!etat.visite) return;
+        zone.textContent += l;
+        await pause(/[.?!…]/.test(l) ? 420 : l === ',' ? 220 : 26 + Math.random() * 52);
+      }
+    };
+    for (const [, avant, faux, juste] of calme ? [] : texte.matchAll(/([^{]*)(?:\{([^>]*)>([^}]*)\})?/g)) {
+      await frapper(avant);
+      if (!faux) continue;
+      let commun = 0;
+      while (faux[commun] === juste[commun]) commun++;
+      await frapper(faux);
+      await pause(420);
+      for (let i = faux.length; i > commun && etat.visite; i--) { zone.textContent = zone.textContent.slice(0, -1); await pause(70); }
+      await pause(180);
+      await frapper(juste.slice(commun));
+    }
+    el.classList.add('dite');
+    if (etat.visite) await pause(1500);
+    return el;
+  }
+
+  function taire(el) {
+    el.classList.add('sort');
+    setTimeout(() => el.remove(), calme ? 0 : 220);
+  }
+
+  async function ouvrirAcces() {
+    await montrer($('#s-chiffres'));
+    await approcher($('#s-chiffres [data-n]'), humain);
+    const doute = await parler(humain, 'Consultante', REPLIQUES.nadia);
+    const cote = $('.agents [data-agent="verificateur"]'), porte = cote.offsetParent ? cote : $('.onglets [data-ouvrir="capot"]');
+    Object.assign(claire, { x: document.documentElement.clientWidth - 40, y: 90 });
+    if (etat.visite) await approcher(porte, claire);
+    taire(doute);
+    humain.el.hidden = true;
+    if (!etat.visite) return;
+    incarner('Claire', 'Dirigeante');
+    taire(await parler(claire, 'Dirigeante', REPLIQUES.claire));
+    await cliquer(porte, claire);
+    if (porte !== cote) await cliquer($('.fiche [data-agent="verificateur"]'), claire);
+    await attendre(500);
+    await cliquer($('#agent-corps [data-fournisseur="openai"]'), claire);
+    if (etat.visite) await approcher($('#agent-corps [data-modele-choix="gpt-oss"] .lieu'), claire);
+    await attendre(700);
+    await cliquer($('#agent-corps [data-acces="odoo"] + .b-piste'), claire);
+    await attendre(1500);
+    await cliquer($('#volet-agent .fermer'), claire);
+    claire.el.hidden = true;
+    incarner('Nadia', 'Consultante');
   }
 
   async function lancer(nom) {
@@ -991,7 +1081,7 @@
 
   async function visite() {
     if (etat.sale) { location.hash = 'visite'; location.reload(); return; }
-    arreterAppel();
+    $('#visite').classList.remove('appel');
     if (etat.vue !== 'rapport') aller('rapport');
     fermer();
     etat.visite = true;
@@ -1000,6 +1090,7 @@
     if (!boucle) animer();
     const suite = [
       () => lancer('constats'), 1600, () => cliquer($('[data-garder="constats"]')), 1000,
+      ouvrirAcces, 700,
       () => lancer('chiffres'), 1800, () => cliquer($('[data-garder="chiffres"]')), 1000,
       () => lancer('synthese'), 1800, () => cliquer($('[data-garder="synthese"]')), 1000,
       () => lancer('forme'), 1400,
@@ -1014,7 +1105,9 @@
     }
     etat.visite = false;
     document.documentElement.classList.remove('en-visite');
-    humain.el.hidden = true;
+    humain.el.hidden = claire.el.hidden = true;
+    $$('.dit').forEach((d) => d.remove());
+    incarner(...(etat.vue === 'rapport' ? ['Nadia', 'Consultante'] : ['Claire', 'Dirigeante']));
     liberer();
     robot.el.hidden = true;
     nommerVisite('visite', 'Revoir', ' la visite');
@@ -1025,6 +1118,7 @@
     if (!e.target.closest('.comm-carte, [data-commentaire]') && !etat.occupe) fermerCommentaire();
     if (!b) return;
     const d = b.dataset;
+    if (d.accueil) return fermerAccueil(d.accueil);
     if (d.fournisseur || d.modeleChoix || d.effort) return choisirModele(d);
     if (b.id === 'voile' || 'fermer' in d) return fermer();
     if (d.action && !etat.occupe) return actions[d.action]();
@@ -1052,8 +1146,24 @@
     }
   });
 
+  const accueil = $('#accueil');
+
+  function fermerAccueil(suite) {
+    accueil.hidden = true;
+    if (suite === 'visite') return visite();
+    $('#visite').classList.add('appel');
+    document.addEventListener('pointerdown', () => $('#visite').classList.remove('appel'), { once: true });
+  }
+
+  accueil.addEventListener('click', (e) => { if (e.target === accueil) fermerAccueil('seul'); });
+
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') fermer();
+    if (accueil.hidden) { if (e.key === 'Escape') fermer(); return; }
+    if (e.key === 'Escape') return fermerAccueil('seul');
+    if (e.key !== 'Tab') return;
+    const boutons = $$('button', accueil), i = boutons.indexOf(document.activeElement) + (e.shiftKey ? -1 : 1);
+    e.preventDefault();
+    boutons[(i + boutons.length) % boutons.length].focus();
   });
 
   const peindreAgents = () => Object.keys(REGLAGES).forEach(peindreAgent);
@@ -1066,12 +1176,11 @@
   peindreListes();
   peindreCommentaires();
 
-  document.addEventListener('pointerdown', (e) => { if (!e.target.closest('#visite')) arreterAppel(); });
-  $('#visite').classList.add('appel');
-  setTimeout(() => { if (etat.appel && !boucle) animer(); }, 1200);
-
   if (location.hash === '#visite') {
     history.replaceState(null, '', location.pathname);
     setTimeout(visite, 500);
+  } else {
+    accueil.hidden = false;
+    if (self === top) $('.accueil-carte').focus({ preventScroll: true });
   }
 })();

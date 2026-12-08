@@ -66,7 +66,7 @@ const FILM = {
 // the two plans filmed from the audit example (dist/demo/audit/): its address, what is kept of the screen, what plays
 const PLAQUES = {
   carte: { adresse: '#4', cadre: '#carte-1', duree: 5.6, joue: async p => { await p.waitForTimeout(1500); await p.click('#carte-1 .c-bascule [data-v="1"]'); await p.waitForTimeout(4100); } },
-  editeur: { adresse: '#8', cadre: '#s-outil .carnet', duree: 5.4, joue: async p => { await p.frameLocator('#s-outil iframe').locator('#visite').click(); await p.waitForTimeout(5400); } },
+  editeur: { adresse: '#8', cadre: '#s-outil .carnet', duree: 5.4, joue: async p => { await p.frameLocator('#s-outil iframe').locator('[data-accueil="visite"]').click(); await p.waitForTimeout(5400); } },
 };
 
 const tmp = path.resolve('.rendu/partage');   // inside the project, so 'three' resolves (git ignores .rendu/)
