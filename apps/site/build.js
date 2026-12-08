@@ -13,6 +13,7 @@ import { watch as fsWatch, existsSync } from 'node:fs';
 import path from 'node:path';
 import { marked } from 'marked';
 import { renderToStaticMarkup, renderToString } from 'react-dom/server';
+import { plancheIcones, ICONES_OUTIL } from './tools/icones-demo.js';
 import { Symbole } from './src/app/Symbole.jsx';
 import { Nav } from './src/app/Nav.jsx';
 import { Pied } from './src/app/Pied.jsx';
@@ -399,6 +400,7 @@ async function pages() {
 await rm('dist', { recursive: true, force: true });
 await mkdir('dist', { recursive: true });
 await cp('public', 'dist', { recursive: true });
+await Bun.write('dist/demo/outil/icones.svg', await plancheIcones(ICONES_OUTIL));
 await pages();
 
 // JS bundles: three.js loads from scenes3d.js, React from contact.js, each only when needed (fonts sit in public/f)
