@@ -1,4 +1,4 @@
-// Cloudflare Worker for alcoria.fr. Deployed by .github/workflows/deploy.yml (main -> production, PR -> preview URL).
+// Cloudflare Worker for alcoria.fr. Deployed by .github/workflows/build.yml (main -> production, PR -> preview URL).
 {
   "$schema": "../../node_modules/wrangler/config-schema.json",
   "name": "alcoria",
