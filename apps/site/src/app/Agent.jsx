@@ -96,7 +96,7 @@ export function Agent({ B, pages }) {
       <Prix B={B} demande="agent" note={<>Un agent est plus libre qu'un outil sur mesure. Des choses peuvent casser, et il demande plus de maintenance. C'est ce qui explique un prix au&nbsp;mois.</>}
         lignes={[["Un agent au quotidien", <>Ce prix couvre l'hébergement et la maintenance. Nous chiffrons la mise en place à&nbsp;part.</>, 'agent-quotidien']]} />
 
-      <Suite href={lien(B, pages, 'suivi-ia/', 'suivi')}>Et chaque mois, nous vous disons ce qui&nbsp;change</Suite>
+      <Suite href={lien(B, pages, 'suivi-ia/', 'suivi')}>Et chaque mois, nous suivons l'IA pour&nbsp;vous</Suite>
 
       <Fin B={B} demande="agent" bouton="Parlons de votre tâche" titre={<>Quelle tâche voulez-vous confier à un&nbsp;agent&nbsp;?</>} />
     </main>

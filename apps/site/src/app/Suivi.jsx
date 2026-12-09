@@ -3,7 +3,7 @@ import { Marque } from './Marque.jsx';
 
 // Le suivi, page /suivi-ia/.
 // Faits, tous de Tom ou de Gabriel :
-// - le suivi est le suivi des nouveautés de l'IA : une newsletter chaque mois (jamais « lettre »), ce qui a changé
+// - le suivi est le suivi des nouveautés de l'IA : un rapport chaque mois (jamais « newsletter »), ce qui a changé
 //   et les skills utiles (Gabriel) ; ce qui se vend est une présentation faite sur mesure pour l'entreprise : elle
 //   liste les nouveautés, comment les appliquer dans l'entreprise, et ce qu'elle gagnerait à les appliquer ou à y
 //   former ses salariés ; Alcoria propose, le dirigeant décide ; selon ce qui est convenu, une formation ou une
@@ -12,12 +12,12 @@ import { Marque } from './Marque.jsx';
 //   l'audit pour comprendre ce qui peut être mis en place (Tom, 7 décembre 2026) ;
 // - la maintenance d'un outil sur mesure n'est pas le suivi : Alcoria la fait à part (copy.md, règle 17) ;
 // - « une heure de formation » reste un exemple (Tom, 7 décembre 2026) ; la frise donne l'exemple de plusieurs mois.
-// Ni rubriques de la newsletter, ni fréquence de la présentation, ni durée : rien de cela n'est éprouvé.
+// Ni rubriques du rapport, ni fréquence de la présentation, ni durée : rien de cela n'est éprouvé.
 export const page = {
   chemin: 'suivi-ia/',
   titre: "Le suivi de l'IA chaque mois",
   fil: 'Le suivi',
-  description: "Une newsletter chaque mois sur les nouveautés de l'IA, et une présentation faite pour votre entreprise : comment les appliquer chez vous. Vous décidez.",
+  description: "Un rapport chaque mois sur les nouveautés de l'IA, et une présentation faite pour votre entreprise : comment les appliquer chez vous. Vous décidez.",
   brouillon: false,
   offre: 'suivi',
 };
@@ -29,9 +29,9 @@ export function Page({ B, pages }) {
         intro={<>Nous suivons ce qui sort dans l'IA. Quand une nouveauté compte pour votre entreprise, nous vous le&nbsp;disons.</>}
         scene={{ nom: 'offre-suivi', poster: 'offre-suivi.webp' }} />
 
-      {/* newsletter: what changed in AI, useful skills (Gabriel) */}
-      <Bloc id="newsletter" nom="La newsletter" titre={<>Une newsletter chaque&nbsp;mois</>}>
-        <p>Elle fait le tour de ce qui a changé dans l'IA. Elle signale aussi les skills qui pourraient vous servir, ces tâches écrites pour que l'IA les refasse comme&nbsp;vous.</p>
+      {/* the report: what changed in AI, useful skills (Gabriel) */}
+      <Bloc id="rapport" nom="Le rapport" titre={<>Un rapport chaque&nbsp;mois</>}>
+        <p>Il fait le tour de ce qui a changé dans l'IA. Il signale aussi les skills qui pourraient vous servir, ces tâches écrites pour que l'IA les refasse comme&nbsp;vous.</p>
       </Bloc>
 
       <Bloc id="point" nom="Votre présentation" titre={<>Une présentation faite pour votre&nbsp;entreprise</>} fond>
@@ -41,7 +41,7 @@ export function Page({ B, pages }) {
       </Bloc>
 
       <Bloc id="compris" nom="Ce qui est compris" titre={<>Ce que comprend le&nbsp;suivi</>}>
-        <p>Le suivi comprend la newsletter et cette présentation. Selon ce que nous avons convenu, une formation ou une mise à jour peut être comprise dans son&nbsp;prix.</p>
+        <p>Le suivi comprend le rapport et cette présentation. Selon ce que nous avons convenu, une formation ou une mise à jour peut être comprise dans son&nbsp;prix.</p>
         <p>La maintenance de vos <a href={lien(B, pages, 'outils-sur-mesure/', 'outils')}>outils sur mesure</a> ne fait pas partie du suivi. Nous l'assurons à&nbsp;part.</p>
         <p>Vous pouvez prendre le suivi sans avoir rien mis en place avec nous. Nous commençons alors par <a href={lien(B, pages, 'audit/', 'audit')}>un audit</a>, pour comprendre ce qui peut l'être chez&nbsp;vous.</p>
         <Liens liens={[
@@ -84,7 +84,7 @@ export function Page({ B, pages }) {
       <Voisins B={B} pages={pages} vers={['audit/', 'agent-ia/', 'outils-sur-mesure/', 'formation-ia/']} />
 
       <Prix B={B} demande="suivi" lignes={[
-        ['Le suivi', <>La newsletter chaque mois, et une présentation faite pour votre&nbsp;entreprise.</>, 'suivi'],
+        ['Le suivi', <>Le rapport chaque mois, et une présentation faite pour votre&nbsp;entreprise.</>, 'suivi'],
       ]} />
 
       <Suite href={lien(B, pages, 'donnees-ia/', 'donnees')}>Nous décidons avec vous où vont vos&nbsp;données</Suite>

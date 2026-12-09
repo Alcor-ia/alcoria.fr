@@ -3,7 +3,7 @@
 // chemin: the page; ancre: the section of the landing that speaks of it, used while the page is still a draft.
 // texte: the line of the menu. A skill is not a custom tool (.claude/rules/copy.md, rule 12).
 export const OFFRES = [
-  { nom: "L'audit", chemin: 'audit/', ancre: 'audit', texte: "Nous passons du temps avec vos équipes pour repérer où l'IA peut les aider." },
+  { nom: "L'audit", chemin: 'audit/', ancre: 'audit', texte: "Nous regardons vos tâches pour repérer où l'IA peut aider." },
   { nom: 'La formation', chemin: 'formation-ia/', ancre: 'formation', texte: 'De la première découverte à la pratique sur les outils que vous aurez choisis.' },
   { nom: 'Les outils sur mesure', chemin: 'outils-sur-mesure/', ancre: 'outils', texte: "Un logiciel fait pour votre métier, où des agents d'IA font l'essentiel du travail." },
   { nom: 'Un agent au quotidien', chemin: 'agent-ia/', ancre: 'outils', texte: 'Branché sur vos logiciels actuels, il répond au support, suit les commandes, relance les fournisseurs ou prospecte.' },

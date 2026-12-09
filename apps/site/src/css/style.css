@@ -138,8 +138,7 @@ p { text-wrap: pretty; }
   .deux > .fort + .fort { margin-top: 32px; padding-top: 32px; border-top: 1px solid var(--trait); }
 }
 /* v1.4: copy pass (no section eyebrow, no numbering on a non-sequence) */
-.contact .h2 { max-width: 16em; }
-.insec { white-space: nowrap; }
+.contact .h2 { max-width: 18em; }
 /* v1.5: prestations on papier with the fused symbol (fusion-glisse); founders move to nuit */
 .nous { background: var(--nuit); color: var(--papier); }
 .noms .et { color: rgba(239,237,232,.5); }
@@ -351,10 +350,18 @@ p { text-wrap: pretty; }
 .nous-suite { display: grid; gap: clamp(12px, 1.6vw, 20px); }
 .equipe { padding-block: var(--sec); background: var(--papier2); border-top: 1px solid var(--trait); }
 .equipe .h2 { margin-bottom: clamp(40px, 5vw, 80px); }
+.equipe .h2:has(+ .equipe-vision) { margin-bottom: 0; }
+.equipe-vision { margin: 14px 0 clamp(40px, 5vw, 80px); }
+.equipe-vision a { color: var(--encre); text-decoration: underline; text-decoration-color: var(--or); text-underline-offset: 4px; }
 .equipe .deux a { color: var(--encre); text-decoration: underline; text-decoration-color: var(--or); text-underline-offset: 4px; }
 /* 150 symbols: 15 columns on a phone, 25 on a computer, where the swarm is a band beside the figures */
 .essaim { grid-template-columns: repeat(15, minmax(0, 1fr)); gap: clamp(4px, .7vw, 10px); }
-@media (min-width: 901px) { .essaim { grid-template-columns: repeat(25, minmax(0, 1fr)); } }
+@media (min-width: 901px) {
+  .essaim { grid-template-columns: repeat(var(--col, 25), minmax(0, 1fr)); }
+  .accueil #formation .audit-p-grid { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+  .accueil #formation .audit-p-h2 { max-width: none; position: static; }
+  .accueil #formation .chiffres { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); }
+}
 /* v1.8: the monthly follow-up gets its own section, and « Ce qu'on pense de l'IA » is restructured (Tom's comments, 5 December 2026) */
 .nous-avis { margin-top: clamp(32px, 4vw, 64px); }
 .nous-avis p:not(.fort) { font: 500 clamp(1.15rem, 1.7vw, 1.6rem)/1.35 var(--f-titre); color: var(--encre); max-width: 22em; }
@@ -630,6 +637,7 @@ p { text-wrap: pretty; }
   .logiciels-bandes { grid-column: 1; grid-row: 1; }
   .logiciels-bandes .bande { font-size: clamp(9px, .72vw, 11px); gap: 4px clamp(10px, 1.3vw, 22px); }
   .logiciels-bandes .bande li > span:not(.sr) { font-size: clamp(.95rem, 1.1vw, 1.15rem); }
+  .logiciels-bandes .bande-noms { display: grid; grid-template-columns: repeat(3, max-content); }
 }
 
 /* the example, from the first meeting to the follow-up */
@@ -665,11 +673,21 @@ p { text-wrap: pretty; }
   .frise-courte { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .frise-courte::before, .frise-courte::after { content: none; }
   .frise-courte li:last-child::after { width: 100%; }
+  .frise-cinq { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .frise-cinq li:nth-child(n) { grid-column: auto; }
 }
 @media (max-width: 999px) {
   .frise { grid-auto-flow: column; grid-auto-columns: min(76vw, 300px); overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; margin-inline: calc(-1 * var(--gl)) calc(-1 * var(--gr)); padding: 0 var(--gr) 4px var(--gl); scroll-padding-inline: var(--gl) var(--gr); }
   .frise::-webkit-scrollbar { display: none; }
   .frise li { scroll-snap-align: start; }
+  .frise-pile { grid-auto-flow: row; grid-auto-columns: auto; overflow: visible; margin-inline: 0; padding: 0; }
+  .frise-pile li { padding: 6px 0 28px calc(var(--n) + 16px); }
+  .frise-pile li::before { top: 0; }
+  .frise-pile li::after, .frise-pile li:last-child::after { left: calc(var(--n) / 2 - 1px); top: var(--n); width: 2px; height: calc(100% - var(--n)); background: var(--or); -webkit-mask-image: none; mask-image: none; }
+  .frise-pile li:last-child { padding-bottom: 0; }
+  .frise-pile li:last-child::after { content: none; }
+  .frise-pile .frise-duree { position: static; margin-bottom: 6px; }
+  .exemple-note + .frise-pile { margin-top: 20px; }
   .frise li:last-child::after { width: 100%; background: repeating-linear-gradient(to right, var(--or) 0 8px, transparent 8px 16px); -webkit-mask-image: linear-gradient(to right, #000 30%, transparent); mask-image: linear-gradient(to right, #000 30%, transparent); }
 }
 
