@@ -17,7 +17,7 @@ export const Contact = ({ B, demande, children = 'Parlons de votre projet' }) =>
   <Button asChild><a href={`${B}${demande ? `?demande=${demande}` : ''}#contact`}>{children} <span className="fl" aria-hidden="true">→</span></a></Button>
 );
 
-/** the proof of the landing's hero (Tom, 6 and 7 December 2026): the rating (4,8, Tom's rounding of 4,81) and the
+/** the proof of the landing's hero (Tom, 6 and 7 December 2026): the rating (4,8/5) and the
     number of people trained, the two figures of .claude/rules/copy.md rule 6. Plain text, gold figures, no border
     or fill. A link when href is given. Styles: .preuve */
 export function Preuve({ href }) {

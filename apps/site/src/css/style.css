@@ -538,7 +538,7 @@ p { text-wrap: pretty; }
 .hero-txt { position: relative; z-index: 1; }
 /* hero proof (Tom, 6 December 2026): next to the button, the rating (4,8, Tom's rounding) and the number of people
    trained, as plain text with gold figures. No border or fill: it must not look like a second button.
-   The stars are gold up to 4,81/5 (96.2 %). Links to the figures in the training section. */
+   The stars are gold up to 96.2 %. Links to the figures in the training section. */
 .hero-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 16px clamp(24px, 3vw, 40px); }
 .preuve { display: inline-flex; align-items: center; text-decoration: none; color: var(--papier); }
 .preuve > span { display: flex; align-items: center; gap: .5em; }
@@ -662,6 +662,9 @@ p { text-wrap: pretty; }
   .frise li:last-child { background: repeating-linear-gradient(to right, var(--or) 0 8px, transparent 8px 16px) var(--n) calc(var(--y) - 1px) / 50% 2px no-repeat; }
   .frise::after { content: ""; grid-area: 1 / 4; margin: calc(var(--y) - 1px) 0 calc(-1 * var(--rg)); border: solid var(--or); border-width: 2px 2px 0 0; border-radius: 0 var(--r) 0 0; }
   .frise::before { content: ""; grid-area: 2 / 4; height: calc(var(--y) + 1px); border: solid var(--or); border-width: 0 2px 2px 0; border-radius: 0 0 var(--r) 0; }
+  .frise-courte { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .frise-courte::before, .frise-courte::after { content: none; }
+  .frise-courte li:last-child::after { width: 100%; }
 }
 @media (max-width: 999px) {
   .frise { grid-auto-flow: column; grid-auto-columns: min(76vw, 300px); overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; margin-inline: calc(-1 * var(--gl)) calc(-1 * var(--gr)); padding: 0 var(--gr) 4px var(--gl); scroll-padding-inline: var(--gl) var(--gr); }

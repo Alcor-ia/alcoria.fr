@@ -90,13 +90,13 @@ export function Accueil({ B, contact, pages }) {
         <div className="wrap audit-p-grid">
           <h2 className="audit-p-h2">Ensuite, nous formons vos&nbsp;équipes</h2>
           <div className="audit-p-txt">
-            <p>Dans vos bureaux, une journée par groupe. Chacun fabrique avec nous le skill qui lui servira le plus. Un skill, c'est sa façon de faire une tâche, écrite pour que l'IA la refasse comme&nbsp;lui.</p>
+            <p>Dans vos bureaux, une journée par groupe. Chacun repart avec une de ses tâches automatisée, et comprend comment elle fonctionne. C'est notre formation de base, et nous en préparons d'autres selon vos&nbsp;besoins.</p>
             <Detail chemin="formation-ia/">Le détail des formations</Detail>
           </div>
           <div className="chiffres">
             <div className="chiffres-txt">
               <p className="chiffre"><strong>Plus de 150</strong><span>personnes déjà formées à l'IA, dans des métiers très différents, du développement aux RH en passant par le&nbsp;marketing</span></p>
-              <p className="chiffre"><strong>4,81/5</strong><span>note moyenne au questionnaire de fin de&nbsp;formation</span></p>
+              <p className="chiffre"><strong>4,8/5</strong><span>note moyenne au questionnaire de fin de&nbsp;formation</span></p>
             </div>
             <div className="essaim" aria-hidden="true" data-essaim="150" />
           </div>
@@ -128,7 +128,14 @@ export function Accueil({ B, contact, pages }) {
         <p>Un outil sur mesure est un logiciel fait pour votre métier. Vos salariés donnent leurs consignes sur un écran simple, et des agents font l'essentiel du travail. Voici l'éditeur de rapports d'un cabinet que nous avons&nbsp;inventé.</p>
       </Bloc>
 
-      <Bloc id="suivi" nom="Le suivi" inverse titre={<>Et chaque mois, nous vous disons ce qui&nbsp;change</>}>
+      <Bloc id="suivi" nom="Le suivi" inverse titre={<>Et chaque mois, nous vous disons ce qui&nbsp;change</>} dessous={<>
+        <p className="exemple-note">Un exemple imaginé, pour un cabinet de conseil. Les nouveautés citées sont&nbsp;réelles.</p>
+        <ol className="frise frise-courte">
+          <li><h3>GPT‑Live‑1</h3><p className="frise-duree">Mois 1</p><p>Une voix qui écoute et parle en même temps. Nous avons proposé de l'essayer pour l'accueil&nbsp;téléphonique.</p></li>
+          <li><h3>GPT‑6.2 Astra</h3><p className="frise-duree">Mois 4</p><p>Un modèle 20&nbsp;% moins cher que le précédent. Nous avons proposé de le brancher sur l'éditeur de rapports. Le dirigeant a&nbsp;accepté.</p></li>
+          <li><h3>Grok Build</h3><p className="frise-duree">Mois 5</p><p>Un outil pour les développeurs. Le cabinet n'écrit pas de code. Nous n'avons rien&nbsp;changé.</p></li>
+        </ol>
+      </>}>
         <p>Nous suivons les nouveautés de l'IA et regardons ce qu'elles changent à ce que nous avons mis en place ensemble. Vous recevez une newsletter, et une présentation faite pour votre entreprise. Nous proposons, vous&nbsp;décidez.</p>
         <Detail chemin="suivi-ia/">Le détail du suivi</Detail>
       </Bloc>
