@@ -630,6 +630,7 @@ p { text-wrap: pretty; }
   .logiciels-bandes { grid-column: 1; grid-row: 1; }
   .logiciels-bandes .bande { font-size: clamp(9px, .72vw, 11px); gap: 4px clamp(10px, 1.3vw, 22px); }
   .logiciels-bandes .bande li > span:not(.sr) { font-size: clamp(.95rem, 1.1vw, 1.15rem); }
+  .logiciels-bandes .bande-noms { display: grid; grid-template-columns: repeat(3, max-content); }
 }
 
 /* the example, from the first meeting to the follow-up */

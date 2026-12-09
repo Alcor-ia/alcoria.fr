@@ -71,11 +71,11 @@ export function Accueil({ B, contact, pages }) {
 
       {/* the offers, each once. The view on AI is the partners' (Base Alcoria) */}
       <Bloc id="offre" nom="Notre offre" titre={<>Ce que nous mettons en place chez&nbsp;vous</>}>
-        <p>Nous pensons que l'IA profite surtout aux entreprises qui prennent le temps de bien la mettre en place. Vous pouvez tout nous confier, ou une seule&nbsp;étape.</p>
+        <p>L'IA transforme tellement une entreprise qu'il faut prendre le temps de réfléchir à la façon de l'y introduire. Notre offre est un parcours, et vous en choisissez les&nbsp;étapes.</p>
       </Bloc>
 
       {/* Miralande Conseil is invented */}
-      <Bloc id="audit" nom="L'audit" fond inverse titre={<>D'abord, nous passons du temps avec vos&nbsp;équipes</>} dessous={<>
+      <Bloc id="audit" nom="L'audit" fond inverse titre={<>D'abord, nous passons du temps avec vous et vos&nbsp;équipes</>} dessous={<>
         <DemoAudit B={B} diapo="#4" apercu />
         <p className="lien-detail demo-liens">
           <a href={`${B}audit/`}>Le détail de l'audit <span aria-hidden="true">→</span></a>
@@ -215,7 +215,7 @@ function Defile({ B }) {
 
 function Bande({ B, nom, items, noms }) {
   return (
-    <ul className="bande" aria-label={nom}>
+    <ul className={`bande${noms ? ' bande-noms' : ''}`} aria-label={nom}>
       {items.map(t => (
         <li key={t.id}>
           <Logo B={B} {...t} />
