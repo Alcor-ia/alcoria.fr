@@ -756,6 +756,17 @@ p { text-wrap: pretty; }
   to { transform: perspective(12em) rotateY(360deg); }
 }
 /* the frame of a scene inside a section: modeles-locaux on /donnees-ia/ */
+.moitie { border-top: 1px solid var(--trait); }
+.moitie-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: 92svh; max-width: 1600px; margin-inline: auto; }
+.moitie-txt { align-self: center; display: grid; gap: clamp(16px, 2vw, 26px); padding: var(--sec) clamp(24px, 4vw, 72px) var(--sec) var(--gl); }
+.moitie-txt p:not(.grand) { font-size: clamp(1.05rem, 1.35vw, 1.3rem); color: var(--texte2); max-width: 28em; }
+.moitie-sym { position: relative; min-height: 420px; }
+.moitie-sym .scene { position: absolute; inset: 0; background-color: var(--papier); }
+@media (max-width: 900px) {
+  .moitie-grid { grid-template-columns: 1fr; min-height: 0; }
+  .moitie-txt { padding: var(--sec) var(--gr) 24px var(--gl); }
+  .moitie-sym { min-height: 0; aspect-ratio: 16 / 10; }
+}
 .audit-p-scene { position: relative; aspect-ratio: 16 / 9; }
 .audit-p-scene .scene { position: absolute; inset: 0; background-color: var(--papier); -webkit-mask-image: radial-gradient(closest-side, #000 74%, transparent); mask-image: radial-gradient(closest-side, #000 74%, transparent); }
 @media (max-width: 900px) { .audit-p-scene { margin-inline: calc(-1 * var(--gl)) calc(-1 * var(--gr)); } }
@@ -890,14 +901,9 @@ p { text-wrap: pretty; }
 .demo-titre { font: 800 clamp(1.25rem, 1.9vw, 1.8rem)/1.1 var(--f-titre); letter-spacing: -.03em; }
 .audit-p-txt > .demo-liens { display: flex; flex-wrap: wrap; gap: 8px 32px; margin-top: 4px; max-width: none; }
 @media (min-width: 901px) {
-  .audit-p-cote .audit-p-h2 { grid-area: 1 / 1; }
-  .audit-p-cote .audit-p-txt { grid-area: 1 / 2 / span 2; }
-  .audit-p-cote .audit-p-dessous { grid-area: 2 / 1; margin-top: 0; }
   .audit-p-inv .audit-p-grid { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
   .audit-p-inv .audit-p-h2 { grid-area: 1 / 2; }
   .audit-p-inv .audit-p-txt:not(.audit-p-dessous) { grid-area: 1 / 1; }
-  .audit-p-inv.audit-p-cote .audit-p-txt:not(.audit-p-dessous) { grid-area: 1 / 1 / span 2; }
-  .audit-p-inv.audit-p-cote .audit-p-dessous { grid-area: 2 / 2; }
 }
 .demo-apercu { display: none; max-width: 420px; border: 1px solid var(--trait); border-radius: 14px; overflow: hidden; }
 .demo-apercu img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; object-position: top; }

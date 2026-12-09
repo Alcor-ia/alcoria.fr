@@ -108,14 +108,21 @@ export function Accueil({ B, contact, pages }) {
         </div>
       </section>
 
-      <Bloc id="donnees" nom="Vos données" inverse titre={<>Vous savez ce qui peut sortir de chez&nbsp;vous</>} cote
-        dessous={<div className="audit-p-scene" aria-hidden="true"><Scene B={B} nom="modeles-locaux" poster="modeles-locaux.webp" differe /></div>}>
-        <p>Nous vous aidons à décider ce qui peut partir vers une IA en ligne, et ce qui reste chez&nbsp;vous.</p>
-        <p>Les dossiers confidentiels restent sur une IA installée chez vous, qui vous appartient. Nous avons déjà déployé des modèles qui gardent les données en interne. Pour le reste, nous prenons <Marque B={B} nom="mistral">Mistral</Marque>, ou <Marque B={B} nom="claude">Claude</Marque> et <Marque B={B} nom="openai">ChatGPT</Marque> hébergés en Europe. Vos données ne servent pas à les&nbsp;entraîner.</p>
-        <p>Un agent n'a que les accès dont sa tâche a besoin. Il lit les mails du support, sans pouvoir en supprimer ni ouvrir les&nbsp;autres.</p>
-        <p>Nous suivons vos règles internes et les textes qui s'appliquent, comme le RGPD, HDS pour la santé ou ISO&nbsp;27001. L'accord de confidentialité est signé dès le&nbsp;départ.</p>
-        <Detail chemin="donnees-ia/">Le détail sur vos données</Detail>
-      </Bloc>
+      <section className="moitie" id="donnees" data-sommaire="Vos données">
+        <div className="moitie-grid">
+          <div className="moitie-txt">
+            <h2 className="h2">Vous savez ce qui peut sortir de chez&nbsp;vous</h2>
+            <p className="grand">Nous vous aidons à décider ce qui peut partir vers une IA en ligne, et ce qui reste chez&nbsp;vous.</p>
+            <p>Les dossiers confidentiels restent sur une IA installée chez vous, qui vous appartient. Nous avons déjà déployé des modèles qui gardent les données en interne. Pour le reste, nous prenons <Marque B={B} nom="mistral">Mistral</Marque>, ou <Marque B={B} nom="claude">Claude</Marque> et <Marque B={B} nom="openai">ChatGPT</Marque> hébergés en Europe. Vos données ne servent pas à les&nbsp;entraîner.</p>
+            <p>Un agent n'a que les accès dont sa tâche a besoin. Il lit les mails du support, sans pouvoir en supprimer ni ouvrir les&nbsp;autres.</p>
+            <p>Nous suivons vos règles internes et les textes qui s'appliquent, comme le RGPD, HDS pour la santé ou ISO&nbsp;27001. L'accord de confidentialité est signé dès le&nbsp;départ.</p>
+            <Detail chemin="donnees-ia/">Le détail sur vos données</Detail>
+          </div>
+          <div className="moitie-sym" aria-hidden="true">
+            <Scene B={B} nom="modeles-locaux" poster="modeles-locaux.webp" dpr="1.5" format="haut" differe />
+          </div>
+        </div>
+      </section>
 
       {/* a custom tool is a software, a skill is not one (.claude/rules/copy.md, rule 12) */}
       <Bloc id="outils" nom="Les outils" fond titre={<>Puis nous fabriquons vos&nbsp;outils</>} dessous={<>
