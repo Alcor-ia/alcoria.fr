@@ -2,7 +2,7 @@ const ETAPES = {
   'rendez-vous': {
     id: 'rendez-vous',
     titre: 'Le premier rendez-vous',
-    texte: "Deux heures gratuites pour comprendre où vous en êtes avec l'IA, et ce que vous en attendez.",
+    texte: "Au moins deux heures, sans frais, pour comprendre où vous en êtes avec l'IA, et ce que vous en attendez.",
   },
   audit: {
     id: 'audit',
@@ -32,7 +32,7 @@ const ETAPES = {
   'formation-outil': {
     id: 'formation-outil',
     titre: 'La formation à vos outils',
-    texte: "Nous formons chacun aux outils et aux agents mis en place, pour qu'il y trouve sa place.",
+    texte: "Nous formons chacun aux outils et aux agents mis en place, pour que personne ne reste de côté.",
   },
   'rapport-mensuel': {
     id: 'rapport-mensuel',
@@ -81,7 +81,7 @@ export const NOUVEAUTES = [
   {
     id: 'voxtral-3',
     titre: 'Voxtral 3',
-    texte: 'Des modèles qui transcrivent une réunion et notent qui parle. Nous proposons de les essayer pour vos comptes rendus, avec une heure de formation.',
+    texte: "Des modèles qui transcrivent une réunion et notent qui parle. Nous proposons de les essayer pour vos comptes rendus, et montrons à vos équipes comment s'en servir.",
     logos: ['mistral'],
     date: '2026-10-20',
     source: 'https://docs.mistral.ai/resources/release-note/2026-10-20-voxtral-3-audio-family-release',
@@ -101,7 +101,7 @@ export const DEFINITIONS = {
   skill: "Un skill décrit votre façon de faire une tâche simple, pour que l'IA la refasse comme vous.",
   outil: "Un outil sur mesure est un logiciel fait pour votre métier, avec une interface adaptée et des agents qui font l'essentiel du travail.",
   agent: "Un agent reçoit une tâche et la mène jusqu'au bout, dans les logiciels que vous utilisez déjà.",
-  rapport: "Chaque mois, un rapport sur les nouveautés de l'IA, adapté à ce que nous avons mis en place chez vous.",
+  rapport: "Chaque mois, un rapport sur ce qui change dans l'IA, et ce que ça change chez vous.",
   donnees: "Au-delà du RGPD, vous fixez le contrôle sur vos données, et nous sécurisons les agents en conséquence.",
 };
 
@@ -113,7 +113,7 @@ export const ANNONCES = {
 export const CONSTRUCTION_OUTIL = {
   titre: "Comment nous construisons ce genre d'outil",
   etapes: [
-    { ...ETAPES['rapport-audit'], texte: "Nous choisissons ensemble ce qui vous apporte le plus. Ici, un outil sur mesure." },
+    { ...ETAPES['rapport-audit'], texte: 'Nous choisissons ensemble ce qui vous apporte le plus.' },
     {
       id: 'conception',
       titre: 'Nous le concevons avec vos équipes',
@@ -121,12 +121,12 @@ export const CONSTRUCTION_OUTIL = {
     },
     {
       id: 'essais',
-      titre: 'Une nouvelle version tous les quelques jours',
+      titre: "Une nouvelle version à quelques jours d'intervalle",
       texte: "Vos équipes l'essaient, nous l'ajustons, jusqu'à ce qu'il colle à leur travail.",
       logos: ['boucle'],
     },
     ETAPES['formation-outil'],
-    { ...ETAPES['rapport-mensuel'], texte: "Chaque mois, les nouveautés de l'IA, et ce qu'elles peuvent faire évoluer dans votre outil." },
+    ETAPES['rapport-mensuel'],
   ],
 };
 
@@ -144,8 +144,7 @@ export const BRANCHE_LEGERE = {
     {
       id: 'agent',
       titre: 'Un agent branché sur vos logiciels',
-      texte: 'Un agent du marché, comme Hermes Agent, travaille dans les outils que vous gardez.',
-      logos: ['hermes'],
+      texte: 'Un agent du marché travaille dans les outils que vous gardez.',
     },
   ],
   sortie: {
@@ -158,7 +157,7 @@ export const BRANCHE_LEGERE = {
 export const DEPLOIEMENT_AGENT = {
   titre: 'Comment nous déployons un agent chez vous',
   etapes: [
-    { ...ETAPES['rapport-audit'], texte: "Nous choisissons ensemble ce qui vous apporte le plus. Ici, un agent." },
+    { ...ETAPES['rapport-audit'], texte: 'Nous choisissons ensemble ce qui vous apporte le plus.' },
     {
       id: 'tache',
       titre: 'La tâche, écrite comme vous la faites',
@@ -179,8 +178,8 @@ export const DEPLOIEMENT_AGENT = {
     ETAPES['formation-outil'],
     {
       id: 'maintenance',
-      titre: 'Hébergé chez vous ou en Europe',
-      texte: 'Nous le maintenons, ou formons vos équipes techniques à le faire.',
+      titre: 'Hébergé chez vous, en Europe, ou chez son éditeur',
+      texte: "Chez son éditeur, seulement avec votre accord. Nous le maintenons, ou formons vos équipes techniques à le faire.",
       logos: ['serveur', 'europe'],
     },
     ETAPES['rapport-mensuel'],

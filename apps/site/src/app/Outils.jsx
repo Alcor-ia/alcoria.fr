@@ -21,7 +21,7 @@ const EDITEUR = [
 
 const TECHNIQUE = {
   tronc: [
-    { titre: 'Vos documents', logos: ['document', 'document-sensible'], texte: 'Un modèle entraîné par nous, ou branché sur vos documents (RAG).' },
+    { titre: 'Vos documents', logos: ['document', 'document-sensible'], texte: 'Un modèle que nous préparons pour votre entreprise, ou branché sur vos documents (RAG).' },
     { titre: 'Des agents sur mesure', logos: ['tri'], texte: 'Construits avec LangChain.' },
   ],
   chezVous: [
@@ -43,7 +43,7 @@ const Noeud = ({ B, n }) => (
 );
 
 const QUESTIONS = [
-  { q: 'Combien de temps faut-il pour construire un outil ?', r: "D'un ou deux jours à plusieurs semaines, voire plusieurs mois. En général, une semaine." },
+  { q: 'Combien de temps faut-il pour construire un outil ?', r: "En général, une semaine. Selon l'outil, d'un jour à plusieurs mois." },
   { q: "Qui maintient l'outil ensuite ?", r: "Nous, à un tarif à part qui dépend de l'outil." },
   { q: 'Pouvez-vous remplacer notre CRM ou notre ERP ?', r: "Oui, nous pouvons le repenser autour de l'IA. Des agents relient alors vos nouveaux outils aux logiciels que vous gardez." },
 ];
@@ -51,13 +51,13 @@ const QUESTIONS = [
 export function Page({ B, pages }) {
   return (
     <main id="top" className="audit-p p-outils">
-      <Tete B={B} demande="outils" bouton="Parlons de votre projet" fil={page.fil} titre={<>Des outils d'IA sur&nbsp;mesure</>}
+      <Tete B={B} demande="outils" bouton="Parlons de votre outil" fil={page.fil} titre={<>Des outils d'IA sur&nbsp;mesure</>}
         intro={DEFINITIONS.outil}
         scene={{ nom: 'offre-outils', poster: 'offre-outils.webp' }} />
 
       <Bloc id="interface" nom="L'interface" titre={<>Une interface adaptée, branchée sur vos&nbsp;logiciels</>} dessous={<Defile B={B} />}>
         <p>Vos équipes y trouvent le nécessaire pour adapter le travail des agents et prendre les bonnes décisions au bon&nbsp;moment.</p>
-        <p>Nous la branchons sur vos logiciels, ou remplaçons ceux qui ne vous conviennent plus par des outils à&nbsp;vous.</p>
+        <p>Ceux qui ne vous conviennent plus, nous les remplaçons par des outils à&nbsp;vous.</p>
       </Bloc>
 
       <Bloc id="demo" nom="La démo" fond large titre={<>L'exemple d'un éditeur de&nbsp;rapports</>}>
@@ -101,7 +101,7 @@ export function Page({ B, pages }) {
 
       <Voisins B={B} pages={pages} vers={['audit/', 'demo/audit/', 'formation-ia/', 'donnees-ia/', 'exemples/']} />
 
-      <Prix B={B} demande="outils" lignes={[[
+      <Prix B={B} lignes={[[
         'La fabrication de vos outils',
         <>Au temps passé, par jour et par personne qui développe. Nous estimons le nombre de jours avec&nbsp;vous.</>,
         'journee-conseil',

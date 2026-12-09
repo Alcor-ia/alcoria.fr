@@ -8,7 +8,7 @@ import { Marques } from './Marque.jsx';
 // task again; that refusal is the feedback loop (Tom, 7 December 2026: « c'est plutôt quand l'humain valide […]
 // si l'humain n'est pas satisfait il dit pourquoi et l'agent s'améliore et alimente en live sa mémoire »).
 // The text is in the page from the start; js/agent-schema.js draws the gold lines by hand over it, as js/frise.js
-// does on the landing, and lights the steps in turn. Styles: .agent-*.
+// does on the landing, and follows the scroll. Styles: .agent-*.
 // The example followed by the loop is the first task of the page (« Trier les demandes de vos clients et y répondre »).
 
 const PARTS = [
@@ -46,7 +46,6 @@ export function AnatomieAgent({ B = '' }) {
       <div className="agent-marche">
         <div className="agent-tour">
           <div className="agent-colonne">
-            <p className="agent-encore">Tant que vous n'êtes pas satisfait, il&nbsp;recommence.</p>
             <ol className="agent-pas">
               {PAS.map(([t, p]) => <li key={t}><h3>{t}</h3><p>{p}</p></li>)}
             </ol>

@@ -127,32 +127,27 @@ export const Liste = ({ items }) => (
   </ul>
 );
 
-/** links to the other offer pages */
-export const Liens = ({ liens }) => (
-  <ul className="audit-p-liens">{liens.map(([href, t]) => <li key={href}><a href={href}>{t}</a></li>)}</ul>
-);
-
 /** an amount of the grid (site.config.json, offres.<cle>: montant, par, personne, des) */
 export function Montant({ cle }) {
   const o = cfg.offres[cle];
   return <>{o.des && <small>à partir de </small>}{o.montant.toLocaleString('fr-FR').replace(/\s/g, '\u00a0')}&nbsp;€<small>HT{o.par ? `/${o.par}` : ''}{o.personne ? ' et par personne' : ''}</small></>;
 }
 
-/** price block: every price is an example and a minimum (Tom, 6 and 7 December 2026), so the landing's sentence always comes
-    first, then the page's own note, the lines [title, text, key of the grid] and the link to all the prices */
-export function Prix({ B, lignes, note, demande }) {
+/** price block: every price is an example and a minimum (Tom, 6 and 7 December 2026, « à partir de » in Montant), said
+    once in a short line, then the page's own note, the lines [title, text, key of the grid] and the link to all the
+    prices. No button: the contact band follows */
+export function Prix({ B, lignes, note }) {
   return (
     <section className="audit-p-sec audit-p-prix" id="prix" data-sommaire="Le prix">
       <div className="wrap audit-p-grid">
         <h2 className="audit-p-h2">Le prix</h2>
         <div className="audit-p-txt">
-          <p>Ce sont des prix d'exemple, et des minimums. Nous chiffrons le vôtre avec vous, selon votre taille et vos&nbsp;besoins.</p>
+          <p>Ce sont des prix d'exemple. Nous chiffrons le vôtre avec&nbsp;vous.</p>
           {note && <p>{note}</p>}
           <ul className="tarifs">
             {lignes.map(([h, p, cle]) => <li key={h}><div><h3>{h}</h3>{p && <p>{p}</p>}</div><span className="montant"><Montant cle={cle} /></span></li>)}
           </ul>
           <p className="lien-detail"><a href={`${B}#prix`}>Tous nos prix <span aria-hidden="true">→</span></a></p>
-          <p className="prix-devis"><Contact B={B} demande={demande}>Demander un devis</Contact></p>
         </div>
       </div>
     </section>
@@ -172,7 +167,7 @@ export function Voisins({ B, pages, vers }) {
         <h2 className="audit-p-h2">À voir aussi</h2>
         <div className="audit-p-txt">
           <ul className="audit-p-liens">
-            {liens.map(l => <li key={l.href}><a href={l.href}><span><b>{l.nom}</b><small>{l.texte}</small></span></a></li>)}
+            {liens.map(l => <li key={l.href}><a href={l.href}>{l.nom}</a></li>)}
           </ul>
         </div>
       </div>

@@ -2,8 +2,8 @@
 // site's own scenes, logos, timeline and sentences. Night opening on the cast-gold symbol, a dive through its
 // star, the software the AI plugs into, one plan per step of the offer on paper (with the map of the audit
 // example and its report editor, filmed from /demo/audit/), the example step by step, then back out through
-// the star to the name. Every sentence is copied from src/app/Accueil.jsx or src/app/offres.js: change it
-// there first, then here. Listed in .claude/rules/marque.md.
+// the star to the name. Every sentence is copied from src/app/Accueil.jsx or src/app/commun.js: change it
+// there first, then here; the steps of the path are read from commun.js (PARCOURS). Listed in .claude/rules/marque.md.
 //   bun run build && bun tools/video-partage.js   the film (the two filmed plans come from dist/)
 //   bun tools/video-partage.js --images 2,12,38   stills only, in .rendu/partage/ (quick check)
 // Needs ffmpeg. Chromium: CHROME_PATH, like tools/test-ecrans.js.
@@ -11,6 +11,7 @@ import { mkdirSync, writeFileSync, rmSync, readFileSync, existsSync } from 'node
 import path from 'node:path';
 import { chromium } from 'playwright';
 import { logiciels, fournisseurs, outilsIA } from '../src/app/logos.js';
+import { PARCOURS } from '../src/app/commun.js';
 
 const args = process.argv.slice(2);
 const opt = (k, d) => { const i = args.indexOf('--' + k); return i < 0 ? d : args[i + 1]; };
@@ -25,42 +26,42 @@ const FILM = {
   // when the usual place cuts it. plaque: a plan filmed from the audit example. etape: the mark it fills.
   plans: [
     { de: 4.2, a: 9.2, scene: 'audit-carte', temps: [0.6, 3.95], premier: true,
-      titre: `Vos équipes perdent des heures entre deux${NB}services`,
-      texte: `Un mail attend sa réponse, un fichier est recopié d’un logiciel à${NB}l’autre.` },
+      titre: `Vous utilisez déjà ChatGPT${NB}?`,
+      texte: `Une IA peut aussi faire le travail elle-même, puis vous demander de${NB}valider.` },
     { de: 9.2, a: 14.4, logos: true,
       titre: `Nous branchons l’IA sur vos logiciels, ou les remplaçons par des outils à${NB}vous`,
       texte: `Nous avons déjà travaillé avec ces IA et ces${NB}outils.` },
     { de: 14.4, a: 18.6, scene: 'audit-carte', temps: [3.95, 8.75], etape: 0,
-      titre: `D’abord, nous passons du temps avec vos${NB}équipes`,
-      texte: `Nous regardons vos équipes travailler et repérons où l’IA peut les${NB}aider.` },
+      titre: `D’abord, nous passons du temps avec vous et vos${NB}équipes`,
+      texte: `Dans vos locaux, nous regardons avec vos équipes les tâches de chaque${NB}service.` },
     { de: 18.6, a: 25, plaque: 'carte', etape: 0,
-      titre: `Ce que vous recevez${NB}ensuite`,
-      texte: `La carte de qui fait quoi, et de qui échange avec${NB}qui.`,
-      note: `Le document que nous remettons après l’audit, pour un cabinet${NB}inventé.` },
+      titre: `Vous recevez ensuite un rapport${NB}d’audit`,
+      texte: `Avec la carte de qui fait quoi, puis la même carte avec${NB}l’IA.`,
+      note: `Un exemple de rapport d’audit, pour un cabinet${NB}inventé.` },
     { de: 25, a: 30, scene: 'offre-formation', temps: [0.3, 7.5], etape: 1,
       titre: `Ensuite, nous formons vos${NB}équipes`,
-      texte: `De la première découverte à la pratique sur les outils que vous aurez${NB}choisis.`,
+      texte: `Chacun comprend ce que l’IA change dans son travail, et repart avec une de ses tâches${NB}automatisée.`,
       chiffres: [['Plus de 150', `personnes déjà formées à${NB}l’IA`], ['4,8/5', `note moyenne au questionnaire de fin de${NB}formation`]] },
     { de: 30, a: 34.2, scene: 'offre-outils', temps: [1, 8.8], etape: 2, vue: { s: 0.6, dx: 380, dy: 0 },
       titre: `Puis nous fabriquons vos${NB}outils`,
-      texte: `Un logiciel fait pour votre métier, où l’IA prépare le travail et vos équipes${NB}décident.` },
+      texte: `Un logiciel fait pour votre métier, où des agents font l’essentiel du${NB}travail.` },
     { de: 34.2, a: 39.8, plaque: 'editeur', etape: 2,
       titre: `Un éditeur de${NB}rapports`,
-      texte: `Il prépare le rapport à partir de ce que vous avez relevé chez le client, puis le met en page. Votre salarié relit et${NB}signe.`,
+      texte: `Vos salariés donnent leurs consignes dans une interface adaptée, et des agents font l’essentiel du${NB}travail.`,
       note: `Un éditeur de rapports à essayer, avec les données d’un cabinet${NB}inventé.` },
     { de: 39.8, a: 44.4, scene: 'offre-suivi', temps: [0.2, 5.6], etape: 3,
-      titre: `Et chaque mois, nous vous disons ce qui${NB}change`,
-      texte: `Chaque mois, ce qui a changé dans l’IA et ce que ça change chez${NB}vous.` },
+      titre: `Et chaque mois, nous suivons l’IA pour${NB}vous`,
+      texte: `Chaque mois, un rapport sur ce qui change dans l’IA, et ce que ça change chez${NB}vous.` },
     { de: 44.4, a: 49, scene: 'offre-donnees', temps: [1.5, 7.45], etape: 4, vue: { s: 0.76, dx: 440, dy: 0 },
-      titre: `Vous savez ce qui peut sortir de chez${NB}vous`,
-      texte: `Nous décidons avec vous ce qui peut sortir de chez vous, et ce qui${NB}reste.` },
-    { de: 49, a: 55.5, frise: ['Le premier rendez-vous', 'L’audit, dans vos locaux', 'Le document et sa présentation', 'La formation', 'L’outil', 'La mesure', `Le suivi, mois${NB}1`, `Mois${NB}2`, `Mois${NB}3`],
+      titre: `Vous gardez la main sur vos${NB}données`,
+      texte: `Une IA puissante peut tourner chez vous, ou sur des serveurs en France ou en${NB}Europe.` },
+    { de: 49, a: 55.5, frise: PARCOURS.map(e => e.titre.replaceAll("'", '’')),
       reperes: { 3: 'Une journée par groupe', 6: 'Chaque mois' },
-      titre: `Un exemple, étape par${NB}étape`,
-      texte: `Un exemple imaginé, pour un cabinet de conseil de dix personnes qui passait des heures à mettre ses rapports en${NB}forme.` },
+      titre: `Ce que nous mettons en place chez${NB}vous`,
+      texte: `Notre offre est un parcours, et vous en choisissez les${NB}étapes.` },
   ],
   plongee: [4.2, 5.15], remontee: [55.3, 56.25],
-  fin: { phrase: `Vous pouvez tout nous confier, ou une seule${NB}étape.`, de: 56.3, a: 58.5, nom: 58.6, adresse: 'alcoria.fr' },
+  fin: { phrase: `Décrivez-nous une tâche que vous aimeriez faire plus vite, ou${NB}mieux.`, de: 56.3, a: 58.5, nom: 58.6, adresse: 'alcoria.fr' },
   logos: { tailles: JSON.parse(readFileSync(path.resolve('src/app/logos-tailles.json'), 'utf8')), rangs: [0, 1, 2].map(r => logiciels.filter((_, i) => i % 3 === r).map(l => l.id)), ia: [fournisseurs, outilsIA] },
 };
 // the two plans filmed from the audit example (dist/demo/audit/): its address, what is kept of the screen, what plays
@@ -242,9 +243,10 @@ function page(THREE, createStage, MODS, FILM, W, H) {
     let long = 0;
     const va = (x, y) => { const d = pts.length ? pts[pts.length - 1] : null; if (d) long += Math.hypot(x - d[0], y - d[1]); pts.push([x, y, long]); };
     const arc = (cx, cy, r, a0, a1) => { for (let i = 1; i <= 24; i++) { const a = a0 + (a1 - a0) * i / 24; va(cx + r * Math.cos(a), cy + r * Math.sin(a)); } };
-    Y.forEach((y, r) => {
-      X.forEach(x => { va(x, y); arrets.push(long); });
-      if (r === 2) return;
+    const n = p.frise.length, rangs = Math.ceil(n / 3);
+    Y.slice(0, rangs).forEach((y, r) => {
+      X.slice(0, Math.min(3, n - r * 3)).forEach(x => { va(x, y); arrets.push(long); });
+      if (r === rangs - 1) return;
       va(XD - 56, y); arc(XD - 56, y + 56, 56, -Math.PI / 2, Math.PI / 2);
       va(XG + 29, y + 112); arc(XG + 29, y + 141, 29, -Math.PI / 2, -3 * Math.PI / 2);
     });
@@ -260,8 +262,9 @@ function page(THREE, createStage, MODS, FILM, W, H) {
     g.stroke();
     const suite = sortie(seg(t, d0 + duree, d0 + duree + 0.7));
     if (suite > 0) {
-      g.setLineDash([14, 12]); g.beginPath(); g.moveTo(X[2] + 30, Y[2]); g.lineTo(X[2] + 30 + 250 * suite, Y[2]); g.stroke(); g.setLineDash([]);
-      g.fillStyle = OR; g.beginPath(); g.arc(X[2] + 30 + 250 * suite, Y[2], 7, 0, 7); g.fill();
+      const xs = X[(n - 1) % 3] + 30, ys = Y[rangs - 1];
+      g.setLineDash([14, 12]); g.beginPath(); g.moveTo(xs, ys); g.lineTo(xs + 250 * suite, ys); g.stroke(); g.setLineDash([]);
+      g.fillStyle = OR; g.beginPath(); g.arc(xs + 250 * suite, ys, 7, 0, 7); g.fill();
     }
     p.frise.forEach((nomEtape, i) => {
       const x = X[i % 3], y = Y[Math.floor(i / 3)], q = quand(arrets[i]), k = seg(t, q - 0.05, q + 0.4), e = Math.max(0, rebond(k));

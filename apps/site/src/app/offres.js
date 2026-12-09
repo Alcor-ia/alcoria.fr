@@ -6,7 +6,7 @@ export const OFFRES = [
   { nom: "L'audit", chemin: 'audit/', ancre: 'audit', texte: "Nous regardons vos tâches pour repérer où l'IA peut aider." },
   { nom: 'La formation', chemin: 'formation-ia/', ancre: 'formation', texte: 'De la première découverte à la pratique sur les outils que vous aurez choisis.' },
   { nom: 'Les outils sur mesure', chemin: 'outils-sur-mesure/', ancre: 'outils', texte: "Un logiciel fait pour votre métier, où des agents d'IA font l'essentiel du travail." },
-  { nom: 'Un agent au quotidien', chemin: 'agent-ia/', ancre: 'outils', texte: 'Branché sur vos logiciels actuels, il répond au support, suit les commandes, relance les fournisseurs ou prospecte.' },
+  { nom: 'Un agent au quotidien', chemin: 'agent-ia/', ancre: 'outils', texte: 'Branché sur vos logiciels, il répond à vos clients ou suit vos commandes.' },
   { nom: 'Le rapport mensuel', chemin: 'suivi-ia/', ancre: 'suivi', texte: "Chaque mois, un rapport sur ce qui change dans l'IA, et ce que ça change chez vous." },
   { nom: 'Vos données', chemin: 'donnees-ia/', ancre: 'donnees', texte: 'Nous vous aidons à décider ce qui part vers une IA en ligne, et ce qui reste chez vous.' },
 ];

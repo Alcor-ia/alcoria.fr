@@ -25,7 +25,7 @@
     {
       "nom": "Audit d'entreprise",
       "offre": "diagnostic-dirigeant",
-      "description": "Un premier rendez-vous de deux heures au moins avec le dirigeant, non facturé, de préférence sur place. Puis du temps dans vos locaux avec vos équipes, et un rapport d'audit : la carte de qui fait quoi, la même avec l'IA, et une proposition de travaux.",
+      "description": "Un premier rendez-vous d'au moins deux heures avec le dirigeant, sans frais, de préférence sur place. Puis du temps dans vos locaux avec vos équipes, et un rapport d'audit : la carte de qui fait quoi, la même avec l'IA, et une proposition de travaux.",
       "prix": "à partir de 2 400 € HT, par exemple pour deux jours à deux dans une entreprise d'une dizaine de personnes ; le prix varie avec la taille de l'entreprise, et peut être déduit si des outils sur mesure suivent",
       "prixMin": 2400
     },

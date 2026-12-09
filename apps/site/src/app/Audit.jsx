@@ -6,19 +6,7 @@ import { PARCOURS, ANNONCES } from './commun.js';
 // Facts: Tom's and Gabriel's written answers (Base Alcoria, 3 December 2026), Tom's answers of 6, 7 and 9 December
 // 2026, .claude/rules/copy.md. The audit has never been run at a client: no gain, no duration of a tool.
 
-const etape = id => PARCOURS.find(e => e.id === id);
-
-// the shared path (commun.js); on this page the audit step is the page itself, and the report step names what the
-// example deck (public/demo/audit/) shows
-const frise = B => [
-  etape('rendez-vous'),
-  { ...etape('audit'), lien: undefined },
-  { ...etape('rapport-audit'), lien: undefined, texte: <>La carte de qui fait quoi, puis la même avec l'IA. Les heures par tâche, et par où commencer. <a href={`${B}demo/audit/`}>Voir l'exemple complet<span aria-hidden="true">&nbsp;→</span></a></> },
-  etape('formation'),
-  etape('outils'),
-  { ...etape('formation-outil'), texte: "Nous formons chacun aux outils et aux agents mis en place, pour que personne ne reste de côté." },
-  { ...etape('rapport-mensuel'), texte: "Chaque mois, un rapport adapté à ce que nous avons mis en place et à votre entreprise." },
-];
+const frise = PARCOURS.slice(PARCOURS.findIndex(e => e.id === 'formation'));
 
 const QUESTIONS = [
   { q: 'Le premier rendez-vous peut-il se faire en visio ?', r: 'Oui, même si nous préférons venir vous voir.' },
@@ -35,7 +23,7 @@ export function Audit({ B, pages }) {
 
       <div className="audit-p-etapes">
         <Bloc id="dirigeant" nom="Avec vous" titre={<>Nous commençons par un rendez-vous avec&nbsp;vous</>}>
-          <p>Vous nous dites comment vous voyez l'IA chez vous. Puis nous vous montrons, sur vos propres tâches, ce que des agents d'IA pourraient préparer. Ce rendez-vous dure au moins deux heures, et nous ne le facturons&nbsp;pas.</p>
+          <p>Vous nous dites comment vous voyez l'IA chez vous. Puis nous vous montrons, sur vos propres tâches, ce que des agents d'IA pourraient préparer. Ce rendez-vous dure au moins deux heures, sans&nbsp;frais.</p>
         </Bloc>
 
         <Bloc id="equipes" nom="Avec vos équipes" titre="Ensuite, nous passons du temps avec vos équipes">
@@ -44,12 +32,13 @@ export function Audit({ B, pages }) {
 
         {/* Miralande Conseil, in the example, is invented: the deck and the frame's title say so */}
         <Bloc id="document" nom="Le rapport d'audit" titre={<>Puis nous vous remettons le rapport d'audit</>} fond large>
+          <p>Il montre la carte de qui fait quoi chez vous, puis la même avec l'IA. Il compte les heures par tâche et dit par où&nbsp;commencer.</p>
           <p>{ANNONCES.audit}.</p>
           <DemoAudit B={B} apercu />
           <p className="lien-detail"><a href={`${B}demo/audit/`} target="_blank" rel="noopener">Ouvrir l'exemple en plein écran <span aria-hidden="true">→</span></a></p>
         </Bloc>
 
-        <Bloc id="apres" nom="La suite" titre={<>Après l'audit, nous construisons avec&nbsp;vous</>} dessous={<Frise B={B} etapes={frise(B)} />}>
+        <Bloc id="apres" nom="La suite" titre={<>Après l'audit, nous construisons avec&nbsp;vous</>} dessous={<Frise B={B} etapes={frise} courte colonnes={4} />}>
           <p>Nous décidons ensemble quels outils apportent le plus à votre activité. Puis nous les construisons avec vos&nbsp;équipes.</p>
           <p className="lien-detail"><a href={`${B}demo/outil/`}>Voir à quoi ressemble un outil sur mesure <span aria-hidden="true">→</span></a></p>
         </Bloc>
@@ -61,7 +50,7 @@ export function Audit({ B, pages }) {
 
       <Voisins B={B} pages={pages} vers={['donnees-ia/', 'agent-ia/', 'demo/outil/']} />
 
-      <Prix B={B} demande="audit" note={<>Le prix varie avec la taille de votre entreprise. Une entreprise plus grande demande plus de jours d'audit, et plus de process à&nbsp;cartographier.</>} lignes={[
+      <Prix B={B} note={<>Le prix varie avec la taille de votre entreprise. Une entreprise plus grande demande plus de jours d'audit, et plus de process à&nbsp;cartographier.</>} lignes={[
         ["L'audit", <>Par exemple, deux jours chez vous, à deux, pour une entreprise d'une dizaine de personnes. Si des outils sur mesure suivent, l'audit peut être déduit de leur&nbsp;prix.</>, 'diagnostic-dirigeant'],
       ]} />
 

@@ -22,7 +22,7 @@ const TEINTES = {
   'or-papier':    { logo: '#fabb3c', tranche: '#a8600c', fond: PAPIER, ombre: '#6b5a36', gain: 1.08, rough: 0.48, reglages: { ep: 20, rx: -14, ry: -9, oy: 6, force: 55, lum: 125, deg: 55 } },
 };
 const cfg = JSON.parse(readFileSync(path.resolve('site.config.json'), 'utf8'));
-const OG = { titre: 'Trouvons ensemble où l’IA vous fait gagner du temps', phrase: cfg.titre.split(' · ')[1], offre: 'Audit · Formation · Outils sur mesure · Suivi' };   // the home page's h1, the short phrase, the offer as the price list names it
+const OG = { titre: 'Trouvons ensemble où l’IA vous fait gagner du temps', phrase: cfg.titre.split(' · ')[1], offre: 'Audit · Formation · Outils sur mesure · Rapport mensuel' };   // the home page's h1, the short phrase, the offer as the price list names it
 
 const args = process.argv.slice(2);
 const essai = args.includes('--essai') ? args[args.indexOf('--essai') + 1].split(',') : null;   // --essai '#f5b53a,#ffb326' <dossier>: the gold-on-night logo in other golds

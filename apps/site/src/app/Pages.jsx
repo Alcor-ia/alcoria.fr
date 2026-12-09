@@ -83,7 +83,7 @@ export function Contact({ B, cfg, pages }) {
           </ul>
           <h2>Par où commencer</h2>
           <p>Nous commençons par <a href={`${B}audit/`}>un audit</a>. Le <a href={`${B}audit/#dirigeant`}>premier rendez-vous</a> porte sur votre vision de l'IA et sur la nôtre, avec des exemples pris chez&nbsp;vous.</p>
-          <p>Il dure deux heures au moins, et nous ne le facturons pas. Nous préférons venir vous voir, mais une visio est&nbsp;possible.</p>
+          <p>Il dure au moins deux heures, sans frais. Nous préférons venir vous voir, mais une visio est&nbsp;possible.</p>
           <p>Ensuite, nous <a href={L('formation-ia/')}>formons vos équipes</a> et <a href={L('outils-sur-mesure/')}>fabriquons vos outils</a>. Nous pouvons aussi installer <a href={L('agent-ia/')}>un agent</a>, vous envoyer <a href={L('suivi-ia/')}>le rapport mensuel</a> et décider avec vous <a href={L('donnees-ia/')}>où vont vos données</a>. Tous <a href={`${B}#prix`}>les prix</a> sont donnés en&nbsp;exemple.</p>
           <h2>Où nous intervenons</h2>
           <p>Alcoria est installée près d'Avignon. Nous venons dans vos locaux, dans le Vaucluse, les Bouches-du-Rhône et le&nbsp;Gard.</p>

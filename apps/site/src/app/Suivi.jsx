@@ -27,20 +27,20 @@ export function Page({ B, pages }) {
         <p className="exemple-note">Des nouveautés de ces derniers mois, qui comptent, ou pas, pour votre&nbsp;entreprise.</p>
         <Frise B={B} etapes={NOUVEAUTES} />
       </>}>
-        <p>Nous regardons ce que chaque nouveauté change à ce que nous avons mis en place ensemble. Vous recevez un rapport, et une présentation faite pour votre entreprise. Elle dit comment appliquer ces nouveautés chez vous, et ce que vous y gagneriez. Nous proposons, vous&nbsp;décidez.</p>
+        <p>Un rapport, et une présentation faite pour votre entreprise. Elle dit comment appliquer ces nouveautés chez vous, et ce que vous y gagneriez. Nous proposons, vous&nbsp;décidez.</p>
       </Bloc>
 
       <Bloc id="questions" nom="Vos questions" titre="Vos questions" fond>
         <Faq questions={[
-          { q: 'Faut-il avoir déjà travaillé avec nous ?', r: <p>Non. Nous commençons alors par <a href={lien(B, pages, 'audit/', 'audit')}>un audit</a>, pour savoir ce qui peut être mis en place chez&nbsp;vous.</p> },
+          { q: 'Faut-il avoir déjà travaillé avec nous ?', r: <p>Il commence après <a href={lien(B, pages, 'audit/', 'audit')}>un audit</a>, même si nous n'avons encore rien mis en place&nbsp;ensemble.</p> },
           { q: 'Une formation est-elle comprise ?', r: <p>Elle peut l'être, comme une mise à jour de vos outils, selon ce que nous&nbsp;convenons.</p> },
-          { q: 'Et la maintenance de vos outils ?', r: <p>Nous assurons à part la maintenance de vos <a href={lien(B, pages, 'outils-sur-mesure/', 'outils')}>outils sur&nbsp;mesure</a>.</p> },
+          { q: 'Et la maintenance de vos outils ?', r: <p>Elle n'est pas dans le rapport mensuel. Nous la faisons à un tarif à part, qui dépend de <a href={lien(B, pages, 'outils-sur-mesure/', 'outils')}>l'outil</a>.</p> },
         ]} />
       </Bloc>
 
       <Voisins B={B} pages={pages} vers={['audit/', 'agent-ia/', 'outils-sur-mesure/', 'formation-ia/']} />
 
-      <Prix B={B} demande="suivi" lignes={[
+      <Prix B={B} lignes={[
         ['Le rapport de suivi mensuel', null, 'suivi'],
       ]} />
 

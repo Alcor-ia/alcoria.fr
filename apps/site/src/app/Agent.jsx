@@ -32,7 +32,7 @@ export function Agent({ B, pages }) {
     },
     {
       q: 'Où vont vos données ?',
-      r: <p>Si elles doivent rester chez vous, l'agent utilise un modèle <Marque B={B} nom="mistral">Mistral</Marque> installé sur votre serveur. Sinon, et avec votre accord, un agent hébergé par son éditeur. S'il ne doit pas voir vos vraies données, il reçoit un accès&nbsp;anonymisé.</p>,
+      r: <p>Si elles doivent rester chez vous, l'agent utilise un modèle <Marque B={B} nom="mistral">Mistral</Marque> installé sur votre serveur. Sinon, il tourne en Europe, ou chez son éditeur avec votre accord. S'il ne doit pas voir vos vraies données, il reçoit un accès&nbsp;anonymisé.</p>,
     },
   ];
   return (
@@ -42,7 +42,7 @@ export function Agent({ B, pages }) {
         scene={{ nom: 'agent-logiciels', poster: 'agent-logiciels.webp' }} />
 
       <Bloc id="anatomie" nom="Un agent" fond large titre={<>Ce qu'est un agent, et de quoi il est&nbsp;fait</>}>
-        <p>Vous posez une question à <Marque B={B} nom="openai">ChatGPT</Marque>, il vous répond. Un agent reçoit une tâche et la mène seul jusqu'au bout, ici répondre à vos&nbsp;clients.</p>
+        <p>Vous posez une question à <Marque B={B} nom="openai">ChatGPT</Marque>, il vous répond. Un agent reçoit une tâche, ici répondre à vos clients, et la prépare jusqu'à ce que vous la&nbsp;validiez.</p>
         <AnatomieAgent B={B} />
       </Bloc>
 
@@ -61,12 +61,12 @@ export function Agent({ B, pages }) {
 
       <Voisins B={B} pages={pages} vers={['audit/', 'outils-sur-mesure/', 'demo/outil/', 'donnees-ia/']} />
 
-      <Prix B={B} demande="agent" note={<>Un agent est plus libre qu'un outil sur mesure et demande plus de maintenance, d'où un prix au&nbsp;mois.</>}
+      <Prix B={B} note={<>Un agent agit plus souvent seul qu'un outil sur mesure et demande plus de maintenance, d'où un prix au&nbsp;mois.</>}
         lignes={[["Un agent au quotidien", <>L'hébergement et la maintenance. Nous chiffrons la mise en place à&nbsp;part.</>, 'agent-quotidien']]} />
 
       <Suite href={lien(B, pages, 'suivi-ia/', 'suivi')}>Et chaque mois, nous suivons l'IA pour&nbsp;vous</Suite>
 
-      <Fin B={B} demande="agent" bouton="Parlons de votre tâche" titre={<>Quelle tâche voulez-vous confier à un&nbsp;agent&nbsp;?</>} />
+      <Fin B={B} demande="agent" bouton="Demander un agent" titre={<>Quelle tâche voulez-vous confier à un&nbsp;agent&nbsp;?</>} />
     </main>
   );
 }

@@ -24,13 +24,10 @@ export const page = {
 const ETAPES = [
   { id: 'comprendre', titre: "Comprendre l'IA", texte: "Comment elle marche, ce qu'elle fait bien et où elle se trompe.", logos: ['claude', 'openai', 'mistral'] },
   { id: 'tache', titre: 'Choisir une de ses tâches', texte: 'Chacun part de son propre travail, un devis ou un compte rendu.', logos: ['document'] },
-  { id: 'automatiser', titre: "L'automatiser avec nous", texte: "Chacun en fait un skill, même s'il est peu à l'aise avec la technique.", logos: ['skill'] },
-  { id: 'skills', titre: 'Écrire ses propres skills', texte: 'Une autre formation, surtout pour les profils techniques.', logos: ['instructions', 'skill'] },
+  { id: 'automatiser', titre: "L'automatiser avec nous", texte: "Chacun en fait un skill, qui décrit sa façon de faire pour que l'IA la refasse.", logos: ['skill'] },
+  { id: 'plus-loin', titre: 'Aller plus loin', texte: 'Des formations plus poussées existent, selon vos besoins.', logos: ['instructions'] },
   { id: 'outils', titre: 'Se servir de vos outils sur mesure', texte: "Nous formons chaque personne qui s'en sert, ou des référents.", lien: 'outils-sur-mesure/', logos: ['alcoria'] },
 ];
-
-// A link to an anchor inside a folded answer (/formation-ia/#skill) opens its question: not every browser does it alone.
-const OUVRE_ANCRE = `(function(){function o(){var c;try{c=document.getElementById(decodeURIComponent(location.hash.slice(1)))}catch(e){}var d=c&&c.closest('details');if(d&&!d.open){d.open=true;c.scrollIntoView()}}addEventListener('hashchange',o);o()})()`;
 
 export function Page({ B, pages }) {
   const outils = lien(B, pages, 'outils-sur-mesure/', 'outils');
@@ -41,7 +38,7 @@ export function Page({ B, pages }) {
         scene={{ nom: 'offre-formation', poster: 'offre-formation.webp' }} />
 
       <Bloc id="formation" nom="La formation" large titre={<>Du premier pas avec l'IA aux outils sur&nbsp;mesure</>}>
-        <p>Chacun comprend ce que l'IA change dans son travail, puis repart avec une de ses tâches automatisée. C'est notre formation de base, et nous en préparons d'autres selon vos&nbsp;besoins.</p>
+        <p>Chacun comprend ce que l'IA change dans son travail, puis repart avec une de ses tâches&nbsp;automatisée.</p>
         <Frise B={B} etapes={ETAPES} courte colonnes={5} />
       </Bloc>
 
@@ -63,16 +60,14 @@ export function Page({ B, pages }) {
           { q: 'Sur quelle IA formez-vous ?', r: <>
             <p>Sur <Marque B={B} nom="claude">Claude</Marque>, <Marque B={B} nom="openai">ChatGPT</Marque>, <Marque B={B} nom="mistral">Mistral</Marque> ou une IA installée chez vous. Nous la choisissons ensemble, souvent après l'<a href={`${B}audit/`}>audit</a>, selon <a href={lien(B, pages, 'donnees-ia/', 'donnees')}>ce qui est confidentiel chez&nbsp;vous</a>.</p>
           </> },
-          { q: 'Et à distance ?', r: "C'est possible si vous le préférez, pour tout le groupe à la fois. Dans vos bureaux, la journée est plus efficace." },
+          { q: 'Et à distance ?', r: 'Oui, pour tout le groupe à la fois. Nous préférons venir dans vos bureaux.' },
           { q: 'Que savent faire vos équipes ensuite ?', r: "Chacun sait quelles tâches confier à l'IA, et fait seul ses petits skills. Vos équipes les rangent dans un dossier commun, où chaque service trouve ceux des autres." },
         ]} />
       </Bloc>
 
-      <script dangerouslySetInnerHTML={{ __html: OUVRE_ANCRE }} />
-
       <Voisins B={B} pages={pages} vers={['exemples/', 'audit/', 'donnees-ia/', 'suivi-ia/']} />
 
-      <Prix B={B} demande="formation"
+      <Prix B={B}
         lignes={[
           ['Une journée de formation', <>Pour un groupe de 8 personnes au plus, que nous venions à un ou à deux. Le skill de chacun est&nbsp;compris.</>, 'formation-intra'],
         ]} />

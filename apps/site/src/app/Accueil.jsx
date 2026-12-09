@@ -5,25 +5,24 @@ import { Frise } from './Frise.jsx';
 import { Defile, Bande, fournisseurs, outilsIA } from './Logos.jsx';
 import { Marque } from './Marque.jsx';
 import cfg from '../../site.config.json';
+import { PARCOURS, NOUVEAUTES } from './commun.js';
 
 // The landing as a path: the hook, two readers (the manager, then anyone who uses ChatGPT), the software the AI
 // plugs into, then each offer once, in a few lines, with its example shown in place (the audit document, the
 // report editor) and a link to its own page, which holds the long text; who they are, the prices and the contact.
 // Each section names itself for the side index (data-sommaire, js/sommaire.js). Facts: Base Alcoria and
 // .claude/rules/copy.md.
-const OFFRE = [
-  { titre: 'Le premier rendez-vous', texte: <>Deux heures gratuites pour comprendre où vous en êtes avec l'IA, et ce que vous en&nbsp;attendez.</> },
-  { titre: "L'audit", lien: '#audit', texte: <>Savoir qui fait quoi chez vous, et où l'IA vous fait gagner du&nbsp;temps.</> },
-  { titre: 'La formation', lien: '#formation', texte: <>Que chacun comprenne l'IA, et ce qu'elle va changer dans son&nbsp;travail.</> },
-  { titre: 'Les outils', lien: '#outils', texte: <>Un logiciel fait pour votre métier, où des agents font l'essentiel du&nbsp;travail.</> },
-  { titre: 'Le rapport mensuel', lien: '#suivi', texte: <>Chaque mois, un rapport sur ce qui change dans l'IA, et ce que ça change chez&nbsp;vous.</> },
-];
 
-const MOIS = [
-  { titre: 'GPT‑Live‑1', duree: 'Mois 1', texte: <>Un nouveau modèle d'IA qui tient une discussion à voix haute, en temps réel. Nous proposons de l'essayer pour l'accueil&nbsp;téléphonique.</> },
-  { titre: 'GPT‑6.2 Astra', duree: 'Mois 2', texte: <>Un modèle 20&nbsp;% moins cher que le précédent, et plus performant. Nous proposons de le brancher sur vos&nbsp;outils.</> },
-  { titre: 'Grok Build', duree: 'Mois 3', texte: <>Un outil pour les développeurs, donc du bruit pour un cabinet de conseil. Nous faisons le tri, pour que vous ne passiez pas votre temps à suivre l'actualité de&nbsp;l'IA.</> },
-];
+// the path and the months of the report come from commun.js; the landing keeps its own words for three steps
+const ANCRES = { 'rendez-vous': undefined, audit: '#audit', formation: '#formation', outils: '#outils', 'rapport-mensuel': '#suivi' };
+const MOTS = {
+  audit: { titre: "L'audit" },
+  formation: { texte: "Que chacun comprenne l'IA, et ce qu'elle va changer dans son travail." },
+  outils: { titre: 'Les outils', texte: "Un logiciel fait pour votre métier, où des agents font l'essentiel du travail." },
+};
+const OFFRE = PARCOURS.filter(e => e.id in ANCRES).map(({ id, titre, texte }) => ({ id, titre, texte, lien: ANCRES[id], ...MOTS[id] }));
+
+const MOIS = NOUVEAUTES.slice(0, 3).map(({ id, titre, texte }, i) => ({ id, titre, texte, duree: `Mois ${i + 1}` }));
 
 export function Accueil({ B, contact, pages }) {
   const L = (chemin, ancre) => lien(B, pages, chemin, ancre);
