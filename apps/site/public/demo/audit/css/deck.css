@@ -380,7 +380,7 @@ i.k0 { background: var(--k0); } i.k1 { background: var(--k1); } i.k2 { backgroun
 
 /* ---------- 10. data ---------- */
 /* the diagram itself is public/schema-donnees/, shared with /donnees-ia/: here only its place and its sizes on a slide */
-.donnees { flex: 1 0 auto; display: grid; align-content: center; --sd-graisse: 500; --sd-rang: 14px; --sd-ic-large: 58px; }
+.donnees { flex: 1 0 auto; display: grid; align-content: center; --sd-graisse: 500; --sd-rang: 12px; --sd-ic-large: 58px; --sd-appel-large: 18px; }
 @media (min-width: 861px) {
   .donnees .sd-fig { gap: 22px; }
   .donnees .sd-grille, .donnees .sd-trajet { --sd-nom: clamp(17px, 1.35vw, 19.5px); --sd-petit: clamp(14.5px, 1.05vw, 15.5px); --sd-pas-texte: clamp(14.5px, 1.1vw, 16px); }
@@ -388,14 +388,18 @@ i.k0 { background: var(--k0); } i.k1 { background: var(--k1); } i.k2 { backgroun
   .donnees .sd-zone-nom { margin-bottom: 12px; }
 }
 @media (min-width: 861px) and (max-height: 820px) {
-  .donnees { --sd-ic-large: 44px; --sd-rang: 4px; }
+  .donnees { --sd-ic-large: 44px; --sd-rang: 4px; --sd-appel-large: 12px; }
   .donnees .sd-fig { gap: 12px; }
   .donnees .sd-grille, .donnees .sd-trajet { --sd-nom: 16.5px; --sd-petit: 14px; --sd-pas-texte: 14px; --sd-logo: 22px; }
   .donnees .sd-grille { padding-top: 16px; }
   .donnees .sd-zone { margin-top: -16px; }
   .donnees .sd-zone-nom { margin-bottom: 6px; }
-  .donnees .sd-txt:not(.sd-dehors) { padding-top: 6px; }
-  .donnees .sd-txt:not(.sd-dehors) .sd-logos { position: absolute; top: 4px; right: 0; margin: 0; }
+  .donnees .sd-txt:not(.sd-dehors):not(.sd-dessus):not(.sd-entre) { padding-top: 6px; }
+}
+@media (min-width: 861px) and (max-width: 1239px) {
+  .donnees .sd-grille, .donnees .sd-trajet { --sd-nom: 15.5px; --sd-petit: 13px; --sd-pas-texte: 13.5px; }
+  .donnees .sd-zone-nom, .donnees .sd-trajet-nom { font-size: 18px; }
+  .donnees .sd-trajet-nom { margin-bottom: 8px; }
 }
 
 /* ---------- 11. years ---------- */

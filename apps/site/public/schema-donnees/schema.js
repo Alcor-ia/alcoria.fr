@@ -1,14 +1,15 @@
-// The data-flow diagram, shared by /donnees-ia/, /outils-sur-mesure/ and slide « Vos données » of public/demo/audit/:
-// a static page that cannot import React, hence plain DOM. Its content lives only in donnees.json.
+// The diagram of the data and of the work, shared by /donnees-ia/, /outils-sur-mesure/ and slide « Vos données » of
+// public/demo/audit/: a static page that cannot import React, hence plain DOM. Its content lives only in donnees.json.
 // Use: <link rel="stylesheet" href="…/schema-donnees/schema.css"> <div data-schema-donnees data-trajet="mails"></div>
 //      <script type="module" src="…/schema-donnees/schema.js"></script>
-// One lane per level of sensitivity; a node may span several lanes. Packets run while the diagram is on screen.
+// Agents are boxes on three lanes, one per level of sensitivity; models are the boxes an agent calls.
+// A link is one straight stroke between two boxes that face each other. Packets run while the diagram is on screen.
 // A slide sets data-joue on the element each time it shows it.
 const ICI = new URL('./', import.meta.url);
 const LOGOS = new URL('../logos/', import.meta.url);
 const SVG = 'http://www.w3.org/2000/svg';
 const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const VITESSE = 105, PAUSE = 0.5, ECART = 2.3, FONDU = 12;
+const VITESSE = 105, PAUSE = 0.45, ECART = 3.2, FONDU = 12, PAR_LIEN = 4;
 
 const el = (tag, cls, txt) => {
   const e = document.createElement(tag);
@@ -33,6 +34,8 @@ const logos = (ids, cls) => {
   for (const id of ids) l.append(img(id, 'sd-logo'));
   return l;
 };
+const genre = p => `sd-n${p.niveau ?? 0}${p.anonyme ? ' sd-anonyme' : ''}`;
+const milieu = (a0, a1, b0, b1) => Math.min(a1, b1) > Math.max(a0, b0) ? (Math.max(a0, b0) + Math.min(a1, b1)) / 2 : null;
 
 function construire(racine, d) {
   racine.textContent = '';
@@ -40,13 +43,10 @@ function construire(racine, d) {
   const fig = el('figure', 'sd-fig');
   fig.setAttribute('aria-label', d.titre);
   const grille = el('div', 'sd-grille');
-  grille.style.setProperty('--sd-cols', Math.max(...d.noeuds.map(n => n.col)));
-  grille.style.setProperty('--sd-voies', d.voies.length);
   const svg = trace('svg', 'sd-traits');
   svg.setAttribute('aria-hidden', 'true');
   grille.append(svg);
 
-  const sources = new Set(d.voies.map(v => v.arrets[0]));
   const noeuds = new Map(), zones = new Map();
   let rang = 1, dehors = false;
   for (const n of d.noeuds) {
@@ -65,26 +65,45 @@ function construire(racine, d) {
       zones.set(z.id, zz);
     }
     const [v1, v2 = v1] = [].concat(n.voie);
-    const lieu = `${z ? '' : ' sd-dehors'}${!z && !dehors && zones.size ? ' sd-sortie' : ''}`;
+    const lieu = `${z ? '' : ' sd-dehors'}${!z && !dehors && zones.size ? ' sd-sortie' : ''}${n.entreVoies ? ' sd-entre' : ''}`;
     dehors ||= !z;
-    const ic = el('span', `sd-ic${sources.has(n.id) ? '' : ' sd-ia'}${lieu}`);
-    ic.append(img(n.icone, 'sd-icone'));
-    const txt = el('span', `sd-txt${lieu}`);
-    txt.append(el('b', '', n.nom), el('small', '', n.texte));
+    const place = e => {
+      e.style.setProperty('--c', n.col);
+      e.style.setProperty('--v1', v1);
+      e.style.setProperty('--v2', v2);
+      e.style.setProperty('--r', rang);
+      return e;
+    };
+    const ics = n.sources
+      ? n.sources.map((s, i) => {
+        const ic = place(el('span', 'sd-ic sd-source'));
+        ic.style.setProperty('--v1', v1 + i);
+        ic.style.setProperty('--v2', v1 + i);
+        ic.append(img(s, 'sd-icone'));
+        return ic;
+      })
+      : [place(el('span', `sd-ic sd-case${n.modele ? ' sd-modele' : ''}${lieu}`))];
+    if (!n.sources) ics[0].append(img(n.icone, 'sd-icone'));
+    const txt = place(el('span', `sd-txt${lieu}${n.texteDessus ? ' sd-dessus' : ''}${z && (n.texteDessus || v2 === 3) && !n.entreVoies ? ' sd-double' : ''}`));
+    txt.append(el('b', '', n.nom));
+    if (n.recoit) {
+      const r = el('span', 'sd-recus');
+      for (const p of n.recoit) {
+        const un = el('span', 'sd-recu');
+        un.append(el('i', `sd-pt ${genre(p)}`), p.nom);
+        r.append(un);
+      }
+      txt.append(r);
+    }
+    txt.append(el('small', '', n.texte));
     if (n.logos || n.hebergeurs) {
       const l = el('span', 'sd-logos');
       if (n.logos) l.append(logos(n.logos, 'sd-groupe'));
       if (n.hebergeurs) l.append(logos(n.hebergeurs, 'sd-groupe'));
       txt.append(l);
     }
-    for (const e of [ic, txt]) {
-      e.style.setProperty('--c', n.col);
-      e.style.setProperty('--v1', v1);
-      e.style.setProperty('--v2', v2);
-      e.style.setProperty('--r', rang);
-    }
-    grille.append(ic, txt);
-    noeuds.set(n.id, { ...n, ic });
+    grille.append(...ics, txt);
+    noeuds.set(n.id, { ...n, ics, ic: ics.at(-1) });
     if (z) { const zz = zones.get(z.id); zz.c1 = Math.min(zz.c1, n.col); zz.c2 = Math.max(zz.c2, n.col); zz.r2 = rang; }
     rang++;
   }
@@ -100,25 +119,25 @@ function construire(racine, d) {
     if (!noeuds.has(id)) throw new Error(`schema-donnees : nœud inconnu « ${id} »`);
     return noeuds.get(id);
   };
+  const reperes = d.noeuds.find(n => n.sources);
 
-  const voies = d.voies.map((v, k) => {
-    const arrets = v.arrets.map(noeud);
-    const troncons = arrets.slice(1).map(b => {
-      const p = trace('line', `sd-trait sd-n${v.niveau}${b.accord ? ' sd-accord' : ''}`);
+  const liens = d.liens.map(l => {
+    const a = noeud(l.de), b = noeud(l.vers), type = l.type || 'donnee';
+    const cls = `sd-trait sd-${type}${type === 'donnee' ? ` ${genre(l)}` : ''}${l.accord ? ' sd-accord' : ''}`;
+    const traits = (type === 'converge' ? a.ics : [a.ic]).map(ic => {
+      const p = trace('line', cls);
       svg.append(p);
-      return { p };
+      return { p, ic, paquets: [] };
     });
-    // a packet stops at the last node, or one node earlier when the last one needs the owner's consent
-    const fins = [troncons.length, ...(arrets.at(-1).accord && troncons.length > 1 ? [troncons.length - 1] : [])];
-    return { ...v, k, arrets, troncons, fins, anonyme: v.anonymise ? arrets.indexOf(noeud(v.anonymise)) : Infinity, paquets: [] };
+    return { ...l, a, b, type, traits };
   });
   if (!calme) {
-    for (const v of voies) {
-      for (let i = 0; i < 8; i++) {
-        const c = trace('circle', `sd-paquet sd-n${v.niveau}`);
-        c.setAttribute('r', 5);
+    for (const t of liens.flatMap(l => l.traits)) {
+      for (let i = 0; i < PAR_LIEN; i++) {
+        const c = trace('rect', 'sd-paquet');
+        for (const [k, v] of [['x', -5], ['y', -5], ['width', 10], ['height', 10]]) c.setAttribute(k, v);
         svg.append(c);
-        v.paquets.push(c);
+        t.paquets.push(c);
       }
     }
   }
@@ -149,59 +168,66 @@ function construire(racine, d) {
   }
   racine.append(fig);
 
-  // u runs along the reading direction (x when the diagram is wide, y when it is stacked), w across it
-  let xy = null;
+  let pret = false;
   const mesurer = () => {
     const g = grille.getBoundingClientRect();
     if (!g.width) return;
     const debout = getComputedStyle(grille).getPropertyValue('--sd-sens').trim() === 'v';
-    xy = (u, w) => debout ? [w, u] : [u, w];
+    const boite = ic => {
+      const r = ic.getBoundingClientRect();
+      return { x0: r.left - g.left, x1: r.right - g.left, y0: r.top - g.top, y1: r.bottom - g.top, cx: r.left + r.width / 2 - g.left, cy: r.top + r.height / 2 - g.top };
+    };
     svg.setAttribute('viewBox', `0 0 ${g.width} ${g.height}`);
-    for (const n of noeuds.values()) {
-      const r = n.ic.getBoundingClientRect();
-      n.g = debout
-        ? { u0: r.top - g.top, u1: r.bottom - g.top, w: r.left + r.width / 2 - g.left }
-        : { u0: r.left - g.left, u1: r.right - g.left, w: r.top + r.height / 2 - g.top };
+    const voies = reperes ? noeuds.get(reperes.id).ics.map(ic => { const r = boite(ic); return debout ? r.cx : r.cy; }) : [];
+    const arrivee = new Map(), rappel = new Map();
+    for (const type of ['converge', 'donnee', 'appel', 'travail']) {
+      for (const l of liens) {
+        if (l.type !== type) continue;
+        const b = boite(l.b.ic), depart = (arrivee.get(l.de) ?? -PAUSE) + PAUSE + (type === 'travail' ? rappel.get(l.de) ?? 0 : 0);
+        for (const t of l.traits) {
+          const a = boite(t.ic);
+          let s = null;
+          if (l.large && debout) s = null;
+          else if (type === 'converge') s = debout ? [a.cx, a.y1, b.cx, b.y0] : [a.x1, a.cy, b.x0, b.cy];
+          else {
+            const voie = l.voie && voies[l.voie - 1];
+            const y = !debout && voie ? voie : milieu(a.y0, a.y1, b.y0, b.y1), x = debout && voie ? voie : milieu(a.x0, a.x1, b.x0, b.x1);
+            if (y !== null) s = a.x1 <= b.x0 ? [a.x1, y, b.x0, y] : [a.x0, y, b.x1, y];
+            else if (x !== null) s = a.y1 <= b.y0 ? [x, a.y1, x, b.y0] : [x, a.y0, x, b.y1];
+          }
+          t.p.style.display = s ? '' : 'none';
+          t.s = s;
+          if (!s) continue;
+          ['x1', 'y1', 'x2', 'y2'].forEach((k, i) => t.p.setAttribute(k, s[i]));
+          t.long = Math.hypot(s[2] - s[0], s[3] - s[1]);
+          t.duree = t.long / VITESSE;
+          t.depart = depart;
+          arrivee.set(l.vers, Math.max(arrivee.get(l.vers) ?? 0, depart + t.duree));
+          if (type === 'appel') rappel.set(l.de, Math.max(rappel.get(l.de) ?? 0, 2 * t.duree + 2 * PAUSE));
+        }
+      }
     }
-    for (const v of voies) {
-      v.w = v.arrets[0].g.w;
-      v.troncons.forEach((t, i) => {
-        t.u0 = v.arrets[i].g.u1;
-        t.u1 = v.arrets[i + 1].g.u0;
-        const [x1, y1] = xy(t.u0, v.w), [x2, y2] = xy(t.u1, v.w);
-        for (const [a, val] of [['x1', x1], ['y1', y1], ['x2', x2], ['y2', y2]]) t.p.setAttribute(a, val);
-      });
-    }
+    pret = true;
   };
 
   const peindre = s => {
-    if (!xy) return;
-    for (const v of voies) {
-      const depart = s - v.k * ECART / voies.length, dernier = Math.floor(depart / ECART);
-      v.paquets.forEach((c, i) => {
-        const k = dernier - i;
-        let reste = depart - k * ECART, ou = null, opacite = 0, anonyme = false;
-        if (k >= 0) {
-          const fin = v.fins[k % 3 === 2 ? 0 : v.fins.length - 1];
-          for (let j = 0; j < fin; j++) {
-            const t = v.troncons[j], long = t.u1 - t.u0, duree = long / VITESSE;
-            if (reste < duree) {
-              const fait = reste * VITESSE;
-              ou = xy(t.u0 + fait, v.w);
-              opacite = Math.min(1, fait / FONDU, (long - fait) / FONDU);
-              anonyme = j >= v.anonyme;
-              break;
-            }
-            reste -= duree + PAUSE;
-            if (reste < 0) break;
-          }
-        }
-        c.style.opacity = opacite;
-        if (!ou) return;
-        c.setAttribute('cx', ou[0]);
-        c.setAttribute('cy', ou[1]);
-        c.classList.toggle('sd-anonyme', anonyme);
-      });
+    if (!pret) return;
+    for (const l of liens) {
+      for (const t of l.traits) {
+        const total = t.s ? (l.type === 'appel' ? 2 * t.duree + PAUSE : t.duree) : 0;
+        const dernier = Math.floor((s - t.depart) / ECART);
+        t.paquets.forEach((c, i) => {
+          const k = dernier - i, reste = s - t.depart - k * ECART;
+          if (!t.s || k < 0 || reste >= total || (l.accord && k % 3) || (reste >= t.duree && reste < t.duree + PAUSE)) { c.style.opacity = 0; return; }
+          const retour = reste > t.duree, fait = (retour ? total - reste : reste) * VITESSE, f = fait / t.long;
+          const travail = retour || l.type === 'travail';
+          const p = l.type === 'appel' ? l.porte[k % l.porte.length] : l;
+          c.style.opacity = Math.min(1, fait / FONDU, (t.long - fait) / FONDU);
+          c.setAttribute('class', `sd-paquet ${travail ? 'sd-rendu' : l.type === 'converge' ? 'sd-n0' : genre(p)}`);
+          c.setAttribute('rx', travail ? 1.5 : 5);
+          c.setAttribute('transform', `translate(${t.s[0] + (t.s[2] - t.s[0]) * f} ${t.s[1] + (t.s[3] - t.s[1]) * f})${travail ? ' rotate(45)' : ''}`);
+        });
+      }
     }
   };
 

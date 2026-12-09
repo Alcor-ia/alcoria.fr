@@ -1,6 +1,6 @@
 import schema from '../../public/schema-donnees/donnees.json';
 
-/** the data-flow diagram of public/schema-donnees/, drawn by its schema.js; trajet: the id of the numbered path
+/** the diagram of public/schema-donnees/ (one task, its agents, the models they call), drawn by its schema.js; trajet: the id of the numbered path
     written under it (donnees.json, `trajets`). Until the script runs, and without JavaScript, the page shows its text */
 export function SchemaDonnees({ B = '', trajet = schema.trajets[0].id }) {
   const t = schema.trajets.find(x => x.id === trajet);
