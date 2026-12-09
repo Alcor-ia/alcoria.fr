@@ -18,7 +18,7 @@ export const DEMANDES = {
   formation: "Bonjour, je souhaite une formation à l'IA pour mon équipe.",
   outils: 'Bonjour, je souhaite un outil sur mesure.',
   agent: 'Bonjour, je souhaite confier une tâche à un agent.',
-  suivi: 'Bonjour, je souhaite un suivi chaque mois.',
+  suivi: 'Bonjour, je souhaite recevoir le rapport mensuel.',
   donnees: "Bonjour, j'ai une question sur mes données et l'IA.",
 };
 

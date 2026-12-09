@@ -1,0 +1,26 @@
+{
+  "titre": "Un agent appelle le modèle d'IA qui convient à sa tâche : chez vous, en Europe ou aux États-Unis",
+  "agent": { "nom": "Un agent, une tâche", "texte": "Selon la tâche et les données, il appelle un ou plusieurs modèles d'IA." },
+  "lieux": [
+    { "id": "chez-vous", "nom": "Chez vous", "texte": "Modèles locaux. Le confidentiel ne sort jamais.", "icone": "serveur", "logos": ["mistral"] },
+    { "id": "europe", "nom": "En Europe", "texte": "Modèles puissants, chez Azure et AWS.", "icone": "europe", "logos": ["azure", "aws"] },
+    { "id": "etats-unis", "nom": "Aux États-Unis", "texte": "Les plus puissants, pour les tâches très complexes.", "icone": "monde", "logos": ["claude", "openai"] }
+  ],
+  "exemple": {
+    "nom": "Exemple : un agent a besoin d'un document sensible",
+    "etapes": [
+      { "lieu": "chez-vous", "icone": "document-sensible", "nom": "Un document sensible" },
+      { "lieu": "chez-vous", "icone": "anonymisation", "nom": "Un modèle local l'anonymise" },
+      { "lieu": "etats-unis", "icone": "claude", "nom": "L'agent le reçoit", "texte": "Il tourne sur Opus 5.5." }
+    ],
+    "passage": { "icone": "document", "nom": "Document anonymisé" }
+  },
+  "precisions": {
+    "outil": [
+      { "titre": "Vos documents", "texte": "Un modèle que nous préparons pour votre entreprise, ou branché sur vos documents (RAG)." },
+      { "titre": "Des agents sur mesure", "texte": "Open source comme Hermes, déjà dans un outil connu (Claude, Mistral, Codex), ou construits pour vous.", "logos": ["hermes", "claude", "mistral", "codex"] },
+      { "titre": "Un petit modèle dédié, près des données", "texte": "Mistral, sur votre serveur." },
+      { "titre": "Un grand modèle, avec un contrôle de ce qui sort", "texte": "En Europe, chez Azure ou AWS." }
+    ]
+  }
+}

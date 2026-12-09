@@ -29,7 +29,7 @@ function Meta({ c, auteur, dateFr, iso }) {
   if (!auteur || !c.date) return null;
   return (
     <p className="article-meta">
-      <a href={auteur.linkedin} rel="author noopener">{auteur.nom}</a> · <time dateTime={iso(c.date)}>{dateFr(c.date)}</time>
+      <a href={auteur.site} rel="author noopener">{auteur.nom}</a> · <time dateTime={iso(c.date)}>{dateFr(c.date)}</time>
       {c.maj && <> · mis à jour le <time dateTime={iso(c.maj)}>{dateFr(c.maj)}</time></>}
       {c.minutes && <> · {c.minutes} min</>}
     </p>

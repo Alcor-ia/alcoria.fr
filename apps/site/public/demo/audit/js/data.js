@@ -6,11 +6,11 @@ window.FICTIF = (function () {
   const consultant = [
     { t: 'Mener les missions chez les clients', h: 20, c: 0 },
     { t: 'Écrire les rapports', h: 6, c: 1 },
-    { t: 'Mettre les rapports à la forme du cabinet', h: 5, c: 3, pese: true },
-    { t: "Rédiger les comptes rendus d'entretien", h: 3, c: 4, pese: true },
-    { t: 'Saisir ses temps dans le tableur', h: 1, c: 4 },
+    { t: 'Mettre les rapports à la forme du cabinet', h: 5, c: 3, pese: true, r: 'La mise en forme des rapports' },
+    { t: "Rédiger les comptes rendus d'entretien", h: 3, c: 4, pese: true, r: 'Les comptes rendus' },
+    { t: 'Saisir ses temps dans le tableur', h: 1, c: 4, r: 'La saisie des temps' },
   ];
-  // ia: hours per category once the agents work.
+  // ia: hours per category once the agents work. r on a task: the agents take it over, and its short name in the list of the map.
   const personnes = [
     { id: 'claire', nom: 'Claire', poste: 'Dirigeante du cabinet', ia: [14, 4, 17, 0, 0], taches: [
       { t: 'Suivre les clients', h: 12, c: 0 },
@@ -22,7 +22,7 @@ window.FICTIF = (function () {
     { id: 'paul', nom: 'Paul', poste: 'Développement commercial', ia: [20, 11, 0, 0, 4], taches: [
       { t: 'Rencontrer les prospects', h: 14, c: 0 },
       { t: "Répondre aux appels d'offres", h: 8, c: 1 },
-      { t: "Retrouver les références d'anciennes missions", h: 6, c: 4, pese: true },
+      { t: "Retrouver les références d'anciennes missions", h: 6, c: 4, pese: true, r: 'Les références à retrouver' },
       { t: 'Relancer les prospects', h: 4, c: 4 },
       { t: 'Tenir le fichier clients', h: 3, c: 4 },
     ] },
@@ -30,9 +30,9 @@ window.FICTIF = (function () {
       { t: 'Mener ses missions', h: 14, c: 0 },
       { t: 'Suivre les consultants', h: 8, c: 2 },
       { t: 'Planifier les missions', h: 6, c: 2 },
-      { t: 'Mettre ses rapports à la forme du cabinet', h: 4, c: 3, pese: true },
-      { t: "Rédiger les comptes rendus d'entretien", h: 2, c: 4, pese: true },
-      { t: 'Saisir ses temps dans le tableur', h: 1, c: 4 },
+      { t: 'Mettre ses rapports à la forme du cabinet', h: 4, c: 3, pese: true, r: 'La mise en forme des rapports' },
+      { t: "Rédiger les comptes rendus d'entretien", h: 2, c: 4, pese: true, r: 'Les comptes rendus' },
+      { t: 'Saisir ses temps dans le tableur', h: 1, c: 4, r: 'La saisie des temps' },
     ] },
     { id: 'leo', nom: 'Léo', poste: 'Consultant, équipe des missions', ia: [24, 9, 0, 1, 1], taches: consultant },
     { id: 'nadia', nom: 'Nadia', poste: 'Consultante, équipe des missions', ia: [24, 9, 0, 1, 1], taches: consultant },
@@ -41,7 +41,7 @@ window.FICTIF = (function () {
     { id: 'sarah', nom: 'Sarah', poste: 'Consultante, équipe des missions', ia: [24, 9, 0, 1, 1], taches: consultant },
     { id: 'julie', nom: 'Julie', poste: 'Assistante, administration', ia: [11, 4, 11, 3, 6], taches: [
       { t: 'Accueil et téléphone', h: 8, c: 0 },
-      { t: 'Reprendre la mise en page des rapports', h: 7, c: 3, pese: true },
+      { t: 'Reprendre la mise en page des rapports', h: 7, c: 3, pese: true, r: 'La mise en page des rapports' },
       { t: 'Courrier et commandes', h: 6, c: 4 },
       { t: 'Organiser les déplacements', h: 5, c: 2 },
       { t: 'Préparer les dossiers de mission', h: 5, c: 3 },
@@ -51,7 +51,7 @@ window.FICTIF = (function () {
       { t: 'Comptabilité et paie, avec le cabinet comptable', h: 12, c: 2 },
       { t: 'Établir les factures', h: 8, c: 2 },
       { t: 'Achats et contrats', h: 5, c: 2 },
-      { t: 'Recopier les temps du tableur dans le logiciel de facturation', h: 4, c: 4, pese: true },
+      { t: 'Recopier les temps du tableur dans le logiciel de facturation', h: 4, c: 4, pese: true, r: 'La recopie des temps' },
       { t: 'Relancer les factures impayées', h: 3, c: 0 },
       { t: 'Tableau de bord du mois', h: 3, c: 1 },
     ] },
@@ -102,13 +102,13 @@ window.FICTIF = (function () {
       },
     },
     M: {
-      cadre: [360, 600], boite: [66, 214, 152, 96, 78, 300],
-      zones: [[0, 0, 360, 80, 'Extérieur', 12, 17], [0, 80, 360, 0, 'Vos équipes', 12, 102], [0, 350, 360, 78, 'Agents', 12, 366, 'voie'], [0, 446, 360, 154, 'Données et outils', 12, 463]],
+      cadre: [360, 610], boite: [52, 214, 186, 96, 84, 300],
+      zones: [[0, 0, 360, 80, 'Extérieur', 12, 17], [0, 80, 360, 0, 'Vos équipes', 12, 102], [0, 350, 360, 78, 'Agents', 12, 366, 'voie'], [0, 440, 360, 170, 'Données et outils', 12, 457]],
       noeuds: {
-        acheteurs: [62, 56, 't'], clients: [180, 56, 't'], comptable: [298, 56, 't'],
-        paul: [50, 180, 'tl'], claire: [122, 140, 'tl'], marc: [104, 242, 'b'], consultants: [176, 242, 'b'], julie: [270, 252, 'r'], karim: [336, 156, 'tl'],
+        acheteurs: [74, 60, 't'], clients: [180, 60, 't'], comptable: [290, 60, 't'],
+        paul: [50, 180, 'tl'], claire: [122, 144, 'tl'], marc: [92, 242, 'b'], consultants: [178, 242, 'b'], julie: [278, 256, 't'], karim: [336, 160, 'tl'],
         offres: [70, 394, 'l'], ecrits: [186, 394, 'l'], chiffres: [316, 394, 'bl'],
-        fichier: [36, 488, 'b'], anciens: [100, 548, 'b'], dossiers: [170, 488, 'b'], texte: [208, 548, 'b'], modele: [246, 488, 'b'], tableur: [285, 548, 'b'], factu: [326, 488, 'b'],
+        fichier: [30, 498, 'b'], anciens: [66, 556, 'b'], dossiers: [108, 498, 'b'], texte: [150, 556, 'b'], modele: [197, 498, 'b'], tableur: [248, 556, 'b'], factu: [303, 498, 'b'],
       },
     },
   };
@@ -185,24 +185,26 @@ window.FICTIF = (function () {
   ];
   // ia: estimated hours once the agents work, from the same sums as the report slide (s-rapport).
   const temps = [
-    { t: 'Mettre les rapports à la forme du cabinet', h: 36, ia: 5, qui: 'Les six consultants et Julie', pese: true },
-    { t: "Rédiger les comptes rendus d'entretien", h: 17, ia: 4, qui: 'Les six consultants', pese: true },
-    { t: 'Saisir puis recopier les temps', h: 10, ia: 2, qui: 'Les six consultants et Karim', pese: true },
-    { t: "Répondre aux appels d'offres", h: 8, ia: 8, qui: 'Paul' },
-    { t: "Retrouver les références d'anciennes missions", h: 6, ia: 1, qui: 'Paul', pese: true },
-    { t: "Relire les rapports avant l'envoi", h: 6, ia: 6, qui: 'Claire', pese: true },
-    { t: 'Planifier les missions', h: 6, ia: 6, qui: 'Marc' },
-    { t: 'Relancer les factures impayées', h: 3, ia: 3, qui: 'Karim' },
+    { t: 'Mettre les rapports à la forme du cabinet', h: 36, ia: 5, pese: true },
+    { t: "Rédiger les comptes rendus d'entretien", h: 17, ia: 4, pese: true },
+    { t: 'Saisir puis recopier les temps', h: 10, ia: 2, pese: true },
+    { t: "Répondre aux appels d'offres", h: 8, ia: 8 },
+    { t: "Retrouver les références d'anciennes missions", h: 6, ia: 1, pese: true },
+    { t: "Relire les rapports avant l'envoi", h: 6, ia: 6, pese: true },
+    { t: 'Planifier les missions', h: 6, ia: 6 },
+    { t: 'Relancer les factures impayées', h: 3, ia: 3 },
   ];
-  // what Claire put first, and how many of the ten people named each subject
+  // Claire's two rankings, asked on the first morning, and the first five lines of the survey, in hours per week for the whole firm.
+  // ia: a task the agents take over.
   const priorites = {
-    direction: ["Les appels d'offres", 'Le planning des missions', 'La mise en forme des rapports', 'La saisie des temps', 'Les comptes rendus'],
-    equipes: [
-      { t: 'La mise en forme des rapports', n: 7 },
-      { t: 'Les comptes rendus', n: 6 },
-      { t: 'La saisie des temps', n: 4 },
-      { t: "Les appels d'offres", n: 1 },
-      { t: 'Le planning des missions', n: 1 },
+    pense: ['Les missions chez les clients', "L'écriture des rapports", "Les appels d'offres", 'Le planning des missions', 'La mise en forme des rapports'],
+    voulu: ['Les missions chez les clients', 'Le suivi des clients', "Les appels d'offres", "L'écriture des rapports", 'Le suivi des consultants'],
+    releves: [
+      { t: 'Les missions chez les clients', h: 114 },
+      { t: 'La mise en forme des rapports', h: 36, ia: true },
+      { t: "L'écriture des rapports", h: 30 },
+      { t: 'Les comptes rendus', h: 17, ia: true },
+      { t: 'Les rendez-vous avec les prospects', h: 14 },
     ],
   };
   // x: effort to set up (0 simple, 1 long). y: time concerned (0 little, 1 a lot).

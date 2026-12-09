@@ -1,15 +1,29 @@
 import { Button } from './ui/button.jsx';
 import { Scene } from './Scene.jsx';
 import { lien, Preuve, Bloc, DemoAudit, DemoOutil } from './Offre.jsx';
-import { logiciels, fournisseurs, outilsIA } from './logos.js';
-import tailles from './logos-tailles.json';
+import { Frise } from './Frise.jsx';
+import { Defile, Bande, fournisseurs, outilsIA } from './Logos.jsx';
 import { Marque } from './Marque.jsx';
+import cfg from '../../site.config.json';
+import { PARCOURS, NOUVEAUTES } from './commun.js';
 
 // The landing as a path: the hook, two readers (the manager, then anyone who uses ChatGPT), the software the AI
 // plugs into, then each offer once, in a few lines, with its example shown in place (the audit document, the
 // report editor) and a link to its own page, which holds the long text; who they are, the prices and the contact.
 // Each section names itself for the side index (data-sommaire, js/sommaire.js). Facts: Base Alcoria and
 // .claude/rules/copy.md.
+
+// the path and the months of the report come from commun.js; the landing keeps its own words for three steps
+const ANCRES = { 'rendez-vous': undefined, audit: '#audit', formation: '#formation', outils: '#outils', 'rapport-mensuel': '#suivi' };
+const MOTS = {
+  audit: { titre: "L'audit" },
+  formation: { texte: "Que chacun comprenne l'IA, et ce qu'elle va changer dans son travail." },
+  outils: { titre: 'Les outils', texte: "Un logiciel fait pour votre métier, où des agents font l'essentiel du travail." },
+};
+const OFFRE = PARCOURS.filter(e => e.id in ANCRES).map(({ id, titre, texte }) => ({ id, titre, texte, lien: ANCRES[id], ...MOTS[id] }));
+
+const MOIS = NOUVEAUTES.slice(0, 3).map(({ id, titre, texte }, i) => ({ id, titre, texte, duree: `Mois ${i + 1}` }));
+
 export function Accueil({ B, contact, pages }) {
   const L = (chemin, ancre) => lien(B, pages, chemin, ancre);
   const Vers = ({ chemin, children }) => pages?.[chemin] && <a href={`${B}${chemin}`}>{children} <span aria-hidden="true">→</span></a>;
@@ -63,13 +77,7 @@ export function Accueil({ B, contact, pages }) {
 
       {/* the offers, each once. The view on AI is the partners' (Base Alcoria) */}
       <Bloc id="offre" nom="Notre offre" titre={<>Ce que nous mettons en place chez&nbsp;vous</>} dessous={
-        <ol className="frise frise-courte frise-cinq frise-pile">
-          <li><h3>Le premier rendez-vous</h3><p>Deux heures gratuites pour comprendre où vous en êtes avec l'IA, et ce que vous en&nbsp;attendez.</p></li>
-          <li><h3><a href="#audit">L'audit<span aria-hidden="true">&nbsp;→</span></a></h3><p>Savoir qui fait quoi chez vous, et où l'IA vous fait gagner du&nbsp;temps.</p></li>
-          <li><h3><a href="#formation">La formation<span aria-hidden="true">&nbsp;→</span></a></h3><p>Que chacun comprenne l'IA, et ce qu'elle va changer dans son&nbsp;travail.</p></li>
-          <li><h3><a href="#outils">Les outils<span aria-hidden="true">&nbsp;→</span></a></h3><p>Un logiciel fait pour votre métier, où des agents font l'essentiel du&nbsp;travail.</p></li>
-          <li><h3><a href="#suivi">Le suivi<span aria-hidden="true">&nbsp;→</span></a></h3><p>Chaque mois, un rapport sur ce qui change dans l'IA, et ce que ça change chez&nbsp;vous.</p></li>
-        </ol>
+        <Frise B={B} etapes={OFFRE} courte colonnes={5} />
       }>
         <p>L'IA transforme tellement une entreprise qu'il faut prendre le temps de réfléchir à la façon de l'y introduire. Notre offre est un parcours, et vous en choisissez les&nbsp;étapes.</p>
       </Bloc>
@@ -125,19 +133,14 @@ export function Accueil({ B, contact, pages }) {
           <a className="demo-outil-lien" href={`${B}demo/outil/`} target="_blank" rel="noopener">Ouvrir la démo en plein écran <span aria-hidden="true">→</span></a>
         </p>
       </>}>
-        <p>Un outil sur mesure est un logiciel fait pour votre métier. Vos salariés donnent leurs consignes sur un écran simple, et des agents font l'essentiel du travail. En voici un&nbsp;exemple.</p>
+        <p>Un outil sur mesure est un logiciel fait pour votre métier. Vos salariés donnent leurs consignes dans une interface adaptée, et des agents font l'essentiel du travail. En voici un&nbsp;exemple.</p>
       </Bloc>
 
-      <Bloc id="suivi" nom="Le suivi" inverse titre={<>Et chaque mois, nous suivons l'IA pour&nbsp;vous</>} dessous={<>
-        <p className="exemple-note">Des nouveautés de ces derniers mois, qui comptent, ou pas, pour votre&nbsp;entreprise.</p>
-        <ol className="frise frise-courte frise-pile">
-          <li><h3>GPT‑Live‑1</h3><p className="frise-duree">Mois 1</p><p>Un nouveau modèle d'IA qui tient une discussion à voix haute, en temps réel. Nous proposons de l'essayer pour l'accueil&nbsp;téléphonique.</p></li>
-          <li><h3>GPT‑6.2 Astra</h3><p className="frise-duree">Mois 2</p><p>Un modèle 20&nbsp;% moins cher que le précédent, et plus performant. Nous proposons de le brancher sur vos&nbsp;outils.</p></li>
-          <li><h3>Grok Build</h3><p className="frise-duree">Mois 3</p><p>Un outil pour les développeurs, donc du bruit pour un cabinet de conseil. Nous faisons le tri, pour que vous ne passiez pas votre temps à suivre l'actualité de&nbsp;l'IA.</p></li>
-        </ol>
+      <Bloc id="suivi" nom="Le rapport mensuel" inverse titre={<>Et chaque mois, nous suivons l'IA pour&nbsp;vous</>} dessous={<>
+        <Frise B={B} etapes={MOIS} courte />
       </>}>
         <p>Nous regardons ce que chaque nouveauté change à ce que nous avons mis en place ensemble. Vous recevez un rapport, et une présentation faite pour votre entreprise. Nous proposons, vous&nbsp;décidez.</p>
-        <Detail chemin="suivi-ia/">Le détail du suivi</Detail>
+        <Detail chemin="suivi-ia/">Un exemple de rapport mensuel</Detail>
       </Bloc>
 
       {/* who they are (Base Alcoria, « Tom Andrieu » and « Gabriel Desbouis »): only what supports the mission; the rest is on /a-propos/ */}
@@ -149,15 +152,14 @@ export function Accueil({ B, contact, pages }) {
             <div>
               <h3 className="fort">Tom Andrieu</h3>
               <p>Directeur général. Il a recodé avec des agents IA d'anciennes applications qui servent des milliers d'utilisateurs. Du développement à la mise en ligne, du suivi au marketing automatisé, il sait mettre en œuvre toute la&nbsp;chaîne.</p>
-              <p><a href="https://www.linkedin.com/in/andrieu-tom/" rel="noopener">Tom sur LinkedIn <span aria-hidden="true">↗</span></a></p>
             </div>
             <div>
               <h3 className="fort">Gabriel Desbouis</h3>
               <p>Président. Il réfléchit à ce que l'IA change pour l'avenir des entreprises. Il connaît en profondeur le fonctionnement des modèles, les systèmes d'agents et leur&nbsp;déploiement.</p>
               {!pages?.['vision/'] && <p><a href="https://www.fellow.news/essai" rel="noopener">Son essai sur l'IA <span aria-hidden="true">↗</span></a></p>}
-              <p><a href="https://www.linkedin.com/in/gabriel-desbouis/" rel="noopener">Gabriel sur LinkedIn <span aria-hidden="true">↗</span></a></p>
             </div>
           </div>
+          <p className="lien-detail equipe-contact"><a href="#contact">Discutez avec nous <span aria-hidden="true">→</span></a></p>
         </div>
       </section>
 
@@ -184,43 +186,5 @@ export function Accueil({ B, contact, pages }) {
         </div>
       </section>
     </main>
-  );
-}
-
-function Logo({ B, id, nom }) {
-  const [l, h] = tailles[id];
-  return <img src={`${B}logos/${id}.webp`} alt="" title={nom} width={l} height={h} loading="lazy" decoding="async" style={{ width: `${l / 16}em` }} />;
-}
-
-function Defile({ B }) {
-  const rangs = [0, 1, 2].map(r => logiciels.filter((_, i) => i % 3 === r));
-  return (
-    <div className="logos3d">
-      <ul className="sr">{logiciels.map(t => <li key={t.id}>{t.nom}</li>)}</ul>
-      <div className="logos3d-rangs" aria-hidden="true">
-        {rangs.map((rang, r) => (
-          <div className="logos3d-rang" key={r}>
-            {[0, 1].map(copie => (
-              <div className="logos3d-suite" key={copie}>
-                {rang.map(t => <Logo B={B} key={t.id} {...t} />)}
-              </div>
-            ))}
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-function Bande({ B, nom, items, noms }) {
-  return (
-    <ul className={`bande${noms ? ' bande-noms' : ''}`} aria-label={nom}>
-      {items.map(t => (
-        <li key={t.id}>
-          <Logo B={B} {...t} />
-          <span className={noms && !t.typo ? undefined : 'sr'}>{t.nom}</span>
-        </li>
-      ))}
-    </ul>
   );
 }

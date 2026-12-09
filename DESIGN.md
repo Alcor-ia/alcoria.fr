@@ -234,7 +234,8 @@ Les tailles du front matter sont les maximums : sur le site, chaque titre suit u
 - Colonne de 1600 px au plus, gouttière de `clamp(20px, 4.5vw, 72px)` qui respecte les encoches des téléphones.
 - Sections espacées de `clamp(60px, 7vw, 112px)`. Bandes pleine largeur qui alternent papier et nuit.
 - Mises en page en deux colonnes (texte d'un côté, scène 3D pleine hauteur de l'autre), qui passent sur une colonne sous 900 px.
-- Paragraphes de 22 à 30 em de large. Une section porte un titre et au plus une ligne utile.
+- Une section porte un titre et au plus une ligne utile, puis un schéma, une frise ou une FAQ dépliante. Elle prend toute la largeur : un texte ne s'arrête pas à côté d'une moitié vide.
+- Une animation 3D a sa propre section : titre et texte à gauche, scène dans un carré net à droite, jamais dans un rond ni un fondu.
 - Barre du haut de 68 px, fixe, transparente en haut de page puis teintée et floutée.
 - Cibles tactiles de 44 px au moins. Testé de 320 × 568 à 2560 × 1440.
 
@@ -277,7 +278,8 @@ Tout texte visible suit `.claude/rules/copy.md`. L'essentiel :
 - **Preuve** (`preuve-nuit`) : à côté du bouton de l'accueil, la note et le nombre de personnes formées, chiffres en Sora 700, en or sur nuit et en encre sur papier, sans bordure ni fond.
 - **Liste de prix** (`tarifs`) : nom à gauche, montant à droite en Sora 800, filets entre les lignes, note « prix d'exemple » dessous.
 - **Liste d'offres** : titres h3 séparés par des filets, une phrase sous chacun.
-- **Étapes** : numéros dans des cercles cerclés d'or, reliés par un trait or que le défilement dessine.
+- **Frise** (`apps/site/src/app/Frise.jsx`) : numéros dans des cercles cerclés d'or, reliés par un trait or net que le défilement dessine et ne rembobine jamais. Elle peut bifurquer en Y (deux voies titrées sous l'étape d'un choix), revenir sur une étape (boucle) et finir sur une flèche vers une autre page. Le texte d'une étape reste sous son titre, à côté de son point.
+- **FAQ** (`apps/site/src/app/Faq.jsx`) : questions sous un petit « + » qui se déplie, filets de 1 px, sans carte.
 - **Champ** (`champ`) : sur nuit, filet `trait-nuit`, rayon 14 px, l'or au focus.
 - **Lien suite** : grand lien Sora 800 vers l'offre suivante, soulignement or au survol, flèche en encre.
 - **Marque citée** : quand le texte nomme un logiciel, son petit logo 3D le précède et tourne une fois au survol (`apps/site/src/app/Marque.jsx`).

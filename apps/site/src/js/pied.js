@@ -73,7 +73,7 @@ if (pied) {
     }
     // fit the word to the box whatever the font metrics did, then move to centred screen units
     let a0 = Infinity, a1 = -Infinity; for (const q of pts) { if (q.x < a0) a0 = q.x; if (q.x > a1) a1 = q.x; }
-    const sc = Math.min(1, ow * .94 / (a1 - a0)) * k, mx = (a0 + a1) / 2;
+    const sc = Math.min(1, ow * (W < 600 ? .84 : .94) / (a1 - a0)) * k, mx = (a0 + a1) / 2;
     for (const q of pts) { q.x = (q.x - mx) * sc; q.y = q.y * k - H / 2; }
 
     // the Big Dipper, on the letters' own stars

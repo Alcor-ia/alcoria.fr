@@ -6,6 +6,7 @@ import './sommaire.js';
 import './frise.js';
 import './agent-schema.js';
 import './demo-echelle.js';
+import './faq.js';
 import { formatDe } from './formats.js';
 
 // the contact form becomes interactive (React) only when its section comes near
@@ -16,7 +17,9 @@ if (ile) new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting
 // - Light mode (phones, tablets, and any machine without a real GPU, with little memory or few cores, or
 //   asking to save data): looping videos rendered from the same studio scenes. No three.js at all: building a
 //   live scene froze a phone for seconds (5 December 2026).
-// - Other desktops: the live three.js scenes (scenes3d.js), loaded once the page has loaded and is idle.
+// - Other desktops: the live three.js scenes (scenes3d.js), loaded once the page has loaded and is idle. The
+//   scene of the first screen does not wait for them: its video starts with the page, and the live scene takes
+//   over on the image the video shows (a header stayed still for a second or more, Gabriel, 9 December 2026).
 // - Reduced motion, light mode: the posters stay, nothing is downloaded.
 // The swap is invisible: each video starts on the poster's pose (tools/rendu-scene.js) and replaces it at
 // once, on its first painted frame, with no fade (a fade over a moving video showed two images at once).
@@ -55,7 +58,7 @@ const apresChargement = f => {
   if (document.readyState === 'complete') go(); else addEventListener('load', go, { once: true });
 };
 
-function videos() {
+function videos(slots) {
   if (reduced || !slots.length) return;
   const visible = new Set(), vids = [];
   const parked = v => v.parentElement.hasAttribute('data-layer') && !v.parentElement.classList.contains('now');
@@ -143,6 +146,12 @@ apresChargement(() => import('./essaim.js').then(() => apresChargement(() => imp
 const force = new URLSearchParams(location.search).get('3d');
 // the star dive comes with the live 3D only
 const enDirect = () => { activerPlonge(); import('./scenes3d.js'); };
-if (force === '1') apresChargement(enDirect);
-else if (force === '0' || coarse || modeste()) apresChargement(videos);
-else apresChargement(() => { if (sansGPU()) videos(); else enDirect(); });
+// the scenes of the first screen a video can stand for: not the hero of the home page (the dive needs its canvas),
+// nor a scene the scroll drives
+const premiers = slots.filter(el => !el.dataset.poster && !el.hasAttribute('data-plein') && !el.hasAttribute('data-layer') && !el.closest('[data-scrub]'));
+const autres = slots.filter(el => !premiers.includes(el));
+if (force === '0' || (force !== '1' && (coarse || modeste()))) apresChargement(() => videos(slots));
+else {
+  videos(premiers);
+  apresChargement(() => { if (force !== '1' && sansGPU()) videos(autres); else enDirect(); });
+}

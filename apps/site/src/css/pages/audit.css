@@ -1,0 +1,14 @@
+/* /audit/ only: every class starts with .p-audit (the class of its <main>). What several pages share lives in style.css. */
+@media (min-width: 901px) {
+  .p-audit .audit-p-etapes .audit-p-dessous { grid-area: 2 / 1 / auto / -1; }
+}
+
+/* steps 1 and 2 are one title and one paragraph each: they sit closer, and the gold line between the numbers
+   follows the shorter gap */
+.p-audit #dirigeant { --apres: calc(var(--pad) * .8); padding-bottom: calc(var(--pad) * .4); }
+.p-audit #equipes { --apres: calc(var(--pad) * 1.7); padding-block: calc(var(--pad) * .4) calc(var(--pad) * .7); }
+@media (min-width: 901px) {
+  .p-audit :is(#dirigeant, #equipes) .audit-p-grid::after { bottom: calc(-1 * var(--apres) - var(--marge) - var(--n) / 2); }
+  /* the frise below carries its own line: the page's line ends on the 4 */
+  .p-audit #apres .audit-p-grid::after { content: none; }
+}

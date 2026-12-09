@@ -11,7 +11,7 @@
   "_enPause_note": "Rubriques ni construites ni liées, même avec --drafts. Leurs fichiers restent dans content/. Pour en réactiver une, retirer son nom de la liste et remettre son entrée dans RUBRIQUES (src/app/offres.js). Le blog et les guides attendent de vrais articles ; les fiches de formation et les pages métiers attendent que l'offre et les livrables soient en place, le SEO vient plus tard (Tom, 7 décembre 2026).",
   "titre": "Alcoria · Conseil et formation IA près d'Avignon",
   "description": "Conseil et formation IA près d'Avignon. Nous commençons par un audit, puis formons vos équipes et fabriquons vos outils.",
-  "resume": "Alcoria est une société de conseil et de formation en intelligence artificielle installée près d'Avignon (Vaucluse). Elle commence par un audit : un premier rendez-vous avec le dirigeant, puis du temps sur place avec les équipes, et un document qui dit où l'IA a sa place et dans quel ordre. Elle forme ensuite les équipes dans leurs bureaux, une journée par groupe de 8 personnes au plus ; chaque participant y fabrique un skill pour une de ses tâches, compris dans la formation. Elle fabrique des outils sur mesure et les maintient : des logiciels simples à utiliser, où des agents d'IA font l'essentiel du travail, branchés sur les logiciels de l'entreprise ou à leur place, jusqu'à la refonte d'un CRM ou d'un ERP. Elle installe aussi des agents, du marché ou sur mesure, choisit avec l'entreprise l'IA de chaque tâche selon la sensibilité de ses données, et suit pour elle les nouveautés de l'IA.",
+  "resume": "Alcoria est une société de conseil et de formation en intelligence artificielle installée près d'Avignon (Vaucluse). Elle commence par un audit : un premier rendez-vous avec le dirigeant, puis du temps sur place avec les équipes, et un rapport d'audit qui dit où l'IA a sa place et dans quel ordre. Elle forme ensuite les équipes dans leurs bureaux, une journée par groupe de 8 personnes au plus ; chaque participant y fabrique un skill pour une de ses tâches, compris dans la formation. Elle fabrique des outils sur mesure et les maintient : des logiciels à l'interface adaptée au métier, où des agents d'IA font l'essentiel du travail, branchés sur les logiciels de l'entreprise ou à leur place, jusqu'à la refonte d'un CRM ou d'un ERP. Elle installe aussi des agents, du marché ou sur mesure, choisit avec l'entreprise l'IA de chaque tâche selon la sensibilité de ses données, et suit pour elle les nouveautés de l'IA.",
   "ville": "Avignon",
   "departement": "Vaucluse",
   "region": "Provence-Alpes-Côte d'Azur",
@@ -25,7 +25,7 @@
     {
       "nom": "Audit d'entreprise",
       "offre": "diagnostic-dirigeant",
-      "description": "Un premier rendez-vous de deux heures au moins avec le dirigeant, non facturé, de préférence sur place. Puis du temps dans vos locaux avec vos équipes, et un document : la carte de qui fait quoi, la même avec l'IA, et une proposition de travaux.",
+      "description": "Un premier rendez-vous d'au moins deux heures avec le dirigeant, sans frais, de préférence sur place. Puis du temps dans vos locaux avec vos équipes, et un rapport d'audit : la carte de qui fait quoi, la même avec l'IA, et une proposition de travaux.",
       "prix": "à partir de 2 400 € HT, par exemple pour deux jours à deux dans une entreprise d'une dizaine de personnes ; le prix varie avec la taille de l'entreprise, et peut être déduit si des outils sur mesure suivent",
       "prixMin": 2400
     },
@@ -39,7 +39,7 @@
     {
       "nom": "Outils sur mesure",
       "offre": "journee-conseil",
-      "description": "Un logiciel fait pour l'entreprise, simple à utiliser, où des agents d'IA font l'essentiel du travail. Il est branché sur ses autres logiciels, ou les remplace. Alcoria le maintient après la livraison.",
+      "description": "Un logiciel fait pour l'entreprise, avec une interface adaptée à son métier, où des agents d'IA font l'essentiel du travail. Il est branché sur ses autres logiciels, ou les remplace. Alcoria le maintient après la livraison.",
       "prix": "à partir de 800 € HT par jour et par personne qui développe, au temps passé (prix d'exemple)",
       "prixMin": 800
     },
@@ -51,9 +51,9 @@
       "prixMin": 400
     },
     {
-      "nom": "Suivi",
+      "nom": "Rapport mensuel",
       "offre": "suivi",
-      "description": "Le suivi des nouveautés de l'IA : un rapport chaque mois, et une présentation faite sur mesure pour l'entreprise. Elle liste les nouveautés, la façon de les appliquer dans l'entreprise, et ce qu'elle gagnerait à les appliquer ou à y former ses salariés. Alcoria propose, le dirigeant décide. Le suivi commence après un audit.",
+      "description": "Le suivi des nouveautés de l'IA : un rapport chaque mois, et une présentation faite sur mesure pour l'entreprise. Elle liste les nouveautés, la façon de les appliquer dans l'entreprise, et ce qu'elle gagnerait à les appliquer ou à y former ses salariés. Alcoria propose, le dirigeant décide. Il commence après un audit.",
       "prix": "à partir de 300 € HT par mois (prix d'exemple)",
       "prixMin": 300
     },
@@ -66,12 +66,14 @@
     "tom": {
       "nom": "Tom Andrieu",
       "role": "Directeur général",
-      "linkedin": "https://www.linkedin.com/in/andrieu-tom/"
+      "linkedin": "https://www.linkedin.com/in/andrieu-tom/",
+      "site": "https://tomandrieu.com"
     },
     "gabriel": {
       "nom": "Gabriel Desbouis",
       "role": "Président",
-      "linkedin": "https://www.linkedin.com/in/gabriel-desbouis/"
+      "linkedin": "https://www.linkedin.com/in/gabriel-desbouis/",
+      "site": "http://gabrieldesbouis.fr/"
     }
   },
   "offres": {
@@ -98,7 +100,7 @@
       "des": true
     },
     "suivi": {
-      "nom": "Le suivi",
+      "nom": "Le rapport mensuel",
       "prix": "à partir de 300 € HT par mois (prix d'exemple)",
       "montant": 300,
       "par": "mois",

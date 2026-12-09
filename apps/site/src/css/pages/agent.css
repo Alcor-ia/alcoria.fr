@@ -1,0 +1,11 @@
+/* /agent-ia/ only: every class starts with .p-agent (the class of its <main>). What several pages share lives in style.css. */
+
+.p-agent .agent-schema, .p-agent .agent-connus { margin-top: clamp(20px, 3vw, 44px); }
+
+@container (min-width: 1000px) {
+  .p-agent .agent-connus ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .p-agent .agent-connus li { grid-template-columns: 104px minmax(0, 1fr); column-gap: 20px; padding-block: 26px 30px; }
+  .p-agent .agent-connu-logo { grid-row: span 2; height: 96px; margin: -6px 0 0 -10px; }
+  .p-agent .agent-connu-logo img { max-height: 96px; max-width: 112px; }
+  .p-agent .agent-connus p { grid-column: 2; }
+}

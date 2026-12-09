@@ -68,6 +68,25 @@ export function Bloc({ id, nom, titre, fond, large, dessous, inverse, children }
   );
 }
 
+/** a 3D scene in its own section: title and text on the left, the scene in a sharp square on the right, never in
+    a circle, a blur or the middle of a text. scene: { nom, poster }, rendered at `format` (js/formats.js: carre, haut;
+    '' for 16:9); fond = the light grey background; nom = its name in the side index. Styles: .audit-p-anim */
+export function Animation({ B, id, nom, titre, scene, format = 'carre', fond, children }) {
+  return (
+    <section className={`audit-p-sec audit-p-anim${fond ? ' audit-p-doc' : ''}`} id={id} data-sommaire={nom}>
+      <div className="wrap audit-p-anim-grid">
+        <div className="audit-p-txt">
+          <h2 className="audit-p-h2">{titre}</h2>
+          {children}
+        </div>
+        <div className={`audit-p-anim-sym${format ? ` audit-p-anim-${format}` : ''}`} aria-hidden="true">
+          <Scene B={B} dpr="1.5" differe format={format || undefined} {...scene} />
+        </div>
+      </div>
+    </section>
+  );
+}
+
 /** the example of the audit document (public/demo/audit/) in its frame, scaled by js/demo-echelle.js, which also
     loads it when it comes near the screen. A phone gets no frame (it scrolls badly inside a page): with apercu, a
     still image that opens the example. diapo: the slide the deck opens on ('#4', the map) */
@@ -75,11 +94,11 @@ export function DemoAudit({ B, diapo = '', apercu }) {
   return (
     <>
       <div className="demo-audit">
-        <iframe data-src={`${B}demo/audit/?integre${diapo}`} title="Exemple fictif du document remis après l'audit"></iframe>
+        <iframe data-src={`${B}demo/audit/?integre${diapo}`} title="Exemple fictif de rapport d'audit"></iframe>
       </div>
       {apercu && (
         <a className="demo-apercu demo-avant-apres" href={`${B}demo/audit/${diapo}`}>
-          <img src={`${B}p/demo-audit.webp`} alt="Exemple fictif du document remis après l'audit : la carte d'un cabinet aujourd'hui, puis avec l'IA" width="780" height="1340" loading="lazy" decoding="async" />
+          <img src={`${B}p/demo-audit.webp`} alt="Exemple fictif de rapport d'audit : la carte d'un cabinet aujourd'hui, puis avec l'IA" width="780" height="1340" loading="lazy" decoding="async" />
           <img className="demo-apres" src={`${B}p/demo-audit-ia.webp`} alt="" width="780" height="1340" loading="lazy" decoding="async" />
         </a>
       )}
@@ -108,32 +127,27 @@ export const Liste = ({ items }) => (
   </ul>
 );
 
-/** links to the other offer pages */
-export const Liens = ({ liens }) => (
-  <ul className="audit-p-liens">{liens.map(([href, t]) => <li key={href}><a href={href}>{t}</a></li>)}</ul>
-);
-
 /** an amount of the grid (site.config.json, offres.<cle>: montant, par, personne, des) */
 export function Montant({ cle }) {
   const o = cfg.offres[cle];
   return <>{o.des && <small>à partir de </small>}{o.montant.toLocaleString('fr-FR').replace(/\s/g, '\u00a0')}&nbsp;€<small>HT{o.par ? `/${o.par}` : ''}{o.personne ? ' et par personne' : ''}</small></>;
 }
 
-/** price block: every price is an example and a minimum (Tom, 6 and 7 December 2026), so the landing's sentence always comes
-    first, then the page's own note, the lines [title, text, key of the grid] and the link to all the prices */
-export function Prix({ B, lignes, note, demande }) {
+/** price block: every price is an example and a minimum (Tom, 6 and 7 December 2026, « à partir de » in Montant), said
+    once in a short line, then the page's own note, the lines [title, text, key of the grid] and the link to all the
+    prices. No button: the contact band follows */
+export function Prix({ B, lignes, note }) {
   return (
     <section className="audit-p-sec audit-p-prix" id="prix" data-sommaire="Le prix">
       <div className="wrap audit-p-grid">
         <h2 className="audit-p-h2">Le prix</h2>
         <div className="audit-p-txt">
-          <p>Ce sont des prix d'exemple, et des minimums. Nous chiffrons le vôtre avec vous, selon votre taille et vos&nbsp;besoins.</p>
+          <p>Ce sont des prix d'exemple. Nous chiffrons le vôtre avec&nbsp;vous.</p>
           {note && <p>{note}</p>}
           <ul className="tarifs">
             {lignes.map(([h, p, cle]) => <li key={h}><div><h3>{h}</h3>{p && <p>{p}</p>}</div><span className="montant"><Montant cle={cle} /></span></li>)}
           </ul>
           <p className="lien-detail"><a href={`${B}#prix`}>Tous nos prix <span aria-hidden="true">→</span></a></p>
-          <p className="prix-devis"><Contact B={B} demande={demande}>Demander un devis</Contact></p>
         </div>
       </div>
     </section>
@@ -153,7 +167,7 @@ export function Voisins({ B, pages, vers }) {
         <h2 className="audit-p-h2">À voir aussi</h2>
         <div className="audit-p-txt">
           <ul className="audit-p-liens">
-            {liens.map(l => <li key={l.href}><a href={l.href}><span><b>{l.nom}</b><small>{l.texte}</small></span></a></li>)}
+            {liens.map(l => <li key={l.href}><a href={l.href}>{l.nom}</a></li>)}
           </ul>
         </div>
       </div>

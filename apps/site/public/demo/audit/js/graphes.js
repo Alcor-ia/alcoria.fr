@@ -1,11 +1,11 @@
-// Bars, slope chart and priority grid. Data: js/data.js (all invented).
+// Bars, the manager's rankings against the survey, and the priority grid. Data: js/data.js (all invented).
 (function () {
   const D = window.FICTIF, NS = 'http://www.w3.org/2000/svg';
   const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
   // 5. hours per week, per task
   const barres = document.getElementById('barres'), max = Math.max(...D.temps.map(t => t.h));
-  barres.innerHTML = D.temps.map((t, i) => `<div class="${t.pese ? 'pese' : ''}" style="--i:${i}"><span>${esc(t.t)}<small>${t.qui}</small></span><p><i style="--p:${t.h / max}"></i><b>${t.h} h</b></p></div>`).join('');
+  barres.innerHTML = D.temps.map((t, i) => `<div class="${t.pese ? 'pese' : ''}" style="--i:${i}"><span>${esc(t.t)}</span><p><i style="--p:${t.h / max}"></i><b>${t.h} h</b></p></div>`).join('');
   const total = v => D.temps.reduce((s, t) => s + t[v], 0);
   const bTemps = document.getElementById('b-temps'), cTemps = document.getElementById('c-temps');
   const montre = ia => {
@@ -20,32 +20,19 @@
     });
     cTemps.innerHTML = ia ? `<b>${total('ia')} h</b> par semaine au lieu de ${total('h')}, estimation` : `<b>${total('h')} h</b> par semaine pour ces tâches`;
   };
-  bTemps.addEventListener('click', ev => { const b = ev.target.closest('button'); if (b) montre(b.dataset.v === '1'); });
+  // aller: set by the deck, so that the switch and the Next button move through the same two steps
+  const Temps = window.Temps = { montre, aller: null };
+  bTemps.addEventListener('click', ev => { const b = ev.target.closest('button'); if (b) (Temps.aller || montre)(b.dataset.v === '1'); });
   montre(false);
 
-  // 6. what the manager put first, what the teams named
-  const pentes = document.getElementById('pentes');
-  const court = { "Les appels d'offres": "Appels d'offres", 'Le planning des missions': 'Planning', 'La mise en forme des rapports': 'Rapports', 'La saisie des temps': 'Temps', 'Les comptes rendus': 'Comptes rendus' };
-  function dessinePentes() {
-    const W = pentes.clientWidth, H = pentes.clientHeight; if (!W || !H) return;
-    const etroit = W < 620, n = D.priorites.direction.length, haut = 44, pas = (H - haut - 14) / (n - 1);
-    const xg = etroit ? 132 : 330, xd = W - (etroit ? 150 : 400), y = i => haut + 6 + i * pas;
-    const nom = t => etroit ? court[t] : t;
-    let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="L'ordre des sujets pour la direction et pour les équipes"><text class="tete" x="0" y="14">Votre ordre</text><g class="${pentes.dataset.on ? 'on' : ''}">`;
-    D.priorites.direction.forEach((t, i) => {
-      const j = D.priorites.equipes.findIndex(e => e.t === t), fort = j === 0, l = Math.hypot(xd - xg, y(j) - y(i)) * 1.3;
-      s += `<text class="rang" x="0" y="${y(i) + 5}">${i + 1}</text><text x="${etroit ? 18 : 28}" y="${y(i) + 5}" ${fort ? 'font-weight="600"' : ''}>${esc(nom(t))}</text><circle class="${fort ? 'fort' : ''}" cx="${xg}" cy="${y(i)}" r="5"/>`;
-      s += `<path class="${fort ? 'fort' : ''}" style="--l:${l.toFixed(0)};--i:${i}" d="M${xg} ${y(i)}C${(xg + xd) / 2} ${y(i)} ${(xg + xd) / 2} ${y(j)} ${xd} ${y(j)}"/>`;
-    });
-    s += `<g class="droite"><text class="tete" x="${xd}" y="14">L'ordre de vos équipes</text>`;
-    D.priorites.equipes.forEach((e, j) => {
-      const fort = j === 0;
-      s += `<circle class="${fort ? 'fort' : ''}" cx="${xd}" cy="${y(j)}" r="5"/><text x="${xd + 16}" y="${y(j) + (etroit ? -2 : 5)}" ${fort ? 'font-weight="600"' : ''}>${esc(nom(e.t))}</text><text class="nb" x="${etroit ? xd + 16 : W}" y="${y(j) + (etroit ? 15 : 5)}" text-anchor="${etroit ? 'start' : 'end'}">${e.n} personne${e.n > 1 ? 's' : ''}</text>`;
-    });
-    pentes.innerHTML = s + '</g></g></svg>';
-  }
-  window.Pentes = { on(v) { if (v) pentes.dataset.on = 1; else delete pentes.dataset.on; const g = pentes.querySelector('svg > g'); if (g) g.classList.toggle('on', v); }, dessine: dessinePentes };
-  new ResizeObserver(dessinePentes).observe(pentes);
+  // 6. where the manager thinks the time goes, where she wants it to go, and what the survey says
+  const P = D.priorites, maxR = Math.max(...P.releves.map(r => r.h)), ia = new Set(P.releves.filter(r => r.ia).map(r => r.t));
+  const rangs = (l, f) => `<ol>${l.map((x, i) => f(x, i)).join('')}</ol>`;
+  const rang = (t, i) => `<li class="${ia.has(t) ? 'ia' : ''}" style="--i:${i}"><b>${i + 1}</b><span>${esc(t)}</span></li>`;
+  document.getElementById('rang-pense').innerHTML = rangs(P.pense, rang);
+  document.getElementById('rang-voulu').innerHTML = rangs(P.voulu, rang);
+  document.getElementById('rang-releves').innerHTML = rangs(P.releves, (r, i) => `<li class="${r.ia ? 'ia' : ''}" style="--i:${i};--p:${r.h / maxR}"><b>${i + 1}</b><span>${esc(r.t)}</span><em>${r.h} h</em><i></i></li>`);
+  document.getElementById('rang-ia').innerHTML = `<svg viewBox="0 0 100 100" aria-hidden="true"><use href="#alc"/></svg><span><b>${P.releves.reduce((a, r) => a + (r.ia ? r.h : 0), 0)} h</b> que personne n'aime faire. L'IA commence ici.</span>`;
 
   // 9. effort and hours
   const m = document.getElementById('matrice'), fm = document.getElementById('fiche-matrice');

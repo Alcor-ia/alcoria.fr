@@ -1,0 +1,17 @@
+/* /suivi-ia/ only: every class starts with .p-suivi (the class of its <main>). What several pages share lives in style.css. */
+.p-suivi .frise h3 { font-size: clamp(1.3rem, 1.75vw, 1.75rem); }
+.p-suivi .frise p { font-size: clamp(1rem, 1.15vw, 1.15rem); }
+@media (min-width: 1000px) {
+  .p-suivi .frise { --rg: clamp(40px, 4vw, 64px); margin-top: clamp(8px, 1.4vw, 24px); }
+  .p-suivi .frise li { grid-template-columns: minmax(0, 1fr); padding-top: calc(var(--y) + var(--n) / 2 + 10px); }
+  .p-suivi .frise .frise-illustree > .frise-logos { order: -1; display: flex; align-items: center; height: 84px; margin: 0 0 6px -12px; font-size: 13px; }
+  .p-suivi .frise .frise-illustree > .frise-logos + p { grid-column: 1; }
+  .p-suivi .frise-logos img { max-width: none; }
+}
+@media (max-width: 999px) {
+  .p-suivi .frise li { padding-bottom: 34px; }
+  .p-suivi .exemple-note + .frise-pile { margin-top: 32px; }
+}
+@media (max-width: 340px) {
+  .p-suivi .btn { padding-inline: 16px; font-size: .92rem; }
+}

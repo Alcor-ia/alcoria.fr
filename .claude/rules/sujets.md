@@ -1,0 +1,159 @@
+---
+paths:
+  - "apps/site/src/app/**"
+  - "apps/site/src/3d/scenes/**"
+  - "apps/site/public/demo/**"
+  - "apps/site/public/schema-donnees/**"
+  - "apps/site/site.config.json"
+  - "apps/site/build.js"
+  - "apps/site/agents/**"
+  - "apps/serveur/**"
+  - "apps/site/tools/video-partage.js"
+  - "apps/site/tools/logo-3d.js"
+  - "apps/site/tools/apercus-demo.js"
+  - "apps/site/src/js/agent-schema.js"
+  - ".claude/product-marketing.md"
+---
+# Un sujet, tous ses endroits
+
+Le site redit volontairement les mêmes choses d'une page à l'autre, pour que le lecteur les retienne : l'audit parle des outils sur mesure, l'accueil présente la formation, la frise de chaque page reprend le parcours. Un changement fait à un seul de ces endroits laisse les autres en retard. Raison : Tom, 9 décembre 2026 (« des fois on modifie une section et ça met pas à jour l'autre », « il faut vraiment qu'on ne passe plus à côté de ce genre de choses »).
+
+## La consigne
+1. **Tu touches un endroit d'un sujet, ou tu reçois un commentaire sur lui** (une section, une phrase, une étape de frise, une diapo, une question de FAQ) : cherche son sujet dans la carte ci-dessous, ouvre **tous** les autres endroits de ce sujet, applique-leur le même changement ou vérifie qu'il tient déjà. Un endroit peut appartenir à plusieurs sujets : fais-les tous.
+2. **Un retour de Tom sur le style vaut pour tous les endroits semblables**, pas seulement pour celui qu'il a commenté : « trop de texte » sur une section de la formation se corrige aussi sur l'accueil, l'audit et les pages qui en parlent. Un retour qui vaut au-delà d'un endroit s'écrit en règle (ici, dans `.claude/rules/site.md` ou `.claude/rules/copy.md`), avec sa raison et sa date, dans le même commit.
+3. **Une seule source plutôt que des copies.** Une phrase que plusieurs pages disent vit dans `apps/site/src/app/commun.js` et s'importe ; une démo vit dans `apps/site/public/demo/` et s'intègre en iframe (`DemoAudit`, `DemoOutil` d'`Offre.jsx`) ; le schéma des données vit dans `apps/site/public/schema-donnees/` et se pose avec `SchemaDonnees.jsx`. Avant de réécrire une phrase qui existe ailleurs, importe-la ; si une page doit la dire autrement, c'est une décision de Tom, notée en commentaire du code à côté de la variante.
+4. **Dis-le dans le rapport et dans la PR** : la liste des endroits du sujet, chacun coché (changé), « vérifié, rien à changer » ou « sans objet ».
+5. Les images et le film qui recopient du texte (`tools/video-partage.js`, `tools/logo-3d.js`, aperçus `tools/apercus-demo.js`) se refont après le changement ; s'il n'est pas possible de les refaire, dis-le dans la PR.
+6. Un nouvel endroit (une section, une diapo, une page, une constante de `commun.js`) s'ajoute à la carte dans le commit qui le crée.
+
+`apps/site/tools/sujets.test.js` fait échouer `bun test` quand la carte ment (fichier, section ou constante qui n'existe plus), quand une section d'une page d'offre, une diapo de l'exemple d'audit ou une constante de `commun.js` n'y figure pas, quand un fichier de la carte échappe aux `paths` ci-dessus, quand une phrase de `commun.js` est recopiée à la main ailleurs, quand le film ou l'image de partage ne disent plus ce que dit l'accueil, quand le lien « Suite » d'une page n'est plus un titre de l'accueil, et quand une démo ou le schéma est copié. Les écarts connus et pas encore tranchés y sont listés (`A_TRANCHER`) : le test échoue aussi quand l'un d'eux disparaît, pour qu'on le retire de la liste.
+
+Écriture de la carte : un chemin sans dossier est dans `apps/site/src/app/` ; un chemin avec dossier part de `apps/site/`, sauf s'il commence par `apps/` ou `.claude/`. `fichier#id` désigne une section (`id` de `Bloc`, de `section`, d'une diapo) ; `fichier:NOM` une constante ou une clé.
+
+## La carte
+
+### Le parcours (rendez-vous, audit, rapport d'audit, formation, outil ou agent, formation à l'outil, rapport mensuel)
+Source : `commun.js:PARCOURS` (les étapes, leurs titres et leurs lignes).
+- `Accueil.jsx#offre` : la frise en cinq étapes, avec ses propres mots pour trois d'entre elles (`Accueil.jsx:MOTS`).
+- `Audit.jsx#apres` : la frise de la formation au rapport mensuel.
+- `commun.js:CONSTRUCTION_OUTIL` (`Outils.jsx#construction`) et `commun.js:DEPLOIEMENT_AGENT` (`Agent.jsx#deploiement`) : les mêmes étapes, détaillées.
+- `site.config.json:resume`, `site.config.json:prestations`, `apps/site/agents/fichiers.js`, `apps/serveur/agents.js:INSTRUCTIONS` : le parcours raconté aux agents IA.
+- `tools/video-partage.js` : le plan « Ce que nous mettons en place chez vous » (frise lue dans `PARCOURS`).
+- `public/demo/audit/index.html#s-calendrier` : les travaux proposés, de la formation au rapport mensuel ; la diapo « Les quatre parties ».
+
+### Le premier rendez-vous
+Source : `commun.js:PARCOURS` (étape `rendez-vous`).
+- `Audit.jsx#dirigeant`, la question sur la visio de `Audit.jsx#questions`.
+- `Pages.jsx` (page Nous écrire, « Par où commencer »).
+- `site.config.json:prestations` (Audit d'entreprise), `apps/site/agents/fichiers.js` (« Audit d'entreprise »), `build.js` (`llms.txt`, ligne de `/audit/`).
+- `public/demo/audit/index.html`, diapo « Deux jours chez vous » (Jour 1, le matin).
+
+### L'audit
+Source : `commun.js:PARCOURS` (étape `audit`).
+- `Accueil.jsx#audit`, `Accueil.jsx#offre`, la ligne de `Accueil.jsx#prix`.
+- `Audit.jsx` en entier : `Audit.jsx#dirigeant`, `Audit.jsx#equipes`, `Audit.jsx#document`, `Audit.jsx#apres`, `Audit.jsx#questions`, `Audit.jsx#prix`.
+- `offres.js:OFFRES` (ligne du menu), `Pages.jsx` (À propos, Nous écrire), `ContactForm.jsx:DEMANDES`.
+- `Formation.jsx#questions` (« souvent après l'audit »), `Donnees.jsx#questions` (« pendant l'audit »), `Suivi.jsx#questions` (« il commence après un audit »).
+- `site.config.json:prestations`, `site.config.json:offres`, `apps/site/agents/fichiers.js`, `build.js`.
+- `tools/video-partage.js` (plan « D'abord, nous passons du temps… »), `src/3d/scenes/audit-carte.js`.
+- `public/demo/audit/index.html`, diapo « Deux jours chez vous ».
+
+### Le rapport d'audit et son exemple (Miralande Conseil, inventé)
+Source : la démo `public/demo/audit/` (une seule, intégrée par `Offre.jsx:DemoAudit`) ; l'annonce `commun.js:ANNONCES` ; l'étape `rapport-audit` de `commun.js:PARCOURS`.
+- `Accueil.jsx#audit` (diapo 4 en iframe), `Audit.jsx#document`.
+- `offres.js:DEMOS`, `Pages.jsx` (À propos, « Deux exemples »), `build.js` (`llms.txt`).
+- `Offre.jsx:DemoAudit` (`title` et `alt`), `public/p/demo-audit.webp` et `public/p/demo-audit-ia.webp` (refaits par `tools/apercus-demo.js`), `tools/video-partage.js` (`PLAQUES.carte`).
+- Les diapos : `public/demo/audit/index.html#s-carte`, `public/demo/audit/index.html#s-temps`, `public/demo/audit/index.html#s-priorites`, `public/demo/audit/index.html#s-matrice`, `public/demo/audit/index.html#s-outil`, `public/demo/audit/index.html#s-connexions`, `public/demo/audit/index.html#s-rapport`, `public/demo/audit/index.html#s-donnees`, `public/demo/audit/index.html#s-annees`, `public/demo/audit/index.html#s-calendrier`, la couverture, « Deux jours chez vous », « Les quatre parties », la fin ; leurs données dans `public/demo/audit/js/data.js`.
+
+### La formation
+Source : `commun.js:DEFINITIONS` (`formation`) et l'étape `formation` de `commun.js:PARCOURS`.
+- `Accueil.jsx#formation` (texte, deux chiffres 4,8/5 et +150), `Accueil.jsx#offre`, la ligne de `Accueil.jsx#prix`, la preuve du haut (`Offre.jsx:Preuve`).
+- `Formation.jsx` en entier : `Formation.jsx#formation` (frise `Formation.jsx:ETAPES`), `Formation.jsx#metiers`, `Formation.jsx#questions`, `Formation.jsx#prix`.
+- `Audit.jsx#apres` (étape de la frise), `Donnees.jsx#questions` (« Pendant la formation »), `Agent.jsx#deploiement` et `Outils.jsx#construction` (la formation à l'outil).
+- `offres.js:OFFRES`, `offres.js:RUBRIQUES` (Exemples), `Contenu.jsx` (texte du hub Exemples), `ContactForm.jsx:DEMANDES`.
+- `site.config.json:resume`, `site.config.json:prestations`, `site.config.json:offres`, `apps/site/agents/fichiers.js`.
+- `tools/video-partage.js` (plan « Ensuite, nous formons vos équipes » et ses deux chiffres), `src/3d/scenes/offre-formation.js`.
+- `public/demo/audit/index.html#s-calendrier` (« La formation », « La formation à l'outil »).
+
+### Le skill (ce n'est pas un outil sur mesure)
+Source : `commun.js:DEFINITIONS` (`skill`).
+- `Formation.jsx#skill` (dans `Formation.jsx#questions`), l'étape « L'automatiser avec nous » de `Formation.jsx:ETAPES`, la ligne de `Formation.jsx#prix` (« Le skill de chacun est compris »).
+- `commun.js:BRANCHE_LEGERE` (`Outils.jsx#construction`), la première branche de `commun.js:DEPLOIEMENT_AGENT` (`Agent.jsx#deploiement`), l'étape `outils` de `commun.js:PARCOURS` (« quelques skills suffisent »).
+- `offres.js:RUBRIQUES`, `Contenu.jsx` (hub Exemples), `build.js` (liens sous un exemple).
+- `site.config.json:resume`, `site.config.json:prestations`, `apps/site/agents/fichiers.js`.
+- `public/demo/audit/index.html#s-annees` (« avec ses skills »).
+- Règles : `.claude/rules/copy.md` (règle 12), `.claude/product-marketing.md`.
+
+### L'outil sur mesure et sa démo (l'éditeur de rapports)
+Source : `commun.js:DEFINITIONS` (`outil`), `commun.js:ANNONCES`, `commun.js:CONSTRUCTION_OUTIL` ; la démo `public/demo/outil/` (une seule, intégrée par `Offre.jsx:DemoOutil` et par la diapo `public/demo/audit/index.html#s-outil`).
+- `Accueil.jsx#outils`, `Accueil.jsx#offre`, la ligne de `Accueil.jsx#prix`.
+- `Outils.jsx` en entier : `Outils.jsx#interface`, `Outils.jsx#demo` (légendes `Outils.jsx:EDITEUR`), `Outils.jsx#construction`, `Outils.jsx#technique` (le schéma des données, avec la liste `outil` de `public/schema-donnees/donnees.json:precisions`), `Outils.jsx#questions`, `Outils.jsx#prix`, la `description` de `Outils.jsx:page`.
+- `Audit.jsx#apres` (lien « Voir à quoi ressemble un outil sur mesure »), `Agent.jsx#questions` (« un outil sur mesure »), `Agent.jsx#deploiement` (la troisième voie de `commun.js:DEPLOIEMENT_AGENT`, « Et s'il faut plus qu'un agent ? », qui reprend `DEFINITIONS.outil` et part vers `/outils-sur-mesure/`), `Suivi.jsx#questions` (la maintenance), `Formation.jsx:ETAPES` (dernière étape).
+- `offres.js:OFFRES`, `offres.js:DEMOS`, `Pages.jsx` (À propos : « Des outils qui vous appartiennent »), `ContactForm.jsx:DEMANDES`.
+- `Offre.jsx:DemoOutil` (`title` et `alt`), `public/p/demo-outil.webp`, `public/demo/outil/index.html#bandeau`, `public/demo/outil/index.html#accueil` (fenêtre d'accueil), `public/demo/outil/agent.webp`.
+- Diapos de l'exemple d'audit : `public/demo/audit/index.html#s-outil`, `public/demo/audit/index.html#s-connexions`, `public/demo/audit/index.html#s-rapport`.
+- `site.config.json:resume`, `site.config.json:prestations`, `site.config.json:offres`, `apps/site/agents/fichiers.js`.
+- `tools/video-partage.js` (plans « Puis nous fabriquons vos outils » et « Un éditeur de rapports »), `src/3d/scenes/offre-outils.js`.
+- Règles : `.claude/rules/copy.md` (règle 12, « interface adaptée »), `.claude/product-marketing.md`.
+
+### Vos logiciels (brancher l'IA ou les remplacer)
+Source : `logos.js` et `Logos.jsx` (bandes `Defile`, `Bande`).
+- `Accueil.jsx#logiciels`, `Accueil.jsx#pour-vous`.
+- `Outils.jsx#interface` (bande `Defile`), `Outils.jsx#questions` (CRM, ERP), `Agent.jsx#questions`, `Agent.jsx#marche` (`agents-connus.js:AGENTS`), `Agent.jsx#anatomie` (`AgentSchema.jsx`).
+- `Pages.jsx` (À propos : « Des outils qui vous appartiennent »).
+- `tools/video-partage.js` (plan des logos), `src/3d/scenes/agent-logiciels.js`.
+
+### L'agent
+Source : `commun.js:DEFINITIONS` (`agent`), `commun.js:DEPLOIEMENT_AGENT`, `commun.js:BRANCHE_LEGERE`.
+- `Agent.jsx` en entier : `Agent.jsx#anatomie` (`AgentSchema.jsx`, `src/js/agent-schema.js`), `Agent.jsx#marche`, `Agent.jsx#deploiement`, `Agent.jsx#questions`, `Agent.jsx#prix`.
+- `Accueil.jsx#pour-vous`, `Accueil.jsx#logiciels` (bande « Outils d'IA »), `Accueil.jsx#outils`.
+- `Outils.jsx#construction` (branche vers l'agent), `Outils.jsx#technique` (agents sur mesure), `Donnees.jsx#questions` (« Que peut voir un agent ? »), `Accueil.jsx#donnees`.
+- `offres.js:OFFRES`, `Pages.jsx` (Nous écrire), `ContactForm.jsx:DEMANDES`.
+- `site.config.json:resume`, `site.config.json:prestations`, `site.config.json:offres`, `apps/site/agents/fichiers.js`.
+- La démo de l'outil (agents et leur étiquette, `public/demo/outil/demo.js`), `public/demo/audit/index.html#s-carte` (la carte « Avec l'IA »).
+
+### La supervision (vous validez)
+- `Accueil.jsx#pour-vous` (« puis vous demander de valider »), `Agent.jsx#anatomie` (« jusqu'à ce que vous la validiez »), `Agent.jsx#deploiement` (étape `validation` de `commun.js:DEPLOIEMENT_AGENT`).
+- `Outils.jsx#interface` (« prendre les bonnes décisions au bon moment »).
+- `site.config.json:prestations` (Agent au quotidien), la démo de l'outil (`public/demo/outil/`), `tools/video-partage.js` (premier plan).
+
+### Le rapport mensuel et les nouveautés du mois
+Source : `commun.js:DEFINITIONS` (`rapport`), l'étape `rapport-mensuel` de `commun.js:PARCOURS`, `commun.js:NOUVEAUTES` (les exemples, avec leur source et leur date).
+- `Accueil.jsx#suivi` (trois mois tirés de `NOUVEAUTES`), `Accueil.jsx#offre`, la ligne de `Accueil.jsx#prix`.
+- `Suivi.jsx` en entier : `Suivi.jsx#rapport`, `Suivi.jsx#nouveautes`, `Suivi.jsx#questions`, `Suivi.jsx#prix`.
+- `Audit.jsx#apres`, `Outils.jsx#construction`, `Agent.jsx#deploiement` (dernière étape de chaque frise).
+- `offres.js:OFFRES`, `Pages.jsx` (Nous écrire), `ContactForm.jsx:DEMANDES`.
+- `site.config.json:prestations`, `site.config.json:offres`, `apps/site/agents/fichiers.js`.
+- `tools/video-partage.js` (plan « Et chaque mois… »), `src/3d/scenes/offre-suivi.js`, `public/demo/audit/index.html#s-calendrier`.
+- Règles : `.claude/rules/copy.md` (règle 17, le nom « rapport mensuel »), `.claude/product-marketing.md`.
+
+### Vos données (gouvernance, hébergement, agents sécurisés)
+Source : `commun.js:DEFINITIONS` (`donnees`) ; le schéma `public/schema-donnees/donnees.json` (un seul, dessiné par `public/schema-donnees/schema.js` sur `Donnees.jsx#schema` et `Outils.jsx#technique`, posé par `SchemaDonnees.jsx`, et sur la diapo `public/demo/audit/index.html#s-donnees`). Le schéma est une phrase (`agent`), trois lieux (`lieux`) et un exemple qui les traverse (`exemple`) : les mêmes lieux et le même exemple partout. Sous le schéma de `/outils-sur-mesure/`, la liste `outil` de `public/schema-donnees/donnees.json:precisions` (les seules techniques confirmées par Tom).
+- `Accueil.jsx#donnees`.
+- `Donnees.jsx` en entier : `Donnees.jsx#entreprise`, `Donnees.jsx#schema`, `Donnees.jsx#questions`.
+- `Outils.jsx#technique` (le même schéma), `Agent.jsx#questions` (« Où vont vos données ? »), l'étape `maintenance` de `commun.js:DEPLOIEMENT_AGENT`, `Formation.jsx#questions` (« Sur quelle IA formez-vous ? »).
+- `offres.js:OFFRES`, `ContactForm.jsx:DEMANDES`, `site.config.json:prestations`, `apps/site/agents/fichiers.js`.
+- `tools/video-partage.js` (plan « Vous gardez la main… »), `src/3d/scenes/modeles-locaux.js`, `src/3d/scenes/offre-donnees.js`.
+- À ne pas confondre : `Legal.jsx` parle des données du site, pas de celles du client.
+
+### Les prix
+Source : `site.config.json:offres` (la grille, seule à porter les montants) ; `Offre.jsx:Prix` et `Offre.jsx:Montant` les affichent.
+- `Accueil.jsx#prix` (montants écrits dans la page, à garder égaux à la grille).
+- `Audit.jsx#prix`, `Formation.jsx#prix`, `Outils.jsx#prix`, `Agent.jsx#prix`, `Suivi.jsx#prix`.
+- `site.config.json:prestations` (`prix`), `apps/site/agents/fichiers.js`, `build.js` (`llms.txt`, JSON-LD).
+- `tools/logo-3d.js` (l'image de partage reprend les quatre lignes de la grille : refaire `public/og.png`).
+- Relecture : Gabriel (CLAUDE.md).
+
+### Les fondateurs
+Source : `site.config.json:auteurs`.
+- `Accueil.jsx#equipe`, `Pied.jsx`, `Pages.jsx` (À propos, Nous écrire), `Contenu.jsx` (auteur d'un contenu), `Vision.jsx`.
+- `build.js` (JSON-LD `sameAs`, `llms.txt`), `apps/serveur/agents.js`, `apps/site/agents/fichiers.js`.
+- Hors du dépôt : voir `.claude/rules/marque.md`.
+
+### Les liens entre les pages et les boutons
+Source : `offres.js:OFFRES`, `offres.js:DEMOS`, `offres.js:RUBRIQUES` (noms et lignes du menu, du pied, de « À voir aussi ») ; `ContactForm.jsx:DEMANDES` (la phrase qui ouvre le formulaire).
+- `Nav.jsx`, `Pied.jsx`, `Pages.jsx` (404, À propos).
+- « À voir aussi » (`Offre.jsx:Voisins`) : `Audit.jsx#voir-aussi`, `Formation.jsx#voir-aussi`, `Outils.jsx#voir-aussi`, `Agent.jsx#voir-aussi`, `Suivi.jsx#voir-aussi`, `Donnees.jsx#voir-aussi`.
+- « Suite » (`Offre.jsx:Suite`) : son texte est le titre de la section de l'accueil qui présente l'offre suivante (`Accueil.jsx#audit`, `Accueil.jsx#formation`, `Accueil.jsx#outils`, `Accueil.jsx#suivi`, `Accueil.jsx#donnees`).
+- Bandeau de fin (`Offre.jsx:Fin`) : `Audit.jsx#ecrire`, `Formation.jsx#ecrire`, `Outils.jsx#ecrire`, `Agent.jsx#ecrire`, `Suivi.jsx#ecrire`, `Donnees.jsx#ecrire` ; le contact de l'accueil, `Accueil.jsx#contact`.
+- Règle : `.claude/rules/copy.md` (règle 14, les boutons).

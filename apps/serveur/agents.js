@@ -26,7 +26,7 @@ export const REGLES = [
   }],
   // fonts, images, videos and scripts are linked with ?v=<hash of the file> (build.js, tools/vitesse.js): a new file
   // gets a new address, so they are kept a year (PageSpeed: "Use efficient cache lifetimes")
-  ...['/f/*', '/p/*', '/v/*', '/a/*', '/js/*', '/favicon.svg'].map(m => [m, { 'Cache-Control': 'public, max-age=31536000, immutable' }]),
+  ...['/f/*', '/p/*', '/v/*', '/a/*', '/js/*', '/schema-donnees/*', '/favicon.svg'].map(m => [m, { 'Cache-Control': 'public, max-age=31536000, immutable' }]),
   // style.css is written into each page; the file itself (no-JavaScript contact reply, preview) keeps a week
   ['/css/*', { 'Cache-Control': 'public, max-age=604800' }],
   // the machine-readable files: any site or agent may read them
@@ -164,7 +164,7 @@ export function texteOffre(origine = cfg.url) {
     "## Prestations (prix d'exemple et minimums, hors taxes)",
     ...cfg.prestations.map(p => `- ${p.nom} : ${p.description}${p.prix ? ` Prix : ${p.prix}.` : ''}`), '',
     '## Fondateurs',
-    ...Object.values(cfg.auteurs).map(a => `- ${a.nom}, ${a.role} : ${a.linkedin}`), '',
+    ...Object.values(cfg.auteurs).map(a => `- ${a.nom}, ${a.role} : ${a.site}`), '',
     `Contact : ${cfg.email}, ou le formulaire ${origine}/contact/`,
   ].join('\n');
 }
