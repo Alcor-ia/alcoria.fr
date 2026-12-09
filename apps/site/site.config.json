@@ -7,6 +7,8 @@
     "https://github.com/Alcor-ia"
   ],
   "langue": "fr-FR",
+  "cloudflareAnalytics": "f7b2bd5a244344b680e8e2becb5ed603",
+  "_cloudflareAnalytics_note": "Jeton public de Cloudflare Web Analytics (sans cookie), mis dans chaque page par build.js. Chiffres : tableau de bord Cloudflare, Analytics & Logs, Web Analytics.",
   "enPause": ["blog", "guides", "formations", "metiers"],
   "_enPause_note": "Rubriques ni construites ni liées, même avec --drafts. Leurs fichiers restent dans content/. Pour en réactiver une, retirer son nom de la liste et remettre son entrée dans RUBRIQUES (src/app/offres.js). Le blog et les guides attendent de vrais articles ; les fiches de formation et les pages métiers attendent que l'offre et les livrables soient en place, le SEO vient plus tard (Tom, 7 décembre 2026).",
   "titre": "Alcoria · Conseil et formation IA près d'Avignon",

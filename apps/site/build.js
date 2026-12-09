@@ -108,7 +108,7 @@ ${nbArticles ? `<link rel="alternate" type="application/rss+xml" title="Blog Alc
 <link rel="preload" href="${B}f/red-hat-text-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${B}css/style.css">
 <script type="module" src="${B}js/main.js"></script>
-${extraHead}${jsonld({ '@context': 'https://schema.org', '@graph': ld })}
+${cfg.cloudflareAnalytics ? `<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "${cfg.cloudflareAnalytics}"}'></script>\n` : ''}${extraHead}${jsonld({ '@context': 'https://schema.org', '@graph': ld })}
 </head>
 <body>
 ${body}

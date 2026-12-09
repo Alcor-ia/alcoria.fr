@@ -17,7 +17,7 @@ export function TexteMentions({ B }) {
 export function TexteDonnees({ B }) {
   return (
     <>
-      <p>Ce site ne dépose aucun cookie et ne mesure pas votre navigation.</p>
+      <p>Ce site ne dépose aucun cookie. Il compte les visites avec <Marque B={B} nom="cloudflare">Cloudflare</Marque> Web Analytics, qui ne sait pas qui vous êtes.</p>
       <p>Si vous nous écrivez, par le formulaire, par e-mail ou par un assistant IA qui écrit pour vous, Alcoria utilise votre nom, votre adresse e-mail et votre message pour vous répondre, et pour rien d'autre. Les messages passent par <Marque B={B} nom="resend">Resend</Marque>, notre prestataire d'e-mail, une société américaine.</p>
       <p>Nous gardons ces échanges trois ans au plus après le dernier contact.</p>
       <p>Le site est hébergé chez <Marque B={B} nom="cloudflare">Cloudflare</Marque>, une société américaine. Pour la sécurité, Cloudflare traite l'adresse IP des visiteurs dans ses journaux techniques.</p>
