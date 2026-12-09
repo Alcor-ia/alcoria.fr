@@ -78,6 +78,7 @@ export function Page({ B, pages }) {
       <Bloc id="construction" nom="La construction" large titre={CONSTRUCTION_OUTIL.titre}>
         <Frise B={B} etapes={CONSTRUCTION_OUTIL.etapes} branche={{
           de: BRANCHE_LEGERE.depart,
+          voie: CONSTRUCTION_OUTIL.voie,
           titre: BRANCHE_LEGERE.titre,
           etapes: BRANCHE_LEGERE.etapes,
           sortie: { lien: BRANCHE_LEGERE.sortie.lien, texte: BRANCHE_LEGERE.sortie.titre },

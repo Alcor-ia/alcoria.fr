@@ -110,10 +110,19 @@ export const ANNONCES = {
   outil: "Voici une démo interactive d'un outil que nous pourrions développer pour vous",
 };
 
+const CHOIX = {
+  id: 'rapport-audit',
+  titre: "En nous basant sur le rapport d'audit, nous choisissons ensemble :",
+  lien: ETAPES['rapport-audit'].lien,
+  lienTexte: ANNONCES.audit,
+  logos: ETAPES['rapport-audit'].logos,
+};
+
 export const CONSTRUCTION_OUTIL = {
   titre: "Comment nous construisons ce genre d'outil",
+  voie: 'Un outil sur mesure',
   etapes: [
-    { ...ETAPES['rapport-audit'], texte: 'Nous choisissons ensemble ce qui vous apporte le plus.' },
+    CHOIX,
     {
       id: 'conception',
       titre: 'Nous le concevons avec vos équipes',
@@ -156,8 +165,9 @@ export const BRANCHE_LEGERE = {
 
 export const DEPLOIEMENT_AGENT = {
   titre: 'Comment nous déployons un agent chez vous',
+  voie: 'Un agent au quotidien',
   etapes: [
-    { ...ETAPES['rapport-audit'], texte: 'Nous choisissons ensemble ce qui vous apporte le plus.' },
+    CHOIX,
     {
       id: 'tache',
       titre: 'La tâche, écrite comme vous la faites',

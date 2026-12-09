@@ -20,7 +20,7 @@ export const page = {
 };
 
 export function Agent({ B, pages }) {
-  const { titre, etapes, branche } = DEPLOIEMENT_AGENT;
+  const { titre, voie, etapes, branche } = DEPLOIEMENT_AGENT;
   const questions = [
     {
       q: 'Quelles tâches confier à un agent ?',
@@ -52,7 +52,7 @@ export function Agent({ B, pages }) {
       </Bloc>
 
       <Bloc id="deploiement" nom="Le déploiement" fond large titre={titre}>
-        <Frise B={B} etapes={etapes} branche={{ de: branche.depart, titre: branche.titre, etapes: branche.etapes }} />
+        <Frise B={B} etapes={etapes} branche={{ de: branche.depart, voie, titre: branche.titre, etapes: branche.etapes }} />
       </Bloc>
 
       <Bloc id="questions" nom="Vos questions" titre={<>Vos questions</>}>
