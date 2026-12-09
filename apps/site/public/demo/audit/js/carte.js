@@ -150,14 +150,16 @@ window.Carte = function (boite, fiche, opts) {
     cancelAnimationFrame(raf); plan.innerHTML = ''; els = {}; parts = {}; obstacles = [];
     svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'group', 'aria-label': "La carte du cabinet, aujourd'hui et avec l'IA" }, plan);
     svg.addEventListener('click', ev => { if (!ev.target.closest('.c-noeud:not(.s-g), .c-lien')) choisir(null); });
-    const fs = etroit ? 12 : Math.max(12, 12.5 * g);
+    const fs = etroit ? 12 : Math.max(12, 12.5 * g), titres = [];
 
     for (const [x, y, zw, zh, titre, tx, ty, sorte] of C.zones) {
       if (zh) el('rect', { class: 'c-cadre' + (sorte ? ' ' + sorte : ''), x: f1(x * sx), y: f1(y * sy), width: f1(zw * sx), height: f1(zh * sy), rx: 12 }, svg);
       const t = el('text', { class: 'c-service' + (sorte ? ' ' + sorte : ''), x: f1(tx * sx), y: f1(ty * sy), 'font-size': f1(fs) }, svg); t.textContent = titre;
-      obstacles.push(boiteDe(t));
+      obstacles.push(boiteDe(t)); titres.push([t, zh ? sorte || 'zone' : '']);
     }
     const gb = el('g', {}, svg), gl = el('g', {}, svg), gn = el('g', {}, svg), gt = el('g', {}, svg);
+    // on a phone the arrows have to cross the names of the bands: the names go over them, on a halo of the band's colour
+    if (etroit) titres.forEach(([t, z]) => { t.setAttribute('class', t.getAttribute('class') + ' dessus' + (z ? ' sur-' + z : '')); svg.insertBefore(t, gn); });
     geo = [calcule(0), calcule(1)];
     for (const f of F) {
       const gr = el('g', { class: 'c-lien', 'data-id': f.id, role: 'button', tabindex: 0 }, gl);

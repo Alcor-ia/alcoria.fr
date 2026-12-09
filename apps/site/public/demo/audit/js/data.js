@@ -102,13 +102,13 @@ window.FICTIF = (function () {
       },
     },
     M: {
-      cadre: [360, 600], boite: [66, 214, 152, 96, 78, 300],
-      zones: [[0, 0, 360, 80, 'Extérieur', 12, 17], [0, 80, 360, 0, 'Vos équipes', 12, 102], [0, 350, 360, 78, 'Agents', 12, 366, 'voie'], [0, 446, 360, 154, 'Données et outils', 12, 463]],
+      cadre: [360, 610], boite: [52, 214, 186, 96, 84, 300],
+      zones: [[0, 0, 360, 80, 'Extérieur', 12, 17], [0, 80, 360, 0, 'Vos équipes', 12, 102], [0, 350, 360, 78, 'Agents', 12, 366, 'voie'], [0, 440, 360, 170, 'Données et outils', 12, 457]],
       noeuds: {
-        acheteurs: [62, 56, 't'], clients: [180, 56, 't'], comptable: [298, 56, 't'],
-        paul: [50, 180, 'tl'], claire: [122, 140, 'tl'], marc: [104, 242, 'b'], consultants: [176, 242, 'b'], julie: [270, 252, 'r'], karim: [336, 156, 'tl'],
+        acheteurs: [74, 60, 't'], clients: [180, 60, 't'], comptable: [290, 60, 't'],
+        paul: [50, 180, 'tl'], claire: [122, 144, 'tl'], marc: [92, 242, 'b'], consultants: [178, 242, 'b'], julie: [278, 256, 't'], karim: [336, 160, 'tl'],
         offres: [70, 394, 'l'], ecrits: [186, 394, 'l'], chiffres: [316, 394, 'bl'],
-        fichier: [36, 488, 'b'], anciens: [100, 548, 'b'], dossiers: [170, 488, 'b'], texte: [208, 548, 'b'], modele: [246, 488, 'b'], tableur: [285, 548, 'b'], factu: [326, 488, 'b'],
+        fichier: [30, 498, 'b'], anciens: [66, 556, 'b'], dossiers: [108, 498, 'b'], texte: [150, 556, 'b'], modele: [197, 498, 'b'], tableur: [248, 556, 'b'], factu: [303, 498, 'b'],
       },
     },
   };

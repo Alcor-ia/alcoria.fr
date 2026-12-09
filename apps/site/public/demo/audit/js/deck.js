@@ -29,6 +29,15 @@ if (/[?&]integre/.test(location.search)) document.documentElement.classList.add(
   const carte1 = Carte(document.getElementById('carte-1'), document.getElementById('fiche-1'), { aller: bascule('s-carte') });
   Temps.aller = bascule('s-temps');
 
+  // on a phone a slide can be taller than the screen: an arrow over the bar says so until the reader reaches the end
+  const suite = document.createElement('i'); suite.className = 'suite'; suite.setAttribute('aria-hidden', 'true');
+  suite.innerHTML = '<svg viewBox="0 0 24 24"><path d="M5.5 9.5 12 16l6.5-6.5"/></svg>'; body.appendChild(suite);
+  const reste = () => { const sl = slides[i]; if (sl) body.classList.toggle('a-suite', sl.scrollHeight - sl.scrollTop - sl.clientHeight > 12); };
+  slides.forEach(sl => sl.addEventListener('scroll', reste, { passive: true }));
+  new ResizeObserver(reste).observe(body);
+  const tailles = new ResizeObserver(reste); document.querySelectorAll('.slide > *').forEach(e => tailles.observe(e));
+  new MutationObserver(() => document.querySelectorAll('[data-schema-donnees] > *').forEach(e => tailles.observe(e))).observe(document.querySelector('[data-schema-donnees]'), { childList: true });
+
   function compte(b) {
     const but = +b.dataset.compte, t0 = performance.now();
     (function f(t) { const k = Math.min(1, (t - t0) / 900); b.textContent = Math.round(but * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(f); })(t0);
@@ -52,7 +61,7 @@ if (/[?&]integre/.test(location.search)) document.documentElement.classList.add(
     [...fil.children].forEach((b, j) => { b.classList.toggle('ici', j === i); b.classList.toggle('vu', j < i); });
     fil.children[i].style.setProperty('--sous', (s + 1) / (pas(sl) + 1));
     ou.textContent = (i + 1) + ' / ' + N; prec.disabled = i === 0 && s === 0; suiv.disabled = i === N - 1 && s === pas(sl);
-    etapes(sl, change);
+    etapes(sl, change); reste();
     if (change) {
       sl.scrollTop = 0;
       sl.querySelectorAll('[data-compte]').forEach(compte);
