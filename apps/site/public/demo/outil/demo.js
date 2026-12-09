@@ -944,7 +944,7 @@
 
   function place() {
     const p = etat.poste && etat.poste();
-    const ecran = document.documentElement, large = (robot.ouverte ? robot.dedans.offsetWidth : robot.bulle.offsetWidth) + 26, haut = robot.ouverte ? robot.dedans.offsetHeight + 70 : 44;
+    const ecran = document.documentElement, large = $('.nom', robot.bulle).offsetWidth + 26, haut = robot.ouverte ? robot.dedans.offsetHeight + 70 : 44;
     if (!p) return etat.poste ? [robot.tx, robot.ty, etat.nom] : null;
     return [Math.max(8, Math.min(p[0], ecran.clientWidth - large)), Math.max(haute() + 16, Math.min(p[1], ecran.clientHeight - haut)), etat.nom];
   }
@@ -964,15 +964,24 @@
     const c = place();
     robot.el.hidden = !c;
     if (c) {
-      if (robot.el.dataset.vu !== '1') { robot.x = c[0] + 60; robot.y = c[1] + 40; robot.el.dataset.vu = '1'; }
+      if (robot.el.dataset.vu !== '1') { robot.x = c[0] + 60; robot.y = c[1] + 40; robot.vx = robot.vy = 0; robot.el.dataset.vu = '1'; }
       [robot.tx, robot.ty] = c;
       if ($('b', robot.el).textContent !== (c[2] || '')) $('b', robot.el).textContent = c[2] || '';
     } else delete robot.el.dataset.vu;
     if (etat.cible) encadrer(); else delete cadre.dataset.pose;
-    for (const [p, k] of [[humain, 0.14], [claire, 0.14], [robot, calme ? 1 : 0.2]]) {
-      p.x += (p.tx - p.x) * k;
-      p.y += (p.ty - p.y) * k;
+    const t = performance.now(), dt = Math.min((t - (etat.t || t)) / 1000, 0.05), bord = document.documentElement.clientWidth - 8;
+    etat.t = t;
+    for (const [p, w] of [[humain, 11], [claire, 11], [robot, 8]]) {
+      if (calme) { p.x = p.tx; p.y = p.ty; p.vx = p.vy = 0; }
+      else {
+        p.vx = (p.vx || 0) + (w * w * (p.tx - p.x) - 2 * w * (p.vx || 0)) * dt;
+        p.vy = (p.vy || 0) + (w * w * (p.ty - p.y) - 2 * w * (p.vy || 0)) * dt;
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+      }
       p.el.style.transform = `translate(${p.x}px, ${p.y}px)`;
+      const depasse = p.x + 14 + Math.max(parseFloat(p.bulle.style.width) || 0, p.bulle.offsetWidth) - bord;
+      p.bulle.style.translate = depasse > 0 ? `${-Math.round(depasse)}px 0` : '';
     }
     boucle = etat.visite || etat.poste || etat.cible ? requestAnimationFrame(animer) : 0;
   }
