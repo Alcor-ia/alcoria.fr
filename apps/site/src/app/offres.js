@@ -1,3 +1,5 @@
+import { DEFINITIONS } from './commun.js';
+
 // The offer pages and the two demos, named once: the menu (Nav.jsx), the footer (Pied.jsx), the block of
 // neighbouring pages (Offre.jsx, Voisins) and the links under a content page (build.js, liensDe) read this list.
 // chemin: the page; ancre: the section of the landing that speaks of it, used while the page is still a draft.
@@ -7,7 +9,7 @@ export const OFFRES = [
   { nom: 'La formation', chemin: 'formation-ia/', ancre: 'formation', texte: 'De la première découverte à la pratique sur les outils que vous aurez choisis.' },
   { nom: 'Les outils sur mesure', chemin: 'outils-sur-mesure/', ancre: 'outils', texte: "Un logiciel fait pour votre métier, où des agents d'IA font l'essentiel du travail." },
   { nom: 'Un agent au quotidien', chemin: 'agent-ia/', ancre: 'outils', texte: 'Branché sur vos logiciels, il répond à vos clients ou suit vos commandes.' },
-  { nom: 'Le rapport mensuel', chemin: 'suivi-ia/', ancre: 'suivi', texte: "Chaque mois, un rapport sur ce qui change dans l'IA, et ce que ça change chez vous." },
+  { nom: 'Le rapport mensuel', chemin: 'suivi-ia/', ancre: 'suivi', texte: DEFINITIONS.rapport },
   { nom: 'Vos données', chemin: 'donnees-ia/', ancre: 'donnees', texte: 'Nous vous aidons à décider ce qui part vers une IA en ligne, et ce qui reste chez vous.' },
 ];
 
