@@ -137,19 +137,16 @@ export function Accueil({ B, contact, pages }) {
       <section className="equipe" id="equipe" data-sommaire="Les fondateurs">
         <div className="wrap">
           <h2 className="h2">Les fondateurs d'Alcoria</h2>
-          <div className="equipe-intro">
-            <p>Nous menons les audits ensemble et suivons ce qui sort en&nbsp;IA.</p>
-            <Detail chemin="vision/">Notre vision de l'IA</Detail>
-          </div>
           <div className="deux">
             <div>
               <h3 className="fort">Tom Andrieu</h3>
-              <p>Directeur général. Il a refait toute son application, RideMyPark, avec des agents IA. Elle est plus sûre et évolue&nbsp;facilement.</p>
+              <p>Directeur général. Il a recodé avec des agents IA d'anciennes applications qui servent des milliers d'utilisateurs. Du développement à la mise en ligne, du suivi au marketing automatisé, il connaît toute la&nbsp;chaîne.</p>
               <p><a href="https://www.linkedin.com/in/andrieu-tom/" rel="noopener">Tom sur LinkedIn <span aria-hidden="true">↗</span></a></p>
             </div>
             <div>
               <h3 className="fort">Gabriel Desbouis</h3>
-              <p>Président. Il connaît le fonctionnement des modèles, les systèmes d'agents et leur déploiement. Il réfléchit aussi à ce que l'IA change pour l'avenir des&nbsp;entreprises.</p>
+              <p>Président. Il réfléchit à ce que l'IA change pour l'avenir des entreprises. Il connaît le fonctionnement des modèles, les systèmes d'agents et leur&nbsp;déploiement.</p>
+              {pages?.['vision/'] && <p><a href={`${B}vision/`}>Notre vision de l'IA <span aria-hidden="true">→</span></a></p>}
               {!pages?.['vision/'] && <p><a href="https://www.fellow.news/essai" rel="noopener">Son essai sur l'IA <span aria-hidden="true">↗</span></a></p>}
               <p><a href="https://www.linkedin.com/in/gabriel-desbouis/" rel="noopener">Gabriel sur LinkedIn <span aria-hidden="true">↗</span></a></p>
             </div>
@@ -175,7 +172,7 @@ export function Accueil({ B, contact, pages }) {
       {/* contact: the form is filled in by the build (pre-rendered island, see build.js) */}
       <section className="contact" id="contact" data-sommaire="Nous écrire">
         <div className="wrap">
-          <h2 className="h2">Dites-nous ce qui vous prend du temps</h2>
+          <h2 className="h2">De quoi <span className="insec">avez-vous</span> besoin&nbsp;?</h2>
           <div className="w-full" data-ile="contact" data-action={contact} />
           <p className="relais">Nous vous répondons sous 24&nbsp;heures.</p>
         </div>

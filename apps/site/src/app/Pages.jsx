@@ -15,7 +15,7 @@ const Fil = ({ B }) => <nav className="fil" aria-label="Fil d'Ariane"><a href={B
 
 const Ecrire = ({ B }) => (
   <footer className="article-fin">
-    <p>Dites-nous ce qui vous prend du&nbsp;temps.</p>
+    <p>De quoi avez-vous besoin&nbsp;?</p>
     <Button asChild><a href={`${B}contact/`}>Parlons de votre projet <span className="fl" aria-hidden="true">→</span></a></Button>
   </footer>
 );
@@ -41,12 +41,12 @@ export function APropos({ B, cfg, pages }) {
           <p>Nous menons les audits ensemble et suivons ce qui sort en&nbsp;IA.</p>
           <Preuve />
           <h3>{tom.nom}</h3>
-          <p>{tom.role}. Il a refait toute son application, RideMyPark, avec des agents IA. Elle est plus sûre et évolue&nbsp;facilement.</p>
+          <p>{tom.role}. Il a recodé avec des agents IA d'anciennes applications qui servent des milliers d'utilisateurs. Du développement à la mise en ligne, du suivi au marketing automatisé, il connaît toute la&nbsp;chaîne.</p>
           <p>Il expérimente et met en production des systèmes d'agents qui modèrent des contenus ou passent des&nbsp;appels.</p>
           <p><a href={tom.linkedin} rel="noopener">Tom sur LinkedIn</a></p>
           <h3>{gabriel.nom}</h3>
           <p>{gabriel.role}. Passionné de sciences et de philosophie, il a choisi l'informatique parce qu'elle ouvre sur tout le reste. Il s'est tourné vers l'IA juste avant la sortie de&nbsp;<Marque B={B} nom="openai">ChatGPT</Marque>.</p>
-          <p>Il connaît le fonctionnement des modèles, les systèmes d'agents et leur déploiement. Il réfléchit aussi à ce que l'IA change pour l'avenir des&nbsp;entreprises.</p>
+          <p>Il réfléchit à ce que l'IA change pour l'avenir des entreprises. Il connaît le fonctionnement des modèles, les systèmes d'agents et leur&nbsp;déploiement.</p>
           {pages?.['vision/'] && <p><a href={`${B}vision/`}>Notre vision de l'IA, écrite par Gabriel</a></p>}
           <p><a href={gabriel.linkedin} rel="noopener">Gabriel sur LinkedIn</a></p>
           <h2>L'entreprise</h2>
@@ -68,7 +68,7 @@ export function Contact({ B, cfg, pages }) {
         <Fil B={B} />
         <header className="article-tete"><h1>Nous écrire</h1></header>
         <div className="prose">
-          <p>Dites-nous ce qui vous prend du temps. Nous vous répondons par e-mail sous 24&nbsp;heures.</p>
+          <p>Dites-nous de quoi vous avez besoin. Nous vous répondons par e-mail sous 24&nbsp;heures.</p>
         </div>
       </div>
       <section className="contact contact-p-form">

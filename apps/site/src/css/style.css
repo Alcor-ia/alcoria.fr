@@ -138,7 +138,8 @@ p { text-wrap: pretty; }
   .deux > .fort + .fort { margin-top: 32px; padding-top: 32px; border-top: 1px solid var(--trait); }
 }
 /* v1.4: copy pass (no section eyebrow, no numbering on a non-sequence) */
-.contact .h2 { max-width: 12em; }
+.contact .h2 { max-width: 16em; }
+.insec { white-space: nowrap; }
 /* v1.5: prestations on papier with the fused symbol (fusion-glisse); founders move to nuit */
 .nous { background: var(--nuit); color: var(--papier); }
 .noms .et { color: rgba(239,237,232,.5); }
@@ -364,9 +365,6 @@ p { text-wrap: pretty; }
 .nous-accord .grand { max-width: 24em; }
 .nous-accord .nous-suite { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(32px, 5vw, 96px); row-gap: clamp(14px, 1.8vw, 24px); }
 @media (max-width: 700px) { .nous-accord .nous-suite { grid-template-columns: 1fr; } }
-.equipe-intro { font-size: clamp(1.05rem, 1.35vw, 1.3rem); color: var(--texte2); display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 28px; margin: calc(-1 * clamp(20px, 3vw, 48px)) 0 clamp(32px, 4vw, 64px); }
-.equipe-intro p { max-width: 30em; }
-.equipe-intro .lien-detail { margin: 0; font-size: 1rem; }
 .tarifs h3 a { color: inherit; text-decoration: underline; text-decoration-color: var(--or); text-underline-offset: 4px; }
 /* « Ce qu'on pense de l'IA »: one shared view, then three short paragraphs side by side (Tom, 5 December 2026) */
 .nous-accord { border-top: 0; padding-top: 0; margin-top: clamp(28px, 3.5vw, 56px); }

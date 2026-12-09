@@ -103,7 +103,7 @@ export function PageContenu({ type, c, auteur, offre, detailPrix, liens, lies, d
         {type !== 'metiers' && <Liens titre="À voir aussi" liens={liens} />}
         <Sources sources={c.sources} dateFr={dateFr} />
         <footer className="article-fin">
-          <p>Dites-nous ce qui vous prend du&nbsp;temps.</p>
+          <p>De quoi avez-vous besoin&nbsp;?</p>
           <Button asChild><a href="../../#contact">{BOUTONS[type] || 'Parlons de votre entreprise'} <span className="fl" aria-hidden="true">→</span></a></Button>
         </footer>
       </article>
