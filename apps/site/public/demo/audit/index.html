@@ -12,6 +12,7 @@
 <link rel="modulepreload" href="js/symbole3d.js">
 <link rel="modulepreload" href="lib/three.module.min.js">
 <link rel="modulepreload" href="lib/polygon-clipping.js">
+<link rel="stylesheet" href="../../schema-donnees/schema.css">
 <link rel="stylesheet" href="css/deck.css">
 </head>
 <body>
@@ -179,23 +180,9 @@
   </section>
 
   <!-- data -->
-  <section class="slide" data-titre="Vos données" data-steps="2" id="s-donnees">
+  <section class="slide" data-titre="Vos données" id="s-donnees">
     <h2>Vous gardez la main sur vos&nbsp;données</h2>
-    <div class="donnees">
-      <div data-m="0">
-        <h3>Peut être partagé avec une&nbsp;IA</h3>
-        <ul><li>Le modèle de rapport du cabinet</li><li>Les appels d'offres publics</li><li>Les textes déjà publiés sur votre site</li></ul>
-      </div>
-      <div data-step="1" data-m="1">
-        <h3>Seulement avec une IA hébergée en&nbsp;Europe</h3>
-        <ul><li>Les rapports remis aux clients</li><li>Les comptes rendus d'entretien</li><li>Les anciennes missions</li></ul>
-        <p>Mistral, une IA française, ou un autre modèle hébergé dans l'Union&nbsp;européenne.</p>
-      </div>
-      <div data-step="2" data-m="2">
-        <h3>Reste chez&nbsp;vous</h3>
-        <ul><li>La paie et les dossiers du personnel</li><li>Les relevés bancaires</li><li>Les contrats signés avec vos clients</li></ul>
-      </div>
-    </div>
+    <div class="donnees" data-schema-donnees></div>
   </section>
 
   <!-- part 3: the coming years -->
@@ -265,5 +252,6 @@
 <script src="js/graphes.js"></script>
 <script src="js/outil.js"></script>
 <script src="js/deck.js"></script>
+<script type="module" src="../../schema-donnees/schema.js"></script>
 </body>
 </html>

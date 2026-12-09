@@ -16,8 +16,8 @@ export const page = {
 
 /** what the page shows before public/schema-donnees/schema.js draws the diagram, and to a reader without JavaScript */
 const SchemaTexte = () => (
-  <figure className="sd-fig" aria-label={schema.titre}>
-    <ol>{schema.couches.map(c => <li key={c.id}><b>{c.nom}</b> : {c.noeuds.map(n => `${n.nom} (${n.texte.toLowerCase()})`).join(', ')}.</li>)}</ol>
+  <figure className="sd-fig p-donnees-attente" aria-label={schema.titre}>
+    <ul>{schema.noeuds.map(n => <li key={n.id}><b>{n.nom}</b> : {n.texte.toLowerCase()}.</li>)}</ul>
     {schema.trajets.map(t => <div key={t.id}><p>{t.nom}</p><ol>{t.etapes.map((e, i) => <li key={i}>{e.texte}</li>)}</ol></div>)}
   </figure>
 );
@@ -29,7 +29,7 @@ export function Page({ B, pages }) {
         intro={<>Nous mettons en place la gouvernance de vos données et sécurisons vos agents. L'IA tourne chez vous ou en Europe, et vos données n'entraînent aucun&nbsp;modèle.</>}
         scene={{ nom: 'offre-donnees', poster: 'offre-donnees.webp' }} />
 
-      <Animation B={B} id="entreprise" nom="Vos règles" format="haut" titre={<>Une partie des règles est fixée, le reste vous&nbsp;appartient</>}
+      <Animation B={B} id="entreprise" nom="Vos règles" format="" titre={<>Une partie des règles est fixée, le reste vous&nbsp;appartient</>}
         scene={{ nom: 'modeles-locaux', poster: 'modeles-locaux.webp' }}>
         <p>Le RGPD, HDS pour la santé ou ISO&nbsp;27001 s'appliquent. Le reste dépend de la sensibilité de chaque donnée et du contrôle que vous&nbsp;voulez.</p>
       </Animation>
@@ -40,8 +40,8 @@ export function Page({ B, pages }) {
         <script type="module" src={`${B}schema-donnees/schema.js`}></script>
       </Bloc>
 
-      <Bloc id="questions" nom="Questions" titre={<>Vos questions sur vos&nbsp;données</>}>
-        <Faq questions={[
+      <Bloc id="questions" nom="Questions" large titre={<>Vos questions sur vos&nbsp;données</>}>
+        <Faq colonnes questions={[
           { q: 'Signez-vous un accord de confidentialité ?', r: 'Oui, dès le départ.' },
           { q: 'Qui décide de ce qui est sensible ?', r: "Nous suivons votre classement s'il existe. Sinon, nous le faisons avec vous pendant l'audit." },
           { q: 'Que peut voir un agent ?', r: "Seulement ce dont sa tâche a besoin, anonymisé s'il le faut." },
