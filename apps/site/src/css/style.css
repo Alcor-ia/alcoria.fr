@@ -706,14 +706,14 @@ p { text-wrap: pretty; }
 .frise .frise-duree { position: absolute; left: calc(var(--n) + 12px); right: 0; bottom: calc(100% - var(--y) + 9px); font: 600 .82rem/1.25 var(--f-texte); color: var(--encre); }
 .frise-trace { position: absolute; overflow: visible; pointer-events: none; }
 .frise-trait { fill: var(--or); stroke: var(--or); stroke-width: .8; stroke-linejoin: round; }
-.frise-rond { fill: var(--papier); stroke: var(--or); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; transform-box: fill-box; transform-origin: center; transition: stroke .4s ease, transform .5s var(--ease); }
+.frise-rond { fill: var(--papier); stroke: var(--or); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; transition: stroke .4s ease; }
 .frise-point { fill: var(--or); transition: opacity .5s ease; }
 .frise:not(.frise-anim) .frise-point { opacity: 0; }
 .frise-main.frise li:nth-child(n)::before { border-color: transparent; background: none; }
 .frise-main.frise li:nth-child(n)::after, .frise-main.frise::before, .frise-main.frise::after { content: none; }
 .frise-main.frise li:last-child { background: none; }
 .frise-anim li:not(.vu)::before { color: var(--gris); transform: scale(.82); }
-.frise-anim .frise-rond:not(.vu) { stroke: var(--trait); transform: scale(.82); }
+.frise-anim .frise-rond:not(.vu) { stroke: var(--trait); }
 @media (min-width: 1000px) {
   .frise { --rg: clamp(28px, 3vw, 48px); grid-template-columns: repeat(3, minmax(0, 1fr)) calc(var(--r) + 2px); row-gap: var(--rg); }
   .frise li:nth-child(3n+1) { grid-column: 1; }
@@ -945,10 +945,10 @@ p { text-wrap: pretty; }
 .agent-trace { position: absolute; left: 0; top: 0; overflow: hidden; pointer-events: none; }
 .agent-trait { fill: var(--or); stroke: var(--or); stroke-width: .8; stroke-linejoin: round; }
 .agent-fleche { fill: none; stroke: var(--or); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
-.agent-rond { fill: var(--fond, var(--papier)); stroke: var(--or); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; transform-box: fill-box; transform-origin: center; transition: stroke .4s ease, fill .4s ease, transform .5s var(--ease); }
+.agent-rond { fill: var(--fond, var(--papier)); stroke: var(--or); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; transition: stroke .4s ease, fill .4s ease; }
 .agent-rond-part { fill: var(--or); }
 .agent-rond-valide.vu, .agent-schema:not(.agent-anim) .agent-rond-valide { fill: var(--or); }
-.agent-rond.actif { fill: var(--orpale); transform: scale(1.12); }
+.agent-rond.actif { fill: var(--orpale); }
 .agent-point { fill: var(--or); opacity: 0; transition: opacity .5s ease; }
 .agent-parts, .agent-marche { position: relative; }
 
@@ -985,7 +985,7 @@ p { text-wrap: pretty; }
 .agent-colonne > div > .agent-noeud { background: var(--or); }
 .agent-marche .agent-noeud svg { width: 22px; height: 22px; fill: none; stroke: var(--encre); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: opacity .4s ease; }
 .agent-main .agent-pas > li::before, .agent-main .agent-marche .agent-noeud { border-color: transparent; background: none; }
-.agent-anim .agent-rond:not(.vu) { stroke: var(--trait); transform: scale(.82); }
+.agent-anim .agent-rond:not(.vu) { stroke: var(--trait); }
 .agent-anim .agent-rond-part:not(.vu) { fill: var(--fond, var(--papier)); }
 .agent-anim .agent-pas > li:not(.vu)::before { color: var(--gris); transform: scale(.82); }
 .agent-anim .agent-pas > li.actif::before { color: var(--encre); }
@@ -998,7 +998,7 @@ p { text-wrap: pretty; }
 
 @container (max-width: 600px) {
   .agent-point { display: none; }
-  .agent-rond.actif { fill: var(--fond, var(--papier)); transform: none; }
+  .agent-rond.actif { fill: var(--fond, var(--papier)); }
 }
 @container (max-width: 340px) {
   .agent-tour { --dx: 48px; }
