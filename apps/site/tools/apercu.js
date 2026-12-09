@@ -17,7 +17,7 @@ const garde = head.split('\n').map(l => l.trim()).filter(l => l &&
   !/^<meta charset|^<meta name="viewport"|^<title>|rel="icon"|rel="manifest"|rel="canonical"|property="og:|name="twitter:|application\/ld\+json|rel="alternate"/.test(l));
 // JSON-LD can span several lines: drop any leftover block
 const tete = garde.join('\n').replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, '');
-const page = `<title>Landing Alcoria</title>\n<meta name="claude:viewport-fit-sides" content="cover">\n${tete}\n${body.trim()}\n`;
+const page = `<title>Landing Alcoria</title>\n<meta name="claude:search" content="Aperçu du site d'Alcoria, conseil et formation IA près d'Avignon. On y parcourt l'accueil et les pages de l'offre : audit, formation, outils sur mesure, agent, rapport mensuel et données, avec l'exemple de rapport d'audit et la démo d'un éditeur de rapports. Page claire, titres en Sora, frises et schémas qui se dessinent au défilement.">\n<meta name="claude:viewport-fit-sides" content="cover">\n${tete}\n${body.trim()}\n`;
 fs.writeFileSync('dist/apercu.html', page);
 const fichiers = {};
 const parcours = d => { for (const f of fs.readdirSync(d, { withFileTypes: true })) {
