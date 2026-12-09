@@ -666,6 +666,8 @@ p { text-wrap: pretty; }
   .frise-courte { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .frise-courte::before, .frise-courte::after { content: none; }
   .frise-courte li:last-child::after { width: 100%; }
+  .frise-cinq { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .frise-cinq li:nth-child(n) { grid-column: auto; }
 }
 @media (max-width: 999px) {
   .frise { grid-auto-flow: column; grid-auto-columns: min(76vw, 300px); overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; margin-inline: calc(-1 * var(--gl)) calc(-1 * var(--gr)); padding: 0 var(--gr) 4px var(--gl); scroll-padding-inline: var(--gl) var(--gr); }
