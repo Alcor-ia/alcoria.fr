@@ -1,4 +1,4 @@
-import { Tete, Bloc, Liste, Voisins, Prix, Suite, Fin, DemoOutil, lien } from './Offre.jsx';
+import { Tete, Bloc, Voisins, Prix, Suite, Fin, DemoOutil, lien } from './Offre.jsx';
 import { Frise } from './Frise.jsx';
 import { Faq } from './Faq.jsx';
 import { Defile, Logo } from './Logos.jsx';
@@ -15,15 +15,32 @@ export const page = {
 };
 
 const EDITEUR = [
-  ['Un agent écrit la première version', 'À partir des comptes rendus, auxquels il accède de façon sécurisée.'],
-  ["L'outil apprend de chaque rapport", 'Chaque rapport complète la fiche du client et sert à écrire les suivants.'],
+  { logo: 'cadenas', titre: 'Un agent écrit la première version', texte: 'À partir des comptes rendus, auxquels il accède de façon sécurisée.' },
+  { logo: 'boucle', titre: "L'outil apprend de chaque rapport", texte: 'Chaque rapport complète la fiche du client et sert à écrire les suivants.' },
 ];
 
-const TECHNIQUE = [
-  { titre: 'Le modèle', logos: ['document'], lignes: ['Des agents sur mesure, construits avec LangChain.', 'Un modèle entraîné par nous, ou branché sur vos documents (RAG).'] },
-  { titre: 'Où il est installé', logos: ['serveur', 'mistral', 'europe', 'azure', 'aws'], lignes: ['Mistral, sur votre serveur.', 'Ou en Europe, chez Azure ou AWS.'] },
-  { titre: 'Ce qui sort de chez vous', logos: ['anonymisation', 'document-sensible', 'cadenas'], lignes: ['Les données sensibles, anonymisées avant envoi.', 'Un petit modèle dédié, près des données.', 'Un grand modèle, avec un contrôle de ce qui sort.'] },
-];
+const TECHNIQUE = {
+  tronc: [
+    { titre: 'Vos documents', logos: ['document', 'document-sensible'], texte: 'Un modèle entraîné par nous, ou branché sur vos documents (RAG).' },
+    { titre: 'Des agents sur mesure', logos: ['tri'], texte: 'Construits avec LangChain.' },
+  ],
+  chezVous: [
+    { titre: 'Un petit modèle dédié, près des données', logos: ['mistral', 'serveur'], texte: 'Mistral, sur votre serveur.' },
+  ],
+  dehors: [
+    { titre: 'Les données sensibles, anonymisées avant envoi', logos: ['anonymisation'] },
+    { titre: 'Un grand modèle, avec un contrôle de ce qui sort', logos: ['europe', 'azure', 'aws'], texte: 'En Europe, chez Azure ou AWS.', frontiere: true },
+  ],
+};
+
+const Noeud = ({ B, n }) => (
+  <li className={`p-outils-noeud${n.frontiere ? ' p-outils-dehors' : ''}`}>
+    {n.frontiere && <span className="p-outils-frontiere" aria-hidden="true"><Logo B={B} id="cadenas" /></span>}
+    <p className="p-outils-logos">{n.logos.map(id => <Logo B={B} key={id} id={id} />)}</p>
+    <h3>{n.titre}</h3>
+    {n.texte && <p>{n.texte}</p>}
+  </li>
+);
 
 const QUESTIONS = [
   { q: 'Combien de temps faut-il pour construire un outil ?', r: "D'un ou deux jours à plusieurs semaines, voire plusieurs mois. En général, une semaine." },
@@ -47,7 +64,15 @@ export function Page({ B, pages }) {
         <p>{ANNONCES.outil}.</p>
         <DemoOutil B={B} apercu />
         <p className="lien-detail demo-outil-lien"><a href={`${B}demo/outil/`} target="_blank" rel="noopener">Ouvrir la démo en plein écran <span aria-hidden="true">→</span></a></p>
-        <Liste items={EDITEUR} />
+        <ul className="p-outils-legendes">
+          {EDITEUR.map(l => (
+            <li key={l.titre}>
+              <Logo B={B} id={l.logo} />
+              <h3>{l.titre}</h3>
+              <p>{l.texte}</p>
+            </li>
+          ))}
+        </ul>
       </Bloc>
 
       <Bloc id="construction" nom="La construction" large titre={CONSTRUCTION_OUTIL.titre}>
@@ -62,13 +87,11 @@ export function Page({ B, pages }) {
       <Bloc id="technique" nom="La technique" fond large titre={<>Les modèles d'IA, et où ils sont&nbsp;installés</>}>
         <p>Le choix dépend de <a href={lien(B, pages, 'donnees-ia/', 'donnees')}>ce qui est confidentiel chez vous</a>, et du niveau technique de vos&nbsp;équipes.</p>
         <ol className="p-outils-schema">
-          {TECHNIQUE.map(c => (
-            <li key={c.titre}>
-              <h3>{c.titre}</h3>
-              <p className="p-outils-logos">{c.logos.map(id => <Logo B={B} key={id} id={id} />)}</p>
-              <ul>{c.lignes.map(l => <li key={l}>{l}</li>)}</ul>
-            </li>
-          ))}
+          {TECHNIQUE.tronc.map(n => <Noeud B={B} key={n.titre} n={n} />)}
+          <li className="p-outils-fourche">
+            <ol className="p-outils-voie">{TECHNIQUE.chezVous.map(n => <Noeud B={B} key={n.titre} n={n} />)}</ol>
+            <ol className="p-outils-voie">{TECHNIQUE.dehors.map(n => <Noeud B={B} key={n.titre} n={n} />)}</ol>
+          </li>
         </ol>
       </Bloc>
 
