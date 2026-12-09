@@ -1,53 +1,26 @@
 {
-  "titre": "Une tâche passe par plusieurs agents, et chaque agent appelle le modèle d'IA qui convient",
-  "zones": [
-    { "id": "chez-vous", "nom": "Chez vous", "verrou": { "icone": "cadenas", "voie": 1 } }
+  "titre": "Un agent appelle le modèle d'IA qui convient à sa tâche : chez vous, en Europe ou aux États-Unis",
+  "agent": { "logo": "alcoria", "nom": "Un agent, une tâche", "texte": "Selon la tâche et les données, il appelle un ou plusieurs modèles d'IA." },
+  "lieux": [
+    { "id": "chez-vous", "nom": "Chez vous", "texte": "Modèles locaux. Le confidentiel ne sort jamais.", "icone": "serveur", "logos": ["mistral"] },
+    { "id": "europe", "nom": "En Europe", "texte": "Modèles puissants, chez Azure et AWS.", "icone": "europe", "logos": ["azure", "aws"] },
+    { "id": "etats-unis", "nom": "Aux États-Unis", "texte": "Les plus puissants, pour les tâches très complexes.", "icone": "monde", "logos": ["claude", "openai"] }
   ],
-  "noeuds": [
-    { "id": "donnees", "zone": "chez-vous", "col": 1, "voie": [1, 3], "nom": "Vos données", "texte": "Mails, documents, logiciels", "sources": ["gmail", "document", "excel"] },
-    { "id": "tache", "zone": "chez-vous", "col": 2, "voie": 2, "nom": "Une tâche", "texte": "Avec les seules données utiles", "icone": "instructions" },
-    { "id": "tri", "zone": "chez-vous", "col": 3, "voie": [1, 3], "nom": "Tri", "texte": "Un agent local classe par confidentialité et par complexité", "icone": "tri" },
-    { "id": "simples", "zone": "chez-vous", "col": 5, "voie": 1, "texteDessus": true, "nom": "Tâches simples", "recoit": [{ "niveau": 3, "nom": "Confidentiel" }], "texte": "Ne sort jamais", "icone": "boucle" },
-    { "id": "anonymisation", "zone": "chez-vous", "col": 4, "voie": 2, "nom": "Anonymisation", "recoit": [{ "niveau": 2, "nom": "Sensible" }], "texte": "Un agent local retire ce qui identifie", "icone": "anonymisation" },
-    { "id": "complexes", "zone": "chez-vous", "col": 5, "voie": [2, 3], "nom": "Tâches complexes", "recoit": [{ "niveau": 2, "anonyme": true, "nom": "Anonymisé" }, { "niveau": 1, "nom": "Courant" }], "texte": "Un agent, plusieurs modèles", "icone": "boucle" },
-    { "id": "resultat", "zone": "chez-vous", "col": 6, "voie": [1, 2], "nom": "Résultat", "texte": "Tout se rejoint chez vous", "icone": "document" },
-    { "id": "modele-local", "zone": "chez-vous", "col": 5, "voie": 3, "entreVoies": true, "modele": true, "nom": "Petit modèle local", "texte": "Mistral, sur votre serveur", "icone": "serveur", "logos": ["mistral"] },
-    { "id": "ia-europe", "col": 7, "voie": 3, "modele": true, "nom": "En Europe", "texte": "Modèles puissants", "icone": "europe", "logos": ["mistral", "claude", "openai"], "hebergeurs": ["aws", "azure"] },
-    { "id": "ia-monde", "col": 8, "voie": 3, "modele": true, "nom": "Dans le monde", "texte": "Données courantes ou anonymisées, avec votre accord", "icone": "monde", "logos": ["claude", "openai"] }
-  ],
-  "liens": [
-    { "de": "donnees", "vers": "tache", "type": "converge" },
-    { "de": "tache", "vers": "tri" },
-    { "de": "tri", "vers": "simples", "niveau": 3 },
-    { "de": "tri", "vers": "anonymisation", "niveau": 2 },
-    { "de": "anonymisation", "vers": "complexes", "niveau": 2, "anonyme": true },
-    { "de": "tri", "vers": "complexes", "niveau": 1, "voie": 3 },
-    { "de": "simples", "vers": "modele-local", "type": "appel", "large": true, "porte": [{ "niveau": 3 }] },
-    { "de": "complexes", "vers": "modele-local", "type": "appel", "porte": [{ "niveau": 2, "anonyme": true }, { "niveau": 1 }] },
-    { "de": "complexes", "vers": "ia-europe", "type": "appel", "porte": [{ "niveau": 1 }, { "niveau": 2, "anonyme": true }] },
-    { "de": "ia-europe", "vers": "ia-monde", "type": "appel", "accord": true, "porte": [{ "niveau": 1 }, { "niveau": 2, "anonyme": true }] },
-    { "de": "simples", "vers": "resultat", "type": "travail" },
-    { "de": "complexes", "vers": "resultat", "type": "travail" }
-  ],
-  "trajets": [
-    {
-      "id": "mails",
-      "nom": "Exemple : vos mails",
-      "logos": ["gmail", "outlook"],
-      "etapes": [
-        { "noeud": "simples", "texte": "Les mails confidentiels restent chez vous." },
-        { "noeud": "anonymisation", "texte": "Les mails sensibles sortent anonymisés." },
-        { "noeud": "complexes", "texte": "Un même agent appelle le modèle local, puis un modèle plus puissant en Europe." }
-      ]
-    },
-    {
-      "id": "outil",
-      "etapes": [
-        { "noeud": "donnees", "titre": "Vos documents", "texte": "Un modèle que nous préparons pour votre entreprise, ou branché sur vos documents (RAG)." },
-        { "noeud": "tri", "titre": "Des agents sur mesure", "texte": "Open source comme Hermes, déjà dans un outil connu (Claude, Mistral, Codex), ou construits pour vous.", "logos": ["hermes", "claude", "mistral", "codex"] },
-        { "noeud": "modele-local", "titre": "Un petit modèle dédié, près des données", "texte": "Mistral, sur votre serveur." },
-        { "noeud": "ia-europe", "titre": "Un grand modèle, avec un contrôle de ce qui sort", "texte": "En Europe, chez Azure ou AWS." }
-      ]
-    }
-  ]
+  "exemple": {
+    "nom": "Exemple : un agent a besoin d'un document sensible",
+    "etapes": [
+      { "lieu": "chez-vous", "icone": "document-sensible", "nom": "Un document sensible" },
+      { "lieu": "chez-vous", "icone": "anonymisation", "nom": "Un modèle local l'anonymise" },
+      { "lieu": "etats-unis", "icone": "claude", "nom": "L'agent le reçoit", "texte": "Il tourne sur Opus 5.5." }
+    ],
+    "passage": { "icone": "document", "nom": "Document anonymisé" }
+  },
+  "precisions": {
+    "outil": [
+      { "titre": "Vos documents", "texte": "Un modèle que nous préparons pour votre entreprise, ou branché sur vos documents (RAG)." },
+      { "titre": "Des agents sur mesure", "texte": "Open source comme Hermes, déjà dans un outil connu (Claude, Mistral, Codex), ou construits pour vous.", "logos": ["hermes", "claude", "mistral", "codex"] },
+      { "titre": "Un petit modèle dédié, près des données", "texte": "Mistral, sur votre serveur." },
+      { "titre": "Un grand modèle, avec un contrôle de ce qui sort", "texte": "En Europe, chez Azure ou AWS." }
+    ]
+  }
 }

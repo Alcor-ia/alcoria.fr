@@ -87,7 +87,7 @@ Source : `commun.js:DEFINITIONS` (`skill`).
 ### L'outil sur mesure et sa démo (l'éditeur de rapports)
 Source : `commun.js:DEFINITIONS` (`outil`), `commun.js:ANNONCES`, `commun.js:CONSTRUCTION_OUTIL` ; la démo `public/demo/outil/` (une seule, intégrée par `Offre.jsx:DemoOutil` et par la diapo `public/demo/audit/index.html#s-outil`).
 - `Accueil.jsx#outils`, `Accueil.jsx#offre`, la ligne de `Accueil.jsx#prix`.
-- `Outils.jsx` en entier : `Outils.jsx#interface`, `Outils.jsx#demo` (légendes `Outils.jsx:EDITEUR`), `Outils.jsx#construction`, `Outils.jsx#technique` (le schéma des données, avec le trajet `outil` de `public/schema-donnees/donnees.json:trajets`), `Outils.jsx#questions`, `Outils.jsx#prix`, la `description` de `Outils.jsx:page`.
+- `Outils.jsx` en entier : `Outils.jsx#interface`, `Outils.jsx#demo` (légendes `Outils.jsx:EDITEUR`), `Outils.jsx#construction`, `Outils.jsx#technique` (le schéma des données, avec la liste `outil` de `public/schema-donnees/donnees.json:precisions`), `Outils.jsx#questions`, `Outils.jsx#prix`, la `description` de `Outils.jsx:page`.
 - `Audit.jsx#apres` (lien « Voir à quoi ressemble un outil sur mesure »), `Agent.jsx#questions` (« un outil sur mesure »), `Agent.jsx#deploiement` (la troisième voie de `commun.js:DEPLOIEMENT_AGENT`, « Et s'il faut plus qu'un agent ? », qui reprend `DEFINITIONS.outil` et part vers `/outils-sur-mesure/`), `Suivi.jsx#questions` (la maintenance), `Formation.jsx:ETAPES` (dernière étape).
 - `offres.js:OFFRES`, `offres.js:DEMOS`, `Pages.jsx` (À propos : « Des outils qui vous appartiennent »), `ContactForm.jsx:DEMANDES`.
 - `Offre.jsx:DemoOutil` (`title` et `alt`), `public/p/demo-outil.webp`, `public/demo/outil/index.html#bandeau`, `public/demo/outil/index.html#accueil` (fenêtre d'accueil), `public/demo/outil/agent.webp`.
@@ -128,7 +128,7 @@ Source : `commun.js:DEFINITIONS` (`rapport`), l'étape `rapport-mensuel` de `com
 - Règles : `.claude/rules/copy.md` (règle 17, le nom « rapport mensuel »), `.claude/product-marketing.md`.
 
 ### Vos données (gouvernance, hébergement, agents sécurisés)
-Source : `commun.js:DEFINITIONS` (`donnees`) ; le schéma `public/schema-donnees/donnees.json` (un seul, dessiné par `public/schema-donnees/schema.js` sur `Donnees.jsx#schema` et `Outils.jsx#technique`, posé par `SchemaDonnees.jsx`, et sur la diapo `public/demo/audit/index.html#s-donnees`). Le schéma suit une tâche (`noeuds`, `liens`) : les mêmes agents et les mêmes modèles partout. Sous le schéma, un trajet numéroté de `public/schema-donnees/donnees.json:trajets` : `mails` sur `/donnees-ia/` et sur la diapo, `outil` sur `/outils-sur-mesure/` (les seules techniques confirmées par Tom).
+Source : `commun.js:DEFINITIONS` (`donnees`) ; le schéma `public/schema-donnees/donnees.json` (un seul, dessiné par `public/schema-donnees/schema.js` sur `Donnees.jsx#schema` et `Outils.jsx#technique`, posé par `SchemaDonnees.jsx`, et sur la diapo `public/demo/audit/index.html#s-donnees`). Le schéma est une carte (`agent`, `lieux`) et un exemple (`exemple`) : les mêmes lieux et le même exemple partout. Sous le schéma de `/outils-sur-mesure/`, la liste `outil` de `public/schema-donnees/donnees.json:precisions` (les seules techniques confirmées par Tom).
 - `Accueil.jsx#donnees`.
 - `Donnees.jsx` en entier : `Donnees.jsx#entreprise`, `Donnees.jsx#schema`, `Donnees.jsx#questions`.
 - `Outils.jsx#technique` (le même schéma), `Agent.jsx#questions` (« Où vont vos données ? »), l'étape `maintenance` de `commun.js:DEPLOIEMENT_AGENT`, `Formation.jsx#questions` (« Sur quelle IA formez-vous ? »).
