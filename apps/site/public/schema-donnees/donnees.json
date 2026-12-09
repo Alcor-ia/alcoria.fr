@@ -1,0 +1,63 @@
+{
+  "titre": "Vos données passent par plusieurs IA, de la plus sensible à la moins sensible",
+  "couches": [
+    {
+      "id": "donnees",
+      "nom": "Vos données",
+      "icone": "document",
+      "noeuds": [
+        { "id": "confidentiel", "nom": "Confidentiel", "texte": "Ne sort jamais", "icone": "document-sensible", "niveau": 3 },
+        { "id": "sensible", "nom": "Sensible", "texte": "Sort anonymisé", "icone": "document-sensible", "niveau": 2 },
+        { "id": "courant", "nom": "Courant", "texte": "Peut sortir", "icone": "document", "niveau": 1 }
+      ]
+    },
+    {
+      "id": "local",
+      "nom": "Chez vous",
+      "icone": "serveur",
+      "noeuds": [
+        { "id": "tri", "nom": "Tri", "texte": "Une IA locale classe chaque donnée", "icone": "tri" },
+        { "id": "anonymisation", "nom": "Anonymisation", "texte": "Une IA locale retire ce qui identifie", "icone": "anonymisation" },
+        { "id": "petites-ia", "nom": "Tâches simples", "texte": "Petites IA locales, peu coûteuses", "icone": "cadenas", "logos": ["mistral", "meta"] }
+      ]
+    },
+    {
+      "id": "europe",
+      "nom": "En Europe",
+      "icone": "europe",
+      "noeuds": [
+        { "id": "ia-europe", "nom": "Tâches complexes", "texte": "Modèles puissants hébergés en Europe", "logos": ["mistral", "claude", "openai"], "hebergeurs": ["aws", "azure"] }
+      ]
+    },
+    {
+      "id": "monde",
+      "nom": "Dans le monde",
+      "icone": "monde",
+      "noeuds": [
+        { "id": "ia-monde", "nom": "Tâches complexes", "texte": "Données courantes seulement", "logos": ["claude", "openai"] }
+      ]
+    }
+  ],
+  "liens": [
+    { "de": "confidentiel", "vers": "tri", "niveau": 3 },
+    { "de": "sensible", "vers": "tri", "niveau": 2 },
+    { "de": "courant", "vers": "tri", "niveau": 1 },
+    { "de": "tri", "vers": "petites-ia", "niveau": 3 },
+    { "de": "tri", "vers": "anonymisation", "niveau": 2 },
+    { "de": "anonymisation", "vers": "ia-europe", "niveau": 2 },
+    { "de": "tri", "vers": "ia-europe", "niveau": 1 },
+    { "de": "tri", "vers": "ia-monde", "niveau": 1 }
+  ],
+  "trajets": [
+    {
+      "id": "mails",
+      "nom": "Exemple : vos mails",
+      "logos": ["gmail", "outlook"],
+      "etapes": [
+        { "noeud": "tri", "texte": "Un agent local classe chaque mail par catégorie." },
+        { "noeud": "anonymisation", "texte": "Une IA locale anonymise les mails sensibles." },
+        { "noeud": "ia-europe", "texte": "Un système plus puissant les traite ensuite, sur des modèles hors de chez vous." }
+      ]
+    }
+  ]
+}
