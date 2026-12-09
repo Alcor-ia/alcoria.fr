@@ -56,7 +56,7 @@ window.Carte = function (boite, fiche, opts) {
 
   let svg = null, W = 0, H = 0, etroit = false, C = null, sx = 1, sy = 1, g = 1, R = 15, RI = 11;
   let avec = false, T = 0, raf = 0, choix = null, vu = null, tv = 0, auto = 0;
-  let geo = [{}, {}], els = {}, parts = {}, obstacles = [];
+  let geo = [{}, {}], els = {}, parts = {}, obstacles = [], pret = false;
 
   // ---- geometry
   const COTE = { l: [-1, 0], r: [1, 0], t: [0, -1], b: [0, 1] };
@@ -142,7 +142,7 @@ window.Carte = function (boite, fiche, opts) {
   const boiteDe = e => { const b = e.getBBox(); return [b.x, b.y, b.x + b.width, b.y + b.height]; };
 
   function dessine() {
-    const w = plan.clientWidth, h = plan.clientHeight; if (!w || !h) return;
+    const w = plan.clientWidth, h = plan.clientHeight; if (!pret || !w || !h) return;
     if (svg && Math.abs(w - W) < 2 && Math.abs(h - H) < 2) return;
     W = w; H = h; etroit = H > W || W < 560; C = D.carte[etroit ? 'M' : 'L']; sx = W / C.cadre[0]; sy = H / C.cadre[1];
     g = etroit ? 1 : Math.max(.8, Math.min(1.45, Math.min(W / 800, H / 440)));
@@ -302,28 +302,35 @@ window.Carte = function (boite, fiche, opts) {
     }
   }
 
-  // ---- the side panel: what the map counts today, what each agent takes over with the agents
+  // ---- the side panel: the hours each person spends by hand today, the same hours by agent with the agents
   const hh = n => (Math.round(n * 2) / 2 + ' h').replace('.5', ',5');
   function panneau() {
     const vs = F.map(f => f[V[+avec]]).filter(Boolean), na = vs.filter(parAgent).length;
     compte.innerHTML = avec ? `<b>${na}</b> flux sur ${vs.length} passent par un agent` : `<b>${vs.length}</b> flux réguliers, aucun agent`;
-    if (!avec) {
-      const nb = new Set(D.personnes.flatMap(p => p.taches.map(t => t.t.replace(/^Mettre ses/, 'Mettre les')))).size;
-      fiche.innerHTML = `<p class="aide">Touchez une personne, un outil ou une flèche pour voir le détail.</p>
-        <dl><dt>${D.personnes.length}</dt><dd>personnes</dd><dt>${nb}</dt><dd>tâches relevées</dd><dt>${D.outils.length + D.donnees.length}</dt><dd>outils et jeux de données</dd><dt>${vs.length}</dt><dd>flux réguliers</dd></dl>
-        <p class="note">Chaque camembert montre où part la semaine d'une personne. Chaque flèche dit ce qui passe de l'un à l'autre.</p>`;
-      return;
-    }
-    const total = D.reprises.reduce((s, r) => s + r.lignes.reduce((a, l) => a + l[1], 0), 0);
-    fiche.innerHTML = `<ol class="reprises">${D.reprises.map(r => `<li data-id="${r.agent}" role="button" tabindex="0">${symbole('r-sym')}<h3>${esc(N[r.agent].nom)}</h3><em>${r.lignes.reduce((a, l) => a + l[1], 0)} h</em>
-        <ul>${r.lignes.map(l => `<li><span>${esc(l[0])}</span><b>${l[1]} h</b></li>`).join('')}</ul></li>`).join('')}</ol>
-      <p class="total"><b>${total}</b><span>heures par semaine concernées,<br>sur ${heures} heures travaillées</span></p>
-      <p class="garde">Vos équipes gardent la relecture de chaque rapport et la relation avec les clients.</p>`;
-    fiche.querySelectorAll('.reprises > li').forEach(li => {
+    const ecoute = () => fiche.querySelectorAll('.reprises > li').forEach(li => {
       const agir = () => choisir({ qui: li.dataset.id });
       li.addEventListener('click', agir); li.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); agir(); } });
       li.addEventListener('mouseenter', () => regarde({ qui: li.dataset.id }, true)); li.addEventListener('mouseleave', () => regarde(null, false));
     });
+    const pied = (n, mots) => `<p class="total"><b>${n}</b><span>${mots},<br>sur ${heures} heures travaillées</span></p>`;
+    if (!avec) {
+      // the same hours as the list with the agents, by the person who spends them today
+      const mains = Object.keys(N).filter(id => N[id].sorte === 'p').map(id => {
+        const n = N[id], m = n.membres ? n.membres.length : 1, lignes = n.taches.filter(t => t.r).map(t => [t.r, t.h * m]);
+        return { id, n, lignes, h: lignes.reduce((a, l) => a + l[1], 0) };
+      }).filter(x => x.h).sort((a, b) => b.h - a.h);
+      fiche.innerHTML = `<h3 class="f-tete">À la main aujourd'hui</h3><ol class="reprises">${mains.map(x => `<li data-id="${x.id}" role="button" tabindex="0">${camembert(x.n.auj, 24)}<h3>${esc(x.n.nom)}</h3><em>${x.h} h</em>
+        <ul>${x.lignes.map(l => `<li><span>${esc(l[0])}</span><b>${l[1]} h</b></li>`).join('')}</ul></li>`).join('')}</ol>
+      ${pied(mains.reduce((a, x) => a + x.h, 0), 'heures par semaine')}`;
+      ecoute();
+      return;
+    }
+    const total = D.reprises.reduce((s, r) => s + r.lignes.reduce((a, l) => a + l[1], 0), 0);
+    fiche.innerHTML = `<h3 class="f-tete">${symbole('b-sym')}Confié aux agents</h3><ol class="reprises">${D.reprises.map(r => `<li data-id="${r.agent}" role="button" tabindex="0">${symbole('r-sym')}<h3>${esc(N[r.agent].nom)}</h3><em>${r.lignes.reduce((a, l) => a + l[1], 0)} h</em>
+        <ul>${r.lignes.map(l => `<li><span>${esc(l[0])}</span><b>${l[1]} h</b></li>`).join('')}</ul></li>`).join('')}</ol>
+      ${pied(total, 'heures par semaine')}
+      <p class="garde">Vos équipes gardent la relecture de chaque rapport et la relation avec les clients.</p>`;
+    ecoute();
   }
 
   // ---- the card of a node or of a flow
@@ -383,9 +390,11 @@ window.Carte = function (boite, fiche, opts) {
     if (opts.aller) opts.aller(+v); else bouge(v);
   });
   addEventListener('keydown', ev => { if (ev.key === 'Escape' && choix && diapo.classList.contains('actif')) choisir(null); });
-  panneau(); dessine();
+  // the map is drawn once, with its fonts: a first drawing in the fallback font would be redrawn in front of the reader
+  const partez = () => { if (!pret) { pret = true; dessine(); } };
+  panneau();
+  if (document.fonts && document.fonts.load) { Promise.all(['13px "Red Hat Text"', '500 13px "Sora"'].map(f => document.fonts.load(f))).then(partez, partez); setTimeout(partez, 1500); } else partez();
   new ResizeObserver(dessine).observe(plan);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { W = 0; dessine(); });
   return {
     etat(v, vite) { if (!!v !== avec) bouge(!!v, vite); },
     arrive(joue) {

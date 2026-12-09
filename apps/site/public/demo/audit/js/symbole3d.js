@@ -1,6 +1,6 @@
 // The Alcoria symbol in 3D for the cover, in one piece: the four quarter-discs of radius 38 (corners on a square,
 // turned by 14°, same geometry as apps/site/src/3d/core/logo.js) are merged before extrusion, as core/fused.js does.
-// The symbol turns in and settles; a click plays it again; it follows the pointer a little.
+// The symbol turns in the first time it is seen and settles; a click plays it again; it follows the pointer a little.
 import * as THREE from '../lib/three.module.min.js';
 import polygonClipping from '../lib/polygon-clipping.js';
 
@@ -50,7 +50,7 @@ export function monter(boite) {
   const logo = new THREE.Mesh(symbole(), or); groupe.add(logo);
 
   const vise = { x: 0, y: 0 }, vu = { x: 0, y: 0 };
-  let t0 = performance.now(), actif = false, boucle = 0, pret = false;
+  let t0 = 0, arret = 0, actif = false, boucle = 0, pret = false;
   const fixe = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const sortie = k => 1 - Math.pow(1 - k, 4);
 
@@ -64,16 +64,21 @@ export function monter(boite) {
     groupe.rotation.y = -.3 + (fixe ? 0 : Math.sin(tps * .45) * .16) + vu.x * .35;
     groupe.rotation.x = .16 + (fixe ? 0 : Math.sin(tps * .31) * .05) + vu.y * .22;
     rendu.render(scene, cam);
-    if (!pret) { pret = true; boite.classList.add('vivant'); }
+    pret = true;
     if (actif && !fixe) boucle = requestAnimationFrame(image);
   }
 
   boite.appendChild(rendu.domElement); taille();
-  new ResizeObserver(() => { taille(); if (!actif || fixe) image(performance.now()); }).observe(boite);
+  new ResizeObserver(() => { taille(); if (pret && (!actif || fixe)) image(performance.now()); }).observe(boite);
   addEventListener('pointermove', ev => { vise.x = ev.clientX / innerWidth * 2 - 1; vise.y = ev.clientY / innerHeight * 2 - 1; });
   boite.addEventListener('click', () => { t0 = performance.now(); if (fixe) image(t0); });
 
   return {
-    actif(v) { if (v === actif) return; actif = v; cancelAnimationFrame(boucle); if (v) { t0 = performance.now(); boucle = requestAnimationFrame(image); } },
+    // the clock stops with the scene, so the symbol resumes from the pose it had
+    actif(v) {
+      if (v === actif) return; actif = v; cancelAnimationFrame(boucle);
+      const t = performance.now();
+      if (v) { t0 = t0 ? t0 + t - arret : t; boucle = requestAnimationFrame(image); } else arret = t;
+    },
   };
 }
