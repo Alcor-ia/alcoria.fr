@@ -1,18 +1,24 @@
-// The data-flow diagram, shared by /donnees-ia/ and slide « Vos données » of public/demo/audit/: a static page that
-// cannot import React, hence plain DOM. Its content lives only in donnees.json.
-// Use: <link rel="stylesheet" href="…/schema-donnees/schema.css"> <div data-schema-donnees></div>
+// The data-flow diagram, shared by /donnees-ia/, /outils-sur-mesure/ and slide « Vos données » of public/demo/audit/:
+// a static page that cannot import React, hence plain DOM. Its content lives only in donnees.json.
+// Use: <link rel="stylesheet" href="…/schema-donnees/schema.css"> <div data-schema-donnees data-trajet="mails"></div>
 //      <script type="module" src="…/schema-donnees/schema.js"></script>
-// The lines follow the scroll and never go back. A slide sets data-joue on the element each time it shows it.
+// One lane per level of sensitivity; a node may span several lanes. Packets run while the diagram is on screen.
+// A slide sets data-joue on the element each time it shows it.
 const ICI = new URL('./', import.meta.url);
 const LOGOS = new URL('../logos/', import.meta.url);
 const SVG = 'http://www.w3.org/2000/svg';
 const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const borne = x => Math.min(1, Math.max(0, x));
+const VITESSE = 105, PAUSE = 0.5, ECART = 2.3, FONDU = 12;
 
 const el = (tag, cls, txt) => {
   const e = document.createElement(tag);
   if (cls) e.className = cls;
   if (txt) e.textContent = txt;
+  return e;
+};
+const trace = (tag, cls) => {
+  const e = document.createElementNS(SVG, tag);
+  e.setAttribute('class', cls);
   return e;
 };
 const img = (id, cls) => {
@@ -28,17 +34,6 @@ const logos = (ids, cls) => {
   return l;
 };
 
-function arrondi(pts, rayon) {
-  const d = (a, b) => Math.hypot(b[0] - a[0], b[1] - a[1]);
-  const vers = (a, b, r) => { const k = r / d(a, b); return [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k]; };
-  let s = `M${pts[0]}`;
-  for (let i = 1; i < pts.length - 1; i++) {
-    const r = Math.min(rayon, d(pts[i - 1], pts[i]) / 2, d(pts[i], pts[i + 1]) / 2);
-    s += ` L${vers(pts[i], pts[i - 1], r)} Q${pts[i]} ${vers(pts[i], pts[i + 1], r)}`;
-  }
-  return `${s} L${pts.at(-1)}`;
-}
-
 function construire(racine, d) {
   racine.textContent = '';
   racine.classList.add('sd');
@@ -46,24 +41,22 @@ function construire(racine, d) {
   fig.setAttribute('aria-label', d.titre);
   const grille = el('div', 'sd-grille');
   grille.style.setProperty('--sd-cols', Math.max(...d.noeuds.map(n => n.col)));
-  const svg = document.createElementNS(SVG, 'svg');
-  svg.setAttribute('class', 'sd-traits');
+  grille.style.setProperty('--sd-voies', d.voies.length);
+  const svg = trace('svg', 'sd-traits');
   svg.setAttribute('aria-hidden', 'true');
   grille.append(svg);
 
-  // rows of the stacked layout: a zone name, then its nodes, in the order of the file
+  const sources = new Set(d.voies.map(v => v.arrets[0]));
   const noeuds = new Map(), zones = new Map();
-  let rang = 1;
+  let rang = 1, dehors = false;
   for (const n of d.noeuds) {
     const z = n.zone && d.zones.find(x => x.id === n.zone);
     if (n.zone && !z) throw new Error(`schema-donnees : zone inconnue « ${n.zone} »`);
     if (z && !zones.has(z.id)) {
-      const cadre = el('div', 'sd-zone'), nom = el('h3', 'sd-zone-nom');
-      nom.append(z.nom);
+      const cadre = el('div', 'sd-zone'), nom = el('h3', 'sd-zone-nom', z.nom);
       nom.style.setProperty('--r', rang);
       const zz = { cadre, nom, r1: rang++, c1: n.col, c2: n.col };
       grille.append(cadre, nom);
-      // the lock sits on the far edge of the zone, on the lane that never leaves it
       if (z.verrou) {
         zz.verrou = img(z.verrou.icone, 'sd-verrou');
         zz.verrou.style.setProperty('--v', z.verrou.voie);
@@ -71,23 +64,27 @@ function construire(racine, d) {
       }
       zones.set(z.id, zz);
     }
-    const b = el('div', `sd-noeud${!z && zones.size && [...noeuds.values()].at(-1)?.zone ? ' sd-sortie' : ''}`);
-    b.style.setProperty('--c', n.col);
-    b.style.setProperty('--v', n.voie);
-    b.style.setProperty('--r', rang);
-    const ic = el('span', 'sd-ic');
+    const [v1, v2 = v1] = [].concat(n.voie);
+    const lieu = `${z ? '' : ' sd-dehors'}${!z && !dehors && zones.size ? ' sd-sortie' : ''}`;
+    dehors ||= !z;
+    const ic = el('span', `sd-ic${sources.has(n.id) ? '' : ' sd-ia'}${lieu}`);
     ic.append(img(n.icone, 'sd-icone'));
-    const t = el('span', 'sd-txt');
-    t.append(el('b', '', n.nom), el('small', '', n.texte));
-    b.append(ic, t);
+    const txt = el('span', `sd-txt${lieu}`);
+    txt.append(el('b', '', n.nom), el('small', '', n.texte));
     if (n.logos || n.hebergeurs) {
       const l = el('span', 'sd-logos');
-      if (n.logos) l.append(logos(n.logos, 'sd-modeles'));
-      if (n.hebergeurs) l.append(logos(n.hebergeurs, 'sd-hebergeurs'));
-      b.append(l);
+      if (n.logos) l.append(logos(n.logos, 'sd-groupe'));
+      if (n.hebergeurs) l.append(logos(n.hebergeurs, 'sd-groupe'));
+      txt.append(l);
     }
-    grille.append(b);
-    noeuds.set(n.id, { ...n, b, ic });
+    for (const e of [ic, txt]) {
+      e.style.setProperty('--c', n.col);
+      e.style.setProperty('--v1', v1);
+      e.style.setProperty('--v2', v2);
+      e.style.setProperty('--r', rang);
+    }
+    grille.append(ic, txt);
+    noeuds.set(n.id, { ...n, ic });
     if (z) { const zz = zones.get(z.id); zz.c1 = Math.min(zz.c1, n.col); zz.c2 = Math.max(zz.c2, n.col); zz.r2 = rang; }
     rang++;
   }
@@ -104,146 +101,130 @@ function construire(racine, d) {
     return noeuds.get(id);
   };
 
-  const traits = d.liens.map(l => {
-    const p = document.createElementNS(SVG, 'path');
-    p.setAttribute('class', `sd-trait sd-n${l.niveau}`);
-    p.setAttribute('pathLength', '1');
-    svg.append(p);
-    return { ...l, a: noeud(l.de), b: noeud(l.vers), p };
+  const voies = d.voies.map((v, k) => {
+    const arrets = v.arrets.map(noeud);
+    const troncons = arrets.slice(1).map(b => {
+      const p = trace('line', `sd-trait sd-n${v.niveau}${b.accord ? ' sd-accord' : ''}`);
+      svg.append(p);
+      return { p };
+    });
+    // a packet stops at the last node, or one node earlier when the last one needs the owner's consent
+    const fins = [troncons.length, ...(arrets.at(-1).accord && troncons.length > 1 ? [troncons.length - 1] : [])];
+    return { ...v, k, arrets, troncons, fins, anonyme: v.anonymise ? arrets.indexOf(noeud(v.anonymise)) : Infinity, paquets: [] };
   });
-  // lines of several levels that meet on one side of a node spread out, the most sensitive first
-  const ecart = (n, cote, niveau) => new Set(traits.filter(t => t[cote] === n).map(t => t.niveau)).size > 1 ? 2 - niveau : 0;
+  if (!calme) {
+    for (const v of voies) {
+      for (let i = 0; i < 8; i++) {
+        const c = trace('circle', `sd-paquet sd-n${v.niveau}`);
+        c.setAttribute('r', 5);
+        svg.append(c);
+        v.paquets.push(c);
+      }
+    }
+  }
 
-  const etapes = [];
-  let coursier = null, chaine = [];
-  (d.trajets || []).forEach((tr, k) => {
-    const bloc = el('div', 'sd-trajet'), nom = el('p', 'sd-trajet-nom'), ol = el('ol', 'sd-etapes');
-    bloc.style.setProperty('--c', tr.col);
-    bloc.style.setProperty('--r', rang++);
-    if (tr.logos) nom.append(logos(tr.logos, 'sd-trajet-logos'));
-    nom.append(el('span', '', tr.nom));
+  fig.append(grille);
+  const tr = d.trajets?.find(t => t.id === racine.dataset.trajet) || d.trajets?.[0];
+  if (tr) {
+    const bloc = el('div', 'sd-trajet'), ol = el('ol', 'sd-etapes');
+    ol.style.setProperty('--n', tr.etapes.length);
+    if (tr.nom) {
+      const nom = el('p', 'sd-trajet-nom');
+      if (tr.logos) nom.append(logos(tr.logos, 'sd-groupe'));
+      nom.append(el('span', '', tr.nom));
+      bloc.append(nom);
+    }
     tr.etapes.forEach((e, i) => {
-      const n = noeud(e.noeud), li = el('li', 'sd-etape'), surNoeud = el('b', 'sd-num', String(i + 1));
-      li.append(el('b', 'sd-num', String(i + 1)), el('span', '', e.texte));
+      const li = el('li', 'sd-etape'), t = el('span', 'sd-etape-txt'), surNoeud = el('b', 'sd-num', String(i + 1));
+      if (e.titre) t.append(el('b', '', e.titre));
+      t.append(el('span', '', e.texte));
+      if (e.logos) t.append(logos(e.logos, 'sd-groupe'));
+      li.append(el('b', 'sd-num', String(i + 1)), t);
       ol.append(li);
       surNoeud.setAttribute('aria-hidden', 'true');
-      n.ic.append(surNoeud);
-      etapes.push({ n, marques: [li, surNoeud] });
+      noeud(e.noeud).ic.append(surNoeud);
     });
-    bloc.append(nom, ol);
-    grille.append(bloc);
-    if (k === 0 && tr.logos) {
-      chaine = tr.etapes.slice(1).map((e, i) => {
-        const t = traits.find(x => x.a.id === tr.etapes[i].noeud && x.b.id === e.noeud);
-        if (!t) throw new Error(`schema-donnees : aucun lien de « ${tr.etapes[i].noeud} » vers « ${e.noeud} »`);
-        return t;
-      });
-      coursier = img(tr.logos[0], 'sd-coursier');
-      coursier.setAttribute('aria-hidden', 'true');
-      grille.append(coursier);
-    }
-  });
-  fig.append(grille);
+    bloc.append(ol);
+    fig.append(bloc);
+  }
   racine.append(fig);
 
   // u runs along the reading direction (x when the diagram is wide, y when it is stacked), w across it
-  let geo = null;
+  let xy = null;
   const mesurer = () => {
     const g = grille.getBoundingClientRect();
     if (!g.width) return;
-    const css = getComputedStyle(grille);
-    const debout = css.getPropertyValue('--sd-sens').trim() === 'v';
-    const pas = parseFloat(css.getPropertyValue('--sd-ecart')) || 8, rayon = parseFloat(css.getPropertyValue('--sd-rayon')) || 12;
-    const marge = debout ? parseFloat(css.getPropertyValue('--sd-coude')) || 14 : (parseFloat(css.columnGap) || 48) * 0.32;
-    const xy = (u, w) => debout ? [w, u] : [u, w];
+    const debout = getComputedStyle(grille).getPropertyValue('--sd-sens').trim() === 'v';
+    xy = (u, w) => debout ? [w, u] : [u, w];
     svg.setAttribute('viewBox', `0 0 ${g.width} ${g.height}`);
-    const voies = {};
     for (const n of noeuds.values()) {
-      const i = n.ic.getBoundingClientRect(), c = n.b.getBoundingClientRect();
+      const r = n.ic.getBoundingClientRect();
       n.g = debout
-        ? { u0: i.top - g.top, u1: i.bottom - g.top, w: i.left + i.width / 2 - g.left, c0: i.top - g.top, c1: i.bottom - g.top }
-        : { u0: i.left - g.left, u1: i.right - g.left, w: i.top + i.height / 2 - g.top, c0: c.left - g.left, c1: c.right - g.left };
-      voies[n.voie] ??= n.g.w;
+        ? { u0: r.top - g.top, u1: r.bottom - g.top, w: r.left + r.width / 2 - g.left }
+        : { u0: r.left - g.left, u1: r.right - g.left, w: r.top + r.height / 2 - g.top };
     }
-    for (const t of traits) {
-      const a = t.a.g, b = t.b.g;
-      let w = a.w + ecart(t.a, 'a', t.niveau) * pas;
-      const fin = b.w + ecart(t.b, 'b', t.niveau) * pas, pts = [[a.u1, w]];
-      if (t.voie && Math.abs(voies[t.voie] - w) > 0.5) { pts.push([a.c1 + marge, w], [a.c1 + marge, voies[t.voie]]); w = voies[t.voie]; }
-      if (Math.abs(fin - w) > 0.5) pts.push([b.c0 - marge, w], [b.c0 - marge, fin]);
-      pts.push([b.u0, fin]);
-      t.p.setAttribute('d', arrondi(pts.map(p => xy(...p)), rayon));
-      t.u0 = a.u1; t.u1 = b.u0; t.long = t.p.getTotalLength();
+    for (const v of voies) {
+      v.w = v.arrets[0].g.w;
+      v.troncons.forEach((t, i) => {
+        t.u0 = v.arrets[i].g.u1;
+        t.u1 = v.arrets[i + 1].g.u0;
+        const [x1, y1] = xy(t.u0, v.w), [x2, y2] = xy(t.u1, v.w);
+        for (const [a, val] of [['x1', x1], ['y1', y1], ['x2', x2], ['y2', y2]]) t.p.setAttribute(a, val);
+      });
     }
-    geo = { debout, xy, u0: Math.min(...traits.map(t => t.u0)), u1: Math.max(...traits.map(t => t.u1)),
-      bas: Math.max(...[...noeuds.values()].map(n => n.b.getBoundingClientRect().bottom)) - g.top };
   };
 
-  let max = calme ? 1 : 0;
-  const peindre = () => {
-    if (!geo) return;
-    const front = geo.u0 + max * (geo.u1 - geo.u0);
-    for (const t of traits) {
-      const k = borne((front - t.u0) / (t.u1 - t.u0));
-      t.p.style.strokeDashoffset = 1 - k;
-      t.p.style.visibility = k ? 'visible' : 'hidden';
+  const peindre = s => {
+    if (!xy) return;
+    for (const v of voies) {
+      const depart = s - v.k * ECART / voies.length, dernier = Math.floor(depart / ECART);
+      v.paquets.forEach((c, i) => {
+        const k = dernier - i;
+        let reste = depart - k * ECART, ou = null, opacite = 0, anonyme = false;
+        if (k >= 0) {
+          const fin = v.fins[k % 3 === 2 ? 0 : v.fins.length - 1];
+          for (let j = 0; j < fin; j++) {
+            const t = v.troncons[j], long = t.u1 - t.u0, duree = long / VITESSE;
+            if (reste < duree) {
+              const fait = reste * VITESSE;
+              ou = xy(t.u0 + fait, v.w);
+              opacite = Math.min(1, fait / FONDU, (long - fait) / FONDU);
+              anonyme = j >= v.anonyme;
+              break;
+            }
+            reste -= duree + PAUSE;
+            if (reste < 0) break;
+          }
+        }
+        c.style.opacity = opacite;
+        if (!ou) return;
+        c.setAttribute('cx', ou[0]);
+        c.setAttribute('cy', ou[1]);
+        c.classList.toggle('sd-anonyme', anonyme);
+      });
     }
-    for (const e of etapes) for (const m of e.marques) m.classList.toggle('sd-fait', front >= e.n.g.u0 - 1);
-    if (!coursier) return;
-    const enRoute = max < 1 && front >= chaine[0].u0;
-    coursier.classList.toggle('sd-en-route', enRoute);
-    if (!enRoute) return;
-    const pt = (t, k) => { const p = t.p.getPointAtLength(k * t.long); return [p.x, p.y]; };
-    let ou = pt(chaine.at(-1), 1);
-    for (let i = 0; i < chaine.length; i++) {
-      const t = chaine[i], suite = chaine[i + 1];
-      if (front <= t.u1) { ou = pt(t, borne((front - t.u0) / (t.u1 - t.u0))); break; }
-      if (suite && front < suite.u0) {
-        const k = (front - t.u1) / (suite.u0 - t.u1), a = pt(t, 1), b = pt(suite, 0);
-        ou = [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k];
-        break;
-      }
-    }
-    coursier.style.transform = `translate(${ou[0]}px, ${ou[1]}px)`;
   };
 
-  // a host that shows the diagram whole plays it once; when it is taller than the screen, the scroll draws it
-  let tour = 0, joue = false;
-  const suivre = () => {
-    if (!geo || joue) return;
-    const g = grille.getBoundingClientRect(), h = innerHeight;
-    const p = geo.debout ? (h * 0.72 - g.top - geo.u0) / (geo.u1 - geo.u0) : (h * 0.85 - g.top) / (geo.bas + h * 0.15);
-    if (p > max) { max = borne(p); peindre(); }
+  let tour = 0, vu = false, t0 = 0;
+  const enMarche = () => vu && !calme && !racine.closest('[inert]');
+  const pas = t => {
+    if (!enMarche()) return peindre(-1);
+    peindre((t - t0) / 1000);
+    tour = requestAnimationFrame(pas);
   };
-  const jouer = () => {
+  const lancer = () => {
     cancelAnimationFrame(tour);
-    if (calme) return;
-    joue = grille.getBoundingClientRect().bottom <= innerHeight;
-    max = 0;
-    if (!joue) { peindre(); suivre(); return; }
-    const t0 = performance.now();
-    const pas = t => {
-      const k = borne((t - t0 - 350) / 2600);
-      max = k < 0.5 ? 2 * k * k : 1 - 2 * (1 - k) * (1 - k);
-      peindre();
-      if (k < 1) tour = requestAnimationFrame(pas);
-    };
+    t0 = performance.now();
     tour = requestAnimationFrame(pas);
   };
 
   mesurer();
-  peindre();
-  new ResizeObserver(() => { mesurer(); peindre(); suivre(); }).observe(grille);
-  if ('joue' in racine.dataset) jouer();
-  new MutationObserver(jouer).observe(racine, { attributes: true, attributeFilter: ['data-joue'] });
-  if (!calme) addEventListener('scroll', suivre, { passive: true, capture: true });
-  addEventListener('resize', suivre);
-  suivre();
+  new ResizeObserver(mesurer).observe(grille);
+  new IntersectionObserver(([e]) => { vu = e.isIntersecting; lancer(); }, { threshold: 0.12 }).observe(grille);
+  new MutationObserver(lancer).observe(racine, { attributes: true, attributeFilter: ['data-joue'] });
 }
 
+const donnees = fetch(new URL('donnees.json', ICI)).then(r => r.json());
 for (const racine of document.querySelectorAll('[data-schema-donnees]')) {
-  fetch(new URL(racine.dataset.src || 'donnees.json', ICI))
-    .then(r => r.json())
-    .then(d => construire(racine, d))
-    .catch(e => console.error(e));
+  donnees.then(d => construire(racine, d)).catch(e => console.error(e));
 }

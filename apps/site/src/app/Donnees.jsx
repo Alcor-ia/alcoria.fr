@@ -1,7 +1,7 @@
 import { Tete, Bloc, Animation, Voisins, Suite, Fin, lien } from './Offre.jsx';
 import { Faq } from './Faq.jsx';
 import { Marque } from './Marque.jsx';
-import schema from '../../public/schema-donnees/donnees.json';
+import { SchemaDonnees } from './SchemaDonnees.jsx';
 
 // No price: this page is part of the audit and of the custom tools.
 // Public facts, checked 5 December 2026: Claude on Amazon Bedrock in EU regions (https://aws.amazon.com/about-aws/whats-new/2025/04/anthropics-claude-3-7-sonnet-amazon-bedrock-europe),
@@ -13,14 +13,6 @@ export const page = {
   description: "Gouvernance des données et agents sécurisés : le sensible reste sur une IA installée chez vous ou part anonymisé, le reste va vers des modèles hébergés en Europe.",
   brouillon: false,
 };
-
-/** what the page shows before public/schema-donnees/schema.js draws the diagram, and to a reader without JavaScript */
-const SchemaTexte = () => (
-  <figure className="sd-fig p-donnees-attente" aria-label={schema.titre}>
-    <ul>{schema.noeuds.map(n => <li key={n.id}><b>{n.nom}</b> : {n.texte[0].toLowerCase() + n.texte.slice(1)}.</li>)}</ul>
-    {schema.trajets.map(t => <div key={t.id}><p>{t.nom}</p><ol>{t.etapes.map((e, i) => <li key={i}>{e.texte}</li>)}</ol></div>)}
-  </figure>
-);
 
 export function Page({ B, pages }) {
   return (
@@ -35,9 +27,7 @@ export function Page({ B, pages }) {
       </Animation>
 
       <Bloc id="schema" nom="Le schéma" fond large titre={<>Chaque tâche va à l'IA qui lui&nbsp;convient</>}>
-        <link rel="stylesheet" href={`${B}schema-donnees/schema.css`} />
-        <div className="sd" data-schema-donnees><SchemaTexte /></div>
-        <script type="module" src={`${B}schema-donnees/schema.js`}></script>
+        <SchemaDonnees B={B} />
       </Bloc>
 
       <Bloc id="questions" nom="Questions" large titre={<>Vos questions sur vos&nbsp;données</>}>
