@@ -78,7 +78,7 @@ Source : `commun.js:DEFINITIONS` (`formation`) et l'étape `formation` de `commu
 ### Le skill (ce n'est pas un outil sur mesure)
 Source : `commun.js:DEFINITIONS` (`skill`).
 - `Formation.jsx#skill` (dans `Formation.jsx#questions`), l'étape « L'automatiser avec nous » de `Formation.jsx:ETAPES`, la ligne de `Formation.jsx#prix` (« Le skill de chacun est compris »).
-- `commun.js:BRANCHE_LEGERE` (`Outils.jsx#construction`), la branche de `commun.js:DEPLOIEMENT_AGENT` (`Agent.jsx#deploiement`), l'étape `outils` de `commun.js:PARCOURS` (« quelques skills suffisent »).
+- `commun.js:BRANCHE_LEGERE` (`Outils.jsx#construction`), la première branche de `commun.js:DEPLOIEMENT_AGENT` (`Agent.jsx#deploiement`), l'étape `outils` de `commun.js:PARCOURS` (« quelques skills suffisent »).
 - `offres.js:RUBRIQUES`, `Contenu.jsx` (hub Exemples), `build.js` (liens sous un exemple).
 - `site.config.json:resume`, `site.config.json:prestations`, `apps/site/agents/fichiers.js`.
 - `public/demo/audit/index.html#s-annees` (« avec ses skills »).
@@ -88,7 +88,7 @@ Source : `commun.js:DEFINITIONS` (`skill`).
 Source : `commun.js:DEFINITIONS` (`outil`), `commun.js:ANNONCES`, `commun.js:CONSTRUCTION_OUTIL` ; la démo `public/demo/outil/` (une seule, intégrée par `Offre.jsx:DemoOutil` et par la diapo `public/demo/audit/index.html#s-outil`).
 - `Accueil.jsx#outils`, `Accueil.jsx#offre`, la ligne de `Accueil.jsx#prix`.
 - `Outils.jsx` en entier : `Outils.jsx#interface`, `Outils.jsx#demo` (légendes `Outils.jsx:EDITEUR`), `Outils.jsx#construction`, `Outils.jsx#technique` (le schéma des données, avec le trajet `outil` de `public/schema-donnees/donnees.json:trajets`), `Outils.jsx#questions`, `Outils.jsx#prix`, la `description` de `Outils.jsx:page`.
-- `Audit.jsx#apres` (lien « Voir à quoi ressemble un outil sur mesure »), `Agent.jsx#questions` (« un outil sur mesure »), `Suivi.jsx#questions` (la maintenance), `Formation.jsx:ETAPES` (dernière étape).
+- `Audit.jsx#apres` (lien « Voir à quoi ressemble un outil sur mesure »), `Agent.jsx#questions` (« un outil sur mesure »), `Agent.jsx#deploiement` (la troisième voie de `commun.js:DEPLOIEMENT_AGENT`, « Et s'il faut plus qu'un agent ? », qui reprend `DEFINITIONS.outil` et part vers `/outils-sur-mesure/`), `Suivi.jsx#questions` (la maintenance), `Formation.jsx:ETAPES` (dernière étape).
 - `offres.js:OFFRES`, `offres.js:DEMOS`, `Pages.jsx` (À propos : « Des outils qui vous appartiennent »), `ContactForm.jsx:DEMANDES`.
 - `Offre.jsx:DemoOutil` (`title` et `alt`), `public/p/demo-outil.webp`, `public/demo/outil/index.html#bandeau`, `public/demo/outil/index.html#accueil` (fenêtre d'accueil), `public/demo/outil/agent.webp`.
 - Diapos de l'exemple d'audit : `public/demo/audit/index.html#s-outil`, `public/demo/audit/index.html#s-connexions`, `public/demo/audit/index.html#s-rapport`.

@@ -6,8 +6,6 @@
 .p-outils-legendes h3 { font: 800 clamp(1.25rem, 1.9vw, 1.8rem)/1.1 var(--f-titre); letter-spacing: -.03em; margin: 0 0 8px; }
 .p-outils .p-outils-legendes p { color: var(--texte2); font-size: clamp(1rem, 1.2vw, 1.15rem); max-width: 28em; }
 
-.p-outils .frise .frise-logos { font-size: 10px; }
-
 @media (max-width: 900px) {
   .p-outils-legendes { grid-template-columns: minmax(0, 1fr); }
 }
