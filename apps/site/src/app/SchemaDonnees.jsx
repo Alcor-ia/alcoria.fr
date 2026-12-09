@@ -1,6 +1,6 @@
 import schema from '../../public/schema-donnees/donnees.json';
 
-/** the map of public/schema-donnees/ (an agent, the three places where its models run, one example), drawn by its schema.js;
+/** the map of public/schema-donnees/ (the three places where an agent's models run, one example across them), drawn by its schema.js;
     precisions: the id of the short list written under it (donnees.json, `precisions`). Until the script runs, and without
     JavaScript, the page shows its text */
 export function SchemaDonnees({ B = '', precisions }) {

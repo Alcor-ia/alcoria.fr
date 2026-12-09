@@ -32,51 +32,43 @@ function construire(racine, d) {
   const fig = el('figure', 'sd-fig');
   fig.setAttribute('aria-label', d.titre);
   const carte = el('div', 'sd-carte');
-  carte.style.setProperty('--n', d.lieux.length);
   const svg = document.createElementNS(SVG, 'svg');
   svg.setAttribute('class', 'sd-traits');
   svg.setAttribute('aria-hidden', 'true');
+  const phrase = el('p', 'sd-phrase');
+  phrase.append(texte(d.agent.nom, d.agent.texte));
+  carte.append(svg, phrase, el('p', 'sd-exemple', d.exemple.nom));
 
-  const agent = el('div', 'sd-agent'), source = img(d.agent.logo, 'sd-source');
-  agent.append(source, texte(d.agent.nom, d.agent.texte));
-  carte.append(svg, agent);
-
-  const points = d.lieux.map((l, i) => {
-    const lieu = el('div', 'sd-lieu'), pt = el('i', 'sd-pt'), logos = el('span', 'sd-logos');
-    lieu.style.setProperty('--c', i + 1);
-    logos.append(img(l.icone, 'sd-logo'), el('i', 'sd-filet'), ...l.logos.map(id => img(id, 'sd-logo')));
-    lieu.append(pt, el('h3', 'sd-nom', l.nom), el('small', '', l.texte), logos);
-    carte.append(lieu);
-    if (i) {
-      const f = el('i', 'sd-frontiere');
-      f.style.setProperty('--c', i + 1);
-      carte.append(f);
-    }
-    return pt;
-  });
-
-  carte.append(el('p', 'sd-exemple', d.exemple.nom));
   const rangs = d.exemple.etapes.map(e => d.lieux.findIndex(l => l.id === e.lieu));
   if (rangs.includes(-1)) throw new Error('schema-donnees : une étape de l’exemple nomme un lieu inconnu');
-  const nums = [];
+  const nums = [], points = [];
+  let passage;
   d.lieux.forEach((l, i) => {
-    const halte = el('div', 'sd-halte');
+    const lieu = el('div', 'sd-lieu'), pt = el('i', 'sd-pt'), logos = el('span', 'sd-logos'), halte = el('div', 'sd-halte');
+    lieu.style.setProperty('--c', i + 1);
     halte.style.setProperty('--c', i + 1);
+    logos.append(img(l.icone, 'sd-logo'), el('i', 'sd-filet'), ...l.logos.map(id => img(id, 'sd-logo')));
+    lieu.append(pt, el('h3', 'sd-nom', l.nom), el('small', '', l.texte), logos);
+    points.push(pt);
     d.exemple.etapes.forEach((e, k) => {
       if (rangs[k] !== i) return;
       const etape = el('div', 'sd-etape'), num = el('b', 'sd-num', String(k + 1)), corps = el('span', 'sd-corps');
-      const t = texte(e.nom, e.texte);
-      t.querySelector('b').after(el('small', 'sd-ou', l.nom));
-      corps.append(img(e.icone, 'sd-logo'), t);
+      corps.append(img(e.icone, 'sd-logo'), texte(e.nom, e.texte));
       etape.append(num, corps);
       halte.append(etape);
       nums.push(num);
     });
     if (!halte.children.length && i > Math.min(...rangs) && i < Math.max(...rangs)) {
       halte.classList.add('sd-passage');
-      halte.append(img(d.exemple.passage.icone, 'sd-logo'), el('small', '', d.exemple.passage.nom));
+      passage = img(d.exemple.passage.icone, 'sd-logo');
+      halte.append(passage, el('small', '', d.exemple.passage.nom));
     }
-    carte.append(halte);
+    carte.append(lieu, halte);
+    if (i) {
+      const f = el('i', 'sd-frontiere');
+      f.style.setProperty('--c', i + 1);
+      carte.append(f);
+    }
   });
   fig.append(carte);
 
@@ -99,33 +91,29 @@ function construire(racine, d) {
   }
   racine.append(fig);
 
+  // one line, one direction: across the columns when the steps sit on one row, down the left edge when they are stacked
   const tracer = () => {
     const g = carte.getBoundingClientRect();
     if (!g.width) return;
     const boite = e => {
       const r = e.getBoundingClientRect();
-      return { x: r.left + r.width / 2 - g.left, y: r.top + r.height / 2 - g.top, r: r.width / 2, bas: r.bottom - g.top };
+      return { x: r.left + r.width / 2 - g.left, y: r.top + r.height / 2 - g.top, r: r.width / 2 };
     };
     svg.setAttribute('viewBox', `0 0 ${g.width} ${g.height}`);
-    const o = boite(source), pts = points.map(boite), y0 = o.bas + 8, chemins = [];
-    if (pts.every(p => Math.abs(p.x - pts[0].x) < 1)) chemins.push(`M${pts[0].x} ${y0}V${pts.at(-1).y}`);
-    else {
-      for (const p of pts) {
-        const h = p.y - y0;
-        chemins.push(Math.abs(p.x - o.x) < 1 ? `M${o.x} ${y0}V${p.y}` : `M${o.x} ${y0}v${h * 0.3}C${o.x} ${y0 + h * 0.64} ${p.x} ${y0 + h * 0.46} ${p.x} ${p.y}`);
-      }
+    const ns = nums.map(boite), der = ns.at(-1), f = 5, chemins = [];
+    if (ns.every(n => Math.abs(n.y - ns[0].y) < 1)) {
+      const p = passage && boite(passage), trou = p && Math.abs(p.y - der.y) < 3 ? p : null;
+      ns.slice(1).forEach((b, i) => {
+        const a = ns[i], x0 = a.x + a.r, x1 = b.x - b.r;
+        if (trou && trou.x > x0 && trou.x < x1) chemins.push(`M${x0} ${a.y}H${trou.x - trou.r - 10}`, `M${trou.x + trou.r + 10} ${a.y}H${x1}`);
+        else chemins.push(`M${x0} ${a.y}H${x1}`);
+      });
+      chemins.push(`M${der.x - der.r - f - 3} ${der.y - f}l${f} ${f}l${-f} ${f}`);
+    } else {
+      const haut = boite(points[0]);
+      [{ ...haut, r: 0 }, ...ns].slice(0, -1).forEach((a, i) => chemins.push(`M${ns[0].x} ${a.y + a.r}V${ns[i].y - ns[i].r}`));
+      chemins.push(`M${der.x - f} ${der.y - der.r - f - 3}l${f} ${f}l${f} ${-f}`);
     }
-    const ns = nums.map(boite);
-    ns.slice(1).forEach((b, i) => {
-      const a = ns[i], fin = i === ns.length - 2, f = 5;
-      if (Math.abs(a.y - b.y) < 1) {
-        chemins.push(`M${a.x + a.r} ${a.y}H${b.x - b.r}`);
-        if (fin) chemins.push(`M${b.x - b.r - f - 3} ${b.y - f}l${f} ${f}l${-f} ${f}`);
-      } else {
-        chemins.push(`M${a.x} ${a.y + a.r}V${b.y - b.r}`);
-        if (fin) chemins.push(`M${b.x - f} ${b.y - b.r - f - 3}l${f} ${f}l${f} ${-f}`);
-      }
-    });
     svg.replaceChildren(...chemins.map(c => {
       const p = document.createElementNS(SVG, 'path');
       p.setAttribute('d', c);

@@ -1,16 +1,16 @@
 .sd {
   --sd-encre: #151514; --sd-texte: #4F4E48; --sd-trait: rgba(21,21,20,.16); --sd-or: #FABB3C;
   --sd-titre: var(--f-titre, Sora, sans-serif); --sd-graisse: 800;
-  --sd-nom: 1.3rem; --sd-etape: 1.08rem; --sd-petit: .98rem; --sd-logo: 34px; --sd-num: 38px; --sd-source: 48px;
-  --sd-fourche: 34px; --sd-rang: 26px; --sd-marge: 54px;
+  --sd-nom: 1.3rem; --sd-etape: 1.08rem; --sd-petit: .98rem; --sd-logo: 34px; --sd-num: 38px; --sd-rang: 26px; --sd-marge: 54px;
   container-type: inline-size; color: var(--sd-encre);
 }
 .sd-fig { margin: 0; }
+p + .sd, p + link + .sd { margin-top: 30px; }
 /* the text a page shows until schema.js draws the map: about its height, so the page below does not jump */
 .sd-attente { min-height: 460px; color: var(--sd-texte); }
 .sd-attente ul, .sd-attente ol { margin: 0 0 1em; padding: 0; list-style: none; }
 
-/* stacked: one line down the left edge, through the three places, then through the steps of the example */
+/* stacked: one line down the left edge, place after place, the steps of the example inside their place */
 .sd-carte { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); }
 .sd-traits { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
 .sd-traits path { fill: none; stroke: var(--sd-or); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
@@ -19,15 +19,14 @@
 .sd-txt > b, .sd-nom { margin: 0; font: var(--sd-graisse) var(--sd-nom)/1.15 var(--sd-titre); letter-spacing: -.028em; }
 .sd small { font-size: var(--sd-petit); line-height: 1.4; color: var(--sd-texte); }
 
-.sd-agent { display: flex; align-items: center; gap: 14px; padding-bottom: var(--sd-fourche); }
-.sd-source { flex: none; width: var(--sd-source); height: var(--sd-source); margin-left: calc((var(--sd-num) - var(--sd-source)) / 2); object-fit: contain; }
+.sd .sd-phrase { margin: 0 0 18px; color: var(--sd-encre); }
+.sd .sd-exemple { margin: 0 0 var(--sd-rang); padding-top: 18px; border-top: 1px solid var(--sd-trait); font: var(--sd-graisse) var(--sd-nom)/1.2 var(--sd-titre); letter-spacing: -.028em; color: var(--sd-encre); text-wrap: balance; }
 .sd-lieu { position: relative; display: flex; flex-direction: column; gap: 4px; padding: 0 0 var(--sd-rang) var(--sd-marge); }
 .sd-pt { position: absolute; left: calc(var(--sd-num) / 2 - 7px); top: calc(var(--sd-nom) * .575 - 7px); width: 14px; height: 14px; border-radius: 50%; background: var(--sd-or); }
 .sd-logos { display: flex; align-items: center; gap: 9px; margin-top: 8px; }
 .sd-filet { width: 1px; height: calc(var(--sd-logo) * .64); margin: 0 3px; background: var(--sd-trait); }
 .sd-frontiere { display: none; }
 
-.sd .sd-exemple { margin: 10px 0 20px; padding-top: 24px; border-top: 1px solid var(--sd-trait); font: var(--sd-graisse) var(--sd-nom)/1.2 var(--sd-titre); letter-spacing: -.028em; color: var(--sd-encre); text-wrap: balance; }
 .sd-halte { display: grid; }
 .sd-etape { display: grid; grid-template-columns: var(--sd-num) minmax(0, 1fr); column-gap: calc(var(--sd-marge) - var(--sd-num)); align-items: start; padding-bottom: var(--sd-rang); }
 .sd-num { box-sizing: border-box; display: grid; place-items: center; width: var(--sd-num); height: var(--sd-num); border: 2px solid var(--sd-or); border-radius: 50%; font: 700 .95rem/1 var(--sd-titre); }
@@ -35,7 +34,7 @@
 .sd-corps .sd-txt { padding-top: calc((var(--sd-num) - var(--sd-etape) * 1.2) / 2); }
 .sd-corps .sd-txt > b { font-size: var(--sd-etape); line-height: 1.2; letter-spacing: -.02em; }
 .sd-passage { display: flex; align-items: center; gap: 12px; padding: 0 0 var(--sd-rang) var(--sd-marge); }
-.sd-halte:last-child .sd-etape:last-child { padding-bottom: 0; }
+.sd-halte:last-of-type .sd-etape:last-child { padding-bottom: 0; }
 
 .sd-precisions { display: grid; gap: 22px 32px; margin: 40px 0 0; padding: 26px 0 0; border-top: 1px solid var(--sd-trait); list-style: none; }
 .sd-precision { display: flex; flex-direction: column; gap: 10px; }
@@ -43,26 +42,26 @@
 .sd-precision .sd-logos { margin: 0; }
 
 @container (max-width: 359px) {
-  .sd-carte { --sd-nom: 1.18rem; --sd-etape: 1rem; --sd-petit: .92rem; --sd-logo: 30px; --sd-num: 34px; --sd-source: 42px; --sd-marge: 46px; }
+  .sd-carte { --sd-nom: 1.18rem; --sd-etape: 1rem; --sd-petit: .92rem; --sd-logo: 30px; --sd-num: 34px; --sd-marge: 46px; }
 }
 @container (min-width: 560px) {
   .sd-precisions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-/* side by side: one column per place, the agent above the middle one, the example running across the borders */
+/* side by side: one column per place, read from left (your premises) to right (the farthest), the example on one
+   line across the borders */
 @container (min-width: 820px) {
-  .sd-carte { --sd-fourche: 104px; --sd-rang: 40px; grid-template-columns: minmax(0, 1.6fr) minmax(0, .9fr) minmax(0, 1.1fr); }
-  .sd-agent { grid-column: 2 / -1; grid-row: 1; margin-left: calc(7px - var(--sd-source) / 2); }
-  .sd-source { margin-left: 0; }
-  .sd-lieu { grid-column: var(--c); grid-row: 2; padding: 0 36px var(--sd-rang) 30px; }
-  .sd-pt { left: 0; }
-  .sd-frontiere { display: block; grid-column: var(--c); grid-row: 2 / 5; width: 0; margin-left: -18px; border-left: 1.5px dashed rgba(21,21,20,.3); pointer-events: none; }
-  .sd .sd-exemple { grid-column: 1; grid-row: 3; margin: 0; padding: 8px 36px 22px 0; border: 0; }
-  .sd-halte { grid-column: var(--c); grid-row: 4; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+  .sd-carte { --sd-rang: 40px; --sd-bord: 30px; grid-template-columns: minmax(0, 1.6fr) minmax(0, .9fr) minmax(0, 1.1fr); }
+  .sd .sd-phrase { grid-column: 1 / -1; grid-row: 1; margin-bottom: 34px; }
+  .sd-lieu { grid-column: var(--c); grid-row: 2; padding: 0 var(--sd-bord) var(--sd-rang) var(--sd-bord); }
+  .sd-lieu:first-of-type, .sd-lieu:first-of-type + .sd-halte { padding-left: 0; }
+  .sd-pt { display: none; }
+  .sd-frontiere { display: block; grid-column: var(--c); grid-row: 2 / 5; width: 0; border-left: 1px solid rgba(21,21,20,.22); pointer-events: none; }
+  .sd .sd-exemple { grid-column: 1; grid-row: 3; margin: 0; padding: 0 var(--sd-bord) 22px 0; border: 0; }
+  .sd-halte { grid-column: var(--c); grid-row: 4; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); padding-left: var(--sd-bord); }
   .sd-etape { grid-template-columns: minmax(0, 1fr); row-gap: 12px; padding: 0 14px 0 0; }
   .sd-corps { min-height: 0; }
   .sd-corps .sd-txt { padding-top: 0; }
-  .sd-ou { display: none; }
-  .sd-passage { flex-direction: column; justify-content: flex-start; gap: 6px; padding: calc(var(--sd-num) / 2 + 12px) 20px 0 0; text-align: center; }
+  .sd-passage { flex-direction: column; justify-content: flex-start; gap: 10px; padding: calc((var(--sd-num) - var(--sd-logo)) / 2) var(--sd-bord) 0; text-align: center; }
   .sd-precisions { grid-template-columns: repeat(var(--n), minmax(0, 1fr)); }
 }

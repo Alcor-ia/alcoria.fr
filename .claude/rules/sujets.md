@@ -128,7 +128,7 @@ Source : `commun.js:DEFINITIONS` (`rapport`), l'étape `rapport-mensuel` de `com
 - Règles : `.claude/rules/copy.md` (règle 17, le nom « rapport mensuel »), `.claude/product-marketing.md`.
 
 ### Vos données (gouvernance, hébergement, agents sécurisés)
-Source : `commun.js:DEFINITIONS` (`donnees`) ; le schéma `public/schema-donnees/donnees.json` (un seul, dessiné par `public/schema-donnees/schema.js` sur `Donnees.jsx#schema` et `Outils.jsx#technique`, posé par `SchemaDonnees.jsx`, et sur la diapo `public/demo/audit/index.html#s-donnees`). Le schéma est une carte (`agent`, `lieux`) et un exemple (`exemple`) : les mêmes lieux et le même exemple partout. Sous le schéma de `/outils-sur-mesure/`, la liste `outil` de `public/schema-donnees/donnees.json:precisions` (les seules techniques confirmées par Tom).
+Source : `commun.js:DEFINITIONS` (`donnees`) ; le schéma `public/schema-donnees/donnees.json` (un seul, dessiné par `public/schema-donnees/schema.js` sur `Donnees.jsx#schema` et `Outils.jsx#technique`, posé par `SchemaDonnees.jsx`, et sur la diapo `public/demo/audit/index.html#s-donnees`). Le schéma est une phrase (`agent`), trois lieux (`lieux`) et un exemple qui les traverse (`exemple`) : les mêmes lieux et le même exemple partout. Sous le schéma de `/outils-sur-mesure/`, la liste `outil` de `public/schema-donnees/donnees.json:precisions` (les seules techniques confirmées par Tom).
 - `Accueil.jsx#donnees`.
 - `Donnees.jsx` en entier : `Donnees.jsx#entreprise`, `Donnees.jsx#schema`, `Donnees.jsx#questions`.
 - `Outils.jsx#technique` (le même schéma), `Agent.jsx#questions` (« Où vont vos données ? »), l'étape `maintenance` de `commun.js:DEPLOIEMENT_AGENT`, `Formation.jsx#questions` (« Sur quelle IA formez-vous ? »).

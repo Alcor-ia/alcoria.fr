@@ -385,7 +385,7 @@ i.k0 { background: var(--k0); } i.k1 { background: var(--k1); } i.k2 { backgroun
   .donnees .sd-carte { --sd-nom: clamp(19px, 1.55vw, 22px); --sd-etape: clamp(16.5px, 1.3vw, 19px); --sd-petit: clamp(14.5px, 1.1vw, 16px); }
 }
 @media (min-width: 861px) and (max-height: 820px) {
-  .donnees .sd-carte { --sd-fourche: 72px; --sd-rang: 22px; --sd-logo: 28px; --sd-num: 34px; --sd-source: 42px; }
+  .donnees .sd-carte { --sd-rang: 22px; --sd-logo: 28px; --sd-num: 34px; }
 }
 
 /* ---------- 11. years ---------- */

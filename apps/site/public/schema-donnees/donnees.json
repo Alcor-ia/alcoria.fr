@@ -1,6 +1,6 @@
 {
   "titre": "Un agent appelle le modèle d'IA qui convient à sa tâche : chez vous, en Europe ou aux États-Unis",
-  "agent": { "logo": "alcoria", "nom": "Un agent, une tâche", "texte": "Selon la tâche et les données, il appelle un ou plusieurs modèles d'IA." },
+  "agent": { "nom": "Un agent, une tâche", "texte": "Selon la tâche et les données, il appelle un ou plusieurs modèles d'IA." },
   "lieux": [
     { "id": "chez-vous", "nom": "Chez vous", "texte": "Modèles locaux. Le confidentiel ne sort jamais.", "icone": "serveur", "logos": ["mistral"] },
     { "id": "europe", "nom": "En Europe", "texte": "Modèles puissants, chez Azure et AWS.", "icone": "europe", "logos": ["azure", "aws"] },
