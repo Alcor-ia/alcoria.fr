@@ -22,12 +22,15 @@ export const page = {
 };
 
 const ETAPES = [
-  { id: 'comprendre', titre: "Comprendre l'IA", texte: "Comment elle marche, ce qu'elle fait bien et où elle se trompe." },
-  { id: 'tache', titre: 'Choisir une de ses tâches', texte: 'Chacun part de son propre travail, un devis ou un compte rendu.' },
+  { id: 'comprendre', titre: "Comprendre l'IA", texte: "Comment elle marche, ce qu'elle fait bien et où elle se trompe.", logos: ['claude', 'openai', 'mistral'] },
+  { id: 'tache', titre: 'Choisir une de ses tâches', texte: 'Chacun part de son propre travail, un devis ou un compte rendu.', logos: ['document'] },
   { id: 'automatiser', titre: "L'automatiser avec nous", texte: "Chacun en fait un skill, même s'il est peu à l'aise avec la technique.", logos: ['skill'] },
-  { id: 'skills', titre: 'Écrire ses propres skills', texte: 'Une autre formation, surtout pour les profils techniques.' },
-  { id: 'outils', titre: 'Se servir de vos outils sur mesure', texte: "Nous formons chaque personne qui s'en sert, ou des référents.", lien: 'outils-sur-mesure/' },
+  { id: 'skills', titre: 'Écrire ses propres skills', texte: 'Une autre formation, surtout pour les profils techniques.', logos: ['instructions', 'skill'] },
+  { id: 'outils', titre: 'Se servir de vos outils sur mesure', texte: "Nous formons chaque personne qui s'en sert, ou des référents.", lien: 'outils-sur-mesure/', logos: ['alcoria'] },
 ];
+
+// A link to an anchor inside a folded answer (/formation-ia/#skill) opens its question: not every browser does it alone.
+const OUVRE_ANCRE = `(function(){function o(){var c;try{c=document.getElementById(decodeURIComponent(location.hash.slice(1)))}catch(e){}var d=c&&c.closest('details');if(d&&!d.open){d.open=true;c.scrollIntoView()}}addEventListener('hashchange',o);o()})()`;
 
 export function Page({ B, pages }) {
   const outils = lien(B, pages, 'outils-sur-mesure/', 'outils');
@@ -50,8 +53,8 @@ export function Page({ B, pages }) {
         </ul>
       </Bloc>
 
-      <Bloc id="questions" nom="Questions" large titre={<>Vos questions sur la&nbsp;formation</>}>
-        <Faq colonnes questions={[
+      <Bloc id="questions" nom="Questions" titre={<>Vos questions sur la&nbsp;formation</>}>
+        <Faq questions={[
           { q: "Qu'est-ce qu'un skill ?", r: <>
             <p id="skill">{DEFINITIONS.skill} Chacun fabrique le sien avec nous pendant la journée, c'est&nbsp;compris.</p>
             <p>Pour un travail plus lourd, nous construisons un <a href={outils}>outil sur&nbsp;mesure</a>.</p>
@@ -64,6 +67,8 @@ export function Page({ B, pages }) {
           { q: 'Que savent faire vos équipes ensuite ?', r: "Chacun sait quelles tâches confier à l'IA, et fait seul ses petits skills. Vos équipes les rangent dans un dossier commun, où chaque service trouve ceux des autres." },
         ]} />
       </Bloc>
+
+      <script dangerouslySetInnerHTML={{ __html: OUVRE_ANCRE }} />
 
       <Voisins B={B} pages={pages} vers={['exemples/', 'audit/', 'donnees-ia/', 'suivi-ia/']} />
 

@@ -1,7 +1,26 @@
 /* /formation-ia/ only: every class starts with .p-formation (the class of its <main>). What several pages share lives in style.css. */
 
-.p-formation-metiers { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(20px, 3vw, 56px); }
+.p-formation #formation .frise-logos { margin: 10px 0 0 -6px; gap: 4px; font-size: 8.5px; }
+
+.p-formation-metiers { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(24px, 3vw, 56px); }
 .p-formation-metiers li { border-top: 2px solid var(--or); padding-top: clamp(16px, 1.8vw, 26px); }
-.p-formation-metiers h3 { font: 800 clamp(1.25rem, 1.9vw, 1.8rem)/1.1 var(--f-titre); letter-spacing: -.03em; margin-bottom: 10px; }
-.p-formation-metiers p { color: var(--texte2); font-size: clamp(1rem, 1.2vw, 1.15rem); }
-@media (min-width: 761px) { .p-formation-metiers { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.p-formation-metiers h3 { font: 800 clamp(1.3rem, 2.1vw, 2rem)/1.1 var(--f-titre); letter-spacing: -.03em; margin-bottom: clamp(8px, 1vw, 14px); }
+.p-formation-metiers p { color: var(--texte2); font-size: clamp(1.05rem, 1.35vw, 1.3rem); line-height: 1.45; text-wrap: pretty; }
+
+@media (min-width: 761px) {
+  .p-formation-metiers { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (min-width: 901px) {
+  .p-formation #formation .audit-p-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .p-formation #formation .audit-p-txt { display: contents; }
+  .p-formation #formation .audit-p-txt > p:first-child { grid-column: 2; align-self: end; max-width: none; text-wrap: pretty; }
+  .p-formation #formation .audit-p-txt > :not(p) { grid-column: 1 / -1; margin-top: clamp(4px, 1vw, 16px); }
+  .p-formation #formation .frise li { display: flex; flex-direction: column; }
+  .p-formation #formation .frise-logos { order: -1; flex-wrap: nowrap; height: 64px; margin: 0 0 14px -8px; font-size: clamp(7px, .7vw, 10px); }
+}
+
+@media (max-width: 359px) {
+  .p-formation .preuve { flex-wrap: wrap; row-gap: 8px; }
+  .p-formation .preuve-nb { border-left: 0; margin-left: 0; padding-left: 0; }
+}
