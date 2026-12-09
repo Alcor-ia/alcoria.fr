@@ -1,1 +1,19 @@
 /* /suivi-ia/ only: every class starts with .p-suivi (the class of its <main>). What several pages share lives in style.css. */
+.p-suivi .frise li { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; }
+.p-suivi .frise .frise-logos { order: -1; height: 84px; margin: 0 0 6px -12px; font-size: 13px; }
+.p-suivi .frise h3 { font-size: clamp(1.3rem, 1.75vw, 1.75rem); }
+.p-suivi .frise p { font-size: clamp(1rem, 1.15vw, 1.15rem); }
+@media (min-width: 1000px) {
+  .p-suivi .frise { --rg: clamp(40px, 4vw, 64px); margin-top: clamp(8px, 1.4vw, 24px); }
+  .p-suivi .frise li { padding-top: calc(var(--y) + var(--n) / 2 + 10px); }
+}
+@media (max-width: 999px) {
+  .p-suivi .frise li { display: flex; flex-wrap: wrap; align-items: center; column-gap: 6px; padding-bottom: 34px; }
+  .p-suivi .frise h3 { max-width: calc(100% - 64px); margin-bottom: 0; }
+  .p-suivi .frise .frise-logos { order: 0; flex: none; height: var(--n); margin: 0; font-size: 9.5px; }
+  .p-suivi .frise li > p:not(.frise-logos) { order: 1; flex: 0 0 100%; margin-top: 8px; }
+  .p-suivi .exemple-note + .frise-pile { margin-top: 32px; }
+}
+@media (max-width: 340px) {
+  .p-suivi .btn { padding-inline: 16px; font-size: .92rem; }
+}
