@@ -94,7 +94,7 @@ export function Accueil({ B, contact, pages }) {
         <div className="wrap audit-p-grid">
           <h2 className="audit-p-h2">Ensuite, nous formons vos&nbsp;équipes</h2>
           <div className="audit-p-txt">
-            <p>Nous formons vos équipes dans vos bureaux, une journée par&nbsp;groupe.</p>
+            <p>Dans vos bureaux, une journée par&nbsp;groupe.</p>
             <p>Chacun fabrique avec nous le skill qui lui servira le plus. Un skill, c'est sa façon de faire une tâche, écrite pour que l'IA la refasse comme&nbsp;lui.</p>
             <Detail chemin="formation-ia/">Le détail des formations</Detail>
           </div>
@@ -111,7 +111,7 @@ export function Accueil({ B, contact, pages }) {
       {/* a custom tool is a software, a skill is not one (.claude/rules/copy.md, rule 12) */}
       <Bloc id="outils" nom="Les outils" titre={<>Puis nous fabriquons vos&nbsp;outils</>} dessous={<>
         <h3 className="demo-titre">Un éditeur de rapports</h3>
-        <p>Il prépare le rapport à partir de ce que vous avez relevé chez le client, puis le met en page. Votre salarié relit et signe. Dans cette démo, chaque bouton fonctionne. Le cabinet Miralande et ses données sont&nbsp;inventés.</p>
+        <p>Il prépare le rapport à partir de ce que vous avez relevé chez le client, puis le met en page. Votre salarié relit et signe. Le cabinet Miralande et ses données sont&nbsp;inventés.</p>
         <DemoOutil B={B} apercu />
         <p className="lien-detail demo-liens">
           <Vers chemin="outils-sur-mesure/">Le détail des outils sur mesure</Vers>
@@ -123,8 +123,8 @@ export function Accueil({ B, contact, pages }) {
       </Bloc>
 
       <Bloc id="suivi" nom="Le suivi" fond titre={<>Et chaque mois, nous vous disons ce qui&nbsp;change</>}>
-        <p>L'IA bouge très vite. Nous suivons ses nouveautés et regardons ce qu'elles changent à ce que nous avons mis en place&nbsp;ensemble.</p>
-        <p>Vous recevez chaque mois une newsletter, et une présentation faite pour votre entreprise. Nous proposons, vous&nbsp;décidez.</p>
+        <p>Nous suivons les nouveautés de l'IA et regardons ce qu'elles changent à ce que nous avons mis en place&nbsp;ensemble.</p>
+        <p>Vous recevez une newsletter, et une présentation faite pour votre entreprise. Nous proposons, vous&nbsp;décidez.</p>
         <Detail chemin="suivi-ia/">Le détail du suivi</Detail>
       </Bloc>
 
