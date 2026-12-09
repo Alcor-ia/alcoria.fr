@@ -1,5 +1,5 @@
 // every frise of the page (the landing's example, the six months of /suivi-ia/) gets its own hand-drawn line
-if ('ResizeObserver' in window && 'IntersectionObserver' in window) document.querySelectorAll('.frise').forEach((frise, no) => {
+if ('ResizeObserver' in window && 'IntersectionObserver' in window) document.querySelectorAll('.frise:not(.frise-cinq)').forEach((frise, no) => {
   const etapes = [...frise.children];
   const large = matchMedia('(min-width: 1000px)');
   const ns = 'http://www.w3.org/2000/svg';
