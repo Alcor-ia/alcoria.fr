@@ -76,7 +76,7 @@ export function Accueil({ B, contact, pages }) {
       </Bloc>
 
       {/* nobody is forced for the sake of return (.claude/rules/copy.md, rule 13). Miralande Conseil is invented */}
-      <Bloc id="audit" nom="L'audit" fond titre={<>D'abord, nous passons du temps avec vos&nbsp;équipes</>} dessous={<>
+      <Bloc id="audit" nom="L'audit" fond inverse titre={<>D'abord, nous passons du temps avec vos&nbsp;équipes</>} dessous={<>
         <h3 className="demo-titre">Ce que vous recevez ensuite</h3>
         <p>La carte de qui fait quoi, et de qui échange avec qui. Puis la même carte avec l'IA, en plusieurs propositions classées par priorité. Voici un exemple, pour un cabinet que nous avons&nbsp;inventé.</p>
         <DemoAudit B={B} diapo="#4" apercu />
@@ -108,8 +108,17 @@ export function Accueil({ B, contact, pages }) {
         </div>
       </section>
 
+      <Bloc id="donnees" nom="Vos données" inverse titre={<>Vous savez ce qui peut sortir de chez&nbsp;vous</>} cote
+        dessous={<div className="audit-p-scene" aria-hidden="true"><Scene B={B} nom="modeles-locaux" poster="modeles-locaux.webp" differe /></div>}>
+        <p>Nous vous aidons à décider ce qui peut partir vers une IA en ligne, et ce qui reste chez&nbsp;vous.</p>
+        <p>Les dossiers confidentiels restent sur une IA installée chez vous, qui vous appartient. Nous avons déjà déployé des modèles qui gardent les données en interne. Pour le reste, nous prenons <Marque B={B} nom="mistral">Mistral</Marque>, ou <Marque B={B} nom="claude">Claude</Marque> et <Marque B={B} nom="openai">ChatGPT</Marque> hébergés en Europe. Vos données ne servent pas à les&nbsp;entraîner.</p>
+        <p>Un agent n'a que les accès dont sa tâche a besoin. Il lit les mails du support, sans pouvoir en supprimer ni ouvrir les&nbsp;autres.</p>
+        <p>Nous suivons vos règles internes et les textes qui s'appliquent, comme le RGPD, HDS pour la santé ou ISO&nbsp;27001. L'accord de confidentialité est signé dès le&nbsp;départ.</p>
+        <Detail chemin="donnees-ia/">Le détail sur vos données</Detail>
+      </Bloc>
+
       {/* a custom tool is a software, a skill is not one (.claude/rules/copy.md, rule 12) */}
-      <Bloc id="outils" nom="Les outils" titre={<>Puis nous fabriquons vos&nbsp;outils</>} dessous={<>
+      <Bloc id="outils" nom="Les outils" fond titre={<>Puis nous fabriquons vos&nbsp;outils</>} dessous={<>
         <h3 className="demo-titre">Un éditeur de rapports</h3>
         <p>Il prépare le rapport à partir de ce que vous avez relevé chez le client, puis le met en page. Votre salarié relit et signe. Le cabinet Miralande et ses données sont&nbsp;inventés.</p>
         <DemoOutil B={B} apercu />
@@ -122,18 +131,10 @@ export function Accueil({ B, contact, pages }) {
         <p>Pour garder vos logiciels tels qu'ils sont, <a href={L('agent-ia/', 'outils')}>un agent au quotidien</a> peut s'y&nbsp;brancher.</p>
       </Bloc>
 
-      <Bloc id="suivi" nom="Le suivi" fond titre={<>Et chaque mois, nous vous disons ce qui&nbsp;change</>}>
+      <Bloc id="suivi" nom="Le suivi" inverse titre={<>Et chaque mois, nous vous disons ce qui&nbsp;change</>}>
         <p>Nous suivons les nouveautés de l'IA et regardons ce qu'elles changent à ce que nous avons mis en place&nbsp;ensemble.</p>
         <p>Vous recevez une newsletter, et une présentation faite pour votre entreprise. Nous proposons, vous&nbsp;décidez.</p>
         <Detail chemin="suivi-ia/">Le détail du suivi</Detail>
-      </Bloc>
-
-      <Bloc id="donnees" nom="Vos données" titre={<>Vous savez ce qui peut sortir de chez&nbsp;vous</>} cote
-        dessous={<div className="audit-p-scene" aria-hidden="true"><Scene B={B} nom="modeles-locaux" poster="modeles-locaux.webp" differe /></div>}>
-        <p>Nous vous aidons à décider ce qui peut partir vers une IA en ligne, et ce qui reste chez&nbsp;vous.</p>
-        <p>Les dossiers confidentiels restent sur une IA installée chez vous, qui vous appartient. Pour le reste, nous prenons <Marque B={B} nom="mistral">Mistral</Marque>, ou <Marque B={B} nom="claude">Claude</Marque> et <Marque B={B} nom="openai">ChatGPT</Marque> hébergés en Europe. Vos données ne servent pas à les&nbsp;entraîner.</p>
-        <p>L'accord de confidentialité est signé dès le départ. Nous avons déjà déployé des modèles qui gardent les données en&nbsp;interne.</p>
-        <Detail chemin="donnees-ia/">Le détail sur vos données</Detail>
       </Bloc>
 
       {/* who they are (Base Alcoria, « Tom Andrieu » and « Gabriel Desbouis »): only what supports the mission; the rest is on /a-propos/ */}

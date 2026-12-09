@@ -56,9 +56,9 @@ export function Tete({ B, fil, titre, intro, scene, contact = true, bouton, preu
 /** one section: title on the left, content on the right; fond = the light grey background; large = the content
     under the title, on the full width; dessous = what follows on the full width, under the title and the content,
     or under the title alone with cote; nom = its name in the side index (js/sommaire.js) */
-export function Bloc({ id, nom, titre, fond, large, dessous, cote, children }) {
+export function Bloc({ id, nom, titre, fond, large, dessous, cote, inverse, children }) {
   return (
-    <section className={`audit-p-sec${fond ? ' audit-p-doc' : ''}${large ? ' audit-p-large' : ''}${cote ? ' audit-p-cote' : ''}`} id={id} data-sommaire={nom}>
+    <section className={`audit-p-sec${fond ? ' audit-p-doc' : ''}${large ? ' audit-p-large' : ''}${cote ? ' audit-p-cote' : ''}${inverse ? ' audit-p-inv' : ''}`} id={id} data-sommaire={nom}>
       <div className="wrap audit-p-grid">
         <h2 className="audit-p-h2">{titre}</h2>
         <div className="audit-p-txt">{children}</div>

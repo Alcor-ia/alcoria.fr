@@ -893,6 +893,11 @@ p { text-wrap: pretty; }
   .audit-p-cote .audit-p-h2 { grid-area: 1 / 1; }
   .audit-p-cote .audit-p-txt { grid-area: 1 / 2 / span 2; }
   .audit-p-cote .audit-p-dessous { grid-area: 2 / 1; margin-top: 0; }
+  .audit-p-inv .audit-p-grid { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
+  .audit-p-inv .audit-p-h2 { grid-area: 1 / 2; }
+  .audit-p-inv .audit-p-txt:not(.audit-p-dessous) { grid-area: 1 / 1; }
+  .audit-p-inv.audit-p-cote .audit-p-txt:not(.audit-p-dessous) { grid-area: 1 / 1 / span 2; }
+  .audit-p-inv.audit-p-cote .audit-p-dessous { grid-area: 2 / 2; }
 }
 .demo-apercu { display: none; max-width: 420px; border: 1px solid var(--trait); border-radius: 14px; overflow: hidden; }
 .demo-apercu img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; object-position: top; }
