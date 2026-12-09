@@ -11,6 +11,5 @@ export const AGENTS = [
   { nom: 'Grok Bot', logo: 'grokbot', editeur: 'xAI', ce: 'Des agents à qui vous écrivez comme à un collègue, et qui travaillent dans vos applications.', source: 'https://grok.com/news/introducing-grok-bot', date: '2026-08-11' },
   { nom: 'Codex', logo: 'codex', editeur: 'OpenAI', ce: "Un agent de programmation. Il continue sa tâche en ligne quand le développeur ferme son ordinateur.", source: 'https://openai.com/codex/', date: '2026-12-06' },
   { nom: 'Vibe', logo: 'mistral', editeur: 'Mistral AI', ce: "Un agent pour le travail de bureau et le code. Il propose un plan, puis attend votre accord.", source: 'https://mistral.ai/fr/news/vibe-agent/', date: '2026-05-28' },
-  { nom: 'Manus', logo: 'manus', editeur: 'Manus', ce: "Un agent qui mène une tâche jusqu'au bout, sur un ordinateur en ligne.", source: 'https://manus.im/docs/introduction/welcome', date: '2026-12-07' },
   { nom: 'n8n', logo: 'n8n-symbole', editeur: 'n8n', ce: 'Une plateforme pour construire ses agents et les relier à ses logiciels, sur son serveur ou en ligne.', source: 'https://raw.githubusercontent.com/n8n-io/n8n/master/README.md', date: '2026-10-26' },
 ];
