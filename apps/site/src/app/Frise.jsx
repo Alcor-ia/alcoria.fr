@@ -9,13 +9,14 @@ import { Logo } from './Logos.jsx';
 // sortie: { lien, texte }, the line ends on an arrow and a link to another page.
 // branche: { de, titre, etapes, sortie }, another way that leaves the step whose id is `de`.
 // boucle: { de, vers }, the line comes back from the step `de` to the earlier step `vers`.
-// With a branch or a loop the path reads from top to bottom on every screen.
+// With a branch or a loop the path reads from top to bottom on every screen. On a computer the branch is a row
+// under its step: its line leaves to the right and its steps hang from it, side by side.
 
 const adresse = (B, lien) => (/^(#|\/|[a-z]+:)/.test(lien) ? lien : `${B}${lien}`);
 
-function Etape({ B, e, T, style }) {
+function Etape({ B, e, T }) {
   return (
-    <li data-etape={e.id} style={style}>
+    <li data-etape={e.id}>
       <T>{e.lien ? <a href={adresse(B, e.lien)}>{e.titre}<span aria-hidden="true">&nbsp;→</span></a> : e.titre}</T>
       {e.duree && <p className="frise-duree">{e.duree}</p>}
       {e.texte && <p>{e.texte}</p>}
@@ -24,8 +25,8 @@ function Etape({ B, e, T, style }) {
   );
 }
 
-const Sortie = ({ B, sortie, style }) => (
-  <li className="frise-sortie" style={style}><a href={adresse(B, sortie.lien)}>{sortie.texte}<span aria-hidden="true">&nbsp;→</span></a></li>
+const Sortie = ({ B, sortie }) => (
+  <li className="frise-sortie"><a href={adresse(B, sortie.lien)}>{sortie.texte}<span aria-hidden="true">&nbsp;→</span></a></li>
 );
 
 export function Frise({ B = '', etapes, courte, colonnes = 3, pile = true, sortie, branche, boucle, className }) {
@@ -42,18 +43,18 @@ export function Frise({ B = '', etapes, courte, colonnes = 3, pile = true, sorti
   return (
     <ol className={classes} data-boucle={boucle ? `${rang(boucle.de)} ${rang(boucle.vers)}` : undefined}>
       {etapes.map((e, i) => [
-        <Etape key={e.id || i} B={B} e={e} T="h3" style={arbre ? { '--rang': i + 1 } : undefined} />,
+        <Etape key={e.id || i} B={B} e={e} T="h3" />,
         i === de && (
-          <li key="branche" className="frise-branche" data-de={de} style={{ '--rang': de + 2, '--etendue': Math.max(1, etapes.length - de - 1 + (sortie ? 1 : 0)) }}>
+          <li key="branche" className={`frise-branche${branche.etapes.length === 1 && !branche.sortie ? ' frise-branche-seule' : ''}`} data-de={de}>
             {branche.titre && <h3 className="frise-branche-titre">{branche.titre}</h3>}
-            <ol className="frise-rameau">
+            <ol className="frise-rameau" style={{ '--pas': branche.etapes.length }}>
               {branche.etapes.map((e, k) => <Etape key={e.id || k} B={B} e={e} T="h4" />)}
               {branche.sortie && <Sortie B={B} sortie={branche.sortie} />}
             </ol>
           </li>
         ),
       ])}
-      {sortie && <Sortie B={B} sortie={sortie} style={arbre ? { '--rang': etapes.length + 1 } : undefined} />}
+      {sortie && <Sortie B={B} sortie={sortie} />}
     </ol>
   );
 }

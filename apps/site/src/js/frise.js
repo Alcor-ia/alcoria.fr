@@ -105,14 +105,34 @@ if ('ResizeObserver' in window && 'IntersectionObserver' in window) document.que
     }
     const traces = { tronc };
     if (branche) {
-      const S = centres[+branche.dataset.de], haut = place(branche);
-      const pas = rameau.map(li => { const p = place(li); return [p.x + 9, p.y + 11]; });
-      const bx = pas.length ? pas[0][0] : haut.x + 9, ray = Math.max(2, Math.min(14, (bx - S[0]) / 2)), yf = haut.y - 20;
-      const b = [S];
-      vers(b, S[0], yf - ray); arc(b, S[0] + ray, yf - ray, ray, 2 * q, q); vers(b, bx - ray, yf); arc(b, bx - ray, yf + ray, ray, -q, 0);
-      pas.forEach(c => vers(b, ...c));
-      if (sortieBranche) coude(b, sortieBranche);
-      traces.branche = { pts: b, noeuds: pas, fin: b.length - 1, origine: S };
+      const S = centres[+branche.dataset.de], haut = place(branche), ray = 14;
+      const rail = getComputedStyle(branche).getPropertyValue('--rail').trim() === '1';
+      const pas = rameau.map(li => { const p = place(li); return [p.x + 9, p.y + (rail ? 9 : 11)]; });
+      // the stroke starts where it leaves the main one, further down, so the two never run over each other
+      const yf = rail && pas.length ? pas[0][1] : haut.y - 20, suite = +branche.dataset.de < etapes.length - 1 || sortie;
+      const b = [suite ? [S[0], yf - ray] : S];
+      vers(b, S[0], yf - ray); arc(b, S[0] + ray, yf - ray, ray, 2 * q, q);
+      const trace = { pts: b, noeuds: pas, origine: b[0] };
+      if (rail) {
+        // the line runs to the right through the steps of the branch, to the arrow of its way out
+        pas.forEach(c => vers(b, ...c));
+        if (sortieBranche) {
+          const a = sortieBranche.querySelector('a').getBoundingClientRect(), f = frise.getBoundingClientRect();
+          vers(b, a.left - f.left - frise.clientLeft - 12, yf);
+          trace.fin = b.length - 1;
+        } else {
+          trace.fin = b.length - 1;
+          const p = place(rameau.at(-1));
+          vers(b, b.at(-1)[0] + Math.min(p.l * .62, 230), yf);
+        }
+      } else {
+        const bx = pas.length ? pas[0][0] : haut.x + 9, r2 = Math.max(2, Math.min(ray, (bx - S[0] - ray) / 2));
+        vers(b, bx - r2, yf); arc(b, bx - r2, yf + r2, r2, -q, 0);
+        pas.forEach(c => vers(b, ...c));
+        if (sortieBranche) coude(b, sortieBranche);
+        trace.fin = b.length - 1;
+      }
+      traces.branche = trace;
     }
     if (boucle) {
       const D = centres[boucle[0]], V = centres[boucle[1]], gx = D[0] - n / 2 - 16, ray = 10;
@@ -204,12 +224,13 @@ if ('ResizeObserver' in window && 'IntersectionObserver' in window) document.que
       t.noeuds = index.map((m, i) => ({ seuil: long[m] * echelle, li: lis[i], rond: cercles[i] }));
       noeuds.forEach(([x, y], i) => cercles[i].setAttribute('d', rond(x, y, nom === 'tronc' ? n / 2 - 1 : 6.5, i * 1.9 + .6 + no)));
       t.origine = origine;
-      if (nom === 'tronc') abscisses = main.map((p, i) => [p[0], long[i] * echelle]);
+      if (nom === 'tronc') abscisses = main.map((p, i) => [p[0], p[1], long[i] * echelle]);
     });
-    const tronc = traits.tronc;
     for (const t of Object.values(traits)) {
-      const nd = t.origine && tronc.noeuds.find((_, i) => traces.tronc.noeuds[i] === t.origine);
-      t.debut = nd ? nd.seuil : 0;
+      if (!t.origine) { t.debut = 0; continue; }
+      let m = abscisses[0], dm = Infinity;
+      for (const a of abscisses) { const d = Math.hypot(a[0] - t.origine[0], a[1] - t.origine[1]); if (d < dm) { dm = d; m = a; } }
+      t.debut = m[2];
     }
     total = Math.max(...Object.values(traits).map(t => t.debut + t.total));
     avancer(total * part);
@@ -242,7 +263,7 @@ if ('ResizeObserver' in window && 'IntersectionObserver' in window) document.que
       }
       if (frise.scrollLeft >= frise.scrollWidth - frise.clientWidth - 2) return total;
       const x = frise.scrollLeft + frise.clientWidth * .88;
-      return (abscisses.find(a => a[0] >= x) || [0, total])[1];
+      return (abscisses.find(a => a[0] >= x) || [0, 0, total])[2];
     };
     let tourne = false;
     const pas = () => {

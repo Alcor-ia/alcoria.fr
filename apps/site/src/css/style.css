@@ -468,8 +468,8 @@ p { text-wrap: pretty; }
 
   .audit-p-etapes .audit-p-grid { position: relative; padding-left: calc(var(--gl) + var(--n) + clamp(20px, 2.4vw, 40px)); }
   .audit-p-etapes .audit-p-h2 { grid-area: 1 / 1; }
-  .audit-p-etapes .audit-p-txt { grid-area: 1 / 2; }
-  .audit-p-etapes .audit-p-large .audit-p-txt { grid-area: 2 / 1; }
+  .audit-p-etapes .audit-p-txt:not(.audit-p-dessous) { grid-area: 1 / 2; }
+  .audit-p-etapes .audit-p-large .audit-p-txt:not(.audit-p-dessous) { grid-area: 2 / 1; }
   .audit-p-etapes .audit-p-grid::before { grid-area: 1 / 1 / span 2; position: sticky; z-index: 1; top: calc(110px + var(--marge)); margin: var(--marge) 0 0 calc(-1 * (var(--n) + clamp(20px, 2.4vw, 40px))); }
   .audit-p-etapes .audit-p-grid::after { content: ""; position: absolute; left: calc(var(--gl) + var(--n) / 2 - 1px); width: 2px; top: calc(var(--marge) + var(--n) / 2); bottom: calc(-2 * var(--pad) - var(--marge) - var(--n) / 2); background: linear-gradient(var(--or), var(--or)) top / 100% 100% no-repeat var(--trait); }
   .audit-p-etapes > .audit-p-sec:last-child .audit-p-grid::after { bottom: 0; }
@@ -781,14 +781,23 @@ p { text-wrap: pretty; }
 .frise .frise-rameau li.frise-sortie::before { content: none; }
 .frise-retour.frise { padding-left: 18px; }
 @media (min-width: 1000px) {
-  .frise-arbre.frise > li:not(.frise-branche) { grid-row: var(--rang); }
-  .frise-arbre.frise:not(.frise-fourche) > li:not(.frise-sortie) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); column-gap: clamp(36px, 5vw, 96px); align-content: start; }
-  .frise-arbre:not(.frise-fourche) > li > h3 { grid-row: 1 / span 3; margin-bottom: 0; }
-  .frise-arbre:not(.frise-fourche) > li > :not(h3, svg) { grid-column: 2; }
-  .frise-arbre:not(.frise-fourche) > li > p { max-width: none; }
-  .frise-fourche.frise { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(40px, 6vw, 112px); }
-  .frise-fourche.frise > li.frise-branche { grid-column: 2; grid-row: var(--rang) / span var(--etendue); margin-left: 0; }
-  .frise-fourche.frise > li.frise-branche::after { content: none; }
+  .frise-arbre.frise > li:not(.frise-sortie, .frise-branche) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); column-gap: clamp(36px, 5vw, 96px); align-content: start; }
+  .frise-arbre > li:not(.frise-branche) > h3 { grid-row: 1 / span 3; margin-bottom: 0; }
+  .frise-arbre > li:not(.frise-branche) > :not(h3, svg) { grid-column: 2; }
+  .frise-arbre > li > p { max-width: none; }
+  /* the branch leaves sideways, as a row under its step: its steps hang from a line that runs to the right */
+  .frise-arbre.frise > li.frise-branche { --rail: 1; margin-left: 0; padding: 0 0 40px calc(var(--n) + 16px); }
+  .frise-arbre:not(.frise-main) > li.frise-branche::after { left: calc(var(--n) / 2 - 1px); }
+  .frise-branche-titre { padding-left: 0; margin-bottom: 18px; }
+  .frise-rameau { display: grid; grid-template-columns: repeat(var(--pas), minmax(0, 1fr)); column-gap: var(--ec); }
+  .frise-rameau:has(> .frise-sortie) { grid-template-columns: repeat(var(--pas), minmax(0, 1fr)) auto; }
+  .frise .frise-rameau li { padding: 34px 0 0; }
+  .frise-rameau h4 { margin-top: 0; }
+  .frise .frise-rameau li::before { left: 2px; top: 2px; }
+  .frise .frise-rameau li.frise-sortie { padding: 0 0 0 34px; line-height: 18px; }
+  /* a branch of one step: its title and its step sit on the two columns of the steps around it */
+  .frise-branche-seule { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); column-gap: clamp(36px, 5vw, 96px); }
+  .frise-branche-seule .frise-branche-titre { padding-top: 34px; margin-bottom: 0; }
 }
 
 /* nav menu: two panels on a computer (L'offre, À lire), one sheet on a phone. Native popovers: they open without

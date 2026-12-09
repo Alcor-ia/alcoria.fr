@@ -1,4 +1,5 @@
 // Live three.js scenes (desktops with a real GPU only, see main.js; phones get videos). One WebGL context per visible slot, released off screen.
+// A slot of the first screen already plays its video (main.js): the live scene starts on the image the video shows, then replaces it.
 import * as THREE from 'three';
 import { createStage } from '../3d/core/stage.js';
 import { FORMATS, formatDe } from './formats.js';
@@ -101,6 +102,12 @@ class Slot {
     cam.updateProjectionMatrix();
     this.lastT = -1;
   }
+  // the first frames keep what the slot shows, so the swap is invisible: the pose of the poster, or the moment
+  // its video has reached (the video is the same loop, started on the poster: tools/rendu-scene.js)
+  depart() {
+    const v = this.el.querySelector('video.vid.on');
+    return v && !v.paused ? ((this.meta.poster || 0) + v.currentTime) % this.meta.duration : this.t;
+  }
   // during the dive the symbol slides from its box to the centre of the screen
   cadre() {
     const p = window.plonge || 0;
@@ -129,7 +136,7 @@ class Slot {
     let t;
     if (this.scrub) t = this.from + (this.to - this.from) * scrubProgress(this.scrub);
     else if (REDUCED) t = this.meta.poster || 0;
-    else if (this.fresh) t = this.t;   // the first frames keep the pose of the poster, so the swap is invisible
+    else if (this.fresh) t = this.t = this.depart();
     else { this.t = (this.t + dt) % this.meta.duration; t = this.t; }
     const bouge = this.ancre ? this.cadre() : false;
     if (this.ancre && window.plonge >= 1 && this.lastT >= 0) return;   // the dive is over: only papier shows
@@ -146,6 +153,9 @@ class Slot {
         // Everything changes in this same task, right after the render, so no frame paints both.
         c.style.transition = 'none'; c.classList.add('on');
         this.ancre.style.backgroundImage = 'none';
+      } else if (this.el.querySelector('.vid')) {
+        c.classList.add('on');
+        this.el.querySelectorAll('.vid').forEach(v => { v.pause?.(); v.remove(); });
       } else requestAnimationFrame(() => c?.classList.add('on'));
     }
   }
