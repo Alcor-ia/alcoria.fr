@@ -1183,4 +1183,11 @@
     accueil.hidden = false;
     if (self === top) $('.accueil-carte').focus({ preventScroll: true });
   }
+  // back to the page the visitor came from, at the place they left it; the link's own address is the fallback
+  const retour = document.querySelector('.retour');
+  if (retour) retour.addEventListener('click', ev => {
+    let duSite = false;
+    try { duSite = new URL(document.referrer).origin === location.origin; } catch (err) { /* no referrer */ }
+    if (duSite && history.length > 1) { ev.preventDefault(); history.back(); }
+  });
 })();

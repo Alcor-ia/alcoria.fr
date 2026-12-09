@@ -75,9 +75,14 @@ export function DemoAudit({ B, diapo = '', apercu }) {
   return (
     <>
       <div className="demo-audit">
-        <iframe data-src={`${B}demo/audit/${diapo}`} title="Exemple fictif du document remis après l'audit"></iframe>
+        <iframe data-src={`${B}demo/audit/?integre${diapo}`} title="Exemple fictif du document remis après l'audit"></iframe>
       </div>
-      {apercu && <a className="demo-apercu" href={`${B}demo/audit/${diapo}`}><img src={`${B}p/demo-audit.webp`} alt="Exemple fictif du document remis après l'audit : la carte d'un cabinet" width="780" height="1040" loading="lazy" decoding="async" /></a>}
+      {apercu && (
+        <a className="demo-apercu demo-avant-apres" href={`${B}demo/audit/${diapo}`}>
+          <img src={`${B}p/demo-audit.webp`} alt="Exemple fictif du document remis après l'audit : la carte d'un cabinet aujourd'hui, puis avec l'IA" width="780" height="1340" loading="lazy" decoding="async" />
+          <img className="demo-apres" src={`${B}p/demo-audit-ia.webp`} alt="" width="780" height="1340" loading="lazy" decoding="async" />
+        </a>
+      )}
     </>
   );
 }

@@ -8,7 +8,7 @@
 // favicon, the manifest and the server files stay out.
 import fs from 'node:fs'; import path from 'node:path';
 const sansIcones = h => h.replace(/<link rel="(icon|manifest)"[^>]*>\n?/g, '');
-const versIndex = h => sansIcones(h).replace(/src="([^"#:]*demo\/[\w-]+\/)(\?[^"]*)?"/g, 'src="$1index.html$2"').replace(/href="(?![a-z]+:|#|\/)([^"#]*\/|\.\.?)?(#[^"]*)?"/g, (m, d = '', a = '') =>
+const versIndex = h => sansIcones(h).replace(/src="([^"#:]*demo\/[\w-]+\/)([?#][^"]*)?"/g, 'src="$1index.html$2"').replace(/href="(?![a-z]+:|#|\/)([^"#]*\/|\.\.?)?(#[^"]*)?"/g, (m, d = '', a = '') =>
   d || a ? `href="${d === '.' || d === '..' ? d + '/' : d}index.html${a}"` : m);
 const html = versIndex(fs.readFileSync('dist/index.html', 'utf8'));
 const head = html.match(/<head>([\s\S]*?)<\/head>/)[1];

@@ -15,7 +15,7 @@ export function Accueil({ B, contact, pages }) {
   const Vers = ({ chemin, children }) => pages?.[chemin] && <a href={`${B}${chemin}`}>{children} <span aria-hidden="true">→</span></a>;
   const Detail = ({ chemin, children }) => pages?.[chemin] && <p className="lien-detail"><Vers chemin={chemin}>{children}</Vers></p>;
   return (
-    <main id="top">
+    <main id="top" className="accueil">
       {/* hero: scrolling down dives into the star of the symbol and comes out in the light (next section) */}
       <div className="plonge" data-plonge="">
         <section className="hero" data-sommaire="Accueil">
@@ -71,22 +71,18 @@ export function Accueil({ B, contact, pages }) {
 
       {/* the offers, each once. The view on AI is the partners' (Base Alcoria) */}
       <Bloc id="offre" nom="Notre offre" titre={<>Ce que nous mettons en place chez&nbsp;vous</>}>
-        <p>Nous pensons que l'IA profite surtout aux entreprises qui prennent le temps de bien la mettre en&nbsp;place.</p>
-        <p>Vous pouvez tout nous confier, ou une seule&nbsp;étape.</p>
+        <p>Nous pensons que l'IA profite surtout aux entreprises qui prennent le temps de bien la mettre en place. Vous pouvez tout nous confier, ou une seule&nbsp;étape.</p>
       </Bloc>
 
-      {/* nobody is forced for the sake of return (.claude/rules/copy.md, rule 13). Miralande Conseil is invented */}
+      {/* Miralande Conseil is invented */}
       <Bloc id="audit" nom="L'audit" fond inverse titre={<>D'abord, nous passons du temps avec vos&nbsp;équipes</>} dessous={<>
-        <h3 className="demo-titre">Ce que vous recevez ensuite</h3>
-        <p>La carte de qui fait quoi, et de qui échange avec qui. Puis la même carte avec l'IA, en plusieurs propositions classées par priorité. Voici un exemple, pour un cabinet que nous avons&nbsp;inventé.</p>
         <DemoAudit B={B} diapo="#4" apercu />
         <p className="lien-detail demo-liens">
           <a href={`${B}audit/`}>Le détail de l'audit <span aria-hidden="true">→</span></a>
-          <a href={`${B}demo/audit/`} target="_blank" rel="noopener">Ouvrir l'exemple en plein écran <span aria-hidden="true">→</span></a>
+          <a className="demo-plein" href={`${B}demo/audit/`} target="_blank" rel="noopener">Ouvrir l'exemple en plein écran <span aria-hidden="true">→</span></a>
         </p>
       </>}>
-        <p>Dans vos locaux, nous passons des heures à regarder travailler au moins une personne par&nbsp;service.</p>
-        <p>Leur travail va beaucoup changer. Nous ne leur imposons rien au nom du rendement, et faisons en sorte qu'ils y trouvent encore leur&nbsp;compte.</p>
+        <p>Dans vos locaux, nous passons des heures à regarder travailler au moins une personne par service. Vous recevez ensuite la carte de qui fait quoi, puis la même carte avec l'IA. Voici un exemple, pour un cabinet que nous avons&nbsp;inventé.</p>
       </Bloc>
 
       {/* one symbol per person trained (js/essaim.js); the figures are the ones allowed by .claude/rules/copy.md */}
@@ -94,8 +90,7 @@ export function Accueil({ B, contact, pages }) {
         <div className="wrap audit-p-grid">
           <h2 className="audit-p-h2">Ensuite, nous formons vos&nbsp;équipes</h2>
           <div className="audit-p-txt">
-            <p>Dans vos bureaux, une journée par&nbsp;groupe.</p>
-            <p>Chacun fabrique avec nous le skill qui lui servira le plus. Un skill, c'est sa façon de faire une tâche, écrite pour que l'IA la refasse comme&nbsp;lui.</p>
+            <p>Dans vos bureaux, une journée par groupe. Chacun fabrique avec nous le skill qui lui servira le plus. Un skill, c'est sa façon de faire une tâche, écrite pour que l'IA la refasse comme&nbsp;lui.</p>
             <Detail chemin="formation-ia/">Le détail des formations</Detail>
           </div>
           <div className="chiffres">
@@ -112,10 +107,8 @@ export function Accueil({ B, contact, pages }) {
         <div className="moitie-grid">
           <div className="moitie-txt">
             <h2 className="h2">Vous savez ce qui peut sortir de chez&nbsp;vous</h2>
-            <p className="grand">Nous vous aidons à décider ce qui peut partir vers une IA en ligne, et ce qui reste chez&nbsp;vous.</p>
-            <p>Les dossiers confidentiels restent sur une IA installée chez vous, qui vous appartient. Nous avons déjà déployé des modèles qui gardent les données en interne. Pour le reste, nous prenons <Marque B={B} nom="mistral">Mistral</Marque>, ou <Marque B={B} nom="claude">Claude</Marque> et <Marque B={B} nom="openai">ChatGPT</Marque> hébergés en Europe. Vos données ne servent pas à les&nbsp;entraîner.</p>
-            <p>Un agent n'a que les accès dont sa tâche a besoin. Il lit les mails du support, sans pouvoir en supprimer ni ouvrir les&nbsp;autres.</p>
-            <p>Nous suivons vos règles internes et les textes qui s'appliquent, comme le RGPD, HDS pour la santé ou ISO&nbsp;27001. L'accord de confidentialité est signé dès le&nbsp;départ.</p>
+            <p>Nous vous aidons à décider ce qui peut partir vers une IA en ligne, et ce qui reste chez vous. Les dossiers confidentiels restent sur une IA installée chez vous, qui vous appartient. Nous avons déjà déployé des modèles qui gardent les données en&nbsp;interne.</p>
+            <p>Un agent n'a que les accès dont sa tâche a besoin. Nous suivons vos règles internes et les textes qui s'appliquent, comme le RGPD, HDS pour la santé ou ISO&nbsp;27001.</p>
             <Detail chemin="donnees-ia/">Le détail sur vos données</Detail>
           </div>
           <div className="moitie-sym" aria-hidden="true">
@@ -126,21 +119,17 @@ export function Accueil({ B, contact, pages }) {
 
       {/* a custom tool is a software, a skill is not one (.claude/rules/copy.md, rule 12) */}
       <Bloc id="outils" nom="Les outils" fond titre={<>Puis nous fabriquons vos&nbsp;outils</>} dessous={<>
-        <h3 className="demo-titre">Un éditeur de rapports</h3>
-        <p>Il prépare le rapport à partir de ce que vous avez relevé chez le client, puis le met en page. Votre salarié relit et signe. Le cabinet Miralande et ses données sont&nbsp;inventés.</p>
         <DemoOutil B={B} apercu />
         <p className="lien-detail demo-liens">
           <Vers chemin="outils-sur-mesure/">Le détail des outils sur mesure</Vers>
           <a className="demo-outil-lien" href={`${B}demo/outil/`} target="_blank" rel="noopener">Ouvrir la démo en plein écran <span aria-hidden="true">→</span></a>
         </p>
       </>}>
-        <p>Un outil sur mesure est un logiciel fait pour votre métier. Vos salariés donnent leurs consignes sur un écran simple, et des agents font l'essentiel du&nbsp;travail.</p>
-        <p>Pour garder vos logiciels tels qu'ils sont, <a href={L('agent-ia/', 'outils')}>un agent au quotidien</a> peut s'y&nbsp;brancher.</p>
+        <p>Un outil sur mesure est un logiciel fait pour votre métier. Vos salariés donnent leurs consignes sur un écran simple, et des agents font l'essentiel du travail. Voici l'éditeur de rapports d'un cabinet que nous avons&nbsp;inventé.</p>
       </Bloc>
 
       <Bloc id="suivi" nom="Le suivi" inverse titre={<>Et chaque mois, nous vous disons ce qui&nbsp;change</>}>
-        <p>Nous suivons les nouveautés de l'IA et regardons ce qu'elles changent à ce que nous avons mis en place&nbsp;ensemble.</p>
-        <p>Vous recevez une newsletter, et une présentation faite pour votre entreprise. Nous proposons, vous&nbsp;décidez.</p>
+        <p>Nous suivons les nouveautés de l'IA et regardons ce qu'elles changent à ce que nous avons mis en place ensemble. Vous recevez une newsletter, et une présentation faite pour votre entreprise. Nous proposons, vous&nbsp;décidez.</p>
         <Detail chemin="suivi-ia/">Le détail du suivi</Detail>
       </Bloc>
 

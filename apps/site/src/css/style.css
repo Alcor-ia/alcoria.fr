@@ -898,7 +898,8 @@ p { text-wrap: pretty; }
 .audit-p-dessous { grid-column: 1 / -1; margin-top: clamp(16px, 2vw, 32px); }
 .audit-p-grid:has(> .audit-p-dessous) .audit-p-h2 { position: static; }
 .audit-p-dessous > p:not([class]) { max-width: 44em; }
-.demo-titre { font: 800 clamp(1.25rem, 1.9vw, 1.8rem)/1.1 var(--f-titre); letter-spacing: -.03em; }
+.accueil .audit-p-txt > p:first-child { font: inherit; font-size: clamp(1.05rem, 1.35vw, 1.3rem); letter-spacing: 0; color: var(--texte2); max-width: 30em; }
+.accueil .presta .audit-p-txt > p:first-child { color: var(--texten); }
 .audit-p-txt > .demo-liens { display: flex; flex-wrap: wrap; gap: 8px 32px; margin-top: 4px; max-width: none; }
 @media (min-width: 901px) {
   .audit-p-inv .audit-p-grid { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
@@ -907,5 +908,10 @@ p { text-wrap: pretty; }
 }
 .demo-apercu { display: none; max-width: 420px; border: 1px solid var(--trait); border-radius: 14px; overflow: hidden; }
 .demo-apercu img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; object-position: top; }
+.demo-avant-apres { position: relative; }
+.demo-avant-apres img { aspect-ratio: 39 / 67; }
+.demo-apres { position: absolute; inset: 0; animation: demo-apres 8s ease-in-out infinite; }
+@keyframes demo-apres { 0%, 40% { opacity: 0; } 50%, 90% { opacity: 1; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .demo-apres { animation: none; opacity: 0; } }
 @media (max-width: 700px) { .demo-audit + .demo-apercu { display: block; } }
 @media (max-width: 900px) { .demo-outil + .demo-apercu { display: block; } }
