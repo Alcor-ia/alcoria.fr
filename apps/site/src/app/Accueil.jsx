@@ -37,20 +37,12 @@ export function Accueil({ B, contact, pages }) {
         </section>
       </div>
 
-      {/* two readers: whoever manages people (friction, the fear of missing out), then anyone who uses ChatGPT */}
-      <section className="pourqui" id="pour-vous" data-sommaire="Pour vous">
-        <div className="wrap">
-          <div className="deux">
-            <div>
-              <h2 className="fort">Vous dirigez une entreprise ou une&nbsp;équipe&nbsp;?</h2>
-              <p>Vos équipes perdent des heures entre deux services. Un mail attend sa réponse, un fichier est recopié d'un logiciel à&nbsp;l'autre.</p>
-              <p>Certains de vos concurrents s'en servent déjà. Plus vous attendez, plus le retard sera dur à&nbsp;rattraper.</p>
-            </div>
-            <div>
-              <h2 className="fort">Vous utilisez déjà <Marque B={B} nom="openai">ChatGPT</Marque>&nbsp;?</h2>
-              <p>Vous lui posez une question, puis vous recopiez sa réponse ailleurs. Une IA peut aussi faire le travail elle-même, puis vous demander de&nbsp;valider.</p>
-              <p>Vous avez peut-être peur qu'elle vous remplace. Vos tâches vont changer, et votre travail sera de la guider, de juger ce qu'elle produit et d'en&nbsp;répondre.</p>
-            </div>
+      <section className="pourqui audit-p-sec" id="pour-vous" data-sommaire="Pour vous">
+        <div className="wrap audit-p-grid">
+          <h2 className="audit-p-h2">Vous utilisez déjà <Marque B={B} nom="openai">ChatGPT</Marque>&nbsp;?</h2>
+          <div className="audit-p-txt">
+            <p>Vous lui posez une question, puis vous recopiez sa réponse ailleurs. Une IA peut aussi faire le travail elle-même, puis vous demander de&nbsp;valider.</p>
+            <p>Que vous dirigiez une entreprise, une équipe, ou que vous soyez indépendant, vous cherchez sans doute à mieux vous en servir pour gagner du temps. Certains de vos concurrents le font déjà. Plus vous attendez, plus le retard sera dur à&nbsp;rattraper.</p>
           </div>
         </div>
       </section>
@@ -136,7 +128,7 @@ export function Accueil({ B, contact, pages }) {
           <li><h3>Grok Build</h3><p className="frise-duree">Mois 5</p><p>Un outil pour les développeurs. Le cabinet n'écrit pas de code. Nous n'avons rien&nbsp;changé.</p></li>
         </ol>
       </>}>
-        <p>Nous suivons les nouveautés de l'IA et regardons ce qu'elles changent à ce que nous avons mis en place ensemble. Vous recevez une newsletter, et une présentation faite pour votre entreprise. Nous proposons, vous&nbsp;décidez.</p>
+        <p>Nous suivons les nouveautés de l'IA et regardons ce qu'elles changent à ce que nous avons mis en place ensemble. Vous recevez un rapport, et une présentation faite pour votre entreprise. Nous proposons, vous&nbsp;décidez.</p>
         <Detail chemin="suivi-ia/">Le détail du suivi</Detail>
       </Bloc>
 
