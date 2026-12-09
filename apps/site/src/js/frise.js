@@ -1,5 +1,5 @@
 // Every frise of the page (app/Frise.jsx) gets its gold line, drawn as far as the reader has scrolled. The line
-// is a set of strokes: the main one through the numbered steps, the branch that leaves it in a Y, the loop that
+// is a set of strokes: the main one through the numbered steps, the branches that leave it in a fork, the loop that
 // comes back to an earlier step. Every point of a stroke has its moment: where the scroll must be for the line to
 // reach it. A stroke only ever grows: scrolling down goes on drawing a stroke that climbs back up the page.
 if ('ResizeObserver' in window && 'IntersectionObserver' in window) document.querySelectorAll('.frise').forEach((frise, no) => {
@@ -10,10 +10,12 @@ if ('ResizeObserver' in window && 'IntersectionObserver' in window) document.que
   const avant = enfants.filter(estEtape);
   const etapes = [...avant, ...[...suite?.children || []].filter(estEtape)];
   const sortie = [...enfants, ...suite?.children || []].find(e => e.matches('.frise-sortie'));
-  const branche = voies?.querySelector('.frise-branche');
-  const rameau = branche ? [...branche.querySelectorAll('.frise-rameau > li:not(.frise-sortie)')] : [];
-  const sortieBranche = branche?.querySelector('.frise-sortie');
-  const titreSuite = suite?.parentNode.querySelector('.frise-voie-titre'), titreBranche = branche?.querySelector('.frise-voie-titre');
+  const branches = [...voies?.querySelectorAll('.frise-branche') || []].map(b => ({
+    titre: b.querySelector('.frise-voie-titre'),
+    rameau: [...b.querySelectorAll('.frise-rameau > li:not(.frise-sortie)')],
+    sortie: b.querySelector('.frise-sortie'),
+  }));
+  const titreSuite = suite?.parentNode.querySelector('.frise-voie-titre');
   const boucle = frise.dataset.boucle?.split(' ').map(Number);
   const arbre = frise.classList.contains('frise-arbre');
   const large = matchMedia('(min-width: 1000px)');
@@ -42,7 +44,7 @@ if ('ResizeObserver' in window && 'IntersectionObserver' in window) document.que
     };
   };
   const traits = { tronc: trait('tronc', sortie) };
-  if (branche) traits.branche = trait('branche', sortieBranche);
+  branches.forEach((b, i) => { traits[`branche${i}`] = trait(`branche${i}`, b.sortie); });
   if (boucle) traits.boucle = trait('boucle', true);
   const point = el('circle', { class: 'frise-point', r: 5 }, svg);
 
@@ -89,28 +91,34 @@ if ('ResizeObserver' in window && 'IntersectionObserver' in window) document.que
       centres.slice(1, avant.length).forEach(c => vers(pts, ...c));
       tronc.noeuds = centres.map((p, i) => ({ p, li: etapes[i] }));
       if (voies) {
-        // the Y: under the last step before the choice, each arm leans over to the head of its column
+        // the fork: under the last step before the choice, each arm leans over to the head of its column
         const tete = (titre, premier) => {
           if (!titre) return premier;
           const p = place(titre), h = Math.min(p.h, parseFloat(getComputedStyle(titre).lineHeight) || p.h);
           return [place(titre.parentNode).x + n / 2, p.y + h / 2];
         };
-        const pas = rameau.map(li => { const p = place(li); return [p.x + n / 2, p.y + 11]; });
         const S = centres[avant.length - 1], bas = places.get(avant.at(-1)).y + places.get(avant.at(-1)).h;
-        const A = suite ? tete(titreSuite, centres[avant.length]) : null, B = tete(titreBranche, pas[0]);
-        const haut = Math.min(A ? A[1] : B[1], B[1]), bascule = Math.max(Math.min(bas, haut - 20), haut - 110), chute = haut - bascule;
+        const A = suite ? tete(titreSuite, centres[avant.length]) : null;
+        const bras = branches.map(b => {
+          const pas = b.rameau.map(li => { const p = place(li); return [p.x + n / 2, p.y + 11]; });
+          return { ...b, pas, B: tete(b.titre, pas[0]) };
+        });
+        const haut = Math.min(...[A, ...bras.map(b => b.B)].filter(Boolean).map(p => p[1]));
+        const bascule = Math.max(Math.min(bas, haut - 20), haut - 110), chute = haut - bascule;
         vers(pts, S[0], bascule);
         if (A) {
           courbe(pts, ...A);
           if (titreSuite) tronc.noeuds.splice(avant.length, 0, { p: A, li: titreSuite, petit: true });
           centres.slice(avant.length).forEach(c => vers(pts, ...c));
         }
-        const b = [[S[0], bascule]];
-        vers(b, S[0], B[1] - chute);
-        courbe(b, ...B);
-        pas.forEach(c => vers(b, ...c));
-        if (sortieBranche) coude(b, sortieBranche);
-        traces.branche = { pts: b, fin: b.length - 1, noeuds: [...titreBranche ? [{ p: B, li: titreBranche, petit: true }] : [], ...pas.map((p, i) => ({ p, li: rameau[i], petit: true }))] };
+        bras.forEach(({ titre, rameau, sortie: issue, pas, B }, i) => {
+          const b = [[S[0], bascule]];
+          vers(b, S[0], B[1] - chute);
+          courbe(b, ...B);
+          pas.forEach(c => vers(b, ...c));
+          if (issue) coude(b, issue);
+          traces[`branche${i}`] = { pts: b, fin: b.length - 1, noeuds: [{ p: B, li: titre, petit: true }, ...pas.map((p, k) => ({ p, li: rameau[k], petit: true }))] };
+        });
       }
       if (sortie) coude(pts, sortie);
       tronc.fin = pts.length - 1;

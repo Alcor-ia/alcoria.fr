@@ -194,16 +194,23 @@ export const DEPLOIEMENT_AGENT = {
     },
     { ...ETAPES['rapport-mensuel'], texte: "Chaque mois, ce qui change dans l'IA, et les adaptations à faire sur votre agent." },
   ],
-  branche: {
-    titre: 'Un agent sur le poste de chaque employé',
-    depart: 'rapport-audit',
-    etapes: [
-      {
-        id: 'tache-planifiee',
-        titre: 'Un skill et une tâche planifiée',
-        texte: "Sur Mistral, par exemple, un petit agent refait chaque jour la même tâche sur le poste d'un employé.",
-        logos: ['mistral', 'skill', 'tache-planifiee'],
-      },
-    ],
-  },
+  depart: 'rapport-audit',
+  branches: [
+    {
+      titre: 'Un agent sur le poste de chaque employé',
+      etapes: [
+        {
+          id: 'tache-planifiee',
+          titre: 'Un skill et une tâche planifiée',
+          texte: "Sur Mistral, par exemple, un petit agent refait chaque jour la même tâche sur le poste d'un employé.",
+          logos: ['mistral', 'skill', 'tache-planifiee'],
+        },
+      ],
+    },
+    {
+      titre: "Et s'il faut plus qu'un agent ?",
+      texte: DEFINITIONS.outil,
+      sortie: { titre: 'Un outil sur mesure', lien: 'outils-sur-mesure/' },
+    },
+  ],
 };

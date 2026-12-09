@@ -748,12 +748,19 @@ p { text-wrap: pretty; }
 .frise-epinglee { position: sticky; overflow-x: hidden; scroll-snap-type: none; }
 .frise-piste { min-width: 0; }
 
-/* Frise.jsx, beyond the row of steps: logos under a step, a way out (.frise-sortie: the line ends on an arrow in
-   front of a link to another page), and the frise-arbre, read from top to bottom on every screen, each text under
-   its title. It can fork in a Y (.frise-voies: two ways, each under its title, side by side from a tablet up, one
-   under the other and indented on a phone) and loop back (.frise-retour). */
-.frise .frise-logos { display: flex; flex-wrap: wrap; align-items: center; gap: 2px; margin: 8px 0 0 -8px; max-width: none; font-size: 8.5px; }
-.frise-logos img { flex: none; height: auto; max-width: none; }
+/* Frise.jsx, beyond the row of steps: the logos of a step on the left of its text (.frise-illustree), stacked on
+   a phone and in a row on a computer, two by two when there are too many, a way out (.frise-sortie: the line ends on an arrow in front of a link to another page),
+   and the frise-arbre, read from top to bottom on every screen, each text under its title. It can fork
+   (.frise-voies: one way per column, each under its title, side by side on a wide screen, one under the other and
+   indented on a phone; .frise-trident: three ways or more) and loop back (.frise-retour). */
+.frise li.frise-illustree { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 8px; align-content: start; align-items: start; }
+.frise-illustree > :is(h3, h4, p) { grid-column: 1 / -1; }
+.frise .frise-illustree > .frise-logos { grid-column: 1; display: grid; grid-template-columns: auto; justify-items: center; align-items: center; gap: 0 2px; margin: -3px 0 0 -7px; max-width: none; font-size: 7px; }
+.frise .frise-illustree > :is([data-nb="3"], [data-nb="4"]) { grid-template-columns: repeat(2, auto); }
+.frise-illustree > .frise-logos + p { grid-column: 2; }
+.frise .frise-illustree > .frise-logos:has(+ .frise-lien) { margin-top: 0; }
+.frise-illustree > .frise-logos + .frise-lien { align-self: center; }
+.frise-logos img { height: auto; max-width: 8em; }
 .frise li.frise-sortie, .frise li.frise-voies, .frise .frise-rameau li { counter-increment: none; }
 .frise li.frise-sortie::before, .frise li.frise-sortie::after, .frise li.frise-voies::before, .frise li.frise-voies::after { content: none; }
 .frise li.frise-sortie { font: 800 clamp(1.15rem, 1.45vw, 1.45rem)/1.12 var(--f-titre); letter-spacing: -.03em; padding: calc(var(--y) - .56em) 0 0 44px; background: none; }
@@ -765,8 +772,17 @@ p { text-wrap: pretty; }
 .frise-pastille { fill: var(--or); }
 .frise-anim .frise-pastille:not(.vu) { fill: var(--papier); }
 @media (min-width: 1000px) {
+  .frise .frise-illustree > .frise-logos { font-size: 8px; }
+  .frise:not(.frise-trident) .frise-illustree > .frise-logos:not([data-nb="4"]) { display: flex; }
   .frise-quatre { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .frise-quatre li:nth-child(n) { grid-column: auto; }
+}
+@media (min-width: 1280px) {
+  .frise-trident .frise-illustree > .frise-logos:not([data-nb="4"]) { display: flex; }
+}
+@media (max-width: 360px) {
+  .frise .frise-illustree > .frise-logos { font-size: 6px; }
+  .frise-fourche { --dv: 10px; }
 }
 @media (max-width: 999px) {
   .frise-pile li.frise-sortie { padding: 14px 0 0 calc(var(--n) + 16px); }
@@ -788,14 +804,12 @@ p { text-wrap: pretty; }
 .frise-retour.frise { padding-left: 18px; }
 .frise-fourche { --ev: clamp(28px, 4vw, 72px); --dv: 28px; }
 .frise-fourche.frise > li:nth-child(n):not(.frise-voies) { padding-bottom: 8px; }
-.frise-fourche.frise > li:not(.frise-voies) { display: flex; flex-wrap: wrap; align-items: center; column-gap: 8px; }
-.frise-fourche > li > h3 { flex: 0 0 100%; }
-.frise-fourche.frise > li > .frise-logos { order: 1; margin: 0 0 0 -6px; }
-.frise-fourche.frise > li > .frise-lien { order: 2; margin: 0; flex: 1 1 0; min-width: 0; }
+.frise-fourche.frise > li > .frise-lien { margin: 0; }
 .frise-fourche.frise > li.frise-voies { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 44px; padding: 40px 0 0; }
 .frise-voie { margin-left: var(--dv); }
 .frise-fourche > li > h3, .frise .frise-voie-titre { font-size: clamp(1.25rem, 1.75vw, 1.75rem); }
 .frise .frise-voie-titre { position: relative; padding-left: calc(var(--n) + 16px); margin-bottom: 26px; }
+.frise .frise-voie-texte { padding-left: calc(var(--n) + 16px); margin: -18px 0 14px; }
 .frise:not(.frise-main) .frise-voie-titre::before { content: ""; position: absolute; left: calc(var(--n) / 2 - 7px); top: .2em; width: 14px; height: 14px; border-radius: 50%; background: var(--or); }
 .frise-suite, .frise-rameau { list-style: none; margin: 0; padding: 0; }
 .frise .frise-voie li { padding: 6px 0 34px calc(var(--n) + 16px); background: none; }
@@ -813,8 +827,13 @@ p { text-wrap: pretty; }
 .frise .frise-voie li.frise-sortie { padding: 6px 0 0 calc(var(--n) + 16px); }
 @media (min-width: 760px) {
   .frise-fourche { --dv: 0px; }
-  .frise-fourche.frise > li:nth-child(n):not(.frise-voies) { margin-left: calc((100% + var(--ev)) / 4); }
-  .frise-fourche.frise > li.frise-voies { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--ev); padding-top: clamp(72px, 7.5vw, 104px); }
+  .frise-fourche:not(.frise-trident).frise > li:nth-child(n):not(.frise-voies) { margin-left: calc((100% + var(--ev)) / 4); }
+  .frise-fourche:not(.frise-trident).frise > li.frise-voies { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--ev); padding-top: clamp(72px, 7.5vw, 104px); }
+}
+@media (min-width: 1000px) {
+  .frise-trident { --dv: 0px; --ev: clamp(24px, 3vw, 56px); }
+  .frise-trident.frise > li:nth-child(n):not(.frise-voies) { margin-left: calc((100% + var(--ev)) / var(--voies)); }
+  .frise-trident.frise > li.frise-voies { grid-template-columns: repeat(var(--voies), minmax(0, 1fr)); column-gap: var(--ev); padding-top: clamp(72px, 7.5vw, 104px); }
 }
 
 /* nav menu: two panels on a computer (L'offre, À lire), one sheet on a phone. Native popovers: they open without
