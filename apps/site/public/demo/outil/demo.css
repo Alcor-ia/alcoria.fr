@@ -12,7 +12,7 @@
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 html, body { height: 100%; }
-body { margin: 0; display: grid; grid-template-columns: 268px minmax(0, 1fr); background: var(--blanc); color: var(--encre); font: 400 13.5px/1.45 var(--police); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; overflow: hidden; }
+body { margin: 0; display: grid; grid-template-columns: 268px minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); height: 100dvh; background: var(--blanc); color: var(--encre); font: 400 13.5px/1.45 var(--police); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; overflow: hidden; }
 h1, h2, h3, p, ul, ol, dl, dd, dt { margin: 0; padding: 0; font-weight: inherit; }
 ul, ol { list-style: none; }
 button, input, textarea { font: inherit; color: inherit; }
@@ -71,11 +71,17 @@ body[data-vue="jour"] .onglets [data-aller="jour"], body[data-vue="rapport"] .on
 .lien.appel { color: var(--encre); background: #fdf1d4; box-shadow: inset 0 0 0 1px #f3d48a; font-weight: 600; animation: appel 2.4s ease-in-out infinite; }
 @keyframes appel { 0%, 100% { box-shadow: inset 0 0 0 1px #f3d48a, 0 0 0 0 rgba(250, 187, 60, .45); } 50% { box-shadow: inset 0 0 0 1px #f3d48a, 0 0 0 6px rgba(250, 187, 60, 0); } }
 
-.zone { position: relative; display: flex; flex-direction: column; min-width: 0; min-height: 0; height: 100dvh; }
+.bandeau { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px 18px; min-height: 44px; padding: 8px 20px 8px 16px; background: #0e1733; color: #fff; font-size: 13px; line-height: 1.35; }
+.integre .bandeau { display: none; }
+.bandeau-marque { flex: none; display: inline-flex; align-items: center; gap: 7px; font: 500 16px/1 var(--titre); letter-spacing: -.035em; }
+.bandeau-marque svg { width: 1.18em; height: 1.18em; color: #fabb3c; }
+.bandeau-phrase { flex: 1; min-width: 0; color: rgba(255,255,255,.78); }
+.bandeau-retour { flex: none; display: inline-flex; align-items: center; gap: 6px; margin: -6px -8px -6px 0; padding: 6px 8px; border-radius: 7px; color: #fff; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.bandeau-retour:hover { background: rgba(255,255,255,.1); }
+.bandeau-retour:focus-visible { outline-color: #fabb3c; }
+
+.zone { position: relative; display: flex; flex-direction: column; min-width: 0; min-height: 0; }
 .barre { flex: none; display: flex; align-items: center; gap: 16px; height: 54px; padding: 0 16px 0 28px; border-bottom: 1px solid var(--trait); }
-.retour { flex: none; display: inline-flex; align-items: center; gap: 6px; text-decoration: none; color: var(--t2); padding: 6px 8px 6px 0; transition: color .15s; }
-.retour:hover { color: inherit; }
-.integre .retour { display: none; }
 .barre-marque { display: none; font: 600 15.5px/1.25 var(--titre); letter-spacing: -.02em; }
 .fil { display: flex; align-items: center; gap: 6px; min-width: 0; color: var(--t2); white-space: nowrap; }
 .fil button { flex: none; display: inline-flex; align-items: center; gap: 7px; margin: 0 -6px; padding: 4px 6px; border-radius: 6px; transition: background .15s, color .15s; }
@@ -227,7 +233,7 @@ body:not([data-vue="rapport"]) .quai { opacity: 0; pointer-events: none; transfo
 .quai-activite.change b, .quai-activite.change span { animation: entre .22s var(--ease); }
 
 .voile { position: fixed; inset: 0; z-index: 9; }
-.volet { position: fixed; top: 0; right: 0; bottom: 0; z-index: 10; display: flex; flex-direction: column; width: min(400px, 100vw); background: var(--blanc); border-left: 1px solid var(--trait); box-shadow: -24px 0 48px -36px rgba(27,27,25,.3); animation: glisse .26s var(--ease); }
+.volet { position: fixed; top: var(--bandeau, 0px); right: 0; bottom: 0; z-index: 10; display: flex; flex-direction: column; width: min(400px, 100vw); background: var(--blanc); border-left: 1px solid var(--trait); box-shadow: -24px 0 48px -36px rgba(27,27,25,.3); animation: glisse .26s var(--ease); }
 @keyframes glisse { from { transform: translateX(24px); opacity: 0; } }
 .volet header { flex: none; display: flex; align-items: center; justify-content: space-between; height: 54px; padding: 0 12px 0 28px; border-bottom: 1px solid var(--trait); }
 .volet h2 { font: 600 15.5px/1.3 var(--titre); letter-spacing: -.02em; }
@@ -384,11 +390,12 @@ body:not([data-vue="rapport"]) .quai { opacity: 0; pointer-events: none; transfo
 }
 
 @media (max-width: 760px) {
-  body { display: block; }
+  body { grid-template-columns: minmax(0, 1fr); }
   .cote { display: none; }
+  .bandeau { flex-wrap: wrap; padding: 9px 14px 10px; }
+  .bandeau-phrase { order: 3; flex: none; width: 100%; font-size: 12.5px; }
+  .bandeau-retour { margin-left: auto; }
   .barre { gap: 10px; padding: 0 10px 0 14px; border-bottom: 0; }
-  .retour { padding: 6px 2px; }
-  .retour span { display: none; }
   .barre-actions { gap: 4px; }
   .b-comm { padding: 6px; }
   .b-visite { padding: 6px 10px 6px 8px; }
@@ -460,7 +467,7 @@ body:not([data-vue="rapport"]) .quai { opacity: 0; pointer-events: none; transfo
 .ligne { display: none; }
 @media (max-width: 760px), (max-height: 560px) {
   .quai:has(#activite:not([hidden])) { display: none; }
-  .ligne { position: fixed; left: 0; top: 0; z-index: 59; display: flex; align-items: center; gap: 8px; width: min(300px, 100% - 16px); height: 34px; margin: 0; padding: 0 11px 0 10px; border-radius: 4px 10px 10px 10px; pointer-events: none; background: var(--encre); color: #fff; font: 500 13px/20px var(--police); box-shadow: 0 2px 6px rgba(0,0,0,.12), 0 16px 36px -12px rgba(0,0,0,.38); animation: ligne-monte .34s var(--ease) both; }
+  .corps-dedans > .ligne { display: flex; align-items: center; gap: 8px; height: 22px; margin: 0; font: 500 13px/20px var(--police); color: #fff; }
 }
 .ligne > img { display: none; }
 .ligne-n { flex: none; color: rgba(255,255,255,.5); font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }
@@ -520,6 +527,8 @@ body:not([data-vue="rapport"]) .quai { opacity: 0; pointer-events: none; transfo
 .pointeur .etiquette { margin: 14px 0 0 -2px; border-radius: 0 6px 6px 6px; background: var(--encre); color: #fff; overflow: hidden; transition: width .38s var(--ease), border-radius .38s var(--ease), box-shadow .38s; }
 .pointeur .nom { display: inline-flex; align-items: center; gap: 4px; padding: 2px 7px 3px; font: 600 11px/1.3 var(--police); white-space: nowrap; transition: padding .38s var(--ease); }
 .pointeur .nom svg { flex: none; fill: currentColor; opacity: .8; }
+.pointeur .nom small { display: none; margin-left: 3px; color: rgba(255,255,255,.55); font-size: inherit; font-weight: 500; }
+.pointeur .ouverte .nom small:not(:empty) { display: inline; }
 .pointeur .nom img { flex: none; width: 14px; height: 14px; object-fit: contain; }
 .pointeur.robot .fleche { fill: #fabb3c; }
 .pointeur b { font-weight: inherit; }
@@ -531,6 +540,10 @@ body:not([data-vue="rapport"]) .quai { opacity: 0; pointer-events: none; transfo
 .corps { height: 0; overflow: hidden; transition: height .38s var(--ease); }
 .corps-dedans { padding: 9px 15px 14px; font: 400 13.5px/1.5 var(--police); color: #f4f3ef; --t2: rgba(255,255,255,.62); --t3: rgba(255,255,255,.42); --trait: rgba(255,255,255,.12); --trait2: rgba(255,255,255,.16); --encre: #fff; }
 .parole { margin: 0; }
+.frappe { min-height: 1.5em; }
+.frappe span::after { content: ""; display: inline-block; width: 1.5px; height: 1.05em; margin-left: 1px; vertical-align: -.16em; background: currentColor; animation: frappe-barre 1s steps(1) infinite; }
+.frappe.finie span::after { display: none; }
+@keyframes frappe-barre { 50% { opacity: 0; } }
 .parole + .pensee { margin-top: 11px; padding-top: 11px; border-top: 1px solid var(--trait); }
 .pensee { font-size: 12.5px; line-height: 1.4; }
 .pensee-tete { display: flex; align-items: center; gap: 6px; margin: 0 0 9px; color: var(--t2); font-weight: 500; }
@@ -560,23 +573,6 @@ body:not([data-vue="rapport"]) .quai { opacity: 0; pointer-events: none; transfo
 .badge img { width: 13px; height: 13px; object-fit: contain; }
 .pensee-sources { margin: 9px 0 0; color: var(--t3); font-size: 11.5px; }
 @media (prefers-reduced-motion: reduce) { .ligne-texte { animation: none; background: none; color: #fff; } .miroir, .pensee-pas li.actif .pas-titre { animation: none; color: var(--t2); background: none; } .pensee-pas li.actif .pas-etat { animation: none; } .pointeur .etiquette, .pointeur .nom, .corps { transition: none; } }
-
-.dit { position: absolute; left: var(--dx, 12px); top: 26px; width: min(292px, 100vw - 16px); padding: 11px 14px 13px; border-radius: 16px; background: #fff; color: var(--encre); box-shadow: 0 0 0 1px rgba(27,27,25,.08), 0 2px 5px rgba(27,27,25,.06), 0 18px 40px -10px rgba(27,27,25,.3); font: 400 14.5px/1.45 var(--police); animation: dit-entre .26s var(--ease) both; transform-origin: clamp(14px, 6px - var(--dx, 12px), 100% - 14px) 0; }
-.dit::before { content: ""; position: absolute; left: clamp(14px, 1px - var(--dx, 12px), 100% - 28px); top: -6px; width: 13px; height: 13px; border-radius: 3px 0 0 0; background: #fff; box-shadow: -1px -1px 0 rgba(27,27,25,.08); transform: rotate(45deg); }
-.dit.dessus { top: auto; bottom: calc(100% + 10px); transform-origin: clamp(14px, 6px - var(--dx, 12px), 100% - 14px) 100%; }
-.dit.dessus::before { top: auto; bottom: -6px; transform: rotate(225deg); }
-.dit.sort { animation: dit-sort .2s ease both; }
-.dit-qui { display: flex; align-items: center; gap: 7px; margin-bottom: 6px; font-size: 12.5px; line-height: 1.3; }
-.dit-qui i { flex: none; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #ecebe6; color: var(--t2); font-size: 10.5px; font-weight: 600; }
-.dit-qui b { font-weight: 600; }
-.dit-qui small { color: var(--t3); font-size: 12px; }
-.dit-texte { min-height: 1.45em; }
-.dit-texte span::after { content: ""; display: inline-block; width: 1.5px; height: 1.05em; margin-left: 1px; vertical-align: -.16em; background: var(--encre); animation: dit-barre 1s steps(1) infinite; }
-.dit.dite .dit-texte span::after { display: none; }
-.pointeur:has(.dit) .etiquette { visibility: hidden; }
-@keyframes dit-entre { from { opacity: 0; transform: scale(.9); } }
-@keyframes dit-sort { to { opacity: 0; transform: scale(.94); } }
-@keyframes dit-barre { 50% { opacity: 0; } }
 
 .mod-fours [data-neuf] { position: relative; }
 .mod-fours [data-neuf]::after { content: ""; position: absolute; top: 9px; right: 9px; width: 7px; height: 7px; border-radius: 50%; background: #fabb3c; box-shadow: 0 0 0 3px #fdf1d4; }
