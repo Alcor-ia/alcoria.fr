@@ -117,7 +117,7 @@ export const CONSTRUCTION_OUTIL = {
     {
       id: 'conception',
       titre: 'Nous le concevons avec vos équipes',
-      texte: "Avec ceux qui s'en serviront chaque jour, un employé sur le terrain comme un employé à l'administratif.",
+      texte: "Avec ceux qui s'en serviront chaque jour.",
     },
     {
       id: 'essais',
