@@ -135,7 +135,7 @@ export const CONSTRUCTION_OUTIL = {
       logos: ['boucle'],
     },
     ETAPES['formation-outil'],
-    ETAPES['rapport-mensuel'],
+    { ...ETAPES['rapport-mensuel'], texte: "Chaque mois, ce qui change dans l'IA, et les adaptations à faire sur votre outil." },
   ],
 };
 
@@ -165,7 +165,7 @@ export const BRANCHE_LEGERE = {
 
 export const DEPLOIEMENT_AGENT = {
   titre: 'Comment nous déployons un agent chez vous',
-  voie: 'Un agent au quotidien',
+  voie: 'Un agent central pour votre entreprise',
   etapes: [
     CHOIX,
     {
@@ -192,10 +192,10 @@ export const DEPLOIEMENT_AGENT = {
       texte: "Chez son éditeur, seulement avec votre accord. Nous le maintenons, ou formons vos équipes techniques à le faire.",
       logos: ['serveur', 'europe'],
     },
-    ETAPES['rapport-mensuel'],
+    { ...ETAPES['rapport-mensuel'], texte: "Chaque mois, ce qui change dans l'IA, et les adaptations à faire sur votre agent." },
   ],
   branche: {
-    titre: 'Parfois, un agent simple suffit',
+    titre: 'Un agent sur le poste de chaque employé',
     depart: 'rapport-audit',
     etapes: [
       {
