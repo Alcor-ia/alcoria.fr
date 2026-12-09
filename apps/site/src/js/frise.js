@@ -155,25 +155,24 @@ if ('ResizeObserver' in window && 'IntersectionObserver' in window) document.que
     };
     large.addEventListener('change', finir);
 
-    // on a phone the row scrolls sideways: the line is drawn as far as the reader has scrolled, and never goes back
+    // the line is drawn as far as the reader has scrolled, and never goes back: down the page on a computer and
+    // in a frise-pile, sideways in the row a phone scrolls
     const cible = () => {
-      if (large.matches || pile() || frise.scrollLeft >= frise.scrollWidth - frise.clientWidth - 2) return total;
+      if (large.matches || pile()) {
+        const r = frise.getBoundingClientRect(), h = innerHeight;
+        if (scrollY + h >= document.documentElement.scrollHeight - 2) return total;
+        return total * Math.min(1, Math.max(0, (h * .85 - r.top) / (h * .3 + r.height)));
+      }
+      if (frise.scrollLeft >= frise.scrollWidth - frise.clientWidth - 2) return total;
       const x = frise.scrollLeft + frise.clientWidth * .88;
       return (abscisses.find(a => a[0] >= x) || [0, total])[1];
     };
-    let debut = 0, tourne = false;
-    const pas = t => {
+    let tourne = false;
+    const pas = () => {
       if (!anime) return;
-      let l;
-      if (large.matches || pile()) {
-        debut ||= t;
-        const p = Math.min(1, (t - debut) / 5200);
-        l = total * (p < .5 ? 2 * p * p : 1 - (2 - 2 * p) ** 2 / 2);
-      } else {
-        const c = cible(), l0 = total * part;
-        l = c - l0 < .5 ? c : l0 + Math.max((c - l0) * .07, 1.2);
-        if (l >= c && c < total) { tourne = false; part = c / total; avancer(c); return; }
-      }
+      const l0 = total * part, c = Math.max(cible(), l0);
+      const l = c - l0 < .5 ? c : l0 + Math.max((c - l0) * .07, 1.2);
+      if (l >= c && c < total) { tourne = false; part = c / total; avancer(c); return; }
       part = Math.min(1, l / total);
       avancer(total * part);
       if (part < 1) requestAnimationFrame(pas); else finir();
@@ -183,8 +182,9 @@ if ('ResizeObserver' in window && 'IntersectionObserver' in window) document.que
       if (!es.some(e => e.isIntersecting)) return;
       o.disconnect();
       frise.addEventListener('scroll', lancer, { passive: true });
+      addEventListener('scroll', lancer, { passive: true });
       lancer();
-    }, { threshold: .25 }).observe(frise);
+    }).observe(frise);
   }
 
   // on a phone the page scroll drives the row sideways while it stays pinned on screen

@@ -138,8 +138,7 @@ p { text-wrap: pretty; }
   .deux > .fort + .fort { margin-top: 32px; padding-top: 32px; border-top: 1px solid var(--trait); }
 }
 /* v1.4: copy pass (no section eyebrow, no numbering on a non-sequence) */
-.contact .h2 { max-width: 16em; }
-.insec { white-space: nowrap; }
+.contact .h2 { max-width: 18em; }
 /* v1.5: prestations on papier with the fused symbol (fusion-glisse); founders move to nuit */
 .nous { background: var(--nuit); color: var(--papier); }
 .noms .et { color: rgba(239,237,232,.5); }
@@ -351,10 +350,18 @@ p { text-wrap: pretty; }
 .nous-suite { display: grid; gap: clamp(12px, 1.6vw, 20px); }
 .equipe { padding-block: var(--sec); background: var(--papier2); border-top: 1px solid var(--trait); }
 .equipe .h2 { margin-bottom: clamp(40px, 5vw, 80px); }
+.equipe .h2:has(+ .equipe-vision) { margin-bottom: 0; }
+.equipe-vision { margin: 14px 0 clamp(40px, 5vw, 80px); }
+.equipe-vision a { color: var(--encre); text-decoration: underline; text-decoration-color: var(--or); text-underline-offset: 4px; }
 .equipe .deux a { color: var(--encre); text-decoration: underline; text-decoration-color: var(--or); text-underline-offset: 4px; }
 /* 150 symbols: 15 columns on a phone, 25 on a computer, where the swarm is a band beside the figures */
 .essaim { grid-template-columns: repeat(15, minmax(0, 1fr)); gap: clamp(4px, .7vw, 10px); }
-@media (min-width: 901px) { .essaim { grid-template-columns: repeat(25, minmax(0, 1fr)); } }
+@media (min-width: 901px) {
+  .essaim { grid-template-columns: repeat(var(--col, 25), minmax(0, 1fr)); }
+  .accueil #formation .audit-p-grid { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+  .accueil #formation .audit-p-h2 { max-width: none; position: static; }
+  .accueil #formation .chiffres { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); }
+}
 /* v1.8: the monthly follow-up gets its own section, and « Ce qu'on pense de l'IA » is restructured (Tom's comments, 5 December 2026) */
 .nous-avis { margin-top: clamp(32px, 4vw, 64px); }
 .nous-avis p:not(.fort) { font: 500 clamp(1.15rem, 1.7vw, 1.6rem)/1.35 var(--f-titre); color: var(--encre); max-width: 22em; }

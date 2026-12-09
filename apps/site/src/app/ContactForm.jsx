@@ -54,7 +54,7 @@ export function ContactForm({ action }) {
         <div className="grid gap-2"><Label htmlFor="c-nom">Nom et entreprise</Label><Input id="c-nom" name="nom" toolparamdescription="Nom de la personne et de son entreprise" autoComplete="name" required maxLength={120} /></div>
         <div className="grid gap-2"><Label htmlFor="c-email">E-mail</Label><Input id="c-email" name="email" toolparamdescription="Adresse e-mail où Alcoria répondra" type="email" autoComplete="email" required maxLength={200} /></div>
       </div>
-      <div className="grid gap-2"><Label htmlFor="c-message">Message</Label><Textarea ref={message} id="c-message" name="message" toolparamdescription="Le message, relu par la personne" required maxLength={5000} /></div>
+      <div className="grid gap-2"><Label htmlFor="c-message">Message</Label><Textarea ref={message} id="c-message" name="message" toolparamdescription="Le message, relu par la personne" placeholder="Par exemple : chaque lundi, nous passons une demi-journée à recopier les commandes reçues par e-mail dans notre logiciel." required maxLength={5000} /></div>
       {/* left empty by people, filled by bots */}
       <div className="hidden" aria-hidden="true"><input name="site" tabIndex={-1} autoComplete="off" /></div>
       <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
@@ -62,7 +62,7 @@ export function ContactForm({ action }) {
         <a className="text-muted-foreground underline-offset-4 hover:text-foreground" href={`mailto:${ADRESSE}`}>ou écrire à {ADRESSE}</a>
       </div>
       {etat === 'erreur' && <p className="text-sm text-destructive" role="alert">L'envoi n'a pas marché. Votre messagerie s'ouvre avec le message.</p>}
-      <p className="rgpd">Vos informations servent seulement à vous répondre. Voir <button type="button" popoverTarget="f-donnees">Données personnelles</button>.</p>
+      <p className="rgpd">Nous vous répondons sous 24&nbsp;heures. Vos informations servent seulement à vous répondre. Voir <button type="button" popoverTarget="f-donnees">Données personnelles</button>.</p>
     </form>
   );
 }

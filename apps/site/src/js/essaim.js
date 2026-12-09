@@ -7,6 +7,25 @@ if (E) {
   let h = '';
   for (let i = 0; i < n; i++) h += `<svg style="--i:${i % 10 + Math.floor(i / 10) * 1.5};--r:${i * 137 % 360}deg"><use href="#alc"/></svg>`;
   E.innerHTML = h;
+
+  // beside the figures on a computer, the swarm is as tall as the text on its left
+  const texte = E.previousElementSibling, bureau = matchMedia('(min-width: 901px)');
+  const caler = () => {
+    E.style.width = '';
+    E.style.removeProperty('--col');
+    if (!bureau.matches || !texte) return;
+    const H = texte.offsetHeight, W = E.clientWidth, g = parseFloat(getComputedStyle(E).columnGap) || 0;
+    for (let c = 50; c >= 10; c--) {
+      const rangs = Math.ceil(n / c), cote = (H - (rangs - 1) * g) / rangs, larg = c * cote + (c - 1) * g;
+      if (larg > W) continue;
+      E.style.setProperty('--col', c);
+      E.style.width = `${larg}px`;
+      break;
+    }
+  };
+  if (texte && 'ResizeObserver' in window) new ResizeObserver(caler).observe(texte);
+  addEventListener('resize', caler);
+  caler();
   new IntersectionObserver(([e], o) => { if (e.isIntersecting) { E.classList.add('vu'); o.disconnect(); } }, { threshold: 0.35 }).observe(E);
 
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {

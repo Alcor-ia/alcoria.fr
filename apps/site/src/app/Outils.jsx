@@ -126,7 +126,7 @@ export function Page({ B, pages }) {
         'journee-conseil',
       ]]} />
 
-      <Suite href={lien(B, pages, 'suivi-ia/', 'suivi')}>Et chaque mois, nous vous disons ce qui&nbsp;change</Suite>
+      <Suite href={lien(B, pages, 'suivi-ia/', 'suivi')}>Et chaque mois, nous suivons l'IA pour&nbsp;vous</Suite>
 
       <Fin B={B} demande="outils" bouton="Parlons de votre outil" titre={<>Dites-nous quel outil vous&nbsp;manque</>} />
     </main>
