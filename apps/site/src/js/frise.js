@@ -1,7 +1,9 @@
 // every frise of the page (the landing's example, the six months of /suivi-ia/) gets its own hand-drawn line
-if ('ResizeObserver' in window && 'IntersectionObserver' in window) document.querySelectorAll('.frise:not(.frise-cinq)').forEach((frise, no) => {
+if ('ResizeObserver' in window && 'IntersectionObserver' in window) document.querySelectorAll('.frise').forEach((frise, no) => {
   const etapes = [...frise.children];
   const large = matchMedia('(min-width: 1000px)');
+  // the path of the landing reads from top to bottom on a phone: one step per row, the line runs down the numbers
+  const pile = () => frise.classList.contains('frise-cinq') && !large.matches;
   const ns = 'http://www.w3.org/2000/svg';
   const el = (nom, attrs, parent) => {
     const e = document.createElementNS(ns, nom);
@@ -30,6 +32,13 @@ if ('ResizeObserver' in window && 'IntersectionObserver' in window) document.que
     etapes.forEach(e => { const g = rangs.at(-1); if (g && Math.abs(g[0].offsetTop - e.offsetTop) < 4) g.push(e); else rangs.push([e]); });
     const cx = e => e.offsetLeft + n / 2;
     const pts = [];
+    if (pile()) {
+      const centres = etapes.map(e => [cx(e), e.offsetTop + n / 2]);
+      pts.push(centres[0]);
+      centres.slice(1).forEach(([x, yy]) => { const [x1, y1] = pts.at(-1), k = Math.max(1, Math.round((yy - y1) / 3)); for (let i = 1; i <= k; i++) pts.push([x1 + (x - x1) * i / k, y1 + (yy - y1) * i / k]); });
+      centres.fin = pts.length - 1;
+      return { pts, centres, n };
+    }
     const vers = (x2, y2) => {
       const [x1, y1] = pts.at(-1), d = Math.hypot(x2 - x1, y2 - y1), k = Math.max(1, Math.round(d / 3));
       for (let i = 1; i <= k; i++) pts.push([x1 + (x2 - x1) * i / k, y1 + (y2 - y1) * i / k]);
@@ -148,7 +157,7 @@ if ('ResizeObserver' in window && 'IntersectionObserver' in window) document.que
 
     // on a phone the row scrolls sideways: the line is drawn as far as the reader has scrolled, and never goes back
     const cible = () => {
-      if (large.matches || frise.scrollLeft >= frise.scrollWidth - frise.clientWidth - 2) return total;
+      if (large.matches || pile() || frise.scrollLeft >= frise.scrollWidth - frise.clientWidth - 2) return total;
       const x = frise.scrollLeft + frise.clientWidth * .88;
       return (abscisses.find(a => a[0] >= x) || [0, total])[1];
     };
@@ -156,7 +165,7 @@ if ('ResizeObserver' in window && 'IntersectionObserver' in window) document.que
     const pas = t => {
       if (!anime) return;
       let l;
-      if (large.matches) {
+      if (large.matches || pile()) {
         debut ||= t;
         const p = Math.min(1, (t - debut) / 5200);
         l = total * (p < .5 ? 2 * p * p : 1 - (2 - 2 * p) ** 2 / 2);
@@ -185,7 +194,7 @@ if ('ResizeObserver' in window && 'IntersectionObserver' in window) document.que
   piste.append(frise);
   let epingle = false;
   const caler = () => {
-    epingle = !large.matches && mouvement;
+    epingle = !large.matches && mouvement && !pile();
     frise.classList.toggle('frise-epinglee', epingle);
     if (!epingle) { piste.style.height = frise.style.top = ''; return; }
     const course = frise.scrollWidth - frise.clientWidth, h = frise.offsetHeight;
