@@ -278,7 +278,7 @@ Tout texte visible suit `.claude/rules/copy.md`. L'essentiel :
 - **Preuve** (`preuve-nuit`) : à côté du bouton de l'accueil, la note et le nombre de personnes formées, chiffres en Sora 700, en or sur nuit et en encre sur papier, sans bordure ni fond.
 - **Liste de prix** (`tarifs`) : nom à gauche, montant à droite en Sora 800, filets entre les lignes, note « prix d'exemple » dessous.
 - **Liste d'offres** : titres h3 séparés par des filets, une phrase sous chacun.
-- **Frise** (`apps/site/src/app/Frise.jsx`) : numéros dans des cercles cerclés d'or, reliés par un trait or net que le défilement dessine et ne rembobine jamais. Elle peut bifurquer (une branche part d'une étape), revenir sur une étape (boucle) et finir sur une flèche vers une autre page.
+- **Frise** (`apps/site/src/app/Frise.jsx`) : numéros dans des cercles cerclés d'or, reliés par un trait or net que le défilement dessine et ne rembobine jamais. Elle peut bifurquer en Y (deux voies titrées sous l'étape d'un choix), revenir sur une étape (boucle) et finir sur une flèche vers une autre page. Le texte d'une étape reste sous son titre, à côté de son point.
 - **FAQ** (`apps/site/src/app/Faq.jsx`) : questions sous un petit « + » qui se déplie, filets de 1 px, sans carte.
 - **Champ** (`champ`) : sur nuit, filet `trait-nuit`, rayon 14 px, l'or au focus.
 - **Lien suite** : grand lien Sora 800 vers l'offre suivante, soulignement or au survol, flèche en encre.

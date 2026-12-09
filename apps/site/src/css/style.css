@@ -749,13 +749,13 @@ p { text-wrap: pretty; }
 .frise-piste { min-width: 0; }
 
 /* Frise.jsx, beyond the row of steps: logos under a step, a way out (.frise-sortie: the line ends on an arrow in
-   front of a link to another page), and the frise-arbre, read from top to bottom on every screen, which can fork
-   (.frise-branche: another way that leaves a step, on the right on a computer, indented on a phone) and loop back
-   (the line returns to an earlier step in the left margin). Without the script each step keeps its own segment. */
+   front of a link to another page), and the frise-arbre, read from top to bottom on every screen, each text under
+   its title. It can fork in a Y (.frise-voies: two ways, each under its title, side by side from a tablet up, one
+   under the other and indented on a phone) and loop back (.frise-retour). */
 .frise .frise-logos { display: flex; flex-wrap: wrap; align-items: center; gap: 2px; margin: 8px 0 0 -8px; max-width: none; font-size: 8.5px; }
 .frise-logos img { flex: none; height: auto; max-width: none; }
-.frise li.frise-sortie, .frise li.frise-branche, .frise .frise-rameau li { counter-increment: none; }
-.frise li.frise-sortie::before, .frise li.frise-sortie::after, .frise li.frise-branche::before { content: none; }
+.frise li.frise-sortie, .frise li.frise-voies, .frise .frise-rameau li { counter-increment: none; }
+.frise li.frise-sortie::before, .frise li.frise-sortie::after, .frise li.frise-voies::before, .frise li.frise-voies::after { content: none; }
 .frise li.frise-sortie { font: 800 clamp(1.15rem, 1.45vw, 1.45rem)/1.12 var(--f-titre); letter-spacing: -.03em; padding: calc(var(--y) - .56em) 0 0 44px; background: none; }
 .frise-sortie a { display: inline-block; color: inherit; text-decoration: underline; text-decoration-color: var(--or); text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .frise-sortie a span { display: inline-block; transition: transform .3s var(--ease); }
@@ -781,36 +781,40 @@ p { text-wrap: pretty; }
 .frise-arbre.frise > li:last-child::after { content: none; }
 .frise-arbre .frise-duree { position: static; margin-bottom: 6px; }
 .frise-arbre.frise > li.frise-sortie { padding: 4px 0 0 calc(var(--n) + 16px); }
-.frise-arbre.frise > li.frise-branche { margin-left: 28px; padding: 0 0 28px; }
-.frise-arbre:not(.frise-main) > li.frise-branche::after { content: ""; left: calc(var(--n) / 2 - 29px); top: 0; height: 100%; }
-.frise-branche-titre { padding-left: 34px; margin-bottom: 14px; }
-.frise-rameau { list-style: none; margin: 0; padding: 0; }
-.frise .frise-rameau li { padding: 0 0 22px 34px; background: none; }
-.frise .frise-rameau li::before { content: ""; left: 2px; top: 4px; width: 14px; height: 14px; border: 0; background: var(--or); transform: none; }
-.frise .frise-rameau li::after { content: none; }
-.frise-rameau h4 { font: 800 clamp(1.05rem, 1.25vw, 1.25rem)/1.15 var(--f-titre); letter-spacing: -.025em; margin-bottom: 6px; }
-.frise-rameau h4 a { color: inherit; text-decoration: none; }
-.frise .frise-rameau li.frise-sortie { padding: 4px 0 0 46px; }
-.frise .frise-rameau li.frise-sortie::before { content: none; }
+.frise-arbre .frise-lien { margin-top: 2px; }
+.frise-lien a { color: var(--encre); font-weight: 600; text-decoration: underline; text-decoration-color: var(--or); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.frise-lien a span { display: inline-block; transition: transform .3s var(--ease); }
+.frise-lien a:hover span, .frise-lien a:focus-visible span { transform: translateX(.2em); }
 .frise-retour.frise { padding-left: 18px; }
-@media (min-width: 1000px) {
-  .frise-arbre.frise > li:not(.frise-sortie, .frise-branche) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); column-gap: clamp(36px, 5vw, 96px); align-content: start; }
-  .frise-arbre > li:not(.frise-branche) > h3 { grid-row: 1 / span 3; margin-bottom: 0; }
-  .frise-arbre > li:not(.frise-branche) > :not(h3, svg) { grid-column: 2; }
-  .frise-arbre > li > p { max-width: none; }
-  /* the branch leaves sideways, as a row under its step: its steps hang from a line that runs to the right */
-  .frise-arbre.frise > li.frise-branche { --rail: 1; margin-left: 0; padding: 0 0 40px calc(var(--n) + 16px); }
-  .frise-arbre:not(.frise-main) > li.frise-branche::after { left: calc(var(--n) / 2 - 1px); }
-  .frise-branche-titre { padding-left: 0; margin-bottom: 18px; }
-  .frise-rameau { display: grid; grid-template-columns: repeat(var(--pas), minmax(0, 1fr)); column-gap: var(--ec); }
-  .frise-rameau:has(> .frise-sortie) { grid-template-columns: repeat(var(--pas), minmax(0, 1fr)) auto; }
-  .frise .frise-rameau li { padding: 34px 0 0; }
-  .frise-rameau h4 { margin-top: 0; }
-  .frise .frise-rameau li::before { left: 2px; top: 2px; }
-  .frise .frise-rameau li.frise-sortie { padding: 0 0 0 34px; line-height: 18px; }
-  /* a branch of one step: its title and its step sit on the two columns of the steps around it */
-  .frise-branche-seule { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); column-gap: clamp(36px, 5vw, 96px); }
-  .frise-branche-seule .frise-branche-titre { padding-top: 34px; margin-bottom: 0; }
+.frise-fourche { --ev: clamp(28px, 4vw, 72px); --dv: 28px; }
+.frise-fourche.frise > li:nth-child(n):not(.frise-voies) { padding-bottom: 8px; }
+.frise-fourche.frise > li:not(.frise-voies) { display: flex; flex-wrap: wrap; align-items: center; column-gap: 8px; }
+.frise-fourche > li > h3 { flex: 0 0 100%; }
+.frise-fourche.frise > li > .frise-logos { order: 1; margin: 0 0 0 -6px; }
+.frise-fourche.frise > li > .frise-lien { order: 2; margin: 0; flex: 1 1 0; min-width: 0; }
+.frise-fourche.frise > li.frise-voies { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 44px; padding: 40px 0 0; }
+.frise-voie { margin-left: var(--dv); }
+.frise-fourche > li > h3, .frise .frise-voie-titre { font-size: clamp(1.25rem, 1.75vw, 1.75rem); }
+.frise .frise-voie-titre { position: relative; padding-left: calc(var(--n) + 16px); margin-bottom: 26px; }
+.frise:not(.frise-main) .frise-voie-titre::before { content: ""; position: absolute; left: calc(var(--n) / 2 - 7px); top: .2em; width: 14px; height: 14px; border-radius: 50%; background: var(--or); }
+.frise-suite, .frise-rameau { list-style: none; margin: 0; padding: 0; }
+.frise .frise-voie li { padding: 6px 0 34px calc(var(--n) + 16px); background: none; }
+.frise .frise-voie li::before { top: 0; }
+.frise .frise-voie li::after { left: calc(var(--n) / 2 - 1px); top: var(--n); width: 2px; height: calc(100% - var(--n)); background: var(--or); -webkit-mask-image: none; mask-image: none; }
+.frise .frise-voie li:last-child { padding-bottom: 0; }
+.frise .frise-voie li:last-child::after { content: none; }
+.frise .frise-rameau li { padding-top: 0; }
+.frise .frise-rameau li::before { content: ""; left: calc(var(--n) / 2 - 7px); top: 4px; width: 14px; height: 14px; border: 0; background: var(--or); transform: none; }
+.frise .frise-rameau li::after { content: none; }
+.frise-voie h4 { font: 800 clamp(1.1rem, 1.3vw, 1.3rem)/1.15 var(--f-titre); letter-spacing: -.025em; margin: 0 0 6px; }
+.frise-voie h4 a { color: inherit; text-decoration: none; }
+.frise-voie h4 a span { color: var(--encre); transition: margin .3s var(--ease); }
+.frise-voie h4 a:hover span, .frise-voie h4 a:focus-visible span { margin-left: .2em; }
+.frise .frise-voie li.frise-sortie { padding: 6px 0 0 calc(var(--n) + 16px); }
+@media (min-width: 760px) {
+  .frise-fourche { --dv: 0px; }
+  .frise-fourche.frise > li:nth-child(n):not(.frise-voies) { margin-left: calc((100% + var(--ev)) / 4); }
+  .frise-fourche.frise > li.frise-voies { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--ev); padding-top: clamp(72px, 7.5vw, 104px); }
 }
 
 /* nav menu: two panels on a computer (L'offre, À lire), one sheet on a phone. Native popovers: they open without
