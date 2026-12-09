@@ -54,15 +54,45 @@ export function Tete({ B, fil, titre, intro, scene, contact = true, bouton, preu
 }
 
 /** one section: title on the left, content on the right; fond = the light grey background; large = the content
-    under the title, on the full width; nom = its name in the side index (js/sommaire.js) */
-export function Bloc({ id, nom, titre, fond, large, children }) {
+    under the title, on the full width; dessous = what follows on the full width, under the title and the content,
+    or under the title alone with cote; nom = its name in the side index (js/sommaire.js) */
+export function Bloc({ id, nom, titre, fond, large, dessous, cote, children }) {
   return (
-    <section className={`audit-p-sec${fond ? ' audit-p-doc' : ''}${large ? ' audit-p-large' : ''}`} id={id} data-sommaire={nom}>
+    <section className={`audit-p-sec${fond ? ' audit-p-doc' : ''}${large ? ' audit-p-large' : ''}${cote ? ' audit-p-cote' : ''}`} id={id} data-sommaire={nom}>
       <div className="wrap audit-p-grid">
         <h2 className="audit-p-h2">{titre}</h2>
         <div className="audit-p-txt">{children}</div>
+        {dessous && <div className="audit-p-txt audit-p-dessous">{dessous}</div>}
       </div>
     </section>
+  );
+}
+
+/** the example of the audit document (public/demo/audit/) in its frame, scaled by js/demo-echelle.js, which also
+    loads it when it comes near the screen. A phone gets no frame (it scrolls badly inside a page): with apercu, a
+    still image that opens the example. diapo: the slide the deck opens on ('#4', the map) */
+export function DemoAudit({ B, diapo = '', apercu }) {
+  return (
+    <>
+      <div className="demo-audit">
+        <iframe data-src={`${B}demo/audit/${diapo}`} title="Exemple fictif du document remis après l'audit"></iframe>
+      </div>
+      {apercu && <a className="demo-apercu" href={`${B}demo/audit/${diapo}`}><img src={`${B}p/demo-audit.webp`} alt="Exemple fictif du document remis après l'audit : la carte d'un cabinet" width="780" height="1040" loading="lazy" decoding="async" /></a>}
+    </>
+  );
+}
+
+/** the demo of the report editor (public/demo/outil/): a frame on a computer, a button on a phone (asked by Tom,
+    7 December 2026), with a still image above it when apercu is set */
+export function DemoOutil({ B, apercu }) {
+  return (
+    <>
+      <div className="demo-outil">
+        <iframe data-src={`${B}demo/outil/?integre`} title="Démo : l'outil de rapports de Miralande Conseil"></iframe>
+      </div>
+      {apercu && <a className="demo-apercu" href={`${B}demo/outil/`}><img src={`${B}p/demo-outil.webp`} alt="Démo : l'éditeur de rapports d'un cabinet inventé" width="780" height="1040" loading="lazy" decoding="async" /></a>}
+      <p className="demo-outil-tel"><Button asChild><a href={`${B}demo/outil/`}>Ouvrir la démo <span className="fl" aria-hidden="true">→</span></a></Button></p>
+    </>
   );
 }
 

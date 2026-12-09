@@ -93,28 +93,6 @@ p { text-wrap: pretty; }
 .deux .fort { font: 700 clamp(1.5rem, 2.2vw, 2.3rem)/1.05 var(--f-titre); letter-spacing: -.035em; }
 .deux p:not(.fort) { font-size: clamp(1.05rem, 1.35vw, 1.3rem); color: var(--texte2); max-width: 26em; }
 
-/* 3. audit: split, text on papier2, the cadran scene full height on the right */
-.audit { background: var(--papier2); border-top: 1px solid var(--trait); }
-.audit-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: 92svh; max-width: 1600px; margin-inline: auto; }
-.audit-txt { align-self: center; display: grid; gap: clamp(16px, 2vw, 26px); padding: var(--sec) clamp(24px, 4vw, 72px) var(--sec) var(--gl); }
-.audit-txt p:not(.grand) { font-size: clamp(1.05rem, 1.35vw, 1.3rem); color: var(--texte2); max-width: 28em; }
-.audit-sym { position: relative; min-height: 420px; }
-.audit-sym .scene { position: absolute; inset: 0; background-color: var(--papier); }
-
-/* 4. prestations: nuit, scene left, numbered list right */
-.presta { background: var(--nuit); color: var(--papier); }
-.presta-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: 100svh; max-width: 1600px; margin-inline: auto; }
-.presta-sym { position: relative; min-height: 420px; }
-.presta-sym .scene { position: absolute; inset: 0; -webkit-mask-image: linear-gradient(90deg, #000 72%, transparent); mask-image: linear-gradient(90deg, #000 72%, transparent); }
-.presta-txt { align-self: center; padding: var(--sec) var(--gr) var(--sec) clamp(24px, 4vw, 72px); }
-.presta .h2 { margin-bottom: clamp(36px, 5vw, 72px); }
-.liste { list-style: none; margin: 0; padding: 0; }
-.liste li { display: grid; grid-template-columns: 3.2rem minmax(0, 1fr); gap: 12px; padding-block: clamp(22px, 2.6vw, 36px); border-top: 1px solid var(--traitn); }
-.liste li:last-child { border-bottom: 1px solid var(--traitn); }
-.liste .n { font: 500 .8rem/2.4 var(--f-mono); letter-spacing: .1em; color: var(--or); }
-.liste h3 { font-weight: 800; font-size: clamp(1.5rem, 2.1vw, 2.1rem); line-height: 1; letter-spacing: -.028em; margin-bottom: 10px; }
-.liste p { color: var(--texten); font-size: clamp(1.02rem, 1.25vw, 1.2rem); max-width: 26em; }
-
 /* 5. us */
 .nous { padding-block: var(--sec); }
 .noms { font-weight: 800; font-size: clamp(2.2rem, 3.7vw, 3.9rem); line-height: .9; letter-spacing: -.055em; }
@@ -140,11 +118,6 @@ p { text-wrap: pretty; }
   .deux, .nous-txt { grid-template-columns: 1fr; }
   .deux > div, .deux > div + div { padding: 0; border: 0; }
   .deux > div + div { margin-top: 40px; padding-top: 40px; border-top: 1px solid var(--trait); }
-  .audit-grid, .presta-grid { grid-template-columns: 1fr; min-height: 0; }
-  .audit-txt { padding: var(--sec) var(--gr) 24px var(--gl); }
-  .audit-sym, .presta-sym { min-height: 0; aspect-ratio: 16 / 10; }
-  .presta-sym .scene { -webkit-mask-image: linear-gradient(180deg, #000 75%, transparent); mask-image: linear-gradient(180deg, #000 75%, transparent); }
-  .presta-txt { padding: 8px var(--gr) var(--sec) var(--gl); }
   .nav .btn.petit { font-size: .85rem; padding: 0 .9em; }
 }
 @media (max-width: 380px) { .nav .btn.petit span.long { display: none; } }
@@ -165,14 +138,8 @@ p { text-wrap: pretty; }
   .deux > .fort + .fort { margin-top: 32px; padding-top: 32px; border-top: 1px solid var(--trait); }
 }
 /* v1.4: copy pass (no section eyebrow, no numbering on a non-sequence) */
-.liste li { grid-template-columns: minmax(0, 1fr); }
 .contact .h2 { max-width: 12em; }
 /* v1.5: prestations on papier with the fused symbol (fusion-glisse); founders move to nuit */
-.presta { background: var(--papier); color: var(--encre); border-top: 1px solid var(--trait); }
-.presta-sym .scene { background-color: var(--papier); -webkit-mask-image: none; mask-image: none; }
-.liste li { border-top-color: var(--trait); }
-.liste li:last-child { border-bottom-color: var(--trait); }
-.liste p { color: var(--texte2); }
 .nous { background: var(--nuit); color: var(--papier); }
 .noms .et { color: rgba(239,237,232,.5); }
 .nous-txt { border-top-color: var(--traitn); }
@@ -260,15 +227,9 @@ p { text-wrap: pretty; }
 .hero-sym .scene { -webkit-mask-image: none; mask-image: none; background-color: var(--nuit); }
 .scene:has(canvas.on), .scene:has(.vid.on) { background-image: none !important; }
 /* v1.10 prestations on nuit with the formation scene (transparent canvas on the section); section 5 back on papier */
-.presta { background: var(--nuit); color: var(--papier); border-top: 0; }
-.presta-sym .scene { background-color: transparent; background-size: cover; -webkit-mask-image: none; mask-image: none; }
-.presta .liste p { color: var(--texten); }
 .nous { background: var(--papier); color: var(--encre); border-top: 1px solid var(--trait); }
 .nous-txt { border-top-color: var(--trait); }
 .nous-txt .fort { color: var(--encre); }
-.presta .liste li { border-top-color: var(--traitn); }
-.presta .liste li:last-child { border-bottom-color: var(--traitn); }
-@media (min-width: 901px) { .presta-sym .scene { inset: 50% 0 auto; aspect-ratio: 16 / 9; transform: translateY(-50%); } }
 /* v1.11 prices: a plain list, name on the left and amount on the right (Gabriel's grid, Dec 2026) */
 .prix { background: var(--papier2); border-top: 1px solid var(--trait); padding-block: var(--sec); }
 .prix .h2 { margin-bottom: clamp(36px, 5vw, 72px); }
@@ -363,7 +324,11 @@ p { text-wrap: pretty; }
 .fiche .fermer:focus-visible { outline: 2px solid var(--encre); outline-offset: 3px; border-radius: 4px; }
 
 /* the training figure and its swarm (one symbol per person trained), inside the dark services block */
-.chiffres { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: clamp(32px, 5vw, 96px); padding-top: clamp(48px, 6vw, 96px); padding-bottom: var(--sec); border-top: 1px solid var(--traitn); }
+.presta { background: var(--nuit); color: var(--papier); border-top: 0; }
+.presta .audit-p-txt > p { color: var(--texten); }
+.presta .audit-p-txt > p:first-child { color: var(--papier); }
+.chiffres { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); align-items: center; gap: clamp(32px, 5vw, 96px); margin-top: clamp(24px, 3vw, 48px); }
+@media (max-width: 900px) { .chiffres { grid-template-columns: 1fr; } }
 .chiffres-txt { display: grid; gap: clamp(20px, 3vw, 40px); }
 .chiffre { display: grid; gap: 10px; }
 .chiffre strong { font: 800 clamp(2.2rem, 3.7vw, 3.9rem)/.92 var(--f-titre); letter-spacing: -.03em; color: var(--or); font-variant-numeric: tabular-nums; }
@@ -373,64 +338,23 @@ p { text-wrap: pretty; }
 .essaim svg { display: block; width: 100%; height: auto; aspect-ratio: 1; opacity: .14; transform: scale(.62) rotate(var(--r, 0deg)); transition: opacity .5s ease, transform .7s var(--ease); transition-delay: calc(var(--i, 0) * 45ms); }
 .essaim.vu svg { opacity: 1; transform: none; }
 .essaim.pret svg { transition: transform .9s var(--ease), opacity .5s ease; transition-delay: 0s; }
-@media (max-width: 900px) { .chiffres { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { .essaim svg { transition: none !important; } }
 
 /* the landing as a path (December 2026): a line after the two profiles, a note under the steps */
 .pourqui .suite { margin-top: clamp(40px, 5vw, 72px); font: 500 clamp(1.15rem, 1.7vw, 1.6rem)/1.35 var(--f-titre); color: var(--texte2); max-width: 30em; }
-.liste li > div:only-child { grid-column: 1 / -1; }
 .liste-note { margin-top: clamp(24px, 3vw, 40px); color: var(--texten); font-size: clamp(.98rem, 1.15vw, 1.1rem); max-width: 30em; }
 
-/* v1.6: governance section, scene on the left (Tom, 4 December 2026) */
-.donnees { background: var(--papier); }
-.donnees .audit-txt { padding: var(--sec) var(--gr) var(--sec) clamp(24px, 4vw, 72px); }
-.donnees .audit-txt a { color: inherit; text-decoration: underline; text-decoration-color: var(--or); text-underline-offset: 4px; }
-@media (max-width: 900px) { .donnees .audit-txt { padding: 8px var(--gr) var(--sec) var(--gl); } }
 
 /* v1.7: the landing as a path (Tom, 5 December 2026) */
 .pourqui h2.fort { font: 700 clamp(1.5rem, 2.2vw, 2.3rem)/1.05 var(--f-titre); letter-spacing: -.035em; margin-bottom: 6px; }
-.offre { background: var(--nuit); color: var(--papier); padding-block: var(--sec); }
-.offre-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(40px, 6vw, 120px); align-items: start; }
-.offre-txt { display: grid; gap: clamp(16px, 2vw, 26px); }
-@media (min-width: 901px) { .offre-txt { position: sticky; top: clamp(88px, 12vh, 140px); } }
-.offre-txt .grand { color: var(--papier); max-width: 22em; }
-.offre-txt p:not(.grand) { color: var(--texten); font-size: clamp(1.05rem, 1.35vw, 1.3rem); max-width: 26em; }
-.offre-liste li { display: block; padding: 0; }
-.offre-liste a { display: block; padding-block: clamp(20px, 2.4vw, 32px); color: inherit; text-decoration: none; }
-.offre-liste h3 { display: flex; justify-content: space-between; gap: 16px; }
-.offre-liste h3::after { content: "→"; color: var(--or); transition: transform .3s var(--ease); }
-.offre-liste a:hover h3::after, .offre-liste a:focus-visible h3::after { transform: translateX(6px); }
-.offre-liste a:focus-visible { outline: 2px solid var(--or); outline-offset: 4px; border-radius: 4px; }
-.cr { border-top: 1px solid var(--trait); padding-top: clamp(18px, 2vw, 28px); }
-.cr h3 { font: 700 clamp(1.2rem, 1.6vw, 1.5rem)/1.2 var(--f-titre); letter-spacing: -.02em; margin-bottom: 12px; }
-.cr ul { margin: 0; padding-left: 1.1em; display: grid; gap: 10px; color: var(--texte2); font-size: clamp(1rem, 1.2vw, 1.15rem); max-width: 30em; }
-.cr li::marker { color: var(--or); }
-.outils { padding-block: var(--sec); border-top: 1px solid var(--trait); }
-.outils .h2 { max-width: 12em; }
-.outils-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(40px, 6vw, 120px); margin-top: clamp(32px, 4vw, 64px); }
-.outils-txt { display: grid; align-content: start; gap: clamp(14px, 1.8vw, 22px); }
-.outils-txt p:not(.grand) { color: var(--texte2); font-size: clamp(1.05rem, 1.35vw, 1.3rem); max-width: 28em; }
-.outils-liste { list-style: none; margin: 0; padding: 0; }
-.outils-liste li { padding-block: clamp(18px, 2vw, 28px); border-top: 1px solid var(--trait); }
-.outils-liste li:last-child { border-bottom: 1px solid var(--trait); }
-.outils-liste h3 { font: 800 clamp(1.3rem, 2vw, 1.9rem)/1.05 var(--f-titre); letter-spacing: -.035em; margin-bottom: 8px; }
-.outils-liste p { color: var(--texte2); font-size: clamp(1rem, 1.2vw, 1.15rem); max-width: 28em; }
 .nous-suite { display: grid; gap: clamp(12px, 1.6vw, 20px); }
 .equipe { padding-block: var(--sec); background: var(--papier2); border-top: 1px solid var(--trait); }
 .equipe .h2 { margin-bottom: clamp(40px, 5vw, 80px); }
 .equipe .deux a { color: var(--encre); text-decoration: underline; text-decoration-color: var(--or); text-underline-offset: 4px; }
-@media (max-width: 900px) {
-  .offre-grid, .outils-grid { grid-template-columns: 1fr; }
-}
-.offre .liste p { color: rgba(239,237,232,.66); }
-/* 150 symbols: 15 columns, so the swarm fits in about 80% of a screen (Tom, 5 December 2026) */
-.chiffres { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); }
+/* 150 symbols: 15 columns on a phone, 25 on a computer, where the swarm is a band beside the figures */
 .essaim { grid-template-columns: repeat(15, minmax(0, 1fr)); gap: clamp(4px, .7vw, 10px); }
-@media (max-width: 900px) { .chiffres { grid-template-columns: 1fr; } }
+@media (min-width: 901px) { .essaim { grid-template-columns: repeat(25, minmax(0, 1fr)); } }
 /* v1.8: the monthly follow-up gets its own section, and « Ce qu'on pense de l'IA » is restructured (Tom's comments, 5 December 2026) */
-.suivi .outils-txt { align-content: start; }
-.suivi .h2 { margin-bottom: clamp(8px, 1vw, 16px); }
-.suivi-liste p { color: var(--encre); font-size: clamp(1.05rem, 1.35vw, 1.3rem); }
 .nous-avis { margin-top: clamp(32px, 4vw, 64px); }
 .nous-avis p:not(.fort) { font: 500 clamp(1.15rem, 1.7vw, 1.6rem)/1.35 var(--f-titre); color: var(--encre); max-width: 22em; }
 .nous-accord { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 96px); margin-top: clamp(40px, 5vw, 80px); padding-top: clamp(24px, 3vw, 40px); border-top: 1px solid var(--trait); }
@@ -444,20 +368,10 @@ p { text-wrap: pretty; }
 .equipe-intro p { max-width: 30em; }
 .equipe-intro .lien-detail { margin: 0; font-size: 1rem; }
 .tarifs h3 a { color: inherit; text-decoration: underline; text-decoration-color: var(--or); text-underline-offset: 4px; }
-/* the offer list is tighter: six links now (Tom, 5 December 2026) */
-.offre-liste a { padding-block: clamp(12px, 1.4vw, 18px); }
-.offre-liste h3 { font-size: clamp(1.3rem, 2vw, 2rem); margin-bottom: 6px; }
 /* « Ce qu'on pense de l'IA »: one shared view, then three short paragraphs side by side (Tom, 5 December 2026) */
 .nous-accord { border-top: 0; padding-top: 0; margin-top: clamp(28px, 3.5vw, 56px); }
 .nous-accord .nous-suite { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: clamp(16px, 2vw, 32px); }
 @media (max-width: 900px) { .nous-accord .nous-suite { grid-template-columns: 1fr; } }
-/* training: shorter section, no dividers between the four levels (Tom, 5 December 2026) */
-.presta-grid { min-height: 0; }
-.presta-txt { padding-block: clamp(56px, 7vw, 104px); }
-.presta .h2 { margin-bottom: clamp(20px, 2.5vw, 36px); }
-.presta .liste li, .presta .liste li:last-child { border: 0; padding-block: clamp(10px, 1.2vw, 16px); }
-.presta .liste h3 { font-size: clamp(1.3rem, 2vw, 1.9rem); margin-bottom: 6px; }
-.chiffres { border-top: 0; padding-top: clamp(16px, 2vw, 32px); padding-bottom: clamp(56px, 7vw, 104px); }
 /* footer v2: four sections (offer, reading, contact, clock), the clock on the right (Tom, 5 December 2026) */
 .pied-haut { grid-template-columns: repeat(3, minmax(0, 1fr)) auto; }
 .pied-titre { font: 700 1rem/1.4 var(--f-titre); color: var(--papier); margin-bottom: 4px; }
@@ -614,7 +528,7 @@ p { text-wrap: pretty; }
   .agent-p-grille { grid-template-columns: 1fr; }
   .agent-p-scene { max-width: none; margin-inline: calc(-1 * var(--gl)) calc(-1 * var(--gr)); }
 }
-.lien-detail a, .outils-liste h3 a { color: inherit; text-decoration: underline; text-decoration-color: var(--or); text-underline-offset: 4px; }
+.lien-detail a { color: inherit; text-decoration: underline; text-decoration-color: var(--or); text-underline-offset: 4px; }
 .lien-detail { font: 600 1.05rem/1.4 var(--f-titre); margin-top: 1.5rem; }
 
 /* v1.16 hero video (phones, machines without a GPU): its edge fades into the page. Safari converts video colours
@@ -721,9 +635,6 @@ p { text-wrap: pretty; }
 }
 
 /* the example, from the first meeting to the follow-up */
-.exemple { background: var(--papier); border-top: 1px solid var(--trait); padding-block: clamp(64px, 5.6vw, 100px); }
-.exemple-grid { display: grid; gap: clamp(32px, 3vw, 52px); }
-.exemple-txt { display: grid; gap: clamp(16px, 2vw, 26px); }
 .exemple-note { border-left: 3px solid var(--or); padding-left: 1em; font-size: clamp(1rem, 1.15vw, 1.15rem); max-width: 30em; }
 .frise { --y: 46px; --n: 38px; --ec: clamp(20px, 2.4vw, 40px); --r: 28px; list-style: none; margin: 0; padding: 0; counter-reset: etape; position: relative; display: grid; column-gap: var(--ec); }
 .frise li { position: relative; counter-increment: etape; padding-top: calc(var(--y) + var(--n) / 2 + 16px); }
@@ -746,8 +657,6 @@ p { text-wrap: pretty; }
 .frise-anim li:not(.vu)::before { color: var(--gris); transform: scale(.82); }
 .frise-anim .frise-rond:not(.vu) { stroke: var(--trait); transform: scale(.82); }
 @media (min-width: 1000px) {
-  .exemple-txt { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(40px, 6vw, 120px); align-items: start; }
-  .exemple-txt { align-items: end; }
   .frise { --rg: clamp(28px, 3vw, 48px); grid-template-columns: repeat(3, minmax(0, 1fr)) calc(var(--r) + 2px); row-gap: var(--rg); }
   .frise li:nth-child(3n+1) { grid-column: 1; }
   .frise li:nth-child(3n+2) { grid-column: 2; }
@@ -763,12 +672,8 @@ p { text-wrap: pretty; }
   .frise li:last-child::after { width: 100%; background: repeating-linear-gradient(to right, var(--or) 0 8px, transparent 8px 16px); -webkit-mask-image: linear-gradient(to right, #000 30%, transparent); mask-image: linear-gradient(to right, #000 30%, transparent); }
 }
 
-.donnees-liste { margin: 0; padding-left: 1.1em; display: grid; gap: 10px; color: var(--texte2); font-size: clamp(1rem, 1.2vw, 1.15rem); max-width: 30em; }
-.donnees-liste li::marker { color: var(--or); }
 .prix-intro { color: var(--texte2); font-size: clamp(1.05rem, 1.35vw, 1.3rem); max-width: 34em; margin: 0 0 clamp(24px, 3vw, 40px); }
 @media (min-width: 900px) { .prix .h2 { grid-row: 1 / span 3; } .prix-intro { grid-column: 2; } }
-.tarifs .tarif-lien { margin-top: .6em; font: 600 1rem/1.4 var(--f-titre); }
-.tarifs .tarif-lien a { color: var(--encre); text-decoration: underline; text-decoration-color: var(--or); text-underline-offset: 4px; }
 .frise-epinglee { position: sticky; overflow-x: hidden; scroll-snap-type: none; }
 .frise-piste { min-width: 0; }
 
@@ -976,3 +881,20 @@ p { text-wrap: pretty; }
 .demo-audit { --s: .75; position: relative; border: 1px solid var(--trait); border-radius: 14px; overflow: hidden; background: var(--papier); height: calc(900px * var(--s)); margin-top: 18px; }
 .demo-audit iframe { position: absolute; top: 0; left: 50%; width: 1440px; height: 900px; border: 0; transform: translateX(-50%) scale(var(--s)); transform-origin: top center; }
 @media (max-width: 700px) { .demo-audit { display: none; } }
+
+/* the landing's offers: each one is a block of the offer pages (.audit-p-sec); its example sits on the full width
+   under the title and the text. On a phone, a still image stands for the frame and opens the example */
+.audit-p-dessous { grid-column: 1 / -1; margin-top: clamp(16px, 2vw, 32px); }
+.audit-p-grid:has(> .audit-p-dessous) .audit-p-h2 { position: static; }
+.audit-p-dessous > p:not([class]) { max-width: 44em; }
+.demo-titre { font: 800 clamp(1.25rem, 1.9vw, 1.8rem)/1.1 var(--f-titre); letter-spacing: -.03em; }
+.audit-p-txt > .demo-liens { display: flex; flex-wrap: wrap; gap: 8px 32px; margin-top: 4px; max-width: none; }
+@media (min-width: 901px) {
+  .audit-p-cote .audit-p-h2 { grid-area: 1 / 1; }
+  .audit-p-cote .audit-p-txt { grid-area: 1 / 2 / span 2; }
+  .audit-p-cote .audit-p-dessous { grid-area: 2 / 1; margin-top: 0; }
+}
+.demo-apercu { display: none; max-width: 420px; border: 1px solid var(--trait); border-radius: 14px; overflow: hidden; }
+.demo-apercu img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; object-position: top; }
+@media (max-width: 700px) { .demo-audit + .demo-apercu { display: block; } }
+@media (max-width: 900px) { .demo-outil + .demo-apercu { display: block; } }

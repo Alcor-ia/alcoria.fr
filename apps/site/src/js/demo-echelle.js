@@ -9,6 +9,13 @@ if (cadres.length) {
   addEventListener('resize', () => cadres.forEach(regler));
 }
 
+// a demo frame gets its address when it comes within one screen: a hidden frame (phones) never loads
+const differes = document.querySelectorAll('iframe[data-src]');
+if (differes.length) {
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.src = e.target.dataset.src; io.unobserve(e.target); } }), { rootMargin: '100% 0px' });
+  differes.forEach(f => io.observe(f));
+}
+
 // arrow keys on the page turn the deck's slides while it is on screen, without clicking into it first
 let vue = null;
 if (cadres.length) {
