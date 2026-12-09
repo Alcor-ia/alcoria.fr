@@ -2,3 +2,24 @@
 @media (min-width: 901px) {
   .p-audit .audit-p-etapes .audit-p-dessous { grid-area: 2 / 1 / auto / -1; }
 }
+
+/* steps 1 and 2 are one title and one paragraph each: they sit closer, and the gold line between the numbers
+   follows the shorter gap */
+.p-audit #dirigeant { --apres: calc(var(--pad) * .8); padding-bottom: calc(var(--pad) * .4); }
+.p-audit #equipes { --apres: calc(var(--pad) * 1.7); padding-block: calc(var(--pad) * .4) calc(var(--pad) * .7); }
+@media (min-width: 901px) {
+  .p-audit :is(#dirigeant, #equipes) .audit-p-grid::after { bottom: calc(-1 * var(--apres) - var(--marge) - var(--n) / 2); }
+  /* the frise below carries its own numbers and its own line: the page's line ends on the 4 */
+  .p-audit #apres .audit-p-grid::before { position: static; }
+  .p-audit #apres .audit-p-grid::after { content: none; }
+}
+/* seven steps: a row of four, then a row of three, instead of a third row with one step alone */
+@media (min-width: 1200px) {
+  .p-audit .frise { grid-template-columns: repeat(4, minmax(0, 1fr)) calc(var(--r) + 2px); }
+  .p-audit .frise li:nth-child(4n+1) { grid-column: 1; }
+  .p-audit .frise li:nth-child(4n+2) { grid-column: 2; }
+  .p-audit .frise li:nth-child(4n+3) { grid-column: 3; }
+  .p-audit .frise li:nth-child(4n) { grid-column: 4; }
+  .p-audit .frise::after { grid-area: 1 / 5; }
+  .p-audit .frise::before { grid-area: 2 / 5; }
+}
