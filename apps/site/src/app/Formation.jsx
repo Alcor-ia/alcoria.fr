@@ -22,7 +22,7 @@ export const page = {
 };
 
 const ETAPES = [
-  { id: 'comprendre', titre: "Comprendre l'IA", texte: "Comment elle marche, ce qu'elle fait bien et où elle se trompe.", logos: ['claude', 'openai', 'mistral'] },
+  { id: 'comprendre', titre: "Comprendre l'IA", texte: "Comment elle marche, où elle se trompe, et comment bien travailler avec elle, quel que soit l'outil.", logos: ['claude', 'openai', 'mistral'] },
   { id: 'tache', titre: 'Choisir une de ses tâches', texte: 'Chacun part de son propre travail, un devis ou un compte rendu.', logos: ['document'] },
   { id: 'automatiser', titre: "L'automatiser avec nous", texte: "Chacun en fait un skill, qui décrit sa façon de faire pour que l'IA la refasse.", logos: ['skill'] },
   { id: 'plus-loin', titre: 'Aller plus loin', texte: 'Des formations plus poussées existent, selon vos besoins.', logos: ['instructions'] },
@@ -58,7 +58,8 @@ export function Page({ B, pages }) {
             {pages?.['exemples/'] && <p><a href={`${B}exemples/`}>Voir des exemples de skills</a></p>}
           </> },
           { q: 'Sur quelle IA formez-vous ?', r: <>
-            <p>Sur <Marque B={B} nom="claude">Claude</Marque>, <Marque B={B} nom="openai">ChatGPT</Marque>, <Marque B={B} nom="mistral">Mistral</Marque> ou une IA installée chez vous. Nous la choisissons ensemble, souvent après l'<a href={`${B}audit/`}>audit</a>, selon <a href={lien(B, pages, 'donnees-ia/', 'donnees')}>ce qui est confidentiel chez&nbsp;vous</a>.</p>
+            <p>La formation vaut pour toutes. Chacun y apprend comment travailler avec l'IA, avec le cadre « 4D » d'<a href="https://www.anthropic.com/learn" rel="noopener">Anthropic</a>. Si vos outils changent, vos équipes savent toujours s'en&nbsp;servir.</p>
+            <p>Nous formons ensuite à vos outils : <Marque B={B} nom="claude">Claude</Marque>, <Marque B={B} nom="openai">ChatGPT</Marque>, <Marque B={B} nom="mistral">Mistral</Marque>, ou les nôtres. Nous les choisissons ensemble, selon <a href={lien(B, pages, 'donnees-ia/', 'donnees')}>ce qui est confidentiel chez&nbsp;vous</a>.</p>
           </> },
           { q: 'Et à distance ?', r: 'Oui, pour tout le groupe à la fois. Nous préférons venir dans vos bureaux.' },
           { q: 'Que savent faire vos équipes ensuite ?', r: "Chacun sait quelles tâches confier à l'IA, et fait seul ses petits skills. Vos équipes les rangent dans un dossier commun, où chaque service trouve ceux des autres." },

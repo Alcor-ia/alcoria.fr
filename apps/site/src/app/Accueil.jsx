@@ -137,11 +137,10 @@ export function Accueil({ B, contact, pages }) {
       </Bloc>
 
       <Bloc id="suivi" nom="Le rapport mensuel" inverse titre={<>Et chaque mois, nous suivons l'IA pour&nbsp;vous</>} dessous={<>
-        <p className="exemple-note">Des nouveautés de ces derniers mois, qui comptent, ou pas, pour votre&nbsp;entreprise.</p>
         <Frise B={B} etapes={MOIS} courte />
       </>}>
         <p>Nous regardons ce que chaque nouveauté change à ce que nous avons mis en place ensemble. Vous recevez un rapport, et une présentation faite pour votre entreprise. Nous proposons, vous&nbsp;décidez.</p>
-        <Detail chemin="suivi-ia/">Le détail du rapport mensuel</Detail>
+        <Detail chemin="suivi-ia/">Un exemple de rapport mensuel</Detail>
       </Bloc>
 
       {/* who they are (Base Alcoria, « Tom Andrieu » and « Gabriel Desbouis »): only what supports the mission; the rest is on /a-propos/ */}
@@ -153,15 +152,14 @@ export function Accueil({ B, contact, pages }) {
             <div>
               <h3 className="fort">Tom Andrieu</h3>
               <p>Directeur général. Il a recodé avec des agents IA d'anciennes applications qui servent des milliers d'utilisateurs. Du développement à la mise en ligne, du suivi au marketing automatisé, il sait mettre en œuvre toute la&nbsp;chaîne.</p>
-              <p><a href={cfg.auteurs.tom.site} rel="noopener">Le site de Tom <span aria-hidden="true">↗</span></a></p>
             </div>
             <div>
               <h3 className="fort">Gabriel Desbouis</h3>
               <p>Président. Il réfléchit à ce que l'IA change pour l'avenir des entreprises. Il connaît en profondeur le fonctionnement des modèles, les systèmes d'agents et leur&nbsp;déploiement.</p>
               {!pages?.['vision/'] && <p><a href="https://www.fellow.news/essai" rel="noopener">Son essai sur l'IA <span aria-hidden="true">↗</span></a></p>}
-              <p><a href={cfg.auteurs.gabriel.site} rel="noopener">Le site de Gabriel <span aria-hidden="true">↗</span></a></p>
             </div>
           </div>
+          <p className="lien-detail equipe-contact"><a href="#contact">Discutez avec nous <span aria-hidden="true">→</span></a></p>
         </div>
       </section>
 

@@ -42,12 +42,11 @@ export function APropos({ B, cfg, pages }) {
           <h3>{tom.nom}</h3>
           <p>{tom.role}. Il a recodé avec des agents IA d'anciennes applications qui servent des milliers d'utilisateurs. Du développement à la mise en ligne, du suivi au marketing automatisé, il sait mettre en œuvre toute la&nbsp;chaîne.</p>
           <p>Il expérimente et met en production des systèmes d'agents qui modèrent des contenus ou passent des&nbsp;appels.</p>
-          <p><a href={tom.site} rel="noopener">Le site de Tom</a></p>
           <h3>{gabriel.nom}</h3>
           <p>{gabriel.role}. Passionné de sciences et de philosophie, il a choisi l'informatique parce qu'elle ouvre sur tout le reste. Il s'est tourné vers l'IA juste avant la sortie de&nbsp;<Marque B={B} nom="openai">ChatGPT</Marque>.</p>
           <p>Il réfléchit à ce que l'IA change pour l'avenir des entreprises. Il connaît en profondeur le fonctionnement des modèles, les systèmes d'agents et leur&nbsp;déploiement.</p>
           {pages?.['vision/'] && <p><a href={`${B}vision/`}>Notre vision de l'IA</a></p>}
-          <p><a href={gabriel.site} rel="noopener">Le site de Gabriel</a></p>
+          <p><a href={`${B}#contact`}>Discutez avec nous</a></p>
           <h2>L'entreprise</h2>
           <p>Alcoria est une SAS en cours d'immatriculation, dans le Vaucluse. Elle intervient dans le Vaucluse, les Bouches-du-Rhône et le&nbsp;Gard.</p>
           <p>Voir aussi <a href={`${B}#prix`}>les prix</a>, et <a href={`${B}confidentialite/`}>vos données et nos mentions légales</a>.</p>
@@ -78,8 +77,6 @@ export function Contact({ B, cfg, pages }) {
           <h2>Autres moyens</h2>
           <ul>
             <li>Par e-mail : <a href={`mailto:${cfg.email}`}>{cfg.email}</a></li>
-            <li><a href={cfg.auteurs.tom.site} rel="noopener">Le site de Tom</a></li>
-            <li><a href={cfg.auteurs.gabriel.site} rel="noopener">Le site de Gabriel</a></li>
           </ul>
           <h2>Par où commencer</h2>
           <p>Nous commençons par <a href={`${B}audit/`}>un audit</a>. Le <a href={`${B}audit/#dirigeant`}>premier rendez-vous</a> porte sur votre vision de l'IA et sur la nôtre, avec des exemples pris chez&nbsp;vous.</p>

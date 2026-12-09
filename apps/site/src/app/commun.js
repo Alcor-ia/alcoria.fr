@@ -65,7 +65,7 @@ export const NOUVEAUTES = [
   {
     id: 'grok-build',
     titre: 'Grok Build',
-    texte: "Un outil pour les développeurs, donc du bruit pour un cabinet de conseil. Nous faisons le tri, pour que vous ne passiez pas votre temps à suivre l'actualité de l'IA.",
+    texte: "Un outil fait pour les développeurs, dont un cabinet de conseil n'a pas l'usage. Nous faisons le tri, pour que vous ne passiez pas votre temps à suivre l'actualité de l'IA.",
     logos: ['grokbot'],
     date: '2026-11-30',
     source: 'https://grok.com/news/cursor-is-now-grok-build',
@@ -81,7 +81,7 @@ export const NOUVEAUTES = [
   {
     id: 'voxtral-3',
     titre: 'Voxtral 3',
-    texte: "Des modèles qui transcrivent une réunion et notent qui parle. Nous proposons de les essayer pour vos comptes rendus, et montrons à vos équipes comment s'en servir.",
+    texte: "Des modèles français, que vous pouvez installer chez vous en toute sécurité. Ils transcrivent une réunion et notent qui parle. Nous proposons de les essayer pour vos comptes rendus, et montrons à vos équipes comment s'en servir.",
     logos: ['mistral'],
     date: '2026-10-20',
     source: 'https://docs.mistral.ai/resources/release-note/2026-10-20-voxtral-3-audio-family-release',

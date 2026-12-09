@@ -22,7 +22,7 @@ const EDITEUR = [
 const TECHNIQUE = {
   tronc: [
     { titre: 'Vos documents', logos: ['document', 'document-sensible'], texte: 'Un modèle que nous préparons pour votre entreprise, ou branché sur vos documents (RAG).' },
-    { titre: 'Des agents sur mesure', logos: ['tri'], texte: 'Construits avec LangChain.' },
+    { titre: 'Des agents sur mesure', logos: ['tri'], texte: 'Open source comme Hermes, déjà dans un outil connu (Claude, Mistral, Codex), ou construits pour vous.' },
   ],
   chezVous: [
     { titre: 'Un petit modèle dédié, près des données', logos: ['mistral', 'serveur'], texte: 'Mistral, sur votre serveur.' },

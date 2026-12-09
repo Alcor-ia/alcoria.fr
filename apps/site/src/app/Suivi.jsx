@@ -23,11 +23,12 @@ export function Page({ B, pages }) {
         intro={<>Chaque mois, nous suivons l'IA pour vous, et nous vous disons ce qu'elle change dans votre&nbsp;entreprise.</>}
         scene={{ nom: 'offre-suivi', poster: 'offre-suivi.webp' }} />
 
-      <Bloc id="rapport" nom="Le rapport mensuel" titre={<>Ce que vous recevez chaque&nbsp;mois</>} dessous={<>
-        <p className="exemple-note">Des nouveautés de ces derniers mois, qui comptent, ou pas, pour votre&nbsp;entreprise.</p>
-        <Frise B={B} etapes={NOUVEAUTES} />
-      </>}>
-        <p>Un rapport, et une présentation faite pour votre entreprise. Elle dit comment appliquer ces nouveautés chez vous, et ce que vous y gagneriez. Nous proposons, vous&nbsp;décidez.</p>
+      <Bloc id="rapport" nom="Le rapport mensuel" titre={<>Ce que vous recevez chaque&nbsp;mois</>}>
+        <p>Un rapport, et une présentation faite pour votre entreprise. Elle dit comment appliquer les nouveautés utiles chez vous, et ce que vous y gagneriez. Nous proposons, vous&nbsp;décidez.</p>
+      </Bloc>
+
+      <Bloc id="nouveautes" nom="Les nouveautés" inverse titre={<>Les nouveautés de ces derniers mois, et notre&nbsp;avis</>} dessous={<Frise B={B} etapes={NOUVEAUTES} />}>
+        <p>Pour chacune, nous disons si elle sert un cabinet de conseil. Votre rapport ne garde que celles qui comptent pour&nbsp;vous.</p>
       </Bloc>
 
       <Bloc id="questions" nom="Vos questions" titre="Vos questions" fond>

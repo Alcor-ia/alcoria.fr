@@ -120,7 +120,7 @@ Source : `commun.js:DEFINITIONS` (`agent`), `commun.js:DEPLOIEMENT_AGENT`, `comm
 ### Le rapport mensuel et les nouveautés du mois
 Source : `commun.js:DEFINITIONS` (`rapport`), l'étape `rapport-mensuel` de `commun.js:PARCOURS`, `commun.js:NOUVEAUTES` (les exemples, avec leur source et leur date).
 - `Accueil.jsx#suivi` (trois mois tirés de `NOUVEAUTES`), `Accueil.jsx#offre`, la ligne de `Accueil.jsx#prix`.
-- `Suivi.jsx` en entier : `Suivi.jsx#rapport`, `Suivi.jsx#questions`, `Suivi.jsx#prix`.
+- `Suivi.jsx` en entier : `Suivi.jsx#rapport`, `Suivi.jsx#nouveautes`, `Suivi.jsx#questions`, `Suivi.jsx#prix`.
 - `Audit.jsx#apres`, `Outils.jsx#construction`, `Agent.jsx#deploiement` (dernière étape de chaque frise).
 - `offres.js:OFFRES`, `Pages.jsx` (Nous écrire), `ContactForm.jsx:DEMANDES`.
 - `site.config.json:prestations`, `site.config.json:offres`, `apps/site/agents/fichiers.js`.

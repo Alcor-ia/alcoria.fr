@@ -22,8 +22,6 @@ export function Pied({ B, hubs = {}, pages = {} }) {
         <div className="pied-col">
           <h2 className="pied-titre">Nous écrire</h2>
           <a href={`${B}#contact`}>Le formulaire</a>
-          <a href={cfg.auteurs.tom.site} rel="noopener">Le site de Tom <span aria-hidden="true">↗</span></a>
-          <a href={cfg.auteurs.gabriel.site} rel="noopener">Le site de Gabriel <span aria-hidden="true">↗</span></a>
         </div>
         <div className="pied-col heure">
           <p><span className="heure-h" data-heure="">--:--</span> <span className="heure-lieu">à Avignon</span></p>
