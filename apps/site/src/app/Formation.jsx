@@ -1,17 +1,17 @@
-import { Tete, Bloc, Liste, Voisins, Prix, Suite, Fin, lien } from './Offre.jsx';
+import { Tete, Bloc, Voisins, Prix, Suite, Fin, lien } from './Offre.jsx';
+import { Frise } from './Frise.jsx';
+import { Faq } from './Faq.jsx';
 import { Marque } from './Marque.jsx';
+import { DEFINITIONS } from './commun.js';
 
-// La formation, page /formation-ia/.
-// Sources de chaque fait :
-// - une journée par groupe de 8 au plus, jamais de demi-journée, dans les bureaux du client de préférence (plus
-//   efficace) ; à distance possible, au choix de l'entreprise, mais alors pour tout le groupe : pas de groupe
-//   moitié sur place, moitié à distance ; prix indépendant du nombre de formateurs, but d'autonomie sur les petits skills, aide aux personnes peu techniques : réponses de Tom du
-//   7 décembre 2026 ;
-// - le déroulé déjà donné (théorie puis pratique accompagnée) et les exemples par profil (développeurs, RH,
-//   marketing) : Base Alcoria, repris des fiches de formation, en pause depuis le 7 décembre 2026 ;
-// - les niveaux : ceux de l'accueil ; les skills plutôt pour les profils techniques, tout le monde accompagné (Tom) ;
-// - le nombre de personnes formées et la note sont dans le bloc de preuve, à côté du bouton, pas dans la phrase.
-// Aucun programme, aucun horaire : le contenu se décide avec chaque entreprise.
+// Sources of the facts:
+// - one day per group of 8 at most, never half a day, in the client's offices by preference; remote if the company
+//   chooses it, then for the whole group; same price with one or two trainers; the goal that everyone writes their
+//   small skills alone, with help for the less technical: Tom, 7 December 2026;
+// - the course of the day and the examples by trade (developers, HR, marketing): Base Alcoria, from the training
+//   sheets paused on 7 December 2026; social media content for marketing: Tom, 9 December 2026;
+// - the central promise is the landing's (#formation), the steps after the day are its former levels.
+// No programme and no timetable: the content is decided with each company.
 export const page = {
   chemin: 'formation-ia/',
   titre: "Formation IA pour vos équipes, près d'Avignon",
@@ -21,65 +21,58 @@ export const page = {
   offre: 'formation-intra',
 };
 
+const ETAPES = [
+  { id: 'comprendre', titre: "Comprendre l'IA", texte: "Comment elle marche, ce qu'elle fait bien et où elle se trompe." },
+  { id: 'tache', titre: 'Choisir une de ses tâches', texte: 'Chacun part de son propre travail, un devis ou un compte rendu.' },
+  { id: 'automatiser', titre: "L'automatiser avec nous", texte: "Chacun en fait un skill, même s'il est peu à l'aise avec la technique.", logos: ['skill'] },
+  { id: 'skills', titre: 'Écrire ses propres skills', texte: 'Une autre formation, surtout pour les profils techniques.' },
+  { id: 'outils', titre: 'Se servir de vos outils sur mesure', texte: "Nous formons chaque personne qui s'en sert, ou des référents.", lien: 'outils-sur-mesure/' },
+];
+
 export function Page({ B, pages }) {
+  const outils = lien(B, pages, 'outils-sur-mesure/', 'outils');
   return (
-    <main id="top" className="audit-p">
+    <main id="top" className="audit-p p-formation">
       <Tete B={B} demande="formation" preuve bouton="Demander une formation" fil={page.fil} titre={<>Former vos équipes à&nbsp;l'IA</>}
-        intro={<>Nous formons vos équipes dans vos bureaux, une journée par groupe. Nous avons déjà formé des développeurs, des RH et des équipes&nbsp;marketing.</>}
+        intro={<>Dans vos bureaux, une journée par groupe de 8 personnes au&nbsp;plus.</>}
         scene={{ nom: 'offre-formation', poster: 'offre-formation.webp' }} />
 
-      <Bloc id="journee" nom="La journée" titre={<>Une journée par groupe, dans vos&nbsp;bureaux</>}>
-        <p>Nous formons par groupes de 8 personnes au plus. Chaque groupe a sa journée&nbsp;entière.</p>
-        <p>Nous préférons venir dans vos bureaux, où la journée est plus efficace. La formation peut aussi se faire à distance. C'est vous qui&nbsp;choisissez.</p>
-        <p>Tout le groupe est alors sur place, ou tout le groupe à distance. Nous évitons de mélanger les&nbsp;deux.</p>
+      <Bloc id="formation" nom="La formation" large titre={<>Du premier pas avec l'IA aux outils sur&nbsp;mesure</>}>
+        <p>Chacun comprend ce que l'IA change dans son travail, puis repart avec une de ses tâches automatisée. C'est notre formation de base, et nous en préparons d'autres selon vos&nbsp;besoins.</p>
+        <Frise B={B} etapes={ETAPES} courte colonnes={5} />
       </Bloc>
 
-      <Bloc id="deja" nom="Le déroulé" fond titre={<>Le déroulé d'une formation que nous avons&nbsp;donnée</>}>
-        <p>D'abord, nous expliquions comment marche l'IA, ce qu'elle fait bien et où elle se trompe. Ensuite, chacun choisissait une de ses tâches. Nous l'aidions à la mener à bien avec&nbsp;l'IA.</p>
-        <p>Nous adaptons les exemples à chaque&nbsp;métier.</p>
-        <Liste items={[
-          ['Avec des développeurs', <>Écrire un ticket, rédiger le compte rendu d'un sprint, écrire un skill de tests automatisés. Coder avec <Marque B={B} nom="claude">Claude&nbsp;Code</Marque> plutôt que dans VS&nbsp;Code ou IntelliJ. Le développeur écrit moins de lignes, conçoit l'architecture et renforce les tests de bout en bout qui vérifient le travail des&nbsp;agents.</>],
-          ['Avec des RH', <>Rédiger des mails, ou planifier des réunions depuis l'IA, reliée à <Marque B={B} nom="outlook">Outlook</Marque>.</>],
-          ['Avec une équipe marketing', <>Monter une vidéo avec <Marque B={B} nom="claude">Claude&nbsp;Code</Marque>.</>],
+      <Bloc id="metiers" nom="Par métier" fond large titre={<>Des exemples pris dans votre&nbsp;métier</>}>
+        <ul className="p-formation-metiers">
+          <li><h3>Développeurs</h3><p>Coder avec <Marque B={B} nom="claude">Claude&nbsp;Code</Marque> et écrire les tests qui vérifient les&nbsp;agents.</p></li>
+          <li><h3>RH</h3><p>Rédiger ses mails et planifier ses réunions depuis l'IA, reliée à <Marque B={B} nom="outlook">Outlook</Marque>.</p></li>
+          <li><h3>Marketing</h3><p>Créer le contenu des réseaux sociaux et monter une vidéo avec <Marque B={B} nom="claude">Claude&nbsp;Code</Marque>.</p></li>
+        </ul>
+      </Bloc>
+
+      <Bloc id="questions" nom="Questions" large titre={<>Vos questions sur la&nbsp;formation</>}>
+        <Faq colonnes questions={[
+          { q: "Qu'est-ce qu'un skill ?", r: <>
+            <p id="skill">{DEFINITIONS.skill} Chacun fabrique le sien avec nous pendant la journée, c'est&nbsp;compris.</p>
+            <p>Pour un travail plus lourd, nous construisons un <a href={outils}>outil sur&nbsp;mesure</a>.</p>
+            {pages?.['exemples/'] && <p><a href={`${B}exemples/`}>Voir des exemples de skills</a></p>}
+          </> },
+          { q: 'Sur quelle IA formez-vous ?', r: <>
+            <p>Sur <Marque B={B} nom="claude">Claude</Marque>, <Marque B={B} nom="openai">ChatGPT</Marque>, <Marque B={B} nom="mistral">Mistral</Marque> ou une IA installée chez vous. Nous la choisissons ensemble, souvent après l'<a href={`${B}audit/`}>audit</a>, selon <a href={lien(B, pages, 'donnees-ia/', 'donnees')}>ce qui est confidentiel chez&nbsp;vous</a>.</p>
+          </> },
+          { q: 'Et à distance ?', r: "C'est possible si vous le préférez, pour tout le groupe à la fois. Dans vos bureaux, la journée est plus efficace." },
+          { q: 'Que savent faire vos équipes ensuite ?', r: "Chacun sait quelles tâches confier à l'IA, et fait seul ses petits skills. Vos équipes les rangent dans un dossier commun, où chaque service trouve ceux des autres." },
         ]} />
-      </Bloc>
-
-      <Bloc id="contenu" nom="Le contenu" titre={<>Le contenu de la formation dépend de votre&nbsp;entreprise</>}>
-        <p>Nous choisissons ensemble le contenu et l'outil d'IA, souvent après notre <a href={`${B}audit/`}>audit</a>. Nous formons vos équipes sur <Marque B={B} nom="claude">Claude</Marque>, <Marque B={B} nom="openai">ChatGPT</Marque>, <Marque B={B} nom="mistral">Mistral</Marque> ou une IA installée chez&nbsp;vous.</p>
-        <p>Le choix de l'outil dépend aussi de <a href={lien(B, pages, 'donnees-ia/', 'donnees')}>ce qui est confidentiel chez&nbsp;vous</a>.</p>
-      </Bloc>
-
-      <Bloc id="niveaux" nom="Les formations" fond titre={<>Du premier pas avec l'IA aux outils sur&nbsp;mesure</>}>
-        <Liste items={[
-          ["Pour mettre un pied dans l'IA", <>Pour toute l'équipe. Nous expliquons comment marche l'IA, ses forces et ses&nbsp;failles.</>],
-          ['Pour choisir vos outils', <>Nous essayons avec vous les outils&nbsp;disponibles.</>],
-          ["Pour travailler avec l'IA tous les jours", <>Théorie et pratique sur l'outil choisi. Chacun y fabrique son&nbsp;skill.</>],
-          ['Sur vos propres documents', <>Vos rapports, vos devis ou vos relances. Nous partons des vôtres et voyons ce que l'IA peut en&nbsp;reprendre.</>],
-          ['Pour écrire vos propres skills', <>Surtout pour les profils techniques. Nous y accompagnons aussi ceux qui ne le sont&nbsp;pas.</>],
-          ['Pour vos outils sur mesure', <>Nous formons chaque personne qui se sert de vos <a href={lien(B, pages, 'outils-sur-mesure/', 'outils')}>outils sur mesure</a>, ou des référents qui aideront les&nbsp;autres.</>],
-        ]} />
-      </Bloc>
-
-      <Bloc id="skill" nom="Votre skill" titre={<>Chacun fabrique son skill pendant la&nbsp;journée</>}>
-        <p>Un skill décrit votre façon de faire une tâche, un devis ou un compte rendu, pour que l'IA la refasse comme vous. Pendant la journée, chacun fabrique avec nous celui qui lui servira le plus. C'est compris dans la&nbsp;formation.</p>
-        <p>Nous voulons que chacun sache ensuite fabriquer seul ses petits skills. Nous aidons les personnes peu à l'aise avec la technique à faire les&nbsp;leurs.</p>
-        <p>Un skill sert aux tâches simples de tous les jours. Pour un travail plus lourd, nous fabriquons un <a href={lien(B, pages, 'outils-sur-mesure/', 'outils')}>outil sur&nbsp;mesure</a>.</p>
-        {pages?.['exemples/'] && <p className="lien-detail"><a href={`${B}exemples/`}>Voir des exemples de skills <span aria-hidden="true">→</span></a></p>}
-      </Bloc>
-
-      <Bloc id="apres" nom="Après" fond titre={<>Ce que vos équipes savent faire&nbsp;ensuite</>}>
-        <p>Chacun sait quelles tâches il peut confier à l'IA. Vos équipes rangent leurs skills dans un dossier commun, où chaque service trouve ceux des&nbsp;autres.</p>
-        <p>Chacun apprend aussi à repérer ce qu'il recopie d'un logiciel à l'autre. Une assistante qui ressaisit les commandes reçues par mail le signale à son&nbsp;responsable.</p>
       </Bloc>
 
       <Voisins B={B} pages={pages} vers={['exemples/', 'audit/', 'donnees-ia/', 'suivi-ia/']} />
 
       <Prix B={B} demande="formation"
         lignes={[
-          ['Une journée de formation', <>Pour un groupe de 8 personnes au plus. Le prix est le même, que nous venions à un ou à deux. Le skill que chacun fabrique est&nbsp;compris.</>, 'formation-intra'],
+          ['Une journée de formation', <>Pour un groupe de 8 personnes au plus, que nous venions à un ou à deux. Le skill de chacun est&nbsp;compris.</>, 'formation-intra'],
         ]} />
 
-      <Suite href={lien(B, pages, 'outils-sur-mesure/', 'outils')}>Puis nous fabriquons vos&nbsp;outils</Suite>
+      <Suite href={outils}>Puis nous fabriquons vos&nbsp;outils</Suite>
 
       <Fin B={B} demande="formation" bouton="Demander une formation" titre={<>Dites-nous qui vous voulez&nbsp;former</>} />
     </main>
