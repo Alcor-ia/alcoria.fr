@@ -3,8 +3,6 @@ import * as THREE from 'three';
 import { createStage } from '../3d/core/stage.js';
 import { FORMATS, formatDe } from './formats.js';
 import * as fusionOr from '../3d/scenes/fusion-or.js';
-import * as formation from '../3d/scenes/marque-conseil-formation.js';
-import * as audit from '../3d/scenes/marque-conseil-audit.js';
 import * as modelesLocaux from '../3d/scenes/modeles-locaux.js';
 import * as auditCarte from '../3d/scenes/audit-carte.js';
 import * as agentLogiciels from '../3d/scenes/agent-logiciels.js';
@@ -16,7 +14,7 @@ import * as offreDonnees from '../3d/scenes/offre-donnees.js';
 import * as introuvable from '../3d/scenes/introuvable.js';
 import * as vision from '../3d/scenes/vision.js';
 
-const SCENES = { 'fusion-or': fusionOr, 'marque-conseil-formation': formation, 'marque-conseil-audit': audit, 'modeles-locaux': modelesLocaux, 'audit-carte': auditCarte, 'agent-logiciels': agentLogiciels, 'agent-anatomie': agentAnatomie,
+const SCENES = { 'fusion-or': fusionOr, 'modeles-locaux': modelesLocaux, 'audit-carte': auditCarte, 'agent-logiciels': agentLogiciels, 'agent-anatomie': agentAnatomie,
   'offre-formation': offreFormation, 'offre-outils': offreOutils, 'offre-suivi': offreSuivi, 'offre-donnees': offreDonnees, introuvable, vision };
 
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;

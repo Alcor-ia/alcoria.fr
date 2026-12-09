@@ -1,8 +1,8 @@
-import { Tete, Bloc, Liste, Liens, Voisins, Prix, Suite, Fin, lien } from './Offre.jsx';
+import { Tete, Bloc, Liste, Liens, Voisins, Prix, Suite, Fin, DemoAudit, lien } from './Offre.jsx';
 
 // /audit/ : what Alcoria does during and after the audit (asked by Tom, 5 December 2026).
 // Facts, all from Tom's and Gabriel's written answers (Base Alcoria, « L'audit d'entreprise », « Les outils sur
-// mesure », 3 December 2026) and from the landing (Accueil.jsx, #audit and #exemple), the reference:
+// mesure », 3 December 2026) and from the landing (Accueil.jsx, #audit), the reference:
 // - the first meeting (Tom, 7 December 2026): how the manager sees AI in his company, then our view of a company
 //   that works with agents and what it would bring him, with examples taken from his own processes; two hours at
 //   least, not invoiced, on site by preference, by video call if needed;
@@ -54,9 +54,7 @@ export function Audit({ B, pages }) {
         <Liste items={DOCUMENT} />
         {/* the example deck lives in public/demo/audit/: Miralande Conseil and its figures are invented */}
         <p>Voici un exemple, pour un cabinet que nous avons&nbsp;inventé.</p>
-        <div className="demo-audit">
-          <iframe src={`${B}demo/audit/`} title="Exemple fictif du document remis après l'audit" loading="lazy"></iframe>
-        </div>
+        <DemoAudit B={B} />
         <p className="lien-detail"><a href={`${B}demo/audit/`} target="_blank" rel="noopener">Ouvrir l'exemple en plein écran <span aria-hidden="true">→</span></a></p>
       </Bloc>
 
@@ -67,10 +65,28 @@ export function Audit({ B, pages }) {
           [lien(B, pages, 'formation-ia/', 'formation'), 'La formation de vos équipes'],
           [lien(B, pages, 'outils-sur-mesure/', 'outils'), 'Les outils sur mesure'],
           [lien(B, pages, 'suivi-ia/', 'suivi'), 'Le suivi chaque mois'],
-          [`${B}#exemple`, 'Un exemple, du premier rendez-vous au suivi'],
+          ['#exemple', 'Un exemple, du premier rendez-vous au suivi'],
         ]} />
       </Bloc>
       </div>
+
+      {/* the imagined firm of the two demos, from the first meeting to the follow-up. The line is drawn by js/frise.js.
+          The tool as Tom described it on 7 December 2026: a report editor, a few buttons, agents behind.
+          GPT-Live-1: openai.com/index/introducing-gpt-live-1-in-the-api/ (2026-09-10); Claude Opus 5.5: anthropic.com/news/claude-opus-5-5 (2026-09-22); Voxtral 3: docs.mistral.ai/resources/release-note/2026-10-20-voxtral-3-audio-family-release (2026-10-20) */}
+      <Bloc id="exemple" nom="Un exemple" titre={<>Un exemple, étape par&nbsp;étape</>} fond large>
+        <p className="exemple-note">Un exemple imaginé, pour un cabinet de conseil de dix personnes qui passait des heures à mettre ses rapports en&nbsp;forme.</p>
+        <ol className="frise">
+          <li><h3>Le premier rendez-vous</h3><p>Nous avons demandé au dirigeant ce qu'il pensait de l'IA. Puis nous lui avons montré ce que des agents pourraient préparer chez lui, comme les rapports, les comptes rendus de réunion ou les relances&nbsp;clients.</p></li>
+          <li><h3>L'audit, dans vos locaux</h3><p>Nous avons passé plusieurs heures avec un consultant, puis avec l'assistante. Chacun nous a raconté sa journée, ce qu'il aimait faire et ce qui lui pesait. Puis nous avons comparé avec ce que le dirigeant pensait de leur&nbsp;travail.</p></li>
+          <li><h3>Le document et sa présentation</h3><p>Le document montrait qui faisait quoi, puis la même carte avec l'IA. Il classait les tâches à confier à l'IA, en commençant par la mise en forme des rapports. Le dirigeant a choisi ce qu'il&nbsp;lançait.</p></li>
+          <li><h3><a href={lien(B, pages, 'formation-ia/', 'formation')}>La formation<span aria-hidden="true">&nbsp;→</span></a></h3><p className="frise-duree">Une journée par groupe</p><p>Une journée de pratique par groupe de huit. Chacun y a fabriqué avec nous un skill, sa façon de faire une tâche écrite pour que l'IA la refasse. L'assistante a choisi ses comptes rendus de&nbsp;réunion.</p></li>
+          <li><h3><a href={lien(B, pages, 'outils-sur-mesure/', 'outils')}>L'outil<span aria-hidden="true">&nbsp;→</span></a></h3><p>Nous avons ensuite construit l'éditeur de rapports du cabinet. Le consultant cliquait sur «&nbsp;Mettre en page&nbsp;» ou «&nbsp;Améliorer cette section&nbsp;», et des agents faisaient le travail. L'éditeur reprenait seul les comptes rendus de mission et envoyait un résumé de chaque rapport au dirigeant. Les consultants l'essayaient au fur et à&nbsp;mesure.</p></li>
+          <li><h3>La mesure</h3><p>Nous avons redemandé à chacun le temps que prenait la tâche, et s'il préférait la nouvelle façon de&nbsp;faire.</p></li>
+          <li><h3><a href={lien(B, pages, 'suivi-ia/', 'suivi')}>Le suivi, mois&nbsp;1<span aria-hidden="true">&nbsp;→</span></a></h3><p className="frise-duree">Chaque mois</p><p>OpenAI a sorti GPT‑Live‑1, une voix qui écoute et parle en même temps. Nous avons proposé au cabinet de l'essayer pour l'accueil&nbsp;téléphonique.</p></li>
+          <li><h3>Mois&nbsp;2</h3><p>Anthropic a sorti Claude Opus 5.5. Nous avons montré aux consultants comment lui confier leurs&nbsp;présentations.</p></li>
+          <li><h3>Mois&nbsp;3</h3><p>Mistral a sorti Voxtral 3, qui transcrit les réunions. Nous l'avons proposé pour les comptes rendus clients, avec une heure de&nbsp;formation.</p></li>
+        </ol>
+      </Bloc>
 
       <Voisins B={B} pages={pages} vers={['donnees-ia/', 'agent-ia/', 'demo/outil/']} />
 

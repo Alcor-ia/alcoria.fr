@@ -1,4 +1,4 @@
-if (window.top !== window.self) document.documentElement.classList.add('integre');
+if (/[?&]integre/.test(location.search)) document.documentElement.classList.add('integre');
 // Slide engine: keyboard, buttons, progress line, wheel, swipe, steps inside a slide, address #slide.step.
 (function () {
   const slides = [...document.querySelectorAll('.slide')], N = slides.length, body = document.body;
@@ -100,6 +100,13 @@ if (window.top !== window.self) document.documentElement.classList.add('integre'
   telephone.addEventListener('change', () => va(i, Math.min(s, pas(slides[i]))));
   depuisAdresse();
 
+  // back to the page the visitor came from, at the place they left it; the link's own address is the fallback
+  const retour = document.querySelector('.retour');
+  if (retour) retour.addEventListener('click', ev => {
+    let duSite = false;
+    try { duSite = new URL(document.referrer).origin === location.origin; } catch (err) { /* no referrer */ }
+    if (duSite && history.length > 1) { ev.preventDefault(); history.back(); }
+  });
   // the cover symbol in 3D, loaded after the first paint; the flat symbol stays if WebGL or modules are missing
   const boite = document.getElementById('scene-couv');
   import('./symbole3d.js').then(m => m.monter(boite)).then(api => { scene = api; scene.actif(i === 0); }).catch(() => {});
