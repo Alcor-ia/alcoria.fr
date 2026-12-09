@@ -19,8 +19,3 @@
   .p-formation #formation .frise li { display: flex; flex-direction: column; }
   .p-formation #formation .frise-logos { order: -1; flex-wrap: nowrap; height: 64px; margin: 0 0 14px -8px; font-size: clamp(7px, .7vw, 10px); }
 }
-
-@media (max-width: 359px) {
-  .p-formation .preuve { flex-wrap: wrap; row-gap: 8px; }
-  .p-formation .preuve-nb { border-left: 0; margin-left: 0; padding-left: 0; }
-}

@@ -220,7 +220,7 @@ ${Object.values(cfg.auteurs).map(a => `- ${a.nom}, ${a.role} : ${a.site}`).join(
 
 ## Pages
 - [Accueil](${URL0}/) : présentation, audit, prestations, prix, contact
-- [L'audit](${URL0}/audit/) : le premier rendez-vous (deux heures au moins, non facturé), le temps passé avec les équipes, le rapport d'audit, la suite et un prix d'exemple
+- [L'audit](${URL0}/audit/) : le premier rendez-vous (au moins deux heures, sans frais), le temps passé avec les équipes, le rapport d'audit, la suite et un prix d'exemple
 - [Exemple de rapport d'audit](${URL0}/demo/audit/) : le rapport remis après l'audit, pour un cabinet inventé
 - [À propos](${URL0}/a-propos/) : l'entreprise et ses deux fondateurs
 - [Nous écrire](${URL0}/contact/) : le formulaire, l'e-mail, les zones où Alcoria intervient
@@ -313,7 +313,7 @@ async function pages() {
   const audit = cfg.prestations.find(p => p.nom === "Audit d'entreprise");
   await mkdir('dist/audit', { recursive: true });
   await writeFile('dist/audit/index.html', page({ chemin: 'audit/', titre: `Comment se passe l'audit IA · ${cfg.nom}`, hubs,
-    description: "Comment se passe l'audit : un premier rendez-vous de deux heures, non facturé, du temps dans vos locaux avec vos équipes, puis le document que nous vous remettons.",
+    description: "Comment se passe l'audit : un premier rendez-vous d'au moins deux heures, sans frais, du temps dans vos locaux avec vos équipes, puis le rapport d'audit.",
     corps: B => <Audit B={B} pages={pagesBuilt} />,
     ld: [...ldBase, { '@type': 'Service', '@id': `${URL0}/audit/#service`, name: audit.nom, url: `${URL0}/audit/`, provider: { '@id': ORG_ID }, areaServed: cfg.zones.map(z => ({ '@type': 'AdministrativeArea', name: z })),
       offers: { '@type': 'Offer', price: audit.prixMin, priceCurrency: 'EUR', priceSpecification: { '@type': 'PriceSpecification', price: audit.prixMin, priceCurrency: 'EUR', valueAddedTaxIncluded: false }, description: audit.prix } },
@@ -447,14 +447,21 @@ async function versions() {
   await writeFile('dist/css/style.css', css);
   const vCss = await h('dist/css/style.css');
   const scripts = await Promise.all(['main', 'scenes3d', 'contact'].map(n => readFile(`dist/js/${n}.js`, 'utf8')));
+  // the data-flow diagram (public/schema-donnees/), shared by /donnees-ia/ and the audit example: its data, script
+  // and styles get the same hashed addresses
+  const sd = 'dist/schema-donnees/schema.js', sdJs = await readFile(sd, 'utf8');
+  if (!sdJs.includes("'donnees.json'")) throw new Error('schema-donnees/schema.js ne charge plus donnees.json');
+  await writeFile(sd, sdJs.replace("'donnees.json'", `'donnees.json?v=${await h('dist/schema-donnees/donnees.json')}'`));
+  const vSchema = { js: await h(sd), css: await h('dist/schema-donnees/schema.css') };
+  const schema = t => t.replace(/(schema-donnees\/schema\.(js|css))"/g, (_, f, ext) => `${f}?v=${vSchema[ext]}"`);
   for (const f of await pagesHtml('dist')) {
     const t = await readFile(f, 'utf8');
     const page = enLigne(t, elaguer(css, motsDe(t, ...scripts))).replace(/(href="[^"]*css\/style\.css)"/g, `$1?v=${vCss}"`);
-    await writeFile(f, await versionner(page, 'dist'));
+    await writeFile(f, schema(await versionner(page, 'dist')));
   }
   const vIcone = await h('dist/favicon.svg');
   for (const f of (await readdir('dist/demo', { recursive: true })).filter(n => n.endsWith('.html')).map(n => path.join('dist/demo', n))) {
-    await writeFile(f, (await readFile(f, 'utf8')).replaceAll('href="/favicon.svg"', `href="/favicon.svg?v=${vIcone}"`));
+    await writeFile(f, schema((await readFile(f, 'utf8')).replaceAll('href="/favicon.svg"', `href="/favicon.svg?v=${vIcone}"`)));
   }
 }
 if (!WATCH) await versions();

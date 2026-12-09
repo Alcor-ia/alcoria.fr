@@ -1,4 +1,4 @@
-import { Tete, Bloc, Liens, Fin, lien } from './Offre.jsx';
+import { Tete, Bloc, Voisins, Fin } from './Offre.jsx';
 
 // La vision d'Alcoria sur l'IA, page /vision/ (Gabriel, 5 décembre 2026 : « Pour remplir un peu plus le
 // site, tu peux t'inspirer de mon manifeste, lisible ici : https://www.fellow.news/essai »).
@@ -55,10 +55,6 @@ export function Page({ B, pages }) {
         <p>Avec une IA fermée, vous envoyez vos demandes à une machine que vous ne voyez pas. Le fournisseur peut changer ses prix ou ses réponses, ou vous couper l'accès. Vous êtes&nbsp;locataire.</p>
         <p>Une IA ouverte se télécharge. Elle tourne sur vos propres serveurs, et vous pouvez l'inspecter et la corriger. Vous devenez propriétaire de ce que vous&nbsp;installez.</p>
         <p>Elle garde les biais de ceux qui l'ont entraînée. Mais vous pouvez les voir et les corriger, et le risque devient gérable. Je ne dis pas que c'est simple. Il faut des compétences et des&nbsp;serveurs.</p>
-        <Liens liens={[
-          [lien(B, pages, 'outils-sur-mesure/', 'outils'), 'Les outils sur mesure, qui vous appartiennent'],
-          [lien(B, pages, 'donnees-ia/', 'donnees'), "Vos données et l'IA"],
-        ]} />
       </Bloc>
 
       {/* essai, IX §1 et §3 ; XX (« Je n'ai pas les réponses. Personne ne les a, et il faut se méfier de ceux qui
@@ -74,8 +70,9 @@ export function Page({ B, pages }) {
         <p>Tout dépendra des choix que nous ferons, ou que nous laisserons&nbsp;faire.</p>
         <p>L'essai va plus loin, jusqu'au pouvoir et à ce qui nous rend&nbsp;humains.</p>
         <p><a href={page.essai} rel="noopener">Lire l'essai complet, 30&nbsp;minutes <span aria-hidden="true">↗</span></a></p>
-        <Liens liens={[[`${B}audit/`, "Comment se passe l'audit"]]} />
       </Bloc>
+
+      <Voisins B={B} pages={pages} vers={['audit/', 'outils-sur-mesure/', 'donnees-ia/']} />
 
       <Fin B={B} bouton="Parlons de votre projet" titre="Parlons de votre&nbsp;entreprise" />
     </main>
