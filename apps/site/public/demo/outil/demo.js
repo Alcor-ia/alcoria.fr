@@ -77,7 +77,7 @@
     activite.hidden = false;
     $('.ligne-roule', ligne).replaceChildren();
     annoncer('Réfléchit…', svg('tete'));
-    ligne.hidden = false;
+    if (serre.matches) ouvrirBulle(robot, 300).append(ligne);
     $$('button', quaiActions).forEach((b) => { b.disabled = true; });
     $$('.source[aria-expanded="true"]').forEach((s) => { s.setAttribute('aria-expanded', 'false'); s.parentElement.style.minHeight = ''; });
     fermerCommentaire();
@@ -98,7 +98,7 @@
     etat.occupe = false;
     etat.pas = null;
     activite.hidden = true;
-    ligne.hidden = true;
+    fermerBulle(robot);
     liberer();
     rafraichir();
     tracer();
@@ -293,17 +293,17 @@
     if (!dit && !pas.length) return;
     await attendre(260);
     if (serre.matches) {
-      ligne.hidden = false;
+      if (!robot.ouverte) ouvrirBulle(robot, 300).append(ligne);
       if (dit) {
         annoncer('Réfléchit…', svg('tete'));
         await attendre(900);
       }
       await reflechir(null, agent, pas);
       await attendre(dit || pas.length > 1 ? 420 : 120);
-      ligne.hidden = !etat.occupe;
+      if (!etat.occupe) await fermerBulle(robot);
       return;
     }
-    const dedans = ouvrirBulle();
+    const dedans = ouvrirBulle(robot, 340);
     const travaux = [];
     if (dit) {
       const phrase = document.createElement('p');
@@ -314,7 +314,7 @@
     if (pas.length) travaux.push(reflechir(dedans, agent, pas, sources));
     await Promise.all(travaux);
     await attendre(dit || pas.length > 1 ? 1300 : 480);
-    await fermerBulle();
+    await fermerBulle(robot);
   }
 
   const actions = {
@@ -883,42 +883,44 @@
     el.className = `pointeur ${classe}`;
     el.hidden = true;
     el.setAttribute('aria-hidden', 'true');
-    el.innerHTML = `${FLECHE}<div class="etiquette"><span class="nom">${classe === 'humain' ? PERSONNE : ALCORIA}<b></b></span>${classe === 'robot' ? '<div class="corps"><div class="corps-dedans"></div></div>' : ''}</div>`;
+    el.innerHTML = `${FLECHE}<div class="etiquette"><span class="nom">${classe === 'humain' ? PERSONNE : ALCORIA}<b></b><small></small></span><div class="corps"><div class="corps-dedans"></div></div></div>`;
     $('b', el).textContent = nom;
     document.body.append(el);
-    return { el, x: innerWidth / 2, y: innerHeight * 0.8, tx: innerWidth / 2, ty: innerHeight * 0.8 };
+    const p = { el, bulle: $('.etiquette', el), corps: $('.corps', el), dedans: $('.corps-dedans', el), ouverte: false, x: innerWidth / 2, y: innerHeight * 0.8, tx: innerWidth / 2, ty: innerHeight * 0.8 };
+    new ResizeObserver(() => { if (p.ouverte) p.corps.style.height = `${p.dedans.offsetHeight}px`; }).observe(p.dedans);
+    return p;
   };
   const humain = pointeur('humain', 'Nadia');
   const claire = pointeur('humain', 'Claire');
   const robot = pointeur('robot', '');
   let boucle = 0;
 
-  const bulle = $('.etiquette', robot.el), corps = $('.corps', robot.el), dedans = $('.corps-dedans', robot.el);
   const cadre = document.createElement('div');
   cadre.className = 'cadre';
   cadre.setAttribute('aria-hidden', 'true');
   defile.append(cadre);
-  new ResizeObserver(() => { if (etat.bulle) corps.style.height = `${dedans.offsetHeight}px`; }).observe(dedans);
 
-  function ouvrirBulle() {
-    const large = Math.min(340, document.documentElement.clientWidth - 40);
+  function ouvrirBulle(p, largeur) {
+    const { bulle, dedans } = p, large = Math.min(largeur, document.documentElement.clientWidth - 40);
     dedans.replaceChildren();
     dedans.style.width = `${large}px`;
     bulle.style.width = `${bulle.offsetWidth}px`;
     void bulle.offsetWidth;
-    etat.bulle = true;
+    p.ouverte = true;
     bulle.classList.add('ouverte');
     bulle.style.width = `${large}px`;
     return dedans;
   }
 
-  async function fermerBulle() {
-    etat.bulle = false;
+  async function fermerBulle(p) {
+    const { bulle, corps, dedans } = p;
+    if (!p.ouverte) return;
+    p.ouverte = false;
     bulle.classList.remove('ouverte');
     corps.style.height = '0px';
     bulle.style.width = `${$('.nom', bulle).offsetWidth}px`;
     await new Promise((r) => setTimeout(r, calme ? 0 : 380));
-    if (etat.bulle) return;
+    if (p.ouverte) return;
     dedans.replaceChildren();
     dedans.style.width = '';
     bulle.style.width = '';
@@ -942,9 +944,9 @@
 
   function place() {
     const p = etat.poste && etat.poste();
-    const ecran = document.documentElement, large = (etat.bulle ? dedans.offsetWidth : bulle.offsetWidth) + 26, haut = etat.bulle ? dedans.offsetHeight + 70 : 44;
+    const ecran = document.documentElement, large = (robot.ouverte ? robot.dedans.offsetWidth : robot.bulle.offsetWidth) + 26, haut = robot.ouverte ? robot.dedans.offsetHeight + 70 : 44;
     if (!p) return etat.poste ? [robot.tx, robot.ty, etat.nom] : null;
-    return [Math.max(8, Math.min(p[0], ecran.clientWidth - large)), Math.max(70, Math.min(p[1], ecran.clientHeight - haut - (ligne.hidden ? 0 : 44))), etat.nom];
+    return [Math.max(8, Math.min(p[0], ecran.clientWidth - large)), Math.max(haute() + 16, Math.min(p[1], ecran.clientHeight - haut)), etat.nom];
   }
 
   function encadrer() {
@@ -972,11 +974,6 @@
       p.y += (p.ty - p.y) * k;
       p.el.style.transform = `translate(${p.x}px, ${p.y}px)`;
     }
-    if (!ligne.hidden && !robot.el.hidden) {
-      const ecran = document.documentElement, l = ligne.offsetWidth;
-      const x = Math.max(8, Math.min(robot.x + 12, ecran.clientWidth - l - 8));
-      ligne.style.translate = `${x}px ${Math.min(robot.y + 14 + bulle.offsetHeight + 4, ecran.clientHeight - ligne.offsetHeight - 8)}px`;
-    }
     boucle = etat.visite || etat.poste || etat.cible ? requestAnimationFrame(animer) : 0;
   }
 
@@ -1003,18 +1000,19 @@
     nadia: "18 % de retards ? Il faudrait comparer avec le {logicel>logiciel} d'entrepôt d'Ardevon. Mais le Vérificateur n'y a pas accès…",
     claire: "Alcoria vient d'installer un modèle plus capable sur notre serveur. Les données d'Ardevon restent ici, je peux ouvrir l'accès.",
   };
+  const haute = () => $('#bandeau').offsetHeight + $('.barre').offsetHeight;
   const pause = (ms) => new Promise((r) => setTimeout(r, calme ? ms / 4 : ms));
 
   async function parler(qui, role, texte) {
-    const nom = $('b', qui.el).textContent, net = texte.replace(/\{[^>]*>([^}]*)\}/g, '$1');
-    const el = document.createElement('div');
-    el.className = 'dit';
-    el.innerHTML = `<p class="dit-qui"><i>${nom[0]}</i><b>${nom}</b><small>${role}</small></p><p class="dit-texte"><span></span></p>`;
-    const zone = $('.dit-texte span', el), ecran = document.documentElement;
-    qui.el.append(el);
+    const net = texte.replace(/\{[^>]*>([^}]*)\}/g, '$1'), ecran = document.documentElement;
+    $('small', qui.el).textContent = role;
+    const dedans = ouvrirBulle(qui, 292), phrase = document.createElement('p'), zone = document.createElement('span');
+    phrase.className = 'parole frappe';
+    phrase.append(zone);
+    dedans.append(phrase);
     zone.textContent = net;
-    el.style.setProperty('--dx', `${Math.max(8, Math.min(qui.tx + 12, ecran.clientWidth - el.offsetWidth - 8)) - qui.tx}px`);
-    el.classList.toggle('dessus', qui.ty - el.offsetHeight - 16 > 110 || qui.ty + 30 + el.offsetHeight > ecran.clientHeight - 8);
+    qui.tx = Math.max(8, Math.min(qui.tx, ecran.clientWidth - dedans.offsetWidth - 26));
+    qui.ty = Math.max(haute() + 16, Math.min(qui.ty, ecran.clientHeight - dedans.offsetHeight - 70));
     zone.textContent = calme ? net : '';
     const frapper = async (lettres) => {
       for (const l of lettres) {
@@ -1034,28 +1032,23 @@
       await pause(180);
       await frapper(juste.slice(commun));
     }
-    el.classList.add('dite');
+    phrase.classList.add('finie');
     if (etat.visite) await pause(1500);
-    return el;
-  }
-
-  function taire(el) {
-    el.classList.add('sort');
-    setTimeout(() => el.remove(), calme ? 0 : 220);
   }
 
   async function ouvrirAcces() {
     await montrer($('#s-chiffres'));
     await approcher($('#s-chiffres [data-n]'), humain);
-    const doute = await parler(humain, 'Consultante', REPLIQUES.nadia);
+    await parler(humain, 'Consultante', REPLIQUES.nadia);
     const cote = $('.agents [data-agent="verificateur"]'), porte = cote.offsetParent ? cote : $('.onglets [data-ouvrir="capot"]');
     Object.assign(claire, { x: document.documentElement.clientWidth - 40, y: 90 });
     if (etat.visite) await approcher(porte, claire);
-    taire(doute);
+    await fermerBulle(humain);
     humain.el.hidden = true;
     if (!etat.visite) return;
     incarner('Claire', 'Dirigeante');
-    taire(await parler(claire, 'Dirigeante', REPLIQUES.claire));
+    await parler(claire, 'Dirigeante', REPLIQUES.claire);
+    await fermerBulle(claire);
     await cliquer(porte, claire);
     if (porte !== cote) await cliquer($('.fiche [data-agent="verificateur"]'), claire);
     await attendre(500);
@@ -1106,7 +1099,8 @@
     etat.visite = false;
     document.documentElement.classList.remove('en-visite');
     humain.el.hidden = claire.el.hidden = true;
-    $$('.dit').forEach((d) => d.remove());
+    fermerBulle(humain);
+    fermerBulle(claire);
     incarner(...(etat.vue === 'rapport' ? ['Nadia', 'Consultante'] : ['Claire', 'Dirigeante']));
     liberer();
     robot.el.hidden = true;
@@ -1184,8 +1178,9 @@
     if (self === top) $('.accueil-carte').focus({ preventScroll: true });
   }
   // back to the page the visitor came from, at the place they left it; the link's own address is the fallback
-  const retour = document.querySelector('.retour');
-  if (retour) retour.addEventListener('click', ev => {
+  const bandeau = $('#bandeau');
+  new ResizeObserver(() => document.documentElement.style.setProperty('--bandeau', `${bandeau.offsetHeight}px`)).observe(bandeau);
+  $('.bandeau-retour').addEventListener('click', ev => {
     let duSite = false;
     try { duSite = new URL(document.referrer).origin === location.origin; } catch (err) { /* no referrer */ }
     if (duSite && history.length > 1) { ev.preventDefault(); history.back(); }

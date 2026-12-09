@@ -12,6 +12,13 @@
 </head>
 <body data-vue="rapport">
 
+<script>if (/[?&]integre/.test(location.search)) document.documentElement.classList.add('integre')</script>
+<header class="bandeau" id="bandeau">
+  <p class="bandeau-marque"><svg viewBox="4.8 4.8 90.4 90.4" aria-hidden="true"><path fill="currentColor" d="M16.00 16.00 L52.87 6.81 A38 38 0 0 1 25.20 52.87Z M84.00 16.00 L93.19 52.87 A38 38 0 0 1 47.13 25.20Z M84.00 84.00 L47.13 93.19 A38 38 0 0 1 74.80 47.13Z M16.00 84.00 L6.81 47.13 A38 38 0 0 1 52.87 74.80Z"/></svg>Alcoria</p>
+  <p class="bandeau-phrase">Vous regardez la démo d'un outil sur mesure fabriqué par Alcoria.</p>
+  <a class="bandeau-retour" href="../../outils-sur-mesure/"><svg class="ic" aria-hidden="true"><use href="icones.svg#retour"/></svg>Retour au site</a>
+</header>
+
 <aside class="cote" aria-label="Carnet">
   <div class="cote-tete">
     <svg class="logo" viewBox="-6 -11.16 82 82" aria-hidden="true"><path fill="currentColor" d="M16 16 L52.87 6.81 A38 38 0 0 1 25.2 52.87Z"/></svg>
@@ -50,10 +57,8 @@
   </div>
 </aside>
 
-<script>if (/[?&]integre/.test(location.search)) document.documentElement.classList.add('integre')</script>
 <div class="zone">
   <header class="barre">
-    <a class="retour" href="../../outils-sur-mesure/" aria-label="Retour au site d'Alcoria"><svg class="ic" aria-hidden="true"><use href="icones.svg#retour"/></svg><span>Alcoria</span></a>
     <p class="barre-marque">Carnet</p>
     <p class="fil" id="fil"></p>
     <div class="barre-actions">
@@ -177,7 +182,7 @@
   </div>
 </div>
 
-<p class="ligne" id="ligne" hidden><img src="agent.webp" alt="" width="16" height="16"><span class="ligne-n"></span><span class="ligne-roule"></span><i class="ligne-etat"></i></p>
+<p class="ligne" id="ligne"><img src="agent.webp" alt="" width="16" height="16"><span class="ligne-n"></span><span class="ligne-roule"></span><i class="ligne-etat"></i></p>
 
 <div class="voile" id="voile" hidden></div>
 
