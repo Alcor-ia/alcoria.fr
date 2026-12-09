@@ -1,1 +1,4 @@
 /* /donnees-ia/ only: every class starts with .p-donnees (the class of its <main>). What several pages share lives in style.css. */
+/* the text shown until public/schema-donnees/schema.js draws the diagram: it keeps about the height of the diagram so the page below does not jump */
+.p-donnees-attente { min-height: 560px; color: var(--texte2); }
+.p-donnees-attente ul, .p-donnees-attente ol { margin: 0 0 1em; padding: 0; list-style: none; }

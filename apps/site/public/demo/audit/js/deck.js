@@ -58,6 +58,7 @@ if (/[?&]integre/.test(location.search)) document.documentElement.classList.add(
       sl.querySelectorAll('[data-compte]').forEach(compte);
       if (sl.id === 's-outil') Outil.charge();
       if (sl.id === 's-connexions') Outil.fils();
+      if (sl.id === 's-donnees') sl.querySelector('[data-schema-donnees]').dataset.joue = Date.now();
       anime();
     }
     try { history.replaceState(null, '', '#' + (i + 1) + (s ? '.' + s : '')); } catch (err) { /* sandboxed frame */ }
