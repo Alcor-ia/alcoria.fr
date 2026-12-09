@@ -101,7 +101,7 @@ export const DEFINITIONS = {
   skill: "Un skill décrit votre façon de faire une tâche simple, pour que l'IA la refasse comme vous.",
   outil: "Un outil sur mesure est un logiciel fait pour votre métier, avec une interface adaptée et des agents qui font l'essentiel du travail.",
   agent: "Un agent reçoit une tâche et la mène jusqu'au bout, dans les logiciels que vous utilisez déjà.",
-  rapport: "Chaque mois, un rapport sur ce qui change dans l'IA, et ce que ça change chez vous.",
+  rapport: ETAPES['rapport-mensuel'].texte,
   donnees: "Au-delà du RGPD, vous fixez le contrôle sur vos données, et nous sécurisons les agents en conséquence.",
 };
 
