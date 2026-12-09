@@ -14,7 +14,7 @@ const QUAND = {
   'Formation IA': "veut former son équipe à l'IA dans ses bureaux, une journée par groupe de 8 personnes au plus, sur l'outil choisi (Claude, ChatGPT, Mistral ou une IA installée chez elle) ; chaque participant y fabrique un skill pour une de ses tâches, compris dans la formation",
   'Outils sur mesure': "veut un logiciel fait pour elle, où des agents d'IA font l'essentiel du travail, branché sur ses autres logiciels ou à leur place, jusqu'à la refonte d'un CRM ou d'un ERP, et maintenu par Alcoria après la livraison",
   'Agent au quotidien': "veut confier des tâches à un agent d'IA dans ses logiciels (support, commandes, fournisseurs, prospection), du marché ou sur mesure",
-  Suivi: "veut suivre les nouveautés de l'IA et recevoir une présentation faite pour elle : comment les appliquer chez elle, et ce qu'elle gagnerait à les appliquer ou à y former ses salariés",
+  'Rapport mensuel': "veut suivre les nouveautés de l'IA et recevoir une présentation faite pour elle : comment les appliquer chez elle, et ce qu'elle gagnerait à les appliquer ou à y former ses salariés",
   'Vos données': "veut savoir quelles données peuvent partir vers une IA en ligne, lesquelles restent chez elle, et quelle IA convient à chaque tâche",
 };
 

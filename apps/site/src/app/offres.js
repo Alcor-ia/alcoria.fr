@@ -7,20 +7,20 @@ export const OFFRES = [
   { nom: 'La formation', chemin: 'formation-ia/', ancre: 'formation', texte: 'De la première découverte à la pratique sur les outils que vous aurez choisis.' },
   { nom: 'Les outils sur mesure', chemin: 'outils-sur-mesure/', ancre: 'outils', texte: "Un logiciel fait pour votre métier, où des agents d'IA font l'essentiel du travail." },
   { nom: 'Un agent au quotidien', chemin: 'agent-ia/', ancre: 'outils', texte: 'Branché sur vos logiciels actuels, il répond au support, suit les commandes, relance les fournisseurs ou prospecte.' },
-  { nom: 'Le suivi', chemin: 'suivi-ia/', ancre: 'suivi', texte: "Chaque mois, ce qui a changé dans l'IA et ce que ça change chez vous." },
+  { nom: 'Le rapport mensuel', chemin: 'suivi-ia/', ancre: 'suivi', texte: "Chaque mois, un rapport sur ce qui change dans l'IA, et ce que ça change chez vous." },
   { nom: 'Vos données', chemin: 'donnees-ia/', ancre: 'donnees', texte: 'Nous vous aidons à décider ce qui part vers une IA en ligne, et ce qui reste chez vous.' },
 ];
 
-// standalone pages of public/demo/, always built; both are invented and say so
+// standalone pages of public/demo/, always built; both are invented, and each demo says so itself
 export const DEMOS = [
-  { nom: "La démo d'un outil sur mesure", chemin: 'demo/outil/', texte: "Un éditeur de rapports à essayer, avec les données d'un cabinet inventé." },
-  { nom: "Un exemple de document d'audit", chemin: 'demo/audit/', texte: "Le document que nous remettons après l'audit, pour un cabinet inventé." },
+  { nom: "La démo d'un outil sur mesure", chemin: 'demo/outil/', texte: 'Un éditeur de rapports à essayer.' },
+  { nom: "Un exemple de rapport d'audit", chemin: 'demo/audit/', texte: "Le rapport que nous remettons après l'audit." },
 ];
 
 // the hubs of content/ (Contenu.jsx, TYPES); shown only when the build has pages of that type. A paused hub
 // (site.config.json, enPause) has no entry here
 export const RUBRIQUES = [
-  { nom: 'Exemples', hub: 'exemples', chemin: 'exemples/', texte: 'Des skills fabriqués pendant la formation, montrés sur des données inventées.' },
+  { nom: 'Exemples', hub: 'exemples', chemin: 'exemples/', texte: 'Des skills fabriqués pendant la formation.' },
 ];
 
 const TOUT = [...OFFRES, ...DEMOS, ...RUBRIQUES];

@@ -164,7 +164,7 @@ export function texteOffre(origine = cfg.url) {
     "## Prestations (prix d'exemple et minimums, hors taxes)",
     ...cfg.prestations.map(p => `- ${p.nom} : ${p.description}${p.prix ? ` Prix : ${p.prix}.` : ''}`), '',
     '## Fondateurs',
-    ...Object.values(cfg.auteurs).map(a => `- ${a.nom}, ${a.role} : ${a.linkedin}`), '',
+    ...Object.values(cfg.auteurs).map(a => `- ${a.nom}, ${a.role} : ${a.site}`), '',
     `Contact : ${cfg.email}, ou le formulaire ${origine}/contact/`,
   ].join('\n');
 }

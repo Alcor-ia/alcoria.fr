@@ -1,5 +1,6 @@
 import { TexteMentions, TexteDonnees } from './Legal.jsx';
 import { OFFRES, DEMOS, RUBRIQUES, versPage } from './offres.js';
+import cfg from '../../site.config.json';
 
 // the offer column lists the six offer pages (their section of the landing while a page is a draft), like the menu
 export function Pied({ B, hubs = {}, pages = {} }) {
@@ -21,8 +22,8 @@ export function Pied({ B, hubs = {}, pages = {} }) {
         <div className="pied-col">
           <h2 className="pied-titre">Nous écrire</h2>
           <a href={`${B}#contact`}>Le formulaire</a>
-          <a href="https://www.linkedin.com/in/andrieu-tom/" rel="noopener">Tom sur LinkedIn <span aria-hidden="true">↗</span></a>
-          <a href="https://www.linkedin.com/in/gabriel-desbouis/" rel="noopener">Gabriel sur LinkedIn <span aria-hidden="true">↗</span></a>
+          <a href={cfg.auteurs.tom.site} rel="noopener">Le site de Tom <span aria-hidden="true">↗</span></a>
+          <a href={cfg.auteurs.gabriel.site} rel="noopener">Le site de Gabriel <span aria-hidden="true">↗</span></a>
         </div>
         <div className="pied-col heure">
           <p><span className="heure-h" data-heure="">--:--</span> <span className="heure-lieu">à Avignon</span></p>

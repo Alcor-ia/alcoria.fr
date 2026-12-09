@@ -7,7 +7,7 @@
 // interactive in the browser (js/contact.js). src/app/Accueil.jsx -> /index.html ; src/app/{Formation,Outils,Agent,Suivi,Donnees,Regard}.jsx -> one page each ; content/<type>/*.md -> /<hub>/<slug>/index.html
 // and /<hub>/index.html (blog, guides, formations and métiers are paused: "enPause" in site.config.json). SEO files: sitemap.xml, robots.txt, llms.txt, JSON-LD on every page.
 // All internal links are relative (B = path back to the root), so dist/ also works from a sub-folder.
-// CSS: style.css (the house design system) + ui.css (Tailwind, for the shadcn components) -> one file.
+// CSS: style.css (the house design system, shared) + css/pages/*.css (one file per page) + ui.css (Tailwind, for the shadcn components) -> one file.
 import { cp, rm, mkdir, readFile, writeFile, readdir } from 'node:fs/promises';
 import { watch as fsWatch, existsSync } from 'node:fs';
 import path from 'node:path';
@@ -48,7 +48,7 @@ const slugify = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerC
 
 // ---------- structured data ----------
 const ORG_ID = `${URL0}/#organisation`;
-const personne = k => ({ '@type': 'Person', '@id': `${URL0}/#${k}`, name: cfg.auteurs[k].nom, jobTitle: cfg.auteurs[k].role, worksFor: { '@id': ORG_ID }, sameAs: [cfg.auteurs[k].linkedin] });
+const personne = k => ({ '@type': 'Person', '@id': `${URL0}/#${k}`, name: cfg.auteurs[k].nom, jobTitle: cfg.auteurs[k].role, worksFor: { '@id': ORG_ID }, sameAs: [cfg.auteurs[k].linkedin, cfg.auteurs[k].site] });
 const organisation = () => ({
   '@type': 'ProfessionalService', '@id': ORG_ID, name: cfg.nom, url: `${URL0}/`, description: cfg.resume,
   logo: `${URL0}/icone-512.png`, image: `${URL0}/og.png`, email: cfg.email, sameAs: cfg.profils,
@@ -216,12 +216,12 @@ ${quandFaireAppel(cfg)}
 ${cfg.prestations.map(p => `- **${p.nom}** : ${p.description}${p.prix ? ` Prix : ${p.prix}.` : ''}`).join('\n')}
 
 ## Fondateurs
-${Object.values(cfg.auteurs).map(a => `- ${a.nom}, ${a.role} : ${a.linkedin}`).join('\n')}
+${Object.values(cfg.auteurs).map(a => `- ${a.nom}, ${a.role} : ${a.site}`).join('\n')}
 
 ## Pages
 - [Accueil](${URL0}/) : présentation, audit, prestations, prix, contact
-- [L'audit](${URL0}/audit/) : le premier rendez-vous (deux heures au moins, non facturé), le temps passé avec les équipes, le document remis, la suite et un prix d'exemple
-- [Exemple de document d'audit](${URL0}/demo/audit/) : le document remis après l'audit, pour un cabinet inventé
+- [L'audit](${URL0}/audit/) : le premier rendez-vous (deux heures au moins, non facturé), le temps passé avec les équipes, le rapport d'audit, la suite et un prix d'exemple
+- [Exemple de rapport d'audit](${URL0}/demo/audit/) : le rapport remis après l'audit, pour un cabinet inventé
 - [À propos](${URL0}/a-propos/) : l'entreprise et ses deux fondateurs
 - [Nous écrire](${URL0}/contact/) : le formulaire, l'e-mail, les zones où Alcoria intervient
 - [Données personnelles et mentions légales](${URL0}/confidentialite/)
@@ -414,7 +414,9 @@ async function assets() {
   await mkdir('dist/css', { recursive: true });
   const tw = Bun.spawnSync(['bun', 'x', 'tailwindcss', '-i', 'src/css/ui.css', ...(WATCH ? [] : ['--minify'])], { stderr: 'pipe' });
   if (!tw.success) throw new Error(`tailwind: ${tw.stderr}`);
-  await writeFile('dist/css/style.css', (await readFile('src/css/style.css', 'utf8')) + '\n' + tw.stdout);
+  const feuilles = ['src/css/style.css', ...(await readdir('src/css/pages')).filter(n => n.endsWith('.css')).sort().map(n => `src/css/pages/${n}`)];
+  const css = await Promise.all(feuilles.map(f => readFile(f, 'utf8')));
+  await writeFile('dist/css/style.css', [...css, tw.stdout].join('\n'));
 }
 await assets();
 

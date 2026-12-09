@@ -68,6 +68,25 @@ export function Bloc({ id, nom, titre, fond, large, dessous, inverse, children }
   );
 }
 
+/** a 3D scene in its own section: title and text on the left, the scene in a sharp square on the right, never in
+    a circle, a blur or the middle of a text. scene: { nom, poster }, rendered at `format` (js/formats.js: carre, haut;
+    '' for 16:9); fond = the light grey background; nom = its name in the side index. Styles: .audit-p-anim */
+export function Animation({ B, id, nom, titre, scene, format = 'carre', fond, children }) {
+  return (
+    <section className={`audit-p-sec audit-p-anim${fond ? ' audit-p-doc' : ''}`} id={id} data-sommaire={nom}>
+      <div className="wrap audit-p-anim-grid">
+        <div className="audit-p-txt">
+          <h2 className="audit-p-h2">{titre}</h2>
+          {children}
+        </div>
+        <div className={`audit-p-anim-sym${format ? ` audit-p-anim-${format}` : ''}`} aria-hidden="true">
+          <Scene B={B} dpr="1.5" differe format={format || undefined} {...scene} />
+        </div>
+      </div>
+    </section>
+  );
+}
+
 /** the example of the audit document (public/demo/audit/) in its frame, scaled by js/demo-echelle.js, which also
     loads it when it comes near the screen. A phone gets no frame (it scrolls badly inside a page): with apercu, a
     still image that opens the example. diapo: the slide the deck opens on ('#4', the map) */
@@ -75,11 +94,11 @@ export function DemoAudit({ B, diapo = '', apercu }) {
   return (
     <>
       <div className="demo-audit">
-        <iframe data-src={`${B}demo/audit/?integre${diapo}`} title="Exemple fictif du document remis après l'audit"></iframe>
+        <iframe data-src={`${B}demo/audit/?integre${diapo}`} title="Exemple fictif de rapport d'audit"></iframe>
       </div>
       {apercu && (
         <a className="demo-apercu demo-avant-apres" href={`${B}demo/audit/${diapo}`}>
-          <img src={`${B}p/demo-audit.webp`} alt="Exemple fictif du document remis après l'audit : la carte d'un cabinet aujourd'hui, puis avec l'IA" width="780" height="1340" loading="lazy" decoding="async" />
+          <img src={`${B}p/demo-audit.webp`} alt="Exemple fictif de rapport d'audit : la carte d'un cabinet aujourd'hui, puis avec l'IA" width="780" height="1340" loading="lazy" decoding="async" />
           <img className="demo-apres" src={`${B}p/demo-audit-ia.webp`} alt="" width="780" height="1340" loading="lazy" decoding="async" />
         </a>
       )}

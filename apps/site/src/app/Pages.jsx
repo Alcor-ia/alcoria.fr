@@ -33,22 +33,21 @@ export function APropos({ B, cfg, pages }) {
           <ul>
             {OFFRES.map(o => versPage(B, pages, o.chemin)).map(o => <li key={o.chemin}><a href={o.href}>{o.nom}</a>. {o.texte}</li>)}
           </ul>
-          <p>Deux exemples, pour un cabinet inventé : <a href={`${B}demo/audit/`}>le document que nous remettons après l'audit</a> et <a href={`${B}demo/outil/`}>la démo d'un outil sur&nbsp;mesure</a>.</p>
+          <p>Deux exemples : <a href={`${B}demo/audit/`}>le rapport d'audit que nous remettons</a> et <a href={`${B}demo/outil/`}>la démo d'un outil sur&nbsp;mesure</a>.</p>
           <h2>Des outils qui vous appartiennent</h2>
           <p>Nous savons brancher l'IA sur les logiciels que vous utilisez déjà. Nous voulons aller plus loin et organiser votre entreprise autour de l'IA, avec des outils faits pour&nbsp;vous.</p>
           <p>Un logiciel fermé fixe seul ses prix et ce qu'il vous laisse faire. Quand vous en dépendez trop, nous pouvons le remplacer par <a href={versPage(B, pages, 'outils-sur-mesure/').href}>un outil à vous</a>. Vous gardez les logiciels qui vous&nbsp;conviennent.</p>
           <h2>Tom et Gabriel</h2>
-          <p>Nous menons les audits ensemble et suivons ce qui sort en&nbsp;IA.</p>
           <Preuve />
           <h3>{tom.nom}</h3>
           <p>{tom.role}. Il a recodé avec des agents IA d'anciennes applications qui servent des milliers d'utilisateurs. Du développement à la mise en ligne, du suivi au marketing automatisé, il sait mettre en œuvre toute la&nbsp;chaîne.</p>
           <p>Il expérimente et met en production des systèmes d'agents qui modèrent des contenus ou passent des&nbsp;appels.</p>
-          <p><a href={tom.linkedin} rel="noopener">Tom sur LinkedIn</a></p>
+          <p><a href={tom.site} rel="noopener">Le site de Tom</a></p>
           <h3>{gabriel.nom}</h3>
           <p>{gabriel.role}. Passionné de sciences et de philosophie, il a choisi l'informatique parce qu'elle ouvre sur tout le reste. Il s'est tourné vers l'IA juste avant la sortie de&nbsp;<Marque B={B} nom="openai">ChatGPT</Marque>.</p>
           <p>Il réfléchit à ce que l'IA change pour l'avenir des entreprises. Il connaît en profondeur le fonctionnement des modèles, les systèmes d'agents et leur&nbsp;déploiement.</p>
-          {pages?.['vision/'] && <p><a href={`${B}vision/`}>Notre vision de l'IA, écrite par Gabriel</a></p>}
-          <p><a href={gabriel.linkedin} rel="noopener">Gabriel sur LinkedIn</a></p>
+          {pages?.['vision/'] && <p><a href={`${B}vision/`}>Notre vision de l'IA</a></p>}
+          <p><a href={gabriel.site} rel="noopener">Le site de Gabriel</a></p>
           <h2>L'entreprise</h2>
           <p>Alcoria est une SAS en cours d'immatriculation, dans le Vaucluse. Elle intervient dans le Vaucluse, les Bouches-du-Rhône et le&nbsp;Gard.</p>
           <p>Voir aussi <a href={`${B}#prix`}>les prix</a>, et <a href={`${B}confidentialite/`}>vos données et nos mentions légales</a>.</p>
@@ -79,13 +78,13 @@ export function Contact({ B, cfg, pages }) {
           <h2>Autres moyens</h2>
           <ul>
             <li>Par e-mail : <a href={`mailto:${cfg.email}`}>{cfg.email}</a></li>
-            <li><a href={cfg.auteurs.tom.linkedin} rel="noopener">Tom sur LinkedIn</a></li>
-            <li><a href={cfg.auteurs.gabriel.linkedin} rel="noopener">Gabriel sur LinkedIn</a></li>
+            <li><a href={cfg.auteurs.tom.site} rel="noopener">Le site de Tom</a></li>
+            <li><a href={cfg.auteurs.gabriel.site} rel="noopener">Le site de Gabriel</a></li>
           </ul>
           <h2>Par où commencer</h2>
           <p>Nous commençons par <a href={`${B}audit/`}>un audit</a>. Le <a href={`${B}audit/#dirigeant`}>premier rendez-vous</a> porte sur votre vision de l'IA et sur la nôtre, avec des exemples pris chez&nbsp;vous.</p>
           <p>Il dure deux heures au moins, et nous ne le facturons pas. Nous préférons venir vous voir, mais une visio est&nbsp;possible.</p>
-          <p>Ensuite, nous <a href={L('formation-ia/')}>formons vos équipes</a> et <a href={L('outils-sur-mesure/')}>fabriquons vos outils</a>. Nous pouvons aussi installer <a href={L('agent-ia/')}>un agent</a>, assurer <a href={L('suivi-ia/')}>le suivi</a> chaque mois et décider avec vous <a href={L('donnees-ia/')}>où vont vos données</a>. Tous <a href={`${B}#prix`}>les prix</a> sont donnés en&nbsp;exemple.</p>
+          <p>Ensuite, nous <a href={L('formation-ia/')}>formons vos équipes</a> et <a href={L('outils-sur-mesure/')}>fabriquons vos outils</a>. Nous pouvons aussi installer <a href={L('agent-ia/')}>un agent</a>, vous envoyer <a href={L('suivi-ia/')}>le rapport mensuel</a> et décider avec vous <a href={L('donnees-ia/')}>où vont vos données</a>. Tous <a href={`${B}#prix`}>les prix</a> sont donnés en&nbsp;exemple.</p>
           <h2>Où nous intervenons</h2>
           <p>Alcoria est installée près d'Avignon. Nous venons dans vos locaux, dans le Vaucluse, les Bouches-du-Rhône et le&nbsp;Gard.</p>
           <h2>Si un assistant IA écrit pour vous</h2>
