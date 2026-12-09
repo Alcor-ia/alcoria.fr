@@ -2,8 +2,8 @@
 if ('ResizeObserver' in window && 'IntersectionObserver' in window) document.querySelectorAll('.frise').forEach((frise, no) => {
   const etapes = [...frise.children];
   const large = matchMedia('(min-width: 1000px)');
-  // the path of the landing reads from top to bottom on a phone: one step per row, the line runs down the numbers
-  const pile = () => frise.classList.contains('frise-cinq') && !large.matches;
+  // a frise-pile reads from top to bottom on a phone: one step per row, the line runs down the numbers
+  const pile = () => frise.classList.contains('frise-pile') && !large.matches;
   const ns = 'http://www.w3.org/2000/svg';
   const el = (nom, attrs, parent) => {
     const e = document.createElementNS(ns, nom);

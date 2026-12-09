@@ -63,7 +63,7 @@ export function Accueil({ B, contact, pages }) {
 
       {/* the offers, each once. The view on AI is the partners' (Base Alcoria) */}
       <Bloc id="offre" nom="Notre offre" titre={<>Ce que nous mettons en place chez&nbsp;vous</>} dessous={
-        <ol className="frise frise-courte frise-cinq">
+        <ol className="frise frise-courte frise-cinq frise-pile">
           <li><h3>Le premier rendez-vous</h3><p className="frise-duree">Deux heures, gratuit</p><p>Comprendre où vous en êtes avec l'IA, et ce que vous en&nbsp;attendez.</p></li>
           <li><h3><a href="#audit">L'audit<span aria-hidden="true">&nbsp;→</span></a></h3><p>Savoir qui fait quoi chez vous, et où l'IA vous fait gagner du&nbsp;temps.</p></li>
           <li><h3><a href="#formation">La formation<span aria-hidden="true">&nbsp;→</span></a></h3><p className="frise-duree">Une journée par groupe</p><p>Que chacun sache automatiser une de ses&nbsp;tâches.</p></li>
@@ -128,7 +128,14 @@ export function Accueil({ B, contact, pages }) {
         <p>Un outil sur mesure est un logiciel fait pour votre métier. Vos salariés donnent leurs consignes sur un écran simple, et des agents font l'essentiel du travail. Voici l'éditeur de rapports d'un cabinet que nous avons&nbsp;inventé.</p>
       </Bloc>
 
-      <Bloc id="suivi" nom="Le suivi" inverse titre={<>Et chaque mois, nous vous disons ce qui&nbsp;change</>}>
+      <Bloc id="suivi" nom="Le suivi" inverse titre={<>Et chaque mois, nous vous disons ce qui&nbsp;change</>} dessous={<>
+        <p className="exemple-note">Un exemple imaginé, pour un cabinet de conseil. Les nouveautés citées sont&nbsp;réelles.</p>
+        <ol className="frise frise-courte frise-pile">
+          <li><h3>GPT‑Live‑1</h3><p className="frise-duree">Mois 1</p><p>Une voix qui écoute et parle en même temps. Nous avons proposé de l'essayer pour l'accueil&nbsp;téléphonique.</p></li>
+          <li><h3>GPT‑6.2 Astra</h3><p className="frise-duree">Mois 4</p><p>Un modèle 20&nbsp;% moins cher que le précédent. Nous avons proposé de le brancher sur l'éditeur de rapports. Le dirigeant a&nbsp;accepté.</p></li>
+          <li><h3>Grok Build</h3><p className="frise-duree">Mois 5</p><p>Un outil pour les développeurs. Le cabinet n'écrit pas de code. Nous n'avons rien&nbsp;changé.</p></li>
+        </ol>
+      </>}>
         <p>Nous suivons les nouveautés de l'IA et regardons ce qu'elles changent à ce que nous avons mis en place ensemble. Vous recevez un rapport, et une présentation faite pour votre entreprise. Nous proposons, vous&nbsp;décidez.</p>
         <Detail chemin="suivi-ia/">Le détail du suivi</Detail>
       </Bloc>
