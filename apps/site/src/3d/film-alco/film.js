@@ -1,7 +1,8 @@
 // Le film d'Alco : le symbole devenu personnage, sur le serveur d'une entreprise. Deux demandes : une
 // complexe (les données confidentielles sont anonymisées sur place avant qu'un grand modèle, dans le cloud,
-// écrive les brouillons) et une simple (il la traite seul). Tout dépend du temps t, en secondes : le rendu
-// image par image est exact. Les textes sont dans une couche HTML posée sur le canevas (ui).
+// écrive les brouillons) et une simple (il la traite seul). Tout dépend du temps, en secondes : le rendu
+// image par image est exact. Les scènes sont écrites sur un temps de scène (t) que temps.js cale sur la voix
+// (T, le temps du film). Les textes et les sous-titres sont dans une couche HTML posée sur le canevas (ui).
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { createSolidLogo } from '../core/solid.js';
@@ -10,10 +11,11 @@ import { glow } from '../core/fx.js';
 import { palette as P } from '../core/brand.js';
 import { seg, smooth, smoother, outCubic, inOutCubic, outBack, spring, clamp, lerp, rng, noise3, TAU } from '../core/ease.js';
 import { surTerre, VILLES, AVIGNON } from './terre.js';
+import { DUREE, scene as versScene, calage } from './temps.js';
 
 export const meta = {
   title: 'Le film d\'Alco',
-  duration: 97,
+  duration: DUREE,
   stage: { background: '#0b1230', fov: 26, far: 400, exposure: 1.0, envIntensity: 0.55, fog: { color: '#0b1230', near: 22, far: 95 },
     bloom: { strength: 0.34, radius: 0.55, threshold: 0.97 }, post: { vignette: 0.34, grain: 0.012, samples: 4 } },
 };
@@ -26,25 +28,6 @@ const CUT = 12, FIN = 92.3, LOIN = 60;
 const HOME = v3(0, 0.62, 0), ANNEAU = v3(2.3, 0.86, -1.2), COFFRE = v3(4.5, 0, -1.2), ECRAN = v3(-4.2, 1.02, 0.8);
 const ETAGERE = v3(-2.7, 0, -2.3), PORTE = v3(-0.8, 0, -4), NUAGE = v3(3, 7.5, -17);
 
-const LEGENDES = [
-  [1.0, 7.0, 'Quand une IA travaille pour vous,<br>où vont vos <b>données</b> ?', 'titre'],
-  [7.9, 11.3, 'Entrons dans une entreprise.', 'titre'],
-  [15.0, 19.3, 'Sur votre serveur, un <b>agent</b> que nous installons.'],
-  [22.9, 27.0, 'Il lui faut vos tickets, vos clients, vos commandes, vos factures.'],
-  [28.9, 33.3, 'Ces données sont <b>confidentielles</b>. Il n\'y a pas accès.'],
-  [34.3, 38.5, 'Un <b>autre modèle</b>, sur votre serveur, a le droit de les lire.'],
-  [39.3, 43.5, 'Il retire les <b>noms</b> et les <b>numéros</b>.'],
-  [44.0, 47.2, 'L\'agent reçoit des données <b>anonymisées</b>.'],
-  [48.2, 52.3, 'Il ajoute des données <b>publiques</b>, comme votre catalogue.'],
-  [52.9, 56.3, 'Le tout part vers un <b>grand modèle</b>, dans le cloud.'],
-  [56.6, 60.4, 'Aucun nom, aucun numéro ne sort de chez vous.'],
-  [62.0, 65.8, 'Il écrit les dix <b>brouillons</b>.'],
-  [69.6, 73.8, 'De retour chez vous, les <b>vrais noms</b> reprennent leur place.'],
-  [78.7, 81.7, 'Un mail à réécrire ? Il s\'en charge <b>seul</b>.'],
-  [82.0, 85.0, 'Le mail reste sur votre serveur.'],
-  [85.8, 88.5, 'Vos données confidentielles restent <b>chez vous</b>.'],
-  [88.8, 91.5, 'Et le travail est fait.'],
-];
 const BULLES = [
   [19.8, 27.4, 'Prépare une réponse aux 10 derniers tickets du support.', false],
   [75.0, 77.2, '10 brouillons, prêts à relire', true],
@@ -64,8 +47,13 @@ const CSS = `
 .fa * { position: absolute; margin: 0; }
 .fa b { position: static; font-weight: inherit; color: ${P.or}; }
 .fa br { position: static; }
-.fa-leg { left: 0; right: 0; bottom: 92px; text-align: center; font: 500 46px/1.25 "Sora", sans-serif; letter-spacing: -.02em; text-shadow: 0 2px 30px rgba(8,13,36,.9), 0 0 4px rgba(8,13,36,.6); }
-.fa-leg.titre { left: 130px; right: auto; bottom: auto; top: 50%; width: 1300px; text-align: left; font-size: 66px; line-height: 1.14; letter-spacing: -.03em; }
+.fa-st { left: 0; right: 0; bottom: 88px; height: 60px; font: 500 48px/60px "Sora", sans-serif; letter-spacing: -.02em; text-shadow: 0 2px 26px rgba(8,13,36,.95), 0 0 5px rgba(8,13,36,.75); }
+.fa-st div { left: 50%; top: 0; margin-left: -50%; width: 100%; text-align: center; white-space: nowrap; }
+.fa-st p { position: static; display: inline-block; padding: 0 26px; border-radius: 30px; background: rgba(8,13,36,.46); box-shadow: 0 0 34px 20px rgba(8,13,36,.46); }
+.fa-st.clair p { background: none; box-shadow: none; }
+.fa-st span, .fa-titre span { position: static; }
+.fa-titre { left: 130px; top: 50%; width: 1300px; font: 500 66px/1.14 "Sora", sans-serif; letter-spacing: -.03em; text-shadow: 0 2px 30px rgba(8,13,36,.9); }
+.fa-titre div { position: static; white-space: nowrap; }
 .fa-bulle { left: 0; top: 0; padding: 22px 30px; border-radius: 26px 26px 26px 6px; background: ${P.papier}; color: ${P.encre}; font: 500 36px/1.3 "Red Hat Text", sans-serif; white-space: nowrap; transform-origin: 0 100%; box-shadow: 0 18px 50px rgba(4,8,26,.45); }
 .fa-bulle i { position: relative; display: inline-block; width: 30px; height: 30px; margin: -4px 12px -6px 0; border-radius: 50%; background: ${P.encre}; vertical-align: baseline; }
 .fa-bulle i::after { content: ""; position: absolute; left: 10px; top: 6px; width: 7px; height: 13px; border: solid ${P.or}; border-width: 0 3.5px 3.5px 0; transform: rotate(42deg); }
@@ -107,10 +95,11 @@ const CAM = [
   [28.8, 2.8, 2.7, 8.6, 3.4, 0.8, -0.2],
   [33.4, 3.1, 2.5, 7.8, 3.2, 0.85, -0.4],
   [36.2, 2.7, 2.1, 6.2, 2.7, 0.85, -0.9],
-  [38.6, 2.5, 1.0, 2.3, 2.5, 0.9, -1.2],
-  [39.6, 2.48, 1.0, 2.3, 2.48, 0.9, -1.2],
-  [43.6, 2.3, 1.0, 2.4, 2.35, 0.9, -1.2],
-  [46.2, 3.2, 3.0, 6.8, 0.9, 0.9, -1.0],
+  [38.6, 2.3, 1.0, 2.5, 2.3, 0.88, -1.2],
+  [39.6, 2.3, 1.0, 2.45, 2.3, 0.88, -1.2],
+  [43.6, 2.3, 1.02, 2.7, 2.3, 0.88, -1.2],
+  [45.0, 2.9, 2.2, 5.8, 1.4, 0.8, -0.1],
+  [46.2, 2.2, 2.8, 7.6, 0.6, 0.8, -0.3],
   [49.6, -1.6, 2.5, 5.6, -1.9, 0.9, -1.7],
   [53.4, -1.0, 2.5, 4.6, 0.0, 1.0, -2.6],
   [56.0, -3.7, 1.9, 0.5, -0.15, 1.0, -3.4],
@@ -119,29 +108,31 @@ const CAM = [
   [61.9, 0.6, 6.2, -4.5, 3, 6.6, -17],
   [65.6, 0.2, 6.4, -4.8, 3, 6.6, -17],
   [67.5, -2.4, 3.4, -1.0, -0.5, 1.8, -5.5],
-  [68.9, -2.6, 2.2, 0.8, 0.3, 1.2, -2.6],
-  [69.9, 2.4, 1.0, 2.3, 2.4, 0.9, -1.2],
-  [70.8, 2.42, 1.0, 2.3, 2.42, 0.9, -1.2],
-  [73.0, 2.6, 1.0, 2.4, 2.6, 0.9, -1.2],
+  [68.9, -2.6, 2.0, 1.2, 0.3, 0.75, -2.6],
+  [69.9, 2.3, 1.0, 2.5, 2.3, 0.88, -1.2],
+  [70.8, 2.3, 1.0, 2.45, 2.3, 0.88, -1.2],
+  [73.0, 2.3, 1.02, 2.7, 2.3, 0.88, -1.2],
   [75.6, -2.6, 2.6, 8.4, -1.9, 1.3, 0.2],
   [84.6, -2.3, 2.5, 8.0, -1.8, 1.25, 0.2],
   [88.2, 0, 6.2, 14.5, 0.3, 0.8, -1.2],
   [FIN, 0.4, 9.5, 19, 0.6, 1.4, -2.5],
 ];
 
+const PRES = [1.0, 0, 0.95];
 const SAUTS = [
   [27.2, 28.7, [0, 0.62, 0], [4.5, 0, 0.95], 3],
   [29.0, 29.3, [4.5, 0, 0.95], [4.5, 0, 0.3], 0],
   [29.3, 29.95, [4.5, 0, 0.3], [3.5, 0, 1.1], 1],
-  [35.3, 36.6, [3.5, 0, 1.1], [0.65, 0, -0.9], 3],
-  [47.2, 48.4, [0.65, 0, -0.9], [-1.5, 0, -1.6], 3],
+  [35.3, 36.6, [3.5, 0, 1.1], PRES, 3],
+  [47.2, 47.8, PRES, [0, 0.62, 0], 1],
+  [47.8, 48.4, [0, 0.62, 0], [-1.5, 0, -1.6], 1],
   [52.6, 53.8, [-1.5, 0, -1.6], [0.5, 0, -2.6], 2],
-  [69.1, 69.8, [0.5, 0, -2.6], [0.65, 0, -0.9], 2],
-  [73.0, 74.3, [0.65, 0, -0.9], [0, 0.62, 0], 2],
+  [69.1, 69.8, [0.5, 0, -2.6], PRES, 2],
+  [73.0, 74.3, PRES, [0, 0.62, 0], 2],
 ];
-const REGARDS = [[0, 0], [20.0, -42], [22.6, -10], [27.0, 40], [28.8, 8], [30.9, -25], [33.6, -50], [35.2, -20], [36.7, 55], [45.6, 0], [47.0, -40], [48.6, -50], [52.4, 30], [53.9, 0], [58, 10], [68.2, 30], [69.9, 55], [72.9, -30], [74.5, -45], [76.4, -10], [77.6, -45], [78.9, -35], [80.4, -45], [82, -6], [86, 0]];
+const REGARDS = [[0, 0], [20.0, -36], [22.6, -10], [27.0, 32], [28.8, 8], [30.9, -22], [33.6, -40], [35.2, -18], [36.7, 38], [45.6, 0], [47.0, -34], [48.6, -40], [52.4, 26], [53.9, 0], [58, 10], [68.2, 26], [69.9, 38], [72.9, -26], [74.5, -38], [76.4, -10], [77.6, -38], [78.9, -30], [80.4, -38], [82, -6], [86, 0]];
 
-export async function setup(ctx, ui) {
+export async function setup(ctx, ui, voix) {
   const { stage, scene, camera, renderer } = ctx;
   renderer.localClippingEnabled = true;
   await Promise.all(['500 40px Sora', '500 30px "Red Hat Text"', '600 30px "Red Hat Text"', '400 30px "Red Hat Text"'].map(f => document.fonts.load(f)));
@@ -152,9 +143,41 @@ export async function setup(ctx, ui) {
   const style = document.createElement('style'); style.textContent = CSS; ui.appendChild(style);
   const root = document.createElement('div'); root.className = 'fa'; ui.appendChild(root);
   const bas = el('fa-bas');
-  const legendes = LEGENDES.map(([, , html, cls]) => el('fa-leg ' + (cls || ''), html));
   const bulles = BULLES.map(([, , txt, ok]) => el('fa-bulle', (ok ? '<i></i>' : '') + txt));
   const puces = BESOINS.map(b => el('fa-puce', b));
+  const repliques = calage(voix);
+  const titres = [], groupes = [];
+  const st = el('fa-st');
+  const span = (parent, m) => { const e = document.createElement('span'); e.textContent = m; parent.appendChild(e); return e; };
+  repliques.forEach((r, k) => {
+    if (r.muet) return;
+    const boite = r.titre ? el('fa-titre') : st, parLigne = r.lignes.map(() => []);
+    for (const m of r.mots) {
+      const l = parLigne[m.g], dernier = l[l.length - 1];
+      if (dernier && /^[?:!;]$/.test(m.m)) { dernier.txt += '\u202f' + m.m; dernier.b = m.b; } else l.push({ txt: m.m, a: m.a, b: m.b });
+    }
+    const lignes = parLigne.map((l, g) => {
+      const e = el('', '', boite), p = r.titre ? e : e.appendChild(document.createElement('p'));
+      l.forEach((m, i) => { if (i) p.appendChild(document.createTextNode(' ')); m.e = span(p, m.txt); m.suite = l[i + 1] ? l[i + 1].a : m.b + 0.08; });
+      const suivante = parLigne[g + 1];
+      return { e, mots: l, a: l[0].a - 0.14, b: suivante ? suivante[0].a - 0.14 : r.fin + 0.45 };
+    });
+    if (r.titre) titres.push({ e: boite, mots: lignes.flatMap(l => l.mots), a: r.t - 0.4, b: repliques[k + 1].titre ? repliques[k + 1].t - 0.5 : r.fin + 1.3 });
+    else groupes.push(...lignes);
+  });
+  groupes.forEach((g, i) => { if (groupes[i + 1]) g.b = Math.min(g.b, groupes[i + 1].a - 0.02); });
+  const OR = [250, 187, 60], PAPIER = [239, 237, 232];
+  const allume = (ms, T) => {
+    for (const m of ms) {
+      const u = seg(T, m.a - 0.04, m.a + 0.06), v = seg(T, m.suite - 0.02, m.suite + 0.16);
+      const c = OR.map((x, i) => Math.round(lerp(lerp(PAPIER[i], x, u), PAPIER[i], v)));
+      m.e.style.color = `rgb(${c})`; m.e.style.opacity = lerp(0.62, 1, u);
+    }
+  };
+  const tMot = (k, i) => repliques[k].mots[i].a;
+  const tPuces = [6, 8, 10, 12].map(i => versScene(tMot(4, i)));
+  const tSort = tMot(11, 5), tSensible = tMot(16, 6), tNullePart = tMot(17, 5), tFin = 75.6;
+  const HOCHE = [tMot(3, 3), tMot(3, 9), tMot(16, 1), tMot(16, 6), tMot(18, 4)];
   const lieux = [['Chez vous', v3(-5.2, 0.5, -3.9), 14.2, 19.4], ['Chez vous', v3(-5.2, 0.5, -3.9), 86.2, 91.4], ['Le cloud', v3(NUAGE.x + 3.3, NUAGE.y + 1.4, NUAGE.z), 60.2, 66.0],
     ['Données confidentielles', v3(3.9, 2.05, -1.2), 30.5, 33.3], ['Données publiques', v3(-3.3, 1.5, -2.3), 48.4, 52.2]].map(([txt, p, a, b]) => ({ e: el('fa-lieu', txt), p, a, b }));
   const eclair = el('fa-voile'); eclair.style.background = `radial-gradient(circle at 50% 50%, #fff7e2 0%, ${P.or} 38%, #f3c96b 100%)`;
@@ -226,6 +249,10 @@ export async function setup(ctx, ui) {
   const cle = stage.keyLight({ color: '#fff0d8', intensity: 1.5, position: [-5, 10, 7], area: 9, mapSize: 2048 });
   const contre = new THREE.DirectionalLight('#9fb0ee', 1.1); contre.position.set(6, 5, -9); monde.add(contre);
   const lampe = new THREE.PointLight('#fff1d8', 0, 7, 1.8); monde.add(lampe);
+  const face = new THREE.DirectionalLight('#fff4dc', 0); monde.add(face, face.target);
+  const poussiere = new THREE.Points(new THREE.BufferGeometry(), new THREE.PointsMaterial({ color: '#b9c4f2', size: 0.035, transparent: true, opacity: 0.5, depthWrite: false, fog: false }));
+  { const pos = []; for (let i = 0; i < 700; i++) pos.push((R() * 2 - 1) * 11, 0.3 + R() * 8, 6 - R() * 28); poussiere.geometry.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); }
+  monde.add(poussiere);
 
   const mate = (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.82, metalness: 0, ...o });
   const lumiere = (color, k = 1.6) => new THREE.MeshBasicMaterial({ color: new THREE.Color(color).multiplyScalar(k), toneMapped: false, fog: false });
@@ -281,6 +308,7 @@ export async function setup(ctx, ui) {
   const filet = pose(new THREE.Mesh(new THREE.TorusGeometry(0.585, 0.014, 8, 96), lumiere(P.or, 0.2)), 0, 0, 0, anneau);
   const rideau = pose(new THREE.Mesh(new THREE.CircleGeometry(0.58, 64), new THREE.MeshBasicMaterial({ color: P.or, transparent: true, opacity: 0, side: THREE.DoubleSide, depthWrite: false, blending: THREE.AdditiveBlending, fog: false })), 0, 0, 0, anneau);
   const rayon = pose(new THREE.Mesh(new THREE.PlaneGeometry(0.012, 0.66), new THREE.MeshBasicMaterial({ color: new THREE.Color(P.or).multiplyScalar(2.4), transparent: true, opacity: 0, toneMapped: false, depthWrite: false, fog: false })), ANNEAU.x, 0.86, -1.19);
+  const aura = glow({ color: P.or, size: 1, opacity: 0 }); aura.scale.set(0.4, 1.6, 1); pose(aura, ANNEAU.x, ANNEAU.y, ANNEAU.z + 0.05);
   const socleAnneau = pose(new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.36, 0.08, 32), platre2), ANNEAU.x, 0.04, ANNEAU.z); socleAnneau.castShadow = socleAnneau.receiveShadow = true;
 
   pose(boite(1.5, 0.12, 0.5, platre2, 0.03), ETAGERE.x, 0.06, ETAGERE.z); pose(boite(1.5, 0.5, 0.06, platre, 0.02), ETAGERE.x, 0.3, ETAGERE.z - 0.24);
@@ -302,7 +330,7 @@ export async function setup(ctx, ui) {
   /* ---------- Alco ---------- */
   const alco = new THREE.Group(); monde.add(alco);
   const corps = new THREE.Group(); alco.add(corps);
-  const logo = createSolidLogo({ material: mat('or', { roughness: 0.3 }), depth: 0.27, bevel: 0.05 });
+  const logo = createSolidLogo({ material: mat('or', { roughness: 0.3 }), depth: 0.21, bevel: 0.05 });
   logo.group.scale.setScalar(0.47); corps.add(logo.group);
   const RA = 0.47 * 0.93;
   
@@ -336,7 +364,7 @@ export async function setup(ctx, ui) {
     if (fait) { g.fillStyle = P.encre; g.beginPath(); g.arc(790, 90, 50, 0, TAU); g.fill(); g.strokeStyle = P.or; g.lineWidth = 12; g.lineCap = 'round'; g.lineJoin = 'round'; g.beginPath(); g.moveTo(766, 92); g.lineTo(784, 110); g.lineTo(816, 72); g.stroke(); }
   });
   const CW = 0.9, CH = 0.58, geoFiche = new THREE.PlaneGeometry(CW, CH);
-  const AXE = v3(Math.sin(72 * DEG), 0, Math.cos(72 * DEG));
+  const AXE = v3(1, 0, 0);
   const planD = new THREE.Plane(AXE.clone(), -AXE.dot(ANNEAU)), planG = new THREE.Plane(AXE.clone().negate(), AXE.dot(ANNEAU));
   const fiche = (tex, plan) => { const m = new THREE.Mesh(geoFiche, new THREE.MeshBasicMaterial({ map: tex, color: '#e4e4e4', transparent: true, side: THREE.DoubleSide, clippingPlanes: plan ? [plan] : [], fog: false })); m.visible = false; monde.add(m); return m; };
   const double = (clair, anonyme) => { const g = new THREE.Group(); const a = fiche(clair, planD), b = fiche(anonyme, planG); g.add(a, b); a.visible = b.visible = true; g.visible = false; monde.add(g); return g; };
@@ -361,7 +389,8 @@ export async function setup(ctx, ui) {
   const etincelle = glow({ color: P.or, size: 0.35, opacity: 0 }); monde.add(etincelle);
 
   /* ---------- le temps ---------- */
-  const tmp = new THREE.Vector3(), tmp2 = new THREE.Vector3();
+  const tmp = new THREE.Vector3(), tmp2 = new THREE.Vector3(), tmp3 = new THREE.Vector3(), tmp4 = new THREE.Vector3();
+  const creneau = (x, a, b, c, d) => Math.min(smooth(seg(x, a, b)), 1 - smooth(seg(x, c, d)));
   const bez = (a, b, h, u, out = new THREE.Vector3()) => out.copy(a).lerp(b, u).setY(lerp(a.y, b.y, u) + h * 4 * u * (1 - u));
   const uColis = t => t < 55 ? 0 : t < 56.7 ? uPorte * 0.86 * smooth(seg(t, 55, 56.7)) : t < 58.6 ? lerp(uPorte * 0.86, uPorte * 1.2, seg(t, 56.7, 58.6)) : t < 61.6 ? lerp(uPorte * 1.2, 1, inOutCubic(seg(t, 58.6, 61.6))) : t < 66.2 ? 1 : t < 68.6 ? 1 - inOutCubic(seg(t, 66.2, 68.6)) : 0;
 
@@ -384,7 +413,8 @@ export async function setup(ctx, ui) {
     return lerp(de, vers, outBack(seg(t, a, a + 0.5), 1.1));
   }
 
-  function update(t) {
+  function update(T) {
+    const t = versScene(T);
     const terreVue = t < CUT, fin = t >= FIN;
     terre.visible = terreVue; monde.visible = !terreVue; cle.visible = !terreVue;
     scene.fog.near = fin ? 200 : 22; scene.fog.far = fin ? 400 : 95;
@@ -392,8 +422,14 @@ export async function setup(ctx, ui) {
     /* caméra */
     const c = hermite(terreVue ? CAM_TERRE : CAM, t, 6);
     const dr = terreVue ? 0.05 : 0.035;
-    camera.position.set(c[0] + noise3(t * 0.22, 1, 0) * dr, c[1] + noise3(t * 0.2, 5, 2) * dr, c[2]);
-    camera.lookAt(c[3], c[4], c[5]);
+    camera.position.set(c[0] + noise3(T * 0.22, 1, 0) * dr, c[1] + noise3(T * 0.2, 5, 2) * dr, c[2]);
+    const vise = tmp3.set(c[3], c[4], c[5]);
+    const suitColis = Math.max(creneau(t, 58.4, 59.3, 60.8, 61.8), creneau(t, 66.3, 66.9, 67.5, 68.4));
+    if (suitColis > 0) vise.lerp(route.getPointAt(clamp(uColis(t), 0, 1), tmp), 0.8 * suitColis);
+    const suitFiches = creneau(t, 73.1, 73.7, 74.7, 75.4);
+    if (suitFiches > 0) vise.lerp(bez(tmp.set(3.02, 0.86, -1.2), tmp2.set(ECRAN.x + 0.05, ECRAN.y, ECRAN.z + 0.1), 1.2, smooth(seg(t, 73.7, 74.95)), tmp4), 0.65 * suitFiches);
+    camera.lookAt(vise);
+    poussiere.rotation.y = T * 0.006; poussiere.position.y = 0.04 * Math.sin(T * 0.3);
 
     /* Terre */
     if (terreVue) {
@@ -408,7 +444,8 @@ export async function setup(ctx, ui) {
     /* le périmètre */
     const trace = smoother(seg(t, 12.9, 15.4));
     trait.geometry.setDrawRange(0, Math.floor(NTRAIT * trace / 6) * 6);
-    mur.material.uniforms.force.value = 0.1 * smooth(seg(t, 15, 16.5)) + 0.2 * Math.exp(-Math.pow((t - 57.7) / 1.2, 2)) + 0.26 * smooth(seg(t, 85.4, 87.5));
+    mur.material.uniforms.force.value = 0.1 * smooth(seg(t, 15, 16.5)) + 0.2 * Math.exp(-Math.pow((t - 57.7) / 1.2, 2)) + 0.26 * smooth(seg(t, 85.4, 87.5))
+      + 0.3 * Math.exp(-Math.pow((T - tSort) / 0.9, 2)) + 0.22 * Math.exp(-Math.pow((T - tSensible) / 0.6, 2)) + 0.24 * Math.exp(-Math.pow((T - tNullePart) / 0.7, 2)) + 0.3 * Math.exp(-Math.pow((t - 29.4) / 0.5, 2));
     diodes.forEach((d, i) => d.scale.setScalar(0.6 + 0.6 * (Math.sin(t * 6 + i * 2.1) > 0.2 ? 1 : 0.2)));
 
     /* Alco */
@@ -416,7 +453,8 @@ export async function setup(ctx, ui) {
     const nait = spring(seg(t, 15.5, 16.7), 9, 0.42);
     let ay = A.p[1] + A.saut, sy = 1, lean = 0, yaw = regard(t) * DEG, roul = A.roul, bascule = 0;
     if (A.phi >= 0) sy = 1 - 0.2 * Math.exp(-Math.pow(A.phi / 0.13, 2)) - 0.2 * Math.exp(-Math.pow((1 - A.phi) / 0.13, 2)) + 0.14 * Math.sin(Math.PI * A.phi);
-    else { sy = 1 + 0.018 * Math.sin(t * 2.6); ay += 0.012 * Math.sin(t * 2.6); }
+    else { sy = 1 + 0.02 * Math.sin(T * 2.6); ay += 0.014 * Math.sin(T * 2.6); }
+    for (const tn of HOCHE) { const u = seg(T, tn, tn + 0.55); if (u > 0 && u < 1) { lean += 0.24 * Math.sin(Math.PI * u); sy -= 0.05 * Math.sin(Math.PI * u); } }
     for (const tn of [22.3, 33.9, 46.4, 76.6]) { const u = seg(t, tn, tn + 0.7); if (u > 0 && u < 1) { lean += 0.3 * Math.sin(Math.PI * u); sy -= 0.07 * Math.sin(Math.PI * u); } }
     if (t > 29.22 && t < 29.45) sy -= 0.12 * Math.sin(Math.PI * seg(t, 29.22, 29.45));
     yaw += 0.42 * Math.sin((t - 30.2) * 13) * Math.min(seg(t, 30.2, 30.5), 1 - seg(t, 31.3, 31.9));
@@ -434,11 +472,13 @@ export async function setup(ctx, ui) {
     } else {
       const u = seg(t, FIN, FIN + 1.4), e = spring(u, 8, 0.5);
       camera.position.set(0, LOIN, 9); camera.lookAt(0, LOIN, 0);
-      alco.position.set(-1.12, LOIN + 0.02 - 0.6, 0); alco.rotation.set(0, (1 - e) * -1.4 + 0.1 * Math.sin((t - FIN) * 0.9), 0); alco.scale.setScalar(1.36 * Math.max(0.001, e));
+      alco.position.set(-1.12, LOIN + 0.02 - 0.6, 0); alco.rotation.set(0, (1 - e) * -0.7 + 0.1 * Math.sin((T - tFin) * 0.9), 0); alco.scale.setScalar(1.36 * Math.max(0.001, e));
       corps.position.set(0, RA, 0); corps.rotation.set(0, 0, -90 * (1 - smoother(u)) * DEG);
-      lampe.position.set(-2.5, LOIN + 2, 4); lampe.intensity = 26;
+      lampe.position.set(-2.5, LOIN + 2, 4); lampe.intensity = 13;
+      face.position.set(-3, LOIN + 3, 9); face.target.position.set(-1.12, LOIN, 0);
     }
 
+    face.intensity = fin ? 1.5 : 0;
     camera.updateMatrixWorld();
 
     /* le coffre et le refus */
@@ -451,7 +491,8 @@ export async function setup(ctx, ui) {
     /* l'autre modèle */
     const eveil = Math.max(Math.min(smooth(seg(t, 34.7, 35.6)), 1 - smooth(seg(t, 45.6, 46.6))), Math.min(smooth(seg(t, 69.2, 69.9)), 1 - smooth(seg(t, 73.6, 74.6))), 0.5 * Math.min(smooth(seg(t, 78.2, 78.6)), 1 - smooth(seg(t, 79, 79.5))));
     anneau.position.y = lerp(0.8, ANNEAU.y, eveil) + 0.02 * Math.sin(t * 2.1) * eveil;
-    anneau.rotation.set(0, (72 - 48 * (1 - eveil)) * DEG, (1 - eveil) * 0.2);
+    const dePres = Math.max(creneau(t, 36.8, 38.3, 43.5, 44.8), creneau(t, 69.2, 69.9, 72.9, 73.7));
+    anneau.rotation.set(0, (lerp(72, 90, dePres) - 48 * (1 - eveil)) * DEG, (1 - eveil) * 0.2);
     filet.material.color.set(P.or).multiplyScalar(0.25 + 1.9 * eveil);
     const appel = seg(t, 34.0, 34.7);
     etincelle.material.opacity = appel > 0 && appel < 1 ? 1 : 0;
@@ -522,23 +563,35 @@ export async function setup(ctx, ui) {
       if (t > 70.8 && t < 72.5 && Math.abs(x - ANNEAU.x) < 0.5) passe = 1;
       heros.position.set(x, 0.86, -1.2); heros.scale.setScalar(t < 70.4 ? outBack(seg(t, 69.8, 70.3)) : 1 - 0.999 * smooth(seg(t, 73.0, 73.4)));
     }
-    rideau.material.opacity = 0.05 * eveil; rayon.material.opacity = passe;
+    rideau.material.opacity = 0.05 * eveil; rayon.material.opacity = passe; aura.material.opacity = 0.4 * passe * (0.8 + 0.2 * Math.sin(T * 22));
     dalleEcran.material.color.setScalar(1 + 1.2 * Math.max(Math.exp(-Math.pow((t - 20) / 0.4, 2)), smooth(seg(t, 74.2, 75.2)) * (1 - seg(t, 76.4, 77.2)), Math.exp(-Math.pow((t - 77.4) / 0.3, 2)), Math.exp(-Math.pow((t - 81.2) / 0.4, 2))));
 
     /* le mail */
     const aller = smooth(seg(t, 78.1, 78.9)), retour = smooth(seg(t, 80.5, 81.3)), fait = t > 79.8;
-    const mp = bez(tmp.set(ECRAN.x + 0.1, ECRAN.y, ECRAN.z + 0.1), tmp2.set(-1.0, 1.6, 0.3), 0.8, aller - retour, mail.position);
+    const mp = bez(tmp.set(ECRAN.x + 0.1, ECRAN.y, ECRAN.z + 0.1), tmp2.set(-1.7, 1.85, 2.0), 0.8, aller - retour, mail.position);
     mailFait.position.copy(mp);
-    const ms = (t > 78.1 && t < 81.3 ? lerp(0.25, 0.8, aller - retour) : 0.001) * (1 + 0.25 * Math.exp(-Math.pow((t - 79.85) / 0.15, 2)));
+    const ms = (t > 78.1 && t < 81.3 ? lerp(0.25, 1.05, aller - retour) : 0.001) * (1 + 0.25 * Math.exp(-Math.pow((t - 79.85) / 0.15, 2)));
     mail.scale.setScalar(ms); mailFait.scale.setScalar(ms); mail.visible = t > 78.1 && !fait; mailFait.visible = fait && t < 81.3;
     mail.rotation.set(0, 0.2, 0); mailFait.rotation.set(0, 0.2, 0);
 
     /* les textes */
-    LEGENDES.forEach(([a, b, , cls], i) => { const o = fondu(t, a, b), e = legendes[i]; e.style.opacity = o; e.style.transform = `translateY(${(cls ? -50 : 0)}% ) translateY(${(1 - smooth(seg(t, a, a + 0.6))) * 16}px)`; e.style.filter = o < 1 && t < a + 0.6 ? `blur(${(1 - o) * 6}px)` : 'none'; e.style.display = o > 0 ? 'block' : 'none'; });
+    for (const r of titres) {
+      const o = fondu(T, r.a, r.b, 0.5, 0.4);
+      r.e.style.display = o > 0 ? 'block' : 'none'; r.e.style.opacity = o;
+      r.e.style.transform = `translateY(-50%) translateY(${(1 - smooth(seg(T, r.a, r.a + 0.6))) * 16}px)`;
+      r.e.style.filter = o < 1 && T < r.a + 0.6 ? `blur(${(1 - o) * 6}px)` : 'none';
+      if (o > 0) allume(r.mots, T);
+    }
+    for (const g of groupes) {
+      const o = fondu(T, g.a, g.b, 0.16, 0.12);
+      g.e.style.display = o > 0 ? 'block' : 'none'; g.e.style.opacity = o;
+      g.e.style.transform = `translateY(${(1 - smooth(seg(T, g.a, g.a + 0.2))) * 10}px)`;
+      if (o > 0) allume(g.mots, T);
+    }
     const [bx, by] = ecran(tmp.set(ECRAN.x - 0.45, ECRAN.y + 0.78, ECRAN.z));
     BULLES.forEach(([a, b], i) => { const o = fondu(t, a, b, 0.3, 0.3), e = bulles[i]; e.style.display = o > 0 ? 'block' : 'none'; e.style.opacity = o; e.style.transform = `translate(${Math.max(60, bx)}px, ${by}px) translateY(-100%) scale(${0.7 + 0.3 * outBack(seg(t, a, a + 0.45))})`; });
     puces.forEach((e, i) => {
-      const a = 23.1 + i * 0.3, o = fondu(t, a, 30.4, 0.35, 0.5) * (t > 29.4 ? lerp(1, 0.45, seg(t, 29.4, 29.8)) : 1);
+      const a = tPuces[i], o = fondu(t, a, 30.4, 0.25, 0.5) * (t > 29.4 ? lerp(1, 0.45, seg(t, 29.4, 29.8)) : 1);
       const [x, y] = ecran(tmp.set(A.p[0], ay + 1.2 + (i < 2 ? 0.3 : 0), A.p[2]));
       const sec = t > 29.3 ? 9 * Math.sin((t - 29.3) * 40 + i) * Math.exp(-(t - 29.3) * 5) : 0;
       e.style.display = o > 0 ? 'block' : 'none'; e.style.opacity = o; e.style.borderColor = t > 29.5 ? P.gris : P.or;
@@ -546,7 +599,7 @@ export async function setup(ctx, ui) {
     });
     lieux.forEach(({ e, p, a, b }) => { const o = fondu(t, a, b), [x, y] = ecran(p); e.style.display = o > 0 ? 'block' : 'none'; e.style.opacity = o * 0.95; e.style.transform = `translate(${x}px, ${y}px)`; });
     bas.style.opacity = t < CUT ? 0 : 1 - seg(t, FIN - 0.6, FIN);
-    voile.style.opacity = Math.min(smooth(seg(t, FIN - 0.8, FIN - 0.05)), 1 - smooth(seg(t, FIN, FIN + 0.7)));
+    voile.style.opacity = Math.min(smooth(seg(t, FIN - 0.8, FIN - 0.05)), 1 - smooth(seg(t, FIN + 0.12, FIN + 0.8)));
     nom.style.opacity = smooth(seg(t, FIN + 0.5, FIN + 1.3));
     nom.firstChild.style.transform = `translateX(${(1 - outCubic(seg(t, FIN + 0.4, FIN + 1.5))) * 40}px)`;
     nom.lastChild.style.opacity = smooth(seg(t, FIN + 1.6, FIN + 2.4));
