@@ -3,7 +3,8 @@ import sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from v3lib import *
 from scenes import CLAIRE, CLAIRE_A, HUGO, HUGO_B, trail
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFont, ImageFilter
+import numpy as np
 
 RP = 8.0
 HOME = Vector((0.0, -1.0, 1.75))
@@ -382,3 +383,42 @@ def dc5(cam, tgt, lens, focus, fstop=4.0):
     L = 60 * 1.26
     fog(size=(70, L + 40, 9.5), loc=(0, L / 2, 4.6), density=0.006, color='#9fb6e8', aniso=0.3)
     camera(tuple(cam), tuple(tgt), lens=lens, fstop=fstop, focus=tuple(focus))
+
+
+def voie_lactee(w=3840, h=2160, seed=7):
+    out = os.path.join(UI, 'voie-lactee.png'); os.makedirs(UI, exist_ok=True)
+    rng = np.random.default_rng(seed)
+    def bruit(octaves, base=6):
+        a = np.zeros((h, w), np.float32)
+        for o in range(octaves):
+            n = base * 2 ** o
+            g = Image.fromarray((rng.random((max(2, n * h // w), n)) * 255).astype(np.uint8)).resize((w, h), Image.BICUBIC)
+            a += np.asarray(g, np.float32) / 255 / 2 ** o
+        return a / a.max()
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+    th = np.radians(-17); cx, cy = w * 0.5, h * 0.36
+    d = (-(xx - cx) * np.sin(th) + (yy - cy) * np.cos(th)) / h
+    along = ((xx - cx) * np.cos(th) + (yy - cy) * np.sin(th)) / w
+    d = d + 0.05 * (bruit(3, 3) - 0.5)
+    large = np.exp(-(d / 0.2) ** 2); coeur = np.exp(-(d / 0.07) ** 2) * np.exp(-((along + 0.12) / 0.45) ** 2)
+    nuee = bruit(6) ** 1.6
+    voile = np.clip((bruit(6, 5) - 0.42) * 3.2, 0, 1) * np.exp(-((d - 0.012) / 0.05) ** 2)
+    lum = (0.24 * large + 0.85 * coeur) * (0.35 + 0.9 * nuee) * (1 - 0.8 * voile)
+    froid = np.array([0.55, 0.68, 1.0], np.float32); chaud = np.array([1.0, 0.88, 0.68], np.float32)
+    k = np.clip(coeur * 1.3, 0, 1)[..., None]
+    img = lum[..., None] * (froid * (1 - k) + chaud * k) + np.array([0.012, 0.018, 0.042], np.float32)
+    dens = 0.25 + 2.2 * large * (1 - 0.6 * voile)
+    semis = np.zeros((h, w, 3), np.float32)
+    n = 60000
+    px = rng.integers(0, w, n * 3); py = rng.integers(0, h, n * 3)
+    garde = rng.random(n * 3) * 2.5 < dens[py, px]
+    px, py = px[garde], py[garde]
+    b = np.minimum(0.12 * rng.pareto(1.5, len(px)) + 0.08, 1.0)
+    t = rng.random(len(px))[:, None]
+    semis[py, px] = b[:, None] * (np.array([0.75, 0.84, 1.0]) * (1 - t) + np.array([1.0, 0.9, 0.76]) * t)
+    s8 = Image.fromarray((np.clip(semis, 0, 1) * 255).astype(np.uint8))
+    gros = np.asarray(Image.fromarray((np.clip(semis - 0.35, 0, 1) * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(3)), np.float32) / 255 * 4
+    fin_ = np.asarray(s8.filter(ImageFilter.GaussianBlur(0.7)), np.float32) / 255 * 1.6
+    img = np.clip(img + fin_ + gros, 0, 0.92)
+    Image.fromarray((img * 255).astype(np.uint8)).save(out)
+    return out

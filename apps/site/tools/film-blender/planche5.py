@@ -23,9 +23,9 @@ PLANS = [
     (17, 1.5, 'Le retour', '« Les brouillons reviennent, »', 'Le paquet repasse le périmètre d’or, Alco l’attend.'),
     (18, 2.5, 'Les vrais noms', '« les vrais noms reprennent leur place, »', '« Bonjour Cliente A, » redevient « Bonjour Madame Aubrun, ».'),
     (19, 2.5, 'La réponse par Teams', '« et la réponse arrive là où on l’a demandée. »', 'Alco remet les dix brouillons à Teams, qui les porte à la personne.'),
-    (20, 3.5, 'Le mail', '« Un mail à réécrire ? L’agent s’en charge seul, rien ne sort. »', 'Seconde demande par Teams : il réécrit le mail avec Outlook, sur place.'),
+    (20, 3.5, 'Le mail', '« Une demande non complexe ? L’agent peut s’en charger en local, sans sortir de chez vous. »', 'Seconde demande par Teams : il réécrit le mail avec Outlook, sur place.'),
     (21, 3.0, 'Chez vous, fin', '« Vos données restent chez vous. Et le travail est fait. »', 'La caméra s’élève, le périmètre d’or se referme en dôme.'),
-    (22, 2.0, 'Alcoria', '(musique)', 'Le symbole se pose à côté du nom.'),
+    (22, 2.0, 'Alcoria', '(musique)', 'Le symbole se pose à côté du nom, devant la Voie lactée.'),
 ]
 
 if __name__ == '__main__':

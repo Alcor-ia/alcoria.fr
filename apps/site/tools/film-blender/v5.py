@@ -218,15 +218,15 @@ def p15():
 
 
 def p16():
-    cam = V3(0.7, 2.6, 2.75); c = V3(0, 6.4, 1.95)
-    dc5(cam, c + Z(0.1), 21, c, fstop=5.6)
+    cam = V3(0.25, 2.6, 2.75); c = V3(0, 6.4, 1.95)
+    dc5(cam, c + Z(0.1), 21, c, fstop=8)
     hellos = ['Bonjour Cliente A,', 'Bonjour Client B,', 'Bonjour Cliente C,', 'Bonjour Client D,', 'Bonjour Cliente E,']
     bodies = [('Nous avons annulé le second', 'prélèvement. Vous serez', 'remboursée sous cinq jours.'), ('Votre colis est arrivé abîmé :', 'nous vous en renvoyons un', 'dès demain.')]
     for k in range(10):
-        col, row = k % 5, k // 5
-        q = c + V3((col - 2) * 1.3 + 0.4 * row, row * 2.2 - 0.6, (1 - row) * 1.0 + 0.04 * col - 0.25)
-        sheet(f'brouillon{k}', ui_draft(k + 1, hellos[k % 5], True, bodies[k % 2]), 1.2, tuple(q), rz=facing(q, cam), tilt=12, emit=0.12)
-    trail('ecriture', [(0, 40, 4.6), (0.2, 20, 3.6), tuple(c + V3(0.3, 1.5, 0.9))], color=srgb('#b9cbff'), strength=1.8, radius=0.012)
+        r, side = k // 2, (-1, 1)[k % 2]
+        q = V3(side * 0.72, 5.6 + 1.6 * r, 1.45 + 0.66 * r + 0.05 * r * r)
+        sheet(f'brouillon{k}', ui_draft(k + 1, hellos[k % 5], True, bodies[k % 2]), 1.2, tuple(q), rz=facing(q, cam), tilt=10, emit=0.12)
+    trail('ecriture', [(0, 60, 7.4), (0, 30, 7.0), (0, 14, 6.2)], color=srgb('#b9cbff'), strength=1.8, radius=0.012)
     area('brouillons-cle', tuple(cam + V3(0, -1, 1.5)), tuple(c), 150, size=3, color='#fff1d6')
 
 
@@ -237,11 +237,12 @@ def p17():
     w = pol(236, RP, 2.15)
     cam = pol(238, 14.2, 1.75) + V3(3.2, 0, 0)
     pk = w + (Vector(cam) - w).normalized() * 0.3
+    u = (Vector(cam) - w).normalized(); side = Vector((-u.y, u.x, 0))
     for i in range(3):
-        q = pk + V3(0.3 * i - 0.3, 0.3 * i - 0.3, 0.42 - 0.42 * i)
-        sheet(f'retour{i}', ui_draft(i + 1, ['Bonjour Cliente A,', 'Bonjour Client B,', 'Bonjour Cliente C,'][i], True), 1.5, tuple(q), rz=facing(q, cam), roll=-5 + 5 * i, emit=0.12)
-    capsule(pk, 1.15, strength=0.7)
-    trail('retour', [tuple(pk * 5 + Z(40)), tuple(pk * 2.2 + Z(9)), tuple(pk + (pk.normalized() * 1.2))], color=ORPALE, radius=0.012, strength=1.6)
+        q = pk + u * (0.3 * i - 0.3) + side * (0.16 * i - 0.16) + Z(0.5 - 0.5 * i)
+        sheet(f'retour{i}', ui_draft(i + 1, ['Bonjour Cliente A,', 'Bonjour Client B,', 'Bonjour Cliente C,'][i], True), 1.3, tuple(q), rz=facing(q, cam), emit=0.12)
+    capsule(pk, 1.5, strength=0.7)
+    trail('retour', [tuple(pk * 5 + Z(40)), tuple(pk * 2.2 + Z(9)), tuple(pk - u * 0.8 + Z(1.45))], color=ORPALE, radius=0.012, strength=1.6)
     trail('retour2', [tuple(pk), (-2.6, -3.6, 2.5), (HOME[0] - 0.7, HOME[1] - 0.5, 2.0)], color=OR, radius=0.012, strength=2.2)
     A5(HOME, tuple(pk), nod=-6, roll=6, heart=1.3, cam=cam)
     key(HOME, e=0.9)
@@ -295,9 +296,10 @@ def p21():
 
 
 def p22():
-    world_gradient(top='#1c2a5c', horizon='#0e1733', strength=1.0)
-    plane('sol', 400, 400, (0, 0, 0), mat('sol-fin', srgb('#101a40'), rough=0.7))
-    al = (-2.15, 0, 1.55)
+    world_gradient(top='#05070f', horizon='#05070f', strength=0.25)
+    ciel = plane('voie-lactee', 46, 46 * 9 / 16, (0, 42, 1.6), image_mat('voie-lactee', voie_lactee(), emit=1.0, rough=1.0), rot=(D(90), 0, 0))
+    ciel.visible_shadow = False
+    al = (-2.15, 0, 1.75)
     alco2(size=2.3, loc=al, rot=(D(-6), 0, D(-8)), heart='#FFCB6B', heart_strength=1.1, light=1.5)
     area('cle', (-5, -7, 6), al, 480, size=5, color='#fff1d6')
     area('rim', (2, 4, 4), al, 420, size=3, color='#FABB3C')
