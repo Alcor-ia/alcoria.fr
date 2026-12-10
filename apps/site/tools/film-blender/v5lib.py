@@ -266,7 +266,7 @@ def perimeter5(dome=False, wall=0.9):
     w.data.materials.append(mat('perim-mur', OR, rough=0.2, alpha=0.09, emit=OR, emit_strength=0.5))
     if dome:
         bpy.ops.mesh.primitive_uv_sphere_add(radius=RP, segments=128, ring_count=64, location=(0, 0, 0.2))
-        d = bpy.context.object; d.name = 'perim-dome'; smooth(d, 180); d.scale = (1, 1, 0.72); d.visible_shadow = False
+        d = bpy.context.object; d.name = 'perim-dome'; smooth(d, 180); d.scale = (1, 1, 1.25); d.visible_shadow = False
         d.data.materials.append(fresnel_shell('perim-dome', OR, strength=1.5, power=2.2, base_alpha=0.03))
 
 

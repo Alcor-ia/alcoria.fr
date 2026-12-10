@@ -240,7 +240,7 @@ def p17():
     u = (Vector(cam) - w).normalized(); side = Vector((-u.y, u.x, 0))
     for i in range(3):
         q = pk + u * (0.3 * i - 0.3) + side * (0.16 * i - 0.16) + Z(0.5 - 0.5 * i)
-        sheet(f'retour{i}', ui_draft(i + 1, ['Bonjour Cliente A,', 'Bonjour Client B,', 'Bonjour Cliente C,'][i], True), 1.3, tuple(q), rz=facing(q, cam), emit=0.12)
+        sheet(f'brouillon-retour{i}', ui_draft(i + 1, ['Bonjour Cliente A,', 'Bonjour Client B,', 'Bonjour Cliente C,'][i], True), 1.3, tuple(q), rz=facing(q, cam), emit=0.12)
     capsule(pk, 1.5, strength=0.7)
     trail('retour', [tuple(pk * 5 + Z(40)), tuple(pk * 2.2 + Z(9)), tuple(pk - u * 0.8 + Z(1.45))], color=ORPALE, radius=0.012, strength=1.6)
     trail('retour2', [tuple(pk), (-2.6, -3.6, 2.5), (HOME[0] - 0.7, HOME[1] - 0.5, 2.0)], color=OR, radius=0.012, strength=2.2)
@@ -274,13 +274,13 @@ def p19():
 def p20():
     lieu(skip=('teams', 'outlook'))
     cam = (0.1, -7.6, 2.3)
-    t = V3(-2.5, -1.7, 2.85); s = V3(-1.45, -2.0, 3.72); o = V3(1.8, -1.5, 3.3); m = V3(1.6, -2.5, 1.85)
+    t = V3(-2.5, -1.7, 2.85); s = V3(-1.45, -2.0, 3.72); o = V3(1.8, -1.5, 3.3); m = V3(1.15, -2.6, 1.8)
     app('teams', t, rz=facing(t, cam), size=0.95, tilt=-5, roll=10, emit=0.14)
     sheet('message', ui_msg('msg-mail', ['Réécris ce mail.'], size=96), 1.75, s, rz=facing(s, cam), roll=-2, emit=0.12)
     app('outlook', o, rz=facing(o, cam), size=1.15, tilt=-6, roll=-9, emit=0.14)
     mail = ['Bonjour Madame Aubrun,', '', 'Vous avez été prélevée deux fois, par erreur.', 'Nous avons annulé le second prélèvement.', 'Vous serez remboursée sous cinq jours.']
-    sheet('mail', ui_mail('mail', mail, done=True), 2.0, m, rz=facing(m, cam) + D(-6), emit=0.12)
-    A5(HOME + Vector((-0.55, 0, 0)), tuple(m), nod=-5, roll=-8, heart=1.3, cam=cam)
+    sheet('mail', ui_mail('mail', mail, done=True), 1.8, m, rz=facing(m, cam) + D(-6), emit=0.12)
+    A5(HOME + Vector((-0.95, 0.1, 0)), tuple(m), nod=-5, roll=-8, heart=1.3, cam=cam)
     trail('seul', [tuple(o + V3(-0.3, -0.1, -0.5)), (1.2, -1.6, 2.4), (-0.1, -1.4, 2.0)], color=OR, radius=0.01, strength=2.2)
     key(HOME, e=0.9)
     area('mail-cle', tuple(Vector(cam) + V3(2, 0, 2.5)), tuple(m), 380, size=3, color='#fff1d6')
@@ -291,7 +291,7 @@ def p21():
     lieu(dome=True, amb=1.15)
     A5(HOME, (0, -30), size=1.9, nod=-14, heart=1.3)
     key(HOME, size=1.9, e=1.0)
-    camera((0, -23.5, 10.5), (0, 0.6, 1.3), lens=33, fstop=5.6, focus=HOME)
+    camera((0, -30, 12), (0, 0.6, 3.0), lens=33, fstop=5.6, focus=HOME)
     POST['fn'] = lambda p: overlay_text(p, ['Vos données restent chez vous.'], 936, size=54, accent={'chez': ORC, 'vous': ORC})
 
 
