@@ -510,7 +510,6 @@ def a22(p):
     p.echelle('alco', 0.55, 1.0, 0.0, 1.0, rebond)
     p.flotte('alco', amp=0.04, per=2.6, balance=1.0)
     p.lueur('alco-coeur', lambda t: 0.5 + 0.5 * part(t, 0.6, 1.3) + 0.15 * math.sin(t * 4))
-    p.part_vers('voie-lactee', (1.6, 0, 0.3), 0.0, p.T, lin)
     p.camera(recul=1.2, t0=0, t1=p.T, e=sortie)
     fn = v5.POST.pop('fn')
     p.texte(fn, 0.9, 0.6)

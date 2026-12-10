@@ -320,6 +320,10 @@ def dome5():
     r += 0.6
     bpy.ops.mesh.primitive_uv_sphere_add(radius=r, segments=128, ring_count=64, location=tuple(c))
     d = bpy.context.object; d.name = 'perim-dome'; smooth(d, 180); d.visible_shadow = False
+    import bmesh
+    bm = bmesh.new(); bm.from_mesh(d.data)
+    bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.co.z < -1e-4], context='VERTS')
+    bm.to_mesh(d.data); bm.free()
     d.data.materials.append(fresnel_shell('perim-dome', OR, strength=1.3, power=2.4, base_alpha=0.035))
     trait = emission('dome-trait', ORPALE, 0.8)
     def cercle(nom, rayon, loc, rot):
@@ -327,7 +331,13 @@ def dome5():
         o = bpy.context.object; o.name = nom; o.data.resolution_u = 48; o.data.bevel_depth = 0.016; o.data.bevel_resolution = 2
         o.data.materials.append(trait); o.visible_shadow = False; o.parent = d
     for i in range(6):
-        cercle(f'dome-meridien{i}', r, (0, 0, 0), (D(90), 0, D(30 * i)))
+        cu = bpy.data.curves.new(f'dome-meridien{i}', 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = 0.016; cu.bevel_resolution = 2
+        sp = cu.splines.new('POLY'); sp.points.add(96)
+        for k, pt in enumerate(sp.points):
+            a = math.pi * k / 96
+            pt.co = (r * math.cos(a), 0, r * math.sin(a), 1)
+        o = link(bpy.data.objects.new(f'dome-meridien{i}', cu)); o.rotation_euler = (0, 0, D(30 * i))
+        cu.materials.append(trait); o.visible_shadow = False; o.parent = d
     for i, el in enumerate((30, 60)):
         cercle(f'dome-parallele{i}', r * math.cos(D(el)), (0, 0, r * math.sin(D(el))), (0, 0, 0))
     t = torus('dome-sol', r, 0.05, (0, 0, -0.16), emission('dome-sol', OR, 2.4), seg=256, mseg=8); t.parent = d
@@ -335,24 +345,11 @@ def dome5():
 
 
 def ciel_fond():
-    """Equirect night sky from assets/voie-lactee-fond.png: the picture over the front half, mirrored behind, fine stars on top."""
-    out = os.path.join(UI, 'ciel-fond.png')
-    if os.path.exists(out):
-        return out
-    os.makedirs(UI, exist_ok=True)
-    W, H = 4096, 2048
-    im = Image.open(A('voie-lactee-fond.png')).convert('RGB').resize((W // 2, 1152), Image.LANCZOS)
-    fond = np.asarray(im, np.float32)[-40:].mean(axis=(0, 1))
-    eq = Image.new('RGB', (W, H), tuple(int(v) for v in fond))
-    eq.paste(im, (0, 45)); eq.paste(im.transpose(Image.FLIP_LEFT_RIGHT), (W // 2, 45))
-    a = np.asarray(eq, np.float32) / 255
-    rng = np.random.default_rng(3)
-    n = 9000
-    px = rng.integers(0, W, n); py = rng.integers(0, 1300, n)
-    b = np.minimum(0.1 * rng.pareto(1.6, n) + 0.06, 0.8)
-    semis = np.zeros((H, W, 3), np.float32); semis[py, px] = b[:, None] * np.array([0.85, 0.9, 1.0])
-    s = np.asarray(Image.fromarray((semis * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(0.8)), np.float32) / 255 * 2.2
-    Image.fromarray((np.clip(a + s, 0, 1) * 255).astype(np.uint8)).save(out)
+    out = os.path.join(UI, 'ciel-calcule.png')
+    if not os.path.exists(out):
+        import voie_lactee
+        os.makedirs(UI, exist_ok=True)
+        voie_lactee.ciel(8192).save(out)
     return out
 
 
@@ -372,8 +369,7 @@ def ciel_monde(top, horizon, strength, ciel=1.0, teinte=0.25):
 
 
 def lieu(open_deg=0.0, inside=0.5, skip=(), dome=False, amb=1.0, sent_look=(0, 0), sent=True, sent_heart=1.2, vault_label=True, wall=0.9):
-    ciel_monde('#2c4084', '#141f48', 1.25 * amb)
-    plane('sol', 600, 600, (0, 0, 0), mat('sol', srgb('#17234f'), rough=0.5))
+    ciel_monde('#2c4084', '#141f48', 1.25 * amb, ciel=0.55, teinte=0.04)
     cyl('estrade', RP + 0.35, 0.2, (0, 0, 0.1), mat('estrade', srgb('#1c2a5c'), rough=0.45, metal=0.1), bevel=0.04, verts=192)
     cyl('tapis', 2.3, 0.04, (0, -1.0, 0.21), mat('tapis', srgb('#1f2e64'), rough=0.55), verts=128)
     torus('tapis-or', 2.3, 0.012, (0, -1.0, 0.235), emission('tapis-or', ORPALE, 1.4), seg=128, mseg=8)

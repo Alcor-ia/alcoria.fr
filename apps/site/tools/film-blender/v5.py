@@ -311,9 +311,7 @@ def p21():
 
 
 def p22():
-    world_gradient(top='#05070f', horizon='#05070f', strength=0.25)
-    ciel = plane('voie-lactee', 46, 46 * 9 / 16, (0, 42, 1.6), image_mat('voie-lactee', os.environ.get('VL') or A('voie-lactee-fin.png'), emit=float(os.environ.get('VLE', 1.6)), rough=1.0), rot=(D(90), 0, 0))
-    ciel.visible_shadow = False
+    ciel_monde('#05070f', '#05070f', 0.25, ciel=0.9, teinte=0.0)
     al = (-2.15, 0, 1.75)
     alco2(size=2.3, loc=al, rot=(D(-6), 0, D(-8)), heart='#FFCB6B', heart_strength=1.1, light=1.5)
     area('cle', (-5, -7, 6), al, 480, size=5, color='#fff1d6')
