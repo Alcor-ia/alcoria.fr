@@ -41,6 +41,13 @@ def tame(cap=3.0):
                 s.default_value = cap
 
 
+def vue(nom=None):
+    v = bpy.context.scene.view_settings
+    v.view_transform = nom or os.environ.get('VUE', 'Khronos PBR Neutral')
+    v.look = 'None'
+    v.exposure = -0.3
+
+
 def clipped(path, level=250):
     im = np.asarray(Image.open(path).convert('RGB'))
     return float((im.max(axis=2) > level).mean() * 100)
@@ -55,6 +62,7 @@ def finish5(path, bloom=0.2, vignette=0.2):
     for sig, wgt in [(5, 0.5), (16, 0.3), (40, 0.2)]:
         glow += wgt * np.stack([gaussian_filter(bright[..., c], sig) for c in range(3)], axis=2)
     out = 1 - (1 - im) * (1 - np.clip(glow * bloom, 0, 1))
+    out = np.clip(0.5 + (out - 0.5) * 1.1 - 0.012, 0, None)
     k, span = 0.86, 0.1
     out = np.where(out > k, k + span * np.tanh((out - k) / span), out)
     h, w = out.shape[:2]
@@ -80,7 +88,7 @@ def A5(loc, look, size=1.6, nod=0, roll=0, turn=0, heart=1.1, light=1.2, name='a
 
 def key(p, size=1.6, e=1.0, side=1):
     p = Vector(p)
-    area('alco-cle', tuple(p + Vector((-2.4 * side, -3.2, 2.2))), tuple(p), 120 * e * size, size=3.0, color='#fff1d6')
+    area('alco-cle', tuple(p + Vector((-2.4 * side, -3.2, 2.2))), tuple(p), 190 * e * size, size=3.0, color='#fff1d6')
     area('alco-rim', tuple(p + Vector((1.8 * side, 2.6, 1.6))), tuple(p), 170 * e * size, size=1.6, color='#FABB3C')
 
 
@@ -115,12 +123,37 @@ def app(name, loc, rz=0.0, size=1.1, tilt=0.0, roll=0.0, emit=0.1, logo=None):
     return root
 
 
+def carte_mat(name, path, force=1.0):
+    """A card face that shows its picture as drawn, whatever the lighting: ink stays ink, paper stays paper."""
+    m = bpy.data.materials.new(name); m.use_nodes = True
+    nt = m.node_tree; nt.nodes.clear()
+    o = nt.nodes.new('ShaderNodeOutputMaterial'); e = nt.nodes.new('ShaderNodeEmission'); t = nt.nodes.new('ShaderNodeTexImage')
+    t.image = bpy.data.images.load(path); t.extension = 'EXTEND'
+    nt.links.new(t.outputs['Color'], e.inputs['Color']); e.inputs['Strength'].default_value = force
+    nt.links.new(e.outputs[0], o.inputs['Surface'])
+    return m
+
+
+def lisible():
+    """Record cards built from 3D text: paper that lighting cannot wash out, ink that stays black."""
+    for m in bpy.data.materials:
+        if not m.use_nodes or 'Principled BSDF' not in m.node_tree.nodes:
+            continue
+        b = m.node_tree.nodes['Principled BSDF']
+        if m.name.endswith('-papier') and not m.name.startswith(('alco', 'petit')):
+            b.inputs['Base Color'].default_value = tuple(c * 0.35 for c in PAPIER[:3]) + (1,)
+            b.inputs['Emission Color'].default_value = PAPIER; b.inputs['Emission Strength'].default_value = 0.55
+        elif m.name.endswith(('-encre', '-gris')):
+            b.inputs['Base Color'].default_value = (0.004, 0.004, 0.004, 1) if m.name.endswith('-encre') else (0.08, 0.08, 0.075, 1)
+            b.inputs['Roughness'].default_value = 1.0; b.inputs['Specular IOR Level'].default_value = 0.0
+
+
 def sheet(name, img, w, loc, rz=0.0, tilt=0.0, roll=0.0, emit=0.1, thick=0.035):
     im = Image.open(img); h = w * im.size[1] / im.size[0]
     root = link(bpy.data.objects.new(name, None)); root.location = tuple(loc); root.rotation_euler = (D(tilt), D(roll), rz)
     r = min(w, h) * 0.09
     s = slab(name + '-dos', w, h, thick, r, mat(name + '-dos', srgb('#F4F2EC'), rough=0.45), bevel=0.008); s.parent = root
-    p = plane(name + '-img', w - r * 0.7, h - r * 0.7, (0, -thick / 2 - 0.002, 0), image_mat(name + '-img', img, emit=emit, rough=0.5), rot=(D(90), 0, 0)); p.parent = root
+    p = plane(name + '-img', w - r * 0.7, h - r * 0.7, (0, -thick / 2 - 0.002, 0), carte_mat(name + '-img', img), rot=(D(90), 0, 0)); p.parent = root
     return root
 
 
@@ -139,7 +172,7 @@ def ui_msg(name, lines, who='Nadia, service client', size=60):
     def dr(im, d, w, h):
         d.ellipse([44, 36, 112, 104], fill=NUITC)
         d.text((62, 44), who[0], font=F('sora-600', 42), fill=(239, 237, 232))
-        d.text((136, 48), who, font=F('rht-500', 34), fill=GRISC)
+        d.text((136, 48), who, font=F('rht-500', 34), fill=(95, 94, 90))
         y = 136
         for ln in lines:
             d.text((48, y), ln, font=F('sora-600', size), fill=INKC); y += int(size * 1.32)
@@ -148,7 +181,7 @@ def ui_msg(name, lines, who='Nadia, service client', size=60):
 
 def ui_draft(k, hello, anonymous, body=('Nous avons annulé le second', 'prélèvement. Vous serez', 'remboursée sous cinq jours.')):
     def dr(im, d, w, h):
-        d.text((50, 36), f'Brouillon {k} sur 10', font=F('rht-500', 34), fill=GRISC)
+        d.text((50, 36), f'Brouillon {k} sur 10', font=F('rht-500', 34), fill=(95, 94, 90))
         f = F('sora-600', 66)
         if anonymous:
             x = 50 + f.getlength('Bonjour '); tw = f.getlength(hello[8:].rstrip(','))
@@ -160,9 +193,19 @@ def ui_draft(k, hello, anonymous, body=('Nous avons annulé le second', 'prélè
     return ui(f'brouillon-{k}-{"a" if anonymous else "n"}', 1000, 440, dr)
 
 
+def ui_contexte(i, entete, titre, note):
+    def dr(im, d, w, h):
+        d.text((44, 30), entete, font=F('rht-500', 40), fill=(95, 94, 90))
+        f = F('sora-600', 62); tw = f.getlength(titre)
+        d.rounded_rectangle([34, 96, 64 + tw, 186], 45, fill=(243, 213, 138))
+        d.text((48, 100), titre, font=f, fill=INKC)
+        d.text((44, 220), note, font=F('rht-500', 40), fill=(60, 60, 56))
+    return ui(f'contexte-{i}', 880, 310, dr)
+
+
 def ui_mail(name, lines, done=False):
     def dr(im, d, w, h):
-        d.text((50, 36), 'À : Claire Aubrun', font=F('rht-500', 32), fill=GRISC)
+        d.text((50, 36), 'À : Claire Aubrun', font=F('rht-500', 32), fill=(95, 94, 90))
         d.text((50, 84), 'Objet : votre double prélèvement', font=F('sora-600', 38), fill=INKC)
         d.line([50, 150, w - 50, 150], fill=(214, 212, 205), width=3)
         y = 176
@@ -258,25 +301,83 @@ def petit(look, heart=1.2, light=1.0, nod=0, plinth=0.55, size=1.05):
     return Vector((SENT.x, SENT.y, 0.74 * k + plinth + size * 0.56))
 
 
-def perimeter5(dome=False, wall=0.9):
+def perimeter5(wall=0.9):
     torus('perim-sol', RP, 0.035, (0, 0, 0.2), emission('perim-sol', OR, 2.6), seg=256, mseg=8)
     torus('perim-haut', RP, 0.016, (0, 0, 0.2 + wall), emission('perim-haut', OR, 2.0), seg=256, mseg=8)
     bpy.ops.mesh.primitive_cylinder_add(radius=RP, depth=wall, vertices=192, end_fill_type='NOTHING', location=(0, 0, 0.2 + wall / 2))
     w = bpy.context.object; w.name = 'perim-mur'; smooth(w, 180); w.visible_shadow = False
     w.data.materials.append(mat('perim-mur', OR, rough=0.2, alpha=0.09, emit=OR, emit_strength=0.5))
-    if dome:
-        bpy.ops.mesh.primitive_uv_sphere_add(radius=RP, segments=128, ring_count=64, location=(0, 0, 0.2))
-        d = bpy.context.object; d.name = 'perim-dome'; smooth(d, 180); d.scale = (1, 1, 1.25); d.visible_shadow = False
-        d.data.materials.append(fresnel_shell('perim-dome', OR, strength=1.5, power=2.2, base_alpha=0.03))
+
+
+def dome5():
+    """A true hemisphere over everything already built, with meridians and parallels so that its volume reads."""
+    c = Vector((0, 0, 0.2)); r = 0.0
+    for o in bpy.data.objects:
+        if o.type != 'MESH' or o.name in ('sol', 'estrade', 'tapis') or o.name.startswith('perim'):
+            continue
+        for k in o.bound_box:
+            r = max(r, (o.matrix_world @ Vector(k) - c).length)
+    r += 0.6
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=r, segments=128, ring_count=64, location=tuple(c))
+    d = bpy.context.object; d.name = 'perim-dome'; smooth(d, 180); d.visible_shadow = False
+    d.data.materials.append(fresnel_shell('perim-dome', OR, strength=1.3, power=2.4, base_alpha=0.035))
+    trait = emission('dome-trait', ORPALE, 0.8)
+    def cercle(nom, rayon, loc, rot):
+        bpy.ops.curve.primitive_bezier_circle_add(radius=rayon, location=loc, rotation=rot)
+        o = bpy.context.object; o.name = nom; o.data.resolution_u = 48; o.data.bevel_depth = 0.016; o.data.bevel_resolution = 2
+        o.data.materials.append(trait); o.visible_shadow = False; o.parent = d
+    for i in range(6):
+        cercle(f'dome-meridien{i}', r, (0, 0, 0), (D(90), 0, D(30 * i)))
+    for i, el in enumerate((30, 60)):
+        cercle(f'dome-parallele{i}', r * math.cos(D(el)), (0, 0, r * math.sin(D(el))), (0, 0, 0))
+    t = torus('dome-sol', r, 0.05, (0, 0, -0.16), emission('dome-sol', OR, 2.4), seg=256, mseg=8); t.parent = d
+    return r
+
+
+def ciel_fond():
+    """Equirect night sky from assets/voie-lactee-fond.png: the picture over the front half, mirrored behind, fine stars on top."""
+    out = os.path.join(UI, 'ciel-fond.png')
+    if os.path.exists(out):
+        return out
+    os.makedirs(UI, exist_ok=True)
+    W, H = 4096, 2048
+    im = Image.open(A('voie-lactee-fond.png')).convert('RGB').resize((W // 2, 1152), Image.LANCZOS)
+    fond = np.asarray(im, np.float32)[-40:].mean(axis=(0, 1))
+    eq = Image.new('RGB', (W, H), tuple(int(v) for v in fond))
+    eq.paste(im, (0, 45)); eq.paste(im.transpose(Image.FLIP_LEFT_RIGHT), (W // 2, 45))
+    a = np.asarray(eq, np.float32) / 255
+    rng = np.random.default_rng(3)
+    n = 9000
+    px = rng.integers(0, W, n); py = rng.integers(0, 1300, n)
+    b = np.minimum(0.1 * rng.pareto(1.6, n) + 0.06, 0.8)
+    semis = np.zeros((H, W, 3), np.float32); semis[py, px] = b[:, None] * np.array([0.85, 0.9, 1.0])
+    s = np.asarray(Image.fromarray((semis * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(0.8)), np.float32) / 255 * 2.2
+    Image.fromarray((np.clip(a + s, 0, 1) * 255).astype(np.uint8)).save(out)
+    return out
+
+
+def ciel_monde(top, horizon, strength, ciel=1.0, teinte=0.25):
+    """The world lights the scene with the gradient; the camera sees the night sky, tinted by a share of that gradient."""
+    world_gradient(top=top, horizon=horizon, strength=strength)
+    nt = bpy.context.scene.world.node_tree
+    out = next(n for n in nt.nodes if n.type == 'OUTPUT_WORLD'); bg = next(n for n in nt.nodes if n.type == 'BACKGROUND')
+    env = nt.nodes.new('ShaderNodeTexEnvironment'); env.image = bpy.data.images.load(ciel_fond())
+    b2 = nt.nodes.new('ShaderNodeBackground'); b2.inputs['Strength'].default_value = ciel; nt.links.new(env.outputs['Color'], b2.inputs['Color'])
+    b3 = nt.nodes.new('ShaderNodeBackground'); b3.inputs['Strength'].default_value = strength * teinte
+    nt.links.new(bg.inputs['Color'].links[0].from_socket, b3.inputs['Color'])
+    add = nt.nodes.new('ShaderNodeAddShader'); nt.links.new(b2.outputs[0], add.inputs[0]); nt.links.new(b3.outputs[0], add.inputs[1])
+    lp = nt.nodes.new('ShaderNodeLightPath'); mix = nt.nodes.new('ShaderNodeMixShader')
+    nt.links.new(lp.outputs['Is Camera Ray'], mix.inputs[0]); nt.links.new(bg.outputs[0], mix.inputs[1]); nt.links.new(add.outputs[0], mix.inputs[2])
+    nt.links.new(mix.outputs[0], out.inputs['Surface'])
 
 
 def lieu(open_deg=0.0, inside=0.5, skip=(), dome=False, amb=1.0, sent_look=(0, 0), sent=True, sent_heart=1.2, vault_label=True, wall=0.9):
-    world_gradient(top='#2c4084', horizon='#141f48', strength=1.25 * amb)
+    ciel_monde('#2c4084', '#141f48', 1.25 * amb)
     plane('sol', 600, 600, (0, 0, 0), mat('sol', srgb('#17234f'), rough=0.5))
     cyl('estrade', RP + 0.35, 0.2, (0, 0, 0.1), mat('estrade', srgb('#1c2a5c'), rough=0.45, metal=0.1), bevel=0.04, verts=192)
     cyl('tapis', 2.3, 0.04, (0, -1.0, 0.21), mat('tapis', srgb('#1f2e64'), rough=0.55), verts=128)
     torus('tapis-or', 2.3, 0.012, (0, -1.0, 0.235), emission('tapis-or', ORPALE, 1.4), seg=128, mseg=8)
-    perimeter5(dome=dome, wall=wall)
+    perimeter5(wall=wall)
     for i, a in enumerate(RACK_A):
         p = pol(a, 4.7)
         rack5(f'baie{i}', p, facing(p, (0, -1)))
@@ -287,6 +388,8 @@ def lieu(open_deg=0.0, inside=0.5, skip=(), dome=False, amb=1.0, sent_look=(0, 0
         app(nm, p, rz=facing(p, (0, -3)), tilt=-6, roll=roll, size=1.25)
     vault5(open_deg=open_deg, inside=inside, label=vault_label)
     h = petit(sent_look, heart=sent_heart) if sent else None
+    if dome:
+        dome5()
     area('plafond', (-1, -3, 11), (0, 1.5, 0), 3400 * amb, size=11, color='#ffe9c8')
     area('appoint', (-10, -9, 5), (0, 2, 2), 1500 * amb, size=8, color='#b4c4ff')
     area('fond', (6, 9, 7), (-1, 4, 2.5), 900 * amb, size=6, color='#ffd9a0')
@@ -383,42 +486,3 @@ def dc5(cam, tgt, lens, focus, fstop=4.0):
     L = 60 * 1.26
     fog(size=(70, L + 40, 9.5), loc=(0, L / 2, 4.6), density=0.006, color='#9fb6e8', aniso=0.3)
     camera(tuple(cam), tuple(tgt), lens=lens, fstop=fstop, focus=tuple(focus))
-
-
-def voie_lactee(w=3840, h=2160, seed=7):
-    out = os.path.join(UI, 'voie-lactee.png'); os.makedirs(UI, exist_ok=True)
-    rng = np.random.default_rng(seed)
-    def bruit(octaves, base=6):
-        a = np.zeros((h, w), np.float32)
-        for o in range(octaves):
-            n = base * 2 ** o
-            g = Image.fromarray((rng.random((max(2, n * h // w), n)) * 255).astype(np.uint8)).resize((w, h), Image.BICUBIC)
-            a += np.asarray(g, np.float32) / 255 / 2 ** o
-        return a / a.max()
-    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
-    th = np.radians(-17); cx, cy = w * 0.5, h * 0.36
-    d = (-(xx - cx) * np.sin(th) + (yy - cy) * np.cos(th)) / h
-    along = ((xx - cx) * np.cos(th) + (yy - cy) * np.sin(th)) / w
-    d = d + 0.05 * (bruit(3, 3) - 0.5)
-    large = np.exp(-(d / 0.2) ** 2); coeur = np.exp(-(d / 0.07) ** 2) * np.exp(-((along + 0.12) / 0.45) ** 2)
-    nuee = bruit(6) ** 1.6
-    voile = np.clip((bruit(6, 5) - 0.42) * 3.2, 0, 1) * np.exp(-((d - 0.012) / 0.05) ** 2)
-    lum = (0.24 * large + 0.85 * coeur) * (0.35 + 0.9 * nuee) * (1 - 0.8 * voile)
-    froid = np.array([0.55, 0.68, 1.0], np.float32); chaud = np.array([1.0, 0.88, 0.68], np.float32)
-    k = np.clip(coeur * 1.3, 0, 1)[..., None]
-    img = lum[..., None] * (froid * (1 - k) + chaud * k) + np.array([0.012, 0.018, 0.042], np.float32)
-    dens = 0.25 + 2.2 * large * (1 - 0.6 * voile)
-    semis = np.zeros((h, w, 3), np.float32)
-    n = 60000
-    px = rng.integers(0, w, n * 3); py = rng.integers(0, h, n * 3)
-    garde = rng.random(n * 3) * 2.5 < dens[py, px]
-    px, py = px[garde], py[garde]
-    b = np.minimum(0.12 * rng.pareto(1.5, len(px)) + 0.08, 1.0)
-    t = rng.random(len(px))[:, None]
-    semis[py, px] = b[:, None] * (np.array([0.75, 0.84, 1.0]) * (1 - t) + np.array([1.0, 0.9, 0.76]) * t)
-    s8 = Image.fromarray((np.clip(semis, 0, 1) * 255).astype(np.uint8))
-    gros = np.asarray(Image.fromarray((np.clip(semis - 0.35, 0, 1) * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(3)), np.float32) / 255 * 4
-    fin_ = np.asarray(s8.filter(ImageFilter.GaussianBlur(0.7)), np.float32) / 255 * 1.6
-    img = np.clip(img + fin_ + gros, 0, 0.92)
-    Image.fromarray((img * 255).astype(np.uint8)).save(out)
-    return out

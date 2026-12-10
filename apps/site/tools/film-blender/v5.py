@@ -21,6 +21,7 @@ Z = lambda z: Vector((0, 0, z))
 def globe_shot(cam, tgt, lens, sun_from, t_packet=None, back=False, mark=0.5, arc_r=0.12, labels=False):
     FR, US = v3.FR, v3.US
     v3.space()
+    ciel_monde('#03050f', '#050816', 0.25, ciel=1.3, teinte=1.0)
     globe_day(sun_from=sun_from)
     marker('entreprise', FR, color=OR, r=mark, ring=mark * 3, strength=3, energy=30)
     for i, (dl, dp) in enumerate([(0, 0), (1.6, 0.7), (-1.5, 0.9), (0.7, -1.3), (-1.0, -1.0), (2.5, -0.4), (-2.7, -0.2)]):
@@ -100,7 +101,7 @@ def p5():
 
 
 def p6():
-    demande(MSG1, 'msg-tickets', (-1.3, -6.2, 2.5), (-1.55, -1.9, 2.72), 44, fstop=5.6)
+    demande(MSG1, 'msg-tickets', (-1.2, -7.4, 2.5), (-1.6, -1.9, 2.5), 38, fstop=5.6)
 
 
 def p7():
@@ -133,12 +134,12 @@ def p8():
 
 
 def p9():
-    lieu(inside=0.06, sent_look=tuple(VP + VU * 4))
+    lieu(inside=0.06, sent_look=tuple(VP + VU * 4), vault_label=False)
     al = VP + VU * 1.55 - VT * 0.3 + Z(1.7)
     cam = VP + VU * 4.3 - VT * 2.7 + Z(1.85)
     A5(al, tuple(VP - VT * 0.3), nod=13, roll=12, heart=0.35, light=0.3, cam=cam, k=0.45)
     area('alco-cle', tuple(cam + VT * 2 + Z(1.5)), tuple(al), 130, size=3, color='#fff1d6')
-    camera(tuple(cam), tuple(VP + VU * 0.7 + VT * 0.1 + Z(1.6)), lens=38, fstop=4.0, focus=tuple(al))
+    camera(tuple(cam), tuple(VP + VU * 0.9 - VT * 0.1 + Z(1.6)), lens=31, fstop=4.0, focus=tuple(al))
 
 
 def p10():
@@ -207,14 +208,28 @@ def p14():
 
 # ---------- the far model ----------
 
+LECTEUR = V3(0, 6.0, 2.0)
+CONTEXTE = [('Ticket A', 'Cliente A', '« J’ai été facturée deux fois. »'), ('Commande A', 'N° masqué', 'Deux articles, livrés.'), ('Facture A', 'Montant, date', 'Prélevée deux fois.'),
+            ('Ticket B', 'Client B', '« Mon colis est arrivé abîmé. »'), ('Données publiques', 'Délais de livraison', 'Conditions de retour.')]
+
+
+def onde():
+    for s in (-1, 1):
+        box(f'onde{s}', (0.04, 0.5, 4.2), (s * 1.92, -6, 2.3), emission(f'onde{s}', srgb('#cfe0ff'), 2.6), bevel=0)
+
+
 def p15():
-    cam = V3(-0.55, -3.4, 1.35); f = V3(0.2, -0.9, 1.55)
-    dc5(cam, (0.25, 40, 2.9), 19, f)
-    trail('arrivee', [(0.0, 70, 5.5), (0.3, 35, 4.4), (-0.3, 14, 3.4), (0.0, 5, 2.6), tuple(f + V3(0, 0.4, 0.1))], color=OR, strength=2.6, radius=0.014)
-    for i, (off, tx, e) in enumerate([((0, 0, 0), CLAIRE_A, 8), ((-0.9, 2.0, 0.55), HUGO_B, -12), ((0.75, 4.4, 1.0), CLAIRE_A, 16)]):
-        p = f + Vector(off)
-        fiche(f'paquet-{i}', tx, tuple(p), rot=(D(-5), 0, facing(p, cam) + D(e)), w=1.75, scale=0.85, anonymous=True, glow=0.5 - 0.1 * i)
-    area('paquet-cle', (-1.0, -3.2, 2.8), tuple(f), 55, size=1.8, color='#fff1d6')
+    cam = V3(0, -2.5, 2.2)
+    dc5(cam, (0, 6, 1.95), 21, (0, 1, 2), fstop=8)
+    e = emission('lecteur', srgb('#dfe8ff'), 2.4)
+    for nm, sz, off in [('h', (3.4, 0.05, 0.05), (0, 0, 1.5)), ('b', (3.4, 0.05, 0.05), (0, 0, -1.5)), ('g', (0.05, 0.05, 3.0), (-1.7, 0, 0)), ('d', (0.05, 0.05, 3.0), (1.7, 0, 0))]:
+        box('lecteur-' + nm, sz, tuple(LECTEUR + Vector(off)), e, bevel=0)
+    plane('lecteur-voile', 3.4, 3.0, tuple(LECTEUR), fresnel_shell('lecteur-voile', srgb('#cfe0ff'), strength=0.9, power=1.0, base_alpha=0.06), rot=(D(90), 0, 0)).visible_shadow = False
+    for i, (entete, titre, note) in enumerate(CONTEXTE):
+        q = V3((i - 2) * 0.55, 0.5 + 0.2 * abs(i - 2), 2.5 - 0.62 * (i % 2))
+        sheet(f'contexte{i}', ui_contexte(i, entete, titre, note), 1.0, tuple(q), rz=facing(q, cam), tilt=4, emit=0.12)
+    onde()
+    area('contexte-cle', (0, -3.5, 4.2), (0, 1.7, 2), 520, size=3, color='#fff1d6')
 
 
 def p16():
@@ -226,7 +241,7 @@ def p16():
         r, side = k // 2, (-1, 1)[k % 2]
         q = V3(side * 0.72, 5.6 + 1.6 * r, 1.45 + 0.66 * r + 0.05 * r * r)
         sheet(f'brouillon{k}', ui_draft(k + 1, hellos[k % 5], True, bodies[k % 2]), 1.2, tuple(q), rz=facing(q, cam), tilt=10, emit=0.12)
-    trail('ecriture', [(0, 60, 7.4), (0, 30, 7.0), (0, 14, 6.2)], color=srgb('#b9cbff'), strength=1.8, radius=0.012)
+    onde()
     area('brouillons-cle', tuple(cam + V3(0, -1, 1.5)), tuple(c), 150, size=3, color='#fff1d6')
 
 
@@ -291,13 +306,13 @@ def p21():
     lieu(dome=True, amb=1.15)
     A5(HOME, (0, -30), size=1.9, nod=-14, heart=1.3)
     key(HOME, size=1.9, e=1.0)
-    camera((0, -30, 12), (0, 0.6, 3.0), lens=33, fstop=5.6, focus=HOME)
+    camera((-12.5, -26, 16), (0, 0.5, 3.4), lens=33, fstop=5.6, focus=HOME)
     POST['fn'] = lambda p: overlay_text(p, ['Vos données restent chez vous.'], 936, size=54, accent={'chez': ORC, 'vous': ORC})
 
 
 def p22():
     world_gradient(top='#05070f', horizon='#05070f', strength=0.25)
-    ciel = plane('voie-lactee', 46, 46 * 9 / 16, (0, 42, 1.6), image_mat('voie-lactee', voie_lactee(), emit=1.0, rough=1.0), rot=(D(90), 0, 0))
+    ciel = plane('voie-lactee', 46, 46 * 9 / 16, (0, 42, 1.6), image_mat('voie-lactee', os.environ.get('VL') or A('voie-lactee-fin.png'), emit=float(os.environ.get('VLE', 1.6)), rough=1.0), rot=(D(90), 0, 0))
     ciel.visible_shadow = False
     al = (-2.15, 0, 1.75)
     alco2(size=2.3, loc=al, rot=(D(-6), 0, D(-8)), heart='#FFCB6B', heart_strength=1.1, light=1.5)
@@ -326,8 +341,10 @@ if __name__ == '__main__':
     else:
         reset(samples=112, w=1920, h=1080)
     bpy.context.scene.render.threads_mode = 'FIXED'; bpy.context.scene.render.threads = int(os.environ.get('FILS', 2))
+    vue()
     globals()[f'p{n}']()
     tame(CAP['v'])
+    lisible()
     os.makedirs(OUT, exist_ok=True)
     out = os.path.join(OUT, f'{n:02d}-{NAMES[n]}.png')
     dt = render(out, post=False)

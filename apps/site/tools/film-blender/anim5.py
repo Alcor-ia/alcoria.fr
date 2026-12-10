@@ -2,6 +2,7 @@
 
     python anim5.py <1..22> [première dernière]
 Les images sortent dans out5/anim/<plan>/ (960 × 540 après finition). `montage5.py` assemble le film.
+Les mouvements gardent leur écriture d'origine (JEU, en secondes) et s'étirent sur la durée du plan dans CUTS.
 Réglages par variables : LARG (largeur du rendu, 480), ECH (échantillons, 8), FILS (fils, 2), ESSAI=1 (quatre images par plan).
 """
 import sys, os, math, time
@@ -11,7 +12,8 @@ from v5 import *
 from mathutils import Quaternion
 
 FPS = 12
-CUTS = [0, 2.4, 4.1, 6.2, 8.4, 9.9, 12.6, 13.7, 15.2, 16.9, 19.7, 20.7, 23.0, 25.2, 26.8, 30.2, 31.6, 32.9, 34.8, 37.5, 42.6, 44.6, 47.6]
+CUTS = [0, 2.9, 5.1, 7.5, 10.4, 12.3, 14.9, 16.5, 19.3, 21.9, 25.0, 26.7, 29.4, 31.6, 33.4, 36.0, 39.0, 40.8, 42.8, 46.0, 52.4, 55.3, 58.5]
+JEU = {1: 2.4, 2: 1.7, 3: 2.1, 4: 2.2, 5: 1.5, 6: 2.7, 7: 1.1, 8: 1.5, 9: 1.7, 10: 2.8, 11: 1.0, 12: 2.3, 13: 2.2, 14: 1.6, 17: 1.3, 18: 1.9, 19: 2.7, 20: 5.1, 21: 2.0, 22: 3.0}
 SORTIE = (960, 540)
 
 clamp = lambda x: max(0.0, min(1.0, x))
@@ -19,7 +21,7 @@ lin = lambda x: x
 doux = lambda x: x * x * (3 - 2 * x)
 sortie = lambda x: 1 - (1 - x) ** 3
 entree = lambda x: x ** 3
-rebond = lambda x: 1 + 2.70158 * (x - 1) ** 3 + 1.70158 * (x - 1) ** 2
+rebond = lambda x: 1 + 1.9 * (x - 1) ** 3 + 0.9 * (x - 1) ** 2
 
 
 def part(t, t0, t1, e=doux):
@@ -28,7 +30,8 @@ def part(t, t0, t1, e=doux):
 
 class Plan:
     def __init__(self, n):
-        self.n = n; self.T = CUTS[n] - CUTS[n - 1]; self.N = round(self.T * FPS)
+        reel = CUTS[n] - CUTS[n - 1]
+        self.n = n; self.T = JEU.get(n, reel); self.k = self.T / reel; self.N = round(reel * FPS)
         self.pistes = []; self.base = {}; self.forces = {}; self.textes = []
         cam = bpy.context.scene.camera
         self.cam = (cam.location.copy(), cam.rotation_euler.to_quaternion(), cam.data.lens)
@@ -42,11 +45,19 @@ class Plan:
 
     def force(self, name):
         if name not in self.forces:
-            for nd in bpy.data.materials[name].node_tree.nodes:
-                if nd.type in ('EMISSION', 'BSDF_PRINCIPLED'):
-                    s = nd.inputs['Strength' if nd.type == 'EMISSION' else 'Emission Strength']
-                    self.forces[name] = (s, s.default_value)
+            if name in bpy.data.materials:
+                for nd in bpy.data.materials[name].node_tree.nodes:
+                    if nd.type in ('EMISSION', 'BSDF_PRINCIPLED'):
+                        s = nd.inputs['Strength' if nd.type == 'EMISSION' else 'Emission Strength']
+                        self.forces[name] = [(s, 'default_value', s.default_value)]
+            else:
+                base = name.replace('-coeur', '-lum')
+                self.forces[name] = [(o.data, 'energy', o.data.energy) for o in bpy.data.objects if o.type == 'LIGHT' and o.name.startswith(base)]
         return self.forces[name]
+
+    def valeur(self, cle, prises, f):
+        self.forces[cle] = [(p, 'default_value', p.default_value) for p in prises]
+        return self.piste(lambda t: self.acc['force'].__setitem__(cle, f(t)))
 
     def piste(self, f):
         self.pistes.append(f); return self
@@ -63,8 +74,9 @@ class Plan:
             o.rotation_euler = (r.x + D(d[0]), r.y + D(d[1]), r.z + D(d[2]))
             k = acc['ech'].get(name, 1.0)
             o.scale = s * max(k, 1e-4)
-        for name, (s, v) in self.forces.items():
-            s.default_value = v * acc['force'].get(name, 1.0)
+        for name, prises in self.forces.items():
+            for cible, attr, v in prises:
+                setattr(cible, attr, v * acc['force'].get(name, 1.0))
         cam = bpy.context.scene.camera
         l, q, lens = self.cam
         dl, yaw, pitch, dz = acc['cam']
@@ -156,7 +168,7 @@ class Plan:
     def vie(self, alco='alco', tuiles=True, coeur=True):
         if alco in bpy.data.objects:
             self.flotte(alco, amp=0.05, per=2.4, balance=1.5)
-            if coeur and alco + '-coeur' in bpy.data.materials:
+            if coeur:
                 self.lueur(alco + '-coeur', lambda t: 1 + 0.15 * math.sin(math.tau * (t + CUTS[self.n - 1]) / 1.6))
         if tuiles:
             for i, o in enumerate([o for o in bpy.data.objects if o.name.startswith('app-') and o.parent is None]):
@@ -274,7 +286,7 @@ def a9(p):
     u = v5lib.VU
     def avance(t):
         if t < choc:
-            p.dl('alco', u * 1.5 * (1 - entree(t / choc)))
+            p.dl('alco', u * 0.9 * (1 - entree(t / choc)))
         else:
             x = clamp((t - choc) / 0.5)
             p.dl('alco', u * 0.55 * math.sin(math.pi * min(x, 1)) * (1 - 0.4 * x) + u * 0.25 * sortie(x))
@@ -282,7 +294,7 @@ def a9(p):
     p.tourne('alco', (-13, -12, 0), 0.0, 0.01, lin)
     p.tourne('alco', (0, 0, 0), choc, choc + 0.6, rebond, vers=(13, 12, 0))
     p.piste(lambda t: p.dr('alco', (0, 14 * math.sin((t - choc) * 30) * math.exp(-(t - choc) * 6) if t > choc else 0, 0)))
-    p.lueur('alco-coeur', lambda t: 3.0 - 2.0 * part(t, choc, choc + 0.5))
+    p.lueur('alco-coeur', lambda t: 2.0 - 1.4 * part(t, choc, choc + 0.5))
     p.lueur('coffre-serrure-or', lambda t: 1 + 2.0 * math.exp(-max(t - choc, 0) * 5) * (t >= choc))
     p.pulse('coffre-serrure-or', choc, 0.25, 0.3)
     p.secousse(choc, 0.05, 0.35)
@@ -386,29 +398,40 @@ def a14(p):
     p.texte(etiquettes, -1.0, 0.2)
 
 
+def facades():
+    return [nd.inputs[1] for m in bpy.data.materials if m.name.startswith('dc-facade') for nd in m.node_tree.nodes
+            if nd.type == 'MATH' and nd.operation == 'MULTIPLY' and abs(nd.inputs[1].default_value - 2.5) < 1e-3]
+
+
 def a15(p):
-    p.camera(recul=3.0, haut=-0.3, t0=0, t1=p.T, e=lin)
-    p.trace('arrivee', 0.0, 0.8)
-    for i in range(3):
-        n = f'paquet-{i}'
-        p.surgit(n, 0.15 + 0.3 * i, 0.3)
-        p.arrive(n, (0.2 - 0.3 * i, 26, 2.2), 0.15 + 0.3 * i, 1.1 + 0.3 * i, sortie)
-        p.flotte(n, amp=0.05, per=1.9, ph=i * 2.1, balance=2.5)
-        p.pulse(n, 1.7 + 0.5 * i, 0.14, 0.5)
-        p.piste(lambda t, n=n, i=i: p.dl(n, (0, -0.6 * math.sin(math.pi * clamp((t - 1.7 - 0.5 * i) / 0.5)), 0)))
-        p.piste(lambda t, n=n, i=i: p.dr(n, (0, 0, 8 * math.sin(t * 2.2 + i * 2))))
-    p.lueur('arrivee', lambda t: 1 - 0.7 * part(t, 1.6, 2.4))
+    p.camera(recul=0.5, t0=0, t1=p.T, e=lin)
+    but = v5.LECTEUR
+    for i in range(5):
+        n = f'contexte{i}'; q = bpy.data.objects[n].location.copy()
+        p.arrive(n, (0, -0.6, 3.2), 0.06 * i, 0.6 + 0.06 * i, sortie)
+        p.flotte(n, amp=0.03, per=2.0, ph=i * 1.7, balance=1.0)
+        t0 = 1.0 + 0.2 * i
+        p.part_vers(n, but - q, t0, t0 + 0.55, entree)
+        p.echelle(n, 1.0, 0.0, t0 + 0.25, t0 + 0.55, entree)
+        p.pulse('lecteur-voile', t0 + 0.5, 0.04, 0.2)
+    p.lueur('lecteur', lambda t: 1 + 0.9 * sum(math.exp(-((t - 1.5 - 0.2 * i) / 0.09) ** 2) for i in range(5)))
+    p.valeur('facades', facades(), lambda t: 1 + 1.6 * part(t, 1.4, 2.1) * (0.75 + 0.25 * math.sin(t * 14)))
+    for s in (-1, 1):
+        p.piste(lambda t, s=s: p.dl(f'onde{s}', (0, 12 + 34 * part(t, 1.5, 2.6, lin), 0)))
 
 
 def a16(p):
-    p.camera(recul=1.5, t0=0, t1=p.T, e=lin)
+    p.camera(recul=1.2, t0=0, t1=p.T, e=lin)
+    p.valeur('facades', facades(), lambda t: 2.6 - 1.6 * part(t, 1.6, 2.8) + 0.5 * math.sin(t * 14) * (1 - part(t, 1.6, 2.8)))
+    for s in (-1, 1):
+        p.piste(lambda t, s=s: p.dl(f'onde{s}', (0, 46 - 44 * part(t, 0.0, 0.7, lin), 0)))
+    source = Vector((0, 34, 5.5))
     for k in range(10):
-        n = f'brouillon{k}'
-        t0 = 0.05 + 0.1 * k
-        p.surgit(n, t0, 0.32)
-        p.arrive(n, (0, 0.5, -0.35), t0, t0 + 0.35, sortie)
-        p.flotte(n, amp=0.025, per=1.7, ph=k, balance=1.0)
-    p.trace('ecriture', 0.0, 0.6)
+        n = f'brouillon{k}'; q = bpy.data.objects[n].location.copy()
+        t0 = 0.3 + 0.2 * k
+        p.surgit(n, t0, 0.3, sortie)
+        p.arrive(n, source - q, t0, t0 + 0.6, sortie)
+        p.flotte(n, amp=0.02, per=1.9, ph=k, balance=0.8)
 
 
 def a17(p):
@@ -441,8 +464,8 @@ def a19(p):
     p.trace('vers-la-personne', 2.0, 2.5)
     p.tourne('alco', (0, 0, 45), 0.0, 0.7, rebond)
     p.tourne('alco', (0, 0, 0), 2.1, 2.5, rebond, vers=(0, 10, 0))
-    p.part_vers('app-teams', (-0.25, 0, 0.12), 2.1, 2.6, sortie)
-    p.camera(droite=0.7, lacet=-3, t0=0, t1=p.T, e=sortie)
+    p.pulse('app-teams', 2.15, 0.08, 0.4)
+    p.camera(recul=0.6, t0=0, t1=p.T, e=sortie)
 
 
 def a20(p):
@@ -473,9 +496,9 @@ def a20(p):
 
 def a21(p):
     p.vie()
-    p.camera(recul=-17, haut=-4.0, tangage=6, t0=0, t1=p.T + 0.3, e=sortie)
-    p.echelle('perim-dome', 0.02, 1.0, 0.1, 1.0, sortie)
-    p.lueur('perim-dome', lambda t: 1 + 0.25 * math.sin(t * 4))
+    p.camera(recul=-16, haut=-3.0, tangage=5, t0=0, t1=p.T + 0.3, e=sortie)
+    p.echelle('perim-dome', 0.02, 1.0, 0.15, 1.2, sortie)
+    p.lueur('perim-dome', lambda t: 1 + 0.2 * math.sin(t * 4))
     p.tourne('alco', (0, 0, 180), 0.0, 1.0, rebond)
     fn = v5.POST.pop('fn')
     p.texte(fn, 0.7, 0.4)
@@ -504,6 +527,7 @@ def construit(n):
     else:
         getattr(v5, f'p{n}')()
     tame(v5.CAP['v'])
+    lisible()
 
 
 if __name__ == '__main__':
@@ -515,6 +539,7 @@ if __name__ == '__main__':
     s.cycles.max_bounces = 3; s.cycles.glossy_bounces = 2; s.cycles.transmission_bounces = 3; s.cycles.transparent_max_bounces = 6
     s.render.use_persistent_data = True
     s.render.threads_mode = 'FIXED'; s.render.threads = int(os.environ.get('FILS', 2))
+    vue()
     construit(n)
     p = Plan(n)
     ANIM[n](p)
@@ -525,10 +550,10 @@ if __name__ == '__main__':
     images = range(a, b + 1)
     if os.environ.get('ESSAI'):
         for f in range(1, p.N + 1):
-            p.pose((f - 1) / FPS)
+            p.pose((f - 1) / FPS * p.k)
         images = sorted({1, p.N // 3, 2 * p.N // 3, p.N})
     for f in images:
-        t = (f - 1) / FPS
+        t = (f - 1) / FPS * p.k
         p.pose(t)
         path = os.path.join(out, f'{f:04d}.png')
         s.render.filepath = path

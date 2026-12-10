@@ -26,12 +26,6 @@ def alco2(name='alco', size=1.0, loc=(0, 0, 0), rot=(0, 0, 0), color='or', heart
     body.data.materials.append(gold_mat(name + '-or', rough=0.22) if color == 'or' else paper_mat(name + '-papier'))
     body.rotation_euler = (D(90), 0, 0)
     body.parent = root
-    hole = Polygon(u.interiors[0].coords).buffer(0.6)
-    h = _flat_mesh(name + '-coeur', [hole.exterior.coords], s)
-    so = h.modifiers.new('ep', 'SOLIDIFY'); so.thickness = depth * size * 0.3; so.offset = 0
-    h.data.materials.append(emission(name + '-coeur', srgb(heart), heart_strength))
-    h.rotation_euler = (D(90), 0, 0)
-    h.parent = root
     if light > 0:
         for dy in (-0.5, 0.5):
             ld = bpy.data.lights.new(name + '-lum', 'POINT')
