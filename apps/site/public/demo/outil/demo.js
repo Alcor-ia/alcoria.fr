@@ -269,8 +269,22 @@
     etat.front = null;
     cible.classList.remove('fondu');
     cible.textContent = texte;
-    cible.scrollIntoView({ block: 'nearest' });
+    voir(cible, { block: 'nearest' });
     await attendre(200);
+  }
+
+  // scrollIntoView would also scroll the page around the iframe: only the demo's own scroll box moves
+  function voir(el, { block = 'nearest', behavior = 'auto' } = {}) {
+    let boite = el.parentElement;
+    while (boite && !/(auto|scroll)/.test(getComputedStyle(boite).overflowY)) boite = boite.parentElement;
+    if (!boite) return;
+    const r = el.getBoundingClientRect(), b = boite.getBoundingClientRect();
+    let haut;
+    if (block === 'center') haut = boite.scrollTop + r.top - b.top - (b.height - r.height) / 2;
+    else if (r.top < b.top) haut = boite.scrollTop + r.top - b.top - 12;
+    else if (r.bottom > b.bottom) haut = boite.scrollTop + r.bottom - b.bottom + 12;
+    else return;
+    boite.scrollTo({ top: haut, behavior });
   }
 
   async function montrer(el) {
@@ -339,7 +353,7 @@
         await attendre(200);
       }
       $('#c-constats').hidden = false;
-      $('#c-constats').scrollIntoView({ block: 'nearest' });
+      voir($('#c-constats'), { block: 'nearest' });
       fin('constats', 'redacteur');
     },
 
@@ -362,7 +376,7 @@
       if (!ecart) return fin('chiffres');
       $$('[data-rev-chiffre]').forEach((r) => { r.classList.add('attente'); $('ins', r).hidden = false; });
       $('#m-chiffres').hidden = false;
-      $('#m-chiffres').scrollIntoView({ block: 'nearest' });
+      voir($('#m-chiffres'), { block: 'nearest' });
       fin('chiffres', 'verificateur');
     },
 
@@ -697,7 +711,7 @@
       statut('redacteur', 'Écrit la relance', true);
       const zone = $('.relance-texte');
       zone.textContent = '';
-      $('#relance').scrollIntoView({ block: 'nearest', behavior: calme ? 'auto' : 'smooth' });
+      voir($('#relance'), { block: 'nearest', behavior: calme ? 'auto' : 'smooth' });
       await ecrire(zone, RELANCE, AGENTS.redacteur);
       liberer();
       repos('redacteur');
@@ -871,7 +885,7 @@
     if (!b.closest('.volet')) return b.getAttribute('aria-expanded') === 'true' ? fermerCommentaire() : ouvrirCommentaire(id);
     fermer();
     const pin = $(`.pin[data-commentaire="${id}"]`);
-    pin.scrollIntoView({ block: 'center', behavior: 'auto' });
+    voir(pin, { block: 'center', behavior: 'auto' });
     ouvrirCommentaire(id);
   }
 
@@ -988,7 +1002,7 @@
 
   async function approcher(b, qui) {
     const r0 = b.getBoundingClientRect();
-    if (r0.bottom > innerHeight || r0.top < 0) { b.scrollIntoView({ block: 'center', behavior: calme ? 'auto' : 'smooth' }); await attendre(450); }
+    if (r0.bottom > innerHeight || r0.top < 0) { voir(b, { block: 'center', behavior: calme ? 'auto' : 'smooth' }); await attendre(450); }
     const r = b.getBoundingClientRect();
     qui.el.hidden = false;
     qui.tx = Math.min(r.left + Math.min(r.width * 0.6, r.width - 8), document.documentElement.clientWidth - qui.el.offsetWidth - 6);
