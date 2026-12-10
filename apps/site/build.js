@@ -447,8 +447,8 @@ async function versions() {
   await writeFile('dist/css/style.css', css);
   const vCss = await h('dist/css/style.css');
   const scripts = await Promise.all(['main', 'scenes3d', 'contact'].map(n => readFile(`dist/js/${n}.js`, 'utf8')));
-  // the data-flow diagram (public/schema-donnees/), shared by /donnees-ia/ and the audit example: its data, script
-  // and styles get the same hashed addresses
+  // the frise of public/schema-donnees/ drawn on the slide of the audit example: its data, script and styles get
+  // the same hashed addresses
   const sd = 'dist/schema-donnees/schema.js', sdJs = await readFile(sd, 'utf8');
   if (!sdJs.includes("'donnees.json'")) throw new Error('schema-donnees/schema.js ne charge plus donnees.json');
   await writeFile(sd, sdJs.replace("'donnees.json'", `'donnees.json?v=${await h('dist/schema-donnees/donnees.json')}'`));

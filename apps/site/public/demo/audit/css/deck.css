@@ -379,13 +379,10 @@ i.k0 { background: var(--k0); } i.k1 { background: var(--k1); } i.k2 { backgroun
 .liste-m em { font-style: normal; white-space: nowrap; font-size: 14px; }
 
 /* ---------- 10. data ---------- */
-/* the diagram itself is public/schema-donnees/, shared with /donnees-ia/: here only its place and its sizes on a slide */
+/* the frise itself is public/schema-donnees/, the same example as on /donnees-ia/: here only its place and its sizes on a slide */
 .donnees { flex: 1 0 auto; display: grid; align-content: center; --sd-graisse: 500; }
 @media (min-width: 861px) {
-  .donnees .sd-carte { --sd-nom: clamp(19px, 1.55vw, 22px); --sd-etape: clamp(16.5px, 1.3vw, 19px); --sd-petit: clamp(14.5px, 1.1vw, 16px); }
-}
-@media (min-width: 861px) and (max-height: 820px) {
-  .donnees .sd-carte { --sd-rang: 22px; --sd-logo: 28px; --sd-num: 34px; }
+  .donnees { --sd-nom: clamp(19px, 1.55vw, 22px); --sd-petit: clamp(14.5px, 1.1vw, 16px); }
 }
 
 /* ---------- 11. years ---------- */
