@@ -46,12 +46,12 @@ def ciel(W=8192, seed=11, tilt=24.0, elev=7.0, core_shift=-0.38, gain=1.0):
     voie = np.exp(-((bw - 0.015 - 0.05 * (n2 - 0.5)) / (sig * 0.5)) ** 2)
     pous = np.clip((fil - 0.56) * 2.6, 0, 1) ** 1.3 * voie
     pous = np.clip(pous + 0.55 * np.clip((n3 * 0.7 + n1 * 0.5 - 0.66) * 2.5, 0, 1) * bande * (0.6 + 0.4 * n4), 0, 1)
-    lum = (0.03 * halo + (0.22 + 1.1 * core) * bande * (0.25 + nuee)) * (0.3 + 0.7 * np.exp(-(l / 2.1) ** 2))
-    bulbe = 0.5 * np.exp(-(l / 0.26) ** 2 - (bw / 0.11) ** 2)
-    k = np.clip(core * bande * 0.7 + bulbe, 0, 1)[..., None]
+    lum = (0.02 * halo + (0.10 + 0.30 * core) * bande * (0.5 + 0.5 * nuee)) * (0.3 + 0.7 * np.exp(-(l / 2.1) ** 2))
+    bulbe = 0.10 * np.exp(-(l / 0.26) ** 2 - (bw / 0.11) ** 2)
+    k = np.clip(core * bande * 0.35 + bulbe, 0, 1)[..., None]
     froid = np.array([0.50, 0.66, 1.0], np.float32); chaud = np.array([1.0, 0.90, 0.74], np.float32)
     img = (lum + bulbe * (0.5 + 0.5 * nuee))[..., None] * (froid * (1 - k) + chaud * k)
-    img *= (1 - 0.7 * pous[..., None]) * np.power(np.array([1.0, 0.86, 0.70], np.float32), pous[..., None])
+    img *= (1 - 0.35 * pous[..., None]) * np.power(np.array([1.0, 0.86, 0.70], np.float32), pous[..., None])
     rose = np.clip((n4 - 0.72) * 6, 0, 1) * bande * np.clip((n2 - 0.5) * 3, 0, 1)
     img += rose[..., None] * np.array([0.10, 0.03, 0.05], np.float32)
     img += np.array([0.0018, 0.0034, 0.0115], np.float32) * (0.6 + 0.8 * n1[..., None])

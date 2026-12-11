@@ -203,6 +203,39 @@ def ui_contexte(i, entete, titre, note):
     return ui(f'contexte-{i}', 880, 310, dr)
 
 
+def ui_outil(nom, titre, lignes):
+    """What a free tool hands over: one word that names it, two lines of what it says. No name, no number."""
+    def dr(im, d, w, h):
+        d.text((48, 22), titre, font=F('sora-600', 118), fill=INKC)
+        y = 186
+        for ln in lignes:
+            d.text((52, y), ln, font=F('rht-500', 52), fill=(60, 60, 56)); y += 70
+    return ui('outil-' + nom, 820, 186 + 70 * len(lignes) + 34, dr)
+
+
+def ui_mini(nom, titre, fait=False):
+    def dr(im, d, w, h):
+        x = 50
+        if fait:
+            d.ellipse([50, 72, 150, 172], fill=ORC)
+            d.line([76, 124, 96, 146, 128, 100], fill=INKC, width=11, joint='curve')
+            x = 186
+        d.text((x, 62), titre, font=F('sora-600', 92), fill=INKC)
+    return ui(nom, int((236 if fait else 100) + F('sora-600', 92).getlength(titre)), 244, dr)
+
+
+def ui_numero(k, bonjour):
+    """A draft seen from afar: its rank out of ten is what must be read."""
+    def dr(im, d, w, h):
+        d.text((40, 6), f'{k}/10', font=F('sora-600', 168), fill=INKC)
+        f = F('rht-500', 50); x = 44 + f.getlength('Bonjour '); tw = f.getlength(bonjour[8:].rstrip(','))
+        d.rounded_rectangle([x - 10, 226, x + tw + 10, 292], 33, fill=(243, 213, 138))
+        d.text((44, 230), bonjour, font=f, fill=INKC)
+        for i, lg in enumerate((500, 430, 300)):
+            d.rounded_rectangle([44, 330 + 44 * i, 44 + lg, 346 + 44 * i], 8, fill=(190, 188, 180))
+    return ui(f'numero-{k}', 600, 470, dr)
+
+
 def ui_mail(name, lines, done=False):
     def dr(im, d, w, h):
         d.text((50, 36), 'À : Claire Aubrun', font=F('rht-500', 32), fill=(95, 94, 90))
@@ -232,6 +265,7 @@ VP = pol(30, 5.4)
 VU = -VP.normalized()
 VT = Vector((-VU.y, VU.x, 0))
 SENT = VP + VU * 1.75 + VT * 2.15
+LOCAL = SENT + VT * 2.3 - VU * 0.2
 
 
 def rack5(name, loc, rz, h=2.5, w=0.95, d=0.9):
@@ -301,6 +335,29 @@ def petit(look, heart=1.2, light=1.0, nod=0, plinth=0.55, size=1.05):
     return Vector((SENT.x, SENT.y, 0.74 * k + plinth + size * 0.56))
 
 
+def serveur_local():
+    """The local model: one small lit server beside the small Alco, inside the perimeter. It carries no symbol."""
+    root = link(bpy.data.objects.new('local', None)); root.location = (LOCAL.x, LOCAL.y, 0.2); root.rotation_euler = (0, 0, facing(LOCAL, (0, -1)))
+    w, d, h = 0.85, 0.75, 1.3
+    sombre = mat('local-face', srgb('#18224c'), rough=0.3, metal=0.6)
+    lame = mat('local-lame', srgb('#2a3870'), rough=0.3, metal=0.8)
+    led = emission('local-led', OR, 2.4)
+    parts = [box('local-corps', (w, d, h), (0, 0, h / 2), mat('local-corps', srgb('#E6E2D8'), rough=0.5), bevel=0.04, seg=3),
+             box('local-f', (w * 0.8, 0.04, h * 0.74), (0, -d / 2, h * 0.47), sombre, bevel=0.015, seg=2),
+             box('local-plaque', (1.5, 0.1, 0.36), (0, -d / 2 + 0.05, h + 0.3), sombre, bevel=0.03)]
+    for i in range(6):
+        z = h * 0.17 + i * h * 0.108
+        parts.append(box(f'local-l{i}', (w * 0.7, 0.02, 0.022), (0, -d / 2 - 0.022, z + 0.055), lame, bevel=0))
+        for j in range(4):
+            parts.append(box(f'local-v{i}{j}', (0.05, 0.02, 0.036), (-w * 0.3 + j * 0.09, -d / 2 - 0.026, z), led, bevel=0))
+    parts.append(text('local-titre', 'Modèle local', (0, -d / 2 - 0.01, h + 0.235), size=0.17, material=emission('local-titre', ORPALE, 1.4), align='CENTER', font='sora-500'))
+    for o in parts:
+        o.parent = root
+    li = bpy.data.lights.new('local-lum', 'POINT'); li.energy = 26; li.color = srgb('#FFCB6B')[:3]; li.shadow_soft_size = 0.2
+    lo = link(bpy.data.objects.new('local-lum', li)); lo.location = (0, -d / 2 - 0.5, h * 0.55); lo.parent = root
+    return root
+
+
 def perimeter5(wall=0.9):
     torus('perim-sol', RP, 0.035, (0, 0, 0.2), emission('perim-sol', OR, 2.6), seg=256, mseg=8)
     torus('perim-haut', RP, 0.016, (0, 0, 0.2 + wall), emission('perim-haut', OR, 2.0), seg=256, mseg=8)
@@ -353,12 +410,16 @@ def ciel_fond():
     return out
 
 
-def ciel_monde(top, horizon, strength, ciel=1.0, teinte=0.25):
-    """The world lights the scene with the gradient; the camera sees the night sky, tinted by a share of that gradient."""
+def ciel_monde(top, horizon, strength, ciel=1.0, teinte=0.25, tourne=None):
+    """The world lights the scene with the gradient; the camera sees the night sky, tinted by a share of that gradient.
+    tourne: Euler angles in degrees that turn the sky, to bring the Milky Way into a given frame."""
     world_gradient(top=top, horizon=horizon, strength=strength)
     nt = bpy.context.scene.world.node_tree
     out = next(n for n in nt.nodes if n.type == 'OUTPUT_WORLD'); bg = next(n for n in nt.nodes if n.type == 'BACKGROUND')
     env = nt.nodes.new('ShaderNodeTexEnvironment'); env.image = bpy.data.images.load(ciel_fond())
+    if tourne:
+        tc = nt.nodes.new('ShaderNodeTexCoord'); mp = nt.nodes.new('ShaderNodeMapping'); mp.inputs['Rotation'].default_value = tuple(D(a) for a in tourne)
+        nt.links.new(tc.outputs['Generated'], mp.inputs['Vector']); nt.links.new(mp.outputs[0], env.inputs['Vector'])
     b2 = nt.nodes.new('ShaderNodeBackground'); b2.inputs['Strength'].default_value = ciel; nt.links.new(env.outputs['Color'], b2.inputs['Color'])
     b3 = nt.nodes.new('ShaderNodeBackground'); b3.inputs['Strength'].default_value = strength * teinte
     nt.links.new(bg.inputs['Color'].links[0].from_socket, b3.inputs['Color'])
@@ -368,8 +429,8 @@ def ciel_monde(top, horizon, strength, ciel=1.0, teinte=0.25):
     nt.links.new(mix.outputs[0], out.inputs['Surface'])
 
 
-def lieu(open_deg=0.0, inside=0.5, skip=(), dome=False, amb=1.0, sent_look=(0, 0), sent=True, sent_heart=1.2, vault_label=True, wall=0.9):
-    ciel_monde('#2c4084', '#141f48', 1.25 * amb, ciel=0.55, teinte=0.04)
+def lieu(open_deg=0.0, inside=0.5, skip=(), dome=False, amb=1.0, sent_look=(0, 0), sent=True, sent_heart=1.2, vault_label=True, wall=0.9, ciel=0.6, ciel_tourne=None):
+    ciel_monde('#2c4084', '#141f48', 1.25 * amb, ciel=ciel, teinte=0.04, tourne=ciel_tourne)
     cyl('estrade', RP + 0.35, 0.2, (0, 0, 0.1), mat('estrade', srgb('#1c2a5c'), rough=0.45, metal=0.1), bevel=0.04, verts=192)
     cyl('tapis', 2.3, 0.04, (0, -1.0, 0.21), mat('tapis', srgb('#1f2e64'), rough=0.55), verts=128)
     torus('tapis-or', 2.3, 0.012, (0, -1.0, 0.235), emission('tapis-or', ORPALE, 1.4), seg=128, mseg=8)
@@ -384,6 +445,7 @@ def lieu(open_deg=0.0, inside=0.5, skip=(), dome=False, amb=1.0, sent_look=(0, 0
         app(nm, p, rz=facing(p, (0, -3)), tilt=-6, roll=roll, size=1.25)
     vault5(open_deg=open_deg, inside=inside, label=vault_label)
     h = petit(sent_look, heart=sent_heart) if sent else None
+    serveur_local()
     if dome:
         dome5()
     area('plafond', (-1, -3, 11), (0, 1.5, 0), 3400 * amb, size=11, color='#ffe9c8')

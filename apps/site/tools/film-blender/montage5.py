@@ -1,28 +1,52 @@
 """Assemble la prévisualisation animée : images de out5/anim/, voix, musique, sous-titres.
 
-    python montage5.py <voix.mp3> <musique.mp3> <sortie.mp4>
+    python montage5.py <voix.mp3> <phrases.json> <musique.mp3> <sortie.mp4>
+phrases.json : [{debut, fin, texte}] en secondes dans le fichier de la voix. Les sous-titres en sortent, sur deux lignes au plus ;
+une phrase trop longue est coupée en deux à sa ponctuation, sur le silence le plus proche.
 """
-import sys, os, subprocess, tempfile
+import sys, os, re, json, subprocess, tempfile
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 FPS = 12
-DUREE = 58.5
 VOIX = 0.6
-SOUS_TITRES = [
-    (4.91, 8.86, 'Chez vous, sur votre serveur,\\Nvit un agent que nous avons installé.'),
-    (10.32, 14.27, 'Une demande arrive : répondre\\Naux dix derniers tickets du support.'),
-    (15.73, 18.13, 'Les données des clients sont confidentielles.'),
-    (18.86, 20.29, 'L’agent n’y a pas accès.'),
-    (21.56, 25.18, 'Seul un second modèle, posté devant le coffre,\\Npeut les lire.'),
-    (26.23, 28.51, 'Il retire les noms et les numéros.'),
-    (28.55, 32.55, 'L’agent envoie ces données anonymisées\\Nà un modèle plus puissant,'),
-    (32.59, 37.22, 'qui ne reçoit rien de sensible,\\Nni sur vos clients, ni sur votre entreprise.'),
-    (38.38, 41.83, 'Les brouillons reviennent,\\Nles vrais noms reprennent leur place,'),
-    (41.87, 44.69, 'et la réponse arrive là où on l’a demandée.'),
-    (45.83, 47.46, 'Une demande non complexe ?'),
-    (47.48, 51.14, 'L’agent peut s’en charger en local,\\Nsans sortir de chez vous.'),
-    (54.23, 55.60, 'Et le travail est fait.'),
-]
+LIGNE = 44
+DEJA_A_L_ECRAN = ('sous votre contrôle',)
+
+
+def silences(voix):
+    log = subprocess.run(['ffmpeg', '-v', 'info', '-i', voix, '-af', 'silencedetect=noise=-32dB:d=0.06', '-f', 'null', '-'], capture_output=True, text=True).stderr
+    a = [float(x) for x in re.findall(r'silence_start: ([\d.]+)', log)]; b = [float(x) for x in re.findall(r'silence_end: ([\d.]+)', log)]
+    return [(x + y) / 2 for x, y in zip(a, b)]
+
+
+def coupe(texte):
+    """L'indice de la ponctuation la plus proche du milieu, ou de l'espace le plus proche à défaut."""
+    marques = [m.end() for m in re.finditer(r'[,:;] ', texte)] or [m.end() for m in re.finditer(r' ', texte)]
+    return min(marques, key=lambda i: abs(i - len(texte) / 2))
+
+
+def deux_lignes(texte):
+    if len(texte) <= LIGNE:
+        return texte
+    i = coupe(texte)
+    if max(i, len(texte) - i) > LIGNE:
+        i = min((m.end() for m in re.finditer(r' ', texte)), key=lambda i: abs(i - len(texte) / 2))
+    return texte[:i].rstrip() + '\\N' + texte[i:]
+
+
+def sous_titres(phrases, blancs):
+    out = []
+    for p in phrases:
+        t = p['texte'].replace("'", '’').replace(' :', ' :').replace(' ?', ' ?')
+        morceaux = [(p['debut'], p['fin'], t)]
+        if len(t) > 2 * LIGNE:
+            i = coupe(t)
+            estime = p['debut'] + (p['fin'] - p['debut']) * i / len(t)
+            dedans = [s for s in blancs if p['debut'] + 0.4 < s < p['fin'] - 0.4]
+            s = min(dedans, key=lambda s: abs(s - estime)) if dedans else estime
+            morceaux = [(p['debut'], s, t[:i].rstrip()), (s, p['fin'], t[i:])]
+        out += [(a, b, deux_lignes(x)) for a, b, x in morceaux if not any(d in x for d in DEJA_A_L_ECRAN)]
+    return out
 
 
 def horaire(s):
@@ -31,23 +55,27 @@ def horaire(s):
 
 
 if __name__ == '__main__':
-    voix, musique, sortie = sys.argv[1:4]
+    voix, phrases, musique, sortie = sys.argv[1:5]
     tmp = tempfile.mkdtemp()
     anim = os.path.join(ROOT, 'out5', 'anim')
     images = [os.path.join(anim, d, f) for d in sorted(os.listdir(anim)) for f in sorted(os.listdir(os.path.join(anim, d))) if f.endswith('.png')]
+    duree = len(images) / FPS
     liste = os.path.join(tmp, 'images.txt')
     open(liste, 'w').write(''.join(f"file '{p}'\nduration {1 / FPS:.6f}\n" for p in images))
     ass = os.path.join(tmp, 'st.ass')
     entete = ('[Script Info]\nPlayResX: 1280\nPlayResY: 720\n\n[V4+ Styles]\n'
               'Format: Name, Fontname, Fontsize, PrimaryColour, OutlineColour, BackColour, Bold, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV\n'
               'Style: D,Sora,34,&H00FFFFFF,&H00331710,&H80000000,0,1,2.5,1,2,60,60,40\n\n[Events]\nFormat: Layer, Start, End, Style, Text\n')
-    open(ass, 'w').write(entete + ''.join(f'Dialogue: 0,{horaire(a)},{horaire(b)},D,{t}\n' for a, b, t in SOUS_TITRES))
+    lignes = sous_titres(json.load(open(phrases)), silences(voix))
+    open(ass, 'w').write(entete + ''.join(f'Dialogue: 0,{horaire(a)},{horaire(b)},D,{t}\n' for a, b, t in lignes))
     polices = os.path.join(ROOT, 'assets')
     filtre = (f"[0:v]fps={FPS * 2},subtitles={ass}:fontsdir={polices},format=yuv420p[v];"
               f"[1:a]adelay={int(VOIX * 1000)}|{int(VOIX * 1000)},apad[vo];"
-              f"[2:a]volume=0.16,afade=t=in:d=0.5,afade=t=out:st={DUREE - 2}:d=2[mu];"
+              f"[2:a]volume=0.16,afade=t=in:d=0.5,afade=t=out:st={duree - 2.5}:d=2.5[mu];"
               "[vo][mu]amix=inputs=2:duration=shortest:normalize=0,loudnorm=I=-16:TP=-1.5[a]")
     subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', liste, '-i', voix, '-i', musique, '-filter_complex', filtre,
-                    '-map', '[v]', '-map', '[a]', '-t', str(DUREE), '-c:v', 'libx264', '-crf', '21', '-preset', 'medium', '-c:a', 'aac', '-b:a', '160k',
+                    '-map', '[v]', '-map', '[a]', '-t', str(duree), '-c:v', 'libx264', '-crf', '21', '-preset', 'medium', '-c:a', 'aac', '-b:a', '160k',
                     '-movflags', '+faststart', sortie], check=True)
-    print(len(images), 'images', sortie)
+    for a, b, t in lignes:
+        print(f'{a + VOIX:6.2f} {b + VOIX:6.2f} {t}')
+    print(len(images), 'images', f'{duree:.1f} s', sortie)

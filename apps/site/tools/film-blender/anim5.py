@@ -1,9 +1,9 @@
 """Prévisualisation animée du storyboard v5 : un plan par appel, en très basse définition.
 
-    python anim5.py <1..22> [première dernière]
+    python anim5.py <1..25> [première dernière]
 Les images sortent dans out5/anim/<plan>/ (960 × 540 après finition). `montage5.py` assemble le film.
 Les mouvements gardent leur écriture d'origine (JEU, en secondes) et s'étirent sur la durée du plan dans CUTS.
-Réglages par variables : LARG (largeur du rendu, 480), ECH (échantillons, 8), FILS (fils, 2), ESSAI=1 (quatre images par plan).
+Réglages par variables : LARG (largeur du rendu, 480), ECH (échantillons, 8), FILS (fils, 2), ESSAI=1 (quatre images par plan), DOSSIER (autre dossier de sortie).
 """
 import sys, os, math, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -12,8 +12,8 @@ from v5 import *
 from mathutils import Quaternion
 
 FPS = 12
-CUTS = [0, 2.9, 5.1, 7.5, 10.4, 12.3, 14.9, 16.5, 19.3, 21.9, 25.0, 26.7, 29.4, 31.6, 33.4, 36.0, 39.0, 40.8, 42.8, 46.0, 52.4, 55.3, 58.5]
-JEU = {1: 2.4, 2: 1.7, 3: 2.1, 4: 2.2, 5: 1.5, 6: 2.7, 7: 1.1, 8: 1.5, 9: 1.7, 10: 2.8, 11: 1.0, 12: 2.3, 13: 2.2, 14: 1.6, 17: 1.3, 18: 1.9, 19: 2.7, 20: 5.1, 21: 2.0, 22: 3.0}
+CUTS = [0, 4.2, 8.4, 12.3, 15.5, 19.2, 22.5, 25.0, 33.7, 38.4, 44.8, 47.3, 49.3, 51.4, 56.1, 60.1, 64.5, 68.0, 71.3, 74.1, 75.9, 78.0, 80.9, 86.1, 90.9, 93.5]
+JEU = {1: 2.4, 2: 1.7, 7: 2.2, 11: 1.6, 12: 1.7, 13: 2.6, 20: 1.3, 22: 2.7, 25: 3.0}
 SORTIE = (960, 540)
 
 clamp = lambda x: max(0.0, min(1.0, x))
@@ -191,34 +191,143 @@ def titre(path, fn, alpha):
     os.remove(grand)
 
 
-# ---------- les vingt-deux plans ----------
+# ---------- les vingt-cinq plans ----------
+
+def anneaux(p, t0=0.0):
+    for i, n in enumerate(['entreprise-anneau', 'entreprise-anneau2']):
+        p.piste(lambda t, n=n, i=i: p.de(n, 0.0 if t < t0 else 0.55 + 0.65 * (((t - t0) * 0.9 + 0.4 * i) % 1.0)))
+
+
+def perimetre(p, t0, d=1.2):
+    """Le périmètre d'or bat une fois : il s'éclaire et une onde monte le long du mur. Rien ne sort."""
+    f = lambda t: 1 + 2.6 * math.sin(math.pi * clamp((t - t0) / d)) ** 2
+    for n in ('perim-sol', 'perim-haut', 'perim-mur'):
+        p.lueur(n, f)
+    onde = torus('perim-onde', v5lib.RP, 0.05, (0, 0, 0.2), emission('perim-onde', OR, 3.0), seg=256, mseg=8)
+    def monte(t):
+        k = clamp((t - t0) / d)
+        onde.scale = (1, 1, 1) if 0 < k < 1 else (0, 0, 0)
+        onde.location.z = 0.2 + 1.7 * sortie(k)
+    p.piste(monte)
+    p.lueur('perim-onde', lambda t: 1 - clamp((t - t0) / d) ** 2)
+
+
+def arc_pt(u, height=13):
+    pa, pb = ll(*v3.FR).normalized(), ll(*v3.US).normalized(); om = pa.angle(pb)
+    q = (math.sin((1 - u) * om) * pa + math.sin(u * om) * pb) / math.sin(om)
+    return q * (GLOBE_R + 0.25 + height * math.sin(math.pi * u) ** 0.85)
+
+
+def voyage(p, u, noms):
+    fin = arc_pt(1.0)
+    def f(t):
+        d = arc_pt(u(t)) - fin
+        for n in noms:
+            p.dl(n, d)
+        bpy.data.objects['transit'].data.bevel_factor_end = max(u(t), 0.001)
+    p.piste(f)
+
+
+def etiquettes(p, *paires):
+    s = bpy.context.scene
+    def fn(path):
+        bpy.context.view_layer.update()
+        im = Image.open(path).convert('RGB'); d = ImageDraw.Draw(im); W, H = im.size; f = v5lib.F('sora-500', 34)
+        for tx, pos in paires:
+            v = world_to_camera_view(s, s.camera, ll(*pos, GLOBE_R + 1))
+            x, y = v.x * W, (1 - v.y) * H + 34; tw = f.getlength(tx)
+            d.rounded_rectangle([x - tw / 2 - 22, y - 8, x + tw / 2 + 22, y + 50], 29, fill=v5lib.NUITC)
+            d.text((x - tw / 2, y), tx, font=f, fill=(239, 237, 232))
+        im.save(path)
+    p.texte(fn, -1.0, 0.2)
+
+
+def facades():
+    return [nd.inputs[1] for m in bpy.data.materials if m.name.startswith('dc-facade') for nd in m.node_tree.nodes
+            if nd.type == 'MATH' and nd.operation == 'MULTIPLY' and abs(nd.inputs[1].default_value - 2.5) < 1e-3]
+
 
 def a1(p):
     p.camera(recul=85, droite=-14, lacet=-2.0, t0=0, t1=p.T, e=lambda x: x ** 1.6)
-    p.camera(recul=-38, tangage=-3.0, t0=p.T - 0.7, t1=p.T, e=entree, inverse=True)
-    for i, n in enumerate(['entreprise-anneau', 'entreprise-anneau2']):
-        p.piste(lambda t, n=n, i=i: p.de(n, 0.6 + 0.6 * ((t * 0.9 + 0.4 * i) % 1.0)))
-    fn = v5.POST.pop('fn')
-    p.texte(fn, 0.15, 0.5)
+    p.camera(recul=-38, tangage=-3.0, t0=p.T - 0.5, t1=p.T, e=entree, inverse=True)
+    anneaux(p)
+    p.texte(v5.POST.pop('fn'), 0.3, 0.4)
 
 
 def a2(p):
-    p.camera(recul=70, tangage=5.0, t0=0, t1=1.3, e=sortie)
+    p.camera(recul=70, tangage=5.0, t0=0, t1=1.0, e=sortie)
     p.camera(recul=16, droite=3, t0=0, t1=p.T, e=lin)
-    p.surgit('entreprise', 0.5, 0.4)
-    for i, n in enumerate(['entreprise-anneau', 'entreprise-anneau2']):
-        p.piste(lambda t, n=n, i=i: p.de(n, 0.0 if t < 0.6 else 0.5 + 0.7 * (((t - 0.6) * 1.1 + 0.4 * i) % 1.0)))
-    fn = v5.POST.pop('fn')
-    p.texte(fn, 0.1, 0.35)
+    p.surgit('entreprise', 0.4, 0.3)
+    anneaux(p, 0.45)
+    p.texte(v5.POST.pop('fn'), -1.0, 0.2)
 
 
 def a3(p):
-    p.vie()
-    p.camera(recul=9, haut=3.6, droite=-2.5, lacet=-5, tangage=-7, t0=0, t1=p.T + 0.2, e=doux)
-    p.tourne('alco', (0, 0, 55), 0.2, 1.3, rebond)
+    voyage(p, lambda t: 0.02 + 0.33 * part(t, 0.5, p.T, doux), ['paquet0', 'paquet-cle'])
+    p.echelle('paquet0', 0.04, 1.0, 0.35, 1.5, sortie)
+    p.piste(lambda t: p.dr('paquet0', (0, 0, 5 * math.sin(t * 2.2))))
+    p.camera(droite=22, recul=-34, lacet=-5, t0=0, t1=p.T, e=doux)
+    anneaux(p)
+    etiquettes(p, ('Votre entreprise', v3.FR), ('Un modèle très puissant', v3.US))
 
 
 def a4(p):
+    p.camera(recul=3.4, t0=0, t1=p.T, e=lin)
+    p.valeur('facades', facades(), lambda t: 1.1 + 0.9 * part(t, 0.3, 2.4) * (0.8 + 0.2 * math.sin(t * 9)))
+    for s in (-1, 1):
+        p.piste(lambda t, s=s: p.dl(f'onde{s}', (0, 6 + 52 * part(t, 0.5, 2.9, lin), 0)))
+
+
+def a5(p):
+    arret, retour = 1.6, 2.5
+    u = lambda t: 0.35 + 0.15 * part(t, 0.0, arret, sortie) - 0.47 * part(t, retour, p.T - 0.1, doux)
+    voyage(p, u, ['paquet0', 'paquet-cle', 'alerte-anneau', 'alerte-halo'])
+    p.piste(lambda t: p.dr('paquet0', (0, 0, 5 * math.sin((t + 3.9) * 2.2) + 9 * math.sin((t - arret) * 26) * math.exp(-(t - arret) * 5) * (t > arret))))
+    for n in ('alerte-anneau', 'alerte-halo'):
+        p.surgit(n, arret + 0.05, 0.35)
+        p.disparait(n, p.T - 0.6, 0.4)
+    p.pulse('alerte-anneau', arret + 0.5, 0.1, 0.5)
+    p.echelle('paquet0', 1.0, 0.04, p.T - 0.7, p.T - 0.1, entree)
+    papier = bpy.data.materials['paquet0-papier'].node_tree.nodes['Principled BSDF'].inputs
+    clair = tuple(papier['Emission Color'].default_value); fond = tuple(papier['Base Color'].default_value)
+    def rougit(t):
+        k = part(t, arret, arret + 0.35)
+        papier['Emission Color'].default_value = tuple(a + (b - a) * k for a, b in zip(clair, (1.0, 0.3, 0.24, 1)))
+        papier['Base Color'].default_value = tuple(a + (b - a) * k for a, b in zip(fond, (0.35, 0.08, 0.06, 1)))
+    p.piste(rougit)
+    p.secousse(arret, 0.9, 0.4)
+    p.camera(recul=-10, t0=0, t1=p.T, e=lin)
+    anneaux(p)
+    etiquettes(p, ('Votre entreprise', v3.FR), ('Un modèle très puissant', v3.US))
+
+
+def eteint(p):
+    """Le serveur du modèle local reste en veille tant que le second agent n'est pas entré en scène."""
+    p.lueur('local-led', lambda t: 0.12); p.lueur('local-lum', lambda t: 0.12)
+
+
+def endormi(p):
+    p.piste(lambda t: (p.dr('alco', (24, -10, -30)), p.dl('alco', (0, 0, -0.22))))
+    p.lueur('alco-coeur', lambda t: 0.25)
+
+
+def a6(p):
+    eteint(p)
+    p.vie(alco='personne')
+    endormi(p)
+    p.camera(recul=8, haut=3.5, tangage=-4, t0=0, t1=p.T + 0.4, e=sortie)
+    p.trace('perim-trace0', 0.3, 2.0); p.trace('perim-trace1', 0.3, 2.0)
+    mur, haut = bpy.data.objects['perim-mur'], bpy.data.objects['perim-haut']
+    def monte(t):
+        k = part(t, 1.9, 2.9, sortie)
+        mur.scale.z = max(k, 1e-3); mur.location.z = 0.2 + 0.45 * k
+        haut.location.z = 0.2 + 0.9 * k; haut.scale = (1, 1, 1) if k > 0 else (0, 0, 0)
+    p.piste(monte)
+    p.lueur('perim-trace', lambda t: 1 + 0.8 * math.sin(math.pi * clamp((t - 1.9) / 0.9)))
+
+
+def a7(p):
+    eteint(p)
     p.vie()
     p.camera(recul=1.1, droite=-0.5, lacet=-3, t0=0, t1=p.T + 0.6, e=sortie)
     p.tourne('alco', (24, -10, -30), 0.15, 1.0, rebond)
@@ -228,49 +337,77 @@ def a4(p):
     p.camera(droite=0.5, lacet=2.5, t0=0.9, t1=p.T, e=doux, inverse=True)
 
 
-def a5(p):
+def a8(p):
+    eteint(p)
+    p.vie()
+    al = Vector(v5lib.HOME)
+    dem, inf, fait = ('mini-demande', 'mini-info', 'mini-fait')
+    pos = {n: bpy.data.objects[n].location.copy() for n in (dem, inf, fait)}
+    p.surgit(dem, 1.1, 0.4); p.flotte(dem, amp=0.03, per=1.9)
+    p.tourne('alco', (0, 0, 0), 0.9, 1.5, rebond, vers=(0, 0, -22))
+    p.part_vers(dem, al - pos[dem], 2.05, 2.5, entree); p.echelle(dem, 1.0, 0.0, 2.2, 2.5, entree)
+    p.surgit(inf, 2.5, 0.35); p.arrive(inf, (-1.6, 6.0, 1.0), 2.5, 3.4, sortie); p.flotte(inf, amp=0.03, per=1.9, ph=1)
+    p.tourne('alco', (0, 0, 0), 2.5, 3.2, rebond, vers=(0, 0, 44))
+    p.part_vers(inf, al - pos[inf], 3.65, 4.1, entree); p.echelle(inf, 1.0, 0.0, 3.8, 4.1, entree)
+    p.tourne('alco', (0, 0, 0), 4.0, 4.5, rebond, vers=(0, 0, -22))
+    p.pulse('alco', 4.1, 0.12, 0.45)
+    p.lueur('alco-coeur', lambda t: 1 + 0.9 * math.sin(math.pi * clamp((t - 3.7) / 0.9)))
+    p.surgit(fait, 4.3, 0.4); p.arrive(fait, al - pos[fait], 4.3, 4.8, sortie)
+    p.part_vers(fait, (-4.2, -1.0, 0.5), 5.1, 6.1, entree); p.echelle(fait, 1.0, 0.0, 5.7, 6.1, entree)
+    p.camera(recul=7.0, haut=2.6, tangage=-7, t0=5.3, t1=7.0, e=doux, inverse=True)
+    perimetre(p, 6.5)
+
+
+def a9(p):
+    eteint(p)
     p.vie()
     home = v5lib.pol(*v5lib.FREE['teams'][:3])
     t = bpy.data.objects['app-teams'].location.copy()
-    p.arrive('app-teams', home - t, 0.0, 0.95, doux)
-    p.tourne('app-teams', (0, -25, 30), 0.0, 0.95, sortie)
-    p.trace('arrivee', 0.0, 0.9)
-    p.surgit('message', 0.85, 0.45)
-    p.arrive('message', (-0.9, 0.2, -1.1), 0.85, 1.3)
-    p.tourne('alco', (0, 0, -28), 0.25, 1.0, rebond)
-    p.camera(droite=0.9, lacet=-4, t0=0, t1=p.T + 0.3, e=sortie)
+    p.arrive('app-teams', home - t, 0.2, 1.4, doux)
+    p.tourne('app-teams', (0, -25, 30), 0.2, 1.4, sortie)
+    p.trace('arrivee', 0.2, 1.3)
+    p.surgit('message', 1.3, 0.45)
+    p.arrive('message', (-0.9, 0.2, -1.1), 1.3, 1.8)
+    p.tourne('alco', (0, 0, -28), 0.5, 1.4, rebond)
+    p.camera(droite=0.9, lacet=-4, t0=0, t1=1.8, e=sortie)
+    p.camera(recul=-1.7, droite=-0.55, haut=0.25, t0=1.9, t1=p.T, e=doux, inverse=True)
+    p.piste(lambda t: p.dr('app-teams', (0, 5 * math.sin(t * 4) * (t > 1.4), 0)))
+    p.tourne('alco', (0, 0, 0), 2.2, 3.0, doux, vers=(8, 0, 0))
+    p.tourne('alco', (0, 0, 0), 3.4, 4.0, rebond, vers=(-8, 8, 0))
+    p.pulse('app-teams', 1.35, 0.12, 0.4)
 
 
-def a6(p):
+def a10(p):
+    eteint(p)
     p.vie()
-    p.echelle('message', 0.94, 1.0, 0, 0.35, rebond)
-    p.camera(recul=1.6, haut=-0.25, droite=0.35, t0=0, t1=p.T, e=lin)
-    p.arrive('alco', (0.7, 0.3, -0.25), 0.3, 1.2, rebond)
-    p.piste(lambda t: p.dr('app-teams', (0, 6 * math.sin(t * 4), 0)))
-    p.tourne('alco', (-14, 0, 0), 0.5, 1.2, doux, vers=(6, 0, 0))
-    p.tourne('alco', (0, 8, 0), 1.3, 1.9, rebond)
-    p.pulse('app-teams', 0.1, 0.12, 0.4)
+    arrets, fin = v5.ARRETS, v5.ARRETS[2]
+    home = Vector(v5lib.HOME)
+    etapes = [(0.2, home), (2.5, arrets[0]), (3.3, arrets[0]), (3.8, arrets[1]), (4.1, arrets[1]), (4.6, arrets[2])]
+    def ou(t):
+        for (t0, a), (t1, b) in zip(etapes, etapes[1:]):
+            if t <= t1:
+                return a + (b - a) * part(t, t0, t1, doux) - fin
+        return Vector((0, 0, 0))
+    p.piste(lambda t: [p.dl(n, ou(t)) for n in ('alco', 'alco-cle', 'alco-rim')])
+    p.tourne('alco', (0, 0, 34), 2.3, 4.6, doux)
+    sorties = [3.1, 3.9, 4.7]
+    for i, (nm, _, _) in enumerate(v5.OUTILS):
+        n = f'donnee{i}'; t0 = sorties[i]
+        ecart = v5lib.pol(*v5lib.FREE[nm][:3]) - bpy.data.objects[n].location
+        def suit(t, n=n, t0=t0, ecart=ecart):
+            k = part(t, t0, t0 + 0.75, doux)
+            p.dl(n, ecart * (1 - k) + ou(t) * k)
+            p.de(n, 0.0 if t < t0 else 0.3 + 0.7 * part(t, t0, t0 + 0.45, sortie))
+        p.piste(suit)
+        p.flotte(n, amp=0.025, per=2.1, ph=i * 1.4, balance=0.8)
+        p.pulse('app-' + nm, t0 - 0.1, 0.18, 0.4)
+        p.piste(lambda t, t0=t0: p.dr('alco', (-9 * math.sin(math.pi * clamp((t - t0 + 0.2) / 0.5)), 0, 0)))
+    p.tourne('alco', (0, 0, 0), 5.3, 6.0, rebond, vers=(6, 0, -30))
+    p.camera(recul=1.4, haut=-0.3, t0=0, t1=p.T, e=sortie)
 
 
-def a7(p):
-    p.vie()
-    al = bpy.data.objects['alco'].location.copy()
-    p.arrive('alco', (0.2, -2.6, -2.0), 0.0, 0.6, sortie)
-    p.tourne('alco', (0, 0, 40), 0.0, 0.7, rebond)
-    for i, nm in enumerate(['shopify', 'excel', 'sharepoint']):
-        tp = bpy.data.objects['app-' + nm].location.copy()
-        p.pulse('app-' + nm, 0.3 + 0.12 * i, 0.16, 0.35)
-        p.trace(nm + '-fil', 0.3 + 0.12 * i, 0.8 + 0.1 * i)
-        for j in range(2):
-            n = f'{nm}-donnee{j}'
-            q = bpy.data.objects[n].location.copy()
-            p.surgit(n, 0.35 + 0.12 * i + 0.1 * j, 0.3)
-            p.arrive(n, tp - q, 0.35 + 0.12 * i + 0.1 * j, 0.95 + 0.05 * i, doux)
-    p.camera(recul=1.6, haut=-1.2, tangage=8, t0=0, t1=0.8, e=sortie)
-    p.camera(recul=0.3, t0=0.8, t1=p.T, e=lin)
-
-
-def a8(p):
+def a11(p):
+    eteint(p)
     p.vie(tuiles=False)
     p.arrive('alco', v5lib.VU * 3.0 - v5lib.VT * 0.6, 0.0, 1.0, sortie)
     p.tourne('alco', (0, 0, -40), 0.2, 1.1, rebond)
@@ -281,7 +418,8 @@ def a8(p):
         p.flotte(n, amp=0.03, per=2.0, ph=i * 2)
 
 
-def a9(p):
+def a12(p):
+    eteint(p)
     choc = 0.55
     u = v5lib.VU
     def avance(t):
@@ -302,7 +440,7 @@ def a9(p):
     p.piste(lambda t: p.dl('alco', (0, 0, -0.12 * part(t, choc + 0.5, p.T))))
 
 
-def a10(p):
+def a13(p):
     p.camera(recul=2.2, droite=1.4, lacet=7, t0=0, t1=p.T + 0.8, e=sortie)
     p.tourne('petit-alco', (0, 0, 140), 0.35, 1.3, rebond)
     p.lueur('petit-alco-coeur', lambda t: 0.3 + 0.7 * part(t, 0.5, 1.4) + 0.12 * math.sin(t * 5))
@@ -310,144 +448,148 @@ def a10(p):
     for i, n in enumerate(['sent-o1', 'sent-o2']):
         p.lueur(n, lambda t, i=i: 1 + 0.6 * math.sin(t * 6 + i * 2))
     p.pulse('petit-alco', 1.25, 0.1, 0.4)
-
-
-def a11(p):
-    p.vie(tuiles=False)
-    p.tourne('coffre-porte', (0, 0, 108), 0.05, 0.75, rebond)
-    p.tourne('coffre-volant0', (0, 300, 0), 0.0, 0.4, sortie)
-    h = Vector((v5lib.SENT.x, v5lib.SENT.y, 1.9))
-    a = v5lib.VP + v5lib.VU * 0.3 + Z(1.7)
-    for i in range(2):
-        q = bpy.data.objects[f'fiche{i}'].location.copy()
-        p.surgit(f'fiche{i}', 0.35 + 0.15 * i, 0.3)
-        p.arrive(f'fiche{i}', a - q, 0.35 + 0.15 * i, 1.0 + 0.1 * i, sortie)
-    p.trace('sortie', 0.3, 0.9)
-    p.tourne('petit-alco', (0, 0, -60), 0.0, 0.5, rebond)
-    p.camera(recul=0.3, t0=0, t1=p.T + 0.3, e=sortie)
-    p.lueur('petit-alco-coeur', lambda t: 1 + 0.2 * math.sin(t * 9))
-
-
-def echange(p):
-    h = Vector((v5lib.SENT.x, v5lib.SENT.y, 1.9))
-    g = bpy.data.objects['gauche'].location.copy(); d = bpy.data.objects['droite'].location.copy()
-    p.arrive('gauche', -v5lib.VT * 1.6 + v5lib.VU * 0.2, 0.0, 0.45, sortie)
-    p.trace('rayon-gauche', 0.35, 0.8)
-    p.tourne('petit-alco', (0, 0, -360), 0.55, 1.35, doux)
-    p.pulse('petit-alco', 0.9, 0.12, 0.5)
-    p.lueur('petit-alco-coeur', lambda t: 1 + 0.6 * math.sin(math.pi * clamp((t - 0.5) / 0.9)))
-    p.surgit('droite', 1.0, 0.4)
-    p.arrive('droite', h - d, 1.0, 1.5, sortie)
-    p.trace('rayon-droite', 0.95, 1.4)
-    p.echelle('gauche', 1.0, 0.8, 1.0, 1.5)
-    p.part_vers('gauche', -v5lib.VU * 0.7 - v5lib.VT * 0.25, 1.0, 1.6, doux)
-    p.flotte('droite', amp=0.03, per=1.8)
-    p.camera(recul=1.0, t0=0, t1=p.T + 0.6, e=sortie)
-
-
-a12 = echange
-a18 = echange
-
-
-def a13(p):
-    p.vie()
-    pk = bpy.data.objects['paquet-halo'].location.copy()
-    sent = v5lib.SENT + Z(1.8); outils = v5lib.pol(109, 6.5, 3.5)
-    for i, (src, t0) in enumerate([(sent, 0.05), (sent, 0.25), (outils, 0.45)]):
-        q = bpy.data.objects[f'paquet{i}'].location.copy()
-        p.surgit(f'paquet{i}', t0, 0.3)
-        p.arrive(f'paquet{i}', src - q, t0, t0 + 0.75, doux)
-        p.part_vers(f'paquet{i}', (0.5, 2.0, 4.0), 1.75, p.T + 0.15, entree)
-    p.trace('du-petit', 0.0, 0.7); p.trace('des-outils', 0.35, 1.0)
-    p.surgit('paquet-halo', 1.15, 0.4)
-    p.part_vers('paquet-halo', (0.5, 2.0, 4.0), 1.75, p.T + 0.15, entree)
-    p.tourne('alco', (0, 0, 35), 0.1, 0.9, rebond)
-    p.tourne('alco', (0, 0, 0), 1.7, 2.1, doux, vers=(-16, 0, 0))
-    p.camera(droite=-0.8, lacet=3, t0=0, t1=1.6, e=sortie)
-    p.camera(tangage=4, t0=1.75, t1=p.T, e=entree, inverse=True)
-
-
-def arc_pt(u, height=13):
-    pa, pb = ll(*v3.FR).normalized(), ll(*v3.US).normalized(); om = pa.angle(pb)
-    q = (math.sin((1 - u) * om) * pa + math.sin(u * om) * pb) / math.sin(om)
-    return q * (GLOBE_R + 0.25 + height * math.sin(math.pi * u) ** 0.85)
+    eteint(p)
 
 
 def a14(p):
-    fin = arc_pt(1.0)
-    noms = ['paquet0', 'paquet1', 'paquet2', 'paquet-halo', 'paquet-cle']
-    def voyage(t):
-        u = 0.06 + 0.86 * part(t, 0.0, p.T, doux)
-        d = arc_pt(u) - fin
-        for n in noms:
-            p.dl(n, d)
-        bpy.data.objects['transit'].data.bevel_factor_end = u
-    p.piste(voyage)
-    p.piste(lambda t: [p.dr(f'paquet{i}', (0, 0, 10 * math.sin(t * 5 + i))) for i in range(3)])
-    p.camera(droite=18, lacet=5, recul=12, t0=0, t1=p.T, e=doux)
-    s = bpy.context.scene
-    def etiquettes(path):
-        cam = s.camera; bpy.context.view_layer.update()
-        im = Image.open(path).convert('RGB'); d = ImageDraw.Draw(im); W, H = im.size; f = v5lib.F('sora-500', 34)
-        for tx, pos in (('Chez vous', v3.FR), ('Un modèle plus puissant', v3.US)):
-            v = world_to_camera_view(s, cam, ll(*pos, GLOBE_R + 1))
-            x, y = v.x * W, (1 - v.y) * H + 34; tw = f.getlength(tx)
-            d.rounded_rectangle([x - tw / 2 - 22, y - 8, x + tw / 2 + 22, y + 50], 29, fill=v5lib.NUITC)
-            d.text((x - tw / 2, y), tx, font=f, fill=(239, 237, 232))
-        im.save(path)
-    p.texte(etiquettes, -1.0, 0.2)
+    p.vie(alco='personne', tuiles=False)
+    allume = lambda t: 0.12 + 0.88 * part(t, 0.2, 0.9) + 0.22 * math.sin(t * 8) * (t > 0.9)
+    p.lueur('local-led', allume); p.lueur('local-lum', allume)
+    p.pulse('local', 0.5, 0.06, 0.5)
+    p.trace('lien-local', 0.6, 1.4)
+    p.lueur('lien-local', lambda t: 1 + 1.0 * math.sin(math.pi * clamp((t - 2.7) / 0.8)) ** 2)
+    p.tourne('petit-alco', (0, 0, 70), 0.3, 1.0, rebond)
+    p.tourne('petit-alco', (0, 0, 0), 1.2, 1.8, rebond, vers=(0, 0, -15))
+    p.tourne('coffre-porte', (0, 0, 108), 1.2, 2.0, rebond)
+    p.tourne('coffre-volant0', (0, 300, 0), 1.0, 1.5, sortie)
+    a = v5lib.VP + v5lib.VU * 0.3 + Z(1.7)
+    for i in range(2):
+        q = bpy.data.objects[f'fiche{i}'].location.copy()
+        p.surgit(f'fiche{i}', 1.75 + 0.3 * i, 0.3)
+        p.arrive(f'fiche{i}', a - q, 1.75 + 0.3 * i, 2.5 + 0.3 * i, sortie)
+        p.flotte(f'fiche{i}', amp=0.025, per=2.0, ph=i * 2, balance=0.8)
+    p.trace('sortie', 1.7, 2.4)
+    p.lueur('petit-alco-coeur', lambda t: 1 + 0.2 * math.sin(t * 9))
+    perimetre(p, 3.2)
+    p.camera(recul=1.3, droite=0.5, t0=0, t1=p.T, e=sortie)
 
 
-def facades():
-    return [nd.inputs[1] for m in bpy.data.materials if m.name.startswith('dc-facade') for nd in m.node_tree.nodes
-            if nd.type == 'MATH' and nd.operation == 'MULTIPLY' and abs(nd.inputs[1].default_value - 2.5) < 1e-3]
+def echange(p, rentre):
+    """La carte de gauche passe par le petit Alco et ressort à droite. rentre : la vraie fiche retourne au coffre, qui se referme."""
+    h = Vector((v5lib.SENT.x, v5lib.SENT.y, 1.9))
+    g = bpy.data.objects['gauche'].location.copy(); d = bpy.data.objects['droite'].location.copy()
+    if rentre:
+        p.arrive('gauche', (h - g) * 0.45 - v5lib.VU * 0.5, 0.0, 0.6, sortie)
+    else:
+        p.surgit('gauche', 0.0, 0.35)
+    p.trace('rayon-gauche', 0.3, 0.75)
+    p.tourne('petit-alco', (0, 0, -360), 0.6, 1.4, doux)
+    p.pulse('petit-alco', 0.9, 0.12, 0.5)
+    p.lueur('petit-alco-coeur', lambda t: 1 + 0.6 * math.sin(math.pi * clamp((t - 0.5) / 0.9)))
+    p.surgit('droite', 1.05, 0.4)
+    p.arrive('droite', h - d, 1.05, 1.55, sortie)
+    p.trace('rayon-droite', 1.0, 1.45)
+    p.flotte('droite', amp=0.03, per=1.8)
+    p.camera(recul=1.0, t0=0, t1=p.T + 0.6, e=sortie)
+    if rentre:
+        coffre = v5lib.VP + v5lib.VU * 0.3 + Z(1.7)
+        p.part_vers('gauche', coffre - g, 2.1, 2.9, doux); p.echelle('gauche', 1.0, 0.3, 2.1, 2.9)
+        p.trace('rayon-gauche', 2.0, 2.4, fin=True)
+        p.tourne('coffre-porte', (0, 0, 0), 2.8, 3.5, doux, vers=(0, 0, 108))
+        p.part_vers('droite', Z(0.4) - v5lib.VT * 0.3, 2.7, p.T + 0.3, doux); p.pulse('droite', 2.7, 0.06, 0.5)
+        p.trace('rayon-droite', 2.6, 3.0, fin=True)
+    else:
+        p.part_vers('gauche', h - g, 1.05, 1.5, entree); p.echelle('gauche', 1.0, 0.0, 1.2, 1.5, entree)
+        p.trace('rayon-gauche', 1.0, 1.3, fin=True)
 
 
 def a15(p):
-    p.camera(recul=0.5, t0=0, t1=p.T, e=lin)
-    but = v5.LECTEUR
-    for i in range(5):
-        n = f'contexte{i}'; q = bpy.data.objects[n].location.copy()
-        p.arrive(n, (0, -0.6, 3.2), 0.06 * i, 0.6 + 0.06 * i, sortie)
-        p.flotte(n, amp=0.03, per=2.0, ph=i * 1.7, balance=1.0)
-        t0 = 1.0 + 0.2 * i
-        p.part_vers(n, but - q, t0, t0 + 0.55, entree)
-        p.echelle(n, 1.0, 0.0, t0 + 0.25, t0 + 0.55, entree)
-        p.pulse('lecteur-voile', t0 + 0.5, 0.04, 0.2)
-    p.lueur('lecteur', lambda t: 1 + 0.9 * sum(math.exp(-((t - 1.5 - 0.2 * i) / 0.09) ** 2) for i in range(5)))
-    p.valeur('facades', facades(), lambda t: 1 + 1.6 * part(t, 1.4, 2.1) * (0.75 + 0.25 * math.sin(t * 14)))
-    for s in (-1, 1):
-        p.piste(lambda t, s=s: p.dl(f'onde{s}', (0, 12 + 34 * part(t, 1.5, 2.6, lin), 0)))
+    echange(p, True)
+
+
+def a21(p):
+    echange(p, False)
 
 
 def a16(p):
-    p.camera(recul=1.2, t0=0, t1=p.T, e=lin)
-    p.valeur('facades', facades(), lambda t: 2.6 - 1.6 * part(t, 1.6, 2.8) + 0.5 * math.sin(t * 14) * (1 - part(t, 1.6, 2.8)))
-    for s in (-1, 1):
-        p.piste(lambda t, s=s: p.dl(f'onde{s}', (0, 46 - 44 * part(t, 0.0, 0.7, lin), 0)))
-    source = Vector((0, 34, 5.5))
-    for k in range(10):
-        n = f'brouillon{k}'; q = bpy.data.objects[n].location.copy()
-        t0 = 0.3 + 0.2 * k
-        p.surgit(n, t0, 0.3, sortie)
-        p.arrive(n, source - q, t0, t0 + 0.6, sortie)
-        p.flotte(n, amp=0.02, per=1.9, ph=k, balance=0.8)
+    p.vie()
+    depart = 3.3
+    sent = v5lib.SENT + Z(1.8)
+    q = bpy.data.objects['paquet0'].location.copy()
+    p.surgit('paquet0', 0.1, 0.3); p.arrive('paquet0', sent - q, 0.1, 1.2, doux)
+    p.trace('du-petit', 0.0, 1.0)
+    for i in range(3):
+        n = f'paquet{i + 1}'; q = bpy.data.objects[n].location.copy()
+        p.arrive(n, Vector((-1.75, -1.7, 2.8 - 0.52 * i)) - q, 1.0 + 0.2 * i, 1.9 + 0.2 * i, doux)
+        p.echelle(n, 1.15, 1.0, 1.0 + 0.2 * i, 1.9 + 0.2 * i)
+    p.surgit('paquet-halo', 2.3, 0.45)
+    for n in ['paquet0', 'paquet1', 'paquet2', 'paquet3', 'paquet-halo']:
+        p.part_vers(n, (0.5, 2.0, 4.0), depart, p.T + 0.15, entree)
+    p.tourne('alco', (0, 0, 35), 0.1, 0.9, rebond)
+    p.tourne('alco', (0, 0, 0), depart, depart + 0.5, doux, vers=(-16, 0, 0))
+    p.camera(droite=-0.4, lacet=1.5, t0=0, t1=2.2, e=sortie)
+    p.camera(tangage=4, t0=depart, t1=p.T, e=entree, inverse=True)
 
 
 def a17(p):
+    noms = ['paquet0', 'paquet1', 'paquet2', 'paquet-halo', 'paquet-cle']
+    voyage(p, lambda t: 0.04 + 0.94 * part(t, 0.0, p.T, lambda x: 0.8 * x + 0.2 * doux(x)), noms)
+    p.piste(lambda t: [p.dr(f'paquet{i}', (0, 0, 10 * math.sin(t * 4 + i))) for i in range(3)])
+    for n in noms[:4]:
+        p.echelle(n, 1.0, 0.35, p.T - 0.7, p.T, entree)
+    p.camera(droite=18, lacet=5, recul=12, t0=0, t1=p.T, e=doux)
+    anneaux(p)
+    etiquettes(p, ('Votre espace', v3.FR), ('Un modèle très puissant', v3.US))
+
+
+def a18(p):
+    p.camera(recul=0.5, t0=0, t1=p.T, e=lin)
+    but = v5.LECTEUR
+    p.arrive('paquet-halo', (0, -0.6, 3.4), 0.0, 0.7, sortie)
+    p.echelle('paquet-halo', 1.0, 1.5, 0.7, 1.1); p.lueur('paquet-halo', lambda t: 1 - part(t, 0.7, 1.1)); p.disparait('paquet-halo', 1.1, 0.05)
+    for i in range(5):
+        n = f'contexte{i}'; q = bpy.data.objects[n].location.copy()
+        p.arrive(n, (0, -0.6, 3.4), 0.05 * i, 0.7 + 0.05 * i, sortie)
+        p.flotte(n, amp=0.025, per=2.0, ph=i * 1.7, balance=0.8)
+        t0 = 1.9 + 0.17 * i
+        p.part_vers(n, but - q, t0, t0 + 0.5, entree)
+        p.echelle(n, 1.0, 0.0, t0 + 0.2, t0 + 0.5, entree)
+        p.pulse('lecteur-voile', t0 + 0.45, 0.04, 0.2)
+    p.lueur('lecteur', lambda t: 1 + 0.9 * sum(math.exp(-((t - 2.35 - 0.17 * i) / 0.09) ** 2) for i in range(5)))
+    p.valeur('facades', facades(), lambda t: 1 + 1.6 * part(t, 2.3, 3.0) * (0.75 + 0.25 * math.sin(t * 14)))
+    for s in (-1, 1):
+        p.piste(lambda t, s=s: p.dl(f'onde{s}', (0, 12 + 40 * part(t, 2.4, 3.4, lin), 0)))
+
+
+def a19(p):
+    p.camera(recul=0.7, t0=0, t1=p.T, e=lin)
+    p.valeur('facades', facades(), lambda t: 2.6 - 1.6 * part(t, 1.8, 2.8) + 0.5 * math.sin(t * 14) * (1 - part(t, 1.8, 2.8)))
+    for s in (-1, 1):
+        p.piste(lambda t, s=s: p.dl(f'onde{s}', (0, 52 - 46 * part(t, 0.0, 0.6, lin), 0)))
+    source = Vector((0, 34, 5.0))
+    for k in range(10):
+        n = f'brouillon{k}'; q = bpy.data.objects[n].location.copy()
+        t0 = 0.15 + 0.2 * k
+        p.surgit(n, t0, 0.3, sortie)
+        p.arrive(n, source - q, t0, t0 + 0.5, sortie)
+        p.pulse(n, t0 + 0.45, 0.1, 0.25)
+        p.flotte(n, amp=0.015, per=1.9, ph=k, balance=0.6)
+
+
+def a20(p):
     p.vie()
-    haut = Vector((-1.2, 0.6, 7.5))
+    haut = Vector((-1.0, 0.5, 5.5))
     for n in ['brouillon-retour0', 'brouillon-retour1', 'brouillon-retour2', 'paquet-halo']:
         p.arrive(n, haut, 0.0, 0.85, sortie)
     p.piste(lambda t: [p.dr(f'brouillon-retour{i}', (0, 0, 14 * (1 - part(t, 0.2, 1.0, rebond)) * (i - 1))) for i in range(3)])
     p.trace('retour', 0.0, 0.6)
     p.trace('retour2', 0.75, 1.2)
     p.tourne('alco', (-18, 0, 30), 0.1, 0.9, rebond)
-    p.camera(haut=0.7, tangage=5, t0=0, t1=0.9, e=sortie)
+    p.camera(haut=0.5, tangage=4, t0=0, t1=0.9, e=sortie)
     p.camera(recul=0.4, t0=0, t1=p.T, e=lin)
 
 
-def a19(p):
+def a22(p):
     p.vie()
     tm = bpy.data.objects['app-teams'].location.copy()
     home = Vector(v5lib.HOME)
@@ -468,63 +610,61 @@ def a19(p):
     p.camera(recul=0.6, t0=0, t1=p.T, e=sortie)
 
 
-def a20(p):
+def a23(p):
     p.vie()
     m = bpy.data.objects['mail']
-    lignes = ['Bonjour Madame Aubrun,', '', 'Vous avez été prélevée deux fois, par erreur.', 'Nous avons annulé le second prélèvement.', 'Vous serez remboursée sous cinq jours.']
-    avant = v5lib.sheet('mail-avant', v5lib.ui_mail('mail-avant', lignes, done=False), 1.8, tuple(m.location + Vector((0, 0, 0.104))), rz=m.rotation_euler.z, emit=0.12)
-    tm = bpy.data.objects['app-teams'].location.copy(); ol = bpy.data.objects['app-outlook'].location.copy()
-    p.arrive('app-teams', v5lib.pol(*v5lib.FREE['teams'][:3]) - tm, 0.0, 0.6, sortie)
-    p.surgit('message', 0.5, 0.4)
-    p.arrive('message', (-0.8, 0.2, -0.8), 0.5, 0.9)
-    p.tourne('alco', (0, 0, -70), 0.3, 1.0, rebond)
-    p.tourne('alco', (0, 0, 0), 1.2, 1.9, rebond, vers=(0, 0, -45))
-    p.tourne('alco', (0, 0, 0), 2.3, 3.0, rebond, vers=(0, 0, 45))
-    p.arrive('app-outlook', v5lib.pol(*v5lib.FREE['outlook'][:3]) - ol, 1.2, 1.9, doux)
-    p.pulse('app-outlook', 1.9, 0.12, 0.35)
-    p.trace('seul', 1.8, 2.4)
-    p.surgit('mail-avant', 2.3, 0.4)
-    p.arrive('mail-avant', (0.2, 0.4, 1.2), 2.3, 2.8)
-    p.disparait('mail-avant', 3.5, 0.12)
-    p.surgit('mail', 3.5, 0.01)
-    p.pulse('mail', 3.5, 0.08, 0.4)
-    p.piste(lambda t: p.dr('alco', (0, 12 * math.sin((t - 3.6) * 11) * math.exp(-(t - 3.6) * 2.5) if t > 3.6 else 0, 0)))
-    p.lueur('alco-coeur', lambda t: 1 + 0.9 * math.sin(math.pi * clamp((t - 2.4) / 1.2)))
-    p.camera(recul=1.5, droite=-0.6, t0=0, t1=3.6, e=doux)
-    p.camera(recul=0.5, t0=3.8, t1=p.T, e=doux, inverse=True)
+    v5lib.sheet('mail-avant', v5lib.ui_mail('mail-avant', v5.MAIL, done=False), 2.25, tuple(m.location + Vector((0, 0, 0.13))), rz=m.rotation_euler.z, emit=0.12)
+    tm = bpy.data.objects['app-teams'].location.copy()
+    recrit = 3.2
+    p.arrive('app-teams', v5lib.pol(*v5lib.FREE['teams'][:3]) - tm, 0.0, 0.8, sortie)
+    p.surgit('message', 0.7, 0.4)
+    p.arrive('message', (-0.8, 0.2, -0.8), 0.7, 1.1)
+    p.surgit('mail-avant', 1.0, 0.4)
+    p.arrive('mail-avant', tm - m.location, 1.0, 1.6, sortie)
+    p.tourne('alco', (0, 0, -60), 0.3, 1.0, rebond)
+    p.tourne('alco', (0, 0, 0), 1.8, 2.5, rebond, vers=(0, 0, 38))
+    p.tourne('alco', (0, 0, 0), 2.7, 3.3, rebond, vers=(0, 0, -38))
+    allume = lambda t: 0.25 + 0.75 * part(t, 1.6, 2.0) + 0.5 * math.sin(math.pi * clamp((t - 2.2) / 1.0)) ** 2
+    p.lueur('local-led', allume); p.lueur('local-lum', allume)
+    p.pulse('local', 2.45, 0.07, 0.5)
+    p.trace('vers-local', 1.8, 2.5)
+    p.trace('retour-local', 2.55, recrit)
+    p.disparait('mail-avant', recrit, 0.12)
+    p.surgit('mail', recrit, 0.01)
+    p.pulse('mail', recrit, 0.08, 0.4)
+    p.piste(lambda t: p.dr('alco', (0, 10 * math.sin((t - recrit) * 11) * math.exp(-(t - recrit) * 2.5) if t > recrit else 0, 0)))
+    p.lueur('alco-coeur', lambda t: 1 + 0.7 * math.sin(math.pi * clamp((t - 1.7) / 1.4)))
+    perimetre(p, 3.45)
+    p.camera(recul=1.3, droite=-0.5, t0=0, t1=3.0, e=doux)
+    p.camera(recul=0.5, t0=3.6, t1=p.T, e=doux, inverse=True)
 
 
-def a21(p):
+def a24(p):
     p.vie()
-    p.camera(recul=-16, haut=-3.0, tangage=5, t0=0, t1=p.T + 0.3, e=sortie)
-    p.echelle('perim-dome', 0.02, 1.0, 0.15, 1.2, sortie)
+    p.camera(recul=-16, haut=-3.0, tangage=5, t0=0, t1=p.T, e=sortie)
+    p.echelle('perim-dome', 0.02, 1.0, 0.3, 2.0, sortie)
     p.lueur('perim-dome', lambda t: 1 + 0.2 * math.sin(t * 4))
-    p.tourne('alco', (0, 0, 180), 0.0, 1.0, rebond)
-    fn = v5.POST.pop('fn')
-    p.texte(fn, 0.7, 0.4)
+    p.tourne('alco', (0, 0, 180), 0.0, 1.4, rebond)
+    p.texte(v5.POST.pop('fn'), 2.2, 0.5)
 
 
-def a22(p):
+def a25(p):
     p.arrive('alco', (-6.5, -3.0, 0.4), 0.0, 1.0, sortie)
     p.tourne('alco', (0, 40, 400), 0.0, 1.15, sortie)
     p.echelle('alco', 0.55, 1.0, 0.0, 1.0, rebond)
     p.flotte('alco', amp=0.04, per=2.6, balance=1.0)
     p.lueur('alco-coeur', lambda t: 0.5 + 0.5 * part(t, 0.6, 1.3) + 0.15 * math.sin(t * 4))
+    p.part_vers('voie-lactee', (1.6, 0, 0.3), 0.0, p.T, lin)
     p.camera(recul=1.2, t0=0, t1=p.T, e=sortie)
-    fn = v5.POST.pop('fn')
-    p.texte(fn, 0.9, 0.6)
+    p.texte(v5.POST.pop('fn'), 0.9, 0.6)
 
 
-ANIM = {1: a1, 2: a2, 3: a3, 4: a4, 5: a5, 6: a6, 7: a7, 8: a8, 9: a9, 10: a10, 11: a11, 12: a12, 13: a13, 14: a14, 15: a15, 16: a16, 17: a17, 18: a18, 19: a19, 20: a20, 21: a21, 22: a22}
+ANIM = {n: globals()[f'a{n}'] for n in range(1, 26)}
 
 
 def construit(n):
     v5lib.fog = lambda *a, **k: None
-    if n == 14:
-        c = ll(-45, 32).normalized()
-        v5.globe_shot(c * 262, c * 100 + Z(20), 38, sun_from=(-30, 20), t_packet=1.0, mark=1.0, arc_r=0.3)
-    else:
-        getattr(v5, f'p{n}')()
+    getattr(v5, f'p{n}')()
     tame(v5.CAP['v'])
     lisible()
 
@@ -543,7 +683,7 @@ if __name__ == '__main__':
     p = Plan(n)
     ANIM[n](p)
     a, b = (int(args[1]), int(args[2])) if len(args) > 2 else (1, p.N)
-    out = os.path.join(v5.OUT, 'anim', f'{n:02d}')
+    out = os.path.join(os.environ.get('DOSSIER', os.path.join(v5.OUT, 'anim')), f'{n:02d}')
     os.makedirs(out, exist_ok=True)
     t0 = time.time()
     images = range(a, b + 1)

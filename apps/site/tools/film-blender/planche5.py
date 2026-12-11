@@ -4,28 +4,31 @@ from pathlib import Path
 import planche
 
 PLANS = [
-    (1, 2.5, 'La Terre, en plein jour', '« Quand une IA travaille pour vous, »', 'Le globe tourne, le titre est au-dessus.'),
-    (2, 2.0, 'Zoom sur la France', '« où vont vos données ? »', 'Zoom rapide, le titre passe en dessous, le point d’or s’allume.'),
-    (3, 2.5, 'Chez vous', '« Chez vous, sur votre serveur, »', 'L’entreprise : ses serveurs, ses applications, son coffre, dans le périmètre d’or.'),
-    (4, 2.5, 'Alco', '« vit un agent que nous avons installé. »', 'Gros plan : il se redresse, son étoile s’éclaire doucement.'),
-    (5, 1.5, 'Teams apporte la demande', '« Une demande arrive : »', 'Le logo Teams quitte les autres et vient à lui avec le message.'),
-    (6, 2.5, 'La demande', '« répondre aux dix derniers tickets du support. »', 'Gros plan sur le message, Alco se penche.'),
-    (7, 1.5, 'Les outils libres', '(musique)', 'Il monte chercher dans Shopify, Excel, SharePoint : ils lui tendent leurs données.'),
-    (8, 2.5, 'Le coffre', '« Les données des clients sont confidentielles. »', 'Odoo et HubSpot sont enfermés derrière les barreaux.'),
-    (9, 2.0, 'Pas d’accès', '« L’agent n’y a pas accès. »', 'Il s’approche, la serrure reste fermée, son étoile faiblit.'),
-    (10, 2.5, 'Le second modèle', '« Seul un second modèle, posté devant le coffre, »', 'Le petit Alco blanc pivote et s’allume.'),
-    (11, 1.5, 'Le coffre s’ouvre', '« peut les lire. »', 'La porte s’ouvre pour lui seul, les fiches sortent vers lui.'),
-    (12, 3.0, 'L’anonymisation', '« Il retire les noms et les numéros. »', '« Claire Aubrun, cliente n° 20 318 » devient « Cliente A, n° client masqué ».'),
-    (13, 2.0, 'Alco reprend la main', '« L’agent envoie ces données anonymisées »', 'Il reçoit les fiches anonymisées et y joint les données libres.'),
-    (14, 2.0, 'La traversée', '« à un modèle plus puissant, »', 'Dézoom : le paquet traverse l’océan, en plein jour.'),
-    (15, 2.0, 'Le modèle plus puissant', '« qui ne reçoit rien de sensible, »', 'Un grand centre de serveurs : seules des fiches sans nom y entrent.'),
-    (16, 2.5, 'Les brouillons', '« ni sur vos clients, ni sur votre entreprise. »', 'Dix brouillons s’écrivent, toujours sans nom.'),
-    (17, 1.5, 'Le retour', '« Les brouillons reviennent, »', 'Le paquet repasse le périmètre d’or, Alco l’attend.'),
-    (18, 2.5, 'Les vrais noms', '« les vrais noms reprennent leur place, »', '« Bonjour Cliente A, » redevient « Bonjour Madame Aubrun, ».'),
-    (19, 2.5, 'La réponse par Teams', '« et la réponse arrive là où on l’a demandée. »', 'Alco remet les dix brouillons à Teams, qui les porte à la personne.'),
-    (20, 3.5, 'Le mail', '« Une demande non complexe ? L’agent peut s’en charger en local, sans sortir de chez vous. »', 'Seconde demande par Teams : il réécrit le mail avec Outlook, sur place.'),
-    (21, 3.0, 'Chez vous, fin', '« Vos données restent chez vous. Et le travail est fait. »', 'La caméra s’élève, le périmètre d’or se referme en dôme.'),
-    (22, 2.0, 'Alcoria', '(musique)', 'Le symbole se pose à côté du nom, devant la Voie lactée.'),
+    (1, 4.2, 'La Terre, en plein jour', '« En entreprise, l’IA déçoit souvent. »', 'Le globe tourne, le titre est au-dessus.'),
+    (2, 4.2, 'Zoom sur la France', '« Par prudence, elle est coupée de vos données, alors elle répond à côté. »', 'Le titre reste, le point d’or s’allume.'),
+    (3, 3.9, 'Le risque', '« Cette prudence a une raison. L’intelligence vient d’un modèle, »', 'Une fiche avec de vrais noms quitte l’entreprise sur l’arc.'),
+    (4, 3.2, 'Chez l’éditeur', '« et les modèles les plus puissants tournent chez leur éditeur : »', 'La grande allée de serveurs, au loin.'),
+    (5, 3.7, 'Le risque s’arrête', '« ce que vous leur envoyez quitte votre entreprise. »', 'À mi-chemin, la fiche s’arrête, rougit, puis revient.'),
+    (6, 3.3, 'Le périmètre', '« Une bonne architecture lève ce frein. »', 'Le trait d’or se dessine autour des serveurs, des applications et du coffre.'),
+    (7, 2.5, 'Alco', '« Voici un agent que nous avons installé. »', 'Gros plan : il se redresse, il s’éclaire.'),
+    (8, 8.7, 'Un programme', '« C’est un programme : il reçoit la demande, va chercher les informations et fait le travail. Il tourne dans un espace que vous maîtrisez. »', 'Trois cartes : une demande, des informations, un travail fait. Le périmètre bat une fois.'),
+    (9, 4.7, 'La demande', '« Une demande arrive : répondre aux dix derniers tickets du support. »', 'Teams quitte les autres et apporte le message.'),
+    (10, 6.4, 'Les outils', '« L’agent va chercher ce qu’il lui faut dans vos outils : les tickets, les commandes, les factures. »', 'Slack, Shopify, Excel : de chacun sort une carte, qui suit Alco.'),
+    (11, 2.5, 'Le coffre', '« Les fiches de vos clients sont confidentielles. »', 'Odoo et HubSpot sont enfermés derrière les barreaux.'),
+    (12, 2.0, 'Pas d’accès', '« Il n’y a pas accès. »', 'Il se cogne à la porte, la serrure reste fermée.'),
+    (13, 2.1, 'Le second agent', '« Un second agent y a accès. »', 'Le petit Alco blanc pivote et s’allume.'),
+    (14, 4.7, 'Le modèle local', '« Son modèle tourne dans le même espace protégé : rien de ce qu’il lit n’en sort. »', 'Le petit serveur s’allume, relié au petit Alco. Le coffre s’ouvre, les fiches sortent, le périmètre bat.'),
+    (15, 4.0, 'L’anonymisation', '« Il retire les noms et les numéros, et transmet le reste. »', '« Claire Aubrun » devient « Cliente A ». La vraie fiche rentre, le coffre se referme.'),
+    (16, 4.4, 'Alco rassemble', '« Le premier agent peut alors envoyer ce contexte »', 'Les trois cartes des outils et la fiche anonymisée entrent dans la capsule.'),
+    (17, 3.5, 'La traversée', '« à un modèle très puissant, à l’extérieur. »', 'La capsule traverse l’océan sans s’arrêter.'),
+    (18, 3.3, 'Le modèle très puissant', '« Ce modèle ne reçoit rien de sensible, ni sur vos clients, ni sur votre entreprise. »', 'Dans l’allée, les cartes sans nom se lisent, puis entrent.'),
+    (19, 2.8, 'Les dix brouillons', '« Il rédige les dix réponses. »', 'Dix brouillons sortent un par un, numérotés.'),
+    (20, 1.8, 'Le retour', '« De retour dans votre espace, »', 'La capsule repasse le périmètre d’or.'),
+    (21, 2.1, 'Les vrais noms', '« les vrais noms reprennent leur place, »', '« Bonjour Cliente A, » redevient « Bonjour Madame Aubrun, ».'),
+    (22, 2.9, 'La remise par Teams', '« et les brouillons arrivent là où la demande est née. »', 'Alco remet les brouillons à Teams.'),
+    (23, 5.2, 'Le mail, en local', '« Une demande non complexe ? Le modèle local suffit. Rien ne sort. »', 'Le trait d’or va d’Alco au petit serveur et revient, le mail est réécrit, le périmètre bat.'),
+    (24, 4.8, 'Le dôme', '« La puissance des meilleurs modèles, et des données qui restent sous votre contrôle. »', 'La caméra recule, le périmètre se referme en dôme devant la Voie lactée.'),
+    (25, 2.6, 'Alcoria', '(musique)', 'Le symbole se pose à côté du nom.'),
 ]
 
 if __name__ == '__main__':
@@ -34,5 +37,5 @@ if __name__ == '__main__':
     out.mkdir(parents=True, exist_ok=True)
     planche.SRC, planche.PLANS = ici / 'out5', PLANS
     total = f'{sum(p[1] for p in PLANS):.0f}'
-    planche.sheet(PLANS[:11], 2, out / 'planche-storyboard-1.png', f'Film de {total} secondes, v5 : plans 1 à 11')
-    planche.sheet(PLANS[11:], 2, out / 'planche-storyboard-2.png', f'Film de {total} secondes, v5 : plans 12 à 22')
+    planche.sheet(PLANS[:13], 2, out / 'planche-storyboard-1.png', f'Film de {total} secondes, v5 : plans 1 à 13')
+    planche.sheet(PLANS[13:], 2, out / 'planche-storyboard-2.png', f'Film de {total} secondes, v5 : plans 14 à 25')
