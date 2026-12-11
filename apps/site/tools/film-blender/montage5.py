@@ -56,7 +56,7 @@ def horaire(s):
 
 
 def chemin(p):
-    return p.replace('\\', '/').replace(':', '\\:')
+    return "'" + p.replace('\\', '/').replace(':', '\\:') + "'"
 
 
 if __name__ == '__main__':
