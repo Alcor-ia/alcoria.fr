@@ -2,11 +2,12 @@ import { Tete, Bloc, Voisins, Prix, Suite, Fin, DemoOutil, lien } from './Offre.
 import { Frise } from './Frise.jsx';
 import { Faq } from './Faq.jsx';
 import { Defile, Logo } from './Logos.jsx';
+import { Marque } from './Marque.jsx';
 import { FilmDonnees } from './FilmDonnees.jsx';
 import { DEFINITIONS, ANNONCES, CONSTRUCTION_OUTIL, BRANCHE_LEGERE } from './commun.js';
 
-// The techniques named in the « outil » list (`precisions`) of public/schema-donnees/donnees.json are the only ones Tom has confirmed;
-// add one only from his written answer.
+// The techniques named in the question « Quels modèles et quels agents utilisez-vous ? » are the only ones Tom has
+// confirmed; add one only from his written answer.
 export const page = {
   chemin: 'outils-sur-mesure/',
   titre: "Des outils d'IA sur mesure pour votre entreprise",
@@ -21,9 +22,10 @@ const EDITEUR = [
   { logo: 'boucle', titre: "L'outil apprend de chaque rapport", texte: 'Chaque rapport complète la fiche du client et sert à écrire les suivants.' },
 ];
 
-const QUESTIONS = [
+const questions = B => [
   { q: 'Combien de temps faut-il pour construire un outil ?', r: "En général, une semaine. Selon l'outil, d'un jour à plusieurs mois." },
   { q: "Qui maintient l'outil ensuite ?", r: "Nous, à un tarif à part qui dépend de l'outil." },
+  { q: 'Quels modèles et quels agents utilisez-vous ?', r: <p>Un modèle que nous préparons pour votre entreprise, ou branché sur vos documents (RAG). Des agents open source comme <Marque B={B} nom="hermes">Hermes</Marque>, déjà dans un outil connu (<Marque B={B} nom="claude">Claude</Marque>, <Marque B={B} nom="mistral">Mistral</Marque>, <Marque B={B} nom="codex">Codex</Marque>), ou construits pour vous. Un petit modèle Mistral dédié, sur votre&nbsp;serveur.</p> },
   { q: 'Pouvez-vous remplacer notre CRM ou notre ERP ?', r: "Oui, nous pouvons le repenser autour de l'IA. Des agents relient alors vos nouveaux outils aux logiciels que vous gardez." },
 ];
 
@@ -68,11 +70,11 @@ export function Page({ B, pages }) {
 
       <Bloc id="technique" nom="La technique" fond large titre={<>Les modèles d'IA, et où ils sont&nbsp;installés</>}>
         <p>Le choix dépend de <a href={lien(B, pages, 'donnees-ia/', 'donnees')}>ce qui est confidentiel chez vous</a>, et du niveau technique de vos&nbsp;équipes.</p>
-        <FilmDonnees B={B} precisions="outil" />
+        <FilmDonnees B={B} />
       </Bloc>
 
       <Bloc id="questions" nom="Vos questions" titre={<>Avant de vous&nbsp;lancer</>}>
-        <Faq questions={QUESTIONS} />
+        <Faq questions={questions(B)} />
       </Bloc>
 
       <Voisins B={B} pages={pages} vers={['audit/', 'demo/audit/', 'formation-ia/', 'donnees-ia/', 'exemples/']} />
