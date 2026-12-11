@@ -25,7 +25,7 @@ export function Page({ B, pages }) {
         <p>Voici comment nous faisons travailler un modèle très puissant avec vos données, sans lui montrer ce qui est&nbsp;sensible.</p>
       </Bloc>
 
-      <Animation B={B} id="entreprise" nom="Vos règles" format="" titre={<>Vous décidez avec nous ce que chaque IA voit, et ce qui&nbsp;sort</>}
+      <Animation B={B} id="entreprise" nom="Vos règles" format="" inverse titre={<>Vous décidez avec nous ce que chaque IA voit, et ce qui&nbsp;sort</>}
         scene={{ nom: 'modeles-locaux', poster: 'modeles-locaux.webp' }}>
         <p>La loi impose le RGPD, et HDS pour la santé. ISO&nbsp;27001 s'y ajoute si vous la suivez. Pour le reste, nous classons vos données avec vous pendant l'audit, ou suivons votre classement. Le rapport d'audit dit ce qui peut&nbsp;sortir.</p>
       </Animation>

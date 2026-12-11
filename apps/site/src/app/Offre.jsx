@@ -76,9 +76,9 @@ export function Bloc({ id, nom, titre, fond, large, dessous, inverse, media, chi
 /** a 3D scene in its own section: title and text on the left, the scene in a sharp square on the right, never in
     a circle, a blur or the middle of a text. scene: { nom, poster }, rendered at `format` (js/formats.js: carre, haut;
     '' for 16:9); fond = the light grey background; nom = its name in the side index. Styles: .audit-p-anim */
-export function Animation({ B, id, nom, titre, scene, format = 'carre', fond, children }) {
+export function Animation({ B, id, nom, titre, scene, format = 'carre', fond, inverse, children }) {
   return (
-    <section className={`audit-p-sec audit-p-anim${fond ? ' audit-p-doc' : ''}`} id={id} data-sommaire={nom}>
+    <section className={`audit-p-sec audit-p-anim${fond ? ' audit-p-doc' : ''}${inverse ? ' audit-p-anim-inv' : ''}`} id={id} data-sommaire={nom}>
       <div className="wrap audit-p-anim-grid">
         <div className="audit-p-txt">
           <h2 className="audit-p-h2">{titre}</h2>
