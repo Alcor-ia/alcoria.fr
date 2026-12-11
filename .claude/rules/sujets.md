@@ -53,7 +53,7 @@ Source : `commun.js:PARCOURS` (étape `audit`).
 - `Accueil.jsx#audit`, `Accueil.jsx#offre`, la ligne de `Accueil.jsx#prix`.
 - `Audit.jsx` en entier : `Audit.jsx#dirigeant`, `Audit.jsx#equipes`, `Audit.jsx#document`, `Audit.jsx#apres`, `Audit.jsx#questions`, `Audit.jsx#prix`.
 - `offres.js:OFFRES` (ligne du menu), `Pages.jsx` (À propos, Nous écrire), `ContactForm.jsx:DEMANDES`.
-- `Formation.jsx#questions` (« souvent après l'audit »), `Donnees.jsx#questions` (« pendant l'audit »), `Suivi.jsx#questions` (« il commence après un audit »).
+- `Formation.jsx#questions` (« souvent après l'audit »), `Donnees.jsx#entreprise` (« Pendant l'audit »), `Suivi.jsx#questions` (« il commence après un audit »).
 - `site.config.json:prestations`, `site.config.json:offres`, `apps/site/agents/fichiers.js`, `build.js`.
 - `tools/video-partage.js` (plan « D'abord, nous passons du temps… »), `src/3d/scenes/audit-carte.js`.
 - `public/demo/audit/index.html`, diapo « Deux jours chez vous ».
