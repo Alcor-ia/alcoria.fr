@@ -414,6 +414,9 @@ p { text-wrap: pretty; }
 .audit-p-h2 { font-weight: 800; font-size: clamp(1.9rem, 3.6vw, 3.6rem); line-height: 1; letter-spacing: -.028em; max-width: 11em; }
 @media (min-width: 901px) { .audit-p-h2 { position: sticky; top: 110px; } }
 .audit-p-txt { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(12px, 1.4vw, 18px); }
+.audit-p-cote .audit-p-grid { align-items: center; }
+.audit-p-cote .audit-p-h2 { position: static; }
+.audit-p-cote .audit-p-h2 + p { margin-top: clamp(6px, 1vw, 14px); }
 .audit-p-txt > p { font-size: clamp(1.05rem, 1.35vw, 1.3rem); color: var(--texte2); max-width: 30em; }
 .audit-p-doc { background: var(--papier2); }
 .audit-p-liste { list-style: none; margin: clamp(8px, 1vw, 16px) 0 0; padding: 0; border-top: 1px solid var(--trait); }
@@ -445,7 +448,7 @@ p { text-wrap: pretty; }
 .audit-p-tete-grid { min-height: 86svh; }
 .audit-p-sec { --pad: clamp(56px, 7vw, 112px); padding-block: var(--pad); }
 .audit-p-doc, .audit-p-prix { --fond: var(--papier2); }
-.audit-p-txt > p:first-child { font: 500 clamp(1.2rem, 1.75vw, 1.7rem)/1.32 var(--f-titre); letter-spacing: -.015em; color: var(--encre); max-width: 26em; }
+.audit-p-txt > p:first-child, .audit-p-cote .audit-p-h2 + p { font: 500 clamp(1.2rem, 1.75vw, 1.7rem)/1.32 var(--f-titre); letter-spacing: -.015em; color: var(--encre); max-width: 26em; }
 .audit-p-txt p a { text-decoration: underline; text-decoration-color: var(--or); text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .audit-p-txt p a:hover { color: var(--texte2); }
 .audit-p-liste li > p:only-child { font: 500 clamp(1.15rem, 1.6vw, 1.5rem)/1.3 var(--f-titre); letter-spacing: -.015em; color: var(--encre); }
