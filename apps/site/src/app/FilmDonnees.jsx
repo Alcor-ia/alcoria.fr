@@ -1,5 +1,3 @@
-import { IconHeadphones } from '@central-icons-react/round-outlined-radius-2-stroke-1.5/IconHeadphones';
-
 /** the film that follows one request through an agent, the confidential data and the models (public/v/film-donnees.mp4,
     made by tools/film-blender/), in its night frame. It has a voice, so it never starts alone: js/film.js lays the
     poster's words and a drawn player over it, and gives the native controls back once the reader starts it.
@@ -17,7 +15,7 @@ export function FilmDonnees({ B = '' }) {
           <span className="film-lecture"><svg viewBox="0 0 12 14"><path d="M1 0l11 7-11 7z" fill="currentColor" /></svg></span>
           <span className="film-ligne"></span>
           <span className="film-duree">1:19</span>
-          <IconHeadphones className="film-son" />
+          <svg className="film-son" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M4 18v-6a8 8 0 0 1 16 0v6" /><rect x="4" y="14" width="4" height="6" rx="1.5" /><rect x="16" y="14" width="4" height="6" rx="1.5" /></svg>
         </span>
       </button>
     </figure>
