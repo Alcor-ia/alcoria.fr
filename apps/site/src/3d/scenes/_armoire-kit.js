@@ -22,6 +22,32 @@ export function merge(gs) {
 export const box = (x0, x1, y0, y1, z0, z1, r = 0.01) => {
   const g = blockGeometry(x1 - x0, y1 - y0, z1 - z0, { r, seg: 2 }); g.translate((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2); return g;
 };
+/**
+ * Un document rigide (long × épais) posé sur le lit d'un chemin échantillonné ({ L, n, pts, at }), dont le
+ * dessus est le centre du chemin abaissé de épais / 2. Ses deux bouts suivent la corde, il se relève là où le
+ * lit bombe sous lui : il ne traverse jamais une pente. Au-delà des extrémités, le lit continue tout droit.
+ * Renvoie (s, out) -> out.p (centre), out.t (axe du document).
+ */
+export function poseSurLit({ L, n, pts, at }, long, epais) {
+  const tmp = { p: null, t: new THREE.Vector3() }, q0 = new THREE.Vector3(), q1 = new THREE.Vector3(), q = new THREE.Vector3(), nr = new THREE.Vector3();
+  const bed = (s, out) => {
+    const e = s < 0 ? 0 : s > L ? n : -1;
+    if (e < 0) { tmp.p = out; at(s, tmp); }
+    else { const a = pts[e ? n - 1 : 0], b = pts[e ? n : 1]; out.subVectors(b, a).multiplyScalar((s - e / n * L) * n / L).add(pts[e]); }
+    out.y -= epais / 2;
+    return out;
+  };
+  return (s, out) => {
+    bed(s - long / 2, q0); bed(s + long / 2, q1);
+    out.t.subVectors(q1, q0).normalize();
+    nr.set(0, 1, 0).addScaledVector(out.t, -out.t.y).normalize();
+    let h = 0;
+    for (let k = 1; k < 28; k++) h = Math.max(h, bed(s - long / 2 + long * k / 28, q).sub(q0).dot(nr));
+    out.p.addVectors(q0, q1).multiplyScalar(0.5).addScaledVector(nr, h + epais / 2);
+    return out;
+  };
+}
+
 const mesh = (parent, geo, mat, cast = true) => { const m = new THREE.Mesh(geo, mat); m.castShadow = cast; m.receiveShadow = true; parent.add(m); return m; };
 
 /**

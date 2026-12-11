@@ -1,6 +1,6 @@
 // VOS DONNÉES — le tri, vu de près (page /donnees-ia/). Un établi de plâtre, une pile de dossiers blancs à
-// gauche. Un à un, ils traversent lentement une arche de classement ; au passage, l'onglet et une bande
-// du dossier prennent une couleur, trois niveaux sans texte (noir : confidentiel ; gris : interne ; gris
+// gauche. Un à un, ils traversent lentement une arche de classement ; au passage, une bande
+// du dossier prend une couleur, trois niveaux sans texte (noir : confidentiel ; gris : interne ; gris
 // clair : courant). Les dossiers marqués de noir continuent tout droit jusqu'à l'armoire serveur posée au
 // bout de l'établi : l'IA installée chez vous, en plâtre clair, grilles d'aération, diodes, le petit
 // symbole d'or floqué sur sa porte. Ils entrent par une fente sur le côté et, derrière la porte vitrée, on
@@ -29,7 +29,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { seg, smooth, smoother, outBack, TAU } from '../core/ease.js';
 import { look, cyclorama } from '../core/decor.js';
 import { finish, blockGeometry, softShadows, DEG } from './_marque-conseil-kit.js';
-import { armoire, effaceuse, merge } from './_armoire-kit.js';
+import { armoire, effaceuse, merge, poseSurLit } from './_armoire-kit.js';
 
 const P = 1.8, LEVELS = [2, 3, 1, 3, 2];              // un départ toutes les P secondes ; 3 = confidentiel
 export const meta = {
@@ -150,6 +150,7 @@ export function setup(ctx) {
     line(v3(XT, YQ, ZR1), v3(XT, YQ, ZP + 0.05)),
   ]);
   const S_BL = OUT.sAt(p => p.z <= ZBL);
+  FEED.rest = poseSurLit(FEED, DL, DT); OUT.rest = poseSurLit(OUT, DL, DT);
 
   // --- l'établi (l'entreprise) : un long bloc de plâtre, fermé à droite par le caisson
   const XE = XC - 0.545;
@@ -196,15 +197,13 @@ export function setup(ctx) {
   add(at(blockGeometry(0.78, 0.46, 0.5, { r: 0.04, joints: [0.78], gap: 0.012, inset: 0.02 }), XT, YP + 0.23, ZP + 0.25), finish.platre('#f2f0eb', { roughness: 0.7 }));
   add(at(new THREE.BoxGeometry(DW + 0.08, DT + 0.04, 0.012), XT, YP + TRACK + (DT + 0.04) / 2, ZP + 0.5 + 0.002), new THREE.MeshStandardMaterial({ color: '#2a2825', roughness: 1 }), { cast: false });
 
-  // --- les dossiers : feuille + onglet, marque (onglet + bande, en couleur), lignes, lignes effacées
+  // --- les dossiers : feuille, marque (une bande en couleur), lignes, lignes effacées
   const NI = 20, NL = 5;
   const LX = [0.215, 0.16, 0.105, 0.05, -0.005], W0 = 0.27;
   const LW = LX.map((_, k) => (k === NL - 1 ? 0.15 : W0 - 0.03 * (k % 2)));
-  const TAB = [-DL / 2 - 0.03, DW / 2 - 0.1];             // centre de l'onglet (x, z), à l'arrière du dossier
-  const docGeo = merge([blockGeometry(DL, DT, DW, { r: 0.01, seg: 2 }), at(blockGeometry(0.1, DT * 0.6, 0.14, { r: 0.012, seg: 2 }), TAB[0], -DT * 0.2, TAB[1])]);
+  const docGeo = blockGeometry(DL, DT, DW, { r: 0.01, seg: 2 });
   const MC = [-DL / 2 + 0.095, DT / 2 + 0.0025, 0];        // centre de la bande de marque
-  const markGeo = merge([at(blockGeometry(0.13, 0.005, DW - 0.05, { r: 0.002, seg: 1 }), 0, 0, 0),
-    at(blockGeometry(0.105, DT * 0.6 + 0.004, 0.145, { r: 0.012, seg: 2 }), TAB[0] - MC[0], -DT * 0.2 - MC[1], TAB[1])]);
+  const markGeo = blockGeometry(0.13, 0.005, DW - 0.05, { r: 0.002, seg: 1 });
   const inst = (geo, mat, n, cast) => { const m = new THREE.InstancedMesh(geo, mat, n); m.castShadow = cast; m.receiveShadow = true; m.frustumCulled = false; m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); scene.add(m); return m; };
   const docs = inst(docGeo, finish.platre('#ffffff', { roughness: 0.74, sheen: 0.25, sheenRoughness: 0.9 }), NI, true);
   const marks = inst(markGeo, finish.platre('#ffffff', { roughness: 0.6, clearcoat: 0.3 }), NI, false);
@@ -286,9 +285,8 @@ export function setup(ctx) {
             pulse = Math.max(pulse, Math.sin(Math.PI * seg(a, A_SAFE - 0.25, RISE[1] + 0.2)));
             above -= rise(a);
           }
-          pa.at(Math.min(s, pa.L), o);
-          if (pa === OUT) { Xa.copy(o.t); } else { Xa.set(Math.cos(rot), 0, -Math.sin(rot)); }
-          if (pa === OUT && s < 0.001) Xa.set(0, 0, -1);
+          pa.rest(Math.min(s, pa.L), o);
+          if (pa === OUT || rot === 0) Xa.copy(o.t); else Xa.set(Math.cos(rot), 0, -Math.sin(rot));
           Za.crossVectors(Xa, UP).normalize(); Ya.crossVectors(Za, Xa);
           M.makeBasis(Xa, Ya, Za);
           const [jx, jz, jy] = JIT[m], f = 1 - smooth(seg(a, 0, 0.45));

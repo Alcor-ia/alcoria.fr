@@ -25,7 +25,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { seg, smooth, smoother, TAU } from '../core/ease.js';
 import { look, cyclorama } from '../core/decor.js';
 import { finish, blockGeometry, softShadows, DEG } from './_marque-conseil-kit.js';
-import { armoire, effaceuse } from './_armoire-kit.js';
+import { armoire, effaceuse, poseSurLit } from './_armoire-kit.js';
 
 const P = 1.6, PATTERN = [0, 1, 0, 0, 1];             // un départ toutes les P secondes ; 1 = confidentiel
 const V = 0.95, A0 = 0.45, DWELL = 0.5;               // vitesse, mise en route, ralenti sous le rouleau
@@ -147,6 +147,7 @@ export function setup(ctx) {
     cubic(v3(XT, YR, Z2), v3(XT + 0.32, YR, Z2), v3(XG, YR, ZT + 0.32), v3(XG, YR, ZT)),
     line(v3(XG, YR, ZT), v3(XG, YR, ZO)),
     cubic(v3(XG, YR, ZO), v3(XG, YR, ZO - 0.55), v3(CLOUD.x - 0.05, CLOUD.y - 1.0, CLOUD.z + 0.35), CLOUD.clone())]);
+  const feedRest = poseSurLit(FEED, DL, DT);
   const sAt = (pa, ok) => pa.L * pa.pts.findIndex(ok) / pa.n;
   const S_SW = FEED.L, S_ST = FEED.L + sAt(B2, p => p.x >= XS), S_OUT = FEED.L + sAt(B2, p => p.z <= ZO);
 
@@ -281,7 +282,7 @@ export function setup(ctx) {
           } else if (a > A_DEC) s = S_END - DEC * (1 - Math.min(1, (a - A_DEC) / (A_STOP - A_DEC))) ** 2;
           if (s > S_SW) { pa = c ? B1 : B2; ss = s - S_SW; }
           if (!c && ss >= pa.L - 1e-3) hide = true;
-          pa.at(Math.min(ss, pa.L), o);
+          if (pa === FEED) feedRest(ss, o); else pa.at(Math.min(ss, pa.L), o);
           Xa.copy(o.t); Za.crossVectors(Xa, UP).normalize(); Ya.crossVectors(Za, Xa);
           M.makeBasis(Xa, Ya, Za);
           // au départ, le document se remet d'équerre
