@@ -7,6 +7,7 @@ import './frise.js';
 import './agent-schema.js';
 import './demo-echelle.js';
 import './faq.js';
+import './film.js';
 import { formatDe } from './formats.js';
 
 // the contact form becomes interactive (React) only when its section comes near
