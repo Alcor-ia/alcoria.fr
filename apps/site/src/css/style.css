@@ -842,13 +842,24 @@ p { text-wrap: pretty; }
   .frise-trident.frise > li.frise-voies { grid-template-columns: repeat(var(--voies), minmax(0, 1fr)); column-gap: var(--ev); padding-top: clamp(72px, 7.5vw, 6.5rem); }
 }
 
-.film-donnees { position: relative; margin: 0; padding: clamp(10px, 1.2vw, 18px); background: var(--nuit); }
+.film-donnees { position: relative; margin: 0; padding: var(--cadre); background: var(--nuit); container-type: inline-size; --cadre: clamp(10px, 1.2vw, 18px); }
 .film-donnees video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: var(--nuit); outline: 1px solid rgba(246,231,189,.22); }
-.film-jouer { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); cursor: pointer; border: 0; }
-.film-jouer small { font-weight: 400; font-size: .86em; padding-left: .8em; border-left: 1px solid rgba(21,21,20,.3); }
+.film-jouer { position: absolute; inset: var(--cadre); display: flex; flex-direction: column; justify-content: space-between; padding: 0; border: 0; cursor: pointer; text-align: left; color: var(--papier);
+  background: radial-gradient(120% 90% at 0 0, rgba(3,6,26,.82), rgba(3,6,26,0) 62%), radial-gradient(55% 42% at 100% 100%, rgba(3,6,26,.8), rgba(3,6,26,0)), linear-gradient(to top, rgba(3,6,26,.78), rgba(3,6,26,0) 30%); }
 .film-jouer[hidden] { display: none; }
+.film-jouer:focus-visible { outline: 2px solid var(--or); outline-offset: 3px; }
+.film-titre { max-width: 62%; padding: 4.4cqw 0 0 4.4cqw; font: 800 clamp(.95rem, 4.3cqw, 3.8rem)/1.08 var(--f-titre); letter-spacing: -.03em; text-wrap: balance; }
+.film-titre span { color: var(--or); }
+.film-barre { display: flex; align-items: center; gap: 2.2cqw; padding: 0 4.4cqw 3.4cqw; font: 600 clamp(.8rem, 2.1cqw, 1.4rem)/1 var(--f-titre); font-variant-numeric: tabular-nums; }
+.film-lecture { flex: none; display: grid; place-items: center; width: clamp(40px, 9cqw, 7rem); aspect-ratio: 1; border-radius: 50%; background: var(--or); color: var(--encre); outline: clamp(5px, 1cqw, 12px) solid rgba(250,187,60,.24); transition: outline-width .3s var(--ease), outline-color .3s var(--ease); }
+.film-lecture svg { width: 30%; margin-left: 7%; }
+.film-ligne { flex: 1; height: 2px; background: linear-gradient(var(--or), var(--or)) no-repeat 0 / 0 100%, rgba(239,237,232,.34); transition: background-size .6s var(--ease); }
+.film-son { flex: none; width: clamp(20px, 3cqw, 2.2rem); height: auto; }
+.film-jouer:hover .film-lecture, .film-jouer:focus-visible .film-lecture { outline-width: clamp(8px, 1.7cqw, 20px); outline-color: rgba(250,187,60,.34); }
+.film-jouer:hover .film-ligne, .film-jouer:focus-visible .film-ligne { background-size: 14% 100%, auto; }
+@media (prefers-reduced-motion: reduce) { .film-lecture, .film-ligne { transition: none; } }
+@container (max-width: 520px) { .film-titre { max-width: 66%; font-size: clamp(.8rem, 4.7cqw, 1.5rem); } .film-barre { gap: 3cqw; font-size: .78rem; } }
 p + .film-donnees { margin-top: clamp(22px, 2.4vw, 2.125rem); }
-@media (max-width: 560px) { .film-jouer small { display: none; } }
 
 /* nav menu: two panels on a computer (L'offre, À lire), one sheet on a phone. Native popovers: they open without
    JavaScript, Escape and a click outside close them. The panel takes the colour of the bar (dark or papier). */
