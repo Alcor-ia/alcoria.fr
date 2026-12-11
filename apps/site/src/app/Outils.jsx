@@ -68,9 +68,8 @@ export function Page({ B, pages }) {
         }} />
       </Bloc>
 
-      <Bloc id="technique" nom="La technique" fond titre={<>Les modèles d'IA, et où ils sont&nbsp;installés</>}>
+      <Bloc id="technique" nom="La technique" fond titre={<>Les modèles d'IA, et où ils sont&nbsp;installés</>} media={<FilmDonnees B={B} />}>
         <p>Le choix dépend de <a href={lien(B, pages, 'donnees-ia/', 'donnees')}>ce qui est confidentiel chez vous</a>, et du niveau technique de vos&nbsp;équipes.</p>
-        <FilmDonnees B={B} />
       </Bloc>
 
       <Bloc id="questions" nom="Vos questions" titre={<>Avant de vous&nbsp;lancer</>}>

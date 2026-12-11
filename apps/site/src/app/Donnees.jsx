@@ -21,20 +21,18 @@ export function Page({ B, pages }) {
         intro={<>Vos équipes utilisent les modèles d'IA les plus puissants, et ce qui est sensible reste sous votre contrôle. Aucun modèle ne s'entraîne sur vos&nbsp;données.</>}
         scene={{ nom: 'offre-donnees', poster: 'offre-donnees.webp' }} />
 
-      <Bloc id="film" nom="Le film" fond titre={<>Dix réponses du support, sans qu'un nom de client&nbsp;sorte</>}>
+      <Bloc id="film" nom="Le film" fond titre={<>Dix réponses du support, sans qu'un nom de client&nbsp;sorte</>} media={<FilmDonnees B={B} />}>
         <p>Voici comment nous faisons travailler un modèle très puissant avec vos données, sans lui montrer ce qui est&nbsp;sensible.</p>
-        <FilmDonnees B={B} />
       </Bloc>
 
-      <Animation B={B} id="entreprise" nom="Vos règles" format="" titre={<>Vous décidez avec nous ce que chaque IA voit, et ce qui&nbsp;sort</>}
+      <Animation B={B} id="entreprise" nom="Vos règles" format="" inverse titre={<>Vous décidez avec nous ce que chaque IA voit, et ce qui&nbsp;sort</>}
         scene={{ nom: 'modeles-locaux', poster: 'modeles-locaux.webp' }}>
-        <p>Pendant l'audit, nous classons vos données avec vous, ou nous suivons votre classement s'il existe. Le rapport d'audit dit ce qui peut&nbsp;sortir.</p>
+        <p>La loi impose le RGPD, et HDS pour la santé. ISO&nbsp;27001 s'y ajoute si vous la suivez. Pour le reste, nous classons vos données avec vous pendant l'audit, ou suivons votre classement. Le rapport d'audit dit ce qui peut&nbsp;sortir.</p>
       </Animation>
 
       <Bloc id="questions" nom="Questions" large titre={<>Vos questions sur vos&nbsp;données</>}>
         <Faq colonnes questions={[
           { q: 'Signez-vous un accord de confidentialité ?', r: 'Oui, dès le départ.' },
-          { q: 'Quelles règles s\'appliquent ?', r: <p>Le RGPD, et HDS pour les données de santé. ISO&nbsp;27001 si vous la&nbsp;suivez.</p> },
           { q: 'Que peut voir un agent ?', r: "Seulement ce dont sa tâche a besoin, anonymisé s'il le faut." },
           { q: 'Où sont hébergées les IA ?', r: <p>Chez vous pour ce qui ne sort pas. Sinon en Europe : <Marque B={B} nom="mistral">Mistral</Marque>, ou <Marque B={B} nom="claude">Claude</Marque> et <Marque B={B} nom="openai">ChatGPT</Marque> chez <Marque B={B} nom="aws">AWS</Marque> ou <Marque B={B} nom="azure">Azure</Marque>. Hors d'Europe, seulement des données courantes ou anonymisées, avec votre&nbsp;accord.</p> },
           { q: 'Vos équipes savent-elles quoi confier à une IA ?', r: <p>Pendant <a href={lien(B, pages, 'formation-ia/', 'formation')}>la formation</a>, chacun voit ce qu'il peut confier à une IA en&nbsp;ligne.</p> },
