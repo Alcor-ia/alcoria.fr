@@ -1069,3 +1069,9 @@ p { text-wrap: pretty; }
 @media (prefers-reduced-motion: reduce) { .demo-apres { animation: none; opacity: 0; } }
 @media (max-width: 700px) { .demo-audit + .demo-apercu { display: block; } }
 @media (max-width: 900px) { .demo-outil + .demo-apercu { display: block; } }
+
+.film-donnees { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: var(--nuit); }
+.film-precisions { list-style: none; margin: 40px 0 0; padding: 26px 0 0; border-top: 1px solid var(--trait, rgba(21, 21, 20, .14)); display: grid; gap: 22px 32px; }
+.film-precisions b { display: block; margin-bottom: 8px; line-height: 1.2; letter-spacing: -.02em; }
+@media (min-width: 560px) { .film-precisions { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1040px) { .film-precisions { grid-template-columns: repeat(4, minmax(0, 1fr)); } }

@@ -1,7 +1,7 @@
 import { Tete, Bloc, Animation, Voisins, Suite, Fin, lien } from './Offre.jsx';
 import { Faq } from './Faq.jsx';
 import { Marque } from './Marque.jsx';
-import { SchemaDonnees } from './SchemaDonnees.jsx';
+import { FilmDonnees } from './FilmDonnees.jsx';
 
 // No price: this page is part of the audit and of the custom tools.
 // Public facts, checked 5 December 2026: Claude on Amazon Bedrock in EU regions (https://aws.amazon.com/about-aws/whats-new/2025/04/anthropics-claude-3-7-sonnet-amazon-bedrock-europe),
@@ -26,8 +26,8 @@ export function Page({ B, pages }) {
         <p>La loi impose le RGPD, et HDS pour la santé. ISO&nbsp;27001 s'y ajoute si vous la suivez. Le reste dépend de la sensibilité de chaque donnée et du contrôle que vous&nbsp;voulez.</p>
       </Animation>
 
-      <Bloc id="schema" nom="Le schéma" fond large titre={<>Chaque tâche va à l'IA qui lui&nbsp;convient</>}>
-        <SchemaDonnees B={B} />
+      <Bloc id="film" nom="Le film" fond large titre={<>Chaque tâche va à l'IA qui lui&nbsp;convient</>}>
+        <FilmDonnees B={B} />
       </Bloc>
 
       <Bloc id="questions" nom="Questions" large titre={<>Vos questions sur vos&nbsp;données</>}>
