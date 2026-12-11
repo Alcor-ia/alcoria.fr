@@ -7,7 +7,7 @@ une phrase trop longue est coupée en deux à sa ponctuation, sur le silence le 
 import sys, os, re, json, subprocess, tempfile
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-FPS = 12
+FPS = int(os.environ.get('IPS', 12))
 VOIX = 0.6
 LIGNE = 44
 DEJA_A_L_ECRAN = ('sous votre contrôle',)
@@ -57,7 +57,7 @@ def horaire(s):
 if __name__ == '__main__':
     voix, phrases, musique, sortie = sys.argv[1:5]
     tmp = tempfile.mkdtemp()
-    anim = os.path.join(ROOT, 'out5', 'anim')
+    anim = os.environ.get('DOSSIER', os.path.join(ROOT, 'out5', 'anim'))
     images = [os.path.join(anim, d, f) for d in sorted(os.listdir(anim)) for f in sorted(os.listdir(os.path.join(anim, d))) if f.endswith('.png')]
     duree = len(images) / FPS
     liste = os.path.join(tmp, 'images.txt')
@@ -69,12 +69,12 @@ if __name__ == '__main__':
     lignes = sous_titres(json.load(open(phrases)), silences(voix))
     open(ass, 'w').write(entete + ''.join(f'Dialogue: 0,{horaire(a)},{horaire(b)},D,{t}\n' for a, b, t in lignes))
     polices = os.path.join(ROOT, 'assets')
-    filtre = (f"[0:v]fps={FPS * 2},subtitles={ass}:fontsdir={polices},format=yuv420p[v];"
+    filtre = (f"[0:v]fps={max(FPS, 24)},subtitles={ass}:fontsdir={polices},format=yuv420p[v];"
               f"[1:a]adelay={int(VOIX * 1000)}|{int(VOIX * 1000)},apad[vo];"
               f"[2:a]volume=0.16,afade=t=in:d=0.5,afade=t=out:st={duree - 2.5}:d=2.5[mu];"
               "[vo][mu]amix=inputs=2:duration=shortest:normalize=0,loudnorm=I=-16:TP=-1.5[a]")
     subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', liste, '-i', voix, '-i', musique, '-filter_complex', filtre,
-                    '-map', '[v]', '-map', '[a]', '-t', str(duree), '-c:v', 'libx264', '-crf', '21', '-preset', 'medium', '-c:a', 'aac', '-b:a', '160k',
+                    '-map', '[v]', '-map', '[a]', '-t', str(duree), '-c:v', 'libx264', '-crf', os.environ.get('CRF', '21'), '-preset', 'medium', '-c:a', 'aac', '-b:a', '160k',
                     '-movflags', '+faststart', sortie], check=True)
     for a, b, t in lignes:
         print(f'{a + VOIX:6.2f} {b + VOIX:6.2f} {t}')

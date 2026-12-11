@@ -3,7 +3,7 @@
     python anim5.py <1..25> [première dernière]
 Les images sortent dans out5/anim/<plan>/ (960 × 540 après finition). `montage5.py` assemble le film.
 Les mouvements gardent leur écriture d'origine (JEU, en secondes) et s'étirent sur la durée du plan dans CUTS.
-Réglages par variables : LARG (largeur du rendu, 480), ECH (échantillons, 8), FILS (fils, 2), ESSAI=1 (quatre images par plan), DOSSIER (autre dossier de sortie).
+Réglages par variables : LARG (largeur du rendu, 480), ECH (échantillons, 8), FILS (fils, 2), ESSAI=1 (quatre images par plan), DOSSIER (autre dossier de sortie), IPS (images par seconde, 12), SORTIE (largeur des images gardées, 960).
 """
 import sys, os, math, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -11,10 +11,10 @@ import v5, v5lib
 from v5 import *
 from mathutils import Quaternion
 
-FPS = 12
+FPS = int(os.environ.get('IPS', 12))
 CUTS = [0, 4.2, 8.4, 12.3, 15.5, 19.2, 22.5, 25.0, 33.7, 38.4, 44.8, 47.3, 49.3, 51.4, 56.1, 60.1, 64.5, 68.0, 71.3, 74.1, 75.9, 78.0, 80.9, 86.1, 90.9, 93.5]
 JEU = {1: 2.4, 2: 1.7, 7: 2.2, 11: 1.6, 12: 1.7, 13: 2.6, 20: 1.3, 22: 2.7, 25: 3.0}
-SORTIE = (960, 540)
+SORTIE = (int(os.environ.get('SORTIE', 960)), int(os.environ.get('SORTIE', 960)) * 9 // 16)
 
 clamp = lambda x: max(0.0, min(1.0, x))
 lin = lambda x: x
