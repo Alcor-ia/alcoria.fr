@@ -56,12 +56,17 @@ export function Tete({ B, fil, titre, intro, scene, contact = true, bouton, preu
 /** one section: title on the left, content on the right; fond = the light grey background; large = the content
     under the title, on the full width; dessous = what follows on the full width, under the title and the content;
     inverse = on a computer, the title on the right and the content on the left; nom = its name in the side index (js/sommaire.js) */
-export function Bloc({ id, nom, titre, fond, large, dessous, inverse, children }) {
+export function Bloc({ id, nom, titre, fond, large, dessous, inverse, media, children }) {
   return (
-    <section className={`audit-p-sec${fond ? ' audit-p-doc' : ''}${large ? ' audit-p-large' : ''}${inverse ? ' audit-p-inv' : ''}`} id={id} data-sommaire={nom}>
+    <section className={`audit-p-sec${fond ? ' audit-p-doc' : ''}${large ? ' audit-p-large' : ''}${inverse ? ' audit-p-inv' : ''}${media ? ' audit-p-cote' : ''}`} id={id} data-sommaire={nom}>
       <div className="wrap audit-p-grid">
-        <h2 className="audit-p-h2">{titre}</h2>
-        <div className="audit-p-txt">{children}</div>
+        {media ? <>
+          <div className="audit-p-txt"><h2 className="audit-p-h2">{titre}</h2>{children}</div>
+          <div className="audit-p-media">{media}</div>
+        </> : <>
+          <h2 className="audit-p-h2">{titre}</h2>
+          <div className="audit-p-txt">{children}</div>
+        </>}
         {dessous && <div className="audit-p-txt audit-p-dessous">{dessous}</div>}
       </div>
     </section>
@@ -71,9 +76,9 @@ export function Bloc({ id, nom, titre, fond, large, dessous, inverse, children }
 /** a 3D scene in its own section: title and text on the left, the scene in a sharp square on the right, never in
     a circle, a blur or the middle of a text. scene: { nom, poster }, rendered at `format` (js/formats.js: carre, haut;
     '' for 16:9); fond = the light grey background; nom = its name in the side index. Styles: .audit-p-anim */
-export function Animation({ B, id, nom, titre, scene, format = 'carre', fond, children }) {
+export function Animation({ B, id, nom, titre, scene, format = 'carre', fond, inverse, children }) {
   return (
-    <section className={`audit-p-sec audit-p-anim${fond ? ' audit-p-doc' : ''}`} id={id} data-sommaire={nom}>
+    <section className={`audit-p-sec audit-p-anim${fond ? ' audit-p-doc' : ''}${inverse ? ' audit-p-anim-inv' : ''}`} id={id} data-sommaire={nom}>
       <div className="wrap audit-p-anim-grid">
         <div className="audit-p-txt">
           <h2 className="audit-p-h2">{titre}</h2>
