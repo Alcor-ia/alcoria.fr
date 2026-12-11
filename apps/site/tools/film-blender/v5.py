@@ -1,6 +1,6 @@
-"""Storyboard v5 : vingt-cinq plans, un par appel.
+"""Storyboard v5 : un plan par appel (la liste est dans decoupe.PLANS).
 
-    python v5.py <1..25> apercu|final
+    python v5.py <plan> apercu|final
 Les images sortent dans out5/, la part de pixels brûlés dans out5/mesures.txt. `planche5.py` les assemble.
 """
 import sys, os
@@ -52,40 +52,16 @@ def globe_shot(cam, tgt, lens, sun_from, cartes=None, mark=0.5, arc_r=0.12, tail
         s = sphere('alerte-halo', taille * 1.32, tuple(k), fresnel_shell('alerte-halo', rouge, strength=1.6, power=2.0, base_alpha=0.05), sub=4); s.visible_shadow = False
 
 
-TITRE = ['L’IA peut faire beaucoup plus,', 'sans que vos données sortent.']
 VUE_ARC = ll(-45, 32).normalized()
-
-
-def grand_titre(p):
-    overlay_text(p, TITRE, 120, size=64, accent={'données': ORC})
 
 
 def p1():
     c = ll(-42, 16).normalized()
     globe_shot(c * 300, c * 100 + Z(66), 42, sun_from=(-12, 22), mark=0.7)
-    POST['fn'] = grand_titre
-
-
-def p2():
-    globe_shot(ll(-2, 30, GLOBE_R + 34), ll(1, 46.5, GLOBE_R), 34, sun_from=(25, 30), mark=0.24)
-    POST['fn'] = grand_titre
-
-
-def risque(alerte):
-    globe_shot(VUE_ARC * 262, VUE_ARC * 100 + Z(36), 38, sun_from=(-30, 20), cartes=[(CLAIRE, False)], mark=1.0, arc_r=0.3, taille=16, halo=False, devant=16, alerte=alerte)
 
 
 def p3():
-    risque(False)
-
-
-def p4():
-    dc5(V3(0, -2.5, 2.3), (0, 30, 2.3), 22, (0, 10, 2), fstop=8)
-    onde()
-
-
-def p5():
-    risque(True)
+    globe_shot(VUE_ARC * 262, VUE_ARC * 100 + Z(36), 38, sun_from=(-30, 20), cartes=[(CLAIRE, False)], mark=1.0, arc_r=0.3, taille=16, halo=False, devant=16, alerte=True)
 
 
 # ---------- the place ----------
@@ -98,6 +74,15 @@ def demi_cercle(nom, sens, material):
         pt.co = (RP * math.cos(a), RP * math.sin(a), 0.2, 1)
     o = link(bpy.data.objects.new(nom, cu)); cu.materials.append(material); o.visible_shadow = False
     return o
+
+
+def p2():
+    lieu()
+    for n in ('perim-sol', 'perim-haut', 'perim-mur'):
+        bpy.data.objects.remove(bpy.data.objects[n])
+    A5(HOME, (-2.4, -6), nod=6, roll=-8, heart=0.3, light=0.3)
+    key(HOME, e=0.3)
+    camera((-3.4, -7.4, 2.6), (0.6, 0.6, 2.3), lens=30, fstop=5.6, focus=HOME)
 
 
 def p6():
@@ -117,18 +102,11 @@ def p7():
     camera((-1.5, -4.5, 1.45), (0.1, -1, 1.88), lens=42, fstop=2.8, focus=HOME)
 
 
-MINIS = [('mini-demande', 'Demande', False, (-1.7, -1.8, 2.55), -4), ('mini-info', 'Informations', False, (1.85, -1.6, 2.6), 3), ('mini-fait', 'Travail fait', True, (-1.35, -2.3, 1.3), 2)]
-
-
 def p8():
     lieu()
     cam = (-0.4, -6.6, 2.5)
     A5(HOME, cam, nod=-3, roll=4, heart=1.2)
     key(HOME, e=0.95)
-    for nm, tx, fait, q, roll in MINIS:
-        img = ui_mini(nm, tx, fait)
-        sheet(nm, img, 0.6 * Image.open(img).size[0] / 244, q, rz=facing(q, cam), roll=roll, emit=0.12)
-    area('minis-cle', (-0.4, -6.6, 5.0), (0, -1.6, 2.2), 300, size=3, color='#fff1d6')
     camera(cam, (0.05, -1.0, 2.0), lens=30, fstop=5.6, focus=HOME)
 
 
@@ -310,7 +288,7 @@ def p20():
         q = pk + u * (0.24 * i - 0.24) + side * (0.13 * i - 0.13) + Z(0.36 - 0.36 * i)
         sheet(f'brouillon-retour{i}', ui_draft(i + 1, BONJOURS[i], True), 1.0, tuple(q), rz=facing(q, cam), emit=0.12)
     capsule(pk, 1.1, strength=0.7)
-    trail('retour', [tuple(pk * 5 + Z(40)), tuple(pk * 2.2 + Z(9)), tuple(pk - u * 0.8 + Z(1.1))], color=ORPALE, radius=0.012, strength=1.6)
+    trail('retour', [tuple(pk * 4 + Z(2.4)), tuple(pk * 2.0 + Z(2.6)), tuple(pk - u * 0.8 + Z(1.1))], color=ORPALE, radius=0.012, strength=1.6)
     trail('retour2', [tuple(pk), (-2.6, -3.6, 2.5), (HOME[0] - 0.7, HOME[1] - 0.5, 2.0)], color=OR, radius=0.012, strength=2.2)
     A5(HOME, tuple(pk), nod=-6, roll=6, heart=1.3, cam=cam)
     key(HOME, e=0.9)
@@ -367,7 +345,7 @@ def p24():
     lieu(dome=True, amb=1.15, ciel=1.0, ciel_tourne=CIEL_DOME)
     A5(HOME, (0, -30), size=1.9, nod=-14, heart=1.3)
     key(HOME, size=1.9, e=1.0)
-    camera((-12.5, -26, 16), (0, 0.5, 3.4), lens=33, fstop=5.6, focus=HOME)
+    camera((-12.5, -26, 16), (0, 0.5, 1.5), lens=28, fstop=5.6, focus=HOME)
     POST['fn'] = lambda p: overlay_text(p, ['Vos données restent sous votre contrôle.'], 936, size=54, accent={'sous': ORC, 'votre': ORC, 'contrôle': ORC})
 
 
@@ -390,7 +368,7 @@ def p25():
     POST['fn'] = fin
 
 
-NAMES = {1: 'la-terre-de-jour', 2: 'la-france', 3: 'le-risque', 4: 'chez-l-editeur', 5: 'le-risque-s-arrete', 6: 'le-perimetre', 7: 'alco', 8: 'un-programme', 9: 'la-demande',
+NAMES = {1: 'la-terre-de-jour', 2: 'l-ia-coupee-des-donnees', 3: 'le-risque', 6: 'le-perimetre', 7: 'alco', 8: 'un-espace-maitrise', 9: 'la-demande',
          10: 'les-outils', 11: 'le-coffre', 12: 'pas-d-acces', 13: 'le-second-agent', 14: 'le-modele-local', 15: 'l-anonymisation', 16: 'alco-rassemble', 17: 'la-traversee',
          18: 'le-modele-puissant', 19: 'les-dix-brouillons', 20: 'le-retour', 21: 'les-vrais-noms', 22: 'la-remise-par-teams', 23: 'le-mail-en-local', 24: 'le-dome', 25: 'alcoria'}
 
