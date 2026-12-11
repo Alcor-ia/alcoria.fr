@@ -81,7 +81,7 @@ if __name__ == '__main__':
     open(ass, 'w', encoding='utf-8').write(entete + ''.join(f'Dialogue: 0,{horaire(a)},{horaire(b)},D,{t}\n' for a, b, t in lignes))
     filtre = (f"[0:v]fps={max(FPS, 24)},subtitles={chemin(ass)}:fontsdir={chemin(os.path.join(ROOT, 'assets'))},format=yuv420p[v];"
               f"[1:a]adelay={int(VOIX * 1000)}|{int(VOIX * 1000)},apad[vo];"
-              f"[2:a]volume=0.16,afade=t=in:d=0.5,afade=t=out:st={duree - 2.5}:d=2.5[mu];"
+              f"[2:a]volume=0.145,afade=t=in:d=0.5,afade=t=out:st={duree - 2.5}:d=2.5[mu];"
               "[vo][mu]amix=inputs=2:duration=shortest:normalize=0,loudnorm=I=-16:TP=-1.5[a]")
     subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', liste, '-i', voix, '-i', musique, '-filter_complex', filtre,
                     '-map', '[v]', '-map', '[a]', '-t', str(duree), '-c:v', 'libx264', '-crf', os.environ.get('CRF', '21'), '-preset', 'medium', '-c:a', 'aac', '-b:a', '160k',
