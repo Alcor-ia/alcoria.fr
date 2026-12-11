@@ -836,8 +836,13 @@ p { text-wrap: pretty; }
   .frise-trident.frise > li.frise-voies { grid-template-columns: repeat(var(--voies), minmax(0, 1fr)); column-gap: var(--ev); padding-top: clamp(72px, 7.5vw, 104px); }
 }
 
-.film-donnees { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: var(--nuit); }
-p + .film-donnees { margin-top: clamp(30px, 3.4vw, 48px); }
+.film-donnees { position: relative; margin: 0; padding: clamp(10px, 1.2vw, 18px); background: var(--nuit); }
+.film-donnees video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: var(--nuit); outline: 1px solid rgba(246,231,189,.22); }
+.film-jouer { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); cursor: pointer; border: 0; }
+.film-jouer small { font-weight: 400; font-size: .86em; padding-left: .8em; border-left: 1px solid rgba(21,21,20,.3); }
+.film-jouer[hidden] { display: none; }
+p + .film-donnees { margin-top: clamp(22px, 2.4vw, 34px); }
+@media (max-width: 560px) { .film-jouer small { display: none; } }
 
 /* nav menu: two panels on a computer (L'offre, À lire), one sheet on a phone. Native popovers: they open without
    JavaScript, Escape and a click outside close them. The panel takes the colour of the bar (dark or papier). */

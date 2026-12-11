@@ -21,14 +21,15 @@ export function Page({ B, pages }) {
         intro={<>Nous mettons en place la gouvernance de vos données&nbsp;: qui accède à quoi, et ce qui peut sortir de chez vous. Vos données n'entraînent aucun&nbsp;modèle.</>}
         scene={{ nom: 'offre-donnees', poster: 'offre-donnees.webp' }} />
 
+      <Bloc id="film" nom="Le film" fond titre={<>L'IA peut travailler avec vos données confidentielles sans qu'elles&nbsp;sortent</>}>
+        <p>Par prudence, l'IA est souvent coupée des données de l'entreprise, et elle répond à côté. Ce film suit une demande traitée&nbsp;autrement.</p>
+        <FilmDonnees B={B} />
+      </Bloc>
+
       <Animation B={B} id="entreprise" nom="Vos règles" format="" titre={<>Une partie des règles est fixée, le reste vous&nbsp;appartient</>}
         scene={{ nom: 'modeles-locaux', poster: 'modeles-locaux.webp' }}>
         <p>La loi impose le RGPD, et HDS pour la santé. ISO&nbsp;27001 s'y ajoute si vous la suivez. Le reste dépend de la sensibilité de chaque donnée et du contrôle que vous&nbsp;voulez.</p>
       </Animation>
-
-      <Bloc id="film" nom="Le film" fond large titre={<>Chaque tâche va à l'IA qui lui&nbsp;convient</>}>
-        <FilmDonnees B={B} />
-      </Bloc>
 
       <Bloc id="questions" nom="Questions" large titre={<>Vos questions sur vos&nbsp;données</>}>
         <Faq colonnes questions={[
