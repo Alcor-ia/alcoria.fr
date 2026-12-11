@@ -3,7 +3,7 @@ import { Frise } from './Frise.jsx';
 import { Faq } from './Faq.jsx';
 import { Defile, Logo } from './Logos.jsx';
 import { Marque } from './Marque.jsx';
-import { SchemaDonnees } from './SchemaDonnees.jsx';
+import { FilmDonnees } from './FilmDonnees.jsx';
 import { DEFINITIONS, ANNONCES, CONSTRUCTION_OUTIL, BRANCHE_LEGERE } from './commun.js';
 
 // The techniques named in the question « Quels modèles et quels agents utilisez-vous ? » are the only ones Tom has
@@ -70,7 +70,7 @@ export function Page({ B, pages }) {
 
       <Bloc id="technique" nom="La technique" fond large titre={<>Les modèles d'IA, et où ils sont&nbsp;installés</>}>
         <p>Le choix dépend de <a href={lien(B, pages, 'donnees-ia/', 'donnees')}>ce qui est confidentiel chez vous</a>, et du niveau technique de vos&nbsp;équipes.</p>
-        <SchemaDonnees B={B} />
+        <FilmDonnees B={B} />
       </Bloc>
 
       <Bloc id="questions" nom="Vos questions" titre={<>Avant de vous&nbsp;lancer</>}>

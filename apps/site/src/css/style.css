@@ -836,10 +836,8 @@ p { text-wrap: pretty; }
   .frise-trident.frise > li.frise-voies { grid-template-columns: repeat(var(--voies), minmax(0, 1fr)); column-gap: var(--ev); padding-top: clamp(72px, 7.5vw, 104px); }
 }
 
-/* SchemaDonnees.jsx: one frise and the sentence that follows it */
-.schema-donnees { margin: 0; }
-.schema-donnees > p { margin-top: clamp(30px, 3.4vw, 48px); color: var(--texte2); }
-p + .schema-donnees { margin-top: clamp(30px, 3.4vw, 48px); }
+.film-donnees { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: var(--nuit); }
+p + .film-donnees { margin-top: clamp(30px, 3.4vw, 48px); }
 
 /* nav menu: two panels on a computer (L'offre, À lire), one sheet on a phone. Native popovers: they open without
    JavaScript, Escape and a click outside close them. The panel takes the colour of the bar (dark or papier). */

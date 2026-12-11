@@ -196,5 +196,5 @@ test('les démos et le schéma des données n’existent qu’une fois', () => {
 
   const schema = tout.filter(f => /\.(jsx?|html)$/.test(f) && !f.endsWith('.test.js') && /\sdata-schema-donnees[\s>=]/.test(lire(f)));
   expect(schema.sort()).toEqual(['apps/site/public/demo/audit/index.html', 'apps/site/public/schema-donnees/schema.js']);
-  expect(app.filter(f => lire(f).includes('schema-donnees/donnees.json'))).toEqual(['apps/site/src/app/SchemaDonnees.jsx']);
+  expect(app.filter(f => lire(f).includes('schema-donnees/donnees.json'))).toEqual([]);
 });

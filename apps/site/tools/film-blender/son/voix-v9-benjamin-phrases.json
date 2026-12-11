@@ -1,0 +1,140 @@
+[
+ {
+  "ligne": 1,
+  "debut": 0.0,
+  "fin": 2.24,
+  "texte": "En entreprise, l'IA déçoit souvent."
+ },
+ {
+  "ligne": 1,
+  "debut": 2.89,
+  "fin": 6.55,
+  "texte": "Par prudence, elle est coupée de vos données, alors elle répond à côté."
+ },
+ {
+  "ligne": 2,
+  "debut": 8.17,
+  "fin": 9.45,
+  "texte": "Cette prudence a une raison."
+ },
+ {
+  "ligne": 2,
+  "debut": 10.07,
+  "fin": 14.37,
+  "texte": "L'intelligence vient d'un modèle, et les modèles les plus puissants tournent chez leur éditeur :"
+ },
+ {
+  "ligne": 2,
+  "debut": 14.93,
+  "fin": 17.11,
+  "texte": "ce que vous leur envoyez quitte votre entreprise."
+ },
+ {
+  "ligne": 3,
+  "debut": 18.4,
+  "fin": 20.23,
+  "texte": "Une bonne architecture lève ce frein."
+ },
+ {
+  "ligne": 4,
+  "debut": 21.35,
+  "fin": 22.86,
+  "texte": "Voici un agent que nous avons installé."
+ },
+ {
+  "ligne": 4,
+  "debut": 23.34,
+  "fin": 25.28,
+  "texte": "Il tourne dans un espace que vous maîtrisez."
+ },
+ {
+  "ligne": 5,
+  "debut": 26.3,
+  "fin": 29.43,
+  "texte": "Une demande arrive : répondre aux dix derniers tickets du support."
+ },
+ {
+  "ligne": 6,
+  "debut": 30.37,
+  "fin": 34.82,
+  "texte": "L'agent va chercher ce qu'il lui faut dans vos outils : les tickets, les commandes, les factures."
+ },
+ {
+  "ligne": 7,
+  "debut": 35.73,
+  "fin": 37.6,
+  "texte": "Les fiches de vos clients sont confidentielles."
+ },
+ {
+  "ligne": 7,
+  "debut": 37.95,
+  "fin": 38.68,
+  "texte": "Il n'y a pas accès."
+ },
+ {
+  "ligne": 8,
+  "debut": 39.7,
+  "fin": 41.13,
+  "texte": "Un second agent y a accès."
+ },
+ {
+  "ligne": 8,
+  "debut": 41.57,
+  "fin": 45.52,
+  "texte": "Son modèle tourne dans le même espace protégé : rien de ce qu'il lit n'en sort."
+ },
+ {
+  "ligne": 8,
+  "debut": 46.09,
+  "fin": 48.81,
+  "texte": "Il retire les noms et les numéros, et transmet le reste."
+ },
+ {
+  "ligne": 9,
+  "debut": 49.8,
+  "fin": 54.15,
+  "texte": "Le premier agent peut alors envoyer ce contexte à un modèle très puissant, à l'extérieur."
+ },
+ {
+  "ligne": 9,
+  "debut": 54.72,
+  "fin": 59.15,
+  "texte": "Ce modèle ne reçoit rien de sensible, ni sur vos clients, ni sur votre entreprise."
+ },
+ {
+  "ligne": 10,
+  "debut": 60.05,
+  "fin": 61.51,
+  "texte": "Il rédige les dix réponses."
+ },
+ {
+  "ligne": 11,
+  "debut": 62.36,
+  "fin": 67.64,
+  "texte": "De retour dans votre espace, les vrais noms reprennent leur place, et les brouillons arrivent là où la demande est née."
+ },
+ {
+  "ligne": 12,
+  "debut": 68.59,
+  "fin": 69.65,
+  "texte": "Une demande non complexe ?"
+ },
+ {
+  "ligne": 12,
+  "debut": 70.05,
+  "fin": 71.12,
+  "texte": "Le modèle local suffit."
+ },
+ {
+  "ligne": 12,
+  "debut": 71.46,
+  "fin": 72.18,
+  "texte": "Rien ne sort."
+ },
+ {
+  "ligne": 13,
+  "debut": 73.17,
+  "fin": 76.93,
+  "texte": "La puissance des meilleurs modèles, et des données qui restent sous votre contrôle."
+ }
+]
