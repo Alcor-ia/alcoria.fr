@@ -73,6 +73,7 @@ export const ACCOMPAGNEMENT = [
   {
     id: 'besoins',
     titre: 'Ce dont votre entreprise a besoin',
+    texte: "L'état des lieux nous donne les clés pour savoir comment l'IA peut bénéficier à votre entreprise. Voici les axes sur lesquels nous travaillerons ensemble.",
     branches: [
       { nom: 'La formation de vos équipes', icone: 'formation', chemin: 'formation-ia/', ancre: 'formation' },
       { nom: 'Vos outils sur mesure et vos agents', icone: 'outil', chemin: 'outils-sur-mesure/', ancre: 'outils' },
@@ -82,7 +83,7 @@ export const ACCOMPAGNEMENT = [
   },
   {
     id: 'rester',
-    titre: 'Et ensuite, nous restons',
+    titre: 'Une fois votre entreprise transformée, nous ne vous laissons pas tomber',
     lien: { nom: 'Le rapport mensuel', icone: 'rapport-mensuel', chemin: 'suivi-ia/', ancre: 'suivi' },
     branches: [
       { nom: 'Vous nous confiez toute la partie IA', icone: 'cle' },
