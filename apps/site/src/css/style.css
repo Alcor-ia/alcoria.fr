@@ -1171,8 +1171,6 @@ a.acc-br:hover h4 span, a.acc-br:focus-visible h4 span { transform: translateX(.
 .acc-bulles li:nth-child(3) { max-width: 13.4em; }
 .acc-bulles li:nth-child(4) { max-width: 13.2em; }
 .acc-bulles li::after { content: ""; position: absolute; left: 0; top: calc(100% - 1px); width: 15px; height: 12px; background: inherit; clip-path: polygon(0 0, 100% 0, 0 100%); }
-.acc-bulles li:nth-child(even) { justify-self: end; border-radius: 1.4em 1.4em .25em 1.4em; background: var(--encre); color: var(--papier); transform-origin: 100% 100%; }
-.acc-bulles li:nth-child(even)::after { left: auto; right: 0; clip-path: polygon(0 0, 100% 0, 100% 100%); }
 .acc .acc-quai { margin-top: 30px; }
 .acc-branches { display: grid; gap: clamp(36px, 4.6vw, 4.75rem); margin-top: clamp(32px, 4vw, 4rem) !important; }
 
