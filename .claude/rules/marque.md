@@ -54,7 +54,7 @@ Les textes et les données :
 
 ### Les textes et les informations de l'entreprise, partout dans le dépôt
 Un changement de texte ou d'information se cherche dans tout le dépôt (`grep`), pas seulement dans la liste ci-dessus. Les endroits où il revient le plus :
-- `apps/site/src/app/` : toutes les pages, dont `Accueil.jsx` (phrase d'accueil, offre, prix affichés, associés), `Audit.jsx`, `Formation.jsx`, `Outils.jsx`, `Agent.jsx`, `Suivi.jsx`, `Donnees.jsx`, `Pages.jsx` (À propos, contact, 404), `Pied.jsx`, `Legal.jsx` (mentions légales), `ContactForm.jsx`.
+- `apps/site/src/app/` : toutes les pages, dont `Accueil.jsx` (phrase d'accueil, offre, prix affichés, associés), `Accompagnement.jsx` (le schéma de l'accompagnement, sur l'accueil et sur `/accompagnement/`), `Audit.jsx`, `Formation.jsx`, `Outils.jsx`, `Agent.jsx`, `Suivi.jsx`, `Donnees.jsx`, `Pages.jsx` (À propos, contact, 404), `Pied.jsx`, `Legal.jsx` (mentions légales), `ContactForm.jsx`.
 - `apps/site/site.config.json` (`titre`, `description`, `resume`, `offres`, `email`, `profils`) et les descriptions de rubriques dans `apps/site/build.js`.
 - `apps/site/content/` : chaque article, guide, formation, exemple et page métier, brouillons compris.
 - `apps/serveur/contact.js` (message après envoi), `apps/site/agents/fichiers.js` et `apps/serveur/agents.js` (textes lus par les agents IA).

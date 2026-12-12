@@ -12,10 +12,10 @@ import { DEPLOIEMENT_AGENT } from './commun.js';
 // (from 400 € HT a month for hosting and maintenance, the setting up priced apart).
 export const page = {
   chemin: 'agent-ia/',
-  titre: 'Agent IA au quotidien, branché sur vos logiciels',
-  fil: 'Un agent au quotidien',
+  titre: 'Agents IA au quotidien, dans vos logiciels',
+  fil: 'Les agents IA',
   offre: 'agent-quotidien',
-  description: "Ce qu'est un agent d'IA, de quoi il est fait et ce qu'il fait dans vos logiciels. Nous branchons un agent du marché ou en construisons un sur mesure.",
+  description: "Ce qu'est un agent d'IA, de quoi il est fait et ce qu'il fait dans vos logiciels. Nous adaptons un agent du marché à vos logiciels, ou en construisons un sur mesure.",
   brouillon: false,
 };
 
@@ -24,7 +24,7 @@ export function Agent({ B, pages }) {
   const questions = [
     {
       q: 'Quelles tâches confier à un agent ?',
-      r: <p>Celles en plusieurs étapes, qui passent d'un logiciel à l'autre, comme répondre à vos clients ou suivre vos commandes. Nous branchons l'agent sur vos logiciels, sans les&nbsp;refaire.</p>,
+      r: <p>Celles en plusieurs étapes, qui passent d'un logiciel à l'autre, comme répondre à vos clients ou suivre vos commandes. L'agent s'adapte à vos logiciels, sans que vous ayez à les&nbsp;refaire.</p>,
     },
     {
       q: 'Un agent du marché ou un agent sur mesure ?',
@@ -37,8 +37,8 @@ export function Agent({ B, pages }) {
   ];
   return (
     <main id="top" className="audit-p p-agent">
-      <Tete B={B} demande="agent" bouton="Demander un agent" fil="Un agent au quotidien" titre={<>Un agent au&nbsp;quotidien</>}
-        intro={<>Un agent d'IA fait certaines de vos tâches, dans les logiciels que vous utilisez déjà. Nous branchons un agent du marché, ou en construisons un pour&nbsp;vous.</>}
+      <Tete B={B} demande="agent" bouton="Demander un agent" fil="Les agents IA" titre={<>Vos agents IA, au&nbsp;quotidien</>}
+        intro={<>Un agent d'IA fait certaines de vos tâches, dans les logiciels que vous utilisez déjà. Nous adaptons un agent du marché à vos logiciels, ou en construisons un pour&nbsp;vous.</>}
         scene={{ nom: 'agent-logiciels', poster: 'agent-logiciels.webp' }} />
 
       <Bloc id="anatomie" nom="Un agent" fond large titre={<>Ce qu'est un agent, et de quoi il est&nbsp;fait</>}>
@@ -62,9 +62,9 @@ export function Agent({ B, pages }) {
       <Voisins B={B} pages={pages} vers={['audit/', 'outils-sur-mesure/', 'demo/outil/', 'donnees-ia/']} />
 
       <Prix B={B} note={<>Un agent agit plus souvent seul qu'un outil sur mesure et demande plus de maintenance, d'où un prix au&nbsp;mois.</>}
-        lignes={[["Un agent au quotidien", <>L'hébergement et la maintenance. Nous chiffrons la mise en place à&nbsp;part.</>, 'agent-quotidien']]} />
+        lignes={[["Un agent IA", <>L'hébergement et la maintenance. Nous chiffrons la mise en place à&nbsp;part.</>, 'agent-quotidien']]} />
 
-      <Suite href={lien(B, pages, 'suivi-ia/', 'suivi')}>Et chaque mois, nous suivons l'IA pour&nbsp;vous</Suite>
+      <Suite href={lien(B, pages, 'suivi-ia/', 'suivi')}>Chaque mois, nous suivons l'IA pour&nbsp;vous</Suite>
 
       <Fin B={B} demande="agent" bouton="Demander un agent" titre={<>Quelle tâche voulez-vous confier à un&nbsp;agent&nbsp;?</>} />
     </main>

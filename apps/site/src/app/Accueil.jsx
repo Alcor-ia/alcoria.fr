@@ -2,25 +2,17 @@ import { Button } from './ui/button.jsx';
 import { Scene } from './Scene.jsx';
 import { lien, Preuve, Bloc, DemoAudit, DemoOutil } from './Offre.jsx';
 import { Frise } from './Frise.jsx';
+import { Accompagnement, TITRE, INTRO } from './Accompagnement.jsx';
 import { Defile, Bande, fournisseurs, outilsIA } from './Logos.jsx';
 import { Marque } from './Marque.jsx';
 import cfg from '../../site.config.json';
-import { PARCOURS, NOUVEAUTES } from './commun.js';
+import { NOUVEAUTES, DEFINITIONS } from './commun.js';
 
-// The landing as a path: the hook, two readers (the manager, then anyone who uses ChatGPT), the software the AI
-// plugs into, then each offer once, in a few lines, with its example shown in place (the audit document, the
-// report editor) and a link to its own page, which holds the long text; who they are, the prices and the contact.
-// Each section names itself for the side index (data-sommaire, js/sommaire.js). Facts: Base Alcoria and
-// .claude/rules/copy.md.
-
-// the path and the months of the report come from commun.js; the landing keeps its own words for three steps
-const ANCRES = { 'rendez-vous': undefined, audit: '#audit', formation: '#formation', outils: '#outils', 'rapport-mensuel': '#suivi' };
-const MOTS = {
-  audit: { titre: "L'audit" },
-  formation: { texte: "Que chacun comprenne l'IA, et ce qu'elle va changer dans son travail." },
-  outils: { titre: 'Les outils', texte: "Un logiciel fait pour votre métier, où des agents font l'essentiel du travail." },
-};
-const OFFRE = PARCOURS.filter(e => e.id in ANCRES).map(({ id, titre, texte }) => ({ id, titre, texte, lien: ANCRES[id], ...MOTS[id] }));
+// The landing tells what Alcoria sells: an accompaniment through what AI changes in a company. The reader first
+// (the h1 names the accompaniment, the line under it starts from him), the accompaniment as one tree, then each step once, with its example shown in
+// place (the audit report, the report editor) and a link to its own page; the monthly report comes
+// last, as the reason we stay. Who they are, the prices and the contact. Each section names itself for the side
+// index (data-sommaire, js/sommaire.js). Facts: Base Alcoria and .claude/rules/copy.md.
 
 const MOIS = NOUVEAUTES.slice(0, 3).map(({ id, titre, texte }, i) => ({ id, titre, texte, duree: `Mois ${i + 1}` }));
 
@@ -30,56 +22,25 @@ export function Accueil({ B, contact, pages }) {
   const Detail = ({ chemin, children }) => pages?.[chemin] && <p className="lien-detail"><Vers chemin={chemin}>{children}</Vers></p>;
   return (
     <main id="top" className="accueil">
-      {/* hero: scrolling down dives into the star of the symbol and comes out in the light (next section) */}
-      <div className="plonge" data-plonge="">
-        <section className="hero" data-sommaire="Accueil">
-          <div className="wrap hero-grid">
-            <div className="hero-txt">
-              <h1>Trouvons ensemble où l'IA vous fait gagner du&nbsp;temps</h1>
-              <p className="sous">Conseil et formation IA, dans le Vaucluse et alentours. Nous commençons par un audit, puis formons vos équipes et, si besoin, fabriquons vos&nbsp;outils.</p>
-              <div className="hero-cta">
-                <Button asChild><a href="#contact">Parlons de votre projet <span className="fl" aria-hidden="true">→</span></a></Button>
-                <Preuve href="#formation" />
-              </div>
-            </div>
-            <div className="hero-sym" aria-hidden="true">
-              <Scene B={B} nom="fusion-or" poster="fusion-or.webp" plein dpr="2" zoom="1.75" />
+      <section className="hero" data-sommaire="Accueil">
+        <div className="wrap hero-grid">
+          <div className="hero-txt">
+            <h1>Nous accompagnons votre entreprise à l'ère de&nbsp;l'IA</h1>
+            <p className="sous">Vous partez de ce que l'IA sait faire aujourd'hui, pour aller jusqu'à la transformation de votre entreprise. Puis nous restons à vos côtés, pour que vous soyez toujours à&nbsp;jour.</p>
+            <div className="hero-cta">
+              <Button asChild><a href="#contact">Parlons de votre projet <span className="fl" aria-hidden="true">→</span></a></Button>
+              <Preuve href="#formation" />
             </div>
           </div>
-          <a className="defile" href="#pour-vous"><span className="defile-txt">Défiler</span><span className="defile-trait" aria-hidden="true" /></a>
-          <div className="plonge-voile" aria-hidden="true" />
-        </section>
-      </div>
-
-      <section className="pourqui audit-p-sec" id="pour-vous" data-sommaire="Pour vous">
-        <div className="wrap audit-p-grid">
-          <h2 className="audit-p-h2">Vous utilisez déjà <Marque B={B} nom="openai">ChatGPT</Marque>&nbsp;?</h2>
-          <div className="audit-p-txt">
-            <p>Vous lui posez une question, puis vous recopiez sa réponse ailleurs. Une IA peut aussi faire le travail elle-même, puis vous demander de&nbsp;valider.</p>
-            <p>Que vous dirigiez une entreprise, une équipe, ou que vous soyez indépendant, vous cherchez sans doute à mieux vous en servir pour gagner du temps. Certains de vos concurrents le font déjà. Plus vous attendez, plus le retard sera dur à&nbsp;rattraper.</p>
+          <div className="hero-sym" aria-hidden="true">
+            <Scene B={B} nom="fusion-or" poster="fusion-or.webp" plein dpr="2" zoom="1.75" />
           </div>
         </div>
+        <a className="defile" href="#offre"><span className="defile-txt">Défiler</span><span className="defile-trait" aria-hidden="true" /></a>
       </section>
 
-      <section className="logiciels" id="logiciels" data-sommaire="Vos logiciels">
-        <div className="wrap logiciels-haut">
-          <h2 className="h2">Nous branchons l'IA sur vos logiciels, ou les remplaçons par des outils à&nbsp;vous</h2>
-          <Defile B={B} />
-        </div>
-        <div className="wrap logiciels-ia">
-          <p className="grand">Nous avons déjà travaillé avec ces IA et ces outils. S'ils sont chez vous, nous vous apprenons à en tirer le meilleur. Sinon, nous choisissons ensemble celui qui convient à votre&nbsp;entreprise.</p>
-          <div className="logiciels-bandes">
-            <Bande B={B} nom="Fournisseurs d'IA" items={fournisseurs} noms />
-            <Bande B={B} nom="Outils d'IA" items={outilsIA} />
-          </div>
-        </div>
-      </section>
-
-      {/* the offers, each once. The view on AI is the partners' (Base Alcoria) */}
-      <Bloc id="offre" nom="Notre offre" titre={<>Ce que nous mettons en place chez&nbsp;vous</>} dessous={
-        <Frise B={B} etapes={OFFRE} courte colonnes={5} />
-      }>
-        <p>L'IA transforme tellement une entreprise qu'il faut prendre le temps de réfléchir à la façon de l'y introduire. Notre offre est un parcours, et vous en choisissez les&nbsp;étapes.</p>
+      <Bloc id="offre" nom="Notre accompagnement" titre={TITRE} dessous={<Accompagnement B={B} vers={l => `#${l.ancre}`} />}>
+        <p>{INTRO}</p>
       </Bloc>
 
       {/* Miralande Conseil is invented */}
@@ -111,6 +72,31 @@ export function Accueil({ B, contact, pages }) {
         </div>
       </section>
 
+      {/* a custom tool is a software, a skill is not one (.claude/rules/copy.md, rule 12) */}
+      <Bloc id="outils" nom="Les outils" fond titre={<>Puis nous fabriquons vos outils sur&nbsp;mesure</>} dessous={<>
+        <DemoOutil B={B} apercu />
+        <p className="lien-detail demo-liens">
+          <Vers chemin="outils-sur-mesure/">Comment nous construisons vos outils sur mesure</Vers>
+          <a className="demo-outil-lien" href={`${B}demo/outil/`} target="_blank" rel="noopener">Ouvrir la démo en plein écran <span aria-hidden="true">→</span></a>
+        </p>
+      </>}>
+        <p>{DEFINITIONS.outil} En voici un&nbsp;exemple.</p>
+      </Bloc>
+
+      <section className="logiciels" id="logiciels" data-sommaire="Vos logiciels">
+        <div className="wrap logiciels-haut">
+          <h2 className="h2">Vos logiciels, nous les connaissons et y intégrons&nbsp;l'IA</h2>
+          <Defile B={B} />
+        </div>
+        <div className="wrap logiciels-ia">
+          <p className="grand">Vous utilisez peut-être déjà ces IA et ces outils. Nous vous apprenons à en tirer le meilleur, ou choisissons ensemble ceux qui conviennent à votre&nbsp;entreprise.</p>
+          <div className="logiciels-bandes">
+            <Bande B={B} nom="Fournisseurs d'IA" items={fournisseurs} noms />
+            <Bande B={B} nom="Outils d'IA" items={outilsIA} />
+          </div>
+        </div>
+      </section>
+
       <section className="moitie" id="donnees" data-sommaire="Vos données">
         <div className="moitie-grid">
           <div className="moitie-txt">
@@ -125,21 +111,10 @@ export function Accueil({ B, contact, pages }) {
         </div>
       </section>
 
-      {/* a custom tool is a software, a skill is not one (.claude/rules/copy.md, rule 12) */}
-      <Bloc id="outils" nom="Les outils" fond titre={<>Puis nous fabriquons vos&nbsp;outils</>} dessous={<>
-        <DemoOutil B={B} apercu />
-        <p className="lien-detail demo-liens">
-          <Vers chemin="outils-sur-mesure/">Comment nous construisons des outils sur mesure</Vers>
-          <a className="demo-outil-lien" href={`${B}demo/outil/`} target="_blank" rel="noopener">Ouvrir la démo en plein écran <span aria-hidden="true">→</span></a>
-        </p>
-      </>}>
-        <p>Un outil sur mesure est un logiciel fait pour votre métier. Vos salariés donnent leurs consignes dans une interface adaptée, et des agents font l'essentiel du travail. En voici un&nbsp;exemple.</p>
-      </Bloc>
-
-      <Bloc id="suivi" nom="Le rapport mensuel" inverse titre={<>Et chaque mois, nous suivons l'IA pour&nbsp;vous</>} dessous={<>
+      <Bloc id="suivi" nom="Le rapport mensuel" fond titre={<>Chaque mois, nous suivons l'IA pour&nbsp;vous</>} dessous={<>
         <Frise B={B} etapes={MOIS} courte />
       </>}>
-        <p>Nous regardons ce que chaque nouveauté change à ce que nous avons mis en place ensemble. Vous recevez un rapport, et une présentation faite pour votre entreprise. Nous proposons, vous&nbsp;décidez.</p>
+        <p>Nous lisons ce qui sort dans l'IA et trions ce qui compte pour votre entreprise. Vous recevez un rapport, et une présentation faite pour vous. Nous proposons, vous&nbsp;décidez.</p>
         <Detail chemin="suivi-ia/">Un exemple de rapport mensuel</Detail>
       </Bloc>
 
@@ -147,6 +122,7 @@ export function Accueil({ B, contact, pages }) {
       <section className="equipe" id="equipe" data-sommaire="Les fondateurs">
         <div className="wrap">
           <h2 className="h2">Les fondateurs d'Alcoria</h2>
+          <p className="grand equipe-parcours">Chez CBA, nous avons formé plusieurs personnes et créé des outils pour l'entreprise. Nous suivons tout ce qui sort dans l'IA, c'est notre&nbsp;métier.</p>
           {pages?.['vision/'] && <p className="lien-detail equipe-vision"><a href={`${B}vision/`}>Notre vision de l'IA <span aria-hidden="true">→</span></a></p>}
           <div className="deux">
             <div>
@@ -159,7 +135,7 @@ export function Accueil({ B, contact, pages }) {
               {!pages?.['vision/'] && <p><a href="https://www.fellow.news/essai" rel="noopener">Son essai sur l'IA <span aria-hidden="true">↗</span></a></p>}
             </div>
           </div>
-          <p className="lien-detail equipe-contact"><a href="#contact">Discutez avec nous <span aria-hidden="true">→</span></a></p>
+          <p className="lien-detail equipe-contact"><a href="#contact">Parlons de votre projet <span aria-hidden="true">→</span></a></p>
         </div>
       </section>
 
@@ -181,7 +157,7 @@ export function Accueil({ B, contact, pages }) {
       {/* contact: the form is filled in by the build (pre-rendered island, see build.js) */}
       <section className="contact" id="contact" data-sommaire="Nous écrire">
         <div className="wrap">
-          <h2 className="h2">Décrivez-nous une tâche que vous aimeriez faire plus vite, ou&nbsp;mieux</h2>
+          <h2 className="h2">Parlons de votre&nbsp;projet</h2>
           <div className="w-full" data-ile="contact" data-action={contact} />
         </div>
       </section>

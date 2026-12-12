@@ -35,7 +35,7 @@ export function APropos({ B, cfg, pages }) {
           </ul>
           <p>Deux exemples : <a href={`${B}demo/audit/`}>le rapport d'audit que nous remettons</a> et <a href={`${B}demo/outil/`}>la démo d'un outil sur&nbsp;mesure</a>.</p>
           <h2>Des outils qui vous appartiennent</h2>
-          <p>Nous savons brancher l'IA sur les logiciels que vous utilisez déjà. Nous voulons aller plus loin et organiser votre entreprise autour de l'IA, avec des outils faits pour&nbsp;vous.</p>
+          <p>Nous savons adapter l'IA aux logiciels que vous utilisez déjà. Nous voulons aller plus loin et organiser votre entreprise autour de l'IA, avec des outils faits pour&nbsp;vous.</p>
           <p>Un logiciel fermé fixe seul ses prix et ce qu'il vous laisse faire. Quand vous en dépendez trop, nous pouvons le remplacer par <a href={versPage(B, pages, 'outils-sur-mesure/').href}>un outil à vous</a>. Vous gardez les logiciels qui vous&nbsp;conviennent.</p>
           <h2>Tom et Gabriel</h2>
           <Preuve />

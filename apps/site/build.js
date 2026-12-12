@@ -25,6 +25,7 @@ import * as outilsSurMesure from './src/app/Outils.jsx';
 import * as suiviIa from './src/app/Suivi.jsx';
 import * as donneesIa from './src/app/Donnees.jsx';
 import * as vision from './src/app/Vision.jsx';
+import * as accompagnement from './src/app/Accompagnement.jsx';
 import { TYPES, PageContenu, Hub, Taches } from './src/app/Contenu.jsx';
 import { ContactForm } from './src/app/ContactForm.jsx';
 import { minifier, elaguer, motsDe, versionner } from './tools/vitesse.js';
@@ -186,8 +187,9 @@ const descriptionsHub = {
 
 const urlDe = c => `${TYPES[c.type].url}/${c.slug}/`;
 // offer pages written as React components (src/app), outside content/: same draft rule as the Markdown pages
-// each module exports `page` (chemin, titre, fil, description, brouillon, offre: its line of the grid, for JSON-LD) and `Page`
-const MODULES = [formationIa, outilsSurMesure, agentIa, suiviIa, donneesIa, vision];
+// each module exports `page` (chemin, titre, fil, description, brouillon, offre: its line of the grid, for JSON-LD;
+// type: what the page is when it is not one Service) and `Page`
+const MODULES = [accompagnement, formationIa, outilsSurMesure, agentIa, suiviIa, donneesIa, vision];
 const offres = MODULES.map(m => ({ ...m.page, Page: m.Page })).filter(o => !o.brouillon || DRAFTS);
 const pagesNav = { 'audit/': true, ...Object.fromEntries(offres.map(o => [o.chemin, true])) };
 const publies = l => l.filter(c => !c.brouillon);
@@ -298,7 +300,7 @@ function liensDe(c, tout, pagesBuilt) {
     ...(cfg.enPause?.includes('blog') ? [] : (c.articles || []).map(a => lien('blog', a))),
   ]);
   if (c.type === 'formations') return uniques([offre('formation-ia/', 'Comment se passent nos formations'), offre('exemples/', 'Des exemples de skills fabriqués en formation'), offre('audit/', "L'audit, pour choisir par où commencer"), { href: `${B}#prix`, titre: 'Les prix' }]);
-  if (c.type === 'exemples') return uniques([offre('formation-ia/', 'La formation, où ce skill se fabrique'), offre('outils-sur-mesure/', 'Les outils sur mesure, quand un skill ne suffit pas'), offre('demo/outil/')]);
+  if (c.type === 'exemples') return uniques([offre('formation-ia/', 'La formation, où ce skill se fabrique'), offre('outils-sur-mesure/', 'Vos outils sur mesure, quand un skill ne suffit pas'), offre('demo/outil/')]);
   return [];
 }
 
@@ -329,6 +331,7 @@ async function pages() {
       ld: [...ldBase,
         o.auteur  // a signed page (Vision.jsx): an Article by its author, not a Service
           ? { '@type': 'Article', '@id': `${url}#article`, headline: o.titre, description: o.description, inLanguage: cfg.langue, mainEntityOfPage: url, publisher: { '@id': ORG_ID }, image: `${URL0}/og.png`, author: { '@id': `${URL0}/#${o.auteur}` }, ...(o.essai ? { isBasedOn: o.essai } : {}) }
+          : o.type ? { '@type': o.type, '@id': `${url}#page`, url, name: o.titre, description: o.description, inLanguage: cfg.langue, isPartOf: { '@id': `${URL0}/#site` }, about: { '@id': ORG_ID } }
           : { '@type': 'Service', '@id': `${url}#service`, name: o.fil, description: o.description, url, provider: { '@id': ORG_ID }, areaServed: cfg.zones.map(z => ({ '@type': 'AdministrativeArea', name: z })), ...prix },
         { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Accueil', item: `${URL0}/` }, { '@type': 'ListItem', position: 2, name: o.fil, item: url }] }] }));
   }

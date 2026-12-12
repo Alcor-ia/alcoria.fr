@@ -50,7 +50,7 @@ export function Audit({ B, pages }) {
 
       <Voisins B={B} pages={pages} vers={['donnees-ia/', 'agent-ia/', 'demo/outil/']} />
 
-      <Prix B={B} note={<>Le prix varie avec la taille de votre entreprise. Une entreprise plus grande demande plus de jours d'audit, et plus de process à&nbsp;cartographier.</>} lignes={[
+      <Prix B={B} note={<>Le prix varie avec la taille de votre entreprise. Une entreprise plus grande demande plus de jours chez vous, et plus de process à&nbsp;cartographier.</>} lignes={[
         ["L'audit", <>Par exemple, deux jours chez vous, à deux, pour une entreprise d'une dizaine de personnes. Si des outils sur mesure suivent, l'audit peut être déduit de leur&nbsp;prix.</>, 'diagnostic-dirigeant'],
       ]} />
 

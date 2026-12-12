@@ -25,8 +25,8 @@ const ETAPES = {
   },
   outils: {
     id: 'outils',
-    titre: 'Un outil sur mesure, ou un agent',
-    texte: 'Nous le construisons avec vos équipes. Parfois, quelques skills suffisent.',
+    titre: 'Vos outils sur mesure, ou vos agents',
+    texte: 'Nous les construisons avec vos équipes. Parfois, quelques skills suffisent.',
     lien: 'outils-sur-mesure/',
   },
   'formation-outil': {
@@ -37,13 +37,61 @@ const ETAPES = {
   'rapport-mensuel': {
     id: 'rapport-mensuel',
     titre: 'Le rapport mensuel',
-    texte: "Chaque mois, un rapport sur ce qui change dans l'IA, et ce que ça change chez vous.",
+    texte: "Chaque mois, un rapport sur ce qui change dans l'IA, et ce que nous vous proposons d'améliorer chez vous.",
     lien: 'suivi-ia/',
     logos: ['rapport-mensuel'],
   },
 };
 
 export const PARCOURS = Object.values(ETAPES);
+
+export const ACCOMPAGNEMENT = [
+  {
+    id: 'origine',
+    titre: "L'IA est là",
+    texte: 'Elle transforme la société, et elle avance chaque mois.',
+  },
+  {
+    id: 'vous',
+    titre: 'Vous la voyez passer',
+    questions: [
+      "Qu'est-ce que l'IA change pour moi ?",
+      "J'ai une idée, mais comment la mettre en place ?",
+      'Copilot, GitLab Duo, Mistral ou OpenAI ?',
+      'Comment en parler à mes équipes ?',
+      'Et mes données ?',
+    ],
+    texte: 'Pendant ce temps, le train avance et vous restez à quai.',
+  },
+  {
+    id: 'point',
+    titre: 'Vous faites le point avec nous',
+    texte: "Avec l'audit, nous regardons où vous en êtes, vous et votre entreprise. Puis nous écrivons un plan avec vous.",
+    icone: 'rapport-audit',
+    lien: { nom: "L'audit", chemin: 'audit/', ancre: 'audit' },
+  },
+  {
+    id: 'besoins',
+    titre: 'Ce dont votre entreprise a besoin',
+    branches: [
+      { nom: 'La formation de vos équipes', texte: "Pour que chacun sache se servir de l'IA dans son travail.", chemin: 'formation-ia/', ancre: 'formation' },
+      { nom: 'Vos outils sur mesure et vos agents', texte: "L'IA intégrée dans les outils de votre métier.", chemin: 'outils-sur-mesure/', ancre: 'outils' },
+      { nom: 'Vos façons de travailler', texte: "Nous les revoyons avec vous, là où l'IA les change." },
+      { nom: 'Vos données et votre sécurité', texte: 'Dans le respect de vos règles et des normes de votre métier.', chemin: 'donnees-ia/', ancre: 'donnees' },
+    ],
+  },
+  {
+    id: 'rester',
+    titre: 'Et ensuite, nous restons',
+    texte: "Sinon, une fois tout livré, vous retrouvez le même train qu'au début. Chaque mois, nous vous disons ce qui est sorti dans l'IA et ce que cela change pour vous.",
+    icone: 'rapport-mensuel',
+    lien: { nom: 'Le rapport mensuel', chemin: 'suivi-ia/', ancre: 'suivi' },
+    branches: [
+      { nom: 'Vous nous confiez toute la partie IA', texte: 'Nous maintenons vos outils et les faisons évoluer. Vous restez sur les derniers modèles, sans rien avoir à gérer.' },
+      { nom: 'Vous faites évoluer vos outils vous-mêmes', texte: 'Nous vous expliquons les nouveautés, et formons vos équipes si besoin.' },
+    ],
+  },
+];
 
 export const NOUVEAUTES = [
   {
@@ -99,7 +147,7 @@ export const NOUVEAUTES = [
 export const DEFINITIONS = {
   formation: "En une journée, chacun comprend ce que l'IA change dans son travail et repart avec une de ses tâches automatisée.",
   skill: "Un skill décrit votre façon de faire une tâche simple, pour que l'IA la refasse comme vous.",
-  outil: "Un outil sur mesure est un logiciel fait pour votre métier, avec une interface adaptée et des agents qui font l'essentiel du travail.",
+  outil: "Un outil sur mesure est un logiciel fait pour votre métier, avec une interface adaptée. Des agents y prennent les tâches répétitives que personne n'aime faire.",
   agent: "Un agent reçoit une tâche et la mène jusqu'au bout, dans les logiciels que vous utilisez déjà.",
   rapport: ETAPES['rapport-mensuel'].texte,
   donnees: "Au-delà du RGPD, vous fixez le contrôle sur vos données, et nous sécurisons les agents en conséquence.",
@@ -152,12 +200,12 @@ export const BRANCHE_LEGERE = {
     },
     {
       id: 'agent',
-      titre: 'Un agent branché sur vos logiciels',
+      titre: 'Un agent dans vos logiciels',
       texte: 'Un agent du marché travaille dans les outils que vous gardez.',
     },
   ],
   sortie: {
-    titre: 'Un agent au quotidien',
+    titre: 'Les agents IA',
     texte: 'Ce que fait un agent, et comment nous le déployons chez vous.',
     lien: 'agent-ia/',
   },
@@ -176,8 +224,8 @@ export const DEPLOIEMENT_AGENT = {
     },
     {
       id: 'acces',
-      titre: 'Branché sur vos logiciels, internes et externes',
-      texte: 'Avec des accès sécurisés, limités à ce dont sa tâche a besoin. Il peut alors reprendre une bonne part du travail.',
+      titre: "Il s'adapte à vos logiciels, internes et externes",
+      texte: 'Avec des accès sécurisés, limités à ce dont sa tâche a besoin. Il reprend alors les tâches répétitives.',
       logos: ['cadenas', 'gmail', 'slack', 'odoo'],
     },
     {

@@ -12,6 +12,8 @@ paths:
   - "apps/site/tools/logo-3d.js"
   - "apps/site/tools/apercus-demo.js"
   - "apps/site/src/js/agent-schema.js"
+  - "apps/site/src/js/schema.js"
+  - "apps/site/src/js/nav.js"
   - ".claude/product-marketing.md"
 ---
 # Un sujet, tous ses endroits
@@ -32,13 +34,23 @@ Le site redit volontairement les mêmes choses d'une page à l'autre, pour que l
 
 ## La carte
 
+### L'accompagnement (ce que nous vendons)
+Source : `commun.js:ACCOMPAGNEMENT` et le schéma `Accompagnement.jsx` (un seul composant, avec son titre et sa phrase, `Accompagnement.jsx:TITRE` et `Accompagnement.jsx:INTRO`) : l'IA est là, le lecteur la voit passer avec ses questions, il fait le point avec nous (l'audit, puis un plan), ce dont son entreprise a besoin en branches (formation, outils sur mesure et agents, façons de travailler, données et sécurité), puis nous restons, de deux façons au choix (nous confier toute la partie IA, ou faire évoluer ses outils lui-même).
+- Le dessin : le trait d'encre est l'IA (elle éclate en haut et ne s'arrête pas), le lecteur est un point à côté, sur le quai ; à l'audit, un trait d'or part de lui, rejoint le trait de l'IA et le longe jusqu'en bas, puis continue. L'or ne se voit que là où nous sommes avec lui. Sur ordinateur les étapes alternent de part et d'autre du trait, au téléphone tout descend à gauche. Styles `.acc-*` de la feuille commune, tracé `src/js/schema.js`.
+- `Accueil.jsx#offre` (le schéma, ses liens vers les sections de l'accueil), `Accompagnement.jsx#schema` (la page `/accompagnement/`, ses liens vers les pages d'offre), `Accompagnement.jsx#ecrire`.
+- Le haut de `Accueil.jsx` (le h1 « Nous accompagnons votre entreprise à l'ère de l'IA » et la ligne qui part du lecteur, `.claude/rules/copy.md` règle 11), `Accueil.jsx#suivi`.
+- `offres.js:ACCOMPAGNER` (la ligne « Notre accompagnement » du menu et du pied), `Nav.jsx` (« L'offre » mène à la page, le bouton à côté ouvre le panneau : `src/js/nav.js`), `Pied.jsx`.
+- `tools/video-partage.js` (titre, premier plan et plan de la frise), `tools/logo-3d.js` (`OG.titre`, le h1 de l'accueil ; l'image `public/og/accompagnement.png`).
+- Les deux façons de rester touchent l'offre : Gabriel les relit (CLAUDE.md). La première n'a pas de prix dans la grille, et le site n'en donne pas.
+- Raison : Tom, 12 décembre 2026, après le test de Jean-Marie : les dirigeants voient l'IA comme un train lancé à pleine vitesse, nous les aidons à monter, puis nous ne partons pas à la fin de notre passage. Le même jour, il demande un schéma à la place de la frise en trois temps (« le commencement, c'est le choc de l'IA », des branches plutôt qu'un ordre 1-2-3-4), puis une forme moins « brut de décoffrage » et une page pour ce schéma, ouverte par « L'offre » du menu.
+
 ### Le parcours (rendez-vous, audit, rapport d'audit, formation, outil ou agent, formation à l'outil, rapport mensuel)
 Source : `commun.js:PARCOURS` (les étapes, leurs titres et leurs lignes).
-- `Accueil.jsx#offre` : la frise en cinq étapes, avec ses propres mots pour trois d'entre elles (`Accueil.jsx:MOTS`).
+- `Accueil.jsx#offre` : le schéma de l'accompagnement (`commun.js:ACCOMPAGNEMENT`), qui nomme l'audit, la formation, les outils sur mesure et le rapport mensuel sans reprendre toutes les étapes. Raison : Tom, 12 décembre 2026, après le test de Jean-Marie (« ce qu'on vend vraiment, c'est un accompagnement », « on ne les laisse pas tomber à la fin de notre passage »).
 - `Audit.jsx#apres` : la frise de la formation au rapport mensuel.
 - `commun.js:CONSTRUCTION_OUTIL` (`Outils.jsx#construction`) et `commun.js:DEPLOIEMENT_AGENT` (`Agent.jsx#deploiement`) : les mêmes étapes, détaillées.
 - `site.config.json:resume`, `site.config.json:prestations`, `apps/site/agents/fichiers.js`, `apps/serveur/agents.js:INSTRUCTIONS` : le parcours raconté aux agents IA.
-- `tools/video-partage.js` : le plan « Ce que nous mettons en place chez vous » (frise lue dans `PARCOURS`).
+- `tools/video-partage.js` : le plan « Là où vous en êtes, et comment nous vous accompagnons » (frise lue dans `PARCOURS`).
 - `public/demo/audit/index.html#s-calendrier` : les travaux proposés, de la formation au rapport mensuel ; la diapo « Les quatre parties ».
 
 ### Le premier rendez-vous
@@ -96,9 +108,9 @@ Source : `commun.js:DEFINITIONS` (`outil`), `commun.js:ANNONCES`, `commun.js:CON
 - `tools/video-partage.js` (plans « Puis nous fabriquons vos outils » et « Un éditeur de rapports »), `src/3d/scenes/offre-outils.js`.
 - Règles : `.claude/rules/copy.md` (règle 12, « interface adaptée »), `.claude/product-marketing.md`.
 
-### Vos logiciels (brancher l'IA ou les remplacer)
+### Vos logiciels (nous les connaissons et y intégrons l'IA)
 Source : `logos.js` et `Logos.jsx` (bandes `Defile`, `Bande`).
-- `Accueil.jsx#logiciels`, `Accueil.jsx#pour-vous`.
+- `Accueil.jsx#logiciels`.
 - `Outils.jsx#interface` (bande `Defile`), `Outils.jsx#questions` (CRM, ERP), `Agent.jsx#questions`, `Agent.jsx#marche` (`agents-connus.js:AGENTS`), `Agent.jsx#anatomie` (`AgentSchema.jsx`).
 - `Pages.jsx` (À propos : « Des outils qui vous appartiennent »).
 - `tools/video-partage.js` (plan des logos), `src/3d/scenes/agent-logiciels.js`.
@@ -106,14 +118,14 @@ Source : `logos.js` et `Logos.jsx` (bandes `Defile`, `Bande`).
 ### L'agent
 Source : `commun.js:DEFINITIONS` (`agent`), `commun.js:DEPLOIEMENT_AGENT`, `commun.js:BRANCHE_LEGERE`.
 - `Agent.jsx` en entier : `Agent.jsx#anatomie` (`AgentSchema.jsx`, `src/js/agent-schema.js`), `Agent.jsx#marche`, `Agent.jsx#deploiement`, `Agent.jsx#questions`, `Agent.jsx#prix`.
-- `Accueil.jsx#pour-vous`, `Accueil.jsx#logiciels` (bande « Outils d'IA »), `Accueil.jsx#outils`.
+- `Accueil.jsx#logiciels` (bande « Outils d'IA »), `Accueil.jsx#outils`.
 - `Outils.jsx#construction` (branche vers l'agent), `Outils.jsx#technique` (agents sur mesure), `Donnees.jsx#questions` (« Que peut voir un agent ? »), `Accueil.jsx#donnees`.
 - `offres.js:OFFRES`, `Pages.jsx` (Nous écrire), `ContactForm.jsx:DEMANDES`.
 - `site.config.json:resume`, `site.config.json:prestations`, `site.config.json:offres`, `apps/site/agents/fichiers.js`.
 - La démo de l'outil (agents et leur étiquette, `public/demo/outil/demo.js`), `public/demo/audit/index.html#s-carte` (la carte « Avec l'IA »).
 
 ### La supervision (vous validez)
-- `Accueil.jsx#pour-vous` (« puis vous demander de valider »), `Agent.jsx#anatomie` (« jusqu'à ce que vous la validiez »), `Agent.jsx#deploiement` (étape `validation` de `commun.js:DEPLOIEMENT_AGENT`).
+- `Agent.jsx#anatomie` (« jusqu'à ce que vous la validiez »), `Agent.jsx#deploiement` (étape `validation` de `commun.js:DEPLOIEMENT_AGENT`).
 - `Outils.jsx#interface` (« prendre les bonnes décisions au bon moment »).
 - `site.config.json:prestations` (Agent au quotidien), la démo de l'outil (`public/demo/outil/`), `tools/video-partage.js` (premier plan).
 
@@ -146,7 +158,7 @@ Source : `site.config.json:offres` (la grille, seule à porter les montants) ; `
 
 ### Les fondateurs
 Source : `site.config.json:auteurs`.
-- `Accueil.jsx#equipe`, `Pied.jsx`, `Pages.jsx` (À propos, Nous écrire), `Contenu.jsx` (auteur d'un contenu), `Vision.jsx`.
+- `Accueil.jsx#equipe` (dont la ligne sur notre expérience chez CBA et notre veille, `.claude/rules/copy.md` règle 6), `Pied.jsx`, `Pages.jsx` (À propos, Nous écrire), `Contenu.jsx` (auteur d'un contenu), `Vision.jsx`.
 - `build.js` (JSON-LD `sameAs`, `llms.txt`), `apps/serveur/agents.js`, `apps/site/agents/fichiers.js`.
 - Hors du dépôt : voir `.claude/rules/marque.md`.
 
@@ -155,5 +167,5 @@ Source : `offres.js:OFFRES`, `offres.js:DEMOS`, `offres.js:RUBRIQUES` (noms et l
 - `Nav.jsx`, `Pied.jsx`, `Pages.jsx` (404, À propos).
 - « À voir aussi » (`Offre.jsx:Voisins`) : `Audit.jsx#voir-aussi`, `Formation.jsx#voir-aussi`, `Outils.jsx#voir-aussi`, `Agent.jsx#voir-aussi`, `Suivi.jsx#voir-aussi`, `Donnees.jsx#voir-aussi`.
 - « Suite » (`Offre.jsx:Suite`) : son texte est le titre de la section de l'accueil qui présente l'offre suivante (`Accueil.jsx#audit`, `Accueil.jsx#formation`, `Accueil.jsx#outils`, `Accueil.jsx#suivi`, `Accueil.jsx#donnees`).
-- Bandeau de fin (`Offre.jsx:Fin`) : `Audit.jsx#ecrire`, `Formation.jsx#ecrire`, `Outils.jsx#ecrire`, `Agent.jsx#ecrire`, `Suivi.jsx#ecrire`, `Donnees.jsx#ecrire` ; le contact de l'accueil, `Accueil.jsx#contact`.
+- Bandeau de fin (`Offre.jsx:Fin`) : `Accompagnement.jsx#ecrire`, `Audit.jsx#ecrire`, `Formation.jsx#ecrire`, `Outils.jsx#ecrire`, `Agent.jsx#ecrire`, `Suivi.jsx#ecrire`, `Donnees.jsx#ecrire` ; le contact de l'accueil, `Accueil.jsx#contact`.
 - Règle : `.claude/rules/copy.md` (règle 14, les boutons).
