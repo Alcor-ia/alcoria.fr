@@ -25,7 +25,7 @@ export function Accueil({ B, contact, pages }) {
         <div className="wrap hero-grid">
           <div className="hero-txt">
             <h1>Trouvons ensemble où l'IA vous fait gagner du&nbsp;temps</h1>
-            <p className="sous">Conseil et formation IA, dans le Vaucluse et alentours. Nous vous accompagnons pour faire entrer l'IA dans votre entreprise, et restons à vos côtés&nbsp;ensuite.</p>
+            <p className="sous">Conseil et formation IA, dans le Vaucluse et alentours. Nous vous accompagnons pour faire entrer l'IA dans votre&nbsp;entreprise.</p>
             <div className="hero-cta">
               <Button asChild><a href="#contact">Parlons de votre projet <span className="fl" aria-hidden="true">→</span></a></Button>
               <Preuve href="#formation" />
@@ -40,18 +40,17 @@ export function Accueil({ B, contact, pages }) {
 
       <section className="pourqui audit-p-sec" id="pour-vous" data-sommaire="Pour vous">
         <div className="wrap audit-p-grid">
-          <h2 className="audit-p-h2">L'IA passe comme un train lancé à pleine&nbsp;vitesse</h2>
+          <h2 className="audit-p-h2">L'IA est un train déjà en&nbsp;marche</h2>
           <div className="audit-p-txt">
             <p>Chaque soir, vous pensez déjà à faire évoluer votre entreprise. Ce train, vous aimeriez le prendre, sans savoir par où&nbsp;monter.</p>
-            <p>Nous vous aidons à comprendre ce que l'IA change chez vous, puis à transformer votre entreprise avec elle, à votre&nbsp;rythme.</p>
           </div>
         </div>
       </section>
 
-      <Bloc id="offre" nom="Notre accompagnement" titre={<>Nous vous accompagnons, et nous&nbsp;restons</>} dessous={
+      <Bloc id="offre" nom="Notre accompagnement" titre={<>Nous montons avec vous, et nous&nbsp;restons</>} dessous={
         <Frise B={B} etapes={ACCOMPAGNEMENT} courte className="frise-phases" />
       }>
-        <p>Certains passent, changent tout à votre place, puis repartent. Nous formons vos équipes à ce que nous mettons en place, et restons à vos côtés quand l'IA&nbsp;évolue.</p>
+        <p>Vous ne voulez pas d'un prestataire qui change tout à votre place, puis repart. Nous avançons à votre rythme, avec vos&nbsp;équipes.</p>
       </Bloc>
 
       {/* Miralande Conseil is invented */}
@@ -96,7 +95,7 @@ export function Accueil({ B, contact, pages }) {
 
       <section className="logiciels" id="logiciels" data-sommaire="Vos logiciels">
         <div className="wrap logiciels-haut">
-          <h2 className="h2">Nous nous adaptons à vos logiciels, ou fabriquons les&nbsp;vôtres</h2>
+          <h2 className="h2">Nous nous adaptons à vos&nbsp;logiciels</h2>
           <Defile B={B} />
         </div>
         <div className="wrap logiciels-ia">
@@ -122,10 +121,10 @@ export function Accueil({ B, contact, pages }) {
         </div>
       </section>
 
-      <Bloc id="suivi" nom="Le rapport mensuel" fond titre={<>Et nous restons à vos côtés, chaque&nbsp;mois</>} dessous={<>
+      <Bloc id="suivi" nom="Le rapport mensuel" fond titre={<>Chaque mois, nous suivons l'IA pour&nbsp;vous</>} dessous={<>
         <Frise B={B} etapes={MOIS} courte />
       </>}>
-        <p>Chaque mois, nous lisons ce qui sort dans l'IA et regardons ce que chaque nouveauté change à ce que nous avons mis en place ensemble. Vous recevez un rapport, et une présentation faite pour votre entreprise. Nous proposons, vous&nbsp;décidez.</p>
+        <p>Nous lisons ce qui sort dans l'IA et trions ce qui compte pour votre entreprise. Vous recevez un rapport, et une présentation faite pour vous. Nous proposons, vous&nbsp;décidez.</p>
         <Detail chemin="suivi-ia/">Un exemple de rapport mensuel</Detail>
       </Bloc>
 
@@ -145,7 +144,7 @@ export function Accueil({ B, contact, pages }) {
               {!pages?.['vision/'] && <p><a href="https://www.fellow.news/essai" rel="noopener">Son essai sur l'IA <span aria-hidden="true">↗</span></a></p>}
             </div>
           </div>
-          <p className="lien-detail equipe-contact"><a href="#contact">Discutez avec nous <span aria-hidden="true">→</span></a></p>
+          <p className="lien-detail equipe-contact"><a href="#contact">Parlons de votre projet <span aria-hidden="true">→</span></a></p>
         </div>
       </section>
 

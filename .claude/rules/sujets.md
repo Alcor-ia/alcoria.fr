@@ -33,8 +33,8 @@ Le site redit volontairement les mêmes choses d'une page à l'autre, pour que l
 ## La carte
 
 ### L'accompagnement (ce que nous vendons)
-Source : `commun.js:ACCOMPAGNEMENT` (les trois temps) ; le récit du dirigeant, `Accueil.jsx#pour-vous` (le train à pleine vitesse).
-- `Accueil.jsx#offre`, la phrase du haut de `Accueil.jsx` (« Nous vous accompagnons… et restons à vos côtés ensuite »), `Accueil.jsx#suivi` (« Et nous restons à vos côtés, chaque mois »), le lien « Suite » de `Outils.jsx` et d'`Agent.jsx`.
+Source : `commun.js:ACCOMPAGNEMENT` (les trois temps) ; le récit du dirigeant, `Accueil.jsx#pour-vous` (le train déjà en marche).
+- `Accueil.jsx#offre`, la phrase du haut de `Accueil.jsx` (« Nous vous accompagnons… »), `Accueil.jsx#suivi`.
 - `tools/video-partage.js` (premier plan et plan de la frise).
 - Raison : Tom, 12 décembre 2026, après le test de Jean-Marie : les dirigeants voient l'IA comme un train lancé à pleine vitesse, nous les aidons à monter, puis nous ne partons pas à la fin de notre passage.
 
@@ -44,7 +44,7 @@ Source : `commun.js:PARCOURS` (les étapes, leurs titres et leurs lignes).
 - `Audit.jsx#apres` : la frise de la formation au rapport mensuel.
 - `commun.js:CONSTRUCTION_OUTIL` (`Outils.jsx#construction`) et `commun.js:DEPLOIEMENT_AGENT` (`Agent.jsx#deploiement`) : les mêmes étapes, détaillées.
 - `site.config.json:resume`, `site.config.json:prestations`, `apps/site/agents/fichiers.js`, `apps/serveur/agents.js:INSTRUCTIONS` : le parcours raconté aux agents IA.
-- `tools/video-partage.js` : le plan « Nous vous accompagnons, et nous restons » (frise lue dans `PARCOURS`).
+- `tools/video-partage.js` : le plan « Nous montons avec vous, et nous restons » (frise lue dans `PARCOURS`).
 - `public/demo/audit/index.html#s-calendrier` : les travaux proposés, de la formation au rapport mensuel ; la diapo « Les quatre parties ».
 
 ### Le premier rendez-vous

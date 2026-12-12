@@ -48,31 +48,28 @@ export const PARCOURS = Object.values(ETAPES);
 export const ACCOMPAGNEMENT = [
   {
     id: 'comprendre',
-    duree: "D'abord",
     titre: "Comprendre ce que l'IA change chez vous",
     texte: 'Nous venons chez vous écouter chaque service, puis choisissons ensemble ce qui vous apporte le plus.',
     sous: [
-      { nom: 'Le premier rendez-vous' },
+      { nom: 'Le premier rendez-vous, sans frais' },
       { nom: "L'état des lieux, dans vos locaux", lien: '#audit' },
-      { nom: 'Son rapport, et sa présentation', lien: '#audit' },
+      { nom: "Le rapport d'état des lieux, et sa présentation", lien: '#audit' },
     ],
   },
   {
     id: 'mettre-en-place',
-    duree: 'Ensuite',
     titre: "Mettre l'IA en place avec vos équipes",
-    texte: 'Nous formons vos équipes, et fabriquons avec elles vos outils, pour que personne ne reste de côté.',
+    texte: 'Nous formons vos équipes, puis fabriquons avec elles vos outils sur mesure.',
     sous: [
       { nom: 'La formation', lien: '#formation' },
       { nom: 'Vos outils sur mesure, ou vos agents', lien: '#outils' },
-      { nom: 'La formation à vos outils', lien: '#outils' },
+      { nom: 'La formation à vos outils' },
     ],
   },
   {
     id: 'rester',
-    duree: 'Chaque mois, dans la durée',
     titre: 'Rester à vos côtés',
-    texte: "L'IA ne cesse d'évoluer. Nous lisons ce qui sort, et vous proposons de quoi améliorer votre entreprise.",
+    texte: "Chaque mois, nous vous disons quelles nouveautés de l'IA comptent pour vous. Vous décidez.",
     sous: [
       { nom: 'Le rapport mensuel, et sa présentation', lien: '#suivi' },
       { nom: 'Vos outils et vos formations remis à jour, si vous le décidez' },
