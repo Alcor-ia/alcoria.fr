@@ -1,19 +1,22 @@
-// BIG BANG : the world at night, seen from space. A point of light gathers on it, then bursts: sparks fly out
-// towards the camera, a wave of light runs over the globe and every place it crosses lights up in gold, links
-// rise between them, the wave leaves the planet as a ring, and the light runs down out of the frame, where the
-// line of the accompaniment starts (Accompagnement.jsx). No symbol: this is AI in the world, not what Alcoria builds.
-// 12 s loop: the world dims at the end and the point gathers again.
+// BIG BANG : the world, drawn in ink on the paper of the page (the canvas is transparent: no panel, no frame).
+// The land is a field of grey dots. An ink ring closes on a point, which bursts into a gold star: ink and gold
+// fly out towards the camera, a gold wave runs over the globe and every place it crosses turns to gold, ink links
+// rise between them, the wave leaves the planet as a ring, and the light runs down the ink line that leaves the
+// foot of the globe: the line of the accompaniment (Accompagnement.jsx). No symbol: this is AI in the world, not
+// what Alcoria builds. Nothing glows: on paper a light is a gold shape, and depth is an ink shade.
+// 12 s loop. It starts on its poster, the world all gold, which fades at once: the next burst comes 3 s after
+// the scene is first seen.
 import * as THREE from 'three';
 import { palette } from '../core/brand.js';
-import { glow } from '../core/fx.js';
 import { seg, smooth, rng, TAU } from '../core/ease.js';
 
 export const meta = {
-  title: 'Big bang', section: 'schéma de l\'accompagnement, première étape (L\'IA est là)', duration: 12, loop: true, poster: 2.15,
-  stage: { background: palette.nuit, fov: 30, shadows: false, bloom: { strength: 0.5, radius: 0.7, threshold: 0.55 }, post: { vignette: 0.25, grain: 0, samples: 0 } },
+  title: 'Big bang', section: 'schéma de l\'accompagnement, première étape (L\'IA est là)', duration: 12, loop: true, poster: 10,
+  stage: { transparent: true, fov: 30, shadows: false },
+  video: { fond: palette.papier },
 };
 
-const T0 = 1.3, FIN = 10.3;
+const T0 = 1, FIN = 10.2, DIST = 6.8;
 const RAD = Math.PI / 180;
 const CENTRE = [8, 40];
 
@@ -61,69 +64,85 @@ const vers = (lon, lat) => new THREE.Vector3(Math.cos(lat * RAD) * Math.sin(lon 
 const front = s => (s <= 0 ? 0 : 1.8 * (1 - Math.exp(-0.55 * s)) + 0.1 * s);
 const quand = angle => { let a = 0, b = 12; for (let i = 0; i < 24; i++) { const m = (a + b) / 2; if (front(m) < angle) a = m; else b = m; } return a; };
 
-const COULEUR = '\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n';
-const lumiere = { transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false };
+const COULEUR = '\n#include <colorspace_fragment>\n';
+const encre_ = { transparent: true, depthWrite: false, toneMapped: false };
 const TAILLE = 'gl_PointSize = taille * projectionMatrix[1][1] * uH * .5 / -mv.z;';
+// what flies out of the globe fades before the edge of its slot (uM, half the width and the height of what shows):
+// nothing is ever cut by a straight edge
+const MARGE = `uniform vec2 uM; float marge(vec4 mv){ vec2 p = abs(mv.xy) * (${DIST.toFixed(1)} / -mv.z); return smoothstep(uM.x, uM.x * .72, p.x) * smoothstep(uM.y, uM.y * .72, p.y); }`;
+
+function etoile(branches, r) {
+  const p = [];
+  for (let i = 0; i < branches * 2; i++) { const a = i / (branches * 2) * TAU, l = i % 2 ? .2 + .12 * r() : .55 + .45 * r(); p.push(new THREE.Vector2(Math.cos(a) * l, Math.sin(a) * l)); }
+  return new THREE.ShapeGeometry(new THREE.Shape(p));
+}
 
 export function setup({ scene, camera, renderer }) {
   scene.environment = null;
   const r = rng(7), O = vers(...CENTRE);
-  const u = { uO: { value: O }, uW: { value: 0 }, uS: { value: 0 }, uK: { value: 1 }, uH: { value: 720 }, uT: { value: 0 }, uE: { value: 0 } };
-  const or = new THREE.Color(palette.or), pale = new THREE.Color(palette.orPale);
+  const u = { uO: { value: O }, uW: { value: 0 }, uS: { value: 0 }, uK: { value: 1 }, uH: { value: 720 }, uT: { value: 0 }, uE: { value: 0 }, uF: { value: 0 }, uM: { value: new THREE.Vector2(1.8, 1.5) } };
+  const or = new THREE.Color(palette.or), pale = new THREE.Color(palette.orPale), encre = new THREE.Color(palette.encre), gris = new THREE.Color(palette.gris);
+  const teintes = { uOr: { value: or }, uPale: { value: pale }, uEncre: { value: encre }, uGris: { value: gris } };
 
   const monde = new THREE.Group(); scene.add(monde);
 
-  monde.add(new THREE.Mesh(new THREE.SphereGeometry(1, 96, 64), new THREE.ShaderMaterial({
-    uniforms: { ...u, uFond: { value: new THREE.Color('#060b1d') }, uBord: { value: new THREE.Color('#3b4f9c') }, uOr: { value: or }, uPale: { value: pale } },
+  // the globe has no colour of its own: the paper of the page shows through it, a light from the upper left and
+  // a shade towards its edge give it its volume. It writes depth, so the far side stays hidden.
+  const globe = new THREE.Mesh(new THREE.SphereGeometry(1, 128, 96), new THREE.ShaderMaterial({
+    transparent: true, toneMapped: false, uniforms: { ...u, ...teintes },
     vertexShader: 'varying vec3 vN, vP, vV; void main(){ vP = position; vN = normalize(normalMatrix * normal); vec4 mv = modelViewMatrix * vec4(position, 1.); vV = normalize(-mv.xyz); gl_Position = projectionMatrix * mv; }',
-    fragmentShader: `uniform vec3 uO, uFond, uBord, uOr, uPale; uniform float uW, uK, uE; varying vec3 vN, vP, vV;
-      void main(){ float f = pow(1. - max(dot(normalize(vN), normalize(vV)), 0.), 2.6);
+    fragmentShader: `uniform vec3 uO, uEncre, uOr, uPale; uniform float uW, uK, uE, uF; varying vec3 vN, vP, vV;
+      void sur(inout vec4 f, vec3 c, float a){ float t = a + f.a * (1. - a); f.rgb = (c * a + f.rgb * f.a * (1. - a)) / max(t, 1e-5); f.a = t; }
+      void main(){ vec3 n = normalize(vN); float nv = max(dot(n, normalize(vV)), 0.), jour = dot(n, normalize(vec3(-.55, .7, .45)));
         float d = acos(clamp(dot(normalize(vP), uO), -1., 1.));
-        float vif = uK * smoothstep(2.6, 1.2, uW);
-        float trait = exp(-pow((d - uW) / .022, 2.)) * step(.001, uW);
-        float sillage = step(d, uW) * exp(-(uW - d) * 3.2);
-        vec3 c = uFond + uBord * f * .55 + uOr * (f * uE * .55 + sillage * vif * .16) + uPale * trait * vif * 1.5;
-        gl_FragColor = vec4(c, 1.);${COULEUR}}`,
-  })));
+        float vif = uK * smoothstep(2.9, 1.5, uW) * step(.001, uW);
+        float sillage = step(d, uW) * exp(-(uW - d) * 2.4) * vif;
+        vec4 f = vec4(1., 1., 1., .6 * smoothstep(-.1, 1., jour));
+        sur(f, uPale, clamp(uE * .62 + sillage * .5 + uF, 0., 1.));
+        sur(f, uEncre, .03 + .2 * pow(1. - nv, 2.4) + .1 * smoothstep(.25, -.8, jour) + .3 * smoothstep(.13, .0, nv));
+        sur(f, uOr, exp(-pow((d - uW) / .02, 2.)) * vif);
+        sur(f, uEncre, .55 * exp(-pow((d - uW - .026) / .005, 2.)) * vif);
+        gl_FragColor = f;${COULEUR}}`,
+  }));
+  monde.add(globe);
 
-  // the land, as dots: dim before the wave, gold after it, the largest places brighter
-  const pos = [], poids = [], graine = [], villes = [];
+  // the land, as dots: grey before the wave, gold after it, the largest places an ink dot ringed with gold
+  const pos = [], poids = [], villes = [];
   const N = 46000, PHI = Math.PI * (3 - Math.sqrt(5));
   for (let i = 0; i < N; i++) {
     const y = 1 - 2 * (i + .5) / N, rr = Math.sqrt(1 - y * y), a = i * PHI;
     const lat = Math.asin(y) / RAD, lon = Math.atan2(Math.cos(a) * rr, Math.sin(a) * rr) / RAD;
-    const g = r(), w = r() ** 5;
+    r(); const w = r() ** 5;
     if (!surTerre(lon, lat)) continue;
     const v = vers(lon, lat);
-    pos.push(v.x, v.y, v.z); poids.push(w); graine.push(g);
+    pos.push(v.x, v.y, v.z); poids.push(w);
     if (w > .45) villes.push(v);
   }
   const terres = new THREE.BufferGeometry();
   terres.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
   terres.setAttribute('aPoids', new THREE.Float32BufferAttribute(poids, 1));
-  terres.setAttribute('aGraine', new THREE.Float32BufferAttribute(graine, 1));
-  monde.add(new THREE.Points(terres, new THREE.ShaderMaterial({
-    ...lumiere, uniforms: { ...u, uOr: { value: or }, uPale: { value: pale }, uNuit: { value: new THREE.Color('#5266b3') } },
-    vertexShader: `attribute float aPoids, aGraine; uniform vec3 uO; uniform float uW, uK, uH, uT; varying float vLit, vVif, vP;
-      void main(){ float d = acos(clamp(dot(position, uO), -1., 1.)); float depuis = uW - d;
-        vLit = smoothstep(0., .04, depuis) * uK; vVif = vLit * exp(-depuis * 4.5); vP = aPoids;
-        float scint = .8 + .2 * sin(uT * (1.5 + aGraine * 3.) + aGraine * 40.);
-        float taille = (.011 + .03 * aPoids * vLit) * (1. + 1.6 * vVif) * scint;
+  const points = new THREE.Points(terres, new THREE.ShaderMaterial({
+    ...encre_, uniforms: { ...u, ...teintes },
+    vertexShader: `attribute float aPoids; uniform vec3 uO; uniform float uW, uK, uH; varying float vLit, vVille;
+      void main(){ float depuis = uW - acos(clamp(dot(position, uO), -1., 1.));
+        vLit = smoothstep(0., .04, depuis) * uK; vVille = step(.8, aPoids);
+        float taille = mix(.0125, .0185 + .024 * vVille, vLit) * (1. + 1.3 * vLit * exp(-depuis * 4.5));
         vec4 mv = modelViewMatrix * vec4(position * 1.002, 1.); gl_Position = projectionMatrix * mv; ${TAILLE} }`,
-    fragmentShader: `uniform vec3 uOr, uPale, uNuit; varying float vLit, vVif, vP;
-      void main(){ float a = smoothstep(.5, .12, length(gl_PointCoord - .5));
-        vec3 c = mix(uNuit * .34, mix(uOr, uPale, vP * .5) * (.42 + 1.5 * vP), vLit) + uPale * vVif * 1.1;
-        gl_FragColor = vec4(c * a, 1.);${COULEUR}}`,
-  })));
+    fragmentShader: `uniform vec3 uOr, uEncre, uGris; varying float vLit, vVille;
+      void main(){ float q = length(gl_PointCoord - .5) * 2.;
+        vec3 c = mix(mix(uGris, uOr, vLit), uEncre, vVille * vLit * smoothstep(.62, .46, q));
+        gl_FragColor = vec4(c, smoothstep(1., .7, q));${COULEUR}}`,
+  }));
+  points.renderOrder = 1; monde.add(points);
 
-  // the links that rise between places once the wave has reached them
+  // the links that rise between places once the wave has reached them: ink lines, a gold light running along each
   const lp = [], ls = [], lt = [], lg = [];
   const SEG = 40, proches = villes.filter(v => v.angleTo(O) < 1.75);
-  for (let n = 0, essais = 0; n < 90 && essais < 4000; essais++) {
+  for (let n = 0, essais = 0; n < 46 && essais < 4000; essais++) {
     const a = proches[Math.floor(r() * proches.length)], b = villes[Math.floor(r() * villes.length)], angle = a.angleTo(b);
-    if (angle < .22 || angle > 1.25) continue;
+    if (angle < .22 || angle > 1.05) continue;
     n++;
-    const t0 = quand(a.angleTo(O)) + .25 + r() * 1.6, g = r(), h = .05 + angle * .2;
+    const t0 = quand(a.angleTo(O)) + .25 + r() * 1.6, g = r(), h = .02 + angle * .11;
     const pt = s => a.clone().lerp(b, s).normalize().multiplyScalar(1.004 + h * Math.sin(Math.PI * s));
     for (let i = 0; i < SEG; i++) for (const s of [i / SEG, (i + 1) / SEG]) { const p = pt(s); lp.push(p.x, p.y, p.z); ls.push(s); lt.push(t0); lg.push(g); }
   }
@@ -132,23 +151,23 @@ export function setup({ scene, camera, renderer }) {
   liens.setAttribute('aS', new THREE.Float32BufferAttribute(ls, 1));
   liens.setAttribute('aT0', new THREE.Float32BufferAttribute(lt, 1));
   liens.setAttribute('aGraine', new THREE.Float32BufferAttribute(lg, 1));
-  monde.add(new THREE.LineSegments(liens, new THREE.ShaderMaterial({
-    ...lumiere, uniforms: { ...u, uOr: { value: or }, uPale: { value: pale } },
+  const arcs = new THREE.LineSegments(liens, new THREE.ShaderMaterial({
+    ...encre_, uniforms: { ...u, ...teintes },
     vertexShader: `attribute float aS, aT0, aGraine; uniform float uS, uK; varying float vA, vTete;
       void main(){ float p = clamp((uS - aT0) / .9, 0., 1.); p = p * p * (3. - 2. * p);
-        float passe = exp(-pow((aS - fract(uS * .16 + aGraine)) / .07, 2.));
-        vTete = exp(-pow((aS - p) / .06, 2.)) * (1. - p) * 2. + passe * step(1., p);
-        vA = step(aS, p) * step(.001, p) * uK * (.3 + vTete);
+        vTete = clamp(exp(-pow((aS - p) / .08, 2.)) * (1. - p) + exp(-pow((aS - fract(uS * .16 + aGraine)) / .09, 2.)) * step(1., p), 0., 1.);
+        vA = step(aS, p) * step(.001, p) * uK * (.42 + .58 * vTete);
         gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }`,
-    fragmentShader: `uniform vec3 uOr, uPale; varying float vA, vTete; void main(){ gl_FragColor = vec4(mix(uOr, uPale, clamp(vTete, 0., 1.)) * vA, 1.);${COULEUR}}`,
-  })));
+    fragmentShader: `uniform vec3 uOr, uEncre; varying float vA, vTete; void main(){ gl_FragColor = vec4(mix(uEncre, uOr, vTete), vA);${COULEUR}}`,
+  }));
+  arcs.renderOrder = 2; monde.add(arcs);
 
-  // the sparks of the burst: each one a streak, thrown out of the point towards the camera
-  const ed = [], ev = [], eq = [], eg = [];
-  for (let i = 0; i < 2600; i++) {
+  // what the burst throws out of the point, towards the camera: ink and gold, each a streak and its head
+  const ed = [], ev = [], eq = [], eg = [], NE = 1900;
+  for (let i = 0; i < NE; i++) {
     const z = 2 * r() - 1, a = TAU * r(), s = Math.sqrt(1 - z * z);
     const d = new THREE.Vector3(s * Math.cos(a), s * Math.sin(a), z).multiplyScalar(.2 + 1.5 * r()).add(O).normalize();
-    const v = .35 + 4.2 * r() ** 2.2, g = r();
+    const v = .3 + 4 * r() ** 2, g = r();
     for (const q of [0, 1]) { ed.push(d.x, d.y, d.z); ev.push(v); eq.push(q); eg.push(g); }
   }
   const eclats = new THREE.BufferGeometry();
@@ -157,94 +176,92 @@ export function setup({ scene, camera, renderer }) {
   eclats.setAttribute('aQ', new THREE.Float32BufferAttribute(eq, 1));
   eclats.setAttribute('aGraine', new THREE.Float32BufferAttribute(eg, 1));
   eclats.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 8);
-  const jet = `attribute float aV, aQ, aGraine; uniform vec3 uO; uniform float uS, uK, uH; varying float vA;
+  const jet = `attribute float aV, aQ, aGraine; uniform vec3 uO; uniform float uS, uK, uH; varying float vA, vG; ${MARGE}
     vec3 lieu(float s){ return uO * 1.01 + position * aV * (1. - exp(-1.5 * s)) / 1.5; }`;
-  const vie = 'smoothstep(0., .04, uS) * exp(-uS * (.55 + aGraine * 1.1)) * step(.0001, uS) * uK';
-  const braise = `uniform vec3 uOr, uPale; varying float vA; void main(){ gl_FragColor = vec4(mix(uOr, uPale, clamp(vA, 0., 1.)) * vA, 1.);${COULEUR}}`;
-  monde.add(new THREE.LineSegments(eclats, new THREE.ShaderMaterial({
-    ...lumiere, uniforms: { ...u, uOr: { value: or }, uPale: { value: pale } },
-    vertexShader: `${jet} void main(){ float s = max(0., uS - aQ * (.05 + .1 * aGraine)); vA = ${vie} * (1. - aQ) * 1.5;
-      gl_Position = projectionMatrix * modelViewMatrix * vec4(lieu(s), 1.); }`,
-    fragmentShader: braise,
-  })));
+  const vie = 'smoothstep(0., .04, uS) * exp(-uS * (.5 + aGraine * 1.1)) * step(.0001, uS) * uK';
+  const teinte = 'mix(uEncre, uOr, step(.4, fract(vG * 7.)))';
+  const jets = new THREE.LineSegments(eclats, new THREE.ShaderMaterial({
+    ...encre_, uniforms: { ...u, ...teintes },
+    vertexShader: `${jet} void main(){ float s = max(0., uS - aQ * (.06 + .12 * aGraine)); vG = aGraine;
+      vec4 mv = modelViewMatrix * vec4(lieu(s), 1.); vA = clamp(${vie} * (1. - .8 * aQ) * 2.4, 0., 1.) * marge(mv); gl_Position = projectionMatrix * mv; }`,
+    fragmentShader: `uniform vec3 uOr, uEncre; varying float vA, vG; void main(){ gl_FragColor = vec4(${teinte}, vA);${COULEUR}}`,
+  }));
   const tetes = new THREE.BufferGeometry();
   for (const k of ['position', 'aV', 'aQ', 'aGraine']) tetes.setAttribute(k, eclats.getAttribute(k));
-  tetes.setDrawRange(0, 2600); tetes.boundingSphere = eclats.boundingSphere;
-  monde.add(new THREE.Points(tetes, new THREE.ShaderMaterial({
-    ...lumiere, uniforms: { ...u, uOr: { value: or }, uPale: { value: pale } },
-    vertexShader: `${jet} void main(){ vA = ${vie} * aQ * 1.4; float taille = .016 + .03 * aGraine;
-      vec4 mv = modelViewMatrix * vec4(lieu(uS), 1.); gl_Position = projectionMatrix * mv; ${TAILLE} }`,
-    fragmentShader: `uniform vec3 uOr, uPale; varying float vA; void main(){ float a = smoothstep(.5, .1, length(gl_PointCoord - .5)); gl_FragColor = vec4(mix(uOr, uPale, .6) * vA * a, 1.);${COULEUR}}`,
-  })));
-
-  // the wave once it has left the planet: a ring that opens around it
-  const anneau = new THREE.Mesh(new THREE.RingGeometry(.988, 1, 200, 1), new THREE.ShaderMaterial({
-    ...lumiere, side: THREE.DoubleSide, uniforms: { uC: { value: pale }, uA: { value: 0 } },
-    vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
-    fragmentShader: `uniform vec3 uC; uniform float uA; void main(){ gl_FragColor = vec4(uC * uA, 1.);${COULEUR}}`,
+  tetes.setDrawRange(0, NE * 2); tetes.boundingSphere = eclats.boundingSphere;
+  const grains = new THREE.Points(tetes, new THREE.ShaderMaterial({
+    ...encre_, uniforms: { ...u, ...teintes },
+    vertexShader: `${jet} void main(){ vG = aGraine; float v = ${vie}; float taille = (.012 + .034 * aGraine * aGraine) * aQ * sqrt(clamp(v * 1.6, 0., 1.));
+      vec4 mv = modelViewMatrix * vec4(lieu(uS), 1.); vA = clamp(v * 9., 0., 1.) * marge(mv); gl_Position = projectionMatrix * mv; ${TAILLE} }`,
+    fragmentShader: `uniform vec3 uOr, uEncre; varying float vA, vG; void main(){ gl_FragColor = vec4(${teinte}, vA * smoothstep(1., .7, length(gl_PointCoord - .5) * 2.));${COULEUR}}`,
   }));
-  anneau.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), O); monde.add(anneau);
+  for (const o of [jets, grains]) { o.renderOrder = 3; o.material.depthTest = false; monde.add(o); }
 
-  const ciel = new THREE.BufferGeometry(), cp = [], cg = [];
-  for (let i = 0; i < 700; i++) { const z = 2 * r() - 1, a = TAU * r(), s = Math.sqrt(1 - z * z); cp.push(40 * s * Math.cos(a), 40 * s * Math.sin(a), 40 * z); cg.push(r()); }
-  ciel.setAttribute('position', new THREE.Float32BufferAttribute(cp, 3));
-  ciel.setAttribute('aGraine', new THREE.Float32BufferAttribute(cg, 1));
-  scene.add(new THREE.Points(ciel, new THREE.ShaderMaterial({
-    ...lumiere, uniforms: { ...u, uC: { value: new THREE.Color(palette.papier) } },
-    vertexShader: `attribute float aGraine; uniform float uH, uT; varying float vA;
-      void main(){ vA = (.12 + .5 * aGraine * aGraine) * (.75 + .25 * sin(uT * (1. + aGraine * 2.) + aGraine * 30.)); float taille = .07 + .12 * aGraine;
-        vec4 mv = modelViewMatrix * vec4(position, 1.); gl_Position = projectionMatrix * mv; ${TAILLE} }`,
-    fragmentShader: `uniform vec3 uC; varying float vA; void main(){ float a = smoothstep(.5, .1, length(gl_PointCoord - .5)); gl_FragColor = vec4(uC * vA * a, 1.);${COULEUR}}`,
-  })));
+  // the wave once it has left the planet: a gold ring that opens around it and fades
+  const anneau = new THREE.Mesh(new THREE.RingGeometry(.982, 1, 220, 1), new THREE.MeshBasicMaterial({ ...encre_, color: or, opacity: 0, side: THREE.DoubleSide }));
+  anneau.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), O); anneau.renderOrder = 3; monde.add(anneau);
 
-  const aura = glow({ color: palette.or, size: 3.5, opacity: 0 }); aura.position.z = -.2; scene.add(aura);
-  const coeur = glow({ color: palette.orPale, size: 1, opacity: 0 }), chaud = glow({ color: palette.or, size: 1, opacity: 0 }), trait = glow({ color: palette.orPale, size: 1, opacity: 0 });
-  for (const s of [chaud, coeur, trait]) { s.material.depthTest = false; s.renderOrder = 4; monde.add(s); s.position.copy(O).multiplyScalar(1.02); }
+  // the point of the burst, flat and facing the camera: an ink ring closes on it, a gold star bursts out of it,
+  // and it stays as the point of the schema (ink ringed with gold), from which a ring leaves now and then
+  const plat = (g, c) => { const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ ...encre_, color: c, opacity: 0, depthTest: false })); m.renderOrder = 5; scene.add(m); return m; };
+  const eclatPale = plat(etoile(26, r), pale), eclat = plat(etoile(19, r), or);
+  const cercle = plat(new THREE.RingGeometry(.955, 1, 96, 1), encre), onde = plat(new THREE.RingGeometry(.93, 1, 96, 1), or);
+  const halo = plat(new THREE.CircleGeometry(1, 48), or), coeur = plat(new THREE.CircleGeometry(1, 32), encre);
+  const plats = [eclatPale, eclat, cercle, onde, halo, coeur];
 
-  // the light that runs down from the planet and out of the frame
-  const coulee = new THREE.Mesh(new THREE.PlaneGeometry(.7, 2.4), new THREE.ShaderMaterial({
-    ...lumiere, uniforms: { uC: { value: pale }, uOr: { value: or }, uP: { value: 0 }, uA: { value: 0 }, uT: u.uT },
+  // the line of the schema, in ink, from the foot of the globe down out of the frame: the light of the burst runs down it
+  const fil = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.ShaderMaterial({
+    ...encre_, uniforms: { ...teintes, uP: { value: -1 }, uA: { value: 0 }, uL: { value: 1 } },
     vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
-    fragmentShader: `uniform vec3 uC, uOr; uniform float uP, uA, uT; varying vec2 vUv;
-      void main(){ float x = abs(vUv.x - .5) * 2., y = 1. - vUv.y;
-        float fil = exp(-pow(x / .012, 2.)), halo = exp(-pow(x / .16, 2.)) * .05;
-        float trace = smoothstep(uP, uP - .08, y) * smoothstep(0., .12, y);
-        float passe = .7 + .5 * exp(-pow((fract(y * .9 - uT * .45) - .5) / .12, 2.));
-        float tete = exp(-pow((y - uP) / .05, 2.)) * step(uP, .999);
-        gl_FragColor = vec4((uC * fil * passe + uOr * halo + uC * tete * exp(-pow(x / .1, 2.))) * trace * uA + uC * tete * exp(-pow(x / .1, 2.)) * uA, 1.);${COULEUR}}`,
+    fragmentShader: `uniform vec3 uOr, uEncre; uniform float uP, uA, uL; varying vec2 vUv;
+      void main(){ float x = abs(vUv.x - .5) * 12., y = 1. - vUv.y, passe = exp(-pow((y - uP) / .13, 2.)) * uA;
+        float l = uL * (1. + 1.4 * passe);
+        gl_FragColor = vec4(mix(uEncre, uOr, clamp(passe * 1.3, 0., 1.)), smoothstep(l + .4, l - .4, x));${COULEUR}}`,
   }));
-  coulee.position.set(0, -2.17, 0); scene.add(coulee);
+  const BAS = 2.2; fil.renderOrder = 4; scene.add(fil);
+  const rendu = typeof document !== 'undefined' && !!document.querySelector('[data-render]');
 
-  const taille = new THREE.Vector2();
+  const taille = new THREE.Vector2(), ici = new THREE.Vector3();
   return {
     update(t) {
-      const s = t - T0, K = 1 - smooth(seg(t, FIN, FIN + 1.3)), p = t / meta.duration * TAU;
+      const s = t - T0, K = 1 - smooth(seg(t, FIN, FIN + .8)), p = t / meta.duration * TAU;
       u.uT.value = t; u.uS.value = s; u.uW.value = front(s); u.uK.value = K;
-      u.uH.value = renderer.getDrawingBufferSize(taille).y;
-      const sorti = seg(s, 2.1, 3.1);
-      u.uE.value = K * (smooth(sorti) * .65 + .5 * Math.exp(-Math.max(0, s - 2.4) * 1.2) * step01(s - 2.2));
+      const hauteur = renderer.getDrawingBufferSize(taille).y;
+      u.uH.value = hauteur;
+      u.uE.value = K * smooth(seg(s, .9, 2.6)); u.uF.value = s > 0 ? .8 * Math.exp(-s * 2.6) : 0;
 
       monde.rotation.set(CENTRE[1] * RAD - .1, -CENTRE[0] * RAD + .16 * Math.sin(p - .6), 0);
-      const recul = s > 0 ? .5 * Math.exp(-s * 1.1) : 0;
-      camera.position.set(0, .05 * Math.sin(p), 7.7 - .45 * Math.sin(p / 2) ** 2 + recul * .5);
+      camera.position.set(0, 0, DIST + (s > 0 ? .22 * Math.exp(-s * 1.3) : 0));
       camera.lookAt(0, 0, 0);
 
-      // the point gathers, holds its breath, bursts, then stays as a small star
-      const avant = s < 0 ? smooth(seg(t, .15, T0 - .12)) * (1 - smooth(seg(t, T0 - .12, T0))) : 0;
-      const eclair = s > 0 ? Math.exp(-s * 2.4) : 0, reste = s > 0 ? K * (.2 + .04 * Math.sin(t * 3)) : 0;
-      coeur.scale.setScalar(.12 + .5 * avant + 2.6 * eclair + .2 * reste); coeur.material.opacity = Math.min(1, avant * .9 + eclair * 1.6 + reste * 4);
-      chaud.scale.setScalar(.3 + .9 * avant + 4.6 * eclair + .55 * reste); chaud.material.opacity = Math.min(1, avant * .5 + eclair * .9 + reste * .6);
-      trait.scale.set(.6 * avant + 11 * Math.exp(-Math.max(0, s) * 1.7) * step01(s) + 1.6 * reste, .05 + .1 * eclair, 1); trait.material.opacity = Math.min(1, avant + eclair * 1.4 + reste * 1.5);
+      ici.copy(O).multiplyScalar(1.02).applyEuler(monde.rotation);
+      for (const m of plats) { m.position.copy(ici); m.quaternion.copy(camera.quaternion); }
+      // the point gathers (the loop wraps: it starts before the end of the turn), bursts, then stays
+      const g = t > meta.duration - .9 ? t - meta.duration : t;
+      const avant = s < 0 ? smooth(seg(g, -.9, T0 - .1)) : 0, tenu = s < 0 ? 1 - seg(g, T0 - .1, T0) : 0;
+      const reste = s > 0 ? K : 0, ouvre = 1 - Math.exp(-Math.max(0, s) * 5.5);
+      cercle.scale.setScalar(.62 - .58 * avant); cercle.material.opacity = avant * tenu * .9;
+      halo.scale.setScalar(s < 0 ? .012 + .04 * avant * (1 + .12 * Math.sin(t * 22) * avant) : .034); halo.material.opacity = s < 0 ? avant : reste;
+      coeur.scale.setScalar(.014); coeur.material.opacity = reste * smooth(seg(s, .5, .9));
+      eclat.scale.setScalar(.08 + 1.2 * ouvre); eclat.material.opacity = s > 0 ? Math.exp(-s * 3.4) : 0;
+      eclatPale.scale.setScalar(.1 + 1.36 * ouvre); eclatPale.material.opacity = s > 0 ? .95 * Math.exp(-s * 2.2) : 0;
+      const tour = s > 2.6 ? ((s - 2.6) % 2.4) / 2.4 : 1;
+      onde.scale.setScalar(.035 + .2 * tour); onde.material.opacity = reste * (1 - tour) ** 1.5 * .9;
 
-      const a = seg(s, 2.2, 6.2);
-      anneau.scale.setScalar(1 + 2.9 * (1 - Math.exp(-3 * a)));
-      anneau.material.uniforms.uA.value = K * smooth(seg(s, 2.2, 2.5)) * (1 - smooth(a)) * .9;
-      aura.material.opacity = u.uE.value * .2;
+      const a = seg(s, 2.15, 5.4);
+      anneau.scale.setScalar(1 + .44 * (1 - Math.exp(-2.4 * a)));
+      anneau.material.opacity = K * smooth(seg(s, 2.15, 2.4)) * (1 - a) ** 1.3;
 
-      coulee.material.uniforms.uP.value = seg(s, 2.5, 3.5) ** .8;
-      coulee.material.uniforms.uA.value = K * step01(s - 2.5);
+      // 2 pixels of the page wide, like the line it becomes under the scene (3 in a video, which a phone shows smaller)
+      const css = camera.view?.enabled ? camera.view.fullHeight : hauteur / renderer.getPixelRatio();
+      const px = 2 * Math.tan(camera.fov * RAD / 2) * DIST / (camera.zoom * css);
+      // a video is cut to a square on a phone and to a wide strip on a computer: it keeps to what both show
+      if (!rendu) u.uM.value.set(taille.x / renderer.getPixelRatio() / 2 * px - .1, taille.y / renderer.getPixelRatio() / 2 * px - .06);
+      fil.scale.set(12 * px, BAS - 1.008, 1); fil.position.set(0, -(BAS + 1.008) / 2, 0);
+      fil.material.uniforms.uL.value = rendu ? 1.5 : 1;
+      const q = (s - 2.2) / 3;
+      fil.material.uniforms.uP.value = q > 0 ? (q % 1) * 1.7 - .15 : -1;
+      fil.material.uniforms.uA.value = q > 0 ? K * (q < 1 ? 1 : .7) : 0;
     },
   };
 }
-
-const step01 = x => (x > 0 ? 1 : 0);
