@@ -10,15 +10,15 @@ const frise = PARCOURS.slice(PARCOURS.findIndex(e => e.id === 'formation'));
 
 const QUESTIONS = [
   { q: 'Le premier rendez-vous peut-il se faire en visio ?', r: 'Oui, même si nous préférons venir vous voir.' },
-  { q: "Quelles tâches l'IA peut-elle reprendre ?", r: "Recopier un montant d'un logiciel à l'autre, par exemple. Le rapport d'état des lieux les classe, des plus simples à mettre en place aux plus longues." },
+  { q: "Quelles tâches l'IA peut-elle reprendre ?", r: "Recopier un montant d'un logiciel à l'autre, par exemple. Le rapport d'audit les classe, des plus simples à mettre en place aux plus longues." },
   { q: "Qu'est-ce qui change pour vos équipes ?", r: "Nous ne leur imposons rien au nom du rendement, et faisons en sorte qu'elles trouvent encore leur compte dans un travail qui change." },
 ];
 
 export function Audit({ B, pages }) {
   return (
     <main id="top" className="audit-p p-audit">
-      <Tete B={B} demande="audit" bouton="Demander un état des lieux" fil="L'état des lieux" titre="Comment se passe l'état des lieux"
-        intro={<>Nous passons du temps avec vous et vos équipes, dans vos locaux. Puis nous vous remettons un rapport d'état des lieux, qui montre ce que l'IA peut reprendre chez&nbsp;vous.</>}
+      <Tete B={B} demande="audit" bouton="Demander un audit" fil="L'audit" titre="Comment se passe l'audit"
+        intro={<>Nous passons du temps avec vous et vos équipes, dans vos locaux. Puis nous vous remettons un rapport d'audit, qui montre ce que l'IA peut reprendre chez&nbsp;vous.</>}
         scene={{ nom: 'audit-carte', poster: 'audit-carte.webp' }} />
 
       <div className="audit-p-etapes">
@@ -31,32 +31,32 @@ export function Audit({ B, pages }) {
         </Bloc>
 
         {/* Miralande Conseil, in the example, is invented: the deck and the frame's title say so */}
-        <Bloc id="document" nom="Le rapport d'état des lieux" titre={<>Puis nous vous remettons le rapport d'état des lieux</>} fond large>
+        <Bloc id="document" nom="Le rapport d'audit" titre={<>Puis nous vous remettons le rapport d'audit</>} fond large>
           <p>Il montre la carte de qui fait quoi chez vous, puis la même avec l'IA. Il compte les heures par tâche et dit par où&nbsp;commencer.</p>
           <p>{ANNONCES.audit}.</p>
           <DemoAudit B={B} apercu />
           <p className="lien-detail"><a href={`${B}demo/audit/`} target="_blank" rel="noopener">Ouvrir l'exemple en plein écran <span aria-hidden="true">→</span></a></p>
         </Bloc>
 
-        <Bloc id="apres" nom="La suite" titre={<>Après l'état des lieux, nous construisons avec&nbsp;vous</>} dessous={<Frise B={B} etapes={frise} courte colonnes={4} />}>
+        <Bloc id="apres" nom="La suite" titre={<>Après l'audit, nous construisons avec&nbsp;vous</>} dessous={<Frise B={B} etapes={frise} courte colonnes={4} />}>
           <p>Nous décidons ensemble quels outils apportent le plus à votre activité. Puis nous les construisons avec vos&nbsp;équipes.</p>
           <p className="lien-detail"><a href={`${B}demo/outil/`}>Voir à quoi ressemble un outil sur mesure <span aria-hidden="true">→</span></a></p>
         </Bloc>
       </div>
 
-      <Bloc id="questions" nom="En pratique" titre="L'état des lieux en pratique">
+      <Bloc id="questions" nom="En pratique" titre="L'audit en pratique">
         <Faq questions={QUESTIONS} />
       </Bloc>
 
       <Voisins B={B} pages={pages} vers={['donnees-ia/', 'agent-ia/', 'demo/outil/']} />
 
       <Prix B={B} note={<>Le prix varie avec la taille de votre entreprise. Une entreprise plus grande demande plus de jours chez vous, et plus de process à&nbsp;cartographier.</>} lignes={[
-        ["L'état des lieux", <>Par exemple, deux jours chez vous, à deux, pour une entreprise d'une dizaine de personnes. Si des outils sur mesure suivent, l'état des lieux peut être déduit de leur&nbsp;prix.</>, 'diagnostic-dirigeant'],
+        ["L'audit", <>Par exemple, deux jours chez vous, à deux, pour une entreprise d'une dizaine de personnes. Si des outils sur mesure suivent, l'audit peut être déduit de leur&nbsp;prix.</>, 'diagnostic-dirigeant'],
       ]} />
 
       <Suite href={lien(B, pages, 'formation-ia/', 'formation')}>Ensuite, nous formons vos&nbsp;équipes</Suite>
 
-      <Fin B={B} demande="audit" bouton="Demander un état des lieux" titre={<>Parlons de l'état des lieux de votre&nbsp;entreprise</>} />
+      <Fin B={B} demande="audit" bouton="Demander un audit" titre={<>Parlons de l'audit de votre&nbsp;entreprise</>} />
     </main>
   );
 }

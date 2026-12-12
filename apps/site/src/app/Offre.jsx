@@ -99,11 +99,11 @@ export function DemoAudit({ B, diapo = '', apercu }) {
   return (
     <>
       <div className="demo-audit">
-        <iframe data-src={`${B}demo/audit/?integre${diapo}`} title="Exemple fictif de rapport d'état des lieux"></iframe>
+        <iframe data-src={`${B}demo/audit/?integre${diapo}`} title="Exemple fictif de rapport d'audit"></iframe>
       </div>
       {apercu && (
         <a className="demo-apercu demo-avant-apres" href={`${B}demo/audit/${diapo}`}>
-          <img src={`${B}p/demo-audit.webp`} alt="Exemple fictif de rapport d'état des lieux : la carte d'un cabinet aujourd'hui, puis avec l'IA" width="780" height="1340" loading="lazy" decoding="async" />
+          <img src={`${B}p/demo-audit.webp`} alt="Exemple fictif de rapport d'audit : la carte d'un cabinet aujourd'hui, puis avec l'IA" width="780" height="1340" loading="lazy" decoding="async" />
           <img className="demo-apres" src={`${B}p/demo-audit-ia.webp`} alt="" width="780" height="1340" loading="lazy" decoding="async" />
         </a>
       )}

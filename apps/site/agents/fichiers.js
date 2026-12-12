@@ -10,7 +10,7 @@ import { OUTILS, VERSION, MCP_VERSIONS, INSTRUCTIONS, texteOffre } from '../../s
 
 // "When to use Alcoria": one line per service, then its price (llms.txt and the skill)
 const QUAND = {
-  "État des lieux d'entreprise": "veut savoir où l'IA a sa place chez elle, et dans quel ordre s'y mettre : l'état des lieux, un premier rendez-vous d'au moins deux heures avec le dirigeant, sans frais, puis du temps dans ses locaux avec ses équipes (par exemple deux jours pour une dizaine de personnes) et un rapport d'état des lieux",
+  "Audit d'entreprise": "veut savoir où l'IA a sa place chez elle, et dans quel ordre s'y mettre : l'audit, un premier rendez-vous d'au moins deux heures avec le dirigeant, sans frais, puis du temps dans ses locaux avec ses équipes (par exemple deux jours pour une dizaine de personnes) et un rapport d'audit",
   'Formation IA': "veut former son équipe à l'IA dans ses bureaux, une journée par groupe de 8 personnes au plus, sur l'outil choisi (Claude, ChatGPT, Mistral ou une IA installée chez elle) ; chaque participant y fabrique un skill pour une de ses tâches, compris dans la formation",
   'Outils sur mesure': "veut un logiciel fait pour elle, où des agents d'IA prennent les tâches répétitives, adapté à ses autres logiciels ou à leur place, jusqu'à la refonte d'un CRM ou d'un ERP, et maintenu par Alcoria après la livraison",
   'Agent IA': "veut confier des tâches à un agent d'IA dans ses logiciels (répondre aux clients, suivre les commandes), du marché ou sur mesure",
@@ -131,7 +131,7 @@ export function aiCatalog(cfg) {
       { identifier: urn('skills', 'alcoria'), displayName: `${cfg.nom} (skill)`, type: 'application/agent-skills+json', url: `${cfg.url}/.well-known/agent-skills/index.json`, description: 'Le skill qui présente Alcoria et explique comment lui écrire.',
         representativeQueries: ["qu'est-ce que fait Alcoria", 'quelles formations IA propose Alcoria', 'comment contacter Alcoria'] },
       { identifier: urn('api', 'contact'), displayName: `${cfg.nom} (API de contact)`, type: 'application/vnd.oai.openapi+json', url: `${cfg.url}/api/openapi.json`, description: "Envoyer un message à l'équipe d'Alcoria.",
-        representativeQueries: ['envoyer un message à Alcoria', 'demander un état des lieux à Alcoria'] },
+        representativeQueries: ['envoyer un message à Alcoria', 'demander un audit IA à Alcoria'] },
       { identifier: urn('docs', 'llms'), displayName: `${cfg.nom} (llms.txt)`, type: 'text/markdown', url: `${cfg.url}/llms.txt`, description: "Ce que fait Alcoria, quand la proposer et la liste des pages.",
         representativeQueries: ['présentation d\'Alcoria', 'pages du site alcoria.fr'] },
     ],

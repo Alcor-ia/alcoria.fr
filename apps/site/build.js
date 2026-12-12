@@ -219,9 +219,9 @@ ${cfg.prestations.map(p => `- **${p.nom}** : ${p.description}${p.prix ? ` Prix :
 ${Object.values(cfg.auteurs).map(a => `- ${a.nom}, ${a.role} : ${a.site}`).join('\n')}
 
 ## Pages
-- [Accueil](${URL0}/) : présentation, état des lieux, prestations, prix, contact
-- [L'état des lieux](${URL0}/audit/) : le premier rendez-vous (au moins deux heures, sans frais), le temps passé avec les équipes, le rapport d'état des lieux, la suite et un prix d'exemple
-- [Exemple de rapport d'état des lieux](${URL0}/demo/audit/) : le rapport remis après l'état des lieux, pour un cabinet inventé
+- [Accueil](${URL0}/) : présentation, audit, prestations, prix, contact
+- [L'audit](${URL0}/audit/) : le premier rendez-vous (au moins deux heures, sans frais), le temps passé avec les équipes, le rapport d'audit, la suite et un prix d'exemple
+- [Exemple de rapport d'audit](${URL0}/demo/audit/) : le rapport remis après l'audit, pour un cabinet inventé
 - [À propos](${URL0}/a-propos/) : l'entreprise et ses deux fondateurs
 - [Nous écrire](${URL0}/contact/) : le formulaire, l'e-mail, les zones où Alcoria intervient
 - [Données personnelles et mentions légales](${URL0}/confidentialite/)
@@ -290,14 +290,14 @@ function liensDe(c, tout, pagesBuilt) {
   const soi = `${B}${urlDe(c)}`;
   const uniques = l => l.filter((x, i) => x && x.href !== soi && l.findIndex(y => y && y.href === x.href) === i);
   if (c.type === 'metiers') return uniques([
-    offre('audit/', "Comment se passe l'état des lieux"),
+    offre('audit/', "Comment se passe l'audit"),
     lien('formations', c.formation), lien('exemples', c.exemple),
     ...(c.voisins || []).map(v => lien('metiers', v)),
     ...(c.offres || []).map(o => offre(`${o}/`)),
     offre('donnees-ia/', "Vos données et l'IA"),
     ...(cfg.enPause?.includes('blog') ? [] : (c.articles || []).map(a => lien('blog', a))),
   ]);
-  if (c.type === 'formations') return uniques([offre('formation-ia/', 'Comment se passent nos formations'), offre('exemples/', 'Des exemples de skills fabriqués en formation'), offre('audit/', "L'état des lieux, pour choisir par où commencer"), { href: `${B}#prix`, titre: 'Les prix' }]);
+  if (c.type === 'formations') return uniques([offre('formation-ia/', 'Comment se passent nos formations'), offre('exemples/', 'Des exemples de skills fabriqués en formation'), offre('audit/', "L'audit, pour choisir par où commencer"), { href: `${B}#prix`, titre: 'Les prix' }]);
   if (c.type === 'exemples') return uniques([offre('formation-ia/', 'La formation, où ce skill se fabrique'), offre('outils-sur-mesure/', 'Vos outils sur mesure, quand un skill ne suffit pas'), offre('demo/outil/')]);
   return [];
 }
@@ -310,14 +310,14 @@ async function pages() {
   const ldBase = [organisation(), ...Object.keys(cfg.auteurs).map(personne), { '@type': 'WebSite', '@id': `${URL0}/#site`, url: `${URL0}/`, name: cfg.nom, inLanguage: cfg.langue, publisher: { '@id': ORG_ID } }];
   await writeFile('dist/index.html', page({ chemin: '', titre: cfg.titre, description: cfg.description, corps: B => <Accueil B={B} contact={`${B}api/contact`} pages={pagesBuilt} />, ld: ldBase, hubs }));
   // /audit/: the audit page (src/app/Audit.jsx), with the audit as a Service and its price from the grid
-  const audit = cfg.prestations.find(p => p.nom === "État des lieux d'entreprise");
+  const audit = cfg.prestations.find(p => p.nom === "Audit d'entreprise");
   await mkdir('dist/audit', { recursive: true });
-  await writeFile('dist/audit/index.html', page({ chemin: 'audit/', titre: `Comment se passe l'état des lieux de votre entreprise · ${cfg.nom}`, hubs,
-    description: "Comment se passe l'état des lieux : un premier rendez-vous d'au moins deux heures, sans frais, du temps dans vos locaux avec vos équipes, puis le rapport d'état des lieux.",
+  await writeFile('dist/audit/index.html', page({ chemin: 'audit/', titre: `Comment se passe l'audit IA · ${cfg.nom}`, hubs,
+    description: "Comment se passe l'audit : un premier rendez-vous d'au moins deux heures, sans frais, du temps dans vos locaux avec vos équipes, puis le rapport d'audit.",
     corps: B => <Audit B={B} pages={pagesBuilt} />,
     ld: [...ldBase, { '@type': 'Service', '@id': `${URL0}/audit/#service`, name: audit.nom, url: `${URL0}/audit/`, provider: { '@id': ORG_ID }, areaServed: cfg.zones.map(z => ({ '@type': 'AdministrativeArea', name: z })),
       offers: { '@type': 'Offer', price: audit.prixMin, priceCurrency: 'EUR', priceSpecification: { '@type': 'PriceSpecification', price: audit.prixMin, priceCurrency: 'EUR', valueAddedTaxIncluded: false }, description: audit.prix } },
-      { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Accueil', item: `${URL0}/` }, { '@type': 'ListItem', position: 2, name: "L'état des lieux", item: `${URL0}/audit/` }] }] }));
+      { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Accueil', item: `${URL0}/` }, { '@type': 'ListItem', position: 2, name: "L'audit", item: `${URL0}/audit/` }] }] }));
   for (const o of offres) {
     const url = `${URL0}/${o.chemin}`;
     const g = cfg.offres[o.offre];

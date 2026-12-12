@@ -5,7 +5,7 @@ import { DEFINITIONS } from './commun.js';
 // chemin: the page; ancre: the section of the landing that speaks of it, used while the page is still a draft.
 // texte: the line of the menu. A skill is not a custom tool (.claude/rules/copy.md, rule 12).
 export const OFFRES = [
-  { nom: "L'état des lieux", chemin: 'audit/', ancre: 'audit', texte: "Nous regardons vos tâches pour repérer où l'IA peut aider." },
+  { nom: "L'audit", chemin: 'audit/', ancre: 'audit', texte: "Nous regardons vos tâches pour repérer où l'IA peut aider." },
   { nom: 'La formation', chemin: 'formation-ia/', ancre: 'formation', texte: 'De la première découverte à la pratique sur les outils que vous aurez choisis.' },
   { nom: 'Vos outils sur mesure', chemin: 'outils-sur-mesure/', ancre: 'outils', texte: "Un logiciel fait pour votre métier, où des agents d'IA prennent les tâches répétitives." },
   { nom: 'Les agents IA', chemin: 'agent-ia/', ancre: 'outils', texte: 'Dans vos logiciels, ils répondent à vos clients ou suivent vos commandes.' },
@@ -16,7 +16,7 @@ export const OFFRES = [
 // standalone pages of public/demo/, always built; both are invented, and each demo says so itself
 export const DEMOS = [
   { nom: "La démo d'un outil sur mesure", chemin: 'demo/outil/', texte: 'Un éditeur de rapports à essayer.' },
-  { nom: "Un exemple de rapport d'état des lieux", chemin: 'demo/audit/', texte: "Le rapport que nous remettons après l'état des lieux." },
+  { nom: "Un exemple de rapport d'audit", chemin: 'demo/audit/', texte: "Le rapport que nous remettons après l'audit." },
 ];
 
 // the hubs of content/ (Contenu.jsx, TYPES); shown only when the build has pages of that type. A paused hub

@@ -28,12 +28,12 @@ export function APropos({ B, cfg, pages }) {
         <Fil B={B} />
         <header className="article-tete"><h1>À propos d'Alcoria</h1></header>
         <div className="prose">
-          <p>Alcoria est une société de conseil et de formation en intelligence artificielle, installée près d'Avignon. Nous commençons par un état des lieux, puis formons vos équipes et fabriquons vos&nbsp;outils.</p>
+          <p>Alcoria est une société de conseil et de formation en intelligence artificielle, installée près d'Avignon. Nous commençons par un audit, puis formons vos équipes et fabriquons vos&nbsp;outils.</p>
           <h2>Ce que nous faisons</h2>
           <ul>
             {OFFRES.map(o => versPage(B, pages, o.chemin)).map(o => <li key={o.chemin}><a href={o.href}>{o.nom}</a>. {o.texte}</li>)}
           </ul>
-          <p>Deux exemples : <a href={`${B}demo/audit/`}>le rapport d'état des lieux que nous remettons</a> et <a href={`${B}demo/outil/`}>la démo d'un outil sur&nbsp;mesure</a>.</p>
+          <p>Deux exemples : <a href={`${B}demo/audit/`}>le rapport d'audit que nous remettons</a> et <a href={`${B}demo/outil/`}>la démo d'un outil sur&nbsp;mesure</a>.</p>
           <h2>Des outils qui vous appartiennent</h2>
           <p>Nous savons adapter l'IA aux logiciels que vous utilisez déjà. Nous voulons aller plus loin et organiser votre entreprise autour de l'IA, avec des outils faits pour&nbsp;vous.</p>
           <p>Un logiciel fermé fixe seul ses prix et ce qu'il vous laisse faire. Quand vous en dépendez trop, nous pouvons le remplacer par <a href={versPage(B, pages, 'outils-sur-mesure/').href}>un outil à vous</a>. Vous gardez les logiciels qui vous&nbsp;conviennent.</p>
@@ -79,7 +79,7 @@ export function Contact({ B, cfg, pages }) {
             <li>Par e-mail : <a href={`mailto:${cfg.email}`}>{cfg.email}</a></li>
           </ul>
           <h2>Par où commencer</h2>
-          <p>Nous commençons par <a href={`${B}audit/`}>un état des lieux</a>. Le <a href={`${B}audit/#dirigeant`}>premier rendez-vous</a> porte sur votre vision de l'IA et sur la nôtre, avec des exemples pris chez&nbsp;vous.</p>
+          <p>Nous commençons par <a href={`${B}audit/`}>un audit</a>. Le <a href={`${B}audit/#dirigeant`}>premier rendez-vous</a> porte sur votre vision de l'IA et sur la nôtre, avec des exemples pris chez&nbsp;vous.</p>
           <p>Il dure au moins deux heures, sans frais. Nous préférons venir vous voir, mais une visio est&nbsp;possible.</p>
           <p>Ensuite, nous <a href={L('formation-ia/')}>formons vos équipes</a> et <a href={L('outils-sur-mesure/')}>fabriquons vos outils</a>. Nous pouvons aussi installer <a href={L('agent-ia/')}>un agent</a>, vous envoyer <a href={L('suivi-ia/')}>le rapport mensuel</a> et décider avec vous <a href={L('donnees-ia/')}>où vont vos données</a>. Tous <a href={`${B}#prix`}>les prix</a> sont donnés en&nbsp;exemple.</p>
           <h2>Où nous intervenons</h2>

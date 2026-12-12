@@ -27,7 +27,7 @@ export function Page({ B, pages }) {
 
       <Animation B={B} id="entreprise" nom="Vos règles" format="" inverse titre={<>Vous décidez avec nous ce que chaque IA voit, et ce qui&nbsp;sort</>}
         scene={{ nom: 'modeles-locaux', poster: 'modeles-locaux.webp' }}>
-        <p>La loi impose le RGPD, et HDS pour la santé. ISO&nbsp;27001 s'y ajoute si vous la suivez. Pour le reste, nous classons vos données avec vous pendant l'état des lieux, ou suivons votre classement. Le rapport d'état des lieux dit ce qui peut&nbsp;sortir.</p>
+        <p>La loi impose le RGPD, et HDS pour la santé. ISO&nbsp;27001 s'y ajoute si vous la suivez. Pour le reste, nous classons vos données avec vous pendant l'audit, ou suivons votre classement. Le rapport d'audit dit ce qui peut&nbsp;sortir.</p>
       </Animation>
 
       <Bloc id="questions" nom="Questions" large titre={<>Vos questions sur vos&nbsp;données</>}>

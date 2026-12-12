@@ -6,13 +6,13 @@ const ETAPES = {
   },
   audit: {
     id: 'audit',
-    titre: "L'état des lieux, dans vos locaux",
+    titre: "L'audit, dans vos locaux",
     texte: "Savoir qui fait quoi chez vous, et où l'IA vous fait gagner du temps.",
     lien: 'audit/',
   },
   'rapport-audit': {
     id: 'rapport-audit',
-    titre: "Le rapport d'état des lieux et sa présentation",
+    titre: "Le rapport d'audit et sa présentation",
     texte: "La carte de qui fait quoi, puis la même avec l'IA. Nous choisissons ensemble ce qui vous apporte le plus.",
     lien: 'demo/audit/',
     logos: ['rapport-audit'],
@@ -52,8 +52,8 @@ export const ACCOMPAGNEMENT = [
     texte: 'Nous venons chez vous écouter chaque service, puis choisissons ensemble ce qui vous apporte le plus.',
     sous: [
       { nom: 'Le premier rendez-vous, sans frais' },
-      { nom: "L'état des lieux, dans vos locaux", lien: '#audit' },
-      { nom: "Le rapport d'état des lieux, et sa présentation", lien: '#audit' },
+      { nom: "L'audit, dans vos locaux", lien: '#audit' },
+      { nom: "Le rapport d'audit, et sa présentation", lien: '#audit' },
     ],
   },
   {
@@ -138,13 +138,13 @@ export const DEFINITIONS = {
 };
 
 export const ANNONCES = {
-  audit: "Voici un exemple de rapport d'état des lieux",
+  audit: "Voici un exemple de rapport d'audit",
   outil: "Voici une démo interactive d'un outil que nous pourrions développer pour vous",
 };
 
 const CHOIX = {
   id: 'rapport-audit',
-  titre: "En nous basant sur le rapport d'état des lieux, nous choisissons ensemble :",
+  titre: "En nous basant sur le rapport d'audit, nous choisissons ensemble :",
   lien: ETAPES['rapport-audit'].lien,
   lienTexte: ANNONCES.audit,
   logos: ETAPES['rapport-audit'].logos,

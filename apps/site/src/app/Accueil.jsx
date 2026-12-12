@@ -9,7 +9,7 @@ import { ACCOMPAGNEMENT, NOUVEAUTES, DEFINITIONS } from './commun.js';
 
 // The landing tells what Alcoria sells: an accompaniment through what AI changes in a company. The leader who
 // wants to board the train, the three times of the accompaniment, then each step once, with its example shown in
-// place (the report of the état des lieux, the report editor) and a link to its own page; the monthly report comes
+// place (the audit report, the report editor) and a link to its own page; the monthly report comes
 // last, as the reason we stay. Who they are, the prices and the contact. Each section names itself for the side
 // index (data-sommaire, js/sommaire.js). Facts: Base Alcoria and .claude/rules/copy.md.
 
@@ -54,14 +54,14 @@ export function Accueil({ B, contact, pages }) {
       </Bloc>
 
       {/* Miralande Conseil is invented */}
-      <Bloc id="audit" nom="L'état des lieux" fond titre={<>D'abord, nous passons du temps avec vous et vos&nbsp;équipes</>} dessous={<>
+      <Bloc id="audit" nom="L'audit" fond titre={<>D'abord, nous passons du temps avec vous et vos&nbsp;équipes</>} dessous={<>
         <DemoAudit B={B} diapo="#4" apercu />
         <p className="lien-detail demo-liens">
-          <a href={`${B}audit/`}>Le détail de l'état des lieux <span aria-hidden="true">→</span></a>
+          <a href={`${B}audit/`}>Le détail de l'audit <span aria-hidden="true">→</span></a>
           <a className="demo-plein" href={`${B}demo/audit/`} target="_blank" rel="noopener">Ouvrir l'exemple en plein écran <span aria-hidden="true">→</span></a>
         </p>
       </>}>
-        <p>Dans vos locaux, nous regardons avec vos équipes les tâches de chaque service. Vous recevez ensuite un rapport d'état des lieux, avec la carte de qui fait quoi, puis la même carte avec l'IA. En voici un&nbsp;exemple.</p>
+        <p>Dans vos locaux, nous regardons avec vos équipes les tâches de chaque service. Vous recevez ensuite un rapport d'audit, avec la carte de qui fait quoi, puis la même carte avec l'IA. En voici un&nbsp;exemple.</p>
       </Bloc>
 
       {/* one symbol per person trained (js/essaim.js); the figures are the ones allowed by .claude/rules/copy.md */}
@@ -153,7 +153,7 @@ export function Accueil({ B, contact, pages }) {
           <h2 className="h2">Les prix</h2>
           <p className="prix-intro">Ce sont des prix d'exemple, et des minimums. Nous chiffrons le vôtre avec vous, selon votre taille et vos&nbsp;besoins.</p>
           <ul className="tarifs">
-            <li><div><h3><a href={`${B}audit/`}>L'état des lieux</a></h3><p>Par exemple, deux jours chez vous, à deux, pour une entreprise d'une dizaine de personnes.</p></div><span className="montant"><small className="des">à partir de</small> 2&nbsp;400&nbsp;€</span></li>
+            <li><div><h3><a href={`${B}audit/`}>L'audit</a></h3><p>Par exemple, deux jours chez vous, à deux, pour une entreprise d'une dizaine de personnes.</p></div><span className="montant"><small className="des">à partir de</small> 2&nbsp;400&nbsp;€</span></li>
             <li><div><h3><a href={L('formation-ia/', 'formation')}>La formation</a></h3><p>Une journée pour un groupe de huit personnes au&nbsp;plus.</p></div><span className="montant"><small className="des">à partir de</small> 1&nbsp;000&nbsp;€<small>/jour</small></span></li>
             <li><div><h3><a href={L('outils-sur-mesure/', 'outils')}>La fabrication de vos outils</a></h3><p>Au temps passé, par jour et par personne qui&nbsp;développe.</p></div><span className="montant"><small className="des">à partir de</small> 800&nbsp;€<small>/jour</small></span></li>
             <li><div><h3><a href={L('suivi-ia/', 'suivi')}>Le rapport de suivi mensuel</a></h3></div><span className="montant"><small className="des">à partir de</small> 300&nbsp;€<small>/mois</small></span></li>
