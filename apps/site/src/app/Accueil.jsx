@@ -167,7 +167,7 @@ export function Accueil({ B, contact, pages }) {
       {/* contact: the form is filled in by the build (pre-rendered island, see build.js) */}
       <section className="contact" id="contact" data-sommaire="Nous écrire">
         <div className="wrap">
-          <h2 className="h2">Décrivez-nous une tâche que vous aimeriez faire plus vite, ou&nbsp;mieux</h2>
+          <h2 className="h2">Parlons de votre&nbsp;projet</h2>
           <div className="w-full" data-ile="contact" data-action={contact} />
         </div>
       </section>

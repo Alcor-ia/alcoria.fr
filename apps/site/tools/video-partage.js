@@ -61,7 +61,7 @@ const FILM = {
       texte: `Nous formons vos équipes à ce que nous mettons en place, et restons à vos côtés quand l’IA${NB}évolue.` },
   ],
   plongee: [4.2, 5.15], remontee: [55.3, 56.25],
-  fin: { phrase: `Décrivez-nous une tâche que vous aimeriez faire plus vite, ou${NB}mieux.`, de: 56.3, a: 58.5, nom: 58.6, adresse: 'alcoria.fr' },
+  fin: { phrase: `Parlons de votre${NB}projet.`, de: 56.3, a: 58.5, nom: 58.6, adresse: 'alcoria.fr' },
   logos: { tailles: JSON.parse(readFileSync(path.resolve('src/app/logos-tailles.json'), 'utf8')), rangs: [0, 1, 2].map(r => logiciels.filter((_, i) => i % 3 === r).map(l => l.id)), ia: [fournisseurs, outilsIA] },
 };
 // the two plans filmed from the audit example (dist/demo/audit/): its address, what is kept of the screen, what plays

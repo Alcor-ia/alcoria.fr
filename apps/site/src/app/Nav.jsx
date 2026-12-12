@@ -4,6 +4,8 @@ import { OFFRES, DEMOS, RUBRIQUES, versPage } from './offres.js';
 // "À lire": the hubs of content/ that are not paused ("enPause" in site.config.json), then the two demos.
 // "Vision": Alcoria's vision of AI, which starts from Gabriel's essay; a tab of its own
 const VISION = { nom: 'Vision', chemin: 'vision/' };
+// the first line of « L'offre »: the three times of the accompaniment, on the landing, with every step in order
+const ACCOMPAGNER = B => ({ nom: 'Notre accompagnement', href: `${B}#offre`, texte: 'Comprendre, mettre en place, puis rester à vos côtés.' });
 
 const Chevron = () => <svg className="nav-chevron" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>;
 
@@ -11,7 +13,7 @@ const Chevron = () => <svg className="nav-chevron" viewBox="0 0 10 6" aria-hidde
 // "À lire" opens a panel only when it has more than one page to show
 export function Nav({ B, hubs = {}, pages = {}, chemin = '' }) {
   const ici = c => (chemin === c ? 'page' : chemin.startsWith(c) ? 'true' : undefined);
-  const offre = OFFRES.map(o => ({ ...versPage(B, pages, o.chemin), ici: pages[o.chemin] ? ici(o.chemin) : undefined }));
+  const offre = [ACCOMPAGNER(B), ...OFFRES.map(o => ({ ...versPage(B, pages, o.chemin), ici: pages[o.chemin] ? ici(o.chemin) : undefined }))];
   const lire = [...RUBRIQUES.filter(l => hubs[l.hub] > 0), ...DEMOS].map(l => ({ ...l, href: `${B}${l.chemin}`, ici: ici(l.chemin) }));
   const autres = [...(pages[VISION.chemin] ? [{ nom: VISION.nom, href: `${B}${VISION.chemin}`, ici: ici(VISION.chemin) }] : []), { nom: 'Les prix', href: `${B}#prix` }, { nom: 'À propos', href: `${B}a-propos/`, ici: ici('a-propos/') }];
   const Panneau = ({ id, nom, liens }) => (
