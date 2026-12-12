@@ -44,7 +44,7 @@ export const INTRO = <>Vous ne voulez pas d'un prestataire qui change tout à vo
 /** vers: l => href of a link of the drawing ({ chemin, ancre }) */
 export function Accompagnement({ B, vers }) {
   const Branche = ({ b }) => {
-    const dedans = <><Icone B={B} id={b.icone} /><h4>{b.nom}{b.chemin && <span aria-hidden="true">&nbsp;→</span>}</h4></>;
+    const dedans = <><Icone B={B} id={b.icone} /><div><h4>{b.nom}{b.chemin && <span aria-hidden="true">&nbsp;→</span>}</h4>{b.texte && <p>{b.texte}</p>}</div></>;
     return b.chemin ? <a className="acc-br" href={vers(b)}>{dedans}</a> : <div className="acc-br">{dedans}</div>;
   };
   return (
