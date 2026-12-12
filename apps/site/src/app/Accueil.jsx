@@ -31,9 +31,6 @@ export function Accueil({ B, contact, pages }) {
               <Preuve href="#formation" />
             </div>
           </div>
-          <div className="hero-sym" aria-hidden="true">
-            <Scene B={B} nom="fusion-or" poster="fusion-or.webp" plein dpr="2" zoom="1.75" />
-          </div>
         </div>
         <a className="defile" href="#pour-vous"><span className="defile-txt">Défiler</span><span className="defile-trait" aria-hidden="true" /></a>
       </section>
