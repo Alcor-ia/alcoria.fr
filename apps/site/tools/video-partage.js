@@ -21,7 +21,7 @@ if (!existsSync('dist/demo/audit/index.html')) { console.error('bun run build d�
 const NB = ' ';
 const FILM = {
   duree: 61,
-  accueil: { titre: `Vous voyez l’IA partout. Et dans votre${NB}entreprise${NB}?`, phrase: 'Conseil et formation IA près d’Avignon' },
+  accueil: { titre: `Nous accompagnons votre entreprise à l’ère de${NB}l’IA`, phrase: 'Conseil et formation IA près d’Avignon' },
   // de, a: film seconds. scene + temps: a 3D scene and the stretch of its own clock that plays; vue: where it sits,
   // when the usual place cuts it. plaque: a plan filmed from the audit example. etape: the mark it fills.
   plans: [

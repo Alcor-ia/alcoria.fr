@@ -2,14 +2,14 @@ import { Button } from './ui/button.jsx';
 import { Scene } from './Scene.jsx';
 import { lien, Preuve, Bloc, DemoAudit, DemoOutil } from './Offre.jsx';
 import { Frise } from './Frise.jsx';
-import { Accompagnement } from './Accompagnement.jsx';
+import { Accompagnement, TITRE, INTRO } from './Accompagnement.jsx';
 import { Defile, Bande, fournisseurs, outilsIA } from './Logos.jsx';
 import { Marque } from './Marque.jsx';
 import cfg from '../../site.config.json';
 import { NOUVEAUTES, DEFINITIONS } from './commun.js';
 
 // The landing tells what Alcoria sells: an accompaniment through what AI changes in a company. The reader first
-// (a hook he could say to himself), the accompaniment as one tree, then each step once, with its example shown in
+// (the h1 names the accompaniment, the line under it starts from him), the accompaniment as one tree, then each step once, with its example shown in
 // place (the audit report, the report editor) and a link to its own page; the monthly report comes
 // last, as the reason we stay. Who they are, the prices and the contact. Each section names itself for the side
 // index (data-sommaire, js/sommaire.js). Facts: Base Alcoria and .claude/rules/copy.md.
@@ -25,8 +25,8 @@ export function Accueil({ B, contact, pages }) {
       <section className="hero" data-sommaire="Accueil">
         <div className="wrap hero-grid">
           <div className="hero-txt">
-            <h1>Vous voyez l'IA partout. Et dans votre&nbsp;entreprise&nbsp;?</h1>
-            <p className="sous">Nous vous accompagnons, de ce que l'IA sait faire aujourd'hui à la transformation de votre entreprise. Puis nous restons à vos côtés, pour que vous soyez toujours à&nbsp;jour.</p>
+            <h1>Nous accompagnons votre entreprise à l'ère de&nbsp;l'IA</h1>
+            <p className="sous">Vous partez de ce que l'IA sait faire aujourd'hui, pour aller jusqu'à la transformation de votre entreprise. Puis nous restons à vos côtés, pour que vous soyez toujours à&nbsp;jour.</p>
             <div className="hero-cta">
               <Button asChild><a href="#contact">Parlons de votre projet <span className="fl" aria-hidden="true">→</span></a></Button>
               <Preuve href="#formation" />
@@ -39,8 +39,8 @@ export function Accueil({ B, contact, pages }) {
         <a className="defile" href="#offre"><span className="defile-txt">Défiler</span><span className="defile-trait" aria-hidden="true" /></a>
       </section>
 
-      <Bloc id="offre" nom="Notre accompagnement" titre={<>Là où vous en êtes, et comment nous vous&nbsp;accompagnons</>} dessous={<Accompagnement />}>
-        <p>Vous ne voulez pas d'un prestataire qui change tout à votre place, puis repart. Nous avançons à votre rythme, avec vos&nbsp;équipes.</p>
+      <Bloc id="offre" nom="Notre accompagnement" titre={TITRE} dessous={<Accompagnement B={B} vers={l => `#${l.ancre}`} />}>
+        <p>{INTRO}</p>
       </Bloc>
 
       {/* Miralande Conseil is invented */}

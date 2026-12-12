@@ -13,6 +13,9 @@ export const OFFRES = [
   { nom: 'Vos données', chemin: 'donnees-ia/', ancre: 'donnees', texte: 'Nous vous aidons à décider ce qui part vers une IA en ligne, et ce qui reste chez vous.' },
 ];
 
+// the page of the menu's « L'offre »: the accompaniment as one drawing (Accompagnement.jsx), first line of the panel
+export const ACCOMPAGNER = { nom: 'Notre accompagnement', chemin: 'accompagnement/', ancre: 'offre', texte: "De l'audit au rapport mensuel, à votre rythme." };
+
 // standalone pages of public/demo/, always built; both are invented, and each demo says so itself
 export const DEMOS = [
   { nom: "La démo d'un outil sur mesure", chemin: 'demo/outil/', texte: 'Un éditeur de rapports à essayer.' },
@@ -25,7 +28,7 @@ export const RUBRIQUES = [
   { nom: 'Exemples', hub: 'exemples', chemin: 'exemples/', texte: 'Des skills fabriqués pendant la formation.' },
 ];
 
-const TOUT = [...OFFRES, ...DEMOS, ...RUBRIQUES];
+const TOUT = [ACCOMPAGNER, ...OFFRES, ...DEMOS, ...RUBRIQUES];
 
 /** { href, nom, texte } of a page of this list, from a page whose way back to the root is B. An offer page that this
     build does not have falls back to its section of the landing; a hub without pages gives null.

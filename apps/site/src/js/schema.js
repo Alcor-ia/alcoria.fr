@@ -1,29 +1,24 @@
-// The tree of the landing (Accompagnement.jsx): its lines are drawn by the scroll and never rewind. Each step
-// gets --f (how much of its segment is drawn) and each set of branches --q; a point turns gold (.vu) when the
-// line reaches it. Under reduced motion nothing is set and the tree stays fully drawn (css/pages/accueil.css).
-const borne = x => Math.min(1, Math.max(0, x));
-
+// The drawing of the accompaniment (Accompagnement.jsx): its lines are drawn by the scroll and never rewind. Each
+// [data-trace] gets --y (the pixels of it the scroll has passed) and --f (the same as a share of its height, or of
+// the length its attribute gives); it is .vu once fully drawn, and a [data-point] once the line reaches it. Under
+// reduced motion nothing is set and everything stays drawn (css/style.css).
 for (const schema of matchMedia('(prefers-reduced-motion: reduce)').matches ? [] : document.querySelectorAll('[data-schema]')) {
-  const large = matchMedia('(min-width: 800px)');
+  const traces = [...schema.querySelectorAll('[data-trace]')], points = [...schema.querySelectorAll('[data-point]')];
   let tete = 0, demande = 0;
   const maj = () => {
     demande = 0;
-    tete = Math.max(tete, scrollY + innerHeight * .6);
-    const haut = e => e.getBoundingClientRect().top + scrollY;
-    for (const pas of schema.children) {
-      const trait = getComputedStyle(pas, '::before'), long = parseFloat(trait.height) || 0;
-      const f = long ? borne((tete - haut(pas) - (parseFloat(trait.top) || 0)) / long) : 1;
-      pas.style.setProperty('--f', f.toFixed(3));
-      pas.classList.toggle('vu', large.matches ? f >= 1 : f > 0);
-      const branches = pas.querySelector('ul[style]');
-      if (!branches) continue;
-      const q = borne((tete - haut(branches)) / 84);
-      branches.style.setProperty('--q', q.toFixed(3));
-      for (const b of branches.children) b.classList.toggle('vu', large.matches ? q >= 1 : tete >= haut(b) + 8);
+    tete = Math.max(tete, scrollY + innerHeight * .5);
+    for (const t of traces) {
+      const r = t.getBoundingClientRect(), long = Number(t.dataset.trace) || r.height;
+      const y = Math.min(long, Math.max(0, tete - r.top - scrollY));
+      t.style.setProperty('--y', `${y.toFixed(1)}px`);
+      t.style.setProperty('--f', long ? (y / long).toFixed(3) : 1);
+      t.classList.toggle('vu', y >= long);
     }
+    for (const p of points) p.classList.toggle('vu', tete >= p.getBoundingClientRect().top + scrollY);
   };
   const plus_tard = () => { demande ||= requestAnimationFrame(maj); };
-  schema.classList.add('p-accueil-anime');
+  schema.classList.add('acc-anime');
   addEventListener('scroll', plus_tard, { passive: true });
   addEventListener('resize', plus_tard);
   maj();

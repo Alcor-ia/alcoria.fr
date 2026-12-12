@@ -16,6 +16,7 @@ import * as outils from '../src/app/Outils.jsx';
 import * as agent from '../src/app/Agent.jsx';
 import * as suivi from '../src/app/Suivi.jsx';
 import * as donnees from '../src/app/Donnees.jsx';
+import * as accompagnement from '../src/app/Accompagnement.jsx';
 
 const racine = path.join(import.meta.dir, '..', '..', '..');
 const site = path.join(racine, 'apps/site');
@@ -39,9 +40,10 @@ const PROPRES_AU_FILM = [
   "un éditeur de rapports à essayer, avec les données d'un cabinet inventé",
 ];
 
-const TOUTES = Object.fromEntries(['audit/', 'formation-ia/', 'outils-sur-mesure/', 'agent-ia/', 'suivi-ia/', 'donnees-ia/', 'exemples/', 'vision/'].map(c => [c, true]));
+const TOUTES = Object.fromEntries(['accompagnement/', 'audit/', 'formation-ia/', 'outils-sur-mesure/', 'agent-ia/', 'suivi-ia/', 'donnees-ia/', 'exemples/', 'vision/'].map(c => [c, true]));
 const PAGES = {
   'apps/site/src/app/Accueil.jsx': { C: Accueil },
+  'apps/site/src/app/Accompagnement.jsx': { C: accompagnement.Page, chemin: 'accompagnement/' },
   'apps/site/src/app/Audit.jsx': { C: Audit, chemin: 'audit/' },
   'apps/site/src/app/Formation.jsx': { C: formation.Page, chemin: 'formation-ia/' },
   'apps/site/src/app/Outils.jsx': { C: outils.Page, chemin: 'outils-sur-mesure/' },

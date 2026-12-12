@@ -12,6 +12,8 @@ paths:
   - "apps/site/tools/logo-3d.js"
   - "apps/site/tools/apercus-demo.js"
   - "apps/site/src/js/agent-schema.js"
+  - "apps/site/src/js/schema.js"
+  - "apps/site/src/js/nav.js"
   - ".claude/product-marketing.md"
 ---
 # Un sujet, tous ses endroits
@@ -33,11 +35,14 @@ Le site redit volontairement les mêmes choses d'une page à l'autre, pour que l
 ## La carte
 
 ### L'accompagnement (ce que nous vendons)
-Source : `commun.js:ACCOMPAGNEMENT`, le schéma de l'accueil (`Accompagnement.jsx`) : l'IA est là, le lecteur la voit passer avec ses questions, il fait le point avec nous (l'audit, puis un plan), ce dont son entreprise a besoin en branches (formation, outils sur mesure et agents, façons de travailler, données et sécurité), puis nous restons, de deux façons au choix (nous confier toute la partie IA, ou faire évoluer ses outils lui-même).
-- `Accueil.jsx#offre` (le schéma), le haut de `Accueil.jsx` (l'accroche et « Nous vous accompagnons… »), `Accueil.jsx#suivi`, `Nav.jsx` (la ligne « Notre accompagnement » du menu).
-- `tools/video-partage.js` (titre, premier plan et plan de la frise).
+Source : `commun.js:ACCOMPAGNEMENT` et le schéma `Accompagnement.jsx` (un seul composant, avec son titre et sa phrase, `Accompagnement.jsx:TITRE` et `Accompagnement.jsx:INTRO`) : l'IA est là, le lecteur la voit passer avec ses questions, il fait le point avec nous (l'audit, puis un plan), ce dont son entreprise a besoin en branches (formation, outils sur mesure et agents, façons de travailler, données et sécurité), puis nous restons, de deux façons au choix (nous confier toute la partie IA, ou faire évoluer ses outils lui-même).
+- Le dessin : le trait d'encre est l'IA (elle éclate en haut et ne s'arrête pas), le lecteur est un point à côté, sur le quai ; à l'audit, un trait d'or part de lui, rejoint le trait de l'IA et le longe jusqu'en bas, puis continue. L'or ne se voit que là où nous sommes avec lui. Sur ordinateur les étapes alternent de part et d'autre du trait, au téléphone tout descend à gauche. Styles `.acc-*` de la feuille commune, tracé `src/js/schema.js`.
+- `Accueil.jsx#offre` (le schéma, ses liens vers les sections de l'accueil), `Accompagnement.jsx#schema` (la page `/accompagnement/`, ses liens vers les pages d'offre), `Accompagnement.jsx#ecrire`.
+- Le haut de `Accueil.jsx` (le h1 « Nous accompagnons votre entreprise à l'ère de l'IA » et la ligne qui part du lecteur, `.claude/rules/copy.md` règle 11), `Accueil.jsx#suivi`.
+- `offres.js:ACCOMPAGNER` (la ligne « Notre accompagnement » du menu et du pied), `Nav.jsx` (« L'offre » mène à la page, le bouton à côté ouvre le panneau : `src/js/nav.js`), `Pied.jsx`.
+- `tools/video-partage.js` (titre, premier plan et plan de la frise), `tools/logo-3d.js` (`OG.titre`, le h1 de l'accueil ; l'image `public/og/accompagnement.png`).
 - Les deux façons de rester touchent l'offre : Gabriel les relit (CLAUDE.md). La première n'a pas de prix dans la grille, et le site n'en donne pas.
-- Raison : Tom, 12 décembre 2026, après le test de Jean-Marie : les dirigeants voient l'IA comme un train lancé à pleine vitesse, nous les aidons à monter, puis nous ne partons pas à la fin de notre passage. Le même jour, il demande un schéma à la place de la frise en trois temps (« le commencement, c'est le choc de l'IA », des branches plutôt qu'un ordre 1-2-3-4).
+- Raison : Tom, 12 décembre 2026, après le test de Jean-Marie : les dirigeants voient l'IA comme un train lancé à pleine vitesse, nous les aidons à monter, puis nous ne partons pas à la fin de notre passage. Le même jour, il demande un schéma à la place de la frise en trois temps (« le commencement, c'est le choc de l'IA », des branches plutôt qu'un ordre 1-2-3-4), puis une forme moins « brut de décoffrage » et une page pour ce schéma, ouverte par « L'offre » du menu.
 
 ### Le parcours (rendez-vous, audit, rapport d'audit, formation, outil ou agent, formation à l'outil, rapport mensuel)
 Source : `commun.js:PARCOURS` (les étapes, leurs titres et leurs lignes).
@@ -162,5 +167,5 @@ Source : `offres.js:OFFRES`, `offres.js:DEMOS`, `offres.js:RUBRIQUES` (noms et l
 - `Nav.jsx`, `Pied.jsx`, `Pages.jsx` (404, À propos).
 - « À voir aussi » (`Offre.jsx:Voisins`) : `Audit.jsx#voir-aussi`, `Formation.jsx#voir-aussi`, `Outils.jsx#voir-aussi`, `Agent.jsx#voir-aussi`, `Suivi.jsx#voir-aussi`, `Donnees.jsx#voir-aussi`.
 - « Suite » (`Offre.jsx:Suite`) : son texte est le titre de la section de l'accueil qui présente l'offre suivante (`Accueil.jsx#audit`, `Accueil.jsx#formation`, `Accueil.jsx#outils`, `Accueil.jsx#suivi`, `Accueil.jsx#donnees`).
-- Bandeau de fin (`Offre.jsx:Fin`) : `Audit.jsx#ecrire`, `Formation.jsx#ecrire`, `Outils.jsx#ecrire`, `Agent.jsx#ecrire`, `Suivi.jsx#ecrire`, `Donnees.jsx#ecrire` ; le contact de l'accueil, `Accueil.jsx#contact`.
+- Bandeau de fin (`Offre.jsx:Fin`) : `Accompagnement.jsx#ecrire`, `Audit.jsx#ecrire`, `Formation.jsx#ecrire`, `Outils.jsx#ecrire`, `Agent.jsx#ecrire`, `Suivi.jsx#ecrire`, `Donnees.jsx#ecrire` ; le contact de l'accueil, `Accueil.jsx#contact`.
 - Règle : `.claude/rules/copy.md` (règle 14, les boutons).
