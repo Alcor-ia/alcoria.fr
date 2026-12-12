@@ -4,6 +4,7 @@ import './nav.js';
 import './webmcp.js';
 import './sommaire.js';
 import './frise.js';
+import './schema.js';
 import './agent-schema.js';
 import './demo-echelle.js';
 import './faq.js';

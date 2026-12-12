@@ -1,0 +1,51 @@
+/* The landing only: the accompaniment drawn as one tree (Accompagnement.jsx), read from top to bottom. On a
+   computer it is centred: a segment of line leads to each step, and a step can open into branches side by side.
+   On a phone the line runs down the left and the branches are listed under their step. --f and --q are how far
+   the scroll has drawn a segment and a set of branches (js/schema.js); without the script everything is drawn. */
+.p-accueil-schema { --f: 1; --q: 1; --seg: clamp(56px, 8vh, 6rem); list-style: none; margin: clamp(28px, 4vw, 4rem) 0 0; padding: 0; }
+.p-accueil-schema ul { list-style: none; margin: 0; padding: 0; }
+.p-accueil-schema > li { position: relative; padding: 0 0 40px 36px; }
+.p-accueil-schema > li:last-child { padding-bottom: 0; }
+.p-accueil-schema > li::before { content: ""; position: absolute; left: 6px; top: 10px; width: 2px; height: 100%; background: linear-gradient(to bottom, var(--or) calc(var(--f) * 100%), var(--trait) 0); }
+.p-accueil-schema > li:last-child::before { content: none; }
+.p-accueil-pas::after, .p-accueil-branches > li::after { content: ""; position: absolute; border-radius: 50%; background: var(--or); transition: background-color .3s ease, box-shadow .3s ease; }
+.p-accueil-pas::after { left: 0; top: 8px; width: 14px; height: 14px; }
+.p-accueil-anime .p-accueil-pas:not(.vu)::after, .p-accueil-anime .p-accueil-branches > li:not(.vu)::after { background: var(--papier); box-shadow: inset 0 0 0 2px var(--trait); }
+.p-accueil-origine { position: absolute; left: -15px; top: -6px; width: 44px; height: 44px; }
+.p-accueil-origine line { stroke: var(--or); stroke-width: 1.5; stroke-linecap: round; }
+.p-accueil-origine circle { fill: var(--or); }
+.p-accueil-depart { padding-top: 0; }
+.p-accueil-schema h3 { font: 800 clamp(1.45rem, 2.3vw, 2.3rem)/1.08 var(--f-titre); letter-spacing: -.03em; }
+.p-accueil-schema p { margin-top: 10px; color: var(--texte2); font-size: clamp(1.02rem, 1.25vw, 1.25rem); max-width: 34em; }
+.p-accueil-questions { display: grid; gap: 8px; margin-top: 14px !important; font: 600 clamp(1.05rem, 1.4vw, 1.4rem)/1.3 var(--f-titre); letter-spacing: -.015em; }
+.p-accueil-schema a { color: var(--encre); text-decoration: underline; text-decoration-color: var(--or); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.p-accueil-schema a span { transition: margin .3s var(--ease); }
+.p-accueil-schema a:hover span, .p-accueil-schema a:focus-visible span { margin-left: .2em; }
+.p-accueil-lien { font-weight: 600; }
+.p-accueil-branches { display: grid; gap: 22px; margin-top: 22px !important; }
+.p-accueil-branches > li { position: relative; padding-left: 22px; }
+.p-accueil-branches > li::after { left: 0; top: .42em; width: 10px; height: 10px; }
+.p-accueil-schema h4 { margin: 0; text-wrap: balance; font: 800 clamp(1.1rem, 1.4vw, 1.4rem)/1.15 var(--f-titre); letter-spacing: -.025em; }
+.p-accueil-branches p { margin-top: 6px; font-size: clamp(.98rem, 1.1vw, 1.1rem); }
+
+@media (min-width: 800px) {
+  .p-accueil-schema { display: grid; justify-items: center; text-align: center; }
+  .p-accueil-schema > li { display: grid; justify-items: center; width: 100%; padding: 0; }
+  .p-accueil-schema > li::before { content: none; }
+  .p-accueil-schema > .p-accueil-pas { margin-top: 26px; padding-top: calc(var(--seg) + 36px); }
+  .p-accueil-schema > .p-accueil-pas:nth-child(n)::before { content: ""; left: calc(50% - 1px); top: 0; height: var(--seg); }
+  .p-accueil-pas::after { left: calc(50% - 7px); top: var(--seg); }
+  .p-accueil-origine { position: static; width: clamp(120px, 11vw, 11rem); height: auto; aspect-ratio: 1; margin-bottom: 14px; }
+  .p-accueil-schema h3 { max-width: 20em; }
+  .p-accueil-questions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px clamp(24px, 3vw, 3rem); max-width: 60em; }
+  .p-accueil-branches { --ec: clamp(20px, 2.6vw, 3rem); --tige: 30px; --dent: 26px; --q1: clamp(0, var(--q) * 3, 1); --q2: clamp(0, var(--q) * 3 - 1, 1); --q3: clamp(0, var(--q) * 3 - 2, 1);
+    position: relative; width: 100%; max-width: calc(var(--nb) * 24rem); grid-template-columns: repeat(var(--nb), minmax(0, 1fr)); gap: 0 var(--ec); padding-top: var(--tige) !important; }
+  .p-accueil-branches::before, .p-accueil-branches::after, .p-accueil-branches > li::before { content: ""; position: absolute; }
+  .p-accueil-branches::before { left: calc(50% - 1px); top: 0; width: 2px; height: var(--tige); background: linear-gradient(to bottom, var(--or) calc(var(--q1) * 100%), var(--trait) 0); }
+  .p-accueil-branches::after { --demi: calc((100% - (var(--nb) - 1) * var(--ec)) / var(--nb) / 2); left: var(--demi); right: var(--demi); top: var(--tige); height: 2px;
+    background: linear-gradient(to right, var(--trait) calc(50% - var(--q2) * 50%), var(--or) 0, var(--or) calc(50% + var(--q2) * 50%), var(--trait) 0); }
+  .p-accueil-branches > li { display: grid; justify-items: center; align-content: start; padding: calc(var(--dent) + 22px) 0 0; }
+  .p-accueil-branches > li::before { left: calc(50% - 1px); top: 0; width: 2px; height: var(--dent); background: linear-gradient(to bottom, var(--or) calc(var(--q3) * 100%), var(--trait) 0); }
+  .p-accueil-branches > li::after { left: calc(50% - 5px); top: var(--dent); }
+  .p-accueil-branches p { max-width: 19em; }
+}

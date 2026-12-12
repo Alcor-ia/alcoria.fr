@@ -87,9 +87,7 @@ p { text-wrap: pretty; }
 .hero-sym { position: relative; aspect-ratio: 1; width: 100%; max-height: 74svh; max-width: 74svh; justify-self: center; }   /* stays square: poster, video and live scene then match (see v1.6) */
 .hero-sym .scene { position: absolute; inset: 0; -webkit-mask-image: radial-gradient(closest-side, #000 70%, transparent); mask-image: radial-gradient(closest-side, #000 70%, transparent); }
 
-/* 2. for whom */
-.pourqui { padding-block: var(--sec); }
-.pourqui .h2 { max-width: 11em; margin-bottom: clamp(48px, 7vw, 6.875rem); }
+/* 2. the founders, side by side */
 .deux { display: grid; grid-template-columns: 1fr 1fr; }
 .deux > div { display: grid; align-content: start; gap: 14px; padding-right: clamp(24px, 5vw, 6rem); }
 .deux > div + div { padding-left: clamp(24px, 5vw, 6rem); padding-right: 0; border-left: 1px solid var(--trait); }
@@ -276,8 +274,6 @@ p { text-wrap: pretty; }
 .plonge.actif .hero:not(.plein-3d) .hero-txt { opacity: clamp(0, calc(1 - var(--p, 0) * 6), 1); }
 .plonge.actif .hero:not(.plein-3d) { --r: calc(pow(clamp(0, (var(--p, 0) - .5) * 2.86, 1), 2) * 130vmax - 24vmin);
   -webkit-mask-image: radial-gradient(circle at 50% 50%, transparent var(--r), #000 calc(var(--r) + 24vmin)); mask-image: radial-gradient(circle at 50% 50%, transparent var(--r), #000 calc(var(--r) + 24vmin)); }
-/* the next section is under the last screen of the pinned hero */
-.plonge.actif + .pourqui { position: relative; z-index: 1; margin-top: calc(-1 * var(--v, 100vh)); padding-top: clamp(104px, 16vh, 11.25rem); }
 
 /* v1.14 nav: same treatment on dark and light (a tinted, blurred band, no bottom line); transparent only at the very top */
 .nav.fond:not(.clair) { background: rgba(14,23,51,.82); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
@@ -352,16 +348,16 @@ p { text-wrap: pretty; }
 @media (prefers-reduced-motion: reduce) { .essaim svg { transition: none !important; } }
 
 /* the landing as a path (December 2026): a line after the two profiles, a note under the steps */
-.pourqui .suite { margin-top: clamp(40px, 5vw, 4.5rem); font: 500 clamp(1.15rem, 1.7vw, 1.6rem)/1.35 var(--f-titre); color: var(--texte2); max-width: 30em; }
 .liste-note { margin-top: clamp(24px, 3vw, 2.5rem); color: var(--texten); font-size: clamp(.98rem, 1.15vw, 1.1rem); max-width: 30em; }
 
 
 /* v1.7: the landing as a path (Tom, 5 December 2026) */
-.pourqui h2.fort { font: 700 clamp(1.5rem, 2.2vw, 2.3rem)/1.05 var(--f-titre); letter-spacing: -.035em; margin-bottom: 6px; }
 .nous-suite { display: grid; gap: clamp(12px, 1.6vw, 20px); }
 .equipe { padding-block: var(--sec); background: var(--papier2); border-top: 1px solid var(--trait); }
 .equipe .h2 { margin-bottom: clamp(40px, 5vw, 5rem); }
-.equipe .h2:has(+ .equipe-vision) { margin-bottom: 0; }
+.equipe .h2:has(+ .equipe-vision), .equipe .h2:has(+ .equipe-parcours) { margin-bottom: 0; }
+.equipe-parcours { margin-top: 18px; max-width: 34em; color: var(--texte2); }
+.equipe-parcours + .deux { margin-top: clamp(40px, 5vw, 5rem); }
 .equipe-vision { margin: 14px 0 clamp(40px, 5vw, 5rem); }
 .equipe-vision a { color: var(--encre); text-decoration: underline; text-decoration-color: var(--or); text-underline-offset: 4px; }
 .equipe .deux a { color: var(--encre); text-decoration: underline; text-decoration-color: var(--or); text-underline-offset: 4px; }
@@ -1095,20 +1091,6 @@ p + .film-donnees { margin-top: clamp(22px, 2.4vw, 2.125rem); }
 @media (prefers-reduced-motion: reduce) { .demo-apres { animation: none; opacity: 0; } }
 @media (max-width: 700px) { .demo-audit + .demo-apercu { display: block; } }
 @media (max-width: 900px) { .demo-outil + .demo-apercu { display: block; } }
-
-/* the accompaniment of the landing (Accueil.jsx#offre): three times, each with the steps it gathers; the last one
-   runs on, the line going on past it */
-.frise .frise-sous { list-style: none; margin: 16px 0 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
-.frise .frise-sous li:nth-child(n) { grid-column: auto; }
-.frise .frise-sous li { counter-increment: none; padding: 0 0 0 18px; font: 600 clamp(.95rem, 1.05vw, 1.05rem)/1.3 var(--f-texte); color: var(--encre); background: none; }
-.frise.frise .frise-sous li:nth-child(n)::before { content: ""; position: absolute; left: 2px; top: .55em; width: 7px; height: 7px; border: 0; border-radius: 50%; background: var(--or); transform: none; }
-.frise .frise-sous li::after { content: none; }
-.frise .frise-sous a { color: inherit; text-decoration: underline; text-decoration-color: var(--trait); text-underline-offset: 3px; }
-.frise .frise-sous a:hover { text-decoration-color: var(--or); }
-.frise-phases h3 { font-size: clamp(1.3rem, 1.8vw, 1.75rem); max-width: 14em; }
-.frise-phases > li:last-child h3 { color: var(--encre); }
-.frise-phases .frise-duree { text-transform: none; }
-@media (min-width: 1000px) { .frise-phases > li:last-child { background-size: calc(100% - var(--n)) 2px; } }
 
 /* the guided contact form (ContactForm.jsx): one question at a time once JavaScript runs */
 .guide fieldset { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; gap: 18px; }

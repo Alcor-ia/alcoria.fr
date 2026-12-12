@@ -2,13 +2,14 @@ import { Button } from './ui/button.jsx';
 import { Scene } from './Scene.jsx';
 import { lien, Preuve, Bloc, DemoAudit, DemoOutil } from './Offre.jsx';
 import { Frise } from './Frise.jsx';
+import { Accompagnement } from './Accompagnement.jsx';
 import { Defile, Bande, fournisseurs, outilsIA } from './Logos.jsx';
 import { Marque } from './Marque.jsx';
 import cfg from '../../site.config.json';
-import { ACCOMPAGNEMENT, NOUVEAUTES, DEFINITIONS } from './commun.js';
+import { NOUVEAUTES, DEFINITIONS } from './commun.js';
 
-// The landing tells what Alcoria sells: an accompaniment through what AI changes in a company. The leader who
-// wants to board the train, the three times of the accompaniment, then each step once, with its example shown in
+// The landing tells what Alcoria sells: an accompaniment through what AI changes in a company. The reader first
+// (a hook he could say to himself), the accompaniment as one tree, then each step once, with its example shown in
 // place (the audit report, the report editor) and a link to its own page; the monthly report comes
 // last, as the reason we stay. Who they are, the prices and the contact. Each section names itself for the side
 // index (data-sommaire, js/sommaire.js). Facts: Base Alcoria and .claude/rules/copy.md.
@@ -24,8 +25,8 @@ export function Accueil({ B, contact, pages }) {
       <section className="hero" data-sommaire="Accueil">
         <div className="wrap hero-grid">
           <div className="hero-txt">
-            <h1>Trouvons ensemble où l'IA vous fait gagner du&nbsp;temps</h1>
-            <p className="sous">Conseil et formation IA, dans le Vaucluse et alentours. Nous vous accompagnons pour faire entrer l'IA dans votre&nbsp;entreprise.</p>
+            <h1>Vous voyez l'IA partout. Et dans votre&nbsp;entreprise&nbsp;?</h1>
+            <p className="sous">Nous vous accompagnons, de ce que l'IA sait faire aujourd'hui à la transformation de votre entreprise. Puis nous restons à vos côtés, pour que vous soyez toujours à&nbsp;jour.</p>
             <div className="hero-cta">
               <Button asChild><a href="#contact">Parlons de votre projet <span className="fl" aria-hidden="true">→</span></a></Button>
               <Preuve href="#formation" />
@@ -35,21 +36,10 @@ export function Accueil({ B, contact, pages }) {
             <Scene B={B} nom="fusion-or" poster="fusion-or.webp" plein dpr="2" zoom="1.75" />
           </div>
         </div>
-        <a className="defile" href="#pour-vous"><span className="defile-txt">Défiler</span><span className="defile-trait" aria-hidden="true" /></a>
+        <a className="defile" href="#offre"><span className="defile-txt">Défiler</span><span className="defile-trait" aria-hidden="true" /></a>
       </section>
 
-      <section className="pourqui audit-p-sec" id="pour-vous" data-sommaire="Pour vous">
-        <div className="wrap audit-p-grid">
-          <h2 className="audit-p-h2">L'IA est un train déjà en&nbsp;marche</h2>
-          <div className="audit-p-txt">
-            <p>Chaque soir, vous pensez déjà à faire évoluer votre entreprise. Ce train, vous aimeriez le prendre, sans savoir par où&nbsp;monter.</p>
-          </div>
-        </div>
-      </section>
-
-      <Bloc id="offre" nom="Notre accompagnement" titre={<>Nous montons avec vous, et nous&nbsp;restons</>} dessous={
-        <Frise B={B} etapes={ACCOMPAGNEMENT} courte className="frise-phases" />
-      }>
+      <Bloc id="offre" nom="Notre accompagnement" titre={<>Là où vous en êtes, et comment nous vous&nbsp;accompagnons</>} dessous={<Accompagnement />}>
         <p>Vous ne voulez pas d'un prestataire qui change tout à votre place, puis repart. Nous avançons à votre rythme, avec vos&nbsp;équipes.</p>
       </Bloc>
 
@@ -95,11 +85,11 @@ export function Accueil({ B, contact, pages }) {
 
       <section className="logiciels" id="logiciels" data-sommaire="Vos logiciels">
         <div className="wrap logiciels-haut">
-          <h2 className="h2">Nous nous adaptons à vos&nbsp;logiciels</h2>
+          <h2 className="h2">Vos logiciels, nous les connaissons et y intégrons&nbsp;l'IA</h2>
           <Defile B={B} />
         </div>
         <div className="wrap logiciels-ia">
-          <p className="grand">Nous avons déjà travaillé avec ces IA et ces outils. S'ils sont chez vous, nous vous apprenons à en tirer le meilleur. Sinon, nous choisissons ensemble celui qui convient à votre&nbsp;entreprise.</p>
+          <p className="grand">Vous utilisez peut-être déjà ces IA et ces outils. Nous vous apprenons à en tirer le meilleur, ou choisissons ensemble ceux qui conviennent à votre&nbsp;entreprise.</p>
           <div className="logiciels-bandes">
             <Bande B={B} nom="Fournisseurs d'IA" items={fournisseurs} noms />
             <Bande B={B} nom="Outils d'IA" items={outilsIA} />
@@ -132,6 +122,7 @@ export function Accueil({ B, contact, pages }) {
       <section className="equipe" id="equipe" data-sommaire="Les fondateurs">
         <div className="wrap">
           <h2 className="h2">Les fondateurs d'Alcoria</h2>
+          <p className="grand equipe-parcours">Chez CBA, nous avons formé plusieurs personnes et créé des outils pour l'entreprise. Nous suivons tout ce qui sort dans l'IA, c'est notre&nbsp;métier.</p>
           {pages?.['vision/'] && <p className="lien-detail equipe-vision"><a href={`${B}vision/`}>Notre vision de l'IA <span aria-hidden="true">→</span></a></p>}
           <div className="deux">
             <div>

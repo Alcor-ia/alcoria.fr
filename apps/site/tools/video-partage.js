@@ -21,16 +21,16 @@ if (!existsSync('dist/demo/audit/index.html')) { console.error('bun run build d�
 const NB = ' ';
 const FILM = {
   duree: 61,
-  accueil: { titre: `Trouvons ensemble où l’IA vous fait gagner du${NB}temps`, phrase: 'Conseil et formation IA près d’Avignon' },
+  accueil: { titre: `Vous voyez l’IA partout. Et dans votre${NB}entreprise${NB}?`, phrase: 'Conseil et formation IA près d’Avignon' },
   // de, a: film seconds. scene + temps: a 3D scene and the stretch of its own clock that plays; vue: where it sits,
   // when the usual place cuts it. plaque: a plan filmed from the audit example. etape: the mark it fills.
   plans: [
     { de: 4.2, a: 9.2, scene: 'audit-carte', temps: [0.6, 3.95], premier: true,
-      titre: `L’IA est un train déjà en${NB}marche`,
-      texte: `Ce train, vous aimeriez le prendre, sans savoir par où${NB}monter.` },
+      titre: `L’IA est${NB}là`,
+      texte: `Elle transforme la société, et elle avance chaque${NB}mois.` },
     { de: 9.2, a: 14.4, logos: true,
-      titre: `Nous nous adaptons à vos${NB}logiciels`,
-      texte: `Nous avons déjà travaillé avec ces IA et ces${NB}outils.` },
+      titre: `Vos logiciels, nous les connaissons et y intégrons${NB}l’IA`,
+      texte: `Vous utilisez peut-être déjà ces IA et ces${NB}outils.` },
     { de: 14.4, a: 18.6, scene: 'audit-carte', temps: [3.95, 8.75], etape: 0,
       titre: `D’abord, nous passons du temps avec vous et vos${NB}équipes`,
       texte: `Dans vos locaux, nous regardons avec vos équipes les tâches de chaque${NB}service.` },
@@ -57,7 +57,7 @@ const FILM = {
       texte: `Une IA puissante peut tourner chez vous, ou sur des serveurs en France ou en${NB}Europe.` },
     { de: 49, a: 55.5, frise: PARCOURS.map(e => e.titre.replaceAll("'", '’')),
       reperes: { 3: 'Une journée par groupe', 6: 'Chaque mois' },
-      titre: `Nous montons avec vous, et nous${NB}restons`,
+      titre: `Là où vous en êtes, et comment nous vous${NB}accompagnons`,
       texte: `Nous avançons à votre rythme, avec vos${NB}équipes.` },
   ],
   plongee: [4.2, 5.15], remontee: [55.3, 56.25],

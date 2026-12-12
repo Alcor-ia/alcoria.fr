@@ -4,8 +4,8 @@ import { OFFRES, DEMOS, RUBRIQUES, versPage } from './offres.js';
 // "À lire": the hubs of content/ that are not paused ("enPause" in site.config.json), then the two demos.
 // "Vision": Alcoria's vision of AI, which starts from Gabriel's essay; a tab of its own
 const VISION = { nom: 'Vision', chemin: 'vision/' };
-// the first line of « L'offre »: the three times of the accompaniment, on the landing, with every step in order
-const ACCOMPAGNER = B => ({ nom: 'Notre accompagnement', href: `${B}#offre`, texte: 'Comprendre, mettre en place, puis rester à vos côtés.' });
+// the first line of « L'offre »: the accompaniment, drawn as a tree on the landing
+const ACCOMPAGNER = B => ({ nom: 'Notre accompagnement', href: `${B}#offre`, texte: "De l'audit au rapport mensuel, à votre rythme." });
 
 const Chevron = () => <svg className="nav-chevron" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>;
 

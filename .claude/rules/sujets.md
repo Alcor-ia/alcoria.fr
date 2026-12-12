@@ -33,18 +33,19 @@ Le site redit volontairement les mêmes choses d'une page à l'autre, pour que l
 ## La carte
 
 ### L'accompagnement (ce que nous vendons)
-Source : `commun.js:ACCOMPAGNEMENT` (les trois temps) ; le récit du dirigeant, `Accueil.jsx#pour-vous` (le train déjà en marche).
-- `Accueil.jsx#offre`, la phrase du haut de `Accueil.jsx` (« Nous vous accompagnons… »), `Accueil.jsx#suivi`.
-- `tools/video-partage.js` (premier plan et plan de la frise).
-- Raison : Tom, 12 décembre 2026, après le test de Jean-Marie : les dirigeants voient l'IA comme un train lancé à pleine vitesse, nous les aidons à monter, puis nous ne partons pas à la fin de notre passage.
+Source : `commun.js:ACCOMPAGNEMENT`, le schéma de l'accueil (`Accompagnement.jsx`) : l'IA est là, le lecteur la voit passer avec ses questions, il fait le point avec nous (l'audit, puis un plan), ce dont son entreprise a besoin en branches (formation, outils sur mesure et agents, façons de travailler, données et sécurité), puis nous restons, de deux façons au choix (nous confier toute la partie IA, ou faire évoluer ses outils lui-même).
+- `Accueil.jsx#offre` (le schéma), le haut de `Accueil.jsx` (l'accroche et « Nous vous accompagnons… »), `Accueil.jsx#suivi`, `Nav.jsx` (la ligne « Notre accompagnement » du menu).
+- `tools/video-partage.js` (titre, premier plan et plan de la frise).
+- Les deux façons de rester touchent l'offre : Gabriel les relit (CLAUDE.md). La première n'a pas de prix dans la grille, et le site n'en donne pas.
+- Raison : Tom, 12 décembre 2026, après le test de Jean-Marie : les dirigeants voient l'IA comme un train lancé à pleine vitesse, nous les aidons à monter, puis nous ne partons pas à la fin de notre passage. Le même jour, il demande un schéma à la place de la frise en trois temps (« le commencement, c'est le choc de l'IA », des branches plutôt qu'un ordre 1-2-3-4).
 
 ### Le parcours (rendez-vous, audit, rapport d'audit, formation, outil ou agent, formation à l'outil, rapport mensuel)
 Source : `commun.js:PARCOURS` (les étapes, leurs titres et leurs lignes).
-- `Accueil.jsx#offre` : l'accompagnement en trois temps (comprendre, mettre en place, rester à vos côtés), chacun avec les étapes qu'il réunit (`commun.js:ACCOMPAGNEMENT`). Raison : Tom, 12 décembre 2026, après le test de Jean-Marie (« ce qu'on vend vraiment, c'est un accompagnement », « on ne les laisse pas tomber à la fin de notre passage »).
+- `Accueil.jsx#offre` : le schéma de l'accompagnement (`commun.js:ACCOMPAGNEMENT`), qui nomme l'audit, la formation, les outils sur mesure et le rapport mensuel sans reprendre toutes les étapes. Raison : Tom, 12 décembre 2026, après le test de Jean-Marie (« ce qu'on vend vraiment, c'est un accompagnement », « on ne les laisse pas tomber à la fin de notre passage »).
 - `Audit.jsx#apres` : la frise de la formation au rapport mensuel.
 - `commun.js:CONSTRUCTION_OUTIL` (`Outils.jsx#construction`) et `commun.js:DEPLOIEMENT_AGENT` (`Agent.jsx#deploiement`) : les mêmes étapes, détaillées.
 - `site.config.json:resume`, `site.config.json:prestations`, `apps/site/agents/fichiers.js`, `apps/serveur/agents.js:INSTRUCTIONS` : le parcours raconté aux agents IA.
-- `tools/video-partage.js` : le plan « Nous montons avec vous, et nous restons » (frise lue dans `PARCOURS`).
+- `tools/video-partage.js` : le plan « Là où vous en êtes, et comment nous vous accompagnons » (frise lue dans `PARCOURS`).
 - `public/demo/audit/index.html#s-calendrier` : les travaux proposés, de la formation au rapport mensuel ; la diapo « Les quatre parties ».
 
 ### Le premier rendez-vous
@@ -102,7 +103,7 @@ Source : `commun.js:DEFINITIONS` (`outil`), `commun.js:ANNONCES`, `commun.js:CON
 - `tools/video-partage.js` (plans « Puis nous fabriquons vos outils » et « Un éditeur de rapports »), `src/3d/scenes/offre-outils.js`.
 - Règles : `.claude/rules/copy.md` (règle 12, « interface adaptée »), `.claude/product-marketing.md`.
 
-### Vos logiciels (nous nous adaptons à eux, ou les remplaçons)
+### Vos logiciels (nous les connaissons et y intégrons l'IA)
 Source : `logos.js` et `Logos.jsx` (bandes `Defile`, `Bande`).
 - `Accueil.jsx#logiciels`.
 - `Outils.jsx#interface` (bande `Defile`), `Outils.jsx#questions` (CRM, ERP), `Agent.jsx#questions`, `Agent.jsx#marche` (`agents-connus.js:AGENTS`), `Agent.jsx#anatomie` (`AgentSchema.jsx`).
@@ -152,7 +153,7 @@ Source : `site.config.json:offres` (la grille, seule à porter les montants) ; `
 
 ### Les fondateurs
 Source : `site.config.json:auteurs`.
-- `Accueil.jsx#equipe`, `Pied.jsx`, `Pages.jsx` (À propos, Nous écrire), `Contenu.jsx` (auteur d'un contenu), `Vision.jsx`.
+- `Accueil.jsx#equipe` (dont la ligne sur notre expérience chez CBA et notre veille, `.claude/rules/copy.md` règle 6), `Pied.jsx`, `Pages.jsx` (À propos, Nous écrire), `Contenu.jsx` (auteur d'un contenu), `Vision.jsx`.
 - `build.js` (JSON-LD `sameAs`, `llms.txt`), `apps/serveur/agents.js`, `apps/site/agents/fichiers.js`.
 - Hors du dépôt : voir `.claude/rules/marque.md`.
 

@@ -47,32 +47,46 @@ export const PARCOURS = Object.values(ETAPES);
 
 export const ACCOMPAGNEMENT = [
   {
-    id: 'comprendre',
-    titre: "Comprendre ce que l'IA change chez vous",
-    texte: 'Nous venons chez vous écouter chaque service, puis choisissons ensemble ce qui vous apporte le plus.',
-    sous: [
-      { nom: 'Le premier rendez-vous, sans frais' },
-      { nom: "L'audit, dans vos locaux", lien: '#audit' },
-      { nom: "Le rapport d'audit, et sa présentation", lien: '#audit' },
-    ],
+    id: 'origine',
+    titre: "L'IA est là",
+    texte: 'Elle transforme la société, et elle avance chaque mois.',
   },
   {
-    id: 'mettre-en-place',
-    titre: "Mettre l'IA en place avec vos équipes",
-    texte: 'Nous formons vos équipes, puis fabriquons avec elles vos outils sur mesure.',
-    sous: [
-      { nom: 'La formation', lien: '#formation' },
-      { nom: 'Vos outils sur mesure, ou vos agents', lien: '#outils' },
-      { nom: 'La formation à vos outils' },
+    id: 'vous',
+    titre: 'Vous la voyez passer',
+    questions: [
+      "Qu'est-ce que l'IA change pour moi ?",
+      "J'ai une idée, mais comment la mettre en place ?",
+      'Copilot, GitLab Duo, Mistral ou OpenAI ?',
+      'Comment en parler à mes équipes ?',
+      'Et mes données ?',
+    ],
+    texte: 'Pendant ce temps, le train avance et vous restez à quai.',
+  },
+  {
+    id: 'point',
+    titre: 'Vous faites le point avec nous',
+    texte: "Avec l'audit, nous regardons où vous en êtes, vous et votre entreprise. Puis nous écrivons un plan avec vous.",
+    lien: { nom: "L'audit", href: '#audit' },
+  },
+  {
+    id: 'besoins',
+    titre: 'Ce dont votre entreprise a besoin',
+    branches: [
+      { nom: 'La formation de vos équipes', texte: "Pour que chacun sache se servir de l'IA dans son travail.", href: '#formation' },
+      { nom: 'Vos outils sur mesure et vos agents', texte: "L'IA intégrée dans les outils de votre métier.", href: '#outils' },
+      { nom: 'Vos façons de travailler', texte: "Nous les revoyons avec vous, là où l'IA les change." },
+      { nom: 'Vos données et votre sécurité', texte: 'Dans le respect de vos règles et des normes de votre métier.', href: '#donnees' },
     ],
   },
   {
     id: 'rester',
-    titre: 'Rester à vos côtés',
-    texte: "Chaque mois, nous vous disons quelles nouveautés de l'IA comptent pour vous. Vous décidez.",
-    sous: [
-      { nom: 'Le rapport mensuel, et sa présentation', lien: '#suivi' },
-      { nom: 'Vos outils et vos formations remis à jour, si vous le décidez' },
+    titre: 'Et ensuite, nous restons',
+    texte: "Sinon, une fois tout livré, vous retrouvez le même train qu'au début. Chaque mois, nous vous disons ce qui est sorti dans l'IA et ce que cela change pour vous.",
+    lien: { nom: 'Le rapport mensuel', href: '#suivi' },
+    branches: [
+      { nom: 'Vous nous confiez toute la partie IA', texte: 'Nous maintenons vos outils et les faisons évoluer. Vous restez sur les derniers modèles, sans rien avoir à gérer.' },
+      { nom: 'Vous faites évoluer vos outils vous-mêmes', texte: 'Nous vous expliquons les nouveautés, et formons vos équipes si besoin.' },
     ],
   },
 ];

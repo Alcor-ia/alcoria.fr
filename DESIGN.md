@@ -263,7 +263,7 @@ Aucune ombre, aucune carte. La profondeur vient des scènes 3D et de l'alternanc
 Tout texte visible suit `.claude/rules/copy.md`. L'essentiel :
 
 - Alcoria dit « nous », jamais « on », et vouvoie le lecteur. Phrases courtes, à l'actif.
-- Phrase d'accueil : « Trouvons ensemble où l'IA vous fait gagner du temps ». Phrase courte : « Conseil et formation IA près d'Avignon ».
+- Phrase d'accueil : « Vous voyez l'IA partout. Et dans votre entreprise ? ». Phrase courte : « Conseil et formation IA près d'Avignon ».
 - Jamais « expert », jamais de surtitre ni de sous-titre décoratif, pas de triade, pas de « ce n'est pas X, c'est Y », pas de peur.
 - Nous promettons ce que nous faisons, jamais un gain chiffré. Chaque prix est un exemple et s'écrit « à partir de ».
 - Un bouton vers le formulaire commence par « Demander » ou « Parlons de » et tient en 2 à 4 mots.
