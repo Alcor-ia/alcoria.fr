@@ -10,7 +10,7 @@ import tailles from './logos-tailles.json';
 // A step is a title; what it leads to is an icon and a title, linked as a whole, with no line and no sentence.
 // The reader's questions are speech bubbles that open one by one, and each icon is a 3D one that turns to face the
 // reader when the scroll reaches it: a strip of frames, public/logos/tour/ (tools/logos-3d.js --tours), laid over
-// the still picture by js/schema.js. The symbol stays on the two reports only.
+// the still picture by js/schema.js. The symbol stays on the two reports and on the point where we arrive.
 // The landing shows it under its hero (links to its own sections); /accompagnement/ is the page of the menu's
 // « L'offre » (links to the offer pages).
 
@@ -40,18 +40,22 @@ export function Accompagnement({ B, vers }) {
       {ACCOMPAGNEMENT.map((e, i) => (
         <li key={e.id} className={`acc-pas acc-${e.id}${i > 1 ? ' acc-avec' : ''}`} data-trace>
           {i === 0 && <div className="acc-bang"><Scene B={B} nom="big-bang" poster="big-bang.webp" differe /></div>}
-          {i === 2 && <><span className="acc-quai-pt" /><Montee /></>}
+          {i === 2 && <><img className="acc-quai-pt" src={`${B}logos/alcoria.webp`} alt="" width="48" height="48" /><Montee /></>}
           {i > 1 && <span className="acc-point" data-point />}
           <div className="acc-txt">
             {e.questions ? <div className="acc-titre"><Icone B={B} id={e.icone} /><h3>{e.titre}</h3></div> : <h3>{e.titre}</h3>}
             {!e.questions && e.texte && <p>{e.texte}</p>}
             {e.lien && <Branche b={e.lien} />}
+            {e.choix && <>
+              <p className="acc-choix">{e.choix}</p>
+              <ul className="acc-options">{e.branches.map(b => <li key={b.nom}><Branche b={b} /></li>)}</ul>
+            </>}
           </div>
           {e.questions && <>
             <ul className="acc-bulles">{e.questions.map(q => <li key={q} data-trace="110" data-seuil=".78">{q.replace(/ \?$/, ' ?')}</li>)}</ul>
             <p className="acc-quai">{e.texte}</p>
           </>}
-          {e.branches && <ul className="acc-branches">{e.branches.map(b => <li key={b.nom}><Branche b={b} /></li>)}</ul>}
+          {e.branches && !e.choix && <ul className="acc-branches">{e.branches.map(b => <li key={b.nom}><Branche b={b} /></li>)}</ul>}
         </li>
       ))}
     </ol>
