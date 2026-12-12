@@ -1,10 +1,14 @@
 import { ACCOMPAGNEMENT } from './commun.js';
 import { Fin, lien } from './Offre.jsx';
+import tailles from './logos-tailles.json';
 
 // The accompaniment as one drawing read from top to bottom. AI is the ink line: it bursts at the top and never
 // stops. The reader stands beside it with his questions; from the audit on, a gold line (the reader, with us)
 // leaves his point, joins the ink line and runs along it, past the last step. What we set up leaves the gold line
 // as short branches. The lines follow the scroll (js/schema.js). Styles: .acc-* in css/style.css.
+// The reader's questions are speech bubbles that open one by one, and each step has a 3D icon that turns to face
+// the reader when the scroll reaches it: a strip of frames, public/logos/tour/ (tools/logos-3d.js --tours), laid
+// over the still picture by js/schema.js. The symbol stays on the two reports only.
 // The landing shows it under its hero (links to its own sections); /accompagnement/ is the page of the menu's
 // « L'offre » (links to the offer pages).
 
@@ -27,6 +31,12 @@ const Montee = () => (
   </svg>
 );
 
+const Icone = ({ B, id }) => (
+  <span className="acc-ico" data-trace="170" data-seuil=".86" data-tour={`${B}logos/tour/${id}.webp`} style={{ '--r': (tailles[id][0] / tailles[id][1]).toFixed(3) }}>
+    <img src={`${B}logos/${id}.webp`} alt="" width={tailles[id][0]} height={tailles[id][1]} loading="lazy" decoding="async" />
+  </span>
+);
+
 export const TITRE = <>Là où vous en êtes, et comment nous vous&nbsp;accompagnons</>;
 export const INTRO = <>Vous ne voulez pas d'un prestataire qui change tout à votre place, puis repart. Nous avançons à votre rythme, avec vos&nbsp;équipes.</>;
 
@@ -41,10 +51,10 @@ export function Accompagnement({ B, vers }) {
           {i === 2 && <><span className="acc-quai-pt" /><Montee /></>}
           {i > 1 && <span className="acc-point" data-point />}
           <div className="acc-txt">
-            <h3>{e.titre}</h3>
+            {e.questions ? <div className="acc-titre"><Icone B={B} id={e.icone} /><h3>{e.titre}</h3></div> : <h3>{e.titre}</h3>}
             {!e.questions && (e.texte || e.lien) && (
               <div className="acc-corps">
-                {e.icone && <img src={`${B}logos/${e.icone}.webp`} alt="" width="90" height="107" loading="lazy" decoding="async" />}
+                {e.icone && <Icone B={B} id={e.icone} />}
                 <div>
                   {e.texte && <p>{e.texte}</p>}
                   {e.lien && <p className="acc-lien"><Lien l={e.lien} /></p>}
@@ -53,15 +63,18 @@ export function Accompagnement({ B, vers }) {
             )}
           </div>
           {e.questions && <>
-            <ul className="acc-pensees">{e.questions.map(q => <li key={q}>«&nbsp;{q.replace(/ \?$/, ' ?')}&nbsp;»</li>)}</ul>
+            <ul className="acc-bulles">{e.questions.map(q => <li key={q} data-trace="110" data-seuil=".78">{q.replace(/ \?$/, ' ?')}</li>)}</ul>
             <p className="acc-quai">{e.texte}</p>
           </>}
           {e.branches && (
             <ul className="acc-branches">
               {e.branches.map(b => (
                 <li key={b.nom} data-trace="56">
-                  <h4>{b.chemin ? <Lien l={b} /> : b.nom}</h4>
-                  <p>{b.texte}</p>
+                  <Icone B={B} id={b.icone} />
+                  <div>
+                    <h4>{b.chemin ? <Lien l={b} /> : b.nom}</h4>
+                    <p>{b.texte}</p>
+                  </div>
                 </li>
               ))}
             </ul>

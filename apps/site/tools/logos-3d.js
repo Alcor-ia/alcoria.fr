@@ -3,6 +3,8 @@
 //   bun tools/logos-3d.js            writes public/logos/<id>.webp (2x) and src/app/logos-tailles.json (displayed sizes)
 //   bun tools/logos-3d.js --planche fichier.png   also one sheet with every logo, to check them by eye
 //   bun tools/logos-3d.js --seuls hermes,grok     only these, the others keep their file and their size
+//   bun tools/logos-3d.js --tours                 only public/logos/tour/<id>.webp: the icons of the accompaniment's drawing
+//                                                 (TOURS) as a strip of frames that turn to face the reader
 // The list comes from src/app/logos.js and from the agents of src/app/agents-connus.js. Chromium: CHROME_PATH,
 // like tools/logo-3d.js.
 import { mkdirSync, writeFileSync, readFileSync, rmSync, existsSync, readdirSync } from 'node:fs';
@@ -16,6 +18,7 @@ const REGLAGES = { base: 64, rx: -13, ry: -15, ep: 7, biseau: 1.3, marge: [12, 1
 const sources = path.resolve('tools/logos'), sortie = path.resolve('public/logos');
 const args = process.argv.slice(2);
 const planche = args.includes('--planche') ? path.resolve(args[args.indexOf('--planche') + 1]) : null;
+const tours = args.includes('--tours');
 const seuls = args.includes('--seuls') ? args[args.indexOf('--seuls') + 1].split(',') : null;
 
 const tmp = path.resolve('.rendu/logos-3d');
@@ -138,7 +141,19 @@ function page(THREE) {
     xo.shadowColor = 'rgba(21, 21, 20, .2)'; xo.shadowBlur = 18; xo.shadowOffsetY = 14; xo.shadowOffsetX = -3;
     xo.drawImage(canvas, 0, 0, W2, H2);
     geo.dispose(); carte.dispose(); face.dispose(); chant.dispose();
-    return { url: out.toDataURL('image/webp', S.qualite), l: L, h: H };
+    return { url: out.toDataURL('image/webp', S.qualite), l: L, h: H, image: S.bande ? await createImageBitmap(out) : null };
+  };
+
+  // one strip of the same logo seen from S.de to S.ry degrees, the last frame being the pose of its still picture
+  window.__tour = async (src, S) => {
+    const vues = [];
+    for (let i = 0; i < S.vues; i++) {
+      const t = i / (S.vues - 1), doux = 1 - (1 - t) ** 2;
+      vues.push((await window.__logo(src, { ...S, bande: true, ry: S.de + (S.ry - S.de) * doux, rx: S.rx * (.4 + .6 * doux) })).image);
+    }
+    const { width, height } = vues[0], bande = Object.assign(document.createElement('canvas'), { width: width * S.vues, height });
+    vues.forEach((v, i) => bande.getContext('2d').drawImage(v, i * width, 0));
+    return bande.toDataURL('image/webp', S.qualiteTour);
   };
 }
 
@@ -160,14 +175,26 @@ await pg.waitForFunction(() => window.__logo, null, { timeout: 120000 });
 const AUTRES = ['claudecode', 'microsoft', 'aws', 'google', 'resend', 'cloudflare'];
 // drawn for Alcoria (ink line, gold only for what Alcoria hands over), for the schemas and the friezes
 const ICONES = ['instructions', 'memoire', 'cadenas', 'serveur', 'tri', 'anonymisation', 'europe', 'monde', 'document-sensible', 'document', 'skill', 'tache-planifiee', 'rapport-audit', 'rapport-mensuel', 'boucle'];
+// the icons of the accompaniment's drawing (Accompagnement.jsx), which turn as the scroll reaches them
+const TOURS = ['bulle', 'rapport-audit', 'formation', 'outil', 'parcours', 'cadenas', 'rapport-mensuel', 'cle', 'reglages'];
+const VUES_TOUR = 8;   // also --vues in css/style.css (.acc-ico)
+const TOUR = { ...REGLAGES, vues: VUES_TOUR, de: -64, qualiteTour: 0.72 };
 const fichierTailles = path.resolve('src/app/logos-tailles.json');
-const ids = [...new Set([...logiciels, ...fournisseurs, ...outilsIA].map(l => l.id).concat(AGENTS.map(a => a.logo), AUTRES, ICONES))].filter(id => !seuls || seuls.includes(id));
+const ids = [...new Set([...logiciels, ...fournisseurs, ...outilsIA].map(l => l.id).concat(AGENTS.map(a => a.logo), AUTRES, ICONES, TOURS))].filter(id => !seuls || seuls.includes(id));
 // alcoria.webp comes from tools/logo-3d.js (.claude/rules/marque.md): its size is kept, never re-rendered here
 const existantes = JSON.parse(readFileSync(fichierTailles, 'utf8'));
 const fichiers = readdirSync(sources), tailles = seuls ? existantes : { alcoria: existantes.alcoria }, vues = [];
 let total = 0;
 mkdirSync(sortie, { recursive: true });
-for (const id of ids) {
+if (tours) {
+  mkdirSync(path.join(sortie, 'tour'), { recursive: true });
+  for (const id of TOURS) {
+    const buf = Buffer.from((await pg.evaluate(([src, S]) => window.__tour(src, S), [fichiers.find(f => f === `${id}.svg`), TOUR])).split(',')[1], 'base64');
+    writeFileSync(path.join(sortie, 'tour', `${id}.webp`), buf); total += buf.length;
+  }
+  console.log(`${TOURS.length} icônes qui tournent, ${Math.round(total / 1024)} ko`);
+}
+for (const id of tours ? [] : ids) {
   const src = fichiers.find(f => f === `${id}.svg` || f === `${id}.png`);
   if (!src) { console.error(`logo absent de tools/logos/ : ${id}`); process.exitCode = 1; continue; }
   const { url, l, h } = await pg.evaluate(([src, S]) => window.__logo(src, S), [src, REGLAGES]);
@@ -175,8 +202,10 @@ for (const id of ids) {
   writeFileSync(path.join(sortie, `${id}.webp`), buf);
   tailles[id] = [l, h]; total += buf.length; vues.push(`<img src="${url}" width="${l}" height="${h}" title="${id}">`);
 }
-writeFileSync(fichierTailles, `${JSON.stringify(tailles)}\n`);
-console.log(`${ids.length} logos, ${Math.round(total / 1024)} ko`);
+if (!tours) {
+  writeFileSync(fichierTailles, `${JSON.stringify(tailles)}\n`);
+  console.log(`${ids.length} logos, ${Math.round(total / 1024)} ko`);
+}
 if (planche) {
   await pg.setViewportSize({ width: 1400, height: 900 });
   await pg.setContent(`<body style="margin:0;padding:24px;background:#EFEDE8;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center">${vues.join('')}`);

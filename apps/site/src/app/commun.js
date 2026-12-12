@@ -54,6 +54,7 @@ export const ACCOMPAGNEMENT = [
   {
     id: 'vous',
     titre: 'Vous la voyez passer',
+    icone: 'bulle',
     questions: [
       "Qu'est-ce que l'IA change pour moi ?",
       "J'ai une idée, mais comment la mettre en place ?",
@@ -74,10 +75,10 @@ export const ACCOMPAGNEMENT = [
     id: 'besoins',
     titre: 'Ce dont votre entreprise a besoin',
     branches: [
-      { nom: 'La formation de vos équipes', texte: "Pour que chacun sache se servir de l'IA dans son travail.", chemin: 'formation-ia/', ancre: 'formation' },
-      { nom: 'Vos outils sur mesure et vos agents', texte: "L'IA intégrée dans les outils de votre métier.", chemin: 'outils-sur-mesure/', ancre: 'outils' },
-      { nom: 'Vos façons de travailler', texte: "Nous les revoyons avec vous, là où l'IA les change." },
-      { nom: 'Vos données et votre sécurité', texte: 'Dans le respect de vos règles et des normes de votre métier.', chemin: 'donnees-ia/', ancre: 'donnees' },
+      { nom: 'La formation de vos équipes', icone: 'formation', texte: "Pour que chacun sache se servir de l'IA dans son travail.", chemin: 'formation-ia/', ancre: 'formation' },
+      { nom: 'Vos outils sur mesure et vos agents', icone: 'outil', texte: "L'IA intégrée dans les outils de votre métier.", chemin: 'outils-sur-mesure/', ancre: 'outils' },
+      { nom: 'Vos façons de travailler', icone: 'parcours', texte: "Nous les revoyons avec vous, là où l'IA les change." },
+      { nom: 'Vos données et votre sécurité', icone: 'cadenas', texte: 'Dans le respect de vos règles et des normes de votre métier.', chemin: 'donnees-ia/', ancre: 'donnees' },
     ],
   },
   {
@@ -87,8 +88,8 @@ export const ACCOMPAGNEMENT = [
     icone: 'rapport-mensuel',
     lien: { nom: 'Le rapport mensuel', chemin: 'suivi-ia/', ancre: 'suivi' },
     branches: [
-      { nom: 'Vous nous confiez toute la partie IA', texte: 'Nous maintenons vos outils et les faisons évoluer. Vous restez sur les derniers modèles, sans rien avoir à gérer.' },
-      { nom: 'Vous faites évoluer vos outils vous-mêmes', texte: 'Nous vous expliquons les nouveautés, et formons vos équipes si besoin.' },
+      { nom: 'Vous nous confiez toute la partie IA', icone: 'cle', texte: 'Nous maintenons vos outils et les faisons évoluer. Vous restez sur les derniers modèles, sans rien avoir à gérer.' },
+      { nom: 'Vous faites évoluer vos outils vous-mêmes', icone: 'reglages', texte: 'Nous vous expliquons les nouveautés, et formons vos équipes si besoin.' },
     ],
   },
 ];

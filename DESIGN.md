@@ -255,7 +255,7 @@ Aucune ombre, aucune carte. La profondeur vient des scènes 3D et de l'alternanc
 - Courbe de la maison : `cubic-bezier(.32, .72, 0, 1)`. Couleurs en 250 ms, flèche d'un bouton qui avance de 4 px en 450 ms au survol, soulignement or qui se dessine en 600 ms.
 - Deux à cinq scènes 3D par page, une par rôle. Elles montrent l'IA d'Alcoria comme de petits outils réels en plâtre clair (classeurs, fichier à fiches, imprimante, armoire serveur, écran), floqués du symbole or. Jamais de boîte noire, de centre unique ni d'humain.
 - Sur téléphone et sans carte graphique, la scène joue en vidéo ou en boucle WebP.
-- Le texte ne bouge jamais : aucun effet d'apparition au défilement. Seuls les traits or des étapes se dessinent avec le défilement.
+- Le texte ne bouge jamais : aucun effet d'apparition au défilement. Seuls les traits or des étapes se dessinent avec le défilement. Exception : le schéma de l'accompagnement, où les bulles des questions s'ouvrent et les icônes 3D tournent avec le défilement (`.claude/rules/site.md`).
 - `prefers-reduced-motion` coupe toutes les transitions.
 
 ## Voice & Content Strategy
