@@ -49,7 +49,7 @@ export const ACCOMPAGNEMENT = [
   {
     id: 'origine',
     titre: "L'IA est là",
-    texte: 'Elle transforme la société, et elle avance chaque mois.',
+    texte: 'Elle avance chaque mois.',
   },
   {
     id: 'vous',
@@ -62,34 +62,30 @@ export const ACCOMPAGNEMENT = [
       'Comment en parler à mes équipes ?',
       'Et mes données ?',
     ],
-    texte: 'Pendant ce temps, le train avance et vous restez à quai.',
+    texte: 'Le train avance, vous restez à quai.',
   },
   {
     id: 'point',
     titre: 'Vous faites le point avec nous',
-    texte: "Avec l'audit, nous regardons où vous en êtes, vous et votre entreprise. Puis nous écrivons un plan avec vous.",
-    icone: 'rapport-audit',
-    lien: { nom: "L'audit", chemin: 'audit/', ancre: 'audit' },
+    lien: { nom: "L'audit", icone: 'rapport-audit', chemin: 'audit/', ancre: 'audit' },
   },
   {
     id: 'besoins',
     titre: 'Ce dont votre entreprise a besoin',
     branches: [
-      { nom: 'La formation de vos équipes', icone: 'formation', texte: "Pour que chacun sache se servir de l'IA dans son travail.", chemin: 'formation-ia/', ancre: 'formation' },
-      { nom: 'Vos outils sur mesure et vos agents', icone: 'outil', texte: "L'IA intégrée dans les outils de votre métier.", chemin: 'outils-sur-mesure/', ancre: 'outils' },
-      { nom: 'Vos façons de travailler', icone: 'parcours', texte: "Nous les revoyons avec vous, là où l'IA les change." },
-      { nom: 'Vos données et votre sécurité', icone: 'cadenas', texte: 'Dans le respect de vos règles et des normes de votre métier.', chemin: 'donnees-ia/', ancre: 'donnees' },
+      { nom: 'La formation de vos équipes', icone: 'formation', chemin: 'formation-ia/', ancre: 'formation' },
+      { nom: 'Vos outils sur mesure et vos agents', icone: 'outil', chemin: 'outils-sur-mesure/', ancre: 'outils' },
+      { nom: 'Vos façons de travailler', icone: 'parcours' },
+      { nom: 'Vos données et votre sécurité', icone: 'cadenas', chemin: 'donnees-ia/', ancre: 'donnees' },
     ],
   },
   {
     id: 'rester',
     titre: 'Et ensuite, nous restons',
-    texte: "Sinon, une fois tout livré, vous retrouvez le même train qu'au début. Chaque mois, nous vous disons ce qui est sorti dans l'IA et ce que cela change pour vous.",
-    icone: 'rapport-mensuel',
-    lien: { nom: 'Le rapport mensuel', chemin: 'suivi-ia/', ancre: 'suivi' },
+    lien: { nom: 'Le rapport mensuel', icone: 'rapport-mensuel', chemin: 'suivi-ia/', ancre: 'suivi' },
     branches: [
-      { nom: 'Vous nous confiez toute la partie IA', icone: 'cle', texte: 'Nous maintenons vos outils et les faisons évoluer. Vous restez sur les derniers modèles, sans rien avoir à gérer.' },
-      { nom: 'Vous faites évoluer vos outils vous-mêmes', icone: 'reglages', texte: 'Nous vous expliquons les nouveautés, et formons vos équipes si besoin.' },
+      { nom: 'Vous nous confiez toute la partie IA', icone: 'cle' },
+      { nom: 'Ou vous faites évoluer vos outils vous-mêmes', icone: 'reglages' },
     ],
   },
 ];

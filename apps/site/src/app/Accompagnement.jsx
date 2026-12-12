@@ -2,13 +2,14 @@ import { ACCOMPAGNEMENT } from './commun.js';
 import { Fin, lien } from './Offre.jsx';
 import tailles from './logos-tailles.json';
 
-// The accompaniment as one drawing read from top to bottom. AI is the ink line: it bursts at the top and never
-// stops. The reader stands beside it with his questions; from the audit on, a gold line (the reader, with us)
-// leaves his point, joins the ink line and runs along it, past the last step. What we set up leaves the gold line
-// as short branches. The lines follow the scroll (js/schema.js). Styles: .acc-* in css/style.css.
-// The reader's questions are speech bubbles that open one by one, and each step has a 3D icon that turns to face
-// the reader when the scroll reaches it: a strip of frames, public/logos/tour/ (tools/logos-3d.js --tours), laid
-// over the still picture by js/schema.js. The symbol stays on the two reports only.
+// The accompaniment as one drawing read from top to bottom, with a single line. AI is the ink line: it bursts at
+// the top. The reader stands beside it with his questions; at the audit a gold curve leaves his point and joins the
+// line, which is gold from there on (the reader, with us) and runs past the last step. The line follows the scroll
+// (js/schema.js). Styles: .acc-* in css/style.css.
+// A step is a title; what it leads to is an icon and a title, linked as a whole, with no line and no sentence.
+// The reader's questions are speech bubbles that open one by one, and each icon is a 3D one that turns to face the
+// reader when the scroll reaches it: a strip of frames, public/logos/tour/ (tools/logos-3d.js --tours), laid over
+// the still picture by js/schema.js. The symbol stays on the two reports only.
 // The landing shows it under its hero (links to its own sections); /accompagnement/ is the page of the menu's
 // « L'offre » (links to the offer pages).
 
@@ -42,7 +43,10 @@ export const INTRO = <>Vous ne voulez pas d'un prestataire qui change tout à vo
 
 /** vers: l => href of a link of the drawing ({ chemin, ancre }) */
 export function Accompagnement({ B, vers }) {
-  const Lien = ({ l }) => <a href={vers(l)}>{l.nom}<span aria-hidden="true">&nbsp;→</span></a>;
+  const Branche = ({ b }) => {
+    const dedans = <><Icone B={B} id={b.icone} /><h4>{b.nom}{b.chemin && <span aria-hidden="true">&nbsp;→</span>}</h4></>;
+    return b.chemin ? <a className="acc-br" href={vers(b)}>{dedans}</a> : <div className="acc-br">{dedans}</div>;
+  };
   return (
     <ol className="acc" data-schema>
       {ACCOMPAGNEMENT.map((e, i) => (
@@ -52,33 +56,14 @@ export function Accompagnement({ B, vers }) {
           {i > 1 && <span className="acc-point" data-point />}
           <div className="acc-txt">
             {e.questions ? <div className="acc-titre"><Icone B={B} id={e.icone} /><h3>{e.titre}</h3></div> : <h3>{e.titre}</h3>}
-            {!e.questions && (e.texte || e.lien) && (
-              <div className="acc-corps">
-                {e.icone && <Icone B={B} id={e.icone} />}
-                <div>
-                  {e.texte && <p>{e.texte}</p>}
-                  {e.lien && <p className="acc-lien"><Lien l={e.lien} /></p>}
-                </div>
-              </div>
-            )}
+            {!e.questions && e.texte && <p>{e.texte}</p>}
+            {e.lien && <Branche b={e.lien} />}
           </div>
           {e.questions && <>
             <ul className="acc-bulles">{e.questions.map(q => <li key={q} data-trace="110" data-seuil=".78">{q.replace(/ \?$/, ' ?')}</li>)}</ul>
             <p className="acc-quai">{e.texte}</p>
           </>}
-          {e.branches && (
-            <ul className="acc-branches">
-              {e.branches.map(b => (
-                <li key={b.nom} data-trace="56">
-                  <Icone B={B} id={b.icone} />
-                  <div>
-                    <h4>{b.chemin ? <Lien l={b} /> : b.nom}</h4>
-                    <p>{b.texte}</p>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          )}
+          {e.branches && <ul className="acc-branches">{e.branches.map(b => <li key={b.nom}><Branche b={b} /></li>)}</ul>}
         </li>
       ))}
     </ol>

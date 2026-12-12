@@ -27,7 +27,7 @@ const FILM = {
   plans: [
     { de: 4.2, a: 9.2, scene: 'audit-carte', temps: [0.6, 3.95], premier: true,
       titre: `L’IA est${NB}là`,
-      texte: `Elle transforme la société, et elle avance chaque${NB}mois.` },
+      texte: `Elle avance chaque${NB}mois.` },
     { de: 9.2, a: 14.4, logos: true,
       titre: `Vos logiciels, nous les connaissons et y intégrons${NB}l’IA`,
       texte: `Vous utilisez peut-être déjà ces IA et ces${NB}outils.` },
