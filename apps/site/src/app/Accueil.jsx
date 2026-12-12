@@ -5,22 +5,13 @@ import { Frise } from './Frise.jsx';
 import { Defile, Bande, fournisseurs, outilsIA } from './Logos.jsx';
 import { Marque } from './Marque.jsx';
 import cfg from '../../site.config.json';
-import { PARCOURS, NOUVEAUTES } from './commun.js';
+import { ACCOMPAGNEMENT, NOUVEAUTES, DEFINITIONS } from './commun.js';
 
-// The landing as a path: the hook, two readers (the manager, then anyone who uses ChatGPT), the software the AI
-// plugs into, then each offer once, in a few lines, with its example shown in place (the audit document, the
-// report editor) and a link to its own page, which holds the long text; who they are, the prices and the contact.
-// Each section names itself for the side index (data-sommaire, js/sommaire.js). Facts: Base Alcoria and
-// .claude/rules/copy.md.
-
-// the path and the months of the report come from commun.js; the landing keeps its own words for three steps
-const ANCRES = { 'rendez-vous': undefined, audit: '#audit', formation: '#formation', outils: '#outils', 'rapport-mensuel': '#suivi' };
-const MOTS = {
-  audit: { titre: "L'audit" },
-  formation: { texte: "Que chacun comprenne l'IA, et ce qu'elle va changer dans son travail." },
-  outils: { titre: 'Les outils', texte: "Un logiciel fait pour votre métier, où des agents font l'essentiel du travail." },
-};
-const OFFRE = PARCOURS.filter(e => e.id in ANCRES).map(({ id, titre, texte }) => ({ id, titre, texte, lien: ANCRES[id], ...MOTS[id] }));
+// The landing tells what Alcoria sells: an accompaniment through what AI changes in a company. The leader who
+// wants to board the train, the three times of the accompaniment, then each step once, with its example shown in
+// place (the report of the état des lieux, the report editor) and a link to its own page; the monthly report comes
+// last, as the reason we stay. Who they are, the prices and the contact. Each section names itself for the side
+// index (data-sommaire, js/sommaire.js). Facts: Base Alcoria and .claude/rules/copy.md.
 
 const MOIS = NOUVEAUTES.slice(0, 3).map(({ id, titre, texte }, i) => ({ id, titre, texte, duree: `Mois ${i + 1}` }));
 
@@ -30,67 +21,48 @@ export function Accueil({ B, contact, pages }) {
   const Detail = ({ chemin, children }) => pages?.[chemin] && <p className="lien-detail"><Vers chemin={chemin}>{children}</Vers></p>;
   return (
     <main id="top" className="accueil">
-      {/* hero: scrolling down dives into the star of the symbol and comes out in the light (next section) */}
-      <div className="plonge" data-plonge="">
-        <section className="hero" data-sommaire="Accueil">
-          <div className="wrap hero-grid">
-            <div className="hero-txt">
-              <h1>Trouvons ensemble où l'IA vous fait gagner du&nbsp;temps</h1>
-              <p className="sous">Conseil et formation IA, dans le Vaucluse et alentours. Nous commençons par un audit, puis formons vos équipes et, si besoin, fabriquons vos&nbsp;outils.</p>
-              <div className="hero-cta">
-                <Button asChild><a href="#contact">Parlons de votre projet <span className="fl" aria-hidden="true">→</span></a></Button>
-                <Preuve href="#formation" />
-              </div>
-            </div>
-            <div className="hero-sym" aria-hidden="true">
-              <Scene B={B} nom="fusion-or" poster="fusion-or.webp" plein dpr="2" zoom="1.75" />
+      <section className="hero" data-sommaire="Accueil">
+        <div className="wrap hero-grid">
+          <div className="hero-txt">
+            <h1>Trouvons ensemble où l'IA vous fait gagner du&nbsp;temps</h1>
+            <p className="sous">Conseil et formation IA, dans le Vaucluse et alentours. Nous vous accompagnons pour faire entrer l'IA dans votre entreprise, et restons à vos côtés&nbsp;ensuite.</p>
+            <div className="hero-cta">
+              <Button asChild><a href="#contact">Parlons de votre projet <span className="fl" aria-hidden="true">→</span></a></Button>
+              <Preuve href="#formation" />
             </div>
           </div>
-          <a className="defile" href="#pour-vous"><span className="defile-txt">Défiler</span><span className="defile-trait" aria-hidden="true" /></a>
-          <div className="plonge-voile" aria-hidden="true" />
-        </section>
-      </div>
+          <div className="hero-sym" aria-hidden="true">
+            <Scene B={B} nom="fusion-or" poster="fusion-or.webp" plein dpr="2" zoom="1.75" />
+          </div>
+        </div>
+        <a className="defile" href="#pour-vous"><span className="defile-txt">Défiler</span><span className="defile-trait" aria-hidden="true" /></a>
+      </section>
 
       <section className="pourqui audit-p-sec" id="pour-vous" data-sommaire="Pour vous">
         <div className="wrap audit-p-grid">
-          <h2 className="audit-p-h2">Vous utilisez déjà <Marque B={B} nom="openai">ChatGPT</Marque>&nbsp;?</h2>
+          <h2 className="audit-p-h2">L'IA passe comme un train lancé à pleine&nbsp;vitesse</h2>
           <div className="audit-p-txt">
-            <p>Vous lui posez une question, puis vous recopiez sa réponse ailleurs. Une IA peut aussi faire le travail elle-même, puis vous demander de&nbsp;valider.</p>
-            <p>Que vous dirigiez une entreprise, une équipe, ou que vous soyez indépendant, vous cherchez sans doute à mieux vous en servir pour gagner du temps. Certains de vos concurrents le font déjà. Plus vous attendez, plus le retard sera dur à&nbsp;rattraper.</p>
+            <p>Chaque soir, vous pensez déjà à faire évoluer votre entreprise. Ce train, vous aimeriez le prendre, sans savoir par où&nbsp;monter.</p>
+            <p>Nous vous aidons à comprendre ce que l'IA change chez vous, puis à transformer votre entreprise avec elle, à votre&nbsp;rythme.</p>
           </div>
         </div>
       </section>
 
-      <section className="logiciels" id="logiciels" data-sommaire="Vos logiciels">
-        <div className="wrap logiciels-haut">
-          <h2 className="h2">Nous branchons l'IA sur vos logiciels, ou les remplaçons par des outils à&nbsp;vous</h2>
-          <Defile B={B} />
-        </div>
-        <div className="wrap logiciels-ia">
-          <p className="grand">Nous avons déjà travaillé avec ces IA et ces outils. S'ils sont chez vous, nous vous apprenons à en tirer le meilleur. Sinon, nous choisissons ensemble celui qui convient à votre&nbsp;entreprise.</p>
-          <div className="logiciels-bandes">
-            <Bande B={B} nom="Fournisseurs d'IA" items={fournisseurs} noms />
-            <Bande B={B} nom="Outils d'IA" items={outilsIA} />
-          </div>
-        </div>
-      </section>
-
-      {/* the offers, each once. The view on AI is the partners' (Base Alcoria) */}
-      <Bloc id="offre" nom="Notre offre" titre={<>Ce que nous mettons en place chez&nbsp;vous</>} dessous={
-        <Frise B={B} etapes={OFFRE} courte colonnes={5} />
+      <Bloc id="offre" nom="Notre accompagnement" titre={<>Nous vous accompagnons, et nous&nbsp;restons</>} dessous={
+        <Frise B={B} etapes={ACCOMPAGNEMENT} courte className="frise-phases" />
       }>
-        <p>L'IA transforme tellement une entreprise qu'il faut prendre le temps de réfléchir à la façon de l'y introduire. Notre offre est un parcours, et vous en choisissez les&nbsp;étapes.</p>
+        <p>Certains passent, changent tout à votre place, puis repartent. Nous formons vos équipes à ce que nous mettons en place, et restons à vos côtés quand l'IA&nbsp;évolue.</p>
       </Bloc>
 
       {/* Miralande Conseil is invented */}
-      <Bloc id="audit" nom="L'audit" fond titre={<>D'abord, nous passons du temps avec vous et vos&nbsp;équipes</>} dessous={<>
+      <Bloc id="audit" nom="L'état des lieux" fond titre={<>D'abord, nous passons du temps avec vous et vos&nbsp;équipes</>} dessous={<>
         <DemoAudit B={B} diapo="#4" apercu />
         <p className="lien-detail demo-liens">
-          <a href={`${B}audit/`}>Le détail de l'audit <span aria-hidden="true">→</span></a>
+          <a href={`${B}audit/`}>Le détail de l'état des lieux <span aria-hidden="true">→</span></a>
           <a className="demo-plein" href={`${B}demo/audit/`} target="_blank" rel="noopener">Ouvrir l'exemple en plein écran <span aria-hidden="true">→</span></a>
         </p>
       </>}>
-        <p>Dans vos locaux, nous regardons avec vos équipes les tâches de chaque service. Vous recevez ensuite un rapport d'audit, avec la carte de qui fait quoi, puis la même carte avec l'IA. En voici un&nbsp;exemple.</p>
+        <p>Dans vos locaux, nous regardons avec vos équipes les tâches de chaque service. Vous recevez ensuite un rapport d'état des lieux, avec la carte de qui fait quoi, puis la même carte avec l'IA. En voici un&nbsp;exemple.</p>
       </Bloc>
 
       {/* one symbol per person trained (js/essaim.js); the figures are the ones allowed by .claude/rules/copy.md */}
@@ -111,6 +83,31 @@ export function Accueil({ B, contact, pages }) {
         </div>
       </section>
 
+      {/* a custom tool is a software, a skill is not one (.claude/rules/copy.md, rule 12) */}
+      <Bloc id="outils" nom="Les outils" fond titre={<>Puis nous fabriquons vos outils sur&nbsp;mesure</>} dessous={<>
+        <DemoOutil B={B} apercu />
+        <p className="lien-detail demo-liens">
+          <Vers chemin="outils-sur-mesure/">Comment nous construisons vos outils sur mesure</Vers>
+          <a className="demo-outil-lien" href={`${B}demo/outil/`} target="_blank" rel="noopener">Ouvrir la démo en plein écran <span aria-hidden="true">→</span></a>
+        </p>
+      </>}>
+        <p>{DEFINITIONS.outil} En voici un&nbsp;exemple.</p>
+      </Bloc>
+
+      <section className="logiciels" id="logiciels" data-sommaire="Vos logiciels">
+        <div className="wrap logiciels-haut">
+          <h2 className="h2">Nous nous adaptons à vos logiciels, ou fabriquons les&nbsp;vôtres</h2>
+          <Defile B={B} />
+        </div>
+        <div className="wrap logiciels-ia">
+          <p className="grand">Nous avons déjà travaillé avec ces IA et ces outils. S'ils sont chez vous, nous vous apprenons à en tirer le meilleur. Sinon, nous choisissons ensemble celui qui convient à votre&nbsp;entreprise.</p>
+          <div className="logiciels-bandes">
+            <Bande B={B} nom="Fournisseurs d'IA" items={fournisseurs} noms />
+            <Bande B={B} nom="Outils d'IA" items={outilsIA} />
+          </div>
+        </div>
+      </section>
+
       <section className="moitie" id="donnees" data-sommaire="Vos données">
         <div className="moitie-grid">
           <div className="moitie-txt">
@@ -125,21 +122,10 @@ export function Accueil({ B, contact, pages }) {
         </div>
       </section>
 
-      {/* a custom tool is a software, a skill is not one (.claude/rules/copy.md, rule 12) */}
-      <Bloc id="outils" nom="Les outils" fond titre={<>Puis nous fabriquons vos&nbsp;outils</>} dessous={<>
-        <DemoOutil B={B} apercu />
-        <p className="lien-detail demo-liens">
-          <Vers chemin="outils-sur-mesure/">Comment nous construisons des outils sur mesure</Vers>
-          <a className="demo-outil-lien" href={`${B}demo/outil/`} target="_blank" rel="noopener">Ouvrir la démo en plein écran <span aria-hidden="true">→</span></a>
-        </p>
-      </>}>
-        <p>Un outil sur mesure est un logiciel fait pour votre métier. Vos salariés donnent leurs consignes dans une interface adaptée, et des agents font l'essentiel du travail. En voici un&nbsp;exemple.</p>
-      </Bloc>
-
-      <Bloc id="suivi" nom="Le rapport mensuel" inverse titre={<>Et chaque mois, nous suivons l'IA pour&nbsp;vous</>} dessous={<>
+      <Bloc id="suivi" nom="Le rapport mensuel" fond titre={<>Et nous restons à vos côtés, chaque&nbsp;mois</>} dessous={<>
         <Frise B={B} etapes={MOIS} courte />
       </>}>
-        <p>Nous regardons ce que chaque nouveauté change à ce que nous avons mis en place ensemble. Vous recevez un rapport, et une présentation faite pour votre entreprise. Nous proposons, vous&nbsp;décidez.</p>
+        <p>Chaque mois, nous lisons ce qui sort dans l'IA et regardons ce que chaque nouveauté change à ce que nous avons mis en place ensemble. Vous recevez un rapport, et une présentation faite pour votre entreprise. Nous proposons, vous&nbsp;décidez.</p>
         <Detail chemin="suivi-ia/">Un exemple de rapport mensuel</Detail>
       </Bloc>
 
@@ -168,7 +154,7 @@ export function Accueil({ B, contact, pages }) {
           <h2 className="h2">Les prix</h2>
           <p className="prix-intro">Ce sont des prix d'exemple, et des minimums. Nous chiffrons le vôtre avec vous, selon votre taille et vos&nbsp;besoins.</p>
           <ul className="tarifs">
-            <li><div><h3><a href={`${B}audit/`}>L'audit</a></h3><p>Par exemple, deux jours chez vous, à deux, pour une entreprise d'une dizaine de personnes.</p></div><span className="montant"><small className="des">à partir de</small> 2&nbsp;400&nbsp;€</span></li>
+            <li><div><h3><a href={`${B}audit/`}>L'état des lieux</a></h3><p>Par exemple, deux jours chez vous, à deux, pour une entreprise d'une dizaine de personnes.</p></div><span className="montant"><small className="des">à partir de</small> 2&nbsp;400&nbsp;€</span></li>
             <li><div><h3><a href={L('formation-ia/', 'formation')}>La formation</a></h3><p>Une journée pour un groupe de huit personnes au&nbsp;plus.</p></div><span className="montant"><small className="des">à partir de</small> 1&nbsp;000&nbsp;€<small>/jour</small></span></li>
             <li><div><h3><a href={L('outils-sur-mesure/', 'outils')}>La fabrication de vos outils</a></h3><p>Au temps passé, par jour et par personne qui&nbsp;développe.</p></div><span className="montant"><small className="des">à partir de</small> 800&nbsp;€<small>/jour</small></span></li>
             <li><div><h3><a href={L('suivi-ia/', 'suivi')}>Le rapport de suivi mensuel</a></h3></div><span className="montant"><small className="des">à partir de</small> 300&nbsp;€<small>/mois</small></span></li>

@@ -6,7 +6,7 @@ import { Tete, Bloc, Voisins, Fin } from './Offre.jsx';
 // désigné. Page signée Gabriel, à la première personne. Dans le menu, c'est l'onglet « Vision » : la vision
 // d'Alcoria sur l'IA, dans l'humanité et la société. Elle part de celle de Gabriel, que Tom partage (Tom,
 // 7 décembre 2026) : le titre et le chapeau le disent, en « nous ». Le texte de Gabriel, sous le chapeau, ne se
-// réécrit pas sans lui ; les liens vers l'audit et les outils sur mesure ont son accord (7 décembre 2026). Chaque
+// réécrit pas sans lui ; les liens vers l'état des lieux et les outils sur mesure ont son accord (7 décembre 2026). Chaque
 // bloc renvoie à une partie de l'essai :
 // - j'avais tort sur mon métier : Préambule, II (les ingénieurs qui délèguent leur code), IV et X (tâches plus
 //   simples que nous le pensions). Le chiffre METR de l'essai (II) est laissé de côté : sans lien dans l'essai.

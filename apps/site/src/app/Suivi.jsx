@@ -33,7 +33,7 @@ export function Page({ B, pages }) {
 
       <Bloc id="questions" nom="Vos questions" titre="Vos questions" fond>
         <Faq questions={[
-          { q: 'Faut-il avoir déjà travaillé avec nous ?', r: <p>Il commence après <a href={lien(B, pages, 'audit/', 'audit')}>un audit</a>, même si nous n'avons encore rien mis en place&nbsp;ensemble.</p> },
+          { q: 'Faut-il avoir déjà travaillé avec nous ?', r: <p>Il commence après <a href={lien(B, pages, 'audit/', 'audit')}>un état des lieux</a>, même si nous n'avons encore rien mis en place&nbsp;ensemble.</p> },
           { q: 'Une formation est-elle comprise ?', r: <p>Elle peut l'être, comme une mise à jour de vos outils, selon ce que nous&nbsp;convenons.</p> },
           { q: 'Et la maintenance de vos outils ?', r: <p>Elle n'est pas dans le rapport mensuel. Nous la faisons à un tarif à part, qui dépend de <a href={lien(B, pages, 'outils-sur-mesure/', 'outils')}>l'outil</a>.</p> },
         ]} />

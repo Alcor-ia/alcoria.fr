@@ -6,13 +6,13 @@ const ETAPES = {
   },
   audit: {
     id: 'audit',
-    titre: "L'audit, dans vos locaux",
+    titre: "L'état des lieux, dans vos locaux",
     texte: "Savoir qui fait quoi chez vous, et où l'IA vous fait gagner du temps.",
     lien: 'audit/',
   },
   'rapport-audit': {
     id: 'rapport-audit',
-    titre: "Le rapport d'audit et sa présentation",
+    titre: "Le rapport d'état des lieux et sa présentation",
     texte: "La carte de qui fait quoi, puis la même avec l'IA. Nous choisissons ensemble ce qui vous apporte le plus.",
     lien: 'demo/audit/',
     logos: ['rapport-audit'],
@@ -25,8 +25,8 @@ const ETAPES = {
   },
   outils: {
     id: 'outils',
-    titre: 'Un outil sur mesure, ou un agent',
-    texte: 'Nous le construisons avec vos équipes. Parfois, quelques skills suffisent.',
+    titre: 'Vos outils sur mesure, ou vos agents',
+    texte: 'Nous les construisons avec vos équipes. Parfois, quelques skills suffisent.',
     lien: 'outils-sur-mesure/',
   },
   'formation-outil': {
@@ -37,13 +37,48 @@ const ETAPES = {
   'rapport-mensuel': {
     id: 'rapport-mensuel',
     titre: 'Le rapport mensuel',
-    texte: "Chaque mois, un rapport sur ce qui change dans l'IA, et ce que ça change chez vous.",
+    texte: "Chaque mois, un rapport sur ce qui change dans l'IA, et ce que nous vous proposons d'améliorer chez vous.",
     lien: 'suivi-ia/',
     logos: ['rapport-mensuel'],
   },
 };
 
 export const PARCOURS = Object.values(ETAPES);
+
+export const ACCOMPAGNEMENT = [
+  {
+    id: 'comprendre',
+    duree: "D'abord",
+    titre: "Comprendre ce que l'IA change chez vous",
+    texte: 'Nous venons chez vous écouter chaque service, puis choisissons ensemble ce qui vous apporte le plus.',
+    sous: [
+      { nom: 'Le premier rendez-vous' },
+      { nom: "L'état des lieux, dans vos locaux", lien: '#audit' },
+      { nom: 'Son rapport, et sa présentation', lien: '#audit' },
+    ],
+  },
+  {
+    id: 'mettre-en-place',
+    duree: 'Ensuite',
+    titre: "Mettre l'IA en place avec vos équipes",
+    texte: 'Nous formons vos équipes, et fabriquons avec elles vos outils, pour que personne ne reste de côté.',
+    sous: [
+      { nom: 'La formation', lien: '#formation' },
+      { nom: 'Vos outils sur mesure, ou vos agents', lien: '#outils' },
+      { nom: 'La formation à vos outils', lien: '#outils' },
+    ],
+  },
+  {
+    id: 'rester',
+    duree: 'Chaque mois, dans la durée',
+    titre: 'Rester à vos côtés',
+    texte: "L'IA ne cesse d'évoluer. Nous lisons ce qui sort, et vous proposons de quoi améliorer votre entreprise.",
+    sous: [
+      { nom: 'Le rapport mensuel, et sa présentation', lien: '#suivi' },
+      { nom: 'Vos outils et vos formations remis à jour, si vous le décidez' },
+    ],
+  },
+];
 
 export const NOUVEAUTES = [
   {
@@ -99,20 +134,20 @@ export const NOUVEAUTES = [
 export const DEFINITIONS = {
   formation: "En une journée, chacun comprend ce que l'IA change dans son travail et repart avec une de ses tâches automatisée.",
   skill: "Un skill décrit votre façon de faire une tâche simple, pour que l'IA la refasse comme vous.",
-  outil: "Un outil sur mesure est un logiciel fait pour votre métier, avec une interface adaptée et des agents qui font l'essentiel du travail.",
+  outil: "Un outil sur mesure est un logiciel fait pour votre métier, avec une interface adaptée. Des agents y prennent les tâches répétitives que personne n'aime faire.",
   agent: "Un agent reçoit une tâche et la mène jusqu'au bout, dans les logiciels que vous utilisez déjà.",
   rapport: ETAPES['rapport-mensuel'].texte,
   donnees: "Au-delà du RGPD, vous fixez le contrôle sur vos données, et nous sécurisons les agents en conséquence.",
 };
 
 export const ANNONCES = {
-  audit: "Voici un exemple de rapport d'audit",
+  audit: "Voici un exemple de rapport d'état des lieux",
   outil: "Voici une démo interactive d'un outil que nous pourrions développer pour vous",
 };
 
 const CHOIX = {
   id: 'rapport-audit',
-  titre: "En nous basant sur le rapport d'audit, nous choisissons ensemble :",
+  titre: "En nous basant sur le rapport d'état des lieux, nous choisissons ensemble :",
   lien: ETAPES['rapport-audit'].lien,
   lienTexte: ANNONCES.audit,
   logos: ETAPES['rapport-audit'].logos,
@@ -152,12 +187,12 @@ export const BRANCHE_LEGERE = {
     },
     {
       id: 'agent',
-      titre: 'Un agent branché sur vos logiciels',
+      titre: 'Un agent dans vos logiciels',
       texte: 'Un agent du marché travaille dans les outils que vous gardez.',
     },
   ],
   sortie: {
-    titre: 'Un agent au quotidien',
+    titre: 'Les agents IA',
     texte: 'Ce que fait un agent, et comment nous le déployons chez vous.',
     lien: 'agent-ia/',
   },
@@ -176,8 +211,8 @@ export const DEPLOIEMENT_AGENT = {
     },
     {
       id: 'acces',
-      titre: 'Branché sur vos logiciels, internes et externes',
-      texte: 'Avec des accès sécurisés, limités à ce dont sa tâche a besoin. Il peut alors reprendre une bonne part du travail.',
+      titre: "Il s'adapte à vos logiciels, internes et externes",
+      texte: 'Avec des accès sécurisés, limités à ce dont sa tâche a besoin. Il reprend alors les tâches répétitives.',
       logos: ['cadenas', 'gmail', 'slack', 'odoo'],
     },
     {

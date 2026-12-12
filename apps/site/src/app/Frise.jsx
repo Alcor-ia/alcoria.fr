@@ -4,6 +4,7 @@ import { Logo } from './Logos.jsx';
 // etapes: [{ id, titre, texte, lien, logos, duree }] (the format of commun.js).
 //   lien: an address from the root of the site ('audit/'), an anchor ('#audit') or a full URL.
 //   logos: ids of public/logos/. duree: a short mark above the line (« Mois 1 »).
+//   sous: [{ nom, lien }], the smaller steps a step gathers, listed under its text.
 // On a computer the steps run in rows of three, read from left to right; courte: one row of `colonnes` steps.
 // On a phone the steps stack (pile); pile={false}: one row that the scroll moves sideways while it stays pinned.
 // sortie: { lien, texte }, the line ends on an arrow and a link to another page.
@@ -26,6 +27,7 @@ function Etape({ B, e, T }) {
       {e.duree && <p className="frise-duree">{e.duree}</p>}
       {logos && <p className="frise-logos" data-nb={e.logos.length}>{e.logos.map(id => <Logo B={B} key={id} id={id} />)}</p>}
       {e.texte && <p>{e.texte}</p>}
+      {e.sous && <ul className="frise-sous">{e.sous.map(x => <li key={x.nom}>{x.lien ? <a href={adresse(B, x.lien)}>{x.nom}</a> : x.nom}</li>)}</ul>}
       {e.lienTexte && <p className="frise-lien"><a href={adresse(B, e.lien)}>{e.lienTexte}<span aria-hidden="true">&nbsp;→</span></a></p>}
     </li>
   );

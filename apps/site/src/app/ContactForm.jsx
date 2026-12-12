@@ -14,7 +14,7 @@ const mailto = d => `mailto:${ADRESSE}?subject=${encodeURIComponent(`Message de 
 // the first sentence of the message when the visitor comes from a button of an offer page (?demande=<key>, set by
 // Contact in Offre.jsx): the visitor's own words, which he completes or replaces
 export const DEMANDES = {
-  audit: 'Bonjour, je souhaite un audit de mon entreprise.',
+  audit: 'Bonjour, je souhaite un état des lieux de mon entreprise.',
   formation: "Bonjour, je souhaite une formation à l'IA pour mon équipe.",
   outils: 'Bonjour, je souhaite un outil sur mesure.',
   agent: 'Bonjour, je souhaite confier une tâche à un agent.',

@@ -1095,3 +1095,17 @@ p + .film-donnees { margin-top: clamp(22px, 2.4vw, 2.125rem); }
 @media (prefers-reduced-motion: reduce) { .demo-apres { animation: none; opacity: 0; } }
 @media (max-width: 700px) { .demo-audit + .demo-apercu { display: block; } }
 @media (max-width: 900px) { .demo-outil + .demo-apercu { display: block; } }
+
+/* the accompaniment of the landing (Accueil.jsx#offre): three times, each with the steps it gathers; the last one
+   runs on, the line going on past it */
+.frise .frise-sous { list-style: none; margin: 16px 0 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.frise .frise-sous li:nth-child(n) { grid-column: auto; }
+.frise .frise-sous li { counter-increment: none; padding: 0 0 0 18px; font: 600 clamp(.95rem, 1.05vw, 1.05rem)/1.3 var(--f-texte); color: var(--encre); background: none; }
+.frise.frise .frise-sous li:nth-child(n)::before { content: ""; position: absolute; left: 2px; top: .55em; width: 7px; height: 7px; border: 0; border-radius: 50%; background: var(--or); transform: none; }
+.frise .frise-sous li::after { content: none; }
+.frise .frise-sous a { color: inherit; text-decoration: underline; text-decoration-color: var(--trait); text-underline-offset: 3px; }
+.frise .frise-sous a:hover { text-decoration-color: var(--or); }
+.frise-phases h3 { font-size: clamp(1.3rem, 1.8vw, 1.75rem); max-width: 14em; }
+.frise-phases > li:last-child h3 { color: var(--encre); }
+.frise-phases .frise-duree { text-transform: none; }
+@media (min-width: 1000px) { .frise-phases > li:last-child { background-size: calc(100% - var(--n)) 2px; } }

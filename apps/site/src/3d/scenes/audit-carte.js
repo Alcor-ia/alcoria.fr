@@ -39,7 +39,7 @@ const B_OUT = [8.9, 9.45], TOOLS_DOWN = [9.05, 9.75], A_IN = [9.35, 10.0];
 export const meta = {
   video: { zoom: 1.1 },
   title: 'Audit — la carte de qui fait quoi',
-  section: "l'audit : la carte d'aujourd'hui, puis la même avec l'IA",
+  section: "l'état des lieux : la carte d'aujourd'hui, puis la même avec l'IA",
   duration: T,
   loop: true,
   poster: 7.4,                                            // les outils floqués, documents en route

@@ -11,8 +11,8 @@ import { DEFINITIONS, ANNONCES, CONSTRUCTION_OUTIL, BRANCHE_LEGERE } from './com
 export const page = {
   chemin: 'outils-sur-mesure/',
   titre: "Des outils d'IA sur mesure pour votre entreprise",
-  fil: 'Les outils sur mesure',
-  description: "Un logiciel fait pour votre métier, avec une interface adaptée et des agents d'IA qui font l'essentiel du travail. Fabriqué près d'Avignon par Alcoria.",
+  fil: 'Vos outils sur mesure',
+  description: "Un logiciel fait pour votre métier, avec une interface adaptée et des agents d'IA qui prennent les tâches répétitives. Fabriqué près d'Avignon par Alcoria.",
   brouillon: false,
   offre: 'journee-conseil',
 };
@@ -36,7 +36,7 @@ export function Page({ B, pages }) {
         intro={DEFINITIONS.outil}
         scene={{ nom: 'offre-outils', poster: 'offre-outils.webp' }} />
 
-      <Bloc id="interface" nom="L'interface" titre={<>Une interface adaptée, branchée sur vos&nbsp;logiciels</>} dessous={<Defile B={B} />}>
+      <Bloc id="interface" nom="L'interface" titre={<>Une interface adaptée à votre métier et à vos&nbsp;logiciels</>} dessous={<Defile B={B} />}>
         <p>Vos équipes y trouvent le nécessaire pour adapter le travail des agents et prendre les bonnes décisions au bon&nbsp;moment.</p>
         <p>Ceux qui ne vous conviennent plus, nous les remplaçons par des outils à&nbsp;vous.</p>
       </Bloc>
@@ -84,7 +84,7 @@ export function Page({ B, pages }) {
         'journee-conseil',
       ]]} />
 
-      <Suite href={lien(B, pages, 'suivi-ia/', 'suivi')}>Et chaque mois, nous suivons l'IA pour&nbsp;vous</Suite>
+      <Suite href={lien(B, pages, 'suivi-ia/', 'suivi')}>Et nous restons à vos côtés, chaque&nbsp;mois</Suite>
 
       <Fin B={B} demande="outils" bouton="Parlons de votre outil" titre={<>Dites-nous quel outil vous&nbsp;manque</>} />
     </main>

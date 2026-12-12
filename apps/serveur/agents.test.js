@@ -103,7 +103,7 @@ test('MCP : outils, offre, pages', async () => {
   const noms = (await appel('tools/list', {})).result.tools.map(t => t.name);
   expect(noms).toEqual(['prestations', 'lire_page', 'contacter']);
   const offre = (await appel('tools/call', { name: 'prestations', arguments: {} })).result.content[0].text;
-  expect(offre).toContain("Audit d'entreprise");
+  expect(offre).toContain("État des lieux d'entreprise");
   expect(offre).toContain('2 400 € HT');
   expect((await appel('tools/call', { name: 'lire_page', arguments: { chemin: '/audit/' } })).result.content[0].text).toBe('# Audit\n');
   expect((await appel('tools/call', { name: 'lire_page', arguments: { chemin: '/nulle-part/' } })).result.isError).toBe(true);

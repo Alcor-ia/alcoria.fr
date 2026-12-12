@@ -28,7 +28,6 @@ const A_TRANCHER = {
   copies: [
     'apps/site/src/app/Formation.jsx|DEFINITIONS.formation',
     'apps/site/src/app/Formation.jsx|PARCOURS.formation.texte',
-    'apps/site/src/app/Accueil.jsx|DEFINITIONS.outil',
     'apps/site/src/app/Accueil.jsx|PARCOURS.rapport-audit.texte',
     'apps/site/src/app/Outils.jsx|DEFINITIONS.outil',
   ],
@@ -36,7 +35,7 @@ const A_TRANCHER = {
   suites: ['donnees-ia/', 'suivi-ia/'],
 };
 const PROPRES_AU_FILM = [
-  "un exemple de rapport d'audit, pour un cabinet inventé",
+  "un exemple de rapport d'état des lieux, pour un cabinet inventé",
   "un éditeur de rapports à essayer, avec les données d'un cabinet inventé",
 ];
 

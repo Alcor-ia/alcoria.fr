@@ -73,7 +73,7 @@ export function Page({ B, pages }) {
           ['Une journée de formation', <>Pour un groupe de 8 personnes au plus, que nous venions à un ou à deux. Le skill de chacun est&nbsp;compris.</>, 'formation-intra'],
         ]} />
 
-      <Suite href={outils}>Puis nous fabriquons vos&nbsp;outils</Suite>
+      <Suite href={outils}>Puis nous fabriquons vos outils sur&nbsp;mesure</Suite>
 
       <Fin B={B} demande="formation" bouton="Demander une formation" titre={<>Dites-nous qui vous voulez&nbsp;former</>} />
     </main>
