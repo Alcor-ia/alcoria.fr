@@ -87,8 +87,8 @@ export const ACCOMPAGNEMENT = [
     texte: "L'IA transforme la société à une vitesse folle. Pour que votre entreprise suive, nous vous accompagnons sur le long terme.",
     lien: { nom: 'Le rapport mensuel', texte: "Chaque mois, vous recevez les nouveautés de l'IA, triées pour votre entreprise.", icone: 'rapport-mensuel', chemin: 'suivi-ia/', ancre: 'suivi' },
     branches: [
-      { nom: 'Vous nous confiez toute la partie IA', icone: 'cle' },
-      { nom: 'Ou vous faites évoluer vos outils vous-mêmes', icone: 'reglages' },
+      { nom: 'Vous nous confiez toute la partie IA', texte: 'Nous appliquons les nouveautés pour votre entreprise.', icone: 'cle' },
+      { nom: 'Ou vous faites évoluer vos outils vous-mêmes', texte: 'Nous vous tenons informés, et vos équipes prennent le relais sur la transformation.', icone: 'reglages' },
     ],
   },
 ];

@@ -1192,6 +1192,7 @@ a.acc-br:hover h4 span, a.acc-br:focus-visible h4 span { transform: translateX(.
   .acc-bulles li:nth-child(5) { margin-right: 4.2em; }
   .acc-branches { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: calc(2 * var(--g2)); }
   .acc-branches li:nth-child(odd) .acc-br { flex-direction: row-reverse; text-align: right; }
+  .acc-branches li:nth-child(odd) .acc-br > div { display: flex; flex-direction: column; align-items: flex-end; }
   .acc-branches li:nth-child(odd) .acc-ico { margin-inline: calc(var(--ih) * (.94 - var(--r))) calc(var(--ih) * -.1); }
 }
 
