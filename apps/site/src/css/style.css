@@ -1137,10 +1137,12 @@ p + .film-donnees { margin-top: clamp(22px, 2.4vw, 2.125rem); }
 .acc-pas:last-child { padding-bottom: calc(var(--bas) + 3rem); }
 .acc-pas:last-child::after { -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 6rem), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 6rem), transparent); }
 
-.acc-origine { --d: calc(var(--ew) * .18333); }
-.acc-eclat { display: block; width: var(--ew); max-width: none; height: auto; margin: 0 0 6px calc(2 * var(--xi) - 100cqw - var(--pg)); clip-path: ellipse(calc(3.6% + var(--f) * 50%) calc(9.8% + var(--f) * 50%) at 50% 50%); }
-.acc-eclat path { stroke: var(--encre); stroke-width: 1.6; }
-.acc-eclat circle { fill: var(--encre); }
+/* the night panel of the burst: it opens like a film gate as the scroll reaches it, and the line leaves its lower
+   edge, under the light that runs down the middle of the scene (on a phone the line follows the edge to the left) */
+.acc-origine { --fb: 1; --d: calc(100cqw / var(--fb)); }
+.acc-bang { width: 100cqw; aspect-ratio: var(--fb); margin: 0 0 clamp(20px, 2.4vw, 2.4rem) calc(-1 * var(--pg)); background: var(--nuit); clip-path: inset(calc((1 - var(--f)) * 40%) 0); }
+.acc-bang .scene { width: 100%; height: 100%; }
+.acc-origine::after { content: ""; position: absolute; left: calc(var(--xi) - 1px); top: var(--d); width: calc(50cqw - var(--xi) + 2px); height: 2px; background: var(--encre); }
 
 .acc-vous { --bas: 30px; }
 .acc-point { --haut: clamp(84px, 8vw, 8rem); }
@@ -1178,7 +1180,9 @@ a.acc-br:hover h4 span, a.acc-br:focus-visible h4 span { transform: translateX(.
 @media (min-width: 900px) {
   .acc { --xi: 50%; --xq: calc(50% - 4.5rem); --pg: 0px; --g2: clamp(36px, 4.4vw, 4.5rem); --ew: min(100cqw, 62rem); max-width: 80rem; margin-inline: auto; }
   .acc-pas { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: calc(2 * var(--g2)); align-items: start; }
-  .acc-eclat { grid-column: 1 / -1; justify-self: center; margin: 0; }
+  .acc-origine { --fb: 2.35; }
+  .acc-origine::after { content: none; }
+  .acc-bang { grid-column: 1 / -1; margin-left: 0; }
   .acc-txt { position: relative; grid-column: 2; }
   .acc-origine .acc-txt { grid-column: 1 / -1; justify-self: center; text-align: center; padding: 10px 24px 16px; background: var(--papier); }
   .acc-vous .acc-txt, .acc-besoins .acc-txt, .acc .acc-quai { grid-column: 1; justify-self: end; text-align: right; }

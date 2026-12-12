@@ -14,9 +14,10 @@ import * as offreSuivi from '../3d/scenes/offre-suivi.js';
 import * as offreDonnees from '../3d/scenes/offre-donnees.js';
 import * as introuvable from '../3d/scenes/introuvable.js';
 import * as vision from '../3d/scenes/vision.js';
+import * as bigBang from '../3d/scenes/big-bang.js';
 
 const SCENES = { 'fusion-or': fusionOr, 'modeles-locaux': modelesLocaux, 'audit-carte': auditCarte, 'agent-logiciels': agentLogiciels, 'agent-anatomie': agentAnatomie,
-  'offre-formation': offreFormation, 'offre-outils': offreOutils, 'offre-suivi': offreSuivi, 'offre-donnees': offreDonnees, introuvable, vision };
+  'offre-formation': offreFormation, 'offre-outils': offreOutils, 'offre-suivi': offreSuivi, 'offre-donnees': offreDonnees, introuvable, vision, 'big-bang': bigBang };
 
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));

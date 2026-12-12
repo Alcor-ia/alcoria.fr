@@ -1,9 +1,10 @@
 import { ACCOMPAGNEMENT } from './commun.js';
 import { Fin, lien } from './Offre.jsx';
+import { Scene } from './Scene.jsx';
 import tailles from './logos-tailles.json';
 
-// The accompaniment as one drawing read from top to bottom, with a single line. AI is the ink line: it bursts at
-// the top. The reader stands beside it with his questions; at the audit a gold curve leaves his point and joins the
+// The accompaniment as one drawing read from top to bottom, with a single line. AI is the ink line: it comes out of
+// the night panel at the top, where a 3D scene shows its burst over the world (3d/scenes/big-bang.js). The reader stands beside it with his questions; at the audit a gold curve leaves his point and joins the
 // line, which is gold from there on (the reader, with us) and runs past the last step. The line follows the scroll
 // (js/schema.js). Styles: .acc-* in css/style.css.
 // A step is a title; what it leads to is an icon and a title, linked as a whole, with no line and no sentence.
@@ -12,19 +13,6 @@ import tailles from './logos-tailles.json';
 // the still picture by js/schema.js. The symbol stays on the two reports only.
 // The landing shows it under its hero (links to its own sections); /accompagnement/ is the page of the menu's
 // « L'offre » (links to the offer pages).
-
-const RAYONS = Array.from({ length: 36 }, (_, i) => {
-  const a = (i * Math.PI) / 18, l = [1, .42, .68, .3, .86, .5][i % 6];
-  const x = Math.cos(a), y = Math.sin(a), bord = 1 / Math.hypot(x / 290, y / 104);
-  return [x * 22, y * 22, x * (22 + (bord - 22) * l), y * (22 + (bord - 22) * l)].map(v => v.toFixed(1));
-});
-
-const Eclat = () => (
-  <svg className="acc-eclat" viewBox="-300 -110 600 220" aria-hidden="true" data-trace>
-    {RAYONS.map(([x1, y1, x2, y2], i) => <path key={i} d={`M${x1} ${y1}L${x2} ${y2}`} pathLength="1" />)}
-    <circle r="9" />
-  </svg>
-);
 
 const Montee = () => (
   <svg className="acc-montee" viewBox="0 0 40 100" preserveAspectRatio="none" aria-hidden="true" data-trace>
@@ -51,7 +39,7 @@ export function Accompagnement({ B, vers }) {
     <ol className="acc" data-schema>
       {ACCOMPAGNEMENT.map((e, i) => (
         <li key={e.id} className={`acc-pas acc-${e.id}${i > 1 ? ' acc-avec' : ''}`} data-trace>
-          {i === 0 && <Eclat />}
+          {i === 0 && <div className="acc-bang" data-trace="200" data-seuil=".92"><Scene B={B} nom="big-bang" poster="big-bang.webp" differe /></div>}
           {i === 2 && <><span className="acc-quai-pt" /><Montee /></>}
           {i > 1 && <span className="acc-point" data-point />}
           <div className="acc-txt">
