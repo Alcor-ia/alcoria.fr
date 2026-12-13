@@ -48,8 +48,8 @@ export const PARCOURS = Object.values(ETAPES);
 export const ACCOMPAGNEMENT = [
   {
     id: 'origine',
-    titre: "L'IA est là",
-    texte: "Elle transforme notre société de façon frénétique.",
+    titre: 'Les machines savent maintenant raisonner',
+    texte: "Ce changement bouleverse la société et l'économie, à une vitesse vertigineuse.",
   },
   {
     id: 'vous',

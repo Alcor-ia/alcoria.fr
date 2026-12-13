@@ -26,8 +26,8 @@ const FILM = {
   // when the usual place cuts it. plaque: a plan filmed from the audit example. etape: the mark it fills.
   plans: [
     { de: 4.2, a: 9.2, scene: 'audit-carte', temps: [0.6, 3.95], premier: true,
-      titre: `L’IA est${NB}là`,
-      texte: `Elle transforme notre société de façon${NB}frénétique.` },
+      titre: `Les machines savent maintenant${NB}raisonner`,
+      texte: `Ce changement bouleverse la société et l’économie, à une vitesse${NB}vertigineuse.` },
     { de: 9.2, a: 14.4, logos: true,
       titre: `Vos logiciels, nous les connaissons et y intégrons${NB}l’IA`,
       texte: `Vous utilisez peut-être déjà ces IA et ces${NB}outils.` },
