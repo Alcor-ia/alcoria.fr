@@ -111,7 +111,7 @@ Source : `commun.js:DEFINITIONS` (`outil`), `commun.js:ANNONCES`, `commun.js:CON
 ### Vos logiciels (nous les connaissons et y intégrons l'IA)
 Source : `logos.js` et `Logos.jsx` (bandes `Defile`, `Bande`).
 - `Formation.jsx#ia` (bandes « Fournisseurs d'IA » et « Outils d'IA »).
-- `Outils.jsx#interface` (bande `Defile`), `Outils.jsx#questions` (CRM, ERP), `Agent.jsx#questions`, `Agent.jsx#marche` (`agents-connus.js:AGENTS`), `Agent.jsx#anatomie` (`AgentSchema.jsx`).
+- `Outils.jsx#interface` (bande `Defile`), la carte « Vos outils sur mesure et vos agents » du schéma de l'accompagnement (`Accompagnement.jsx#schema`, `Accueil.jsx#offre` : la même bande `Defile` en haut de la carte, et les bandes « Fournisseurs d'IA » et « Outils d'IA »), `Outils.jsx#questions` (CRM, ERP), `Agent.jsx#questions`, `Agent.jsx#marche` (`agents-connus.js:AGENTS`), `Agent.jsx#anatomie` (`AgentSchema.jsx`).
 - `Pages.jsx` (À propos : « Des outils qui vous appartiennent »).
 - `tools/video-partage.js` (plan des logos), `src/3d/scenes/agent-logiciels.js`.
 
@@ -140,10 +140,10 @@ Source : `commun.js:DEFINITIONS` (`rapport`), l'étape `rapport-mensuel` de `com
 - Règles : `.claude/rules/copy.md` (règle 17, le nom « rapport mensuel »), `.claude/product-marketing.md`.
 
 ### Vos données (gouvernance, hébergement, agents sécurisés)
-Source : `commun.js:DEFINITIONS` (`donnees`) ; le film `public/v/film-donnees.mp4` (un seul, posé par `FilmDonnees.jsx` sur `Donnees.jsx#film` et `Outils.jsx#technique` ; il a remplacé le schéma sur ces deux pages : Tom, 11 décembre 2026, « met le en prod à la place du schéma des données ») ; le schéma `public/schema-donnees/donnees.json` (un seul exemple en quatre étapes et la phrase qui le suit, `suite`), dessiné par `public/schema-donnees/schema.js` sur la diapo `public/demo/audit/index.html#s-donnees`. Le film raconte la même chose avec une voix : son texte est dans `apps/site/tools/film-blender/minutage.py` (`TEXTE`), validé par Tom ; le changer demande de réenregistrer la voix et de refaire le rendu. Les techniques de `/outils-sur-mesure/` (les seules confirmées par Tom) sont dans `Outils.jsx#questions`.
+Source : `commun.js:DEFINITIONS` (`donnees`) ; le film `public/v/film-donnees.mp4` (un seul, posé par `FilmDonnees.jsx` sur `Donnees.jsx#film`, `Outils.jsx#technique` et, en aperçu, dans la carte « La gouvernance et la sécurité de vos données » du schéma de l'accompagnement, `Accompagnement.jsx#schema` et `Accueil.jsx#offre` ; il a remplacé le schéma sur ces deux pages : Tom, 11 décembre 2026, « met le en prod à la place du schéma des données ») ; le schéma `public/schema-donnees/donnees.json` (un seul exemple en quatre étapes et la phrase qui le suit, `suite`), dessiné par `public/schema-donnees/schema.js` sur la diapo `public/demo/audit/index.html#s-donnees`. Le film raconte la même chose avec une voix : son texte est dans `apps/site/tools/film-blender/minutage.py` (`TEXTE`), validé par Tom ; le changer demande de réenregistrer la voix et de refaire le rendu. Les techniques de `/outils-sur-mesure/` (les seules confirmées par Tom) sont dans `Outils.jsx#questions`.
 - `Accueil.jsx#offre` (la branche « La gouvernance et la sécurité de vos données »).
 - `Donnees.jsx` en entier : `Donnees.jsx#entreprise`, `Donnees.jsx#film`, `Donnees.jsx#questions`.
-- `Outils.jsx#technique` (le même film), `Agent.jsx#questions` (« Où vont vos données ? »), l'étape `maintenance` de `commun.js:DEPLOIEMENT_AGENT`, `Formation.jsx#questions` (« Sur quelle IA formez-vous ? »).
+- `Outils.jsx#technique` (le même film), `Accompagnement.jsx#schema` et `Accueil.jsx#offre` (le même film, en aperçu dans la carte des données), `Agent.jsx#questions` (« Où vont vos données ? »), l'étape `maintenance` de `commun.js:DEPLOIEMENT_AGENT`, `Formation.jsx#questions` (« Sur quelle IA formez-vous ? »).
 - `offres.js:OFFRES`, `ContactForm.jsx:DEMANDES`, `site.config.json:prestations`, `apps/site/agents/fichiers.js`.
 - `tools/video-partage.js` (plan « Vous gardez la main… »), `src/3d/scenes/modeles-locaux.js`, `src/3d/scenes/offre-donnees.js`.
 - À ne pas confondre : `Legal.jsx` parle des données du site, pas de celles du client.

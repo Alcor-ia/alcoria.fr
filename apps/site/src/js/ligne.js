@@ -5,17 +5,8 @@
 // one stroke, its star) and runs into the progress bar of the form. Elsewhere it fades under the last step. The scroll
 // draws it, back and forth; once it reaches the contact, the signature and the way into the bar play as one timed gesture. Under reduced motion it is drawn whole. Its colours and widths are those of css/style.css (.acc-ligne).
 import { vue, suit } from './vue.js';
+import { el, bruit, lisse, d } from './plume.js';
 
-const ns = 'http://www.w3.org/2000/svg';
-const el = (nom, attrs, parent) => {
-  const e = document.createElementNS(ns, nom);
-  for (const k in attrs) e.setAttribute(k, attrs[k]);
-  parent?.append(e);
-  return e;
-};
-const bruit = (s, g) => Math.sin(s * .011 + g) * .55 + Math.sin(s * .029 + g * 2.7) * .3 + Math.sin(s * .067 + g * 5.1) * .15;
-const lisse = t => t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t);
-const d = pts => pts.length < 2 ? '' : pts.map(([x, y, leve], i) => `${i && !leve ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`).join('');
 const seme = (pts, pas) => pts.flatMap((p, i) => {
   if (!i) return [p];
   const q = pts[i - 1], n = Math.max(1, Math.ceil(Math.hypot(p[0] - q[0], p[1] - q[1]) / pas));

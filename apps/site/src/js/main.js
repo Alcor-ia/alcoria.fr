@@ -6,6 +6,7 @@ import './sommaire.js';
 import './frise.js';
 import './schema.js';
 import './ligne.js';
+import './cartes.js';
 import './agent-schema.js';
 import './demo-echelle.js';
 import './faq.js';

@@ -1138,7 +1138,17 @@ p + .film-donnees { margin-top: clamp(22px, 2.4vw, 2.125rem); }
 .acc-suite, .acc-liste { row-gap: var(--e2); }
 .acc { --cg: clamp(14px, 1.4vw, 1.25rem); --ct: calc(var(--cp) + var(--is) * .5); --cp: clamp(18px, 1.9vw, 1.75rem); }
 .acc-liste { gap: var(--cg); }
-.acc-liste > li, .acc-suite > .acc-br { position: relative; padding: var(--cp); background: #faf9f6; border: 1px solid var(--trait); border-radius: 18px; }
+.acc-liste > li, .acc-suite > .acc-br { position: relative; isolation: isolate; padding: var(--cp); background: #faf9f6; border: 1px solid var(--trait); border-radius: 18px;
+  box-shadow: 0 1px 1px rgba(21,21,20,.03), 0 3px 6px -2px rgba(21,21,20,.05), 0 10px 20px -8px rgba(21,21,20,.07), 0 24px 40px -20px rgba(21,21,20,.08); }
+/* with the script the outline is a pen's (js/cartes.js): the drawn shape carries the fill and the stroke, the box keeps the shadow */
+.acc-liste > li.acc-cadre-js, .acc-suite > .acc-br.acc-cadre-js { background: none; border-color: transparent; }
+.acc-cadre { position: absolute; z-index: -1; inset: -1px; width: calc(100% + 2px); height: calc(100% + 2px); overflow: visible; pointer-events: none; }
+.acc-cadre path { fill: #faf9f6; stroke: rgba(21,21,20,.46); stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .acc-liste > li:has(a), .acc-suite > .acc-br:has(a) { transition: transform .2s ease-out, box-shadow .2s ease-out; }
+  .acc-liste > li:has(a):hover, .acc-suite > .acc-br:has(a):hover { transform: translateY(-2px);
+    box-shadow: 0 1px 1px rgba(21,21,20,.03), 0 5px 9px -3px rgba(21,21,20,.06), 0 16px 28px -10px rgba(21,21,20,.09), 0 34px 52px -24px rgba(21,21,20,.11); }
+}
 .acc-liste > li::before, .acc-suite > .acc-br::before { content: ""; position: absolute; top: var(--ct); left: calc(var(--xi) - var(--pg) - 1px); width: calc(var(--pg) - var(--xi)); height: 2px; margin-top: -1px; background: var(--or); }
 .acc-liste > li::after, .acc-suite > .acc-br::after { content: ""; position: absolute; top: calc(var(--ct) - 4px); left: -5px; width: 8px; height: 8px; border-radius: 50%; background: var(--or); }
 .acc-liste > li::before, .acc-liste > li::after, .acc-suite > .acc-br::before, .acc-suite > .acc-br::after { transition: opacity .5s var(--ease); }
@@ -1154,7 +1164,22 @@ p + .film-donnees { margin-top: clamp(22px, 2.4vw, 2.125rem); }
 .acc-br { display: grid; grid-template-columns: calc(var(--ih) * .72) minmax(0, 1fr); column-gap: var(--gi); align-items: start; color: var(--encre); text-decoration: none; }
 .acc-br > .acc-ico { grid-row: 1; align-self: center; }
 .acc-br > h4 { grid-row: 1; grid-column: 2; align-self: center; }
-.acc-br > :not(.acc-ico, h4) { grid-column: 2; }
+.acc-br > :not(.acc-ico, h4, .acc-cadre) { grid-column: 2; }
+.acc-br > .logos3d, .acc-br > .film-donnees { grid-column: 1 / -1; }
+.acc-br-logos > .logos3d { grid-row: 1; margin: 0 calc(-1 * var(--cp)) var(--e2); overflow: clip; font-size: clamp(8.5px, .78vw, .72rem); }
+.acc-br-logos > .acc-ico, .acc-br-logos > h4 { grid-row: 2; }
+.acc-br > .acc-ia { grid-column: 1 / -1; display: grid; gap: 2px; margin: var(--e1) -4px 0; }
+.acc-ia .bande { gap: 0 clamp(4px, .8vw, .75rem); font-size: clamp(6.6px, .66vw, .62rem); }
+.acc-br > .film-donnees { --cadre: 6px; margin-top: var(--e1); border-radius: 12px; overflow: hidden; }
+.acc-br > .film-donnees video { border-radius: 7px; }
+.acc-br > .film-donnees .film-jouer { border-radius: 7px; }
+.acc-br > .film-donnees .film-titre { max-width: 78%; font-size: clamp(.62rem, 4.4cqw, 1.5rem); }
+.acc-br > .film-donnees .film-barre { font-size: clamp(.66rem, 2.6cqw, .9rem); }
+@media (prefers-reduced-motion: reduce) {
+  .acc-br-logos > .logos3d { -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+  .acc-br-logos .logos3d-rang { width: max-content; }
+  .acc-br-logos .logos3d-suite { flex-wrap: nowrap; justify-content: flex-start; padding-inline: 0 1.5em; }
+}
 .acc-voir { display: block; width: fit-content; margin-top: .5em; font-weight: 600; font-size: clamp(.98rem, 1.1vw, 1.1rem); color: var(--encre); text-decoration: none; }
 .acc-voir span { display: inline-block; transition: transform .45s var(--ease); }
 .acc-voir:hover span, .acc-voir:focus-visible span { transform: translateX(4px); }
@@ -1186,8 +1211,16 @@ p + .film-donnees { margin-top: clamp(22px, 2.4vw, 2.125rem); }
   .acc-suite:has(> .acc-choix) > .acc-br { grid-column: 2; grid-row: 1; margin-top: calc(var(--h3) * .54 - var(--is) / 2 - var(--cp)); }
   .acc-suite > .acc-choix { grid-column: 1 / -1; grid-row: 2; margin-top: var(--e1); }
   .acc-suite:has(> .acc-choix) > .acc-liste { grid-column: 1 / -1; grid-row: 3; }
-  .acc-suite > .acc-liste { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .acc-liste > li:nth-child(even)::before { left: calc(-1 * var(--cg) - 1px); width: var(--cg); }
+  .acc-suite > .acc-liste { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: dense; }
+  .acc-liste > li:nth-child(even of :not(.acc-large))::before { left: calc(-1 * var(--cg) - 1px); width: var(--cg); }
+  /* a card that shows something takes the whole row: its text on the left, what it shows on the right */
+  .acc-liste > .acc-large { grid-column: 1 / -1; }
+  .acc-large > .acc-br { grid-template-columns: calc(var(--ih) * .72) minmax(0, 1fr) auto; grid-template-rows: repeat(5, auto) 1fr; }
+  .acc-large > .acc-br > .acc-ia { grid-column: 3; grid-row: 2 / -1; align-self: center; margin: 0 0 0 var(--gi); }
+  .acc-large > .acc-br-film { grid-template-columns: calc(var(--ih) * .72) minmax(0, 1fr) minmax(0, 21rem); grid-template-rows: auto auto 1fr; }
+  .acc-large > .acc-br > .film-donnees { grid-column: 3; grid-row: 1 / -1; margin: 0; }
+  .acc-large > .acc-br-logos > .logos3d { font-size: clamp(10px, .92vw, .875rem); }
+  .acc-large .acc-ia .bande { font-size: clamp(7px, .6vw, .56rem); flex-wrap: nowrap; }
   .acc-suite > .acc-br::before { left: calc(-1 * var(--cg) - 1px); width: var(--cg); }
 }
 

@@ -11,10 +11,10 @@ export function Logo({ B = '', id, nom = NOMS[id] }) {
   return <img src={`${B}logos/${id}.webp`} alt="" title={nom} width={l} height={h} loading="lazy" decoding="async" style={{ width: `${l / 16}em` }} />;
 }
 
-/** the software a company already has, in three rows that drift sideways; their names are read aloud once.
+/** the software a company already has, in rows that drift sideways (three, or `rangs`); their names are read aloud once.
     Styles: .logos3d */
-export function Defile({ B = '', items = logiciels }) {
-  const rangs = [0, 1, 2].map(r => items.filter((_, i) => i % 3 === r));
+export function Defile({ B = '', items = logiciels, rangs: n = 3 }) {
+  const rangs = Array.from({ length: n }, (_, r) => items.filter((_, i) => i % n === r));
   return (
     <div className="logos3d">
       <ul className="sr">{items.map(t => <li key={t.id}>{t.nom}</li>)}</ul>

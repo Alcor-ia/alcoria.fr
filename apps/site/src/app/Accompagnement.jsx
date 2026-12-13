@@ -1,6 +1,8 @@
 import { ACCOMPAGNEMENT } from './commun.js';
 import { Fin, lien } from './Offre.jsx';
 import { Scene } from './Scene.jsx';
+import { Defile, Bande, fournisseurs, outilsIA } from './Logos.jsx';
+import { FilmDonnees } from './FilmDonnees.jsx';
 import tailles from './logos-tailles.json';
 
 // The accompaniment as one drawing read from top to bottom, with a single line (drawn by hand by js/ligne.js). AI is the ink line: it comes out of
@@ -13,6 +15,9 @@ import tailles from './logos-tailles.json';
 // The reader's questions are speech bubbles that open one by one, and each icon is a 3D one that turns to face the
 // reader when the scroll reaches it: a strip of frames, public/logos/tour/ (tools/logos-3d.js --tours), laid over
 // the still picture by js/schema.js. The symbol stays on the two reports and on the point where we arrive.
+// A branch is a card whose outline is drawn by a pen (js/cartes.js). Two cards show what they talk about (`montre` in
+// commun.js): the software band drifting at the top and the AI providers and agents for the tools, the data film
+// for the data (it has a voice: it waits for a click, js/film.js).
 // The landing shows it under its hero (links to its own sections); /accompagnement/ is the page of the menu's
 // « L'offre » (links to the offer pages).
 
@@ -43,10 +48,16 @@ export function Accompagnement({ B, vers }) {
   const Branche = ({ b }) => {
     const liens = b.chemin ? [b, ...(b.plus ? [b.plus] : [])] : [];
     return (
-      <div className="acc-br">
+      <div className={`acc-br${b.montre ? ` acc-br-${b.montre}` : ''}`}>
+        {b.montre === 'logos' && <Defile B={B} rangs={2} />}
         <Icone B={B} id={b.icone} />
         <h4>{b.nom}</h4>
         {b.texte && <p>{b.texte}</p>}
+        {b.montre === 'logos' && <div className="acc-ia">
+          <Bande B={B} nom="Fournisseurs d'IA" items={fournisseurs} />
+          <Bande B={B} nom="Outils d'IA" items={outilsIA} />
+        </div>}
+        {b.montre === 'film' && <FilmDonnees B={B} />}
         {liens.map(l => <a key={l.chemin} className="acc-voir" href={vers(l)}>{l.voir}&nbsp;<span aria-hidden="true">→</span></a>)}
       </div>
     );
@@ -67,7 +78,7 @@ export function Accompagnement({ B, vers }) {
             {e.questions && <ul className="acc-bulles">{e.questions.map(q => <li key={q} data-trace="110" data-seuil=".78">{q.replace(/ \?$/, ' ?')}</li>)}</ul>}
             {e.lien && <Branche b={e.lien} />}
             {e.choix && <p className="acc-choix">{e.choix}</p>}
-            {e.branches && <ul className="acc-liste">{e.branches.map(b => <li key={b.nom}><Branche b={b} /></li>)}</ul>}
+            {e.branches && <ul className="acc-liste">{e.branches.map(b => <li key={b.nom} className={b.montre && 'acc-large'}><Branche b={b} /></li>)}</ul>}
           </div>}
           {e.questions && <p className="acc-quai">{e.texte}</p>}
         </li>
