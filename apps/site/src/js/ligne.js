@@ -89,6 +89,7 @@ for (const schema of document.querySelectorAll('[data-schema]')) {
   const page = r => ({ x: r.left + scrollX, y: r.top + scrollY, l: r.width, h: r.height, b: r.bottom + scrollY, d: r.right + scrollX });
 
   const construit = () => {
+    const avantFin = pts.length && geste ? s[iN] + (s.at(-1) - s[iN]) * (.5 - Math.cos(Math.PI * geste) / 2) : 0;
     const rd = page(descente.getBoundingClientRect()), rm = page(montee.getBoundingClientRect());
     const x = rd.x, petit = innerWidth < 700, amp = petit ? 1.6 : 2.2;
     const points = [...schema.querySelectorAll('.acc-point')].map(p => { const r = p.getBoundingClientRect(); return r.top + scrollY + r.height / 2; });
@@ -155,6 +156,11 @@ for (const schema of document.querySelectorAll('[data-schema]')) {
         const bx = rb.x, elan = (by - C[1]) * .6 / vy;
         courbe3(C, [C[0] + vx * elan, C[1] + vy * elan], [bx - Math.max(16, Math.abs(bx - C[0]) * .45), by], [bx, by], pas3(C, [bx, by]), 7.7);
       }
+      // the line itself fills the bar up to the step the visitor is at (the bar's own fill is hidden, .guide-trace)
+      const plein = rb.x + rb.l * Math.min(1, (parseFloat(barre.firstElementChild?.style.width) || 0) / 100);
+      for (let px = rb.x + 3; px < plein; px += 3) pts.push([px, by]);
+      if (plein > rb.x) pts.push([plein, by]);
+      if (!contact.classList.contains('guide-trace')) contact.classList.add('guide-trace');
     }
     s = [0]; m = [pts[0][1]];
     for (let i = 1; i < pts.length; i++) s.push(s[i - 1] + (pts[i][2] ? 0 : Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1])));
@@ -185,6 +191,8 @@ for (const schema of document.querySelectorAll('[data-schema]')) {
       voile.setAttribute('y', -9999); voile.setAttribute('height', fin + 9999);
       groupe.setAttribute('mask', 'url(#acc-ligne-fin)');
     }
+    // a new step of the form: the line goes on from where it stood to the new end of the fill
+    if (avantFin && iN > 0 && geste === 1 && s.at(-1) > avantFin) geste = Math.acos(1 - 2 * (avantFin - s[iN]) / (s.at(-1) - s[iN])) / Math.PI;
     dessine();
   };
 
@@ -235,7 +243,7 @@ for (const schema of document.querySelectorAll('[data-schema]')) {
   let attente = 0;
   const refait = () => { cancelAnimationFrame(attente); attente = requestAnimationFrame(construit); };
   new ResizeObserver(refait).observe(document.body);
-  if (contact) new MutationObserver(refait).observe(contact, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'hidden'] });
+  if (contact) new MutationObserver(refait).observe(contact, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'hidden', 'style'] });
   addEventListener('scroll', plus_tard, { passive: true });
   suit(plus_tard);
   addEventListener('load', refait);
