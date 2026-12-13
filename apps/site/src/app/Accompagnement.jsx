@@ -86,7 +86,7 @@ export function Accompagnement({ B, vers }) {
               <div className="acc-txt"><h3>{e.titre}</h3><p>{e.texte}</p></div>
               {e.lien && <Branche b={e.lien} />}
               {e.branches && !e.choix && <ul className="acc-liste">{e.branches.map(b => (
-                <li key={b.nom} className={`acc-carte acc-carte-${b.icone}${b.montre ? ` acc-carte-${b.montre === 'film' ? 'film' : 'logos'}` : ''}`}>
+                <li key={b.nom} className={`acc-carte acc-carte-${b.icone}${b.montre ? ` acc-carte-${b.montre === 'film' ? 'film' : 'logos'}` : ''}${b.montre === 'logiciels' ? ' acc-bas' : ''}`}>
                   <Branche b={b} />
                   {b.montre && <Montre b={b} />}
                 </li>

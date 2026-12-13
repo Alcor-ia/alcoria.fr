@@ -73,11 +73,11 @@ export const ACCOMPAGNEMENT = [
   {
     id: 'besoins',
     titre: 'Différentes façons de vous accompagner',
-    texte: "L'état des lieux nous donne les clés pour savoir comment l'IA peut bénéficier à votre entreprise. Voici les axes sur lesquels nous travaillerons ensemble.",
+    texte: "L'état des lieux nous donne les clés pour savoir comment l'IA peut bénéficier à votre entreprise. Voici les axes sur lesquels nous pourrions vous accompagner.",
     branches: [
       { nom: 'La formation de vos équipes', texte: 'Des journées de formation, par groupes de 8 personnes.', icone: 'formation', chemin: 'formation-ia/', ancre: 'formation', voir: 'Découvrir nos formations' },
       { nom: 'Vos outils sur mesure et vos agents', texte: "Nous développons vos outils et intégrons l'IA dans vos logiciels.", icone: 'outil', chemin: 'outils-sur-mesure/', ancre: 'outils', voir: 'Voir comment nous construisons vos outils sur mesure', montre: 'ia', plus: { voir: 'Comment fonctionnent nos agents IA', chemin: 'agent-ia/', ancre: 'agent' } },
-      { nom: 'Vos façons de travailler', texte: 'Un accompagnement sur la transformation de vos process et de votre business.', icone: 'parcours', montre: 'logiciels' },
+      { nom: 'Les process et moyens de production', texte: 'Un accompagnement sur la transformation de vos process et de votre business.', icone: 'parcours', montre: 'logiciels' },
       { nom: 'La gouvernance et la sécurité de vos données', icone: 'cadenas', chemin: 'donnees-ia/', ancre: 'donnees', voir: 'En savoir plus sur la gouvernance de vos données', montre: 'film' },
     ],
   },

@@ -11,7 +11,7 @@ export const ADRESSE = 'contact@alcoria.fr';
 
 const mailto = d => `mailto:${ADRESSE}?subject=${encodeURIComponent(`Message de ${d.nom || 'votre site'}`)}&body=${encodeURIComponent(`${d.message || ''}\n\n${[d.nom, d.entreprise].filter(Boolean).join(', ')}\n${d.email || ''}`)}`;
 
-// The form walks the visitor through a few questions, one at a time, before the message and the contact details
+// The form walks the visitor through a few questions, one at a time, before the contact details and an optional message
 // (Tom, 12 December 2026, after Jean-Marie's test: « Parlons de votre projet » should guide). Every question can be
 // skipped. The answers open the message Alcoria receives, so the server still gets { nom, email, message }.
 // Without JavaScript, every question shows at once and the form posts as it is.
@@ -33,7 +33,7 @@ export const DEMANDES = {
   donnees: 'M\'assurer de la gouvernance de mes données',
 };
 
-const PAS = QUESTIONS.length + 2;
+const PAS = QUESTIONS.length + 1;
 
 function message(fd) {
   const lignes = QUESTIONS.map(q => [q.nom, fd.getAll(q.nom).join(', ')]).filter(([, v]) => v).map(([n, v]) => `${ETIQUETTES[n]} : ${v}`);
@@ -88,8 +88,9 @@ export function ContactForm({ action }) {
       toolname="ecrire_a_alcoria" tooldescription="Envoie un message à Alcoria, qui répond par e-mail ou par téléphone. Seulement à la demande de la personne.">
       <p className="guide-etape" aria-live="polite">Étape {(pas ?? 0) + 1} sur {PAS}</p>
       <div className="guide-barre" aria-hidden="true"><span style={{ width: `${((pas ?? 0) + 1) / PAS * 100}%` }} /></div>
+      <div className="guide-pile">
       {QUESTIONS.map((q, n) => (
-        <fieldset key={q.nom} className="guide-pas" data-pas={n} hidden={!visible(n)}>
+        <fieldset key={q.nom} className={`guide-pas${visible(n) ? '' : ' guide-off'}`} data-pas={n} inert={!visible(n)}>
           <legend>{q.titre}</legend>
           <div className="guide-choix">
             {q.choix.map(c => (
@@ -103,17 +104,13 @@ export function ContactForm({ action }) {
           <Pied n={n} />
         </fieldset>
       ))}
-      <fieldset className="guide-pas" data-pas={PAS - 2} hidden={!visible(PAS - 2)}>
-        <legend><Label htmlFor="c-message">Une tâche que vous aimeriez faire plus vite, ou mieux</Label></legend>
-        <Textarea id="c-message" name="message" toolparamdescription="Le message, relu par la personne" placeholder="Par exemple : chaque lundi, nous passons une demi-journée à recopier les commandes reçues par e-mail dans notre logiciel." maxLength={4000} />
-        <Pied n={PAS - 2} />
-      </fieldset>
-      <fieldset className="guide-pas" data-pas={PAS - 1} hidden={!visible(PAS - 1)}>
+      <fieldset className={`guide-pas${visible(PAS - 1) ? '' : ' guide-off'}`} data-pas={PAS - 1} inert={!visible(PAS - 1)}>
         <legend>Comment vous répondre ?</legend>
         <div className="grid gap-5 sm:grid-cols-2">
           <div className="grid gap-2"><Label htmlFor="c-nom">Votre nom</Label><Input id="c-nom" name="nom" toolparamdescription="Prénom et nom de la personne" autoComplete="name" required={pas === null || pas === PAS - 1} maxLength={120} /></div>
           <div className="grid gap-2"><Label htmlFor="c-entreprise">Votre entreprise</Label><Input id="c-entreprise" name="entreprise" toolparamdescription="Nom de son entreprise" autoComplete="organization" required={pas === null || pas === PAS - 1} maxLength={120} /></div>
           <div className="grid gap-2 sm:col-span-2"><Label htmlFor="c-email">E-mail ou téléphone</Label><Input id="c-email" name="email" toolparamdescription="Adresse e-mail ou numéro de téléphone où Alcoria répondra" autoComplete="email" required={pas === null || pas === PAS - 1} maxLength={200} /></div>
+          <div className="grid gap-2 sm:col-span-2"><Label htmlFor="c-message">Un exemple de mission pour laquelle vous aimeriez faire appel à nous&nbsp;? <span className="guide-option">Facultatif</span></Label><Textarea id="c-message" name="message" rows={2} toolparamdescription="Le message, relu par la personne" placeholder="Par exemple : chaque lundi, nous passons une demi-journée à recopier les commandes reçues par e-mail dans notre logiciel." maxLength={4000} /></div>
         </div>
         {/* left empty by people, filled by bots */}
         <div className="hidden" aria-hidden="true"><input name="site" tabIndex={-1} autoComplete="off" /></div>
@@ -122,6 +119,7 @@ export function ContactForm({ action }) {
           : <Pied n={PAS - 1} />}
         <p className="guide-ou"><a className="text-muted-foreground underline-offset-4 hover:text-foreground" href={`mailto:${ADRESSE}`}>ou écrire à {ADRESSE}</a></p>
       </fieldset>
+      </div>
       {etat === 'erreur' && <p className="text-sm text-destructive" role="alert">L'envoi n'a pas marché. Votre messagerie s'ouvre avec le message.</p>}
       <p className="rgpd">Nous vous répondons sous 24&nbsp;heures. Vos informations servent seulement à vous répondre. Voir <button type="button" popoverTarget="f-donnees">Données personnelles</button>.</p>
     </form>
