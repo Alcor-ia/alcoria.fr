@@ -232,7 +232,7 @@ Les tailles du front matter sont les maximums : sur le site, chaque titre suit u
 
 ## Elevation & Depth
 
-Aucune ombre, aucune carte. La profondeur vient des scènes 3D et de l'alternance papier et nuit. Une image s'intègre dans la mise en page (écran partagé, pleine largeur, masque en fondu) plutôt que dans une boîte arrondie. Seules exceptions : le cadre des deux démos (`demo-outil`, `demo-audit`) et la fiche des mentions légales.
+Aucune ombre, aucune carte. La profondeur vient des scènes 3D et de l'alternance papier et nuit. Une image s'intègre dans la mise en page (écran partagé, pleine largeur, masque en fondu) plutôt que dans une boîte arrondie. Seules exceptions : le cadre des deux démos (`demo-outil`, `demo-audit`), la fiche des mentions légales et les cartes des branches du schéma de l'accompagnement (`.acc-liste`, sans ombre, reliées au trait ; Tom, 13 décembre 2026).
 
 ## Shapes
 
