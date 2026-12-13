@@ -1,24 +1,27 @@
 // BIG BANG : the world, drawn in ink on the paper of the page (the canvas is transparent: no panel, no frame).
-// The land is a field of grey dots. An ink ring closes on a point, which bursts into a gold star: ink and gold
-// fly out towards the camera, a gold wave runs over the globe and every place it crosses turns to gold, ink links
-// rise between them, the wave leaves the planet as a ring, and the light runs down the ink line that leaves the
-// foot of the globe: the line of the accompaniment (Accompagnement.jsx). No symbol: this is AI in the world, not
-// what Alcoria builds. Nothing glows: on paper a light is a gold shape, and depth is an ink shade.
-// 12 s loop. It starts on its poster, the world all gold, which fades at once: the next burst comes 3 s after
-// the scene is first seen.
+// The land is a field of grey dots. A mind that is not ours assembles itself on it: a gold point appears somewhere,
+// then others elsewhere, ink filaments grow out of them from place to place, slowly, then faster and faster, branch,
+// meet, and throw arcs over the oceans until the whole world is one network. Thoughts run through it as gold waves,
+// along the filaments and through the land around them, quicker at every pass, and at last down the ink line that
+// leaves the foot of the globe: the line of the accompaniment (Accompagnement.jsx). No symbol: this is AI in the
+// world, not what Alcoria builds. Nothing glows: on paper a light is a gold shape, and depth is an ink shade.
+// 12 s loop. It starts on its poster, the world all woven, which fades at once: the first point comes back 3 s
+// after the scene is first seen.
 import * as THREE from 'three';
 import { palette } from '../core/brand.js';
-import { seg, smooth, rng, TAU } from '../core/ease.js';
+import { seg, smooth, rng } from '../core/ease.js';
 
 export const meta = {
-  title: 'Big bang', section: 'schéma de l\'accompagnement, première étape (L\'IA est là)', duration: 12, loop: true, poster: 10,
+  title: 'Big bang', section: 'schéma de l\'accompagnement, première étape (Les machines savent maintenant raisonner)', duration: 12, loop: true, poster: 10,
   stage: { transparent: true, fov: 30, shadows: false },
   video: { fond: palette.papier },
 };
 
-const T0 = 1, FIN = 10.2, DIST = 6.8;
+const T0 = 1, FIN = 10.2, DIST = 6.8, TISSE = 5;
 const RAD = Math.PI / 180;
 const CENTRE = [8, 40];
+// where the mind appears, [longitude, latitude, seconds after the first]: several places, never one centre
+const GERMES = [[31, 29, 0], [-4, 40, .7], [77, 21, 1.2], [-47, -14, 1.6], [37, 56, 1.9], [24, -12, 2.2], [-98, 38, 2.3], [114, 31, 2.5], [134, -25, 2.9]];
 
 // rough outlines of the land, [longitude, latitude] in degrees, drawn by hand for this scene
 const TERRES = [
@@ -59,209 +62,224 @@ function surTerre(lon, lat) {
   return false;
 }
 
+const COS_ECART = Math.cos(.085);
+
+function surTerre(lon, lat) {
+  for (const { p, b } of TERRES) {
+    if (lon < b[0] || lon > b[1] || lat < b[2] || lat > b[3]) continue;
+    let dedans = false;
+    for (let i = 0, j = p.length - 1; i < p.length; j = i++) {
+      if ((p[i][1] > lat) !== (p[j][1] > lat) && lon < (p[j][0] - p[i][0]) * (lat - p[i][1]) / (p[j][1] - p[i][1]) + p[i][0]) dedans = !dedans;
+    }
+    if (dedans) return true;
+  }
+  return false;
+}
+
 const vers = (lon, lat) => new THREE.Vector3(Math.cos(lat * RAD) * Math.sin(lon * RAD), Math.sin(lat * RAD), Math.cos(lat * RAD) * Math.cos(lon * RAD));
-// the angle the wave has covered from the point of the burst, s seconds after it
-const front = s => (s <= 0 ? 0 : 1.8 * (1 - Math.exp(-0.55 * s)) + 0.1 * s);
-const quand = angle => { let a = 0, b = 12; for (let i = 0; i < 24; i++) { const m = (a + b) / 2; if (front(m) < angle) a = m; else b = m; } return a; };
 
 const COULEUR = '\n#include <colorspace_fragment>\n';
 const encre_ = { transparent: true, depthWrite: false, toneMapped: false };
 const TAILLE = 'gl_PointSize = taille * projectionMatrix[1][1] * uH * .5 / -mv.z;';
-// what flies out of the globe fades before the edge of its slot (uM, half the width and the height of what shows):
-// nothing is ever cut by a straight edge
-const MARGE = `uniform vec2 uM; float marge(vec4 mv){ vec2 p = abs(mv.xy) * (${DIST.toFixed(1)} / -mv.z); return smoothstep(uM.x, uM.x * .72, p.x) * smoothstep(uM.y, uM.y * .72, p.y); }`;
-
-function etoile(branches, r) {
-  const p = [];
-  for (let i = 0; i < branches * 2; i++) { const a = i / (branches * 2) * TAU, l = i % 2 ? .2 + .12 * r() : .55 + .45 * r(); p.push(new THREE.Vector2(Math.cos(a) * l, Math.sin(a) * l)); }
-  return new THREE.ShapeGeometry(new THREE.Shape(p));
-}
+// everything is placed on one scale, aL: how far a place is from the first point along the filaments. A place
+// exists once the growth (uFront) has passed its aL, and a thought (uTau) lights it each time it passes it:
+// the filaments, the places and the land around them all pulse together
+const ONDE = `uniform float uFront, uTau, uLam, uK;
+  float ne(float l){ return smoothstep(0., .05, uFront - l) * uK; }
+  float pensee(float l){ return exp(-fract((uTau - l) / uLam) * 11.) * step(l, uFront) * step(l, uTau) * uK; }
+  float pointe(float l){ return exp(-max(uFront - l, 0.) / (.02 + .05 * uFront)); }`;
 
 export function setup({ scene, camera, renderer }) {
   scene.environment = null;
-  const r = rng(7), O = vers(...CENTRE);
-  const u = { uO: { value: O }, uW: { value: 0 }, uS: { value: 0 }, uK: { value: 1 }, uH: { value: 720 }, uT: { value: 0 }, uE: { value: 0 }, uF: { value: 0 }, uM: { value: new THREE.Vector2(1.8, 1.5) } };
-  const or = new THREE.Color(palette.or), pale = new THREE.Color(palette.orPale), encre = new THREE.Color(palette.encre), gris = new THREE.Color(palette.gris);
-  const teintes = { uOr: { value: or }, uPale: { value: pale }, uEncre: { value: encre }, uGris: { value: gris } };
+  const r = rng(11);
+  const u = { uFront: { value: 0 }, uTau: { value: 0 }, uLam: { value: 1 }, uK: { value: 1 }, uH: { value: 720 } };
+  const teintes = { uOr: { value: new THREE.Color(palette.or) }, uPale: { value: new THREE.Color(palette.orPale) }, uEncre: { value: new THREE.Color(palette.encre) }, uGris: { value: new THREE.Color(palette.gris) } };
 
   const monde = new THREE.Group(); scene.add(monde);
 
   // the globe has no colour of its own: the paper of the page shows through it, a light from the upper left and
   // a shade towards its edge give it its volume. It writes depth, so the far side stays hidden.
   const globe = new THREE.Mesh(new THREE.SphereGeometry(1, 128, 96), new THREE.ShaderMaterial({
-    transparent: true, toneMapped: false, uniforms: { ...u, ...teintes },
-    vertexShader: 'varying vec3 vN, vP, vV; void main(){ vP = position; vN = normalize(normalMatrix * normal); vec4 mv = modelViewMatrix * vec4(position, 1.); vV = normalize(-mv.xyz); gl_Position = projectionMatrix * mv; }',
-    fragmentShader: `uniform vec3 uO, uEncre, uOr, uPale; uniform float uW, uK, uE, uF; varying vec3 vN, vP, vV;
+    transparent: true, toneMapped: false, uniforms: { ...teintes, uE: { value: 0 } },
+    vertexShader: 'varying vec3 vN, vV; void main(){ vN = normalize(normalMatrix * normal); vec4 mv = modelViewMatrix * vec4(position, 1.); vV = normalize(-mv.xyz); gl_Position = projectionMatrix * mv; }',
+    fragmentShader: `uniform vec3 uEncre, uPale; uniform float uE; varying vec3 vN, vV;
       void sur(inout vec4 f, vec3 c, float a){ float t = a + f.a * (1. - a); f.rgb = (c * a + f.rgb * f.a * (1. - a)) / max(t, 1e-5); f.a = t; }
       void main(){ vec3 n = normalize(vN); float nv = max(dot(n, normalize(vV)), 0.), jour = dot(n, normalize(vec3(-.55, .7, .45)));
-        float d = acos(clamp(dot(normalize(vP), uO), -1., 1.));
-        float vif = uK * smoothstep(2.9, 1.5, uW) * step(.001, uW);
-        float sillage = step(d, uW) * exp(-(uW - d) * 2.4) * vif;
         vec4 f = vec4(1., 1., 1., .6 * smoothstep(-.1, 1., jour));
-        sur(f, uPale, clamp(uE * .62 + sillage * .5 + uF, 0., 1.));
+        sur(f, uPale, uE);
         sur(f, uEncre, .03 + .2 * pow(1. - nv, 2.4) + .1 * smoothstep(.25, -.8, jour) + .3 * smoothstep(.13, .0, nv));
-        sur(f, uOr, exp(-pow((d - uW) / .02, 2.)) * vif);
-        sur(f, uEncre, .55 * exp(-pow((d - uW - .026) / .005, 2.)) * vif);
         gl_FragColor = f;${COULEUR}}`,
   }));
   monde.add(globe);
 
-  // the land, as dots: grey before the wave, gold after it, the largest places an ink dot ringed with gold
-  const pos = [], poids = [], villes = [];
+  const terre = [], lieux = [];
   const N = 46000, PHI = Math.PI * (3 - Math.sqrt(5));
   for (let i = 0; i < N; i++) {
     const y = 1 - 2 * (i + .5) / N, rr = Math.sqrt(1 - y * y), a = i * PHI;
     const lat = Math.asin(y) / RAD, lon = Math.atan2(Math.cos(a) * rr, Math.sin(a) * rr) / RAD;
-    r(); const w = r() ** 5;
+    const w = r();
     if (!surTerre(lon, lat)) continue;
     const v = vers(lon, lat);
-    pos.push(v.x, v.y, v.z); poids.push(w);
-    if (w > .45) villes.push(v);
+    terre.push(v);
+    if (w > .8 && lieux.every(l => l.dot(v) < COS_ECART)) lieux.push(v);
+  }
+
+  // the filaments: from each germ, the cheapest way to every place, a long hop costing far more than several
+  // short ones, so the ways wander from place to place and branch like dendrites instead of running straight
+  const n = lieux.length, cout = a => a + 6 * a * a;
+  const L = new Float32Array(n).fill(Infinity), parent = new Int32Array(n).fill(-1), fait = new Uint8Array(n), enfants = new Uint8Array(n), ordre = [];
+  const germes = GERMES.map(([lon, lat, s]) => { const g = vers(lon, lat); let m = 0; for (let i = 1; i < n; i++) if (lieux[i].dot(g) > lieux[m].dot(g)) m = i; return [m, s]; });
+  // the growth covers aL = a (e^(b s) - 1) in s seconds: it creeps, then runs. A first pass with a = 1 gives the
+  // length of the longest way, from which a is set so that the world is woven in TISSE seconds.
+  const B = 1.05;
+  const tisser = a => {
+    L.fill(Infinity); parent.fill(-1); fait.fill(0); enfants.fill(0); ordre.length = 0;
+    for (const [m, s] of germes) L[m] = Math.min(L[m], a * (Math.exp(B * s) - 1));
+    while (ordre.length < n) {
+      let m = -1; for (let i = 0; i < n; i++) if (!fait[i] && (m < 0 || L[i] < L[m])) m = i;
+      // a place sends out two filaments, a germ three: a way that wanted a full place looks for another
+      if (parent[m] >= 0 && enfants[parent[m]] >= (L[parent[m]] < a * 20 && parent[parent[m]] < 0 ? 3 : 2)) {
+        L[m] = Infinity;
+        for (const j of ordre) { if (enfants[j] >= 2) continue; const d = L[j] + cout(lieux[j].angleTo(lieux[m])); if (d < L[m]) { L[m] = d; parent[m] = j; } }
+        continue;
+      }
+      if (parent[m] >= 0) enfants[parent[m]]++;
+      fait[m] = 1; ordre.push(m);
+      for (let i = 0; i < n; i++) { if (fait[i]) continue; const d = L[m] + cout(lieux[m].angleTo(lieux[i])); if (d < L[i]) { L[i] = d; parent[i] = m; } }
+    }
+    return L[ordre[n - 1]];
+  };
+  let A = .02; for (let i = 0; i < 6; i++) A = tisser(A) / (Math.exp(B * TISSE) - 1);
+  const LMAX = tisser(A), LAM = LMAX / 1.9;
+  u.uLam.value = LAM;
+  const front = s => (s <= 0 ? -1 : Math.min(A * (Math.exp(B * s) - 1), LMAX * 3));
+  const poids = new Float32Array(n).fill(1);
+  for (let k = n - 1; k >= 0; k--) { const m = ordre[k]; if (parent[m] >= 0) poids[parent[m]] += poids[m]; }
+
+  // each filament is a ribbon that faces the camera, a trunk wider than a twig
+  const fp = [], ft = [], fc = [], fl = [], fw = [], fh = [];
+  const filament = (a, b, la, lb, haut, large, lointain) => {
+    const SEG = Math.max(4, Math.ceil(a.angleTo(b) / .03)), pt = s => a.clone().lerp(b, s).normalize().multiplyScalar(1.004 + haut * Math.sin(Math.PI * s));
+    for (let i = 0; i < SEG; i++) {
+      const s0 = i / SEG, s1 = (i + 1) / SEG, p0 = pt(s0), p1 = pt(s1), t = p1.clone().sub(p0).normalize();
+      for (const [p, s, c] of [[p0, s0, -1], [p0, s0, 1], [p1, s1, 1], [p0, s0, -1], [p1, s1, 1], [p1, s1, -1]]) {
+        fp.push(p.x, p.y, p.z); ft.push(t.x, t.y, t.z); fc.push(c); fl.push(la + (lb - la) * s); fw.push(large); fh.push(lointain);
+      }
+    }
+  };
+  for (let i = 0; i < n; i++) {
+    if (parent[i] < 0) continue;
+    const a = lieux[parent[i]], b = lieux[i], angle = a.angleTo(b);
+    filament(a, b, L[parent[i]], L[i], .006 + .1 * angle, .003 + .0075 * Math.log(poids[i]) / Math.log(n), 0);
+  }
+  // once two branches exist, they meet: short links close the tree into a net, long arcs cross the oceans
+  const lies = new Set();
+  const lier = (min, max, combien, haut, large, retard) => {
+    for (let k = 0, essais = 0; k < combien && essais < 60000; essais++) {
+      const i = Math.floor(r() * n), j = Math.floor(r() * n), angle = lieux[i].angleTo(lieux[j]), cle = Math.min(i, j) * n + Math.max(i, j);
+      if (i === j || angle < min || angle > max || parent[i] === j || parent[j] === i || lies.has(cle)) continue;
+      lies.add(cle); k++;
+      const [a, b] = L[i] > L[j] ? [i, j] : [j, i], l = L[a] + retard * LAM;
+      filament(lieux[a], lieux[b], l, l + cout(Math.min(angle, .35)), haut(angle), large, max > .5 ? 1 : 0);
+    }
+  };
+  lier(.1, .24, Math.round(n * .45), a => .006 + .1 * a, .0026, .15);
+  lier(.55, 1.3, 24, a => Math.min(.2, .03 + .15 * a), .0034, .3);
+
+  const fils = new THREE.BufferGeometry();
+  fils.setAttribute('position', new THREE.Float32BufferAttribute(fp, 3));
+  fils.setAttribute('aTan', new THREE.Float32BufferAttribute(ft, 3));
+  fils.setAttribute('aCote', new THREE.Float32BufferAttribute(fc, 1));
+  fils.setAttribute('aL', new THREE.Float32BufferAttribute(fl, 1));
+  fils.setAttribute('aLarge', new THREE.Float32BufferAttribute(fw, 1));
+  fils.setAttribute('aLoin', new THREE.Float32BufferAttribute(fh, 1));
+  const reseau = new THREE.Mesh(fils, new THREE.ShaderMaterial({
+    ...encre_, side: THREE.DoubleSide, uniforms: { ...u, ...teintes },
+    vertexShader: `attribute vec3 aTan; attribute float aCote, aL, aLarge, aLoin; varying float vA, vOr; ${ONDE}
+      void main(){ float p = pensee(aL), bout = pointe(aL);
+        vOr = clamp(max(p * 1.5, bout * 1.2), 0., 1.); vA = ne(aL) * mix(.78, .5, aLoin) + vOr * .5;
+        vec4 mv = modelViewMatrix * vec4(position, 1.); vec2 t = normalize((modelViewMatrix * vec4(aTan, 0.)).xy + 1e-5);
+        mv.xy += vec2(-t.y, t.x) * aCote * aLarge * (1. + 1.1 * p + .9 * bout) * step(aL, uFront);
+        gl_Position = projectionMatrix * mv; }`,
+    fragmentShader: `uniform vec3 uOr, uEncre; varying float vA, vOr; void main(){ gl_FragColor = vec4(mix(uEncre, uOr, vOr), min(vA, 1.));${COULEUR}}`,
+  }));
+  reseau.renderOrder = 2; monde.add(reseau);
+
+  // the land, as dots: grey until the nearest filament reaches it, then ink, and gold each time a thought passes
+  const pos = [], dl = [];
+  for (const v of terre) {
+    let m = 0, c = -1; for (let i = 0; i < n; i++) { const d = lieux[i].dot(v); if (d > c) { c = d; m = i; } }
+    pos.push(v.x, v.y, v.z); dl.push(L[m] + cout(Math.acos(Math.min(1, c))) * 1.6);
   }
   const terres = new THREE.BufferGeometry();
   terres.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
-  terres.setAttribute('aPoids', new THREE.Float32BufferAttribute(poids, 1));
+  terres.setAttribute('aL', new THREE.Float32BufferAttribute(dl, 1));
   const points = new THREE.Points(terres, new THREE.ShaderMaterial({
     ...encre_, uniforms: { ...u, ...teintes },
-    vertexShader: `attribute float aPoids; uniform vec3 uO; uniform float uW, uK, uH; varying float vLit, vVille;
-      void main(){ float depuis = uW - acos(clamp(dot(position, uO), -1., 1.));
-        vLit = smoothstep(0., .04, depuis) * uK; vVille = step(.8, aPoids);
-        float taille = mix(.0125, .0185 + .024 * vVille, vLit) * (1. + 1.3 * vLit * exp(-depuis * 4.5));
+    vertexShader: `attribute float aL; uniform float uH; varying float vNe, vOr; ${ONDE}
+      void main(){ vNe = ne(aL); vOr = clamp(pensee(aL) * 1.5, 0., 1.); vOr *= vOr;
+        float taille = mix(.0125, .0135, vNe) + .013 * vOr;
         vec4 mv = modelViewMatrix * vec4(position * 1.002, 1.); gl_Position = projectionMatrix * mv; ${TAILLE} }`,
-    fragmentShader: `uniform vec3 uOr, uEncre, uGris; varying float vLit, vVille;
-      void main(){ float q = length(gl_PointCoord - .5) * 2.;
-        vec3 c = mix(mix(uGris, uOr, vLit), uEncre, vVille * vLit * smoothstep(.62, .46, q));
-        gl_FragColor = vec4(c, smoothstep(1., .7, q));${COULEUR}}`,
+    fragmentShader: `uniform vec3 uOr, uEncre, uGris; varying float vNe, vOr;
+      void main(){ vec3 c = mix(mix(uGris, mix(uGris, uEncre, .4), vNe), uOr, vOr);
+        gl_FragColor = vec4(c, smoothstep(1., .7, length(gl_PointCoord - .5) * 2.));${COULEUR}}`,
   }));
   points.renderOrder = 1; monde.add(points);
 
-  // the links that rise between places once the wave has reached them: ink lines, a gold light running along each
-  const lp = [], ls = [], lt = [], lg = [];
-  const SEG = 40, proches = villes.filter(v => v.angleTo(O) < 1.75);
-  for (let n = 0, essais = 0; n < 46 && essais < 4000; essais++) {
-    const a = proches[Math.floor(r() * proches.length)], b = villes[Math.floor(r() * villes.length)], angle = a.angleTo(b);
-    if (angle < .22 || angle > 1.05) continue;
-    n++;
-    const t0 = quand(a.angleTo(O)) + .25 + r() * 1.6, g = r(), h = .02 + angle * .11;
-    const pt = s => a.clone().lerp(b, s).normalize().multiplyScalar(1.004 + h * Math.sin(Math.PI * s));
-    for (let i = 0; i < SEG; i++) for (const s of [i / SEG, (i + 1) / SEG]) { const p = pt(s); lp.push(p.x, p.y, p.z); ls.push(s); lt.push(t0); lg.push(g); }
-  }
-  const liens = new THREE.BufferGeometry();
-  liens.setAttribute('position', new THREE.Float32BufferAttribute(lp, 3));
-  liens.setAttribute('aS', new THREE.Float32BufferAttribute(ls, 1));
-  liens.setAttribute('aT0', new THREE.Float32BufferAttribute(lt, 1));
-  liens.setAttribute('aGraine', new THREE.Float32BufferAttribute(lg, 1));
-  const arcs = new THREE.LineSegments(liens, new THREE.ShaderMaterial({
+  // the places the filaments join: an ink point, which swells and turns gold when it is born and each time a thought crosses it
+  const np = [], nl = [], ng = [];
+  for (let i = 0; i < n; i++) { const v = lieux[i]; np.push(v.x * 1.005, v.y * 1.005, v.z * 1.005); nl.push(L[i]); ng.push(Math.log(poids[i]) / Math.log(n)); }
+  const noeuds = new THREE.BufferGeometry();
+  noeuds.setAttribute('position', new THREE.Float32BufferAttribute(np, 3));
+  noeuds.setAttribute('aL', new THREE.Float32BufferAttribute(nl, 1));
+  noeuds.setAttribute('aGros', new THREE.Float32BufferAttribute(ng, 1));
+  const places = new THREE.Points(noeuds, new THREE.ShaderMaterial({
     ...encre_, uniforms: { ...u, ...teintes },
-    vertexShader: `attribute float aS, aT0, aGraine; uniform float uS, uK; varying float vA, vTete;
-      void main(){ float p = clamp((uS - aT0) / .9, 0., 1.); p = p * p * (3. - 2. * p);
-        vTete = clamp(exp(-pow((aS - p) / .08, 2.)) * (1. - p) + exp(-pow((aS - fract(uS * .16 + aGraine)) / .09, 2.)) * step(1., p), 0., 1.);
-        vA = step(aS, p) * step(.001, p) * uK * (.42 + .58 * vTete);
-        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }`,
-    fragmentShader: `uniform vec3 uOr, uEncre; varying float vA, vTete; void main(){ gl_FragColor = vec4(mix(uEncre, uOr, vTete), vA);${COULEUR}}`,
+    vertexShader: `attribute float aL, aGros; uniform float uH; varying float vA, vOr; ${ONDE}
+      void main(){ float p = pensee(aL), venue = pointe(aL) * step(aL, uFront);
+        vA = ne(aL) + venue * uK; vOr = clamp(max(p * 1.8, venue), 0., 1.);
+        float taille = (.014 + .034 * aGros * aGros) * (1. + 1.5 * vOr) * step(aL, uFront);
+        vec4 mv = modelViewMatrix * vec4(position, 1.); gl_Position = projectionMatrix * mv; ${TAILLE} }`,
+    fragmentShader: `uniform vec3 uOr, uEncre; varying float vA, vOr;
+      void main(){ gl_FragColor = vec4(mix(uEncre, uOr, vOr), min(vA, 1.) * smoothstep(1., .8, length(gl_PointCoord - .5) * 2.));${COULEUR}}`,
   }));
-  arcs.renderOrder = 2; monde.add(arcs);
+  places.renderOrder = 3; monde.add(places);
 
-  // what the burst throws out of the point, towards the camera: ink and gold, each a streak and its head
-  const ed = [], ev = [], eq = [], eg = [], NE = 1900;
-  for (let i = 0; i < NE; i++) {
-    const z = 2 * r() - 1, a = TAU * r(), s = Math.sqrt(1 - z * z);
-    const d = new THREE.Vector3(s * Math.cos(a), s * Math.sin(a), z).multiplyScalar(.2 + 1.5 * r()).add(O).normalize();
-    const v = .3 + 4 * r() ** 2, g = r();
-    for (const q of [0, 1]) { ed.push(d.x, d.y, d.z); ev.push(v); eq.push(q); eg.push(g); }
-  }
-  const eclats = new THREE.BufferGeometry();
-  eclats.setAttribute('position', new THREE.Float32BufferAttribute(ed, 3));
-  eclats.setAttribute('aV', new THREE.Float32BufferAttribute(ev, 1));
-  eclats.setAttribute('aQ', new THREE.Float32BufferAttribute(eq, 1));
-  eclats.setAttribute('aGraine', new THREE.Float32BufferAttribute(eg, 1));
-  eclats.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 8);
-  const jet = `attribute float aV, aQ, aGraine; uniform vec3 uO; uniform float uS, uK, uH; varying float vA, vG; ${MARGE}
-    vec3 lieu(float s){ return uO * 1.01 + position * aV * (1. - exp(-1.5 * s)) / 1.5; }`;
-  const vie = 'smoothstep(0., .04, uS) * exp(-uS * (.5 + aGraine * 1.1)) * step(.0001, uS) * uK';
-  const teinte = 'mix(uEncre, uOr, step(.4, fract(vG * 7.)))';
-  const jets = new THREE.LineSegments(eclats, new THREE.ShaderMaterial({
-    ...encre_, uniforms: { ...u, ...teintes },
-    vertexShader: `${jet} void main(){ float s = max(0., uS - aQ * (.06 + .12 * aGraine)); vG = aGraine;
-      vec4 mv = modelViewMatrix * vec4(lieu(s), 1.); vA = clamp(${vie} * (1. - .8 * aQ) * 2.4, 0., 1.) * marge(mv); gl_Position = projectionMatrix * mv; }`,
-    fragmentShader: `uniform vec3 uOr, uEncre; varying float vA, vG; void main(){ gl_FragColor = vec4(${teinte}, vA);${COULEUR}}`,
-  }));
-  const tetes = new THREE.BufferGeometry();
-  for (const k of ['position', 'aV', 'aQ', 'aGraine']) tetes.setAttribute(k, eclats.getAttribute(k));
-  tetes.setDrawRange(0, NE * 2); tetes.boundingSphere = eclats.boundingSphere;
-  const grains = new THREE.Points(tetes, new THREE.ShaderMaterial({
-    ...encre_, uniforms: { ...u, ...teintes },
-    vertexShader: `${jet} void main(){ vG = aGraine; float v = ${vie}; float taille = (.012 + .034 * aGraine * aGraine) * aQ * sqrt(clamp(v * 1.6, 0., 1.));
-      vec4 mv = modelViewMatrix * vec4(lieu(uS), 1.); vA = clamp(v * 9., 0., 1.) * marge(mv); gl_Position = projectionMatrix * mv; ${TAILLE} }`,
-    fragmentShader: `uniform vec3 uOr, uEncre; varying float vA, vG; void main(){ gl_FragColor = vec4(${teinte}, vA * smoothstep(1., .7, length(gl_PointCoord - .5) * 2.));${COULEUR}}`,
-  }));
-  for (const o of [jets, grains]) { o.renderOrder = 3; o.material.depthTest = false; monde.add(o); }
-
-  // the wave once it has left the planet: a gold ring that opens around it and fades
-  const anneau = new THREE.Mesh(new THREE.RingGeometry(.982, 1, 220, 1), new THREE.MeshBasicMaterial({ ...encre_, color: or, opacity: 0, side: THREE.DoubleSide }));
-  anneau.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), O); anneau.renderOrder = 3; monde.add(anneau);
-
-  // the point of the burst, flat and facing the camera: an ink ring closes on it, a gold star bursts out of it,
-  // and it stays as the point of the schema (ink ringed with gold), from which a ring leaves now and then
-  const plat = (g, c) => { const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ ...encre_, color: c, opacity: 0, depthTest: false })); m.renderOrder = 5; scene.add(m); return m; };
-  const eclatPale = plat(etoile(26, r), pale), eclat = plat(etoile(19, r), or);
-  const cercle = plat(new THREE.RingGeometry(.955, 1, 96, 1), encre), onde = plat(new THREE.RingGeometry(.93, 1, 96, 1), or);
-  const halo = plat(new THREE.CircleGeometry(1, 48), or), coeur = plat(new THREE.CircleGeometry(1, 32), encre);
-  const plats = [eclatPale, eclat, cercle, onde, halo, coeur];
-
-  // the line of the schema, in ink, from the foot of the globe down out of the frame: the light of the burst runs down it
+  // the line of the schema, in ink, from the foot of the globe down out of the frame: once the world is woven,
+  // the thoughts run down it too
+  const LPIED = LMAX * .8;
   const fil = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.ShaderMaterial({
-    ...encre_, uniforms: { ...teintes, uP: { value: -1 }, uA: { value: 0 }, uL: { value: 1 } },
+    ...encre_, uniforms: { ...u, ...teintes, uL: { value: 1 } },
     vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
-    fragmentShader: `uniform vec3 uOr, uEncre; uniform float uP, uA, uL; varying vec2 vUv;
-      void main(){ float x = abs(vUv.x - .5) * 12., y = 1. - vUv.y, passe = exp(-pow((y - uP) / .13, 2.)) * uA;
-        float l = uL * (1. + 1.4 * passe);
-        gl_FragColor = vec4(mix(uEncre, uOr, clamp(passe * 1.3, 0., 1.)), smoothstep(l + .4, l - .4, x));${COULEUR}}`,
+    fragmentShader: `uniform vec3 uOr, uEncre; uniform float uL; varying vec2 vUv; ${ONDE}
+      void main(){ float x = abs(vUv.x - .5) * 12., passe = pensee(${LPIED.toFixed(3)} + (1. - vUv.y) * uLam * 1.3);
+        float l = uL * (1. + 1.3 * passe);
+        gl_FragColor = vec4(mix(uEncre, uOr, clamp(passe * 1.6, 0., 1.)), smoothstep(l + .4, l - .4, x));${COULEUR}}`,
   }));
   const BAS = 2.2; fil.renderOrder = 4; scene.add(fil);
   const rendu = typeof document !== 'undefined' && !!document.querySelector('[data-render]');
 
-  const taille = new THREE.Vector2(), ici = new THREE.Vector3();
+  // how far the thoughts have run, s seconds after the first point: each pass is quicker than the one before
+  const V0 = .09 * LMAX, ACC = .24, pensees = s => (s <= 0 ? 0 : V0 * (Math.exp(ACC * s) - 1) / ACC);
+
+  const taille = new THREE.Vector2();
   return {
     update(t) {
-      const s = t - T0, K = 1 - smooth(seg(t, FIN, FIN + .8)), p = t / meta.duration * TAU;
-      u.uT.value = t; u.uS.value = s; u.uW.value = front(s); u.uK.value = K;
+      const s = t - T0, K = 1 - smooth(seg(t, FIN, FIN + .8)), p = t / meta.duration * Math.PI * 2;
+      u.uFront.value = front(s); u.uTau.value = pensees(s); u.uK.value = K;
       const hauteur = renderer.getDrawingBufferSize(taille).y;
       u.uH.value = hauteur;
-      u.uE.value = K * smooth(seg(s, .9, 2.6)); u.uF.value = s > 0 ? .8 * Math.exp(-s * 2.6) : 0;
+      globe.material.uniforms.uE.value = .3 * K * smooth(seg(s, 2.5, TISSE + .5));
 
       monde.rotation.set(CENTRE[1] * RAD - .1, -CENTRE[0] * RAD + .16 * Math.sin(p - .6), 0);
-      camera.position.set(0, 0, DIST + (s > 0 ? .22 * Math.exp(-s * 1.3) : 0));
+      camera.position.set(0, 0, DIST);
       camera.lookAt(0, 0, 0);
-
-      ici.copy(O).multiplyScalar(1.02).applyEuler(monde.rotation);
-      for (const m of plats) { m.position.copy(ici); m.quaternion.copy(camera.quaternion); }
-      // the point gathers (the loop wraps: it starts before the end of the turn), bursts, then stays
-      const g = t > meta.duration - .9 ? t - meta.duration : t;
-      const avant = s < 0 ? smooth(seg(g, -.9, T0 - .1)) : 0, tenu = s < 0 ? 1 - seg(g, T0 - .1, T0) : 0;
-      const reste = s > 0 ? K : 0, ouvre = 1 - Math.exp(-Math.max(0, s) * 5.5);
-      cercle.scale.setScalar(.62 - .58 * avant); cercle.material.opacity = avant * tenu * .9;
-      halo.scale.setScalar(s < 0 ? .012 + .04 * avant * (1 + .12 * Math.sin(t * 22) * avant) : .034); halo.material.opacity = s < 0 ? avant : reste;
-      coeur.scale.setScalar(.014); coeur.material.opacity = reste * smooth(seg(s, .5, .9));
-      eclat.scale.setScalar(.08 + 1.2 * ouvre); eclat.material.opacity = s > 0 ? Math.exp(-s * 3.4) : 0;
-      eclatPale.scale.setScalar(.1 + 1.36 * ouvre); eclatPale.material.opacity = s > 0 ? .95 * Math.exp(-s * 2.2) : 0;
-      const tour = s > 2.6 ? ((s - 2.6) % 2.4) / 2.4 : 1;
-      onde.scale.setScalar(.035 + .2 * tour); onde.material.opacity = reste * (1 - tour) ** 1.5 * .9;
-
-      const a = seg(s, 2.15, 5.4);
-      anneau.scale.setScalar(1 + .44 * (1 - Math.exp(-2.4 * a)));
-      anneau.material.opacity = K * smooth(seg(s, 2.15, 2.4)) * (1 - a) ** 1.3;
 
       // 2 pixels of the page wide, like the line it becomes under the scene (3 in a video, which a phone shows smaller)
       const css = camera.view?.enabled ? camera.view.fullHeight : hauteur / renderer.getPixelRatio();
       const px = 2 * Math.tan(camera.fov * RAD / 2) * DIST / (camera.zoom * css);
-      // a video is cut to a square on a phone and to a wide strip on a computer: it keeps to what both show
-      if (!rendu) u.uM.value.set(taille.x / renderer.getPixelRatio() / 2 * px - .1, taille.y / renderer.getPixelRatio() / 2 * px - .06);
       fil.scale.set(12 * px, BAS - 1.008, 1); fil.position.set(0, -(BAS + 1.008) / 2, 0);
       fil.material.uniforms.uL.value = rendu ? 1.5 : 1;
-      const q = (s - 2.2) / 3;
-      fil.material.uniforms.uP.value = q > 0 ? (q % 1) * 1.7 - .15 : -1;
-      fil.material.uniforms.uA.value = q > 0 ? K * (q < 1 ? 1 : .7) : 0;
     },
   };
 }

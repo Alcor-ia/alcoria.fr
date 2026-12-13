@@ -4,7 +4,7 @@ import { Scene } from './Scene.jsx';
 import tailles from './logos-tailles.json';
 
 // The accompaniment as one drawing read from top to bottom, with a single line. AI is the ink line: it comes out of
-// the foot of the globe at the top, where a 3D scene drawn on the paper shows its burst over the world (3d/scenes/big-bang.js). The reader stands beside it with his questions; at the audit a gold curve leaves his point and joins the
+// the foot of the globe at the top, where a 3D scene drawn on the paper shows a mind weaving itself over the world (3d/scenes/big-bang.js). The reader stands beside it with his questions; at the audit a gold curve leaves his point and joins the
 // line, which is gold from there on (the reader, with us) and runs past the last step. The line follows the scroll
 // (js/schema.js). Styles: .acc-* in css/style.css.
 // A step is a title; what it leads to is an icon and a title, linked as a whole, with no line and no sentence.
