@@ -49,7 +49,7 @@ export const ACCOMPAGNEMENT = [
   {
     id: 'origine',
     titre: "L'IA est là",
-    texte: "L'IA transforme notre société de façon exponentielle.",
+    texte: "Elle transforme notre société de façon frénétique.",
   },
   {
     id: 'vous',
