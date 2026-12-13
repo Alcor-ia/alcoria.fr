@@ -1,6 +1,6 @@
 # Skills du projet
 
-En cas de conflit, les règles du projet (`CLAUDE.md`, `.claude/rules/`) gagnent sur un skill tiers. Un skill tiers garde sa LICENSE à côté et se met à jour depuis l'amont.
+En cas de conflit, les règles du projet (`AGENTS.md`, `.claude/rules/`) gagnent sur un skill tiers. Un skill tiers garde sa LICENSE à côté et se met à jour depuis l'amont.
 
 ## Alcoria
 | Skill | Rôle |
