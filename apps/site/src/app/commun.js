@@ -62,7 +62,7 @@ export const ACCOMPAGNEMENT = [
       'Comment en parler à mes équipes ?',
       'Et mes données ?',
     ],
-    texte: "C'est ici que nous arrivons.",
+    texte: "Pour y répondre, nous vous accompagnons.",
   },
   {
     id: 'point',
