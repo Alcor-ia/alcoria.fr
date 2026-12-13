@@ -3,6 +3,8 @@
 // the card changes size. A picture that runs to the edge of its card (the data film) is cut along that same outline.
 // A second stroke, in gold, lies over the card for its hover (.acc-cadre-or in css/style.css): the same outline, started
 // where the gold tick of the card touches it, so a dash that grows from its middle runs both ways round the card.
+// Where the gold tick meets a card tied to the line, a stretch of the outline turns gold and fades out both ways
+// (.acc-cadre-pied): the same outline under a mask that is bright at the tick and dark a little further.
 // Without the script the card keeps its plain border (.acc-carte in css/style.css).
 import { el, bruit, lisse, d } from './plume.js';
 
@@ -49,9 +51,14 @@ if (cartes.length) {
     if (!l || !h || (t.l === l && t.h === h)) return;
     t.l = l; t.h = h;
     const pts = contour(l, h, t.g);
-    for (const p of [t.trait, t.or]) p?.ownerSVGElement.setAttribute('viewBox', `0 0 ${l} ${h}`);
+    for (const p of [t.trait, t.or, t.pied?.trait]) p?.ownerSVGElement.setAttribute('viewBox', `0 0 ${l} ${h}`);
     t.trait.setAttribute('d', ferme(pts));
-    t.or?.setAttribute('d', ferme(depuis(pts, parseFloat(getComputedStyle(carte, '::after').top) + 5 || h / 2)));
+    const y = parseFloat(getComputedStyle(carte, '::after').top) + 5 || h / 2;
+    t.or?.setAttribute('d', ferme(depuis(pts, y)));
+    if (t.pied) {
+      t.pied.trait.setAttribute('d', ferme(pts));
+      t.pied.lueur.setAttribute('cy', y);
+    }
     if (t.image) {
       const dx = t.image.offsetLeft + carte.clientLeft, dy = t.image.offsetTop + carte.clientTop;
       t.image.style.clipPath = `path('${ferme(pts.map(([x, y]) => [x - dx, y - dy]))}')`;
@@ -66,6 +73,15 @@ if (cartes.length) {
       const dessus = el('svg', { class: 'acc-cadre acc-cadre-or', 'aria-hidden': 'true' });
       carte.append(dessus);
       t.or = el('path', { pathLength: 1 }, dessus);
+    }
+    if (!carte.parentElement.closest('.acc-carte')) {
+      const pied = el('svg', { class: 'acc-cadre acc-cadre-pied', 'aria-hidden': 'true' });
+      carte.append(pied);
+      const id = `acc-pied-${i}`, degrade = el('radialGradient', { id, gradientUnits: 'userSpaceOnUse', cx: 0, r: 46 }, el('defs', {}, pied));
+      el('stop', { offset: 0 }, degrade);
+      el('stop', { offset: .35 }, degrade);
+      el('stop', { offset: 1, 'stop-opacity': 0 }, degrade);
+      t.pied = { trait: el('path', { style: `stroke: url(#${id})` }, pied), lueur: degrade };
     }
     traits.set(carte, t);
     carte.classList.add('acc-cadre-js');

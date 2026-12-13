@@ -45,7 +45,7 @@ const SERRE = .3, POINTE = .78, RETOMBE = .5, VEINES = [.6, .74, .95];
 const EPARS = .95, ECH = .84;
 // The foot of the stem is where the ink line of the page starts (.acc-descente in style.css): the middle of the
 // slot, 74 % down. The frame is as high as the slot, and the plane z = 0 keeps its size whatever the lens does.
-const DEMI = DIST * Math.tan(FOV * Math.PI / 360) / ZOOM, PIED = (1 - 2 * .74) * DEMI, HAUT = (1 - 2 * COEUR) * DEMI, QUEUE = .15;
+const DEMI = DIST * Math.tan(FOV * Math.PI / 360) / ZOOM, PIED = (1 - 2 * .74) * DEMI, HAUT = (1 - 2 * COEUR) * DEMI;
 // the critical line on the page: t = 0 at the foot, the height of one unit of t, and where the line fades out,
 // before the top of the frame: it goes on for ever, the zeros with it
 const BAS = PIED, PAS_T = .038, HAUTEUR = 90 * PAS_T, VOILE = [1.3, 1.85], LONG = 1.9;
@@ -289,11 +289,11 @@ export function setup({ scene, camera, renderer }) {
   arcs.frustumCulled = false; arcs.renderOrder = 0; scene.add(arcs);
 
   // the stem: the critical line from the foot of the scene up to the heart, in the ink and the width of the line
-  // of the page at its foot, thinner towards the flower. It stays when the line blooms. Below the foot a short
-  // tail fades out over the first pixels of the page's line.
-  const NT = 56, q0 = QUEUE / (HAUT - PIED), tige = [];
+  // of the page, all the way up, so the two read as one stroke. It stays when the line blooms. It ends square on
+  // the foot, where the page's line starts square too: no fade on either side, they meet without a seam.
+  const NT = 56, tige = [];
   for (let i = 0; i < NT; i++) {
-    const a = -q0 + (1 + q0) * i / NT, b = -q0 + (1 + q0) * (i + 1) / NT;
+    const a = i / NT, b = (i + 1) / NT;
     tige.push(...main(PIED + (HAUT - PIED) * a), ...main(PIED + (HAUT - PIED) * b), a, b);
   }
   const dg = new THREE.InstancedBufferGeometry();
@@ -307,9 +307,8 @@ export function setup({ scene, camera, renderer }) {
     transparent: true, depthWrite: false, toneMapped: false, side: THREE.DoubleSide, uniforms: { ...ut, ...teintes },
     vertexShader: `attribute vec4 aA; attribute vec2 aB; uniform float uMonte, uRentre, uPx; varying float vA;
       void main(){ vec4 m0 = viewMatrix * vec4(aA.xy, 0., 1.), m1 = viewMatrix * vec4(aA.zw, 0., 1.), mv = mix(m0, m1, position.x);
-        float s = mix(aB.x, aB.y, position.x);
-        vA = step(aB.y, uMonte) * step(uRentre, aB.x) * mix(1., .86, clamp(s, 0., 1.)) * smoothstep(${(-q0).toFixed(4)}, 0., s);
-        vec2 t = normalize(m1.xy - m0.xy + 1e-6); mv.xy += vec2(-t.y, t.x) * position.y * mix(uPx, min(uPx, .008), smoothstep(.1, .9, s));
+        vA = step(aB.y, uMonte) * step(uRentre, aB.x);
+        vec2 t = normalize(m1.xy - m0.xy + 1e-6); mv.xy += vec2(-t.y, t.x) * position.y * uPx * 1.08;
         gl_Position = projectionMatrix * mv; }`,
     fragmentShader: `uniform vec3 uEncre; varying float vA; void main(){ gl_FragColor = vec4(uEncre, vA);${COULEUR}}`,
   }));
@@ -364,7 +363,7 @@ export function setup({ scene, camera, renderer }) {
       points.material.uniforms.uH.value = renderer.getDrawingBufferSize(taille).y;
       // the frame is as high as the slot, also when the canvas is larger than it (meta.deborde)
       ut.uPx.value = 2 * DEMI / (rendu ? 350 : camera.view?.enabled ? camera.view.fullHeight : renderer.getSize(taille).y);
-      ut.uMonte.value = -q0 + (1 + q0) * seg(t, ALIGNE, ALIGNE + .28) * 1.001 - (t < ALIGNE ? 1 : 0); ut.uRentre.value = defait ? -q0 + (1 + q0) * seg(t, DEFAIT, VIDE - .1) * 1.01 : -1;
+      ut.uMonte.value = seg(t, ALIGNE, ALIGNE + .28) * 1.001 - (t < ALIGNE ? 1 : 0); ut.uRentre.value = defait ? seg(t, DEFAIT, VIDE - .1) * 1.01 : -1;
       anneaux.forEach((a, i) => {
         const x = seg(t, T0 + .05 * i, T0 + .75 + .25 * i);
         a.uR.value = RAYON * (.92 - .2 * i) * outExpo(x); a.uL.value = x > 0 && x < 1 ? (.016 - .011 * i) * (1 - x) ** 1.5 : 0;

@@ -1132,7 +1132,7 @@ p + .film-donnees { margin-top: clamp(22px, 2.4vw, 2.125rem); }
 
 /* the scene of AI in the world (3d/scenes/big-bang.js) lives on the paper: a transparent canvas, no panel. Its edges melt into the page,
    so a video whose paper is one shade off shows no rectangle. The line of the schema is born at the foot of the
-   flower's stem, --p down the scene (PIED in the scene: the two move together), where it takes over from the stem's fading tail: an ink curve (.acc-descente, the shape of .acc-montee) carries it to
+   flower's stem, --p down the scene (PIED in the scene: the two move together), where it goes on from the stem, square end to square end: an ink curve (.acc-descente, the shape of .acc-montee) carries it to
    the left, where it goes down from --d. --xg is where the foot stands. */
 .acc-origine { --hb: 100cqw; --wb: 100cqw; --xg: 50cqw; --p: calc(var(--hb) * .74); --d: calc(var(--hb) + var(--e2) * .7); }
 .acc-bang { width: var(--wb); height: var(--hb); margin: 0 0 0 calc(-1 * var(--pg)); }
@@ -1142,7 +1142,6 @@ p + .film-donnees { margin-top: clamp(22px, 2.4vw, 2.125rem); }
 .acc-bang .scene.deborde { -webkit-mask-image: none; mask-image: none; }
 .acc-descente { position: absolute; left: var(--xi); top: calc(var(--p) - 1px); width: calc(var(--xg) - var(--xi)); height: calc(var(--d) - var(--p) + 1px); overflow: visible; clip-path: inset(0 -4px calc((1 - var(--f)) * 100%) -4px); }
 .acc-descente path { fill: none; stroke: var(--encre); stroke-width: 2; }
-.acc-descente, .acc-descente-fond { -webkit-mask-image: linear-gradient(transparent, #000 8%); mask-image: linear-gradient(transparent, #000 8%); }
 .acc-descente-fond { clip-path: none; }
 .acc-descente-fond path { stroke: var(--trait); }
 
@@ -1190,8 +1189,12 @@ p + .film-donnees { margin-top: clamp(22px, 2.4vw, 2.125rem); }
 }
 .acc-carte::before { content: ""; position: absolute; top: var(--ct); left: calc(var(--xi) - var(--pg) - 1px); width: calc(var(--pg) - var(--xi)); height: 2px; margin-top: -2px; background: var(--or); }
 .acc-carte::after { content: ""; position: absolute; top: calc(var(--ct) - 5px); left: -5px; width: 8px; height: 8px; border-radius: 50%; background: var(--or); }
-.acc-carte::before, .acc-carte::after { transition: opacity .5s var(--ease); }
-.acc-anime .acc-pas:has(> .acc-point:not(.vu)) .acc-carte::before, .acc-anime .acc-pas:has(> .acc-point:not(.vu)) .acc-carte::after { opacity: 0; }
+.acc-cadre-pied { z-index: 1; }
+.acc-cadre-pied path { fill: none; stroke-width: 2.6; stroke-linecap: round; }
+.acc-cadre-pied stop { stop-color: var(--or); }
+.acc-cadre-js::after { visibility: hidden; }
+.acc-carte::before, .acc-carte::after, .acc-cadre-pied { transition: opacity .5s var(--ease); }
+.acc-anime .acc-pas:has(> .acc-point:not(.vu)) .acc-carte::before, .acc-anime .acc-pas:has(> .acc-point:not(.vu)) .acc-carte::after, .acc-anime .acc-pas:has(> .acc-point:not(.vu)) .acc-cadre-pied { opacity: 0; }
 .acc-carte-duo > .acc-br { margin-top: var(--cp); padding-top: var(--cp); border-top: 1px solid var(--trait); }
 .acc .acc-options { display: grid; grid-template-columns: minmax(0, 1fr); margin-top: var(--e2); }
 .acc-options > li + li { margin-top: var(--cp); padding-top: var(--cp); border-top: 1px solid var(--trait); }
