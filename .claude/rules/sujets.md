@@ -142,7 +142,7 @@ Source : `site.config.json:offres` (la grille, seule à porter les montants) ; `
 - `Audit.jsx#prix`, `Formation.jsx#prix`, `Outils.jsx#prix`, `Agent.jsx#prix`, `Suivi.jsx#prix`.
 - `site.config.json:prestations` (`prix`), `apps/site/agents/fichiers.js`, `build.js` (`llms.txt`, JSON-LD).
 - `tools/logo-3d.js` (l'image de partage reprend les quatre lignes de la grille : refaire `public/og.png`).
-- Relecture : Gabriel (CLAUDE.md).
+- Relecture : Gabriel (AGENTS.md).
 
 ### Les fondateurs
 Source : `site.config.json:auteurs`.
