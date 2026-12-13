@@ -3,6 +3,7 @@
 import * as THREE from 'three';
 import { createStage } from '../3d/core/stage.js';
 import { FORMATS, formatDe } from './formats.js';
+import { SEUILS, entier } from './debut.js';
 import * as fusionOr from '../3d/scenes/fusion-or.js';
 import * as modelesLocaux from '../3d/scenes/modeles-locaux.js';
 import * as auditCarte from '../3d/scenes/audit-carte.js';
@@ -39,6 +40,8 @@ class Slot {
     this.from = +(el.dataset.from ?? 0); this.to = +(el.dataset.to ?? this.meta.duration);
     this.t = this.meta.poster || 0; this.lastT = -1;
     this.active = false; this.loading = false; this.visible = false; this.failed = false;
+    // data-debut: the scene stays on its first image until the whole slot is on screen
+    this.parti = !el.hasAttribute('data-debut');
     // data-plein: the canvas covers the whole hero, the symbol is drawn where its box (the anchor) sits,
     // so the star dive can bring it to the centre and fly through it without any box edge showing
     this.ancre = el.hasAttribute('data-plein') ? el.parentElement : null;
@@ -136,9 +139,9 @@ class Slot {
     if (!this.ancre && window.plonge < 1) return;   // during the dive only the hero draws
     let t;
     if (this.scrub) t = this.from + (this.to - this.from) * scrubProgress(this.scrub);
-    else if (REDUCED) t = this.meta.poster || 0;
+    else if (REDUCED) t = this.meta.repos ?? (this.meta.poster || 0);
     else if (this.fresh) t = this.t = this.depart();
-    else { this.t = (this.t + dt) % this.meta.duration; t = this.t; }
+    else { if (this.parti) this.t = (this.t + dt) % this.meta.duration; t = this.t; }
     const bouge = this.ancre ? this.cadre() : false;
     if (this.ancre && window.plonge >= 1 && this.lastT >= 0) return;   // the dive is over: only papier shows
     if (t === this.lastT && !bouge && !this.fresh) return;
@@ -177,8 +180,9 @@ const sync = s => {
 const near = new IntersectionObserver(es => es.forEach(e => { const s = byEl.get(e.target); s.near = e.isIntersecting; sync(s); }), { rootMargin: '500px 0px 500px 0px' });
 addEventListener('couche', () => slots.forEach(s => { if (s.el.hasAttribute('data-layer')) { s.lastT = -1; sync(s); } }));
 const seen = new IntersectionObserver(es => es.forEach(e => { const s = byEl.get(e.target); s.visible = e.isIntersecting; s.lastT = -1; }), { rootMargin: '0px' });
+const debut = new IntersectionObserver(es => es.forEach(e => { if (entier(e)) { byEl.get(e.target).parti = true; debut.unobserve(e.target); } }), { threshold: SEUILS });
 const ro = new ResizeObserver(es => es.forEach(e => byEl.get(e.target)?.resize()));
-slots.forEach(s => { near.observe(s.el); seen.observe(s.el); ro.observe(s.el); });
+slots.forEach(s => { near.observe(s.el); seen.observe(s.el); ro.observe(s.el); if (!s.parti) debut.observe(s.el); });
 // build every scene ahead of time, one by one, while the page is idle, so none is built mid-scroll
 (window.requestIdleCallback || (f => setTimeout(f, 1200)))(async () => {
   for (const s of slots) { await s.activate(); await new Promise(r => setTimeout(r, 300)); }

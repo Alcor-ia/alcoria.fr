@@ -5,6 +5,8 @@
 //                          (iPhone in Low Power Mode). Not AVIF: Safari shows animated AVIF as a still image
 //                          on some iPhones and decodes it slowly on others.
 //   public/p/<scene>.webp  the poster: frame 0 of the loop, so the video replaces it on the very same image
+//   public/p/<scene>.repos.webp  only when the loop starts on an empty stage (meta.repos, a time): the still shown
+//                          under reduced motion, where the poster would stay for good
 // The loop starts at meta.poster. The film grain of the live scenes is left out: invisible at phone size, it
 // made every frame different and the encoder smeared the image to keep the weight down.
 // meta.video can set { w, h } (render size), zoom (the camera's, live scene included), recadre ('w:h', a centred crop for the video and the WebP, then
@@ -106,5 +108,11 @@ function encode() {
   ff(...entree, '-filter_complex', `${fond}fps=15,${petit}`, '-c:v', 'libwebp_anim', '-lossless', '0', '-quality', '62', '-compression_level', '6', '-loop', '0', anim);
   const poster = `public/p/${sortie}.webp`;
   ff('-i', F ? path.join(tmp, 'poster.png') : path.join(dir, '0000.png'), '-c:v', 'libwebp', '-quality', '82', poster);
-  for (const f of [mp4, anim, poster]) console.log(`${f} (${Math.round(Bun.file(f).size / 1024)} ko)`);
+  const sorties = [mp4, anim, poster];
+  if (metaScene.repos != null && !F) {
+    const n = Math.round(metaScene.duration * FPS), i = ((Math.round((metaScene.repos - (metaScene.poster || 0)) * FPS) % n) + n) % n;
+    sorties.push(`public/p/${nom}.repos.webp`);
+    ff('-i', path.join(dir, `${String(i).padStart(4, '0')}.png`), '-c:v', 'libwebp', '-quality', '82', sorties[3]);
+  }
+  for (const f of sorties) console.log(`${f} (${Math.round(Bun.file(f).size / 1024)} ko)`);
 }

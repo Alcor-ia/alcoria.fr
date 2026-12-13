@@ -10,6 +10,7 @@ import './demo-echelle.js';
 import './faq.js';
 import './film.js';
 import { formatDe } from './formats.js';
+import { SEUILS, entier } from './debut.js';
 
 // the contact form becomes interactive (React) only when its section comes near
 const ile = document.querySelector('[data-ile]');
@@ -36,7 +37,7 @@ const differes = document.querySelectorAll('[data-poster]');
 if (differes.length) {
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return;
-    e.target.style.backgroundImage = e.target.dataset.poster; io.unobserve(e.target);
+    e.target.style.backgroundImage = (reduced && e.target.dataset.repos) || e.target.dataset.poster; io.unobserve(e.target);
     if (e.target.dataset.posterFormat) e.target.style.setProperty('--pf', e.target.dataset.posterFormat);
   }), { rootMargin: '200% 0px' });
   differes.forEach(el => io.observe(el));
@@ -113,13 +114,19 @@ function videos(slots) {
     const v = e.target;
     if (e.isIntersecting) { visible.add(v); tryPlay(v); } else { visible.delete(v); v.pause(); }
   }), { threshold: 0.01 });
+  // data-debut: nothing plays before the whole slot is on screen; from then on it behaves like the others
+  const debut = new IntersectionObserver(es => es.forEach(e => {
+    if (!entier(e)) return;
+    debut.unobserve(e.target); seen.observe(e.target);
+  }), { threshold: SEUILS });
   for (const el of slots) {
     const v = document.createElement('video');
     // iOS plays inline and without a tap only if these are set before the source
     v.setAttribute('muted', ''); v.muted = true; v.defaultMuted = true;
     v.setAttribute('playsinline', ''); v.setAttribute('webkit-playsinline', ''); v.playsInline = true;
     v.setAttribute('loop', ''); v.loop = true;
-    v.setAttribute('autoplay', '');
+    const attend = el.hasAttribute('data-debut');
+    if (!attend) v.setAttribute('autoplay', '');
     v.setAttribute('preload', 'auto'); v.disablePictureInPicture = true;
     v.setAttribute('disableremoteplayback', ''); v.setAttribute('aria-hidden', 'true'); v.tabIndex = -1;
     const f = formatDe(el);
@@ -130,7 +137,7 @@ function videos(slots) {
     for (const ev of ['loadedmetadata', 'canplay']) v.addEventListener(ev, () => { if (visible.has(v) && v.paused) tryPlay(v); });
     v.addEventListener('error', () => repli(v));
     el.appendChild(v); vids.push(v);
-    near.observe(v); seen.observe(v);
+    near.observe(v); (attend ? debut : seen).observe(v);
   }
   // a tap also starts what is on screen (a browser that refused autoplay for another reason)
   const kick = () => visible.forEach(v => { if (v.paused) tryPlay(v); });
