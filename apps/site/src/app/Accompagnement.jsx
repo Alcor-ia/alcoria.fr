@@ -50,8 +50,8 @@ export function Accompagnement({ B, vers }) {
     const liens = b.chemin ? [b, ...(b.plus ? [b.plus] : [])] : [];
     return (
       <div className={`acc-br${b.montre ? ` acc-br-${b.montre === 'film' ? 'film' : 'logos'}` : ''}`}>
-        {b.montre === 'logiciels' && <Defile B={B} rangs={2} />}
-        {b.montre === 'ia' && <Defile B={B} items={[...fournisseurs, ...outilsIA]} rangs={2} />}
+        {b.montre === 'logiciels' && <Defile B={B} rangs={1} />}
+        {b.montre === 'ia' && <Defile B={B} items={[...fournisseurs, ...outilsIA]} rangs={1} />}
         <Icone B={B} id={b.icone} />
         <h4>{b.nom}</h4>
         {b.texte && <p>{b.texte}</p>}
