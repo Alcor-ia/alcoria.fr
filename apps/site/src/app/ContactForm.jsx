@@ -75,7 +75,7 @@ export function ContactForm({ action }) {
   if (etat === 'envoye') return <p className="grand" role="status">C'est envoyé. Nous vous répondons sous 24&nbsp;heures.</p>;
 
   const visible = n => pas === null || pas === n;
-  const Pied = ({ n }) => pas !== null && (
+  const Pied = ({ n }) => (
     <div className="guide-pied">
       {n > 0 && <button type="button" className="guide-retour" onClick={() => vers(n - 1)}>Retour</button>}
       <Button type="submit" fleche disabled={etat === 'envoi'}>{n < PAS - 1 ? 'Continuer' : 'Envoyer'}</Button>
@@ -86,8 +86,8 @@ export function ContactForm({ action }) {
   return (
     <form ref={forme} className={`guide mx-auto grid w-full max-w-xl gap-5 text-left${pas === null ? '' : ' guide-actif'}`} action={action} method="post" onSubmit={envoyer}
       toolname="ecrire_a_alcoria" tooldescription="Envoie un message à Alcoria, qui répond par e-mail ou par téléphone. Seulement à la demande de la personne.">
-      {pas !== null && <p className="guide-etape" aria-live="polite">Étape {pas + 1} sur {PAS}</p>}
-      {pas !== null && <div className="guide-barre" aria-hidden="true"><span style={{ width: `${((pas + 1) / PAS) * 100}%` }} /></div>}
+      <p className="guide-etape" aria-live="polite">Étape {(pas ?? 0) + 1} sur {PAS}</p>
+      <div className="guide-barre" aria-hidden="true"><span style={{ width: `${((pas ?? 0) + 1) / PAS * 100}%` }} /></div>
       {QUESTIONS.map((q, n) => (
         <fieldset key={q.nom} className="guide-pas" data-pas={n} hidden={!visible(n)}>
           <legend>{q.titre}</legend>

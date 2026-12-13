@@ -16,6 +16,8 @@ import { formatDe } from './formats.js';
 import { SEUILS, entier } from './debut.js';
 import { eclat } from './eclat.js';
 
+document.documentElement.classList.add('js');
+
 // the contact form becomes interactive (React) only when its section comes near
 const ile = document.querySelector('[data-ile]');
 if (ile) new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { o.disconnect(); import('./contact.js'); } }, { rootMargin: '900px 0px' }).observe(ile);

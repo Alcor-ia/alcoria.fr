@@ -1069,6 +1069,12 @@ p + .film-donnees { margin-top: clamp(22px, 2.4vw, 2.125rem); }
 .guide legend { padding: 0; margin-bottom: 18px; font: 700 clamp(1.25rem, 1.8vw, 1.6rem)/1.2 var(--f-titre); letter-spacing: -.02em; color: var(--papier); }
 .guide legend label { font: inherit; color: inherit; }
 .guide:not(.guide-actif) .guide-pas + .guide-pas { margin-top: 18px; }
+/* before React takes over (and without JavaScript) the server shows every step; with JavaScript (.js, set by main.js)
+   it already shows the first step, its bar and its button, so the form does not jump when it hydrates */
+.guide:not(.guide-actif) :is(.guide-etape, .guide-barre, .guide-pied) { display: none; }
+.js .guide:not(.guide-actif) :is(.guide-etape, .guide-barre) { display: block; }
+.js .guide:not(.guide-actif) .guide-pied { display: flex; }
+.js .guide:not(.guide-actif) .guide-pas:not([data-pas="0"]) { display: none; }
 .guide-etape { margin: 0; font: 600 .82rem/1 var(--f-texte); color: var(--texten); }
 .guide-barre { height: 3px; background: var(--traitn); border-radius: 2px; overflow: hidden; margin-top: -8px; }
 .guide-barre span { display: block; height: 100%; background: var(--or); transition: width .4s var(--ease); }
