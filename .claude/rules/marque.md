@@ -62,6 +62,7 @@ Un changement de texte ou d'information se cherche dans tout le dépôt (`grep`)
 - Les règles qui fixent le texte : `.claude/rules/copy.md`, `.claude/product-marketing.md`, `docs/audience.md`.
 
 ## 2. Hors du dépôt, joignables par un agent
+- Dépôt `Alcor-ia/monorepo` (privé) : `DESIGN.md` à la racine, copie de celui-ci, à garder égal ; `sso/`, les écrans de sso.alcoria.fr (symbole à plat et nom dans `src/pages.js`, copies du favicon et des polices Sora et Red Hat Text dans `public/`, couleurs dans `public/style.css`). Un sous-module n'est pas possible : ce dépôt est en SHA-256, le monorepo en SHA-1.
 - Dépôt `Alcor-ia/.github` : `profile/README.md` (texte repris mot pour mot de l'accueil : phrase d'accueil, offre, associés), `profile/images/` (bannière et quatre scènes en WebP animé), `source/avatar.png` (avatar de l'organisation), `source/titre.html` et `source/titre.js` (nom sur la bannière, Sora 500).
 - Dossier partagé du projet Claude de Tom : `studio-3d/` (copie du cœur 3D, `core/brand.js` à garder égal à celui du dépôt), `logo-3d-icone/` (le studio du logo 3D et, dans `export/`, la série sortie par `logo-3d.js --export`), `github-org/` (copies de la bannière et de l'avatar), `site-alcoria-final/`. `branding-alcoria/` contient la charte v1 du 15 novembre 2026, une ancienne identité : à ne plus utiliser.
 - Artefacts claude.ai : identité en usage, revue du logo, options de logotype, galerie du studio 3D, studio logo 3D, aperçu du site. Les liens sont dans la mémoire du projet Claude (note `marque-emplacements`).
