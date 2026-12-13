@@ -1,7 +1,7 @@
 // BIG BANG, "l'esprit étrange": a strange attractor drawn in ink on the paper of the page. A gold point appears from
 // nowhere and starts to trace, then others elsewhere, quicker and quicker: scattered scribbles, each in its own place
-// and its own direction, that never repeat themselves. Then they lock into one form nobody designed (a shell around
-// a spindle), a gold wave climbs it, and fine lines flood it at full speed while the
+// and its own direction, that never repeat themselves. Then they lock into one tangled form nobody designed (ribbons
+// knotted round a spindle), a gold wave climbs it, and fine lines flood it at full speed while the
 // view dives from above to its side. Gold thoughts race along it, it takes a breath, and every line is drawn back
 // into the point it came from. Depth is an ink shade: what is far is thinner and greyer. The loop starts on the
 // point alone (meta.poster), meta.repos is the woven form shown under reduced motion.
@@ -33,7 +33,7 @@ const PLACE = `uniform vec4 uAxe[${NP}], uPiv[${NP}]; uniform vec3 uDec[${NP}]; 
 
 export function setup({ scene, camera, renderer }) {
   scene.environment = null;
-  const a = .95, b = .7, c = .6, d = 3.5, e = .25, f = .1;
+  const a = .95, b = .7, c = .6, d = 3.5, e = .4, f = .35;
   const p = [.1, 0, .2], k1 = [0, 0, 0], k2 = [0, 0, 0], k3 = [0, 0, 0], k4 = [0, 0, 0];
   const F = (x, y, z, o) => { o[0] = (z - b) * x - d * y; o[1] = d * x + (z - b) * y; o[2] = c + a * z - z * z * z / 3 - (x * x + y * y) * (1 + e * z) + f * z * x * x * x; };
   const pas = () => {
@@ -45,7 +45,7 @@ export function setup({ scene, camera, renderer }) {
   };
   for (let i = 0; i < 1500; i++) pas();
   // the first point is born in the middle of the form, inside the spindle
-  while (Math.hypot(p[0], p[1]) > .13 || Math.abs(p[2] - .72) > .08) pas();
+  while (Math.hypot(p[0], p[1]) > .2 || Math.abs(p[2] - .72) > .12) pas();
 
   const fils = [];
   for (let k = 0; k < NP + NF; k++) {
