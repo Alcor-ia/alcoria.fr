@@ -10,6 +10,7 @@ import './agent-schema.js';
 import './demo-echelle.js';
 import './faq.js';
 import './film.js';
+import './vision.js';
 import { formatDe } from './formats.js';
 import { SEUILS, entier } from './debut.js';
 

@@ -326,7 +326,7 @@ async function pages() {
       extraHead: o.brouillon ? '<meta name="robots" content="noindex">\n' : '',
       corps: B => <o.Page B={B} pages={pagesBuilt} />,
       ld: [...ldBase,
-        o.auteur  // a signed page (Vision.jsx): an Article by its author, not a Service
+        o.auteur  // a signed page: an Article by its author, not a Service
           ? { '@type': 'Article', '@id': `${url}#article`, headline: o.titre, description: o.description, inLanguage: cfg.langue, mainEntityOfPage: url, publisher: { '@id': ORG_ID }, image: `${URL0}/og.png`, author: { '@id': `${URL0}/#${o.auteur}` }, ...(o.essai ? { isBasedOn: o.essai } : {}) }
           : o.type ? { '@type': o.type, '@id': `${url}#page`, url, name: o.titre, description: o.description, inLanguage: cfg.langue, isPartOf: { '@id': `${URL0}/#site` }, about: { '@id': ORG_ID } }
           : { '@type': 'Service', '@id': `${url}#service`, name: o.fil, description: o.description, url, provider: { '@id': ORG_ID }, areaServed: cfg.zones.map(z => ({ '@type': 'AdministrativeArea', name: z })) },
