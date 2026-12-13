@@ -72,11 +72,13 @@ function videos(slots) {
     if (v.dataset.anim === 'oui' || !v.isConnected) return; v.dataset.anim = 'oui';
     const img = new Image(); img.className = 'vid'; img.alt = ''; img.decoding = 'async';
     img.src = v.dataset.animSrc;
-    img.decode().then(() => {
+    const pose = () => {
       if (!v.isConnected) return;
       v.parentElement.appendChild(img); visible.delete(v); v.pause(); v.removeAttribute('src'); v.load(); v.remove();
       requestAnimationFrame(() => img.classList.add('on'));
-    }).catch(() => {});
+    };
+    // Safari can reject decode() of a large animated WebP that still plays once in the page
+    img.decode().then(pose, () => img.complete && img.naturalWidth ? pose() : img.addEventListener('load', pose, { once: true }));
   };
   const tryPlay = v => {
     if (!v.src || !v.isConnected || document.hidden) return;
@@ -115,10 +117,15 @@ function videos(slots) {
     if (e.isIntersecting) { visible.add(v); tryPlay(v); } else { visible.delete(v); v.pause(); }
   }), { threshold: 0.01 });
   // data-debut: nothing plays before the whole slot is on screen; from then on it behaves like the others
-  const debut = new IntersectionObserver(es => es.forEach(e => {
-    if (!entier(e)) return;
-    debut.unobserve(e.target); seen.observe(e.target);
-  }), { threshold: SEUILS });
+  const enAttente = new Set();
+  const part = v => { if (!enAttente.delete(v)) return; debut.unobserve(v); seen.observe(v); };
+  const debut = new IntersectionObserver(es => es.forEach(e => { if (entier(e)) part(e.target); }), { threshold: SEUILS });
+  // the same check from the box itself: inside an embedding frame or on some WebKit builds the observer never reports the full ratio
+  const verifie = () => enAttente.forEach(v => {
+    const r = v.getBoundingClientRect(), h = innerHeight;
+    if (r.height && ((r.top >= -2 && r.bottom <= h + 2) || Math.min(r.bottom, h) - Math.max(r.top, 0) >= h * .8)) part(v);
+  });
+  for (const ev of ['scroll', 'resize', 'touchend']) addEventListener(ev, verifie, { passive: true });
   for (const el of slots) {
     const v = document.createElement('video');
     // iOS plays inline and without a tap only if these are set before the source
@@ -137,7 +144,8 @@ function videos(slots) {
     for (const ev of ['loadedmetadata', 'canplay']) v.addEventListener(ev, () => { if (visible.has(v) && v.paused) tryPlay(v); });
     v.addEventListener('error', () => repli(v));
     el.appendChild(v); vids.push(v);
-    near.observe(v); (attend ? debut : seen).observe(v);
+    near.observe(v);
+    if (attend) { enAttente.add(v); debut.observe(v); } else seen.observe(v);
   }
   // a tap also starts what is on screen (a browser that refused autoplay for another reason)
   const kick = () => visible.forEach(v => { if (v.paused) tryPlay(v); });
