@@ -61,7 +61,7 @@ export function Agent({ B, pages }) {
       <Voisins B={B} pages={pages} vers={['audit/', 'outils-sur-mesure/', 'demo/outil/', 'donnees-ia/']} />
 
 
-      <Suite href={lien(B, pages, 'suivi-ia/', 'suivi')}>Chaque mois, nous suivons l'IA pour&nbsp;vous</Suite>
+      <Suite href={lien(B, pages, 'suivi-ia/', 'suivi')}>Le rapport mensuel</Suite>
 
       <Fin B={B} demande="agent" bouton="Demander un agent" titre={<>Quelle tâche voulez-vous confier à un&nbsp;agent&nbsp;?</>} />
     </main>

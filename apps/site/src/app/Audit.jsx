@@ -51,7 +51,7 @@ export function Audit({ B, pages }) {
       <Voisins B={B} pages={pages} vers={['donnees-ia/', 'agent-ia/', 'demo/outil/']} />
 
 
-      <Suite href={lien(B, pages, 'formation-ia/', 'formation')}>Ensuite, nous formons vos&nbsp;équipes</Suite>
+      <Suite href={lien(B, pages, 'formation-ia/', 'formation')}>La formation de vos équipes</Suite>
 
       <Fin B={B} demande="audit" bouton="Demander un audit" titre={<>Parlons de l'audit de votre&nbsp;entreprise</>} />
     </main>

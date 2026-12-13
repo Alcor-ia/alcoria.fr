@@ -42,7 +42,7 @@ export function Page({ B, pages }) {
 
       <Voisins B={B} pages={pages} vers={['audit/', 'outils-sur-mesure/', 'agent-ia/', 'formation-ia/']} />
 
-      <Suite href={lien(B, pages, 'audit/', 'audit')}>D'abord, nous passons du temps avec vos&nbsp;équipes</Suite>
+      <Suite href={lien(B, pages, 'audit/', 'audit')}>L'audit</Suite>
 
       <Fin B={B} demande="donnees" bouton="Parlons de vos données" titre={<>Dites-nous quels dossiers ne doivent pas&nbsp;sortir</>} />
     </main>

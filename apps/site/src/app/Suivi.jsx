@@ -1,7 +1,7 @@
 import { Tete, Bloc, Voisins, Suite, Fin, lien } from './Offre.jsx';
 import { Frise } from './Frise.jsx';
 import { Faq } from './Faq.jsx';
-import { NOUVEAUTES } from './commun.js';
+import { NOUVEAUTES, ACCOMPAGNEMENT } from './commun.js';
 
 // Facts (Tom, 7 and 9 December 2026; copy.md, rule 17): a report and a presentation made for the company, we
 // propose and the manager decides; it starts after an audit; a training or an update may be included; the
@@ -42,7 +42,7 @@ export function Page({ B, pages }) {
       <Voisins B={B} pages={pages} vers={['audit/', 'agent-ia/', 'outils-sur-mesure/', 'formation-ia/']} />
 
 
-      <Suite href={lien(B, pages, 'donnees-ia/', 'donnees')}>Nous décidons avec vous où vont vos&nbsp;données</Suite>
+      <Suite href={lien(B, pages, 'donnees-ia/', 'donnees')}>{ACCOMPAGNEMENT.find(e => e.id === 'besoins').branches.find(b => b.chemin === 'donnees-ia/').nom}</Suite>
 
       <Fin B={B} demande="suivi" bouton="Demander le rapport mensuel" titre={<>Vous voulez savoir ce que l'IA change chez&nbsp;vous&nbsp;?</>} />
     </main>

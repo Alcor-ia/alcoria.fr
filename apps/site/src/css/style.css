@@ -1088,7 +1088,7 @@ p + .film-donnees { margin-top: clamp(22px, 2.4vw, 2.125rem); }
    drawn a line (js/schema.js); without the script everything is drawn. The same --f opens a bubble of .acc-bulles.
    An icon (.acc-ico) is a still picture; with the script it becomes a strip of --vues frames
    (tools/logos-3d.js --tours) and --i is the one shown, the last being the still picture. */
-.acc { --y: 99999px; --f: 1; --vues: 8; --ih: clamp(60px, 6vw, 6.25rem); --xi: 14px; --xq: -6px; --pg: 46px; --bas: clamp(72px, 9vw, 9rem); --ew: calc(200cqw - 2 * var(--xi));
+.acc { --y: 99999px; --f: 1; --vues: 8; --ih: clamp(60px, 6vw, 6.25rem); --xi: 14px; --xq: -6px; --pg: 46px; --bas: clamp(44px, 5vw, 5rem); --ew: calc(200cqw - 2 * var(--xi));
   --h3: clamp(1.45rem, 2.3vw, 2.3rem); --h4: clamp(1.12rem, 1.5vw, 1.5rem);
   container-type: inline-size; width: 100%; list-style: none; margin: clamp(20px, 3vw, 3rem) 0 0; padding: 0; }
 .acc ul { list-style: none; margin: 0; padding: 0; }
@@ -1112,7 +1112,7 @@ p + .film-donnees { margin-top: clamp(22px, 2.4vw, 2.125rem); }
 .acc-origine::after { content: ""; position: absolute; left: calc(var(--xi) + 1px); top: var(--d); width: calc(50cqw - var(--xi)); height: calc(var(--hb) - var(--d)); border-top: 2px solid var(--encre); background: var(--papier); box-shadow: 4px 2px 0 var(--papier); }
 
 .acc-vous { --bas: 30px; }
-.acc-point { --haut: clamp(84px, 8vw, 8rem); }
+.acc-point { --haut: clamp(56px, 5vw, 5rem); }
 .acc-quai-pt { position: absolute; z-index: 1; left: -10px; top: -40px; width: 40px; height: 40px; }
 .acc-montee { position: absolute; left: var(--xq); top: 0; width: calc(var(--xi) - var(--xq)); height: var(--haut); overflow: visible; clip-path: inset(0 -4px calc((1 - var(--f)) * 100%) -4px); }
 .acc-montee path { fill: none; stroke: var(--or); stroke-width: 3; }
@@ -1131,12 +1131,14 @@ p + .film-donnees { margin-top: clamp(22px, 2.4vw, 2.125rem); }
 .acc-br { display: flex; align-items: center; gap: clamp(12px, 1.3vw, 1.3rem); color: var(--encre); text-decoration: none; }
 .acc-br .acc-ico { margin-right: calc(var(--ih) * (.98 - var(--r))); }
 .acc-br h4 span { display: inline-block; transition: transform .3s var(--ease); }
+a.acc-br h4 { text-decoration: underline; text-decoration-color: var(--trait); text-decoration-thickness: 2px; text-underline-offset: .2em; transition: text-decoration-color .3s ease; }
+a.acc-br:hover h4, a.acc-br:focus-visible h4 { text-decoration-color: var(--or); }
 a.acc-br:hover h4 span, a.acc-br:focus-visible h4 span { transform: translateX(.3em); }
-.acc-br p { margin: .35em 0 0; color: var(--gris); font-size: .95rem; max-width: 34ch; }
-.acc .acc-choix { margin-top: clamp(28px, 3vw, 3rem); font-weight: 600; color: var(--encre); }
-.acc-options { display: grid; gap: clamp(20px, 2.4vw, 2.4rem); margin-top: clamp(14px, 1.6vw, 1.6rem) !important; }
+.acc-br p { margin: .4em 0 0; color: var(--texte2); font-size: clamp(.98rem, 1.1vw, 1.08rem); line-height: 1.45; max-width: 30ch; }
+.acc .acc-choix { margin-top: clamp(22px, 2.2vw, 2.2rem); font-weight: 600; color: var(--encre); }
+.acc-options { display: grid; gap: clamp(16px, 1.8vw, 1.8rem); margin-top: clamp(14px, 1.6vw, 1.6rem) !important; }
 .acc-options .acc-br { margin-top: 0 !important; }
-.acc-txt .acc-br { margin-top: clamp(18px, 2vw, 2rem); }
+.acc-txt .acc-br { margin-top: clamp(14px, 1.6vw, 1.6rem); }
 .acc-bulles { display: grid; gap: 14px; margin-top: 20px !important; font: 600 clamp(1.04rem, 1.4vw, 1.4rem)/1.28 var(--f-titre); letter-spacing: -.015em; }
 .acc-bulles li { position: relative; justify-self: start; align-self: start; max-width: min(100% - 1.4em, 17.5em); padding: .72em 1.1em .8em; border-radius: 1.4em 1.4em 1.4em .25em; background: #fff; color: var(--encre); text-wrap: balance;
   transform-origin: 0 100%; opacity: min(1, var(--f) * 1.5); transform: translateY(calc((1 - var(--f)) * 26px)) scale(calc(.5 + var(--f) * .5)); }
@@ -1145,7 +1147,7 @@ a.acc-br:hover h4 span, a.acc-br:focus-visible h4 span { transform: translateX(.
 .acc-bulles li:nth-child(4) { max-width: 13.2em; }
 .acc-bulles li::after { content: ""; position: absolute; left: 0; top: calc(100% - 1px); width: 15px; height: 12px; background: inherit; clip-path: polygon(0 0, 100% 0, 0 100%); }
 .acc .acc-quai { margin-top: 30px; }
-.acc-branches { display: grid; gap: clamp(36px, 4.6vw, 4.75rem); margin-top: clamp(32px, 4vw, 4rem) !important; }
+.acc-branches { display: grid; gap: clamp(24px, 2.6vw, 2.6rem); margin-top: clamp(24px, 2.6vw, 2.6rem) !important; }
 
 @media (min-width: 900px) {
   .acc { --xi: 50%; --xq: calc(50% - 4.5rem); --pg: 0px; --g2: clamp(36px, 4.4vw, 4.5rem); --ew: min(100cqw, 62rem); max-width: 80rem; margin-inline: auto; }
@@ -1182,3 +1184,4 @@ a.acc-br:hover h4 span, a.acc-br:focus-visible h4 span { transform: translateX(.
 }
 .acc-sec { padding-block: clamp(28px, 4vw, 4rem) 0; }
 .acc-sec .acc { margin-top: 0; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

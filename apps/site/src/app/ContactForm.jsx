@@ -17,7 +17,7 @@ const mailto = d => `mailto:${ADRESSE}?subject=${encodeURIComponent(`Message de 
 // Without JavaScript, every question shows at once and the form posts as it is.
 export const QUESTIONS = [
   { nom: 'ou', titre: "Où en êtes-vous avec l'IA ?", choix: ["Nous n'avons encore rien commencé", 'Quelques-uns s\'en servent déjà, chacun de son côté', "Nous utilisons déjà des outils qui intègrent l'IA, ou des agents IA"] },
-  { nom: 'envie', titre: 'Par quoi aimeriez-vous commencer ?', plusieurs: true, choix: ["Comprendre ce que l'IA change chez nous", 'Former nos équipes', 'Un outil sur mesure ou un agent', 'Savoir où vont nos données', 'Recevoir le rapport mensuel', 'Je ne sais pas encore'] },
+  { nom: 'envie', titre: 'Par quoi aimeriez-vous commencer ?', plusieurs: true, choix: ["Comprendre ce que l'IA peut changer dans mon entreprise", 'Former nos équipes', 'Un outil sur mesure ou un agent', 'Savoir où vont nos données', 'Recevoir le rapport mensuel', 'Je ne sais pas encore'] },
   { nom: 'taille', titre: 'Combien êtes-vous dans l\'entreprise ?', choix: ['Je travaille seul', 'De 2 à 10', 'De 11 à 50', 'De 51 à 200', 'De 201 à 400', 'Plus de 400'] },
 ];
 const ETIQUETTES = { ou: "Où nous en sommes avec l'IA", envie: 'Pour commencer', taille: "Taille de l'entreprise" };
@@ -25,7 +25,7 @@ const ETIQUETTES = { ou: "Où nous en sommes avec l'IA", envie: 'Pour commencer'
 // the choice already ticked when the visitor comes from a button of an offer page (?demande=<key>, set by Contact
 // in Offre.jsx), so « Demander une formation » does not land on an empty form
 export const DEMANDES = {
-  audit: "Comprendre ce que l'IA change chez nous",
+  audit: "Comprendre ce que l'IA peut changer dans mon entreprise",
   formation: 'Former nos équipes',
   outils: 'Un outil sur mesure ou un agent',
   agent: 'Un outil sur mesure ou un agent',

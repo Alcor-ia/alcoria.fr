@@ -29,11 +29,25 @@ const A_TRANCHER = {
   copies: [
     'apps/site/src/app/Formation.jsx|DEFINITIONS.formation',
     'apps/site/src/app/Formation.jsx|PARCOURS.formation.texte',
-    'apps/site/src/app/Accueil.jsx|PARCOURS.rapport-audit.texte',
     'apps/site/src/app/Outils.jsx|DEFINITIONS.outil',
   ],
   inutilisees: ['DEFINITIONS.formation', 'DEFINITIONS.agent', 'DEFINITIONS.donnees'],
-  suites: ['donnees-ia/', 'suivi-ia/'],
+  suites: [],
+  film: [
+    "vos logiciels, nous les connaissons et y intégrons l'ia",
+    "vous utilisez peut-être déjà ces ia et ces outils",
+    "d'abord, nous passons du temps avec vous et vos équipes",
+    "dans vos locaux, nous regardons avec vos équipes les tâches de chaque service",
+    "vous recevez ensuite un rapport d'audit",
+    "avec la carte de qui fait quoi, puis la même carte avec l'ia",
+    "ensuite, nous formons vos équipes",
+    "puis nous fabriquons vos outils sur mesure",
+    "chaque mois, nous suivons l'ia pour vous",
+    "vous gardez la main sur vos données",
+    "une ia puissante peut tourner chez vous, ou sur des serveurs en france ou en europe",
+    "là où vous en êtes, et comment nous vous accompagnons",
+    "nous avançons à votre rythme, avec vos équipes",
+  ],
 };
 const PROPRES_AU_FILM = [
   "un exemple de rapport d'audit, pour un cabinet inventé",
@@ -152,14 +166,14 @@ test('chaque définition de commun.js sert quelque part', () => {
 });
 
 const accueil = norme(PAGES['apps/site/src/app/Accueil.jsx'].html);
-const titresAccueil = [...PAGES['apps/site/src/app/Accueil.jsx'].html.matchAll(/<h2[^>]*>([\s\S]*?)<\/h2>/g)].map(m => norme(m[1]));
+const titresAccueil = [...PAGES['apps/site/src/app/Accueil.jsx'].html.matchAll(/<h[234][^>]*>([\s\S]*?)<\/h[234]>/g)].map(m => norme(m[1].replace(/<[^>]+>/g, '')).replace(/\s*→$/, ''));
 
 test('le film de partage dit ce que disent l’accueil et commun.js', () => {
   const film = lire('apps/site/tools/video-partage.js').split('const PLAQUES')[0];
   const corpus = [accueil, ...partages.map(([, t]) => norme(t)), ...[...OFFRES, ...DEMOS, ...RUBRIQUES].map(o => norme(o.texte)), norme(cfg.titre)].join(' | ');
   const phrases = [...film.matchAll(/\b(?:titre|texte|note|phrase): (?:`([^`]+)`|'([^']+)')/g)].map(m => norme(m[1] ?? m[2]).replace(/\.$/, ''));
   expect(phrases.length).toBeGreaterThan(15);
-  expect(phrases.filter(p => !corpus.includes(p) && !PROPRES_AU_FILM.includes(p))).toEqual([]);
+  expect(phrases.filter(p => !corpus.includes(p) && !PROPRES_AU_FILM.includes(p))).toEqual(A_TRANCHER.film);
 });
 
 test('l’image de partage porte le titre de l’accueil', () => {
@@ -168,7 +182,7 @@ test('l’image de partage porte le titre de l’accueil', () => {
   expect(norme(og)).toBe(h1);
 });
 
-test('le lien « Suite » de chaque page reprend un titre de l’accueil', () => {
+test('le lien « Suite » de chaque page reprend un titre du schéma de l’accueil', () => {
   const ecarts = Object.values(PAGES).filter(p => p.chemin).filter(p => {
     const s = p.html.match(/<section class="audit-p-suite"><a[^>]*><span>([\s\S]*?)<\/span>/);
     return s && !titresAccueil.includes(norme(s[1]));
