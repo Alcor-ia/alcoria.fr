@@ -1,32 +1,39 @@
 // BIG BANG, "l'esprit étrange": the Riemann zeta function drawn in ink on the paper of the page, until it blooms.
-// A gold point traces ζ(1/2 + it) at once, the curve that keeps coming back through the same point (each return is
-// a zero of ζ); others follow elsewhere, each a later stretch of the same curve: scattered scribbles. Then the
-// picture everyone knows: every scribble unrolls onto one vertical line, the critical line Re(s) = 1/2, drawn by
-// hand between the two edges of the critical strip, and the zeros fall into place on it one by one, gold dots at
-// their true heights (14.13, 21.02, 25.01…). The line then blooms: its zeros gather into one point and each stretch
-// between two zeros swells into a petal, the path of ζ between those zeros. A gold wave runs out from the heart,
-// fine veins flood the petals (ζ a little off the critical line, where it misses the heart), the view dives from
-// above to the side as the corolla opens, gold thoughts run round the petals, it takes a breath, and every line is
-// drawn back into the point it came from. Depth is an ink shade: what is far is thinner and greyer.
-// The loop starts on the point alone (meta.poster), meta.repos is the open flower shown under reduced motion.
+// At the click the gold point swells, two thin rings leave it, and twelve stretches of ζ(1/2 + it) are flung out
+// at once, each traced by a gold point: the curve that keeps coming back through the same point (each return is a
+// zero of ζ), as scattered scribbles, most of them drawn in half a second. Then the picture everyone knows: every
+// scribble unrolls onto one vertical line, the critical line Re(s) = 1/2, drawn by hand, which shoots up from the
+// foot of the scene, and the zeros fall into place on it one by one, gold dots at their true heights (14.13,
+// 21.02, 25.01…). The line does not wait: it blooms at once, from the heart outwards. Its zeros rush into one
+// point and each stretch between two zeros snaps open into a petal, the path of ζ between those zeros, a little
+// past its place before it settles. The line below the heart stays: it is the stem of the flower, and its foot
+// is the very point where the ink line of the page starts (PIED), in the same ink and width, so the page's line
+// is the stem going on. A gold wave runs out from the heart, fine veins flood the petals (ζ a little off the
+// critical line, where it misses the heart), the view dives from above to the side as the corolla opens, gold
+// thoughts run round the petals, it takes a breath, and every line, the stem last, is drawn back into the point.
+// Depth is an ink shade: what is far is thinner and greyer.
+// The loop starts on the point alone (meta.poster), meta.repos is the open flower on its stem, shown under reduced motion.
 import * as THREE from 'three';
 import { palette } from '../core/brand.js';
-import { seg, smooth, rng } from '../core/ease.js';
+import { seg, smooth, outBack, outCubic, outExpo, rng } from '../core/ease.js';
 
+const FOV = 30, DIST = 5.8, ZOOM = .74;
 export const meta = {
-  title: 'Big bang', section: 'schéma de l\'accompagnement, première étape (Les machines savent maintenant raisonner)', duration: 11, loop: true, poster: 0, repos: 8.5,
+  title: 'Big bang', section: 'schéma de l\'accompagnement, première étape (Les machines savent maintenant raisonner)', duration: 10, loop: true, poster: 0, repos: 7,
   stage: { transparent: true, fov: 30, shadows: false },
-  video: { fond: palette.papier, zoom: .74 },
+  video: { fond: palette.papier, zoom: ZOOM },
 };
 
-const T0 = .05, ALIGNE = 2.3, OUVRE = 4.45, EVENTAIL = 1.6, FLOT = 1.4, SOUFFLE = 9.05, DEFAIT = 9.8, VIDE = 10.5, FIN = 11;
-const DEPARTS = [0, .15, .35, .55, .72, .88, 1.02, 1.15, 1.27, 1.38, 1.48, 1.57].map(d => T0 + d);
-const NP = DEPARTS.length, M = 260, MV = 150, S = 7;
-// the critical line on the page: where t = 0 sits, the height of one unit of t, and where the line fades out,
-// before the top of the frame: it goes on for ever, the zeros with it
-const BAS = -.8, PAS_T = 2.55 / 70, HAUTEUR = 90 * PAS_T, BANDE = .3, VOILE = [1.25, 1.8];
+const T0 = .04, ALIGNE = 1.5, OUVRE = 2.6, EVENTAIL = .9, FLOT = 1, SOUFFLE = 8, DEFAIT = 8.7, VIDE = 9.4, FIN = 10;
+const NP = 12, ECART = .028, M = 260, MV = 150, S = 7;
 const SERRE = .3, POINTE = .78, RETOMBE = .5, VEINES = [.6, .74, .95];
-const FOV = 30, DIST = 5.8, HAUT = .3;
+const HAUT = .7, EPARS = .95, ECH = .84;
+// The foot of the stem is where the ink line of the page starts (.acc-descente in style.css): the middle of the
+// slot, 74 % down. The frame is as high as the slot, and the plane z = 0 keeps its size whatever the lens does.
+const DEMI = DIST * Math.tan(FOV * Math.PI / 360) / ZOOM, PIED = (1 - 2 * .74) * DEMI, QUEUE = .15;
+// the critical line on the page: t = 0 at the foot, the height of one unit of t, and where the line fades out,
+// before the top of the frame: it goes on for ever, the zeros with it
+const BAS = PIED, PAS_T = .038, HAUTEUR = 90 * PAS_T, VOILE = [1.3, 1.85], LONG = 1.9;
 const COULEUR = '\n#include <colorspace_fragment>\n';
 // a point is (radius, angle) twice, on the true curve and in the flower, and how far its petal lifts
 const FORME = `uniform float uFleur, uLeve;
@@ -38,19 +45,24 @@ const PLACE = `uniform vec4 uAxe[${NP}], uPiv[${NP}]; uniform vec3 uDec[${NP}]; 
   vec3 place(vec3 p, float fk){
     if (fk < -.5) return p;
     int k = int(fk + .5);
-    float x = uT - ${ALIGNE.toFixed(2)} - fk * .022, w = x <= 0. ? 1. : exp(-9. * x) * cos(10. * x);
-    float a = (uAxe[k].w + .09 * min(x, 0.)) * w, c = cos(a), s = sin(a);
+    float x = uT - ${ALIGNE.toFixed(2)} - fk * .018, w = x <= 0. ? 1. : exp(-11. * x) * cos(12. * x);
+    float j = max(uT - ${T0.toFixed(2)} - fk * ${ECART}, 0.), jet = 1. - exp(-4.5 * j) * cos(8.5 * j);
+    float a = (uAxe[k].w + .09 * min(x, 0.) + 2.2 * (1. - jet)) * w, c = cos(a), s = sin(a);
     vec3 n = uAxe[k].xyz, q = p;
     q = q * c + cross(n, q) * s + n * dot(n, q) * (1. - c);
-    return q * mix(1., uPiv[k].w, w) + uDec[k] * w; }`;
+    return q * mix(1., uPiv[k].w * mix(.25, 1., jet), w) + uDec[k] * w * jet; }`;
 // where a point is seen: on its curve, or at its height on the critical line, which stands still facing the reader.
-// The line fills from the bottom up, and opens into the flower from the bottom up.
-const VUE = `uniform float uOuvre; float range, voile;
+// The line fills from the foot up. It opens into the flower from the heart outwards, and each stretch snaps past
+// its place in the flower before it settles.
+const VUE = `uniform float uOuvre; float range, voile, monte, eclos;
   vec4 vue(vec4 p, float e, float k, vec2 d){
     float h = (d.y - (${BAS.toFixed(3)})) / ${HAUTEUR.toFixed(3)};
-    range = smoothstep(0., .55, uT - ${ALIGNE.toFixed(2)} - .8 * h) * (1. - smoothstep(0., 1., uOuvre * 1.35 - .35 * h));
+    monte = uT - ${ALIGNE.toFixed(2)} - .65 * h;
+    eclos = clamp(uOuvre * 1.5 - .5 * abs(d.y - ${HAUT.toFixed(2)}) / ${LONG.toFixed(2)}, 0., 1.);
+    float b = eclos - 1., sur = smoothstep(0., .35, monte) * -(3.2 * b * b * b + 2.2 * b * b);
+    range = clamp(sur, 0., 1.);
     voile = 1. - range * smoothstep(${VOILE[0].toFixed(2)}, ${VOILE[1].toFixed(2)}, d.y);
-    return mix(modelViewMatrix * vec4(place(forme(p, e), k), 1.), viewMatrix * vec4(d, 0., 1.), range); }`;
+    return mix(modelViewMatrix * vec4(place(forme(p, e), k), 1.), viewMatrix * vec4(d, 0., 1.), sur); }`;
 
 // ζ(σ + it) e^{iθ(t)} by Borwein's alternating series: real on the critical line (Hardy's Z), so a zero is a change of sign
 function zeta() {
@@ -94,8 +106,9 @@ export function setup({ scene, camera, renderer }) {
     }
     return { r, ts, angle: angle.map(x => x - milieu), max: Math.max(...r), face: pres(-theta(tm) + (signe < 0 ? Math.PI : 0)) };
   };
-  // a line drawn by hand: it sways a little
-  const droite = (t, x = 0) => { const y = BAS + t * PAS_T; return [x + .006 * Math.sin(y * 4.3 + x * 9 + .6) + .003 * Math.sin(y * 11 + x * 5), y]; };
+  // a line drawn by hand: it sways a little, and stands straight where it meets the line of the page
+  const main = y => [(.007 * Math.sin(y * 4.3 + .6) + .003 * Math.sin(y * 11)) * smooth(seg(y, PIED, PIED + .35)), y];
+  const droite = t => main(BAS + t * PAS_T);
   const alea = rng(7);
   const petales = [];
   for (let k = 0; k < NP; k++) {
@@ -122,7 +135,8 @@ export function setup({ scene, camera, renderer }) {
       VEINES.forEach((sigma, v) => { if (o.length) sauts.push(o.length / S - 1); pose(o, boucle(p.j, sigma, MV), p, echelle, v % 2); });
     });
     const pts = new Float32Array(o), n = pts.length / S - 1;
-    const depart = fin ? OUVRE + .6 + (k - NP) * .05 : DEPARTS[k], duree = fin ? FLOT : ALIGNE - depart, elan = fin ? 2 : k ? 1 : .75;
+    // every scribble is flung out at the click: most of it is drawn in the first half second
+    const depart = fin ? OUVRE + .35 + (k - NP) * .03 : T0 + k * ECART, duree = fin ? FLOT : ALIGNE - depart, elan = fin ? 2 : .42;
     fils.push({ pts, n, fin, depart, duree, sauts, phases,
       ne: q => depart + duree * q ** (1 / elan),
       part: t => seg(t, depart, depart + duree) ** elan });
@@ -134,7 +148,8 @@ export function setup({ scene, camera, renderer }) {
     axes.push(new THREE.Vector4(r * Math.cos(v), u, r * Math.sin(v), (1.1 + 1.5 * alea()) * (alea() < .5 ? -1 : 1)));
     pivots.push(new THREE.Vector4(0, 0, 0, echelle));
     const g = alea() * Math.PI * 2, l = k ? (.5 + .45 * alea()) * (1 - echelle) * 1.5 : 0;
-    decals.push(new THREE.Vector3(l * Math.cos(g), (alea() - .5) * .5 * (k ? 1 : 0), l * Math.sin(g) * .9));
+    // seen from above, +z is down the page: the scatter leans away from the top of the frame
+    decals.push(new THREE.Vector3(l * Math.cos(g), (alea() - .5) * .5 * (k ? 1 : 0), l * Math.sin(g) * .9 + (k ? .28 : 0)));
   }
 
   const total = fils.reduce((s, { n }) => s + n, 0);
@@ -150,7 +165,7 @@ export function setup({ scene, camera, renderer }) {
   });
 
   const u = { uT: { value: 0 }, uTau: { value: 0 }, uD: { value: DIST }, uPense: { value: 0 }, uFin: { value: 0 }, uEp: { value: 1 }, uOnde: { value: -9 },
-    uFleur: { value: 0 }, uLeve: { value: 0 }, uOuvre: { value: 0 }, uDecor: { value: 0 }, uAxe: { value: axes }, uPiv: { value: pivots }, uDec: { value: decals } };
+    uFleur: { value: 0 }, uLeve: { value: 0 }, uOuvre: { value: 0 }, uAxe: { value: axes }, uPiv: { value: pivots }, uDec: { value: decals } };
   const teintes = { uOr: { value: new THREE.Color(palette.or) }, uEncre: { value: new THREE.Color(palette.encre) }, uGris: { value: new THREE.Color(palette.gris) } };
   const monde = new THREE.Group(); scene.add(monde);
 
@@ -179,7 +194,7 @@ export function setup({ scene, camera, renderer }) {
         vLoin = smoothstep(uD - 1.5, uD + 1.5, -mv.z) * (1. - .8 * range);
         vA = ne * voile * mix(mix(1., .62, fin) * mix(.84, .38, vLoin), o, uPasse);
         vec2 t = normalize(m1.xy - m0.xy + 1e-6);
-        mv.xy += vec2(-t.y, t.x) * position.y * mix(.0044, .0028, vLoin) * mix(mix(1., .55, fin) * (uEp + .3 * range), 1.6 * o, uPasse) * ne;
+        mv.xy += vec2(-t.y, t.x) * position.y * mix(.0044, .0028, vLoin) * mix(mix(1., .55, fin) * (uEp + range), 1.6 * o, uPasse) * ne;
         gl_Position = projectionMatrix * mv; }`,
     fragmentShader: `uniform vec3 uOr, uEncre, uGris; uniform float uPasse; varying float vA, vLoin;
       void main(){ gl_FragColor = vec4(mix(mix(uEncre, uGris, vLoin * .85), uOr, uPasse), vA);${COULEUR}}`,
@@ -212,41 +227,58 @@ export function setup({ scene, camera, renderer }) {
     transparent: true, depthWrite: false, depthTest: false, toneMapped: false, uniforms: points.material.uniforms,
     vertexShader: `attribute vec2 aH; attribute float aK; uniform float uH; varying float vV; ${FORME} ${PLACE} ${VUE}
       void main(){ vec4 mv = vue(vec4(0.), 0., aK, aH);
-        float h = (aH.y - (${BAS.toFixed(3)})) / ${HAUTEUR.toFixed(3)}, x = uT - ${ALIGNE.toFixed(2)} - .8 * h;
-        vV = smoothstep(-.35, -.15, x) * (1. + .9 * exp(-pow((x - .55) / .1, 2.))) * (1. - smoothstep(.8, 1., uOuvre * 1.35 - .35 * h)) * mix(1., .6, h) * sqrt(voile);
+        float h = (aH.y - (${BAS.toFixed(3)})) / ${HAUTEUR.toFixed(3)};
+        vV = smoothstep(-.3, -.12, monte) * (1. + 1.1 * exp(-pow((monte - .35) / .07, 2.))) * (1. - smoothstep(.55, .9, eclos)) * mix(1., .6, h) * sqrt(voile);
         gl_Position = projectionMatrix * mv; gl_PointSize = .066 * vV * projectionMatrix[1][1] * uH * .5 / -mv.z; }`,
     fragmentShader: points.material.fragmentShader,
   }));
   pastilles.frustumCulled = false; pastilles.renderOrder = 4; monde.add(pastilles);
 
-  // what frames the line, drawn by the same hand: the critical line below its first zero, and in grey the two
-  // edges of the critical strip and the real axis. All of it goes when the line blooms.
-  const traits = [];
-  const trait = (f, n, debut, duree, encre, alpha) => { for (let i = 0; i < n; i++) traits.push(...f(i / n), ...f((i + 1) / n), debut + duree * i / n, alpha(i / n), encre); };
-  const sommet = (VOILE[1] - BAS) / PAS_T;
-  trait(s => droite(s * zeros[0]), 14, ALIGNE + .05, .35, 1, () => 1);
-  for (const x of [-BANDE, BANDE]) trait(s => droite(s * sommet, x), 60, ALIGNE + .1, 1.1, 0, s => 1 - smooth(seg(BAS + s * sommet * PAS_T, ...VOILE)));
-  trait(s => { const [x, y] = droite(0, (s - .5) * 1.7); return [x, y + .006 * Math.sin(x * 7)]; }, 30, ALIGNE, .35, 0, s => smooth(seg(Math.min(s, 1 - s), 0, .3)));
+  // the stem: the critical line from the foot of the scene up to the heart, in the ink and the width of the line
+  // of the page at its foot, thinner towards the flower. It stays when the line blooms. Below the foot a short
+  // tail fades out over the first pixels of the page's line.
+  const NT = 56, q0 = QUEUE / (HAUT - PIED), tige = [];
+  for (let i = 0; i < NT; i++) {
+    const a = -q0 + (1 + q0) * i / NT, b = -q0 + (1 + q0) * (i + 1) / NT;
+    tige.push(...main(PIED + (HAUT - PIED) * a), ...main(PIED + (HAUT - PIED) * b), a, b);
+  }
   const dg = new THREE.InstancedBufferGeometry();
   dg.setAttribute('position', g.attributes.position); dg.setIndex(g.index);
-  const tr = new THREE.InstancedInterleavedBuffer(new Float32Array(traits), 7);
+  const tr = new THREE.InstancedInterleavedBuffer(new Float32Array(tige), 6);
   dg.setAttribute('aA', new THREE.InterleavedBufferAttribute(tr, 4, 0));
-  dg.setAttribute('aB', new THREE.InterleavedBufferAttribute(tr, 3, 4));
-  dg.instanceCount = traits.length / 7;
-  const decor = new THREE.Mesh(dg, new THREE.ShaderMaterial({
-    transparent: true, depthWrite: false, toneMapped: false, side: THREE.DoubleSide, uniforms: { ...u, ...teintes },
-    vertexShader: `attribute vec4 aA; attribute vec3 aB; uniform float uT, uDecor; varying float vA, vE;
+  dg.setAttribute('aB', new THREE.InterleavedBufferAttribute(tr, 2, 4));
+  dg.instanceCount = NT;
+  const ut = { uMonte: { value: -1 }, uRentre: { value: -1 }, uPx: { value: .009 } };
+  const tigeM = new THREE.Mesh(dg, new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false, toneMapped: false, side: THREE.DoubleSide, uniforms: { ...ut, ...teintes },
+    vertexShader: `attribute vec4 aA; attribute vec2 aB; uniform float uMonte, uRentre, uPx; varying float vA;
       void main(){ vec4 m0 = viewMatrix * vec4(aA.xy, 0., 1.), m1 = viewMatrix * vec4(aA.zw, 0., 1.), mv = mix(m0, m1, position.x);
-        vE = aB.z; vA = step(aB.x, uT) * aB.y * uDecor * mix(.7, .8, vE);
-        vec2 t = normalize(m1.xy - m0.xy + 1e-6); mv.xy += vec2(-t.y, t.x) * position.y * mix(.0028, .0042, vE);
+        float s = mix(aB.x, aB.y, position.x);
+        vA = step(aB.y, uMonte) * step(uRentre, aB.x) * mix(1., .86, clamp(s, 0., 1.)) * smoothstep(${(-q0).toFixed(4)}, 0., s);
+        vec2 t = normalize(m1.xy - m0.xy + 1e-6); mv.xy += vec2(-t.y, t.x) * position.y * mix(uPx, min(uPx, .008), smoothstep(.1, .9, s));
         gl_Position = projectionMatrix * mv; }`,
-    fragmentShader: `uniform vec3 uEncre, uGris; varying float vA, vE; void main(){ gl_FragColor = vec4(mix(uGris, uEncre, vE * .92), vA);${COULEUR}}`,
+    fragmentShader: `uniform vec3 uEncre; varying float vA; void main(){ gl_FragColor = vec4(uEncre, vA);${COULEUR}}`,
   }));
-  decor.frustumCulled = false; decor.renderOrder = 0; scene.add(decor);
+  tigeM.frustumCulled = false; tigeM.renderOrder = 0; scene.add(tigeM);
+  // 2 px of the page at the foot of the stem. The video is rendered 720 px high and shown in a slot about 350 px high on a phone.
+  const rendu = !!document.querySelector('[data-render]');
+
+  // the click: two thin rings leave the point, gold then ink, and thin out to nothing (they never fade: gold stays gold)
+  const RAYON = 2.7;
+  const anneaux = [palette.or, palette.encre].map((c, i) => {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(2 * RAYON, 2 * RAYON), new THREE.ShaderMaterial({
+      transparent: true, depthWrite: false, depthTest: false, toneMapped: false, uniforms: { uC: { value: new THREE.Color(c) }, uR: { value: 0 }, uL: { value: 0 } },
+      vertexShader: `varying vec2 vP; void main(){ vP = position.xy; gl_Position = projectionMatrix * viewMatrix * vec4(position.xy + vec2(0., ${HAUT.toFixed(2)}), 0., 1.); }`,
+      fragmentShader: `uniform vec3 uC; uniform float uR, uL; varying vec2 vP;
+        void main(){ float d = abs(length(vP) - uR), f = fwidth(d); gl_FragColor = vec4(uC, ${i ? '.8' : '1.'} * smoothstep(uL + f, uL - f, d) * step(.0001, uL));${COULEUR}}`,
+    }));
+    m.frustumCulled = false; m.renderOrder = 5 - 5 * i; scene.add(m);
+    return m.material.uniforms;
+  });
 
   // how far the form has turned: slow at first, quicker as the scribbles pile up, slow again once the flower is open.
   // A whole number of turns over the loop, so the point is at the same place when the loop starts again.
-  const vitesse = t => .22 + .4 * seg(t, T0, ALIGNE) ** 2 * (1 - smooth(seg(t, OUVRE + .8, OUVRE + 2.6))) + .5 * smooth(seg(t, OUVRE - .3, OUVRE + .4)) * (1 - smooth(seg(t, OUVRE + 1, OUVRE + 2.8)));
+  const vitesse = t => .24 + (t > T0 ? 2.4 * Math.exp(-(t - T0) / .4) : 0) + 1.1 * smooth(seg(t, OUVRE - .2, OUVRE + .3)) * (1 - smooth(seg(t, OUVRE + .5, OUVRE + 1.8))) + 1.2 * smooth(seg(t, DEFAIT, VIDE)) * (1 - smooth(seg(t, VIDE, FIN)));
   const PAS = 1 / 60, tours = [0];
   for (let i = 1; i <= FIN / PAS; i++) tours.push(tours[i - 1] + vitesse((i - .5) * PAS) * PAS);
   const rythme = Math.PI * 2 * Math.max(1, Math.round(tours.at(-1) / (Math.PI * 2))) / tours.at(-1);
@@ -258,37 +290,45 @@ export function setup({ scene, camera, renderer }) {
       const defait = smooth(seg(t, DEFAIT, VIDE)), retour = smooth(seg(t, VIDE - .2, FIN));
       const souffle = smooth(seg(t, SOUFFLE, DEFAIT)) * (1 - defait);
       // the lines take the shape of the flower while they are still held on the critical line, where it does not show
-      const fleur = t < ALIGNE + 1.4 ? 0 : 1 - retour;
-      const enLigne = smooth(seg(t, ALIGNE, ALIGNE + .6)) * (1 - smooth(seg(t, OUVRE + .4, OUVRE + 1.2)));
+      const fleur = t < OUVRE - .02 ? 0 : 1 - retour;
+      const enLigne = smooth(seg(t, ALIGNE, ALIGNE + .4)) * (1 - smooth(seg(t, OUVRE + .1, OUVRE + .6)));
       u.uT.value = t; u.uFin.value = defait;
-      u.uFleur.value = fleur; u.uOuvre.value = seg(t, OUVRE, OUVRE + EVENTAIL); u.uDecor.value = 1 - smooth(seg(t, OUVRE, OUVRE + .45));
-      // a bud first, the petals held up, then the corolla opens; a breath lifts them again
-      u.uLeve.value = fleur * (1.5 - .5 * smooth(seg(t, OUVRE + 1.3, OUVRE + 4)) + .16 * souffle);
-      u.uPense.value = smooth(seg(t, OUVRE + 1.7, OUVRE + 2.8)) * (1 - smooth(seg(t, SOUFFLE - .5, SOUFFLE + .2)));
-      const sp = Math.max(0, t - OUVRE - 1.7); u.uTau.value = .3 * sp + .035 * sp * sp;
-      const onde = seg(t, OUVRE + .5, OUVRE + EVENTAIL + .5); u.uOnde.value = onde > 0 && onde < 1 ? -.2 + onde * 2.1 : -9;
+      u.uFleur.value = fleur; u.uOuvre.value = seg(t, OUVRE, OUVRE + EVENTAIL);
+      // a bud first, the petals held up, then the corolla snaps open, a little too far, and comes back; a breath lifts them again
+      u.uLeve.value = fleur * (1.55 - .55 * outBack(seg(t, OUVRE + .45, OUVRE + 1.7), 2.6) + .16 * souffle);
+      u.uPense.value = smooth(seg(t, OUVRE + 1, OUVRE + 1.6)) * (1 - smooth(seg(t, SOUFFLE - .4, SOUFFLE + .2)));
+      const sp = Math.max(0, t - OUVRE - 1); u.uTau.value = .62 * sp + .03 * sp * sp;
+      // a gold wave runs out from the heart as the flower opens, and once more while it lives
+      const onde = [OUVRE + .3, OUVRE + 3.1].map(d => seg(t, d, d + .9)).find(x => x > 0 && x < 1);
+      u.uOnde.value = onde ? -.2 + outCubic(onde) * 2.1 : -9;
       u.uEp.value = 1 + .3 * souffle;
-      const hauteur = renderer.getDrawingBufferSize(taille).y;
-      points.material.uniforms.uH.value = hauteur;
+      points.material.uniforms.uH.value = renderer.getDrawingBufferSize(taille).y;
+      ut.uPx.value = 2 * DEMI / (rendu ? 350 : renderer.getSize(taille).y);
+      ut.uMonte.value = -q0 + (1 + q0) * seg(t, ALIGNE, ALIGNE + .28) * 1.001 - (t < ALIGNE ? 1 : 0); ut.uRentre.value = defait ? -q0 + (1 + q0) * seg(t, DEFAIT, VIDE - .1) * 1.01 : -1;
+      anneaux.forEach((a, i) => {
+        const x = seg(t, T0 + .05 * i, T0 + .75 + .25 * i);
+        a.uR.value = RAYON * (.92 - .2 * i) * outExpo(x); a.uL.value = x > 0 && x < 1 ? (.016 - .011 * i) * (1 - x) ** 1.5 : 0;
+      });
 
       fils.forEach(({ pts, n, depart, fin, part }, k) => {
         const q = part(t), x = Math.min(q, 1 - defait) * n, i = Math.min(n - 1, Math.floor(x)) * S, r = x - i / S, e = j => pts[i + j] + (pts[i + S + j] - pts[i + j]) * r;
         tg.attributes.aP.setXYZW(k, e(0), e(1), e(2), e(3)); tg.attributes.aH.setXY(k, e(5), e(6));
-        const trace = (k ? smooth(seg(t, depart, depart + (fin ? .08 : .15))) : 1) * (1 - smooth(seg(q, fin ? .92 : .86, 1)));
+        const trace = (k ? smooth(seg(t, depart, depart + .08)) : 1) * (1 - smooth(seg(q, fin ? .92 : .9, 1)));
         const rentre = smooth(seg(defait, 0, .12)) * (k ? 1 - smooth(seg(defait, .6, 1)) : 1);
-        tg.attributes.aV.setXY(k, k ? Math.max(trace, rentre) : 1.25 - .55 * enLigne, e(4));
+        // the heart swells at the click
+        tg.attributes.aV.setXY(k, k ? Math.max(trace, rentre) : 1.25 - .55 * enLigne + (t > T0 ? 1.3 * Math.exp(-(t - T0) / .14) : 0), e(4));
       });
       tg.attributes.aP.needsUpdate = true; tg.attributes.aV.needsUpdate = true; tg.attributes.aH.needsUpdate = true;
 
-      // the dive: seen from above while it scatters, the view comes down to the side of the flower as it opens,
-      // and the lens opens a little as the camera comes closer (the form keeps its size, its depth grows)
-      const plonge = smooth(seg(t, OUVRE - .1, OUVRE + 3)) * (1 - retour);
-      const vertige = smooth(seg(t, OUVRE, OUVRE + 1.2)) * (1 - .6 * smooth(seg(t, OUVRE + 1.6, OUVRE + 4.6))) * (1 - retour);
-      camera.fov = FOV + 9 * vertige;
-      const dist = DIST * Math.tan(FOV * Math.PI / 360) / Math.tan(camera.fov * Math.PI / 360) * (1 + .06 * vertige);
+      // the dive: seen from above while it scatters, the view drops to the side of the flower as it opens, a little
+      // too far, and the lens opens as the camera comes closer (the plane of the stem keeps its size, the depth grows)
+      const plonge = outBack(seg(t, OUVRE, OUVRE + 1.5), 1.5) * (1 - retour);
+      const vertige = smooth(seg(t, OUVRE, OUVRE + .7)) * (1 - .6 * smooth(seg(t, OUVRE + 1.2, OUVRE + 3.6))) * (1 - retour);
+      camera.fov = FOV + 10 * vertige;
+      const dist = DIST * Math.tan(FOV * Math.PI / 360) / Math.tan(camera.fov * Math.PI / 360);
       u.uD.value = dist;
-      monde.position.y = HAUT; monde.scale.setScalar(1 + .04 * souffle);
-      monde.rotation.set(1.3 - .08 * seg(t, 0, ALIGNE) * (1 - retour) - .42 * plonge + .07 * Math.sin((t - OUVRE - 3) * .9) * smooth(seg(t, OUVRE + 3, OUVRE + 4)) * (1 - retour), .5 + tourne(t), 0);
+      monde.position.y = HAUT; monde.scale.setScalar((t < OUVRE - .02 ? EPARS : ECH) * (1 + .04 * souffle));
+      monde.rotation.set(1.3 - .08 * seg(t, 0, ALIGNE) * (1 - retour) - .42 * plonge + .07 * Math.sin((t - OUVRE - 2) * .9) * smooth(seg(t, OUVRE + 2, OUVRE + 3)) * (1 - retour), .5 + tourne(t), 0);
       camera.position.set(0, 0, dist); camera.lookAt(0, 0, 0); camera.updateProjectionMatrix();
     },
   };
