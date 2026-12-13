@@ -1,0 +1,23 @@
+// sso.alcoria.fr, the identity provider of Alcoria's tools. Deployed by .github/workflows/build.yml on main.
+// Secrets, never in the repo: RESEND_API_KEY (login codes) and ADMINS (comma-separated addresses that may open /admin),
+// set with `bun run wrangler secret put <NAME>` in apps/sso.
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "alcoria-sso",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "routes": [{ "pattern": "sso.alcoria.fr", "custom_domain": true }],
+  "workers_dev": false,
+  "assets": { "directory": "public" },
+  "durable_objects": { "bindings": [{ "name": "COFFRE", "class_name": "Coffre" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Coffre"] }],
+  "vars": {
+    "ISSUER": "https://sso.alcoria.fr",
+    "DOMAINE": "alcoria.fr",
+    "MAIL_FROM": "Alcoria <connexion@alcoria.fr>",
+    // the resource servers a token may be issued for (RFC 8707): its audience is the exact URI the client asks for
+    "RESSOURCES": ["https://brain.alcoria.fr"]
+  },
+  "ratelimits": [{ "name": "LIMITE", "namespace_id": "1002", "simple": { "limit": 10, "period": 60 } }],
+  "observability": { "enabled": true }
+}

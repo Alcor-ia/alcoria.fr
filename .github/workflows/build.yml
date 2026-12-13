@@ -40,6 +40,15 @@ jobs:
           WRANGLER_SEND_METRICS: 'false'
         working-directory: apps/worker
         run: bun run deploy
+      # sso.alcoria.fr (apps/sso): production only, a Durable Object migration cannot go to a preview version
+      - name: mise en ligne du SSO (main)
+        if: github.event_name == 'push'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          WRANGLER_SEND_METRICS: 'false'
+        working-directory: apps/sso
+        run: bun run deploy
       - name: aperçu (PR)
         if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
         env:

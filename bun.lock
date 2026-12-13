@@ -28,6 +28,12 @@
         "tailwindcss": "4",
       },
     },
+    "apps/sso": {
+      "name": "@alcoria/sso",
+      "devDependencies": {
+        "wrangler": "4.171.0",
+      },
+    },
     "apps/worker": {
       "name": "@alcoria/worker",
       "devDependencies": {
@@ -39,6 +45,8 @@
     "@alcoria/serveur": ["@alcoria/serveur@workspace:apps/serveur"],
 
     "@alcoria/site": ["@alcoria/site@workspace:apps/site"],
+
+    "@alcoria/sso": ["@alcoria/sso@workspace:apps/sso"],
 
     "@alcoria/worker": ["@alcoria/worker@workspace:apps/worker"],
 

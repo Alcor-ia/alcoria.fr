@@ -5,6 +5,7 @@ Le site d'Alcoria (landing, pages d'offre et contenus) et le petit serveur qui l
 ```
 apps/
   site/      générateur statique : pages en React rendues en HTML au build, scènes three.js, contenus en Markdown
+  sso/       sso.alcoria.fr, la connexion unique aux outils d'Alcoria (apps/sso/README.md)
   serveur/   serveur bun pour le VPS : sert apps/site/dist et envoie le formulaire de contact par mail (Resend)
 ```
 
