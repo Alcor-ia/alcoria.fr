@@ -11,14 +11,16 @@ import tailles from './logos-tailles.json';
 // the stem of the flower ends where an ink curve (Descente) starts and carries it to the left. The reader stands beside it with his questions; at the audit a gold curve leaves his point and joins the
 // line, which is gold from there on (the reader, with us) and runs past the last step. The line follows the scroll
 // (js/schema.js). Styles: .acc-* in css/style.css.
-// A step is its title and text (.acc-txt), then what it leads to (.acc-suite), in a second column on a computer; a list of branches goes under the step, two per row.
-// A step is a title; what it leads to is an icon and a title, linked as a whole, with no line and no sentence.
+// The first two steps are plain text on the paper (the scene, the reader's questions). From the audit on, a step is
+// only cards (.acc-cartes): its title and text are the head card (.acc-carte-pas), which also holds what the step
+// hands over when there is one (the audit, the monthly report), and no text stands beside a card.
 // The reader's questions are speech bubbles that open one by one, and each icon is a 3D one that turns to face the
 // reader when the scroll reaches it: a strip of frames, public/logos/tour/ (tools/logos-3d.js --tours), laid over
 // the still picture by js/schema.js. The symbol stays on the two reports and on the point where we arrive.
-// A branch is a card whose outline is drawn by a pen (js/cartes.js). Three cards show what they talk about (`montre` in
-// commun.js): the drifting band, at the bottom, of software for the ways of working, of AI providers and agents for the tools, the
-// data film for the data (it has a voice: it waits for a click, js/film.js).
+// The outline of a card is drawn by a pen (js/cartes.js). Three cards show what they talk about (`montre` in
+// commun.js) with a picture that runs to the edge of the card: the drifting band, at the bottom, of software for the
+// ways of working, of AI providers and agents for the tools, the data film for the data (it has a voice: it waits
+// for a click, js/film.js). The choice of the last step is one card: its sentence, then the two options.
 // The landing shows it under its hero (links to its own sections); /accompagnement/ is the page of the menu's
 // « L'offre » (links to the offer pages).
 
@@ -49,17 +51,16 @@ export function Accompagnement({ B, vers }) {
   const Branche = ({ b }) => {
     const liens = b.chemin ? [b, ...(b.plus ? [b.plus] : [])] : [];
     return (
-      <div className={`acc-br${b.montre ? ` acc-br-${b.montre === 'film' ? 'film' : 'logos'}` : ''}`}>
+      <div className="acc-br">
         <Icone B={B} id={b.icone} />
         <h4>{b.nom}</h4>
         {b.texte && <p>{b.texte}</p>}
-        {b.montre === 'film' && <FilmDonnees B={B} />}
-        {liens.map(l => <a key={l.chemin} className="acc-voir" href={vers(l)}>{l.voir}&nbsp;<span aria-hidden="true">→</span></a>)}
-        {b.montre === 'logiciels' && <Defile B={B} rangs={1} />}
-        {b.montre === 'ia' && <Defile B={B} items={[...fournisseurs, ...outilsIA]} rangs={1} />}
+        {liens.length > 0 && <div className="acc-liens">{liens.map(l => <a key={l.chemin} className="acc-voir" href={vers(l)}>{l.voir}&nbsp;<span aria-hidden="true">→</span></a>)}</div>}
       </div>
     );
   };
+  const Montre = ({ b }) => b.montre === 'film' ? <FilmDonnees B={B} />
+    : <Defile B={B} rangs={1} items={b.montre === 'ia' ? [...fournisseurs, ...outilsIA] : undefined} />;
   return (
     <ol className="acc" data-schema>
       {ACCOMPAGNEMENT.map((e, i) => (
@@ -67,18 +68,32 @@ export function Accompagnement({ B, vers }) {
           {i === 0 && <><div className="acc-bang"><Scene B={B} nom="big-bang" poster="big-bang.webp" differe debut repos eclat={[BOUM, RETOUR, COEUR, BOUCLE].join(' ')} /></div><Descente /></>}
           {i === 2 && <><img className="acc-quai-pt" src={`${B}logos/alcoria.webp`} alt="" width="48" height="48" /><Montee /></>}
           {i > 1 && <span className="acc-point" data-point />}
-          <div className="acc-txt">
+          {i < 2 && <div className="acc-txt">
             {e.questions && <Icone B={B} id={e.icone} />}
             <h3>{e.titre}</h3>
-            {!e.questions && e.texte && <p>{e.texte}</p>}
-          </div>
-          {(e.questions || e.lien || e.branches) && <div className="acc-suite">
-            {e.questions && <ul className="acc-bulles">{e.questions.map(q => <li key={q} data-trace="110" data-seuil=".78">{q.replace(/ \?$/, ' ?')}</li>)}</ul>}
-            {e.lien && <Branche b={e.lien} />}
-            {e.choix && <p className="acc-choix">{e.choix}</p>}
-            {e.branches && <ul className="acc-liste">{e.branches.map(b => <li key={b.nom}><Branche b={b} /></li>)}</ul>}
+            {!e.questions && <p>{e.texte}</p>}
           </div>}
-          {e.questions && <p className="acc-quai">{e.texte}</p>}
+          {e.questions && <>
+            <div className="acc-suite"><ul className="acc-bulles">{e.questions.map(q => <li key={q} data-trace="110" data-seuil=".78">{q.replace(/ \?$/, ' ?')}</li>)}</ul></div>
+            <p className="acc-quai">{e.texte}</p>
+          </>}
+          {i > 1 && <div className="acc-cartes">
+            <div className={`acc-carte acc-carte-pas${e.lien ? ' acc-carte-duo' : ''}`}>
+              <div className="acc-txt"><h3>{e.titre}</h3><p>{e.texte}</p></div>
+              {e.lien && <Branche b={e.lien} />}
+            </div>
+            {e.choix
+              ? <div className="acc-carte acc-carte-choix">
+                <p className="acc-choix">{e.choix}</p>
+                <ul className="acc-options">{e.branches.map(b => <li key={b.nom}><Branche b={b} /></li>)}</ul>
+              </div>
+              : e.branches && <ul className="acc-liste">{e.branches.map(b => (
+                <li key={b.nom} className={`acc-carte acc-carte-${b.icone}${b.montre ? ` acc-carte-${b.montre === 'film' ? 'film' : 'logos'}` : ''}`}>
+                  <Branche b={b} />
+                  {b.montre && <Montre b={b} />}
+                </li>
+              ))}</ul>}
+          </div>}
         </li>
       ))}
     </ol>

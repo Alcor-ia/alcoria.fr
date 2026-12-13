@@ -1,5 +1,5 @@
 /** the film that follows one request through an agent, the confidential data and the models (public/v/film-donnees.mp4,
-    made by tools/film-blender/), in its night frame. It has a voice, so it never starts alone: js/film.js lays the
+    made by tools/film-blender/), in its night frame (none in a card of the accompaniment, where it runs to the edge). It has a voice, so it never starts alone: js/film.js lays the
     poster's words and a drawn player over it, and gives the native controls back once the reader starts it.
     Poster: tools/affiche-film.js */
 export function FilmDonnees({ B = '' }) {
