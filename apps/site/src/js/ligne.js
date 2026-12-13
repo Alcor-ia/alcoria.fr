@@ -3,7 +3,7 @@
 // reader's curve or the scene's curve), ink until the reader's curve joins it, gold from there on. On the landing it
 // then goes down into the contact, signs the Alcoria symbol in outline (a hook into its bottom-left corner, its edge in
 // one stroke, its star) and runs into the progress bar of the form. Elsewhere it fades under the last step. The scroll
-// draws it, back and forth. Under reduced motion it is drawn whole. Its colours and widths are those of css/style.css (.acc-ligne).
+// draws it, back and forth; once it reaches the contact, the signature and the way into the bar play as one timed gesture. Under reduced motion it is drawn whole. Its colours and widths are those of css/style.css (.acc-ligne).
 import { vue, suit } from './vue.js';
 
 const ns = 'http://www.w3.org/2000/svg';
@@ -84,7 +84,7 @@ for (const schema of document.querySelectorAll('[data-schema]')) {
   const or = el('path', { class: 'acc-ligne-trait acc-ligne-or' }, groupe);
   document.body.append(svg);
 
-  let pts = [], s = [], m = [], iJ = 0, iN = -1, boucle = null, demande = 0;
+  let pts = [], s = [], m = [], iJ = 0, iN = -1, boucle = null, demande = 0, geste = 0, vise = 0, lu = 0, horloge = 0, avant = 0;
 
   const page = r => ({ x: r.left + scrollX, y: r.top + scrollY, l: r.width, h: r.height, b: r.bottom + scrollY, d: r.right + scrollX });
 
@@ -135,15 +135,28 @@ for (const schema of document.querySelectorAll('[data-schema]')) {
       main(trace.etoile, 6.3).forEach((p, i) => pts.push(i ? p : [...p, true]));
       pts.push([...C, true]);
       boucle = { debut, finale: pts.length - 1 };
-      const by = rb.y + rb.h / 2, bx = Math.max(rb.x, C[0] + 28), elan = (by - C[1]) * .6 / vy;
-      const c1 = [C[0] + vx * elan, C[1] + vy * elan], c2 = [bx - Math.max(16, Math.abs(bx - C[0]) * .45), by];
-      const n = Math.max(12, Math.round(Math.hypot(bx - C[0], by - C[1]) / 3));
-      for (let i = 1; i <= n; i++) {
-        const u = i / n, v = 1 - u;
-        const px = v * v * v * C[0] + 3 * v * v * u * c1[0] + 3 * v * u * u * c2[0] + u * u * u * bx;
-        const py = v * v * v * C[1] + 3 * v * v * u * c1[1] + 3 * v * u * u * c2[1] + u * u * u * by;
-        const w = amp * .8 * bruit(i * 3, 7.7) * Math.sin(Math.PI * u);
-        pts.push([px + w, py + w * .6]);
+      const by = rb.y + rb.h / 2;
+      const courbe3 = (a, c1, c2, b, n, g) => {
+        for (let i = 1; i <= n; i++) {
+          const u = i / n, v = 1 - u;
+          const px = v * v * v * a[0] + 3 * v * v * u * c1[0] + 3 * v * u * u * c2[0] + u * u * u * b[0];
+          const py = v * v * v * a[1] + 3 * v * v * u * c1[1] + 3 * v * u * u * c2[1] + u * u * u * b[1];
+          const w = amp * .8 * bruit(i * 3, g) * Math.sin(Math.PI * u);
+          pts.push([px + w, py + w * .6]);
+        }
+      };
+      const pas3 = (a, b) => Math.max(12, Math.round(Math.hypot(b[0] - a[0], b[1] - a[1]) / 3));
+      if (petit) {
+        // no room between the screen edge and the title: the line loops back left over itself and runs into the bar from its start
+        const R = Math.max(14, (by - C[1]) * .42), xl = Math.max(4, Math.min(x - 16, rb.x - 6));
+        const A = [xl, by - R], B = [xl + R, by], elan = (A[1] - C[1]) * .3;
+        courbe3(C, [C[0] + vx * elan, C[1] + vy * elan], [A[0], A[1] - R * .9], A, pas3(C, A), 7.7);
+        courbe3(A, [A[0], A[1] + R * .55], [B[0] - R * .55, by], B, pas3(A, B), 8.3);
+        const bx = Math.max(B[0] + 12, rb.x + 16);
+        courbe3(B, [B[0] + (bx - B[0]) / 3, by], [B[0] + (bx - B[0]) * 2 / 3, by], [bx, by], pas3(B, [bx, by]), 9.1);
+      } else {
+        const bx = Math.max(rb.x, C[0] + 28), elan = (by - C[1]) * .6 / vy;
+        courbe3(C, [C[0] + vx * elan, C[1] + vy * elan], [bx - Math.max(16, Math.abs(bx - C[0]) * .45), by], [bx, by], pas3(C, [bx, by]), 7.7);
       }
     }
     s = [0]; m = [pts[0][1]];
@@ -166,7 +179,7 @@ for (const schema of document.querySelectorAll('[data-schema]')) {
     pisteEncre.setAttribute('d', d(encrePts));
     if (iN > 0) {
       pistePapier.setAttribute('d', d(pts.slice(iJ, iN + 1)));
-      pisteNuit.setAttribute('d', d(pts.slice(iN)));
+      pisteNuit.setAttribute('d', '');
       groupe.removeAttribute('mask');
     } else {
       pistePapier.setAttribute('d', d(orPts));
@@ -187,6 +200,23 @@ for (const schema of document.querySelectorAll('[data-schema]')) {
     return d(part);
   };
 
+  const peint = () => {
+    let l = lu;
+    if (iN > 0) l = geste ? s[iN] + (s.at(-1) - s[iN]) * (.5 - Math.cos(Math.PI * geste) / 2) : Math.min(l, s[iN]);
+    const lJ = s[iJ];
+    encre.setAttribute('d', jusqua(0, Math.min(l, lJ)));
+    or.setAttribute('d', l > lJ ? jusqua(iJ, l) : '');
+  };
+
+  // once the line reaches the contact, the rest (the signature and the way into the bar) is one timed gesture
+  const joue = t => {
+    const dt = avant ? (t - avant) / 1000 : 0, duree = Math.min(2.4, Math.max(1.4, (s.at(-1) - s[iN]) / 520));
+    avant = t;
+    geste = vise ? Math.min(1, geste + dt / duree) : Math.max(0, geste - dt / (duree * .45));
+    peint();
+    horloge = geste !== vise ? requestAnimationFrame(joue) : 0;
+  };
+
   const dessine = () => {
     demande = 0;
     const v = vue(), y = immobile ? Infinity : v.haut + v.hauteur * .5;
@@ -195,9 +225,13 @@ for (const schema of document.querySelectorAll('[data-schema]')) {
     let l = s[i] ?? 0;
     if (i < m.length - 1 && m[i + 1] > m[i] && y > m[i]) l += (s[i + 1] - s[i]) * Math.min(1, (y - m[i]) / (m[i + 1] - m[i]));
     if (!pts.length) return;
-    const lJ = s[iJ];
-    encre.setAttribute('d', jusqua(0, Math.min(l, lJ)));
-    or.setAttribute('d', l > lJ ? jusqua(iJ, l) : '');
+    lu = l;
+    if (iN > 0) {
+      vise = y >= m[iN] ? 1 : 0;
+      if (immobile) geste = vise;
+      if (geste !== vise && !horloge) { avant = 0; horloge = requestAnimationFrame(joue); }
+    }
+    peint();
   };
 
   const plus_tard = () => { demande ||= requestAnimationFrame(dessine); };
