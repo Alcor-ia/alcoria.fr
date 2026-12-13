@@ -1,0 +1,45 @@
+/* /vision/ only: every class starts with .p-vision (the class of its <main>). */
+.p-vision .vi-tete { background: var(--nuit); color: var(--papier); min-height: 100svh; display: flex; align-items: flex-end; }
+.p-vision .vi-tete-txt { display: grid; gap: clamp(18px, 2.2vw, 2rem); padding-top: calc(4.25rem + env(safe-area-inset-top, 0px) + clamp(40px, 8vw, 8rem)); padding-bottom: clamp(56px, 9vw, 9rem); }
+.p-vision .vi-tete .fil { margin-bottom: 0; color: var(--texten); }
+.p-vision .vi-tete h1 { font-weight: 800; font-size: clamp(3.4rem, 11.5vw, 13.5rem); line-height: .86; letter-spacing: -.045em; max-width: 7.2em; }
+.p-vision .vi-tete .grand { max-width: 26em; color: var(--texten); }
+
+.p-vision .vi-sec { padding-block: clamp(64px, 9vw, 9rem); }
+.p-vision .vi-metier .wrap { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); column-gap: clamp(36px, 6vw, 7rem); row-gap: 20px; align-items: end; }
+.p-vision .vi-sec h2, .p-vision .vi-horizon h2 { font-weight: 800; font-size: clamp(2rem, 4.2vw, 4.4rem); line-height: .98; letter-spacing: -.03em; }
+.p-vision .vi-metier p { font: 500 clamp(1.15rem, 1.5vw, 1.45rem)/1.4 var(--f-titre); letter-spacing: -.01em; color: var(--texte2); max-width: 24em; }
+
+/* the three horizons: one gold line down the left, a point that grows from the nearest horizon to the farthest */
+.p-vision .vi-horizons { padding-block: clamp(24px, 4vw, 4rem) clamp(64px, 9vw, 9rem); }
+.p-vision .vi-rail { --x: clamp(26px, 3.4vw, 3.4rem); --p: 1; --pad: calc(var(--x) * 2); position: relative; list-style: none; margin: 0; padding: 0 0 0 var(--pad); }
+.p-vision .vi-rail::before, .p-vision .vi-rail::after { content: ""; position: absolute; left: calc(var(--x) - 1px); top: 1.1rem; width: 2px; height: calc(100% - 1.1rem); }
+.p-vision .vi-rail::before { background: var(--trait); }
+.p-vision .vi-rail::after { background: var(--or); height: calc((100% - 1.1rem) * var(--p)); }
+.p-vision .vi-horizon { --t: calc(14px + var(--n) * 14px); position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(36px, 5vw, 6rem); row-gap: 24px; align-items: start; padding-block: clamp(40px, 6vw, 6rem); }
+.p-vision .vi-horizon + .vi-horizon { border-top: 1px solid var(--trait); }
+.p-vision .vi-point { position: absolute; z-index: 1; left: calc(var(--x) - var(--pad) - var(--t) / 2); top: calc(clamp(40px, 6vw, 6rem) + clamp(1.9rem, 3.4vw, 3.5rem) * .5 - var(--t) / 2); width: var(--t); height: var(--t); border-radius: 50%; background: var(--papier); border: 2px solid var(--or); transition: background-color .4s ease; }
+.p-vision .vi-horizon.atteint .vi-point, .p-vision .vi-rail:not([data-suivi]) .vi-point { background: var(--or); }
+.p-vision .vi-horizon h2 { font-size: clamp(1.9rem, 3.4vw, 3.5rem); max-width: 11em; }
+.p-vision .vi-txt { display: grid; gap: 1.1em; max-width: 34em; }
+.p-vision .vi-txt p { color: var(--texte2); font-size: clamp(1rem, 1.2vw, 1.2rem); }
+.p-vision .vi-fort { margin-top: .4em; font: 600 clamp(1.3rem, 1.9vw, 1.9rem)/1.22 var(--f-titre); letter-spacing: -.02em; color: var(--encre) !important; }
+
+/* the two views */
+.p-vision .vi-avis { background: var(--papier2); border-top: 1px solid var(--trait); }
+.p-vision .vi-avis h2 { max-width: 12em; }
+.p-vision .vi-deux { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 5vw, 6rem); margin-top: clamp(36px, 5vw, 5rem); }
+.p-vision .vi-deux > div { display: grid; gap: 14px; align-content: start; padding-top: 22px; border-top: 2px solid var(--encre); }
+.p-vision .vi-qui { font: 700 1rem/1 var(--f-titre); letter-spacing: -.01em; }
+.p-vision .vi-deux p:not(.vi-qui) { font: 500 clamp(1.3rem, 2.1vw, 2.1rem)/1.22 var(--f-titre); letter-spacing: -.02em; }
+.p-vision .vi-suite { margin-top: clamp(40px, 5vw, 5rem); font-weight: 600; }
+.p-vision .vi-suite a { text-decoration: none; }
+.p-vision .vi-suite a span { display: inline-block; transition: transform .45s var(--ease); }
+.p-vision .vi-suite a:hover span { transform: translateX(5px); }
+
+@media (max-width: 900px) {
+  .p-vision .vi-tete { min-height: 88svh; }
+  .p-vision .vi-metier .wrap, .p-vision .vi-horizon, .p-vision .vi-deux { grid-template-columns: minmax(0, 1fr); }
+  .p-vision .vi-rail { --x: 10px; --pad: 42px; }
+  .p-vision .vi-horizon { --t: calc(12px + var(--n) * 8px); }
+}
