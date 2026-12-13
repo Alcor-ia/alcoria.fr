@@ -1,4 +1,4 @@
-import { Tete, Bloc, Voisins, Prix, Suite, Fin, lien } from './Offre.jsx';
+import { Tete, Bloc, Voisins, Suite, Fin, lien } from './Offre.jsx';
 import { Frise } from './Frise.jsx';
 import { Faq } from './Faq.jsx';
 import { Marque } from './Marque.jsx';
@@ -68,10 +68,6 @@ export function Page({ B, pages }) {
 
       <Voisins B={B} pages={pages} vers={['exemples/', 'audit/', 'donnees-ia/', 'suivi-ia/']} />
 
-      <Prix B={B}
-        lignes={[
-          ['Une journée de formation', <>Pour un groupe de 8 personnes au plus, que nous venions à un ou à deux. Le skill de chacun est&nbsp;compris.</>, 'formation-intra'],
-        ]} />
 
       <Suite href={outils}>Puis nous fabriquons vos outils sur&nbsp;mesure</Suite>
 

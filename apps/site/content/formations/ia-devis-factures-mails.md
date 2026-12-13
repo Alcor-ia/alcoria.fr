@@ -30,7 +30,6 @@ Nous signons un accord de confidentialité dès le départ. La page [Vos donnée
 ## Questions fréquentes
 
 ### Combien coûte la formation ?
-Le prix d'une journée, donné en exemple, est sur la page [La formation](/formation-ia/#prix).
 
 ### Faut-il d'abord un audit ?
 Nous commençons souvent par [l'audit](/audit/). Il dit quoi confier à l'IA dans toute l'entreprise, et dans quel ordre.

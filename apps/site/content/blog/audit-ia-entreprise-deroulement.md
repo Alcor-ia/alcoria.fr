@@ -44,7 +44,7 @@ Gabriel y met trois éléments :
 - les tâches à confier en priorité à l'IA, dans l'ordre ;
 - des suggestions de changements dans l'activité, selon les choix que vous faites.
 
-Le prix comprend un état des lieux aussi poussé et honnête que possible, et une proposition de travaux pour la suite. Le prix de l'audit est ensuite déduit des travaux que nous menons avec vous. Les conditions sont dans [nos tarifs](/#prix).
+L'audit comprend un état des lieux aussi poussé et honnête que possible, et une proposition de travaux pour la suite.
 
 Ce que devient le temps gagné reste votre décision. Pour Gabriel, c'est au dirigeant de choisir : du temps pour lui, de nouveaux marchés, un travail plus soigné.
 
@@ -65,10 +65,6 @@ L'audit est présenté dans la section [audit](/#audit). Pour mener la démarche
 ### L'audit tient-il compte de nos données confidentielles ?
 
 Gabriel isole dans l'activité ce qui est soumis à une règle ou à un contrôle. Alcoria signe un accord de confidentialité dès le départ et respecte la classification de vos documents. La méthode de classement des documents est détaillée dans notre [guide IA et données confidentielles](/guides/ia-donnees-confidentielles/).
-
-### Le prix de l'audit est-il perdu si nous continuons ?
-
-Non. Le prix de l'audit est déduit si la suite se fait avec Alcoria. Les conditions sont écrites dans [nos tarifs](/#prix).
 
 ### Existe-t-il un accompagnement IA gratuit en région Sud ?
 

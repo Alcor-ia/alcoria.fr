@@ -1,6 +1,5 @@
 import { Button } from './ui/button.jsx';
 import { Scene } from './Scene.jsx';
-import cfg from '../../site.config.json';
 import { versPage } from './offres.js';
 
 // Building blocks shared by the offer pages (/formation-ia/, /outils-sur-mesure/, /agent-ia/, /suivi-ia/,
@@ -132,32 +131,6 @@ export const Liste = ({ items }) => (
   </ul>
 );
 
-/** an amount of the grid (site.config.json, offres.<cle>: montant, par, personne, des) */
-export function Montant({ cle }) {
-  const o = cfg.offres[cle];
-  return <>{o.des && <small>à partir de </small>}{o.montant.toLocaleString('fr-FR').replace(/\s/g, '\u00a0')}&nbsp;€<small>HT{o.par ? `/${o.par}` : ''}{o.personne ? ' et par personne' : ''}</small></>;
-}
-
-/** price block: every price is an example and a minimum (Tom, 6 and 7 December 2026, « à partir de » in Montant), said
-    once in a short line, then the page's own note, the lines [title, text, key of the grid] and the link to all the
-    prices. No button: the contact band follows */
-export function Prix({ B, lignes, note }) {
-  return (
-    <section className="audit-p-sec audit-p-prix" id="prix" data-sommaire="Le prix">
-      <div className="wrap audit-p-grid">
-        <h2 className="audit-p-h2">Le prix</h2>
-        <div className="audit-p-txt">
-          <p>Ce sont des prix d'exemple. Nous chiffrons le vôtre avec&nbsp;vous.</p>
-          {note && <p>{note}</p>}
-          <ul className="tarifs">
-            {lignes.map(([h, p, cle]) => <li key={h}><div><h3>{h}</h3>{p && <p>{p}</p>}</div><span className="montant"><Montant cle={cle} /></span></li>)}
-          </ul>
-          <p className="lien-detail"><a href={`${B}#prix`}>Tous nos prix <span aria-hidden="true">→</span></a></p>
-        </div>
-      </div>
-    </section>
-  );
-}
 
 /** the neighbouring pages, one block on every offer page, before the price: the other offers that help here, the
     hubs of content/ that are not paused (exemples) and the two demos. vers = chemins of offres.js, chosen by the

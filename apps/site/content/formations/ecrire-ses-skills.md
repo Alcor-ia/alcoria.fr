@@ -44,7 +44,6 @@ Un skill sert aux tâches simples de tous les jours. Pour un travail plus lourd,
 ## Questions fréquentes
 
 ### Combien coûte la formation ?
-Le prix d'une journée, donné en exemple, est sur la page [La formation](/formation-ia/#prix).
 
 ### Combien de personnes par groupe ?
 Huit personnes au plus.

@@ -45,8 +45,8 @@ Tom écrit ses propres skills de la même façon. Chaque lundi, un skill analyse
 
 ## Questions fréquentes
 
-### Combien coûte un skill ?
-Chacun fabrique son skill pendant la formation, c'est compris dans le prix de la journée. Ce prix, donné en exemple, est sur la page [La formation](/formation-ia/#prix).
+### Un skill est-il compris dans la formation ?
+Oui. Chacun fabrique son skill pendant la [formation](/formation-ia/).
 
 ### Faut-il changer d'IA ?
 Pas forcément. Claude, ChatGPT et Mistral lisent tous ce format. Nous choisissons l'IA avec vous, selon [la confidentialité de vos données](/donnees-ia/).

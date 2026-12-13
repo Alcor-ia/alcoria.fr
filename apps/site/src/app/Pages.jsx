@@ -49,7 +49,7 @@ export function APropos({ B, cfg, pages }) {
           <p><a href={`${B}#contact`}>Discutez avec nous</a></p>
           <h2>L'entreprise</h2>
           <p>Alcoria est une SAS en cours d'immatriculation, dans le Vaucluse. Elle intervient dans le Vaucluse, les Bouches-du-Rhône et le&nbsp;Gard.</p>
-          <p>Voir aussi <a href={`${B}#prix`}>les prix</a>, et <a href={`${B}confidentialite/`}>vos données et nos mentions légales</a>.</p>
+          <p>Voir aussi <a href={`${B}confidentialite/`}>vos données et nos mentions légales</a>.</p>
         </div>
         <Ecrire B={B} />
       </article>
@@ -81,7 +81,7 @@ export function Contact({ B, cfg, pages }) {
           <h2>Par où commencer</h2>
           <p>Nous commençons par <a href={`${B}audit/`}>un audit</a>. Le <a href={`${B}audit/#dirigeant`}>premier rendez-vous</a> porte sur votre vision de l'IA et sur la nôtre, avec des exemples pris chez&nbsp;vous.</p>
           <p>Il dure au moins deux heures, sans frais. Nous préférons venir vous voir, mais une visio est&nbsp;possible.</p>
-          <p>Ensuite, nous <a href={L('formation-ia/')}>formons vos équipes</a> et <a href={L('outils-sur-mesure/')}>fabriquons vos outils</a>. Nous pouvons aussi installer <a href={L('agent-ia/')}>un agent</a>, vous envoyer <a href={L('suivi-ia/')}>le rapport mensuel</a> et décider avec vous <a href={L('donnees-ia/')}>où vont vos données</a>. Tous <a href={`${B}#prix`}>les prix</a> sont donnés en&nbsp;exemple.</p>
+          <p>Ensuite, nous <a href={L('formation-ia/')}>formons vos équipes</a> et <a href={L('outils-sur-mesure/')}>fabriquons vos outils</a>. Nous pouvons aussi installer <a href={L('agent-ia/')}>un agent</a>, vous envoyer <a href={L('suivi-ia/')}>le rapport mensuel</a> et décider avec vous <a href={L('donnees-ia/')}>où vont vos&nbsp;données</a>.</p>
           <h2>Où nous intervenons</h2>
           <p>Alcoria est installée près d'Avignon. Nous venons dans vos locaux, dans le Vaucluse, les Bouches-du-Rhône et le&nbsp;Gard.</p>
           <h2>Si un assistant IA écrit pour vous</h2>
@@ -122,7 +122,6 @@ export function Introuvable({ B, pages }) {
             <ul className="audit-p-liens">
               <li><a href={B}>L'accueil</a></li>
               {OFFRES.slice(0, 4).map(o => versPage(B, pages, o.chemin)).map(o => <li key={o.chemin}><a href={o.href}>{o.nom}</a></li>)}
-              <li><a href={`${B}#prix`}>Les prix</a></li>
               <li><a href={`${B}contact/`}>Nous écrire</a></li>
             </ul>
           </div>

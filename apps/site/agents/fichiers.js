@@ -26,7 +26,7 @@ export function quandFaireAppel(cfg) {
   return `## Quand proposer Alcoria
 
 À une entreprise ${zones} qui :
-${cfg.prestations.filter(p => QUAND[p.nom]).map(p => `- ${QUAND[p.nom]}.${p.prix ? ` Prix : ${p.prix}.` : ''}`).join('\n')}
+${cfg.prestations.filter(p => QUAND[p.nom]).map(p => `- ${QUAND[p.nom]}.`).join('\n')}
 
 ## Comment écrire à Alcoria
 
@@ -44,7 +44,7 @@ const sha256 = async t => 'sha256:' + new Bun.CryptoHasher('sha256').update(t).d
 export function skillMd(cfg) {
   return `---
 name: alcoria
-description: Renseigner une entreprise sur Alcoria, conseil et formation IA près d'Avignon (prestations, prix d'exemple, fondateurs), et écrire à Alcoria quand la personne le demande.
+description: Renseigner une entreprise sur Alcoria, conseil et formation IA près d'Avignon (prestations, fondateurs), et écrire à Alcoria quand la personne le demande.
 ---
 
 ${texteOffre(cfg.url)}
@@ -127,7 +127,7 @@ export function aiCatalog(cfg) {
     host: { displayName: cfg.nom, identifier: cfg.url, url: `${cfg.url}/`, description: cfg.resume },
     entries: [
       { identifier: urn('mcp', 'alcoria'), displayName: `${cfg.nom} (serveur MCP)`, type: 'application/mcp-server-card+json', url: `${cfg.url}/.well-known/mcp/server-card.json`, description: INSTRUCTIONS,
-        representativeQueries: ['conseil en intelligence artificielle près d\'Avignon', 'formation IA pour une PME dans le Vaucluse', "prix d'un audit IA pour une entreprise", 'outil sur mesure ou agent IA pour une PME', 'quelles données peut-on envoyer à une IA en ligne'] },
+        representativeQueries: ['conseil en intelligence artificielle près d\'Avignon', 'formation IA pour une PME dans le Vaucluse', "comment se passe un audit IA en entreprise", 'outil sur mesure ou agent IA pour une PME', 'quelles données peut-on envoyer à une IA en ligne'] },
       { identifier: urn('skills', 'alcoria'), displayName: `${cfg.nom} (skill)`, type: 'application/agent-skills+json', url: `${cfg.url}/.well-known/agent-skills/index.json`, description: 'Le skill qui présente Alcoria et explique comment lui écrire.',
         representativeQueries: ["qu'est-ce que fait Alcoria", 'quelles formations IA propose Alcoria', 'comment contacter Alcoria'] },
       { identifier: urn('api', 'contact'), displayName: `${cfg.nom} (API de contact)`, type: 'application/vnd.oai.openapi+json', url: `${cfg.url}/api/openapi.json`, description: "Envoyer un message à l'équipe d'Alcoria.",

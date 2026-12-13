@@ -240,16 +240,6 @@ p { text-wrap: pretty; }
 .nous-txt { border-top-color: var(--trait); }
 .nous-txt .fort { color: var(--encre); }
 /* v1.11 prices: a plain list, name on the left and amount on the right (Gabriel's grid, Dec 2026) */
-.prix { background: var(--papier2); border-top: 1px solid var(--trait); padding-block: var(--sec); }
-.prix .h2 { margin-bottom: clamp(36px, 5vw, 4.5rem); }
-.tarifs { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--trait); max-width: 64rem; }
-.tarifs li { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; padding-block: clamp(20px, 2.4vw, 2rem); border-bottom: 1px solid var(--trait); }
-.tarifs h3 { font-weight: 800; font-size: clamp(1.35rem, 2.2vw, 2.1rem); line-height: 1.05; letter-spacing: -.035em; }
-.tarifs p { margin-top: .35em; color: var(--texte2); font-size: clamp(1rem, 1.15vw, 1.12rem); max-width: 30em; }
-.montant { flex: none; font: 800 clamp(1.35rem, 2.2vw, 2.1rem)/1 var(--f-titre); letter-spacing: -.03em; white-space: nowrap; }
-.montant small { font-size: .5em; font-weight: 600; color: var(--gris); letter-spacing: 0; margin-left: .15em; }
-.montant .des { margin-left: 0; }
-.tarifs-note { margin-top: 20px; color: var(--gris); font-size: .95rem; }
 
 /* v1.13 the star dive: the hero stays pinned (plonge.js sets the exact heights); the text leaves, the camera
    flies through the star (desktop) or the video opens on it (phones). The next section already sits under the
@@ -302,14 +292,6 @@ p { text-wrap: pretty; }
 .hub-groupe + .hub-groupe { margin-top: clamp(48px, 6vw, 5.5rem); }
 .hub-titre { font-weight: 800; font-size: clamp(1.4rem, 2.4vw, 2rem); letter-spacing: -.03em; margin-bottom: .8em; }
 @media (max-width: 760px) { .nav-lien { display: none; } }
-
-/* v1.16 prices over the whole width: heading on the left (stays in view while the list scrolls), list on the right */
-@media (min-width: 900px) {
-  .prix .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); column-gap: clamp(36px, 5vw, 6rem); align-items: start; }
-  .prix .h2 { grid-row: 1 / span 2; margin-bottom: 0; position: sticky; top: 6.875rem; }
-  .prix .tarifs { grid-column: 2; max-width: none; }
-  .prix .tarifs-note { grid-column: 2; }
-}
 
 /* legal notice and privacy (footer popovers) and the line under the form */
 .legal-liens { display: flex; flex-wrap: wrap; gap: 6px 22px; }
@@ -379,7 +361,6 @@ p { text-wrap: pretty; }
 .nous-accord .grand { max-width: 24em; }
 .nous-accord .nous-suite { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(32px, 5vw, 6rem); row-gap: clamp(14px, 1.8vw, 1.5rem); }
 @media (max-width: 700px) { .nous-accord .nous-suite { grid-template-columns: 1fr; } }
-.tarifs h3 a { color: inherit; text-decoration: underline; text-decoration-color: var(--or); text-underline-offset: 4px; }
 /* « Ce qu'on pense de l'IA »: one shared view, then three short paragraphs side by side (Tom, 5 December 2026) */
 .nous-accord { border-top: 0; padding-top: 0; margin-top: clamp(28px, 3.5vw, 3.5rem); }
 .nous-accord .nous-suite { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: clamp(16px, 2vw, 2rem); }
@@ -430,8 +411,6 @@ p { text-wrap: pretty; }
 .voisins .audit-p-liens a { align-items: center; }
 .voisins .audit-p-liens b { display: block; font-weight: 600; }
 .voisins .audit-p-liens small { display: block; margin-top: .25em; font: 400 clamp(.95rem, 1.05vw, 1.05rem)/1.45 var(--f-texte); color: var(--texte2); max-width: 34em; }
-.audit-p-prix { background: var(--papier2); }
-.audit-p-prix .tarifs { max-width: none; }
 .audit-p-fin .h2 { max-width: 13em; }
 @media (max-width: 900px) {
   .audit-p-tete-grid, .audit-p-grid { grid-template-columns: minmax(0, 1fr); min-height: 0; }
@@ -456,11 +435,6 @@ p { text-wrap: pretty; }
 .audit-p-etapes > .audit-p-sec { border-top: 0; }
 .audit-p-etapes .audit-p-grid::before { counter-increment: etape; content: counter(etape); width: var(--n); height: var(--n); border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--or); background: var(--fond, var(--papier)); font: 700 1rem/1 var(--f-titre); color: var(--encre); }
 
-.audit-p-prix .tarifs { margin-top: clamp(8px, 1vw, 16px); }
-.audit-p-prix .tarifs li { gap: clamp(20px, 3vw, 3rem); padding-block: clamp(24px, 3vw, 2.75rem); }
-.audit-p-prix .montant { font-size: clamp(1.6rem, 2.4vw, 2.4rem); }
-.audit-p-prix .montant small { font-size: max(.34em, .95rem); }
-.audit-p-prix .lien-detail { margin-top: clamp(4px, .6vw, 10px); }
 
 .audit-p-suite { border-top: 1px solid var(--trait); }
 .audit-p-suite a { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; padding-block: clamp(36px, 4.5vw, 4.5rem); text-decoration: none; font: 800 clamp(1.5rem, 2.4vw, 2.4rem)/1.08 var(--f-titre); letter-spacing: -.028em; outline-offset: -6px; }
@@ -494,11 +468,6 @@ p { text-wrap: pretty; }
   .audit-p-etapes .audit-p-grid { row-gap: 16px; }
 }
 @media (max-width: 640px) {
-  .prix .montant { text-align: right; }
-  .prix .montant .des { display: block; margin-bottom: .35em; }
-  .audit-p-prix .tarifs li { flex-direction: column; gap: 14px; }
-  .audit-p-prix .montant { white-space: normal; line-height: 1.15; }
-  .audit-p-prix .montant small { display: inline-block; margin-right: .3em; }
   .audit-p-suite a { align-items: center; }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -573,8 +542,6 @@ p { text-wrap: pretty; }
 .agent-p-etapes { counter-reset: etape; }
 .agent-p-etapes li { counter-increment: etape; display: grid; grid-template-columns: 2.6rem minmax(0, 1fr); }
 .agent-p-etapes li::before { content: counter(etape, decimal-leading-zero); font: 500 .85rem/2.2 var(--f-mono); letter-spacing: .08em; color: var(--encre); }
-.agent-p-corps > p.agent-p-montant { color: var(--encre); font: 800 clamp(1.6rem, 2.4vw, 2.4rem)/1 var(--f-titre); letter-spacing: -.028em; }
-.agent-p-montant small { font-size: .38em; font-weight: 600; color: var(--gris); letter-spacing: 0; }
 .agent-p-prix { background: var(--papier2); }
 .agent-p-fin { background: var(--nuit); color: var(--papier); padding-block: var(--sec); }
 .agent-p-fin .wrap { display: grid; gap: clamp(24px, 3vw, 2.5rem); justify-items: start; }
@@ -746,8 +713,6 @@ p { text-wrap: pretty; }
   .frise li:last-child::after { width: 100%; background: repeating-linear-gradient(to right, var(--or) 0 8px, transparent 8px 16px); -webkit-mask-image: linear-gradient(to right, #000 30%, transparent); mask-image: linear-gradient(to right, #000 30%, transparent); }
 }
 
-.prix-intro { color: var(--texte2); font-size: clamp(1.05rem, 1.35vw, 1.3rem); max-width: 34em; margin: 0 0 clamp(24px, 3vw, 2.5rem); }
-@media (min-width: 900px) { .prix .h2 { grid-row: 1 / span 3; } .prix-intro { grid-column: 2; } }
 .frise-epinglee { position: sticky; overflow-x: hidden; scroll-snap-type: none; }
 .frise-piste { min-width: 0; }
 
@@ -930,8 +895,6 @@ p + .film-donnees { margin-top: clamp(22px, 2.4vw, 2.125rem); }
 /* a cited brand (Marque.jsx): its 3D logo before the name, one turn when the pointer or the focus comes on it */
 .marque { white-space: nowrap; }
 .marque img { display: inline-block; width: auto; height: 1.4em; max-width: none; margin: -.2em .04em -.2em -.06em; vertical-align: -.15em; }
-.prix-devis { margin-top: clamp(24px, 3vw, 2.5rem); }
-@media (min-width: 900px) { .prix .prix-devis { grid-column: 2; } }
 @media (prefers-reduced-motion: no-preference) {
   .marque:hover img, a:focus-visible .marque img { animation: marque-tour .9s var(--ease); }
 }

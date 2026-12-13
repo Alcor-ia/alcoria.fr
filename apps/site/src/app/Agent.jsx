@@ -1,4 +1,4 @@
-import { Tete, Bloc, Voisins, Prix, Suite, Fin, lien } from './Offre.jsx';
+import { Tete, Bloc, Voisins, Suite, Fin, lien } from './Offre.jsx';
 import { Marque } from './Marque.jsx';
 import { Frise } from './Frise.jsx';
 import { Faq } from './Faq.jsx';
@@ -8,8 +8,7 @@ import { DEPLOIEMENT_AGENT } from './commun.js';
 
 // Every fact here is Tom's (5 and 7 December 2026); no agent is installed at a client yet: no delay, no detailed
 // example per task. The tasks, « pas redévelopper des outils, juste un agent branché aux bons endroits », Mistral on
-// the client's server or an agent hosted by its publisher if the data may leave France, anonymised access, the price
-// (from 400 € HT a month for hosting and maintenance, the setting up priced apart).
+// the client's server or an agent hosted by its publisher if the data may leave France, anonymised access.
 export const page = {
   chemin: 'agent-ia/',
   titre: 'Agents IA au quotidien, dans vos logiciels',
@@ -61,8 +60,6 @@ export function Agent({ B, pages }) {
 
       <Voisins B={B} pages={pages} vers={['audit/', 'outils-sur-mesure/', 'demo/outil/', 'donnees-ia/']} />
 
-      <Prix B={B} note={<>Un agent agit plus souvent seul qu'un outil sur mesure et demande plus de maintenance, d'où un prix au&nbsp;mois.</>}
-        lignes={[["Un agent IA", <>L'hébergement et la maintenance. Nous chiffrons la mise en place à&nbsp;part.</>, 'agent-quotidien']]} />
 
       <Suite href={lien(B, pages, 'suivi-ia/', 'suivi')}>Chaque mois, nous suivons l'IA pour&nbsp;vous</Suite>
 

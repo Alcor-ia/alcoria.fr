@@ -14,7 +14,7 @@ export function Nav({ B, hubs = {}, pages = {}, chemin = '' }) {
   const ici = c => (chemin === c ? 'page' : chemin.startsWith(c) ? 'true' : undefined);
   const offre = [ACCOMPAGNER, ...OFFRES].map(o => ({ ...versPage(B, pages, o.chemin), ici: pages[o.chemin] ? ici(o.chemin) : undefined }));
   const lire = [...RUBRIQUES.filter(l => hubs[l.hub] > 0), ...DEMOS].map(l => ({ ...l, href: `${B}${l.chemin}`, ici: ici(l.chemin) }));
-  const autres = [...(pages[VISION.chemin] ? [{ nom: VISION.nom, href: `${B}${VISION.chemin}`, ici: ici(VISION.chemin) }] : []), { nom: 'Les prix', href: `${B}#prix` }, { nom: 'À propos', href: `${B}a-propos/`, ici: ici('a-propos/') }];
+  const autres = [...(pages[VISION.chemin] ? [{ nom: VISION.nom, href: `${B}${VISION.chemin}`, ici: ici(VISION.chemin) }] : []), { nom: 'À propos', href: `${B}a-propos/`, ici: ici('a-propos/') }];
   const Panneau = ({ id, nom, liens }) => (
     <div className="nav-panneau" id={id} popover="auto" aria-label={nom}>
       <div className="wrap">

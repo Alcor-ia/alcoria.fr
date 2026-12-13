@@ -11,7 +11,6 @@ export function Pied({ B, hubs = {}, pages = {} }) {
         <nav className="pied-col" aria-labelledby="pied-offre">
           <h2 className="pied-titre" id="pied-offre">L'offre</h2>
           {[ACCOMPAGNER, ...OFFRES].map(o => <a key={o.chemin} href={versPage(B, pages, o.chemin).href}>{o.nom}</a>)}
-          <a href={`${B}#prix`}>Les prix</a>
         </nav>
         <nav className="pied-col" aria-labelledby="pied-lire">
           <h2 className="pied-titre" id="pied-lire">À lire</h2>

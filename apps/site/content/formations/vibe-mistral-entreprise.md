@@ -24,7 +24,6 @@ Le mieux reste, pour nous, un [outil sur mesure](/outils-sur-mesure/) avec une I
 ## Questions fréquentes
 
 ### Combien coûte la formation ?
-Le prix d'une journée, donné en exemple, est sur la page [La formation](/formation-ia/#prix).
 
 ### Une prise en charge par l'OPCO est-elle possible ?
 Pas directement : Alcoria n'est pas certifiée Qualiopi, et l'OPCO l'exige de l'organisme de formation. Posez-nous la question au moment du devis.

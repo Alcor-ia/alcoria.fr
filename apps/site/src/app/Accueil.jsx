@@ -139,20 +139,6 @@ export function Accueil({ B, contact, pages }) {
         </div>
       </section>
 
-      <section className="prix" id="prix" data-sommaire="Les prix">
-        <div className="wrap">
-          <h2 className="h2">Les prix</h2>
-          <p className="prix-intro">Ce sont des prix d'exemple, et des minimums. Nous chiffrons le vôtre avec vous, selon votre taille et vos&nbsp;besoins.</p>
-          <ul className="tarifs">
-            <li><div><h3><a href={`${B}audit/`}>L'audit</a></h3><p>Par exemple, deux jours chez vous, à deux, pour une entreprise d'une dizaine de personnes.</p></div><span className="montant"><small className="des">à partir de</small> 2&nbsp;400&nbsp;€</span></li>
-            <li><div><h3><a href={L('formation-ia/', 'formation')}>La formation</a></h3><p>Une journée pour un groupe de huit personnes au&nbsp;plus.</p></div><span className="montant"><small className="des">à partir de</small> 1&nbsp;000&nbsp;€<small>/jour</small></span></li>
-            <li><div><h3><a href={L('outils-sur-mesure/', 'outils')}>La fabrication de vos outils</a></h3><p>Au temps passé, par jour et par personne qui&nbsp;développe.</p></div><span className="montant"><small className="des">à partir de</small> 800&nbsp;€<small>/jour</small></span></li>
-            <li><div><h3><a href={L('suivi-ia/', 'suivi')}>Le rapport de suivi mensuel</a></h3></div><span className="montant"><small className="des">à partir de</small> 300&nbsp;€<small>/mois</small></span></li>
-          </ul>
-          <p className="tarifs-note">Prix hors&nbsp;taxes.</p>
-          <p className="prix-devis"><Button asChild><a href="#contact">Demander un devis <span className="fl" aria-hidden="true">→</span></a></Button></p>
-        </div>
-      </section>
 
       {/* contact: the form is filled in by the build (pre-rendered island, see build.js) */}
       <section className="contact" id="contact" data-sommaire="Nous écrire">

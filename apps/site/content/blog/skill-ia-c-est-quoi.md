@@ -69,7 +69,6 @@ Une consigne se tape à chaque fois. Un skill est enregistré, testé sur des ex
 
 ### Combien coûte un skill fait pour nous ?
 
-Le prix d'un premier skill est affiché dans [nos tarifs](/#prix).
 
 ### L'IA publie-t-elle seule ce que le skill produit ?
 

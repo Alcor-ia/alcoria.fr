@@ -1,4 +1,4 @@
-import { Tete, Bloc, Voisins, Prix, Suite, Fin, DemoAudit, lien } from './Offre.jsx';
+import { Tete, Bloc, Voisins, Suite, Fin, DemoAudit, lien } from './Offre.jsx';
 import { Frise } from './Frise.jsx';
 import { Faq } from './Faq.jsx';
 import { PARCOURS, ANNONCES } from './commun.js';
@@ -50,9 +50,6 @@ export function Audit({ B, pages }) {
 
       <Voisins B={B} pages={pages} vers={['donnees-ia/', 'agent-ia/', 'demo/outil/']} />
 
-      <Prix B={B} note={<>Le prix varie avec la taille de votre entreprise. Une entreprise plus grande demande plus de jours chez vous, et plus de process à&nbsp;cartographier.</>} lignes={[
-        ["L'audit", <>Par exemple, deux jours chez vous, à deux, pour une entreprise d'une dizaine de personnes. Si des outils sur mesure suivent, l'audit peut être déduit de leur&nbsp;prix.</>, 'diagnostic-dirigeant'],
-      ]} />
 
       <Suite href={lien(B, pages, 'formation-ia/', 'formation')}>Ensuite, nous formons vos&nbsp;équipes</Suite>
 

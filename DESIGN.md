@@ -47,11 +47,6 @@ typography:
     fontWeight: 500
     lineHeight: 1.3
     letterSpacing: -0.015em
-  montant:
-    fontFamily: Sora
-    fontSize: 2.1rem
-    fontWeight: 800
-    lineHeight: 1
     letterSpacing: -0.03em
   body-md:
     fontFamily: Red Hat Text
@@ -162,10 +157,6 @@ components:
   preuve-nuit:
     backgroundColor: "{colors.nuit}"
     textColor: "{colors.or}"
-  tarifs:
-    backgroundColor: "{colors.papier-2}"
-    textColor: "{colors.encre}"
-    typography: "{typography.montant}"
   numero-liste:
     textColor: "{colors.or}"
     typography: "{typography.mono}"
@@ -207,7 +198,7 @@ La retenue fait partie de la marque. Une page qui montre tous ses effets ressemb
 
 - **Encre (#151514) :** le texte et les titres sur papier, le texte des boutons or. Couleur primaire.
 - **Papier (#EFEDE8) :** le fond de la page. Plus chaud qu'un blanc pur.
-- **Papier 2 (#F6F5F1) :** une bande claire qui se détache du papier (audit, prix), séparée par un trait.
+- **Papier 2 (#F6F5F1) :** une bande claire qui se détache du papier (audit), séparée par un trait.
 - **Nuit (#0E1733) :** les bandes sombres (accueil, contact, pied de page), le fond des images de partage et des bannières.
 - **Or (#FABB3C) :** le bouton principal, le symbole, les chiffres et les numéros sur nuit. Une seule teinte d'or partout (site, scènes 3D, logo 3D, bannières). Sur papier, l'or ne colore que des formes (symbole, cercles et traits des étapes, puces, étoiles) : du texte or y serait illisible (1,5:1), alors le texte reste en encre.
 - **Or pâle (#F6E7BD) :** le survol du bouton or.
@@ -265,7 +256,7 @@ Tout texte visible suit `.claude/rules/copy.md`. L'essentiel :
 - Alcoria dit « nous », jamais « on », et vouvoie le lecteur. Phrases courtes, à l'actif.
 - Phrase d'accueil : « Nous accompagnons votre entreprise à l'ère de l'IA ». Phrase courte : « Conseil et formation IA près d'Avignon ».
 - Jamais « expert », jamais de surtitre ni de sous-titre décoratif, pas de triade, pas de « ce n'est pas X, c'est Y », pas de peur.
-- Nous promettons ce que nous faisons, jamais un gain chiffré. Chaque prix est un exemple et s'écrit « à partir de ».
+- Nous promettons ce que nous faisons, jamais un gain chiffré. Aucun prix sur le site.
 - Un bouton vers le formulaire commence par « Demander » ou « Parlons de » et tient en 2 à 4 mots.
 - Aucun fait inventé sur Alcoria : chaque fait vient de Tom ou de Gabriel.
 
@@ -276,7 +267,6 @@ Tout texte visible suit `.claude/rules/copy.md`. L'essentiel :
 - **Petit bouton** (`button-petit`) : « Nous écrire » dans la barre du haut.
 - **Lockup** (`lockup`) : symbole + « Alcoria » en Sora 500. Symbole or, sur nuit comme sur papier.
 - **Preuve** (`preuve-nuit`) : à côté du bouton de l'accueil, la note et le nombre de personnes formées, chiffres en Sora 700, en or sur nuit et en encre sur papier, sans bordure ni fond.
-- **Liste de prix** (`tarifs`) : nom à gauche, montant à droite en Sora 800, filets entre les lignes, note « prix d'exemple » dessous.
 - **Liste d'offres** : titres h3 séparés par des filets, une phrase sous chacun.
 - **Frise** (`apps/site/src/app/Frise.jsx`) : numéros dans des cercles cerclés d'or, reliés par un trait or net que le défilement dessine et ne rembobine jamais. Elle peut bifurquer en Y (deux voies titrées sous l'étape d'un choix), revenir sur une étape (boucle) et finir sur une flèche vers une autre page. Le texte d'une étape reste sous son titre, à côté de son point.
 - **FAQ** (`apps/site/src/app/Faq.jsx`) : questions sous un petit « + » qui se déplie, filets de 1 px, sans carte.

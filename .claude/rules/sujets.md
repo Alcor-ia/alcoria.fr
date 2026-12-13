@@ -41,7 +41,7 @@ Source : `commun.js:ACCOMPAGNEMENT` et le schéma `Accompagnement.jsx` (un seul 
 - Le haut de `Accueil.jsx` (le h1 « Nous accompagnons votre entreprise à l'ère de l'IA » et la ligne qui part du lecteur, `.claude/rules/copy.md` règle 11), `Accueil.jsx#suivi`.
 - `offres.js:ACCOMPAGNER` (la ligne « Notre accompagnement » du menu et du pied), `Nav.jsx` (« L'offre » mène à la page, le bouton à côté ouvre le panneau : `src/js/nav.js`), `Pied.jsx`.
 - `tools/video-partage.js` (titre, premier plan et plan de la frise), `tools/logo-3d.js` (`OG.titre`, le h1 de l'accueil ; l'image `public/og/accompagnement.png`).
-- Les deux façons de rester touchent l'offre : Gabriel les relit (CLAUDE.md). La première n'a pas de prix dans la grille, et le site n'en donne pas.
+- Les deux façons de rester touchent l'offre : Gabriel les relit (CLAUDE.md).
 - Raison : Tom, 12 décembre 2026, après le test de Jean-Marie : les dirigeants voient l'IA comme un train lancé à pleine vitesse, nous les aidons à monter, puis nous ne partons pas à la fin de notre passage. Le même jour, il demande un schéma à la place de la frise en trois temps (« le commencement, c'est le choc de l'IA », des branches plutôt qu'un ordre 1-2-3-4), puis une forme moins « brut de décoffrage » et une page pour ce schéma, ouverte par « L'offre » du menu.
 
 ### Le parcours (rendez-vous, audit, rapport d'audit, formation, outil ou agent, formation à l'outil, rapport mensuel)
@@ -62,8 +62,8 @@ Source : `commun.js:PARCOURS` (étape `rendez-vous`).
 
 ### L'audit
 Source : `commun.js:PARCOURS` (étape `audit`).
-- `Accueil.jsx#audit`, `Accueil.jsx#offre`, la ligne de `Accueil.jsx#prix`.
-- `Audit.jsx` en entier : `Audit.jsx#dirigeant`, `Audit.jsx#equipes`, `Audit.jsx#document`, `Audit.jsx#apres`, `Audit.jsx#questions`, `Audit.jsx#prix`.
+- `Accueil.jsx#audit`, `Accueil.jsx#offre`.
+- `Audit.jsx` en entier : `Audit.jsx#dirigeant`, `Audit.jsx#equipes`, `Audit.jsx#document`, `Audit.jsx#apres`, `Audit.jsx#questions`.
 - `offres.js:OFFRES` (ligne du menu), `Pages.jsx` (À propos, Nous écrire), `ContactForm.jsx:DEMANDES`.
 - `Formation.jsx#questions` (« souvent après l'audit »), `Donnees.jsx#entreprise` (« Pendant l'audit »), `Suivi.jsx#questions` (« il commence après un audit »).
 - `site.config.json:prestations`, `site.config.json:offres`, `apps/site/agents/fichiers.js`, `build.js`.
@@ -79,8 +79,8 @@ Source : la démo `public/demo/audit/` (une seule, intégrée par `Offre.jsx:Dem
 
 ### La formation
 Source : `commun.js:DEFINITIONS` (`formation`) et l'étape `formation` de `commun.js:PARCOURS`.
-- `Accueil.jsx#formation` (texte, deux chiffres 4,8/5 et +150), `Accueil.jsx#offre`, la ligne de `Accueil.jsx#prix`, la preuve du haut (`Offre.jsx:Preuve`).
-- `Formation.jsx` en entier : `Formation.jsx#formation` (frise `Formation.jsx:ETAPES`), `Formation.jsx#metiers`, `Formation.jsx#questions`, `Formation.jsx#prix`.
+- `Accueil.jsx#formation` (texte, deux chiffres 4,8/5 et +150), `Accueil.jsx#offre`, la preuve du haut (`Offre.jsx:Preuve`).
+- `Formation.jsx` en entier : `Formation.jsx#formation` (frise `Formation.jsx:ETAPES`), `Formation.jsx#metiers`, `Formation.jsx#questions`.
 - `Audit.jsx#apres` (étape de la frise), `Donnees.jsx#questions` (« Pendant la formation »), `Agent.jsx#deploiement` et `Outils.jsx#construction` (la formation à l'outil).
 - `offres.js:OFFRES`, `offres.js:RUBRIQUES` (Exemples), `Contenu.jsx` (texte du hub Exemples), `ContactForm.jsx:DEMANDES`.
 - `site.config.json:resume`, `site.config.json:prestations`, `site.config.json:offres`, `apps/site/agents/fichiers.js`.
@@ -89,7 +89,7 @@ Source : `commun.js:DEFINITIONS` (`formation`) et l'étape `formation` de `commu
 
 ### Le skill (ce n'est pas un outil sur mesure)
 Source : `commun.js:DEFINITIONS` (`skill`).
-- `Formation.jsx#skill` (dans `Formation.jsx#questions`), l'étape « L'automatiser avec nous » de `Formation.jsx:ETAPES`, la ligne de `Formation.jsx#prix` (« Le skill de chacun est compris »).
+- `Formation.jsx#skill` (dans `Formation.jsx#questions`), l'étape « L'automatiser avec nous » de `Formation.jsx:ETAPES`.
 - `commun.js:BRANCHE_LEGERE` (`Outils.jsx#construction`), la première branche de `commun.js:DEPLOIEMENT_AGENT` (`Agent.jsx#deploiement`), l'étape `outils` de `commun.js:PARCOURS` (« quelques skills suffisent »).
 - `offres.js:RUBRIQUES`, `Contenu.jsx` (hub Exemples), `build.js` (liens sous un exemple).
 - `site.config.json:resume`, `site.config.json:prestations`, `apps/site/agents/fichiers.js`.
@@ -98,8 +98,8 @@ Source : `commun.js:DEFINITIONS` (`skill`).
 
 ### L'outil sur mesure et sa démo (l'éditeur de rapports)
 Source : `commun.js:DEFINITIONS` (`outil`), `commun.js:ANNONCES`, `commun.js:CONSTRUCTION_OUTIL` ; la démo `public/demo/outil/` (une seule, intégrée par `Offre.jsx:DemoOutil` et par la diapo `public/demo/audit/index.html#s-outil`).
-- `Accueil.jsx#outils`, `Accueil.jsx#offre`, la ligne de `Accueil.jsx#prix`.
-- `Outils.jsx` en entier : `Outils.jsx#interface`, `Outils.jsx#demo` (légendes `Outils.jsx:EDITEUR`), `Outils.jsx#construction`, `Outils.jsx#technique` (le film des données), `Outils.jsx#questions` (dont les techniques : modèles et agents), `Outils.jsx#prix`, la `description` de `Outils.jsx:page`.
+- `Accueil.jsx#outils`, `Accueil.jsx#offre`.
+- `Outils.jsx` en entier : `Outils.jsx#interface`, `Outils.jsx#demo` (légendes `Outils.jsx:EDITEUR`), `Outils.jsx#construction`, `Outils.jsx#technique` (le film des données), `Outils.jsx#questions` (dont les techniques : modèles et agents), la `description` de `Outils.jsx:page`.
 - `Audit.jsx#apres` (lien « Voir à quoi ressemble un outil sur mesure »), `Agent.jsx#questions` (« un outil sur mesure »), `Agent.jsx#deploiement` (la troisième voie de `commun.js:DEPLOIEMENT_AGENT`, « Et s'il faut plus qu'un agent ? », qui reprend `DEFINITIONS.outil` et part vers `/outils-sur-mesure/`), `Suivi.jsx#questions` (la maintenance), `Formation.jsx:ETAPES` (dernière étape).
 - `offres.js:OFFRES`, `offres.js:DEMOS`, `Pages.jsx` (À propos : « Des outils qui vous appartiennent »), `ContactForm.jsx:DEMANDES`.
 - `Offre.jsx:DemoOutil` (`title` et `alt`), `public/p/demo-outil.webp`, `public/demo/outil/index.html#bandeau`, `public/demo/outil/index.html#accueil` (fenêtre d'accueil), `public/demo/outil/agent.webp`.
@@ -117,7 +117,7 @@ Source : `logos.js` et `Logos.jsx` (bandes `Defile`, `Bande`).
 
 ### L'agent
 Source : `commun.js:DEFINITIONS` (`agent`), `commun.js:DEPLOIEMENT_AGENT`, `commun.js:BRANCHE_LEGERE`.
-- `Agent.jsx` en entier : `Agent.jsx#anatomie` (`AgentSchema.jsx`, `src/js/agent-schema.js`), `Agent.jsx#marche`, `Agent.jsx#deploiement`, `Agent.jsx#questions`, `Agent.jsx#prix`.
+- `Agent.jsx` en entier : `Agent.jsx#anatomie` (`AgentSchema.jsx`, `src/js/agent-schema.js`), `Agent.jsx#marche`, `Agent.jsx#deploiement`, `Agent.jsx#questions`.
 - `Accueil.jsx#logiciels` (bande « Outils d'IA »), `Accueil.jsx#outils`.
 - `Outils.jsx#construction` (branche vers l'agent), `Outils.jsx#technique` (agents sur mesure), `Donnees.jsx#questions` (« Que peut voir un agent ? »), `Accueil.jsx#donnees`.
 - `offres.js:OFFRES`, `Pages.jsx` (Nous écrire), `ContactForm.jsx:DEMANDES`.
@@ -131,8 +131,8 @@ Source : `commun.js:DEFINITIONS` (`agent`), `commun.js:DEPLOIEMENT_AGENT`, `comm
 
 ### Le rapport mensuel et les nouveautés du mois
 Source : `commun.js:DEFINITIONS` (`rapport`), l'étape `rapport-mensuel` de `commun.js:PARCOURS`, `commun.js:NOUVEAUTES` (les exemples, avec leur source et leur date).
-- `Accueil.jsx#suivi` (trois mois tirés de `NOUVEAUTES`), `Accueil.jsx#offre`, la ligne de `Accueil.jsx#prix`.
-- `Suivi.jsx` en entier : `Suivi.jsx#rapport`, `Suivi.jsx#nouveautes`, `Suivi.jsx#questions`, `Suivi.jsx#prix`.
+- `Accueil.jsx#suivi` (trois mois tirés de `NOUVEAUTES`), `Accueil.jsx#offre`.
+- `Suivi.jsx` en entier : `Suivi.jsx#rapport`, `Suivi.jsx#nouveautes`, `Suivi.jsx#questions`.
 - `Audit.jsx#apres`, `Outils.jsx#construction`, `Agent.jsx#deploiement` (dernière étape de chaque frise).
 - `offres.js:OFFRES`, `Pages.jsx` (Nous écrire), `ContactForm.jsx:DEMANDES`.
 - `site.config.json:prestations`, `site.config.json:offres`, `apps/site/agents/fichiers.js`.
@@ -149,12 +149,7 @@ Source : `commun.js:DEFINITIONS` (`donnees`) ; le film `public/v/film-donnees.mp
 - À ne pas confondre : `Legal.jsx` parle des données du site, pas de celles du client.
 
 ### Les prix
-Source : `site.config.json:offres` (la grille, seule à porter les montants) ; `Offre.jsx:Prix` et `Offre.jsx:Montant` les affichent.
-- `Accueil.jsx#prix` (montants écrits dans la page, à garder égaux à la grille).
-- `Audit.jsx#prix`, `Formation.jsx#prix`, `Outils.jsx#prix`, `Agent.jsx#prix`, `Suivi.jsx#prix`.
-- `site.config.json:prestations` (`prix`), `apps/site/agents/fichiers.js`, `build.js` (`llms.txt`, JSON-LD).
-- `tools/logo-3d.js` (l'image de partage reprend les quatre lignes de la grille : refaire `public/og.png`).
-- Relecture : Gabriel (CLAUDE.md).
+Aucun prix sur le site, nulle part (Tom, 13 décembre 2026 : « ne met jamais les prix ») : ni montant, ni grille, ni « à partir de », ni lien `#prix`, ni prix dans le JSON-LD, `llms.txt` ou les fichiers lus par les agents. `site.config.json:offres` ne garde que le nom de chaque offre. `tools/contenu.test.js` (« aucun prix nulle part ») le vérifie.
 
 ### Les fondateurs
 Source : `site.config.json:auteurs`.

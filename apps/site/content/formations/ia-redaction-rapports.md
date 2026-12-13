@@ -30,7 +30,6 @@ Pour un bureau d'études qui rend des rapports de visite, ou un cabinet de conse
 ## Questions fréquentes
 
 ### Combien coûte la formation ?
-Le prix d'une journée, donné en exemple, est sur la page [La formation](/formation-ia/#prix).
 
 ### Pouvons-nous écrire nos skills nous-mêmes ?
 Oui, c'est l'objet de la journée [écrire ses propres skills](/formations/ecrire-ses-skills/).

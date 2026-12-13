@@ -1,4 +1,4 @@
-import { Tete, Bloc, Voisins, Prix, Suite, Fin, lien } from './Offre.jsx';
+import { Tete, Bloc, Voisins, Suite, Fin, lien } from './Offre.jsx';
 import { Frise } from './Frise.jsx';
 import { Faq } from './Faq.jsx';
 import { NOUVEAUTES } from './commun.js';
@@ -35,15 +35,12 @@ export function Page({ B, pages }) {
         <Faq questions={[
           { q: 'Faut-il avoir déjà travaillé avec nous ?', r: <p>Il commence après <a href={lien(B, pages, 'audit/', 'audit')}>un audit</a>, même si nous n'avons encore rien mis en place&nbsp;ensemble.</p> },
           { q: 'Une formation est-elle comprise ?', r: <p>Elle peut l'être, comme une mise à jour de vos outils, selon ce que nous&nbsp;convenons.</p> },
-          { q: 'Et la maintenance de vos outils ?', r: <p>Elle n'est pas dans le rapport mensuel. Nous la faisons à un tarif à part, qui dépend de <a href={lien(B, pages, 'outils-sur-mesure/', 'outils')}>l'outil</a>.</p> },
+          { q: 'Et la maintenance de vos outils ?', r: <p>Elle n'est pas dans le rapport mensuel. Nous la faisons à part, selon <a href={lien(B, pages, 'outils-sur-mesure/', 'outils')}>l'outil</a>.</p> },
         ]} />
       </Bloc>
 
       <Voisins B={B} pages={pages} vers={['audit/', 'agent-ia/', 'outils-sur-mesure/', 'formation-ia/']} />
 
-      <Prix B={B} lignes={[
-        ['Le rapport de suivi mensuel', null, 'suivi'],
-      ]} />
 
       <Suite href={lien(B, pages, 'donnees-ia/', 'donnees')}>Nous décidons avec vous où vont vos&nbsp;données</Suite>
 

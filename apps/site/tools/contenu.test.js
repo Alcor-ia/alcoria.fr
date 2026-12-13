@@ -129,31 +129,25 @@ test('liens internes : aucun contenu construit ne lie une rubrique en pause', ()
   expect(liens).toEqual([]);
 });
 
-// one price, one place: a priced service (prestations) shows the amount of its line in the grid (offres), and the lines
-// Tom removed on 7 December 2026 stay out (any half-day, the pilot skill, the extra skill, the follow-up of skills,
-// individual coaching, the document assistant, the outsourced AI direction). A service without a price (« Vos données »)
-// has no line. Every price is an example and a minimum. No funding (OPCO, CPF) is mentioned anywhere.
-test('prix : les prestations suivent la grille, sans les lignes supprimées', () => {
-  const chiffrees = config.prestations.filter(p => p.prix);
-  for (const p of chiffrees) {
-    expect(config.offres[p.offre], `prestation « ${p.nom} » : offre inconnue`).toBeDefined();
-    expect(p.prixMin, `prestation « ${p.nom} » : montant différent de la grille`).toBe(config.offres[p.offre].montant);
-  }
-  const grille = JSON.stringify([config.prestations, Object.fromEntries(Object.entries(config.offres).filter(([k]) => !k.startsWith('_')))]);
-  expect(grille).not.toMatch(/demi-journ[ée]e|1\s500|pilote|coaching|assistant documentaire|direction IA|skill suppl[ée]mentaire|suivi des skills|\b3 mois|opco|cpf|qualiopi/i);
-  for (const [k, o] of Object.entries(config.offres)) if (!k.startsWith('_') && /\d/.test(o.prix)) expect(o.prix, `offre « ${k} » : un prix chiffré se dit « exemple »`).toMatch(/exemple/);
-  for (const p of chiffrees) {
-    expect(p.prix, `prestation « ${p.nom} » : un prix se dit « exemple »`).toMatch(/exemple/);
-    expect(p.prix, `prestation « ${p.nom} » : un prix est un minimum`).toMatch(/^à partir de/);
-  }
+// No price anywhere on the site, in any form: no amount, no grid, no « à partir de », no #prix link, not in the
+// JSON-LD, llms.txt or the files read by AI agents (Tom, 13 December 2026: « ne met jamais les prix »). The lines Tom
+// removed on 7 December 2026 stay out of the offer (any half-day, the pilot skill, the extra skill, the follow-up of
+// skills, individual coaching, the document assistant, the outsourced AI direction). No funding (OPCO, CPF).
+test('prix : aucun prix nulle part sur le site', () => {
+  const racine = path.join(import.meta.dir, '..');
+  const fichiers = [
+    ...readdirSync(path.join(racine, 'src', 'app')).filter(f => /\.(jsx|js)$/.test(f)).map(f => path.join(racine, 'src', 'app', f)),
+    ...readdirSync(path.join(racine, 'content', 'exemples')).map(f => path.join(racine, 'content', 'exemples', f)),
+    path.join(racine, 'site.config.json'), path.join(racine, 'build.js'), path.join(racine, 'agents', 'fichiers.js'),
+    path.join(racine, '..', 'serveur', 'agents.js'), path.join(racine, 'tools', 'logo-3d.js'), path.join(racine, 'tools', 'video-partage.js'),
+  ];
+  const prix = /\d[\d\s\u00a0]*(&nbsp;)?\s?€|€\s?\d|\bHT\b|[Pp]rix d'exemple|à partir de\s?\d|#prix|prixMin|\b[Tt]arifs?\b|\b[Ll]es prix\b|\b[Nn]os prix\b|\b[Ll]e prix\b|\bun prix\b/;
+  const trouves = fichiers.flatMap(f => readFileSync(f, 'utf8').split('\n').map((l, i) => [f, i + 1, l]))
+    .filter(([f, , l]) => prix.test(l) && !(f.endsWith('site.config.json') && l.includes('"_note"'))).map(([f, n, l]) => `${path.relative(racine, f)}:${n} ${l.trim().slice(0, 100)}`);
+  expect(trouves).toEqual([]);
+  const offre = JSON.stringify([config.prestations, Object.fromEntries(Object.entries(config.offres).filter(([k]) => !k.startsWith('_')))]);
+  expect(offre).not.toMatch(/demi-journ[ée]e|pilote|coaching|assistant documentaire|direction IA|skill suppl[ée]mentaire|suivi des skills|opco|cpf|qualiopi/i);
   expect(config.prestations.map(p => p.nom)).toContain('Vos données');
-});
-
-test("prix : l'accueil écrit « à partir de » devant chaque montant", () => {
-  const accueil = readFileSync(path.join(import.meta.dir, '..', 'src', 'app', 'Accueil.jsx'), 'utf8');
-  const montants = accueil.match(/className="montant">/g) ?? [];
-  expect(montants.length).toBeGreaterThan(0);
-  expect(accueil.match(/className="montant"><small className="des">à partir de<\/small>/g) ?? []).toHaveLength(montants.length);
 });
 
 test('liens internes : chaque page visée existe', () => {
