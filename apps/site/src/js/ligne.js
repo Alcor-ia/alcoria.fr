@@ -4,6 +4,8 @@
 // then goes down into the contact, winds once round the Alcoria symbol and runs into the progress bar of the form.
 // Elsewhere it fades under the last step. The scroll draws it, back and forth, and the symbol fills in behind the
 // line as it goes round. Under reduced motion it is drawn whole. Its colours and widths are those of css/style.css (.acc-ligne).
+import { vue, suit } from './vue.js';
+
 const ns = 'http://www.w3.org/2000/svg';
 const el = (nom, attrs, parent) => {
   const e = document.createElementNS(ns, nom);
@@ -126,7 +128,7 @@ for (const schema of document.querySelectorAll('[data-schema]')) {
       const tour = boucle && i > boucle.debut && i <= boucle.finale;
       m.push(m[i - 1] + (tour ? ds * 1.3 : Math.max(dy, ds * .6)));
     }
-    const plafond = document.documentElement.scrollHeight - innerHeight * .5 - 24;
+    const plafond = document.documentElement.scrollHeight - vue().hauteur * .5 - 24;
     if (boucle && m.at(-1) > plafond) {
       const a = m[boucle.debut], k = Math.max(.2, (plafond - a) / (m.at(-1) - a));
       for (let i = boucle.debut + 1; i < m.length; i++) m[i] = a + (m[i] - a) * k;
@@ -137,8 +139,6 @@ for (const schema of document.querySelectorAll('[data-schema]')) {
     svg.style.height = `${haut}px`;
     const encrePts = pts.slice(0, iJ + 1), orPts = pts.slice(iJ);
     pisteEncre.setAttribute('d', d(encrePts));
-    encre.setAttribute('d', d(encrePts));
-    or.setAttribute('d', d(orPts));
     if (iN > 0) {
       pistePapier.setAttribute('d', d(pts.slice(iJ, iN + 1)));
       pisteNuit.setAttribute('d', d(pts.slice(iN)));
@@ -151,21 +151,29 @@ for (const schema of document.querySelectorAll('[data-schema]')) {
       groupe.setAttribute('mask', 'url(#acc-ligne-fin)');
     }
     svg.classList.toggle('acc-ligne-contact', !!boucle);
-    for (const [p, a, b] of [[encre, 0, s[iJ]], [or, s[iJ], s.at(-1)]]) p.style.strokeDasharray = `${b - a} ${b - a + 9999}`;
     dessine();
+  };
+
+  // the drawn part is its own path, cut at length l: no dash pattern, which Safari draws in pieces on a long path
+  const jusqua = (i0, l) => {
+    const part = [];
+    let i = i0;
+    for (; i < pts.length && s[i] <= l; i++) part.push(pts[i]);
+    if (i < pts.length && i > i0) { const u = (l - s[i - 1]) / (s[i] - s[i - 1]); part.push([pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * u, pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * u]); }
+    return d(part);
   };
 
   const dessine = () => {
     demande = 0;
-    const y = immobile ? Infinity : scrollY + innerHeight * .5;
+    const v = vue(), y = immobile ? Infinity : v.haut + v.hauteur * .5;
     let i = 0;
     while (i < m.length - 1 && m[i + 1] <= y) i++;
     let l = s[i] ?? 0;
     if (i < m.length - 1 && m[i + 1] > m[i] && y > m[i]) l += (s[i + 1] - s[i]) * Math.min(1, (y - m[i]) / (m[i + 1] - m[i]));
     if (!pts.length) return;
     const lJ = s[iJ];
-    encre.style.strokeDashoffset = Math.max(0, lJ - Math.min(l, lJ));
-    or.style.strokeDashoffset = Math.max(0, (s.at(-1) - lJ) - Math.max(0, l - lJ));
+    encre.setAttribute('d', jusqua(0, Math.min(l, lJ)));
+    or.setAttribute('d', l > lJ ? jusqua(iJ, l) : '');
     if (boucle) {
       const { debut, finale, cx, cy, aE, R } = boucle;
       const q = Math.min(1, Math.max(0, (l - s[debut]) / (s[finale] - s[debut])));
@@ -181,6 +189,7 @@ for (const schema of document.querySelectorAll('[data-schema]')) {
   new ResizeObserver(refait).observe(document.body);
   if (contact) new MutationObserver(refait).observe(contact, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'hidden'] });
   addEventListener('scroll', plus_tard, { passive: true });
+  suit(plus_tard);
   addEventListener('load', refait);
   document.fonts?.ready.then(refait);
   construit();
