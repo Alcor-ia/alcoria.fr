@@ -7,6 +7,7 @@ import tailles from './logos-tailles.json';
 // the foot of the globe at the top, where a 3D scene drawn on the paper shows a mind weaving itself over the world (3d/scenes/big-bang.js). The reader stands beside it with his questions; at the audit a gold curve leaves his point and joins the
 // line, which is gold from there on (the reader, with us) and runs past the last step. The line follows the scroll
 // (js/schema.js). Styles: .acc-* in css/style.css.
+// A step is its title and text (.acc-txt), then what it leads to (.acc-suite), in a second column on a computer.
 // A step is a title; what it leads to is an icon and a title, linked as a whole, with no line and no sentence.
 // The reader's questions are speech bubbles that open one by one, and each icon is a 3D one that turns to face the
 // reader when the scroll reaches it: a strip of frames, public/logos/tour/ (tools/logos-3d.js --tours), laid over
@@ -32,7 +33,7 @@ export const INTRO = <>Vous ne voulez pas d'un prestataire qui change tout à vo
 /** vers: l => href of a link of the drawing ({ chemin, ancre }) */
 export function Accompagnement({ B, vers }) {
   const Branche = ({ b }) => {
-    const dedans = <><Icone B={B} id={b.icone} /><div><h4>{b.nom}{b.chemin && <span aria-hidden="true">&nbsp;→</span>}</h4>{b.texte && <p>{b.texte}</p>}</div></>;
+    const dedans = <><Icone B={B} id={b.icone} /><div><h4>{b.nom}{b.chemin && <>&nbsp;<span aria-hidden="true">→</span></>}</h4>{b.texte && <p>{b.texte}</p>}</div></>;
     return b.chemin ? <a className="acc-br" href={vers(b)}>{dedans}</a> : <div className="acc-br">{dedans}</div>;
   };
   return (
@@ -43,19 +44,17 @@ export function Accompagnement({ B, vers }) {
           {i === 2 && <><img className="acc-quai-pt" src={`${B}logos/alcoria.webp`} alt="" width="48" height="48" /><Montee /></>}
           {i > 1 && <span className="acc-point" data-point />}
           <div className="acc-txt">
-            {e.questions ? <div className="acc-titre"><Icone B={B} id={e.icone} /><h3>{e.titre}</h3></div> : <h3>{e.titre}</h3>}
+            {e.questions && <Icone B={B} id={e.icone} />}
+            <h3>{e.titre}</h3>
             {!e.questions && e.texte && <p>{e.texte}</p>}
-            {e.lien && <Branche b={e.lien} />}
-            {e.choix && <>
-              <p className="acc-choix">{e.choix}</p>
-              <ul className="acc-options">{e.branches.map(b => <li key={b.nom}><Branche b={b} /></li>)}</ul>
-            </>}
           </div>
-          {e.questions && <>
-            <ul className="acc-bulles">{e.questions.map(q => <li key={q} data-trace="110" data-seuil=".78">{q.replace(/ \?$/, ' ?')}</li>)}</ul>
-            <p className="acc-quai">{e.texte}</p>
-          </>}
-          {e.branches && !e.choix && <ul className="acc-branches">{e.branches.map(b => <li key={b.nom}><Branche b={b} /></li>)}</ul>}
+          {(e.questions || e.lien || e.branches) && <div className="acc-suite">
+            {e.questions && <ul className="acc-bulles">{e.questions.map(q => <li key={q} data-trace="110" data-seuil=".78">{q.replace(/ \?$/, ' ?')}</li>)}</ul>}
+            {e.lien && <Branche b={e.lien} />}
+            {e.choix && <p className="acc-choix">{e.choix}</p>}
+            {e.branches && <ul className="acc-liste">{e.branches.map(b => <li key={b.nom}><Branche b={b} /></li>)}</ul>}
+          </div>}
+          {e.questions && <p className="acc-quai">{e.texte}</p>}
         </li>
       ))}
     </ol>
