@@ -68,7 +68,7 @@ export const ACCOMPAGNEMENT = [
     id: 'point',
     titre: 'Vous faites le point avec nous',
     texte: "Nous faisons un audit dans votre entreprise : l'état des lieux, puis le plan de votre accompagnement.",
-    lien: { nom: "L'audit", icone: 'rapport-audit', chemin: 'audit/', ancre: 'audit', voir: "En savoir plus sur l'audit" },
+    lien: { nom: "L'audit", icone: 'rapport-audit', chemin: 'audit/', ancre: 'audit', voir: 'Voir comment nous réalisons un état des lieux' },
   },
   {
     id: 'besoins',
