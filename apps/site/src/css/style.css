@@ -1168,10 +1168,8 @@ p + .film-donnees { margin-top: clamp(22px, 2.4vw, 2.125rem); }
 .acc-br > h4 { grid-row: 1; grid-column: 2; align-self: center; }
 .acc-br > :not(.acc-ico, h4, .acc-cadre) { grid-column: 2; }
 .acc-br > .logos3d, .acc-br > .film-donnees { grid-column: 1 / -1; }
-.acc-br-logos > .logos3d { grid-row: 1; margin: 0 calc(-1 * var(--cp)) var(--e2); overflow: clip; font-size: clamp(8.5px, .78vw, .72rem); }
+.acc-br-logos > .logos3d { grid-row: 1; margin: 0 calc(-1 * var(--cp)) var(--e2); overflow: clip; font-size: clamp(7.5px, .58vw, .56rem); }
 .acc-br-logos > .acc-ico, .acc-br-logos > h4 { grid-row: 2; }
-.acc-br > .acc-ia { grid-column: 1 / -1; display: grid; gap: 2px; margin: var(--e1) -4px 0; }
-.acc-ia .bande { gap: 0 clamp(4px, .8vw, .75rem); font-size: clamp(6.6px, .66vw, .62rem); }
 .acc-br > .film-donnees { --cadre: 6px; margin-top: var(--e1); border-radius: 12px; overflow: hidden; }
 .acc-br > .film-donnees video { border-radius: 7px; }
 .acc-br > .film-donnees .film-jouer { border-radius: 7px; }
@@ -1213,16 +1211,8 @@ p + .film-donnees { margin-top: clamp(22px, 2.4vw, 2.125rem); }
   .acc-suite:has(> .acc-choix) > .acc-br { grid-column: 2; grid-row: 1; margin-top: calc(var(--h3) * .54 - var(--is) / 2 - var(--cp)); }
   .acc-suite > .acc-choix { grid-column: 1 / -1; grid-row: 2; margin-top: var(--e1); }
   .acc-suite:has(> .acc-choix) > .acc-liste { grid-column: 1 / -1; grid-row: 3; }
-  .acc-suite > .acc-liste { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: dense; }
-  .acc-liste > li:nth-child(even of :not(.acc-large))::before { left: calc(-1 * var(--cg) - 1px); width: var(--cg); }
-  /* a card that shows something takes the whole row: its text on the left, what it shows on the right */
-  .acc-liste > .acc-large { grid-column: 1 / -1; }
-  .acc-large > .acc-br { grid-template-columns: calc(var(--ih) * .72) minmax(0, 1fr) auto; grid-template-rows: repeat(5, auto) 1fr; }
-  .acc-large > .acc-br > .acc-ia { grid-column: 3; grid-row: 2 / -1; align-self: center; margin: 0 0 0 var(--gi); }
-  .acc-large > .acc-br-film { grid-template-columns: calc(var(--ih) * .72) minmax(0, 1fr) minmax(0, 21rem); grid-template-rows: auto auto 1fr; }
-  .acc-large > .acc-br > .film-donnees { grid-column: 3; grid-row: 1 / -1; margin: 0; }
-  .acc-large > .acc-br-logos > .logos3d { font-size: clamp(10px, .92vw, .875rem); }
-  .acc-large .acc-ia .bande { font-size: clamp(7px, .6vw, .56rem); flex-wrap: nowrap; }
+  .acc-suite > .acc-liste { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .acc-liste > li:nth-child(even)::before { left: calc(-1 * var(--cg) - 1px); width: var(--cg); }
   .acc-suite > .acc-br::before { left: calc(-1 * var(--cg) - 1px); width: var(--cg); }
 }
 

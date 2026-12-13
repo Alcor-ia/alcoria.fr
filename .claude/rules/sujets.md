@@ -112,7 +112,7 @@ Source : `commun.js:DEFINITIONS` (`outil`), `commun.js:ANNONCES`, `commun.js:CON
 ### Vos logiciels (nous les connaissons et y intégrons l'IA)
 Source : `logos.js` et `Logos.jsx` (bandes `Defile`, `Bande`).
 - `Formation.jsx#ia` (bandes « Fournisseurs d'IA » et « Outils d'IA »).
-- `Outils.jsx#interface` (bande `Defile`), la carte « Vos outils sur mesure et vos agents » du schéma de l'accompagnement (`Accompagnement.jsx#schema`, `Accueil.jsx#offre` : la même bande `Defile` en haut de la carte, et les bandes « Fournisseurs d'IA » et « Outils d'IA »), `Outils.jsx#questions` (CRM, ERP), `Agent.jsx#questions`, `Agent.jsx#marche` (`agents-connus.js:AGENTS`), `Agent.jsx#anatomie` (`AgentSchema.jsx`).
+- `Outils.jsx#interface` (bande `Defile`), deux cartes du schéma de l'accompagnement (`Accompagnement.jsx#schema`, `Accueil.jsx#offre` : la même bande `Defile` des logiciels en haut de « Vos façons de travailler », et une bande `Defile` des fournisseurs d'IA et des agents en haut de « Vos outils sur mesure et vos agents »), `Outils.jsx#questions` (CRM, ERP), `Agent.jsx#questions`, `Agent.jsx#marche` (`agents-connus.js:AGENTS`), `Agent.jsx#anatomie` (`AgentSchema.jsx`).
 - `Pages.jsx` (À propos : « Des outils qui vous appartiennent »).
 - `tools/video-partage.js` (plan des logos), `src/3d/scenes/agent-logiciels.js`.
 
