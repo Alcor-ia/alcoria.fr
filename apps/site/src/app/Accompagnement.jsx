@@ -4,7 +4,7 @@ import { Scene } from './Scene.jsx';
 import tailles from './logos-tailles.json';
 
 // The accompaniment as one drawing read from top to bottom, with a single line (drawn by hand by js/ligne.js). AI is the ink line: it comes out of
-// the foot of a 3D scene at the top, drawn on the paper, where a strange mind weaves itself (3d/scenes/big-bang.js),
+// the foot of a 3D scene at the top, drawn on the paper, where the Riemann zeta curve opens into a flower (3d/scenes/big-bang.js),
 // and an ink curve (Descente) carries it to the left. The reader stands beside it with his questions; at the audit a gold curve leaves his point and joins the
 // line, which is gold from there on (the reader, with us) and runs past the last step. The line follows the scroll
 // (js/schema.js). Styles: .acc-* in css/style.css.
