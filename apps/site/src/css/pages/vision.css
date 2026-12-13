@@ -1,5 +1,5 @@
 /* /vision/ only: every class starts with .p-vision (the class of its <main>). A long text to read: a measure of
-   about 40em next to a table of contents that follows the reading. */
+   about 42rem, followed by the side index of the site (js/sommaire.js). */
 .p-vision .vi-tete { background: var(--nuit); color: var(--papier); min-height: 92svh; display: flex; align-items: flex-end; }
 .p-vision .vi-tete-txt { display: grid; gap: clamp(18px, 2.2vw, 2rem); padding-top: calc(4.25rem + env(safe-area-inset-top, 0px) + clamp(40px, 8vw, 8rem)); padding-bottom: clamp(56px, 8vw, 8rem); }
 .p-vision .vi-tete .fil { margin-bottom: 0; color: var(--texten); }
@@ -7,19 +7,8 @@
 .p-vision .vi-tete .grand { max-width: 26em; color: var(--texten); }
 .p-vision .vi-signe { font-size: .95rem; color: var(--texten); }
 
-.p-vision .vi-corps { display: grid; grid-template-columns: minmax(14rem, 19rem) minmax(0, 42rem); justify-content: space-between; column-gap: clamp(40px, 7vw, 9rem); padding-block: clamp(56px, 8vw, 8rem) clamp(72px, 10vw, 10rem); }
+.p-vision .vi-corps { display: grid; grid-template-columns: minmax(0, 42rem); justify-content: center; padding-block: clamp(56px, 8vw, 8rem) clamp(72px, 10vw, 10rem); }
 
-.p-vision .vi-sommaire { position: sticky; top: calc(4.25rem + 32px); align-self: start; max-height: calc(100svh - 6rem); overflow: auto; }
-.p-vision .vi-sommaire ol { --p: 1; position: relative; list-style: none; margin: 0; padding: 0 0 0 22px; display: grid; gap: 2px; }
-.p-vision .vi-sommaire ol::before, .p-vision .vi-sommaire ol::after { content: ""; position: absolute; left: 4px; top: .7em; width: 2px; height: calc(100% - 1.4em); }
-.p-vision .vi-sommaire ol::before { background: var(--trait); }
-.p-vision .vi-sommaire ol::after { background: var(--or); height: calc((100% - 1.4em) * var(--p)); }
-.p-vision .vi-sommaire li { position: relative; }
-.p-vision .vi-sommaire li::before { content: ""; position: absolute; z-index: 1; left: -22px; top: .55em; width: 10px; height: 10px; border-radius: 50%; background: var(--papier); border: 2px solid var(--trait); box-sizing: border-box; transition: background-color .3s ease, border-color .3s ease; }
-.p-vision .vi-sommaire li.atteint::before, .p-vision .vi-sommaire ol:not([data-suivi]) li::before { background: var(--or); border-color: var(--or); }
-.p-vision .vi-sommaire a { display: flex; gap: .6em; padding: .3em 0; text-decoration: none; color: var(--texte2); font-size: .95rem; line-height: 1.35; }
-.p-vision .vi-sommaire li.ici a, .p-vision .vi-sommaire a:hover { color: var(--encre); }
-.p-vision .vi-sommaire .vi-num { min-width: 2.4em; font-variant-numeric: tabular-nums; }
 
 .p-vision .vi-texte { display: grid; gap: clamp(64px, 8vw, 7.5rem); }
 .p-vision .vi-chap { display: grid; gap: 1.15em; scroll-margin-top: calc(4.25rem + 24px); }
@@ -37,7 +26,6 @@
 .p-vision .vi-suite { margin-top: .6em; }
 
 @media (max-width: 900px) {
-  .p-vision .vi-corps { grid-template-columns: minmax(0, 1fr); row-gap: 48px; }
-  .p-vision .vi-sommaire { position: static; max-height: none; }
+  .p-vision .vi-corps { display: grid; grid-template-columns: minmax(0, 42rem); justify-content: center; padding-block: clamp(56px, 8vw, 8rem) clamp(72px, 10vw, 10rem); }
   .p-vision .vi-deux { grid-template-columns: minmax(0, 1fr); }
 }
