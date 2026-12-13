@@ -27,6 +27,7 @@ Les sources, à changer d'abord :
 - `apps/site/public/f/sora-latin-wght-normal.woff2` : la police du nom et des titres (Sora variable, 100 à 800, licence OFL). Sora n'a pas d'italique : les deux lignes en italique gardent Red Hat Display (`style.css`).
 
 Les pages et le navigateur :
+- `apps/site/src/js/ligne.js` : le trait de l'accompagnement fait le tour du symbole (`#alc`, son contour est lu dans le tracé de `Symbole.jsx`) au-dessus du formulaire de l'accueil, puis le symbole se remplit d'or.
 - `apps/site/src/app/Nav.jsx` (logo de la barre), `apps/site/src/app/Pied.jsx` (nom, ©), `apps/site/src/app/offres.js` (nom et phrase de chaque offre, des démos et des rubriques, pour le menu, le pied et les liens), `apps/site/src/js/pied.js`, `apps/site/src/js/essaim.js`.
 
 Les images :

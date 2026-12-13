@@ -70,7 +70,7 @@ p { text-wrap: pretty; }
 .nav { position: fixed; z-index: 20; inset: 0 0 auto; padding-top: env(safe-area-inset-top, 0px); color: var(--papier); transition: background-color .4s ease, color .4s ease, box-shadow .4s ease; }
 .nav-in { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 4.25rem; }
 .lockup { display: inline-flex; align-items: center; gap: .42em; font: 500 1.35rem/1 var(--f-marque); letter-spacing: -.03em; text-decoration: none; --lg: var(--or); min-height: 44px; }
-.lockup svg { width: 1.18em; height: 1.18em; flex: none; }
+.lockup svg { position: relative; top: -.035em; width: 1.18em; height: 1.18em; flex: none; }
 .nav.fige, .nav.fige * { transition: none !important; }
 .nav.clair { background: rgba(239,237,232,.9); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); color: var(--encre); }
 .nav.clair .lockup { --lg: var(--or); }
@@ -1065,10 +1065,10 @@ p + .film-donnees { margin-top: clamp(22px, 2.4vw, 2.125rem); }
 .guide legend label { font: inherit; color: inherit; }
 .guide:not(.guide-actif) .guide-pas + .guide-pas { margin-top: 18px; }
 .guide-etape { margin: 0; font: 600 .82rem/1 var(--f-texte); color: var(--texten); }
-.guide-barre { height: 2px; background: var(--traitn); border-radius: 2px; overflow: hidden; margin-top: -8px; }
+.guide-barre { height: 3px; background: var(--traitn); border-radius: 2px; overflow: hidden; margin-top: -8px; }
 .guide-barre span { display: block; height: 100%; background: var(--or); transition: width .4s var(--ease); }
 .guide-choix { display: grid; gap: 10px; }
-.guide-choix label { position: relative; display: flex; align-items: center; gap: 14px; padding: 14px 18px; border: 1px solid var(--traitn); border-radius: 14px; cursor: pointer; font: 500 1.02rem/1.35 var(--f-texte); color: var(--papier); transition: border-color .2s ease, background-color .2s ease; }
+.guide-choix label { position: relative; display: flex; text-align: left; align-items: center; gap: 14px; padding: 14px 18px; border: 1px solid var(--traitn); border-radius: 14px; cursor: pointer; font: 500 1.02rem/1.35 var(--f-texte); color: var(--papier); transition: border-color .2s ease, background-color .2s ease; }
 .guide-choix label:hover { border-color: var(--texten); }
 .guide-choix input { appearance: none; -webkit-appearance: none; flex: none; width: 18px; height: 18px; margin: 0; border: 1.5px solid var(--texten); border-radius: 50%; display: grid; place-items: center; }
 .guide-choix input[type="checkbox"] { border-radius: 5px; }
@@ -1139,7 +1139,9 @@ p + .film-donnees { margin-top: clamp(22px, 2.4vw, 2.125rem); }
 .acc-txt .acc-ico { margin-bottom: calc(var(--ih) * -.25 + var(--e1)); }
 .acc h4 { margin: 0; font: 800 var(--h4)/1.2 var(--f-titre); letter-spacing: -.025em; text-wrap: balance; }
 .acc-br { display: grid; grid-template-columns: calc(var(--ih) * .72) minmax(0, 1fr); column-gap: var(--gi); align-items: start; color: var(--encre); text-decoration: none; }
-.acc-br > div { padding-top: calc((var(--is) - var(--h4) * 1.2) / 2); }
+.acc-br > .acc-ico { grid-row: 1; align-self: center; }
+.acc-br > h4 { grid-row: 1; grid-column: 2; align-self: center; }
+.acc-br > :not(.acc-ico, h4) { grid-column: 2; }
 .acc-voir { display: block; width: fit-content; margin-top: .5em; font-weight: 600; font-size: clamp(.98rem, 1.1vw, 1.1rem); color: var(--encre); text-decoration: none; }
 .acc-voir span { display: inline-block; transition: transform .45s var(--ease); }
 .acc-voir:hover span, .acc-voir:focus-visible span { transform: translateX(4px); }
@@ -1163,13 +1165,23 @@ p + .film-donnees { margin-top: clamp(22px, 2.4vw, 2.125rem); }
   .acc-origine { --hb: clamp(20rem, 38cqw, 32rem); --wb: calc(var(--hb) * 1.778); --xg: calc(100cqw - var(--wb) / 2); --d: calc(var(--hb) + var(--bas)); }
   .acc-bang { grid-column: 1 / -1; grid-row: 1; justify-self: end; margin: 0; }
   .acc-origine .acc-txt { position: relative; z-index: 1; grid-row: 1; align-self: center; max-width: calc(var(--xg) - var(--hb) * .52 - var(--pg)); padding-bottom: calc(var(--hb) * .12); }
-  .acc-txt:has(> .acc-ico) { grid-template-columns: calc(var(--ih) * .72) minmax(0, 1fr); column-gap: var(--gi); align-items: center; }
-  .acc-txt .acc-ico { margin-bottom: calc(var(--ih) * -.25); }
   .acc-vous .acc-suite { grid-column: 1 / -1; grid-row: 2; }
   .acc .acc-quai { grid-row: 3; }
   .acc-bulles { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 18px; max-width: 52em; }
 }
 
+/* the hand-drawn line of the drawing (js/ligne.js), laid over the page: it replaces the straight lines above */
+.acc-ligne-js .acc-pas::before, .acc-ligne-js .acc-avec::after { display: none; }
+.acc-ligne-js .acc-pas > .acc-point, .acc-ligne-js .acc-quai-pt { z-index: 2; }
+.acc-ligne { position: absolute; z-index: 1; left: 0; top: 0; pointer-events: none; overflow: visible; }
+.acc-ligne path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.acc-ligne-piste { stroke: var(--trait); stroke-width: 2; }
+.acc-ligne-trait { stroke: var(--encre); stroke-width: 2; }
+.acc-ligne .acc-ligne-or { stroke-width: 3; }
+.acc-ligne-trait.acc-ligne-or { stroke: var(--or); }
+.acc-ligne .acc-ligne-nuit { stroke: var(--traitn); }
+.acc-ligne-symbole { --lg: var(--or); opacity: 0; transition: opacity .6s ease; }
+.acc-ligne-symbole.vu { opacity: 1; }
 .acc-tete { padding: calc(4.25rem + env(safe-area-inset-top, 0px) + clamp(32px, 5vw, 5rem)) 0 clamp(36px, 5vw, 5rem); background: var(--papier2); border-bottom: 1px solid var(--trait); }
 .acc-tete .wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(16px, 2vw, 1.625rem); }
 .acc-tete .fil { margin-bottom: 0; }
