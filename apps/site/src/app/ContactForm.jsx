@@ -18,7 +18,7 @@ const mailto = d => `mailto:${ADRESSE}?subject=${encodeURIComponent(`Message de 
 export const QUESTIONS = [
   { nom: 'ou', titre: "Où en êtes-vous avec l'IA ?", choix: ["Nous n'avons encore rien commencé", 'Quelques-uns s\'en servent déjà, chacun de son côté', 'Nous avons déjà des outils ou des agents'] },
   { nom: 'envie', titre: 'Par quoi aimeriez-vous commencer ?', plusieurs: true, choix: ["Comprendre ce que l'IA change chez nous", 'Former nos équipes', 'Un outil sur mesure ou un agent', 'Savoir où vont nos données', 'Recevoir le rapport mensuel', 'Je ne sais pas encore'] },
-  { nom: 'taille', titre: 'Combien êtes-vous dans l\'entreprise ?', choix: ['Je travaille seul', 'De 2 à 10', 'De 11 à 50', 'Plus de 50'] },
+  { nom: 'taille', titre: 'Combien êtes-vous dans l\'entreprise ?', choix: ['Je travaille seul', 'De 2 à 10', 'De 11 à 50', 'De 51 à 200', 'De 201 à 400', 'Plus de 400'] },
 ];
 const ETIQUETTES = { ou: "Où nous en sommes avec l'IA", envie: 'Pour commencer', taille: "Taille de l'entreprise" };
 
