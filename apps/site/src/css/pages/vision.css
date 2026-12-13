@@ -1,45 +1,43 @@
-/* /vision/ only: every class starts with .p-vision (the class of its <main>). */
-.p-vision .vi-tete { background: var(--nuit); color: var(--papier); min-height: 100svh; display: flex; align-items: flex-end; }
-.p-vision .vi-tete-txt { display: grid; gap: clamp(18px, 2.2vw, 2rem); padding-top: calc(4.25rem + env(safe-area-inset-top, 0px) + clamp(40px, 8vw, 8rem)); padding-bottom: clamp(56px, 9vw, 9rem); }
+/* /vision/ only: every class starts with .p-vision (the class of its <main>). A long text to read: a measure of
+   about 40em next to a table of contents that follows the reading. */
+.p-vision .vi-tete { background: var(--nuit); color: var(--papier); min-height: 92svh; display: flex; align-items: flex-end; }
+.p-vision .vi-tete-txt { display: grid; gap: clamp(18px, 2.2vw, 2rem); padding-top: calc(4.25rem + env(safe-area-inset-top, 0px) + clamp(40px, 8vw, 8rem)); padding-bottom: clamp(56px, 8vw, 8rem); }
 .p-vision .vi-tete .fil { margin-bottom: 0; color: var(--texten); }
 .p-vision .vi-tete h1 { font-weight: 800; font-size: clamp(3.4rem, 11.5vw, 13.5rem); line-height: .86; letter-spacing: -.045em; max-width: 7.2em; }
 .p-vision .vi-tete .grand { max-width: 26em; color: var(--texten); }
+.p-vision .vi-signe { font-size: .95rem; color: var(--texten); }
 
-.p-vision .vi-sec { padding-block: clamp(64px, 9vw, 9rem); }
-.p-vision .vi-metier .wrap { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); column-gap: clamp(36px, 6vw, 7rem); row-gap: 20px; align-items: end; }
-.p-vision .vi-sec h2, .p-vision .vi-horizon h2 { font-weight: 800; font-size: clamp(2rem, 4.2vw, 4.4rem); line-height: .98; letter-spacing: -.03em; }
-.p-vision .vi-metier p { font: 500 clamp(1.15rem, 1.5vw, 1.45rem)/1.4 var(--f-titre); letter-spacing: -.01em; color: var(--texte2); max-width: 24em; }
+.p-vision .vi-corps { display: grid; grid-template-columns: minmax(14rem, 19rem) minmax(0, 42rem); justify-content: space-between; column-gap: clamp(40px, 7vw, 9rem); padding-block: clamp(56px, 8vw, 8rem) clamp(72px, 10vw, 10rem); }
 
-/* the three horizons: one gold line down the left, a point that grows from the nearest horizon to the farthest */
-.p-vision .vi-horizons { padding-block: clamp(24px, 4vw, 4rem) clamp(64px, 9vw, 9rem); }
-.p-vision .vi-rail { --x: clamp(26px, 3.4vw, 3.4rem); --p: 1; --pad: calc(var(--x) * 2); position: relative; list-style: none; margin: 0; padding: 0 0 0 var(--pad); }
-.p-vision .vi-rail::before, .p-vision .vi-rail::after { content: ""; position: absolute; left: calc(var(--x) - 1px); top: 1.1rem; width: 2px; height: calc(100% - 1.1rem); }
-.p-vision .vi-rail::before { background: var(--trait); }
-.p-vision .vi-rail::after { background: var(--or); height: calc((100% - 1.1rem) * var(--p)); }
-.p-vision .vi-horizon { --t: calc(14px + var(--n) * 14px); position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(36px, 5vw, 6rem); row-gap: 24px; align-items: start; padding-block: clamp(40px, 6vw, 6rem); }
-.p-vision .vi-horizon + .vi-horizon { border-top: 1px solid var(--trait); }
-.p-vision .vi-point { position: absolute; z-index: 1; left: calc(var(--x) - var(--pad) - var(--t) / 2); top: calc(clamp(40px, 6vw, 6rem) + clamp(1.9rem, 3.4vw, 3.5rem) * .5 - var(--t) / 2); width: var(--t); height: var(--t); border-radius: 50%; background: var(--papier); border: 2px solid var(--or); transition: background-color .4s ease; }
-.p-vision .vi-horizon.atteint .vi-point, .p-vision .vi-rail:not([data-suivi]) .vi-point { background: var(--or); }
-.p-vision .vi-horizon h2 { font-size: clamp(1.9rem, 3.4vw, 3.5rem); max-width: 11em; }
-.p-vision .vi-txt { display: grid; gap: 1.1em; max-width: 34em; }
-.p-vision .vi-txt p { color: var(--texte2); font-size: clamp(1rem, 1.2vw, 1.2rem); }
-.p-vision .vi-fort { margin-top: .4em; font: 600 clamp(1.3rem, 1.9vw, 1.9rem)/1.22 var(--f-titre); letter-spacing: -.02em; color: var(--encre) !important; }
+.p-vision .vi-sommaire { position: sticky; top: calc(4.25rem + 32px); align-self: start; max-height: calc(100svh - 6rem); overflow: auto; }
+.p-vision .vi-sommaire ol { --p: 1; position: relative; list-style: none; margin: 0; padding: 0 0 0 22px; display: grid; gap: 2px; }
+.p-vision .vi-sommaire ol::before, .p-vision .vi-sommaire ol::after { content: ""; position: absolute; left: 4px; top: .7em; width: 2px; height: calc(100% - 1.4em); }
+.p-vision .vi-sommaire ol::before { background: var(--trait); }
+.p-vision .vi-sommaire ol::after { background: var(--or); height: calc((100% - 1.4em) * var(--p)); }
+.p-vision .vi-sommaire li { position: relative; }
+.p-vision .vi-sommaire li::before { content: ""; position: absolute; z-index: 1; left: -22px; top: .55em; width: 10px; height: 10px; border-radius: 50%; background: var(--papier); border: 2px solid var(--trait); box-sizing: border-box; transition: background-color .3s ease, border-color .3s ease; }
+.p-vision .vi-sommaire li.atteint::before, .p-vision .vi-sommaire ol:not([data-suivi]) li::before { background: var(--or); border-color: var(--or); }
+.p-vision .vi-sommaire a { display: flex; gap: .6em; padding: .3em 0; text-decoration: none; color: var(--texte2); font-size: .95rem; line-height: 1.35; }
+.p-vision .vi-sommaire li.ici a, .p-vision .vi-sommaire a:hover { color: var(--encre); }
+.p-vision .vi-sommaire .vi-num { min-width: 2.4em; font-variant-numeric: tabular-nums; }
 
-/* the two views */
-.p-vision .vi-avis { background: var(--papier2); border-top: 1px solid var(--trait); }
-.p-vision .vi-avis h2 { max-width: 12em; }
-.p-vision .vi-deux { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 5vw, 6rem); margin-top: clamp(36px, 5vw, 5rem); }
-.p-vision .vi-deux > div { display: grid; gap: 14px; align-content: start; padding-top: 22px; border-top: 2px solid var(--encre); }
-.p-vision .vi-qui { font: 700 1rem/1 var(--f-titre); letter-spacing: -.01em; }
-.p-vision .vi-deux p:not(.vi-qui) { font: 500 clamp(1.3rem, 2.1vw, 2.1rem)/1.22 var(--f-titre); letter-spacing: -.02em; }
-.p-vision .vi-suite { margin-top: clamp(40px, 5vw, 5rem); font-weight: 600; }
-.p-vision .vi-suite a { text-decoration: none; }
-.p-vision .vi-suite a span { display: inline-block; transition: transform .45s var(--ease); }
-.p-vision .vi-suite a:hover span { transform: translateX(5px); }
+.p-vision .vi-texte { display: grid; gap: clamp(64px, 8vw, 7.5rem); }
+.p-vision .vi-chap { display: grid; gap: 1.15em; scroll-margin-top: calc(4.25rem + 24px); }
+.p-vision .vi-chap h2 { display: grid; gap: .35em; font-weight: 800; font-size: clamp(2rem, 3.6vw, 3.4rem); line-height: 1; letter-spacing: -.03em; margin-bottom: .3em; }
+.p-vision .vi-chap h2 .vi-num { font: 600 1rem/1 var(--f-titre); letter-spacing: .02em; color: var(--texte2); }
+.p-vision .vi-chap h2 .vi-num::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: .7em; border-radius: 50%; background: var(--or); vertical-align: .12em; }
+.p-vision .vi-chap p { font-size: clamp(1.06rem, 1.25vw, 1.22rem); line-height: 1.65; color: var(--texte2); }
+.p-vision .vi-chap p a { color: var(--encre); text-underline-offset: .2em; text-decoration-thickness: 1px; }
+.p-vision .vi-chap blockquote { margin: .6em 0; padding-left: clamp(18px, 2vw, 1.75rem); border-left: 3px solid var(--or); font: 600 clamp(1.4rem, 2.2vw, 2.1rem)/1.25 var(--f-titre); letter-spacing: -.02em; color: var(--encre); }
+
+.p-vision .vi-deux { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(24px, 4vw, 4rem); margin-top: .8em; }
+.p-vision .vi-deux > div { display: grid; gap: 12px; align-content: start; padding-top: 18px; border-top: 2px solid var(--encre); }
+.p-vision .vi-qui { font: 700 1rem/1 var(--f-titre) !important; color: var(--encre) !important; }
+.p-vision .vi-deux p:not(.vi-qui) { font: 500 clamp(1.12rem, 1.5vw, 1.4rem)/1.4 var(--f-titre); letter-spacing: -.01em; color: var(--encre); }
+.p-vision .vi-suite { margin-top: .6em; }
 
 @media (max-width: 900px) {
-  .p-vision .vi-tete { min-height: 88svh; }
-  .p-vision .vi-metier .wrap, .p-vision .vi-horizon, .p-vision .vi-deux { grid-template-columns: minmax(0, 1fr); }
-  .p-vision .vi-rail { --x: 10px; --pad: 42px; }
-  .p-vision .vi-horizon { --t: calc(12px + var(--n) * 8px); }
+  .p-vision .vi-corps { grid-template-columns: minmax(0, 1fr); row-gap: 48px; }
+  .p-vision .vi-sommaire { position: static; max-height: none; }
+  .p-vision .vi-deux { grid-template-columns: minmax(0, 1fr); }
 }
