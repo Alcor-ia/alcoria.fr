@@ -14,6 +14,7 @@ import './film.js';
 import './vision.js';
 import { formatDe } from './formats.js';
 import { SEUILS, entier } from './debut.js';
+import { eclat } from './eclat.js';
 
 // the contact form becomes interactive (React) only when its section comes near
 const ile = document.querySelector('[data-ile]');
@@ -78,7 +79,7 @@ function videos(slots) {
     const pose = () => {
       if (!v.isConnected) return;
       v.parentElement.appendChild(img); visible.delete(v); v.pause(); v.removeAttribute('src'); v.load(); v.remove();
-      requestAnimationFrame(() => img.classList.add('on'));
+      requestAnimationFrame(() => { img.classList.add('on'); img.depuis = performance.now(); });
     };
     // Safari can reject decode() of a large animated WebP that still plays once in the page
     img.decode().then(pose, () => img.complete && img.naturalWidth ? pose() : img.addEventListener('load', pose, { once: true }));
@@ -157,6 +158,27 @@ function videos(slots) {
   document.addEventListener('visibilitychange', () => document.hidden ? vids.forEach(v => v.pause()) : kick());
 }
 
+// a slot whose scene bursts over the whole window (data-eclat, js/eclat.js) and plays as a video: the burst follows
+// the time of the video; of the animated WebP only the moment it was shown is known, and its loop lasts as long
+function eclats(slots) {
+  if (reduced) return;
+  for (const el of slots.filter(el => el.dataset.eclat)) {
+    const e = eclat(el);
+    let vu = false, tourne = false;
+    const temps = () => {
+      const m = el.querySelector('.vid.on');
+      if (!m) return -1;
+      if (m.tagName === 'VIDEO') return m.paused ? -1 : m.currentTime;
+      return m.depuis ? (performance.now() - m.depuis) / 1000 % e.boucle : -1;
+    };
+    const suit = () => {
+      if (!vu) { tourne = false; e.passe(-1, false); return; }
+      e.passe(temps(), true); requestAnimationFrame(suit);
+    };
+    new IntersectionObserver(es => { vu = es.at(-1).isIntersecting; if (vu && !tourne) { tourne = true; requestAnimationFrame(suit); } }).observe(el);
+  }
+}
+
 // what is not on the first screen starts once the page has loaded: the first paint does not wait for it
 // (one idle moment each, so none of them makes a long task with the others)
 apresChargement(() => import('./essaim.js').then(() => apresChargement(() => import('./pied.js'))));
@@ -170,8 +192,8 @@ const enDirect = () => { activerPlonge(); import('./scenes3d.js'); };
 // nor a scene the scroll drives
 const premiers = slots.filter(el => !el.dataset.poster && !el.hasAttribute('data-plein') && !el.hasAttribute('data-layer') && !el.closest('[data-scrub]'));
 const autres = slots.filter(el => !premiers.includes(el));
-if (force === '0' || (force !== '1' && (coarse || modeste()))) apresChargement(() => videos(slots));
+if (force === '0' || (force !== '1' && (coarse || modeste()))) apresChargement(() => { videos(slots); eclats(slots); });
 else {
   videos(premiers);
-  apresChargement(() => { if (force !== '1' && sansGPU()) videos(autres); else enDirect(); });
+  apresChargement(() => { if (force !== '1' && sansGPU()) { videos(autres); eclats(autres); } else enDirect(); });
 }

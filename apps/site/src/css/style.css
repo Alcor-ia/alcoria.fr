@@ -55,6 +55,8 @@ p { text-wrap: pretty; }
 /* a scene drawn past its slot for a moment (meta.deborde, js/scenes3d.js): the canvas takes the place of the window, over the page, and lets every click through */
 .scene.deborde { overflow: visible; }
 .scene.deborde canvas { inset: auto; z-index: 5; pointer-events: none; }
+/* the burst of a scene, drawn over the window for a moment (js/eclat.js) */
+.eclat { left: 0; z-index: 15; pointer-events: none; }
 /* a slot with its own format on a computer (src/js/formats.js): its poster has that shape (--pf, set by Scene.jsx or main.js) */
 @media (min-width: 901px) { .scene[data-format] { background-image: var(--pf) !important; } }
 

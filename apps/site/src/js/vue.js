@@ -4,6 +4,7 @@
 // stays on screen sends no news, so each keeps where it was seen.
 const abonnes = new Set();
 let cadre = false, haut = 0, hauteur = 0;
+const MARGE = 120;
 const vus = new Map();
 
 const lis = () => {
@@ -52,5 +53,13 @@ if (self !== top && 'IntersectionObserver' in window) {
 
 /** the part of the page on screen: { haut, hauteur } in page pixels */
 export const vue = () => cadre && hauteur ? { haut, hauteur } : { haut: scrollY, hauteur: innerHeight };
+/** the window in its own coordinates: all of it, or, in a frame as tall as the page, the part of it on screen,
+ *  with a margin, since the strips say where that part is to a few pixels only */
+export const fenetre = () => {
+  const d = document.documentElement;
+  if (!cadre || !hauteur) return { y: 0, h: Math.max(d.clientHeight, innerHeight), w: d.clientWidth, cadre: false };
+  const a = Math.max(0, haut - MARGE), b = Math.min(d.scrollHeight, haut + hauteur + MARGE);
+  return { y: a - scrollY, h: b - a, w: d.clientWidth, cadre: true };
+};
 /** f runs each time the part on screen changes inside a frame (the window's own scroll is not reported) */
 export const suit = f => abonnes.add(f);

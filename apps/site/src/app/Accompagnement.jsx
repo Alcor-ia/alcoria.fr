@@ -1,6 +1,7 @@
 import { ACCOMPAGNEMENT } from './commun.js';
 import { Fin, lien } from './Offre.jsx';
 import { Scene } from './Scene.jsx';
+import { BOUM, RETOUR, COEUR, BOUCLE } from '../3d/scenes/big-bang.temps.js';
 import { Defile, Bande, fournisseurs, outilsIA } from './Logos.jsx';
 import { FilmDonnees } from './FilmDonnees.jsx';
 import tailles from './logos-tailles.json';
@@ -66,7 +67,7 @@ export function Accompagnement({ B, vers }) {
     <ol className="acc" data-schema>
       {ACCOMPAGNEMENT.map((e, i) => (
         <li key={e.id} className={`acc-pas acc-${e.id}${i > 1 ? ' acc-avec' : ''}`} data-trace>
-          {i === 0 && <><div className="acc-bang"><Scene B={B} nom="big-bang" poster="big-bang.webp" differe debut repos /></div><Descente /></>}
+          {i === 0 && <><div className="acc-bang"><Scene B={B} nom="big-bang" poster="big-bang.webp" differe debut repos eclat={[BOUM, RETOUR, COEUR, BOUCLE].join(' ')} /></div><Descente /></>}
           {i === 2 && <><img className="acc-quai-pt" src={`${B}logos/alcoria.webp`} alt="" width="48" height="48" /><Montee /></>}
           {i > 1 && <span className="acc-point" data-point />}
           <div className="acc-txt">

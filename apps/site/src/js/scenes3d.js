@@ -4,6 +4,8 @@ import * as THREE from 'three';
 import { createStage } from '../3d/core/stage.js';
 import { FORMATS, formatDe } from './formats.js';
 import { SEUILS, entier } from './debut.js';
+import { fenetre } from './vue.js';
+import { eclat } from './eclat.js';
 import * as fusionOr from '../3d/scenes/fusion-or.js';
 import * as modelesLocaux from '../3d/scenes/modeles-locaux.js';
 import * as auditCarte from '../3d/scenes/audit-carte.js';
@@ -46,6 +48,7 @@ class Slot {
     this.ancre = el.hasAttribute('data-plein') ? el.parentElement : null;
     this.hero = this.ancre ? el.closest('.hero') : null;
     this.lastP = -1;
+    this.eclat = el.dataset.eclat ? eclat(el) : null;
   }
   async activate() {
     if (this.active || this.loading || this.failed) return;
@@ -114,16 +117,17 @@ class Slot {
   }
   // meta.deborde [from, to]: between these two moments of the loop the scene is drawn over the whole window, past the
   // edges of its slot. The canvas stays in the page, where the window is, so it scrolls with it, and goes back to the
-  // slot afterwards. Only when the middle of the slot is on screen as the moment comes.
-  deborde(t) {
+  // slot afterwards. Only when the middle of the slot is on screen as the moment comes, or, for a slot with a burst
+  // (js/eclat.js), when the burst is drawn: ample. In a frame as tall as the page the window is the part on screen.
+  deborde(t, ample) {
     const [de, a] = this.meta.deborde, dedans = this.visible && !this.fresh && t >= de && t < a;
     if (!dedans) { this.vu = false; if (this.zone) this.rentre(); return; }
-    const r = this.el.getBoundingClientRect(), d = document.documentElement, w = d.clientWidth, h = d.clientHeight, z = this.zone;
-    if (!this.vu) { this.vu = true; const y = r.top + r.height / 2; this.large = y > 0 && y < h; }
-    if (!this.large || (z && z.x === r.left && z.y === r.top && z.w === w && z.h === h)) return;
-    this.zone = { x: r.left, y: r.top, w, h };
+    const r = this.el.getBoundingClientRect(), { y, w, h } = fenetre(), haut = r.top - y, z = this.zone;
+    if (!this.vu) { this.vu = true; const m = haut + r.height / 2; this.large = ample ?? (m > 0 && m < h); }
+    if (!this.large || (z && z.x === r.left && z.y === haut && z.w === w && z.h === h)) return;
+    this.zone = { x: r.left, y: haut, w, h };
     this.el.classList.add('deborde');
-    Object.assign(this.canvas.style, { left: `${-r.left}px`, top: `${-r.top}px`, width: `${w}px`, height: `${h}px` });
+    Object.assign(this.canvas.style, { left: `${-r.left}px`, top: `${-haut}px`, width: `${w}px`, height: `${h}px` });
     if (z && z.w === w && z.h === h) this.vise(); else this.resize();
   }
   rentre() {
@@ -161,6 +165,7 @@ class Slot {
   }
   frame(dt) {
     if (this.active && this.zone && !this.visible) this.rentre();
+    if (!this.visible) this.eclat?.passe(-1, false);
     if (!this.active || !this.visible) return;
     if (!this.ancre && window.plonge < 1) return;   // during the dive only the hero draws
     let t;
@@ -168,7 +173,9 @@ class Slot {
     else if (REDUCED) t = this.meta.repos ?? (this.meta.poster || 0);
     else if (this.fresh) t = this.t = this.depart();
     else { if (this.parti) this.t = (this.t + dt) % this.meta.duration; t = this.t; }
-    if (this.meta.deborde) this.deborde(t);
+    const ample = this.eclat?.passe(t, !this.fresh && this.parti && !REDUCED);
+    this.ctx.ample = ample ?? true;
+    if (this.meta.deborde) this.deborde(t, ample);
     const bouge = this.ancre ? this.cadre() : false;
     if (this.ancre && window.plonge >= 1 && this.lastT >= 0) return;   // the dive is over: only papier shows
     if (t === this.lastT && !bouge && !this.fresh) return;
