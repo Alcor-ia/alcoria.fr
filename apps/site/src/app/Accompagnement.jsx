@@ -8,7 +8,7 @@ import tailles from './logos-tailles.json';
 // and an ink curve (Descente) carries it to the left. The reader stands beside it with his questions; at the audit a gold curve leaves his point and joins the
 // line, which is gold from there on (the reader, with us) and runs past the last step. The line follows the scroll
 // (js/schema.js). Styles: .acc-* in css/style.css.
-// A step is its title and text (.acc-txt), then what it leads to (.acc-suite), in a second column on a computer.
+// A step is its title and text (.acc-txt), then what it leads to (.acc-suite), in a second column on a computer; a list of branches goes under the step, two per row.
 // A step is a title; what it leads to is an icon and a title, linked as a whole, with no line and no sentence.
 // The reader's questions are speech bubbles that open one by one, and each icon is a 3D one that turns to face the
 // reader when the scroll reaches it: a strip of frames, public/logos/tour/ (tools/logos-3d.js --tours), laid over
