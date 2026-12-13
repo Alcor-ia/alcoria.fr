@@ -1,7 +1,7 @@
 // a 3D slot (data-video: the phone video, with B so it also loads from a page in a sub-folder): scenes3d.js (desktop) or main.js (phone videos) fill it; the poster shows until then.
 // differe: a slot below the first screen gets its poster only when it comes near (main.js), so the first screen
 // loads alone (Lighthouse counted every image that started before the first one as a delay).
-// debut: the scene waits on its poster until the whole slot is on screen, then plays from its start (js/debut.js).
+// debut: the scene waits on its poster until most of the slot is on screen, then plays from its start (js/debut.js).
 // repos: its loop starts on an empty stage, so reduced motion shows another still, p/<nom>.repos.webp (tools/rendu-scene.js).
 // format: the shape of the slot on a computer when it is not 16:9 (src/js/formats.js); its poster is --pf (style.css).
 export function Scene({ B, nom, poster, dpr, zoom, plein, differe, format, debut, repos }) {

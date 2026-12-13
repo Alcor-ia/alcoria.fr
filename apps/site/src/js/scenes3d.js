@@ -39,7 +39,7 @@ class Slot {
     this.from = +(el.dataset.from ?? 0); this.to = +(el.dataset.to ?? this.meta.duration);
     this.t = this.meta.poster || 0; this.lastT = -1;
     this.active = false; this.loading = false; this.visible = false; this.failed = false;
-    // data-debut: the scene stays on its first image until the whole slot is on screen
+    // data-debut: the scene stays on its first image until most of the slot is on screen
     this.parti = !el.hasAttribute('data-debut');
     // data-plein: the canvas covers the whole hero, the symbol is drawn where its box (the anchor) sits,
     // so the star dive can bring it to the centre and fly through it without any box edge showing
