@@ -1,7 +1,7 @@
 // Alcoria's vision of AI, page /vision/, in the menu's « Vision » tab: a long text in the manner of Gabriel's essay,
 // written as « nous », that does not sell (Tom, 13 December 2026). Every idea comes from Gabriel's essay, Tom's voice
-// notes or their written answers; a public figure carries its link. The table of contents follows the reading
-// (js/vision.js); without script or under reduced motion it is a plain list.
+// notes or their written answers; a public figure carries its link. Each chapter names itself for the side index of the
+// site (data-sommaire, js/sommaire.js), as on the landing.
 export const page = {
   chemin: 'vision/',
   titre: "Notre vision de l'IA : le travail, ce qui nous rend humains, et qui décide",
@@ -16,7 +16,7 @@ const S = ({ href, children }) => <a href={href} rel="noopener">{children}</a>;
 const CHAPITRES = [
   {
     id: 'tort',
-    titre: <>Gabriel avait&nbsp;tort</>,
+    titre: "Gabriel avait\u00a0tort",
     corps: <>
       <p>Gabriel conçoit des modèles d'IA. Pendant longtemps, il a cru que son métier demandait une intelligence hors de portée des machines.</p>
       <p>En 2025, certains des meilleurs ingénieurs qu'il connaît confiaient déjà presque tout leur code à l'IA. Ce qu'il croyait le plus difficile à automatiser l'était beaucoup moins que&nbsp;prévu.</p>
@@ -25,7 +25,7 @@ const CHAPITRES = [
   },
   {
     id: 'big-bang',
-    titre: <>L'intelligence elle-même s'automatise</>,
+    titre: "L'intelligence elle-même s'automatise",
     corps: <>
       <p>L'agriculture, l'écriture, l'imprimerie, la machine à vapeur, l'informatique : chaque grande révolution est née de l'intelligence humaine. L'intelligence était l'outil, et l'humain restait à l'origine de chaque&nbsp;invention.</p>
       <p>Avec l'IA, c'est l'intelligence elle-même qui devient automatisable. L'humain pourrait ne plus être celui qui invente. Pour Gabriel, c'est notre condition d'espèce qui&nbsp;change.</p>
@@ -34,7 +34,7 @@ const CHAPITRES = [
   },
   {
     id: 'vitesse',
-    titre: <>Tout va plus vite que nous le&nbsp;pensions</>,
+    titre: "Tout va plus vite que nous le\u00a0pensions",
     corps: <>
       <p>En 2022, les modèles peinaient à écrire une ligne de code qui fonctionne. Deux ans plus tard, ils produisaient des applications entières. Selon <S href="https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/">METR (mars 2025)</S>, la durée des tâches qu'une IA mène seule double environ tous les sept&nbsp;mois.</p>
       <p>La concurrence fera adopter l'IA très vite. Les révolutions industrielles ont mis des décennies à se diffuser. Celle-ci ira à la vitesse de la fibre optique. Un dirigeant à Tokyo lit le matin une réussite à San Francisco. L'après-midi, il lance sa propre&nbsp;transformation.</p>
@@ -44,7 +44,7 @@ const CHAPITRES = [
   },
   {
     id: 'travail',
-    titre: <>Le travail intellectuel perd de sa&nbsp;valeur</>,
+    titre: "Le travail intellectuel perd de sa\u00a0valeur",
     corps: <>
       <p>On dit souvent que l'IA ne fait que mimer le raisonnement. Mais une grande part de ce que nous appelons « savoir-faire » ressemble à de la reconnaissance de motifs. Rédiger selon des conventions ou analyser selon une méthode, l'IA le fait très&nbsp;bien.</p>
       <p>Elle touche à tout. Elle ne se fatigue pas et recommence autant qu'il le faut. Un poste qualifié coûte cher chaque année, une requête presque&nbsp;rien.</p>
@@ -56,7 +56,7 @@ const CHAPITRES = [
   },
   {
     id: 'humains',
-    titre: <>Ce qui nous rend&nbsp;humains</>,
+    titre: "Ce qui nous rend\u00a0humains",
     corps: <>
       <p>Depuis Homo sapiens, la pensée nous distingue du reste du vivant. Si une machine fait le même travail intellectuel, et pour moins cher, que reste-t-il de nous ? Pour un avocat, un médecin ou un ingénieur, elle touche à son identité autant qu'à son&nbsp;salaire.</p>
       <p>La réponse de Gabriel : nous sommes humains parce que nous sommes vivants. Nous avons un corps, des désirs, nous souffrons et nous mourrons. Notre empathie a une base biologique, mais elle s'apprend aussi au contact des&nbsp;autres.</p>
@@ -67,7 +67,7 @@ const CHAPITRES = [
   },
   {
     id: 'friction',
-    titre: <>Une vie sans&nbsp;friction</>,
+    titre: "Une vie sans\u00a0friction",
     corps: <>
       <p>Notre cerveau récompense ce qui nous a fait survivre. Les drogues et les réseaux sociaux ont appris à détourner ce circuit. Une IA personnelle, toujours disponible, jamais fatiguée de nous écouter, peut le faire mieux&nbsp;encore.</p>
       <p>Selon le <S href="https://cdt.org/insights/cdt-survey-research-finds-use-of-ai-in-k-12-schools-connected-to-negative-effects-on-students-including-their-real-life-relationships/">Center for Democracy &amp; Technology (octobre 2025)</S>, près d'un lycéen américain sur cinq est concerné. Il a eu une relation amoureuse avec une IA, ou connaît quelqu'un qui en a eu&nbsp;une.</p>
@@ -77,7 +77,7 @@ const CHAPITRES = [
   },
   {
     id: 'pouvoir',
-    titre: <>Qui&nbsp;décide ?</>,
+    titre: "Qui\u00a0décide ?",
     corps: <>
       <p>Le pouvoir attire souvent les plus avides. Les dirigeants humains sont corruptibles, pressés, influençables. Une IA future, bien alignée sur nos valeurs, pourrait-elle décider plus justement, sans ego ? Gabriel pose la question sans dire que ce serait souhaitable, ni même&nbsp;possible.</p>
       <p>Car l'alignement a sa limite. Nous ne consultons pas les escargots avant de décider de leur sort. Une intelligence très supérieure à la nôtre pourrait nous traiter de la même façon, avec les meilleures intentions. Nous ne comprendrions pas ses raisons. Aligner une intelligence bien plus grande que la nôtre est peut-être une contradiction dans les&nbsp;termes.</p>
@@ -86,7 +86,7 @@ const CHAPITRES = [
   },
   {
     id: 'souverainete',
-    titre: <>À qui appartient&nbsp;l'IA ?</>,
+    titre: "À qui appartient\u00a0l'IA ?",
     corps: <>
       <p>Les grands modèles, les puces qui les font tourner et les serveurs qui les hébergent viennent surtout des États-Unis. Imaginez un seul pays qui posséderait toutes les moissonneuses-batteuses du monde. Les autres devraient les louer pour se nourrir, à ses prix et à ses&nbsp;conditions.</p>
       <p>Les chatbots ne sont pas neutres. Ceux qui les entraînent choisissent ce qu'ils mettent en avant et ce qu'ils laissent dans l'ombre. Quand ils deviennent l'intermédiaire entre chacun de nous et le réel, une influence douce, répétée des milliards de fois, devient possible. Gabriel n'y voit aucune paranoïa. La technique le permet&nbsp;déjà.</p>
@@ -110,23 +110,15 @@ export function Page({ B, pages }) {
       </section>
 
       <div className="wrap vi-corps">
-        <nav className="vi-sommaire" aria-label="Sommaire">
-          <ol>
-            {CHAPITRES.map((c, i) => <li key={c.id}><a href={`#${c.id}`}><span className="vi-num">{romain(i + 1)}</span>{c.titre}</a></li>)}
-            <li><a href="#desaccord"><span className="vi-num">{romain(CHAPITRES.length + 1)}</span>Là où nous divergeons</a></li>
-            <li><a href="#choix"><span className="vi-num">{romain(CHAPITRES.length + 2)}</span>Ni catastrophe, ni naïveté</a></li>
-          </ol>
-        </nav>
-
         <article className="vi-texte">
           {CHAPITRES.map((c, i) => (
-            <section key={c.id} id={c.id} className="vi-chap">
+            <section key={c.id} id={c.id} className="vi-chap" data-sommaire={c.titre}>
               <h2><span className="vi-num">{romain(i + 1)}</span>{c.titre}</h2>
               {c.corps}
             </section>
           ))}
 
-          <section id="desaccord" className="vi-chap">
+          <section id="desaccord" className="vi-chap" data-sommaire="Là où nous divergeons">
             <h2><span className="vi-num">{romain(CHAPITRES.length + 1)}</span>Là où nous divergeons</h2>
             <p>Sur l'IA en entreprise, nous sommes d'accord presque sur tout. Sur ce qu'elle fera de la société, beaucoup&nbsp;moins.</p>
             <div className="vi-deux">
@@ -141,7 +133,7 @@ export function Page({ B, pages }) {
             </div>
           </section>
 
-          <section id="choix" className="vi-chap">
+          <section id="choix" className="vi-chap" data-sommaire="Ni catastrophe, ni naïveté">
             <h2><span className="vi-num">{romain(CHAPITRES.length + 2)}</span>Ni catastrophe, ni naïveté</h2>
             <p>L'IA pourrait aider face au climat, aux maladies et à la faim, peut-être même au vieillissement. Elle pourrait aussi défaire les liens entre les gens, affaiblir la démocratie et nous retirer l'effort qui donne du&nbsp;sens. Elle peut nous libérer des tâches ingrates, ou nous rendre&nbsp;passifs.</p>
             <p>Tout dépendra des choix que nous ferons, ou que nous laisserons faire. Ces choix se font aussi dans chaque entreprise. Quoi confier à l'IA, quoi garder, qui décide, et que deviennent ceux qui y&nbsp;travaillent ?</p>
