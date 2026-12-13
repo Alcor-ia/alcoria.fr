@@ -1163,10 +1163,10 @@ p + .film-donnees { margin-top: clamp(22px, 2.4vw, 2.125rem); }
 .acc-tourne { opacity: min(1, .3 + var(--f) * 2); }
 .acc-txt .acc-ico { margin-bottom: calc(var(--ih) * -.25 + var(--e1)); }
 .acc h4 { margin: 0; font: 800 var(--h4)/1.2 var(--f-titre); letter-spacing: -.025em; text-wrap: balance; }
-.acc-br { display: grid; grid-template-columns: calc(var(--ih) * .72) minmax(0, 1fr); column-gap: var(--gi); align-items: start; color: var(--encre); text-decoration: none; }
+.acc-br { --ih: calc(var(--is) * .6 / .63); display: grid; grid-template-columns: calc(var(--ih) * .72) minmax(0, 1fr); column-gap: var(--gi); align-items: start; color: var(--encre); text-decoration: none; }
 .acc-br > .acc-ico { grid-row: 1; align-self: center; }
-.acc-br > h4 { grid-row: 1; grid-column: 2; align-self: center; }
-.acc-br > :not(.acc-ico, h4, .acc-cadre) { grid-column: 2; }
+.acc-br > h4 { grid-row: 1; grid-column: 2; align-self: center; display: flex; align-items: center; min-height: var(--is); }
+.acc-br > :not(.acc-ico, h4, .acc-cadre) { grid-column: 1 / -1; }
 .acc-br > .logos3d, .acc-br > .film-donnees { grid-column: 1 / -1; }
 .acc-br-logos > .logos3d { grid-row: 1; margin: 0 calc(-1 * var(--cp)) var(--e2); overflow: clip; font-size: clamp(7.5px, .58vw, .56rem); }
 .acc-br-logos > .acc-ico, .acc-br-logos > h4 { grid-row: 2; }
