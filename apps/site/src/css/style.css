@@ -1132,12 +1132,13 @@ p + .film-donnees { margin-top: clamp(22px, 2.4vw, 2.125rem); }
 .acc-txt, .acc-suite, .acc-liste { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; }
 .acc-txt { row-gap: var(--e1); }
 .acc-suite, .acc-liste { row-gap: var(--e2); }
-.acc-liste { --cg: clamp(14px, 1.4vw, 1.25rem); --ct: calc(var(--cp) + var(--is) * .5); --cp: clamp(18px, 1.9vw, 1.75rem); gap: var(--cg); }
-.acc-liste > li { position: relative; padding: var(--cp); background: #faf9f6; border: 1px solid var(--trait); border-radius: 18px; }
-.acc-liste > li::before { content: ""; position: absolute; top: var(--ct); left: calc(var(--xi) - var(--pg) - 1px); width: calc(var(--pg) - var(--xi)); height: 2px; margin-top: -1px; background: var(--or); }
-.acc-liste > li::after { content: ""; position: absolute; top: calc(var(--ct) - 4px); left: -5px; width: 8px; height: 8px; border-radius: 50%; background: var(--or); }
-.acc-liste > li::before, .acc-liste > li::after { transition: opacity .5s var(--ease); }
-.acc-anime .acc-pas:has(> .acc-point:not(.vu)) .acc-liste > li::before, .acc-anime .acc-pas:has(> .acc-point:not(.vu)) .acc-liste > li::after { opacity: 0; }
+.acc { --cg: clamp(14px, 1.4vw, 1.25rem); --ct: calc(var(--cp) + var(--is) * .5); --cp: clamp(18px, 1.9vw, 1.75rem); }
+.acc-liste { gap: var(--cg); }
+.acc-liste > li, .acc-suite > .acc-br { position: relative; padding: var(--cp); background: #faf9f6; border: 1px solid var(--trait); border-radius: 18px; }
+.acc-liste > li::before, .acc-suite > .acc-br::before { content: ""; position: absolute; top: var(--ct); left: calc(var(--xi) - var(--pg) - 1px); width: calc(var(--pg) - var(--xi)); height: 2px; margin-top: -1px; background: var(--or); }
+.acc-liste > li::after, .acc-suite > .acc-br::after { content: ""; position: absolute; top: calc(var(--ct) - 4px); left: -5px; width: 8px; height: 8px; border-radius: 50%; background: var(--or); }
+.acc-liste > li::before, .acc-liste > li::after, .acc-suite > .acc-br::before, .acc-suite > .acc-br::after { transition: opacity .5s var(--ease); }
+.acc-anime .acc-pas:has(> .acc-point:not(.vu)) .acc-liste > li::before, .acc-anime .acc-pas:has(> .acc-point:not(.vu)) .acc-liste > li::after, .acc-anime .acc-pas:has(> .acc-point:not(.vu)) .acc-suite > .acc-br::before, .acc-anime .acc-pas:has(> .acc-point:not(.vu)) .acc-suite > .acc-br::after { opacity: 0; }
 .acc h3 { max-width: 21em; font: 800 var(--h3)/1.08 var(--f-titre); letter-spacing: -.03em; text-wrap: balance; }
 .acc p { margin: 0; max-width: 34em; color: var(--texte2); font-size: var(--fp); line-height: 1.5; text-wrap: pretty; }
 .acc-ico { justify-self: start; display: block; height: var(--ih); aspect-ratio: var(--r); margin: calc(var(--ih) * -.12) 0 calc(var(--ih) * -.25) calc(var(--ih) * (.36 - var(--r) / 2)); background: 0 0 / calc(var(--vues) * 100%) 100% no-repeat; background-position-x: calc(var(--i, var(--vues) - 1) / (var(--vues) - 1) * 100%); }
@@ -1165,10 +1166,10 @@ p + .film-donnees { margin-top: clamp(22px, 2.4vw, 2.125rem); }
 
 @media (min-width: 900px) {
   .acc { --xi: 2rem; --xq: 3.75rem; --pg: 5.5rem; --lq: 3rem; }
-  .acc-pas { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); column-gap: clamp(40px, 5vw, 5rem); }
+  .acc-pas { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--cg); }
   .acc-txt { grid-column: 1; }
   .acc-suite { grid-column: 2; grid-row: 1 / span 2; }
-  .acc-suite:has(> .acc-br:first-child, > .acc-liste:first-child) { margin-top: calc(var(--h3) * .54 - var(--is) / 2); }
+  .acc-suite:has(> .acc-br:first-child, > .acc-liste:first-child) { margin-top: calc(var(--h3) * .54 - var(--is) / 2 - var(--cp)); }
   .acc .acc-quai { grid-column: 1; grid-row: 2; align-self: end; }
   .acc-origine { --hb: clamp(20rem, 38cqw, 32rem); --wb: calc(var(--hb) * 1.778); --xg: calc(100cqw - var(--wb) / 2); --d: calc(var(--hb) + var(--bas)); }
   .acc-bang { grid-column: 1 / -1; grid-row: 1; justify-self: end; margin: 0; }
@@ -1178,11 +1179,12 @@ p + .film-donnees { margin-top: clamp(22px, 2.4vw, 2.125rem); }
   .acc-bulles { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 18px; max-width: 52em; }
   .acc-suite:has(> .acc-liste:first-child) { grid-column: 1 / -1; grid-row: 2; margin-top: 0; }
   .acc-suite:has(> .acc-choix) { display: contents; }
-  .acc-suite:has(> .acc-choix) > .acc-br { grid-column: 2; grid-row: 1; margin-top: calc(var(--h3) * .54 - var(--is) / 2); }
+  .acc-suite:has(> .acc-choix) > .acc-br { grid-column: 2; grid-row: 1; margin-top: calc(var(--h3) * .54 - var(--is) / 2 - var(--cp)); }
   .acc-suite > .acc-choix { grid-column: 1 / -1; grid-row: 2; margin-top: var(--e1); }
   .acc-suite:has(> .acc-choix) > .acc-liste { grid-column: 1 / -1; grid-row: 3; }
   .acc-suite > .acc-liste { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .acc-liste > li:nth-child(even)::before { left: calc(-1 * var(--cg) - 1px); width: var(--cg); }
+  .acc-suite > .acc-br::before { left: calc(-1 * var(--cg) - 1px); width: var(--cg); }
 }
 
 /* the hand-drawn line of the drawing (js/ligne.js), laid over the page: it replaces the straight lines above */
