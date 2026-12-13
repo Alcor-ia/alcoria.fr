@@ -106,11 +106,11 @@ export function ContactForm({ action }) {
       ))}
       <fieldset className={`guide-pas${visible(PAS - 1) ? '' : ' guide-off'}`} data-pas={PAS - 1} inert={!visible(PAS - 1)}>
         <legend>Comment vous répondre ?</legend>
-        <div className="grid gap-5 sm:grid-cols-2">
+        <div className="guide-coord grid gap-4">
           <div className="grid gap-2"><Label htmlFor="c-nom">Votre nom</Label><Input id="c-nom" name="nom" toolparamdescription="Prénom et nom de la personne" autoComplete="name" required={pas === null || pas === PAS - 1} maxLength={120} /></div>
           <div className="grid gap-2"><Label htmlFor="c-entreprise">Votre entreprise</Label><Input id="c-entreprise" name="entreprise" toolparamdescription="Nom de son entreprise" autoComplete="organization" required={pas === null || pas === PAS - 1} maxLength={120} /></div>
-          <div className="grid gap-2 sm:col-span-2"><Label htmlFor="c-email">E-mail ou téléphone</Label><Input id="c-email" name="email" toolparamdescription="Adresse e-mail ou numéro de téléphone où Alcoria répondra" autoComplete="email" required={pas === null || pas === PAS - 1} maxLength={200} /></div>
-          <div className="grid gap-2 sm:col-span-2"><Label htmlFor="c-message">Un exemple de mission pour laquelle vous aimeriez faire appel à nous&nbsp;? <span className="guide-option">Facultatif</span></Label><Textarea id="c-message" name="message" rows={2} toolparamdescription="Le message, relu par la personne" placeholder="Par exemple : chaque lundi, nous passons une demi-journée à recopier les commandes reçues par e-mail dans notre logiciel." maxLength={4000} /></div>
+          <div className="grid gap-2"><Label htmlFor="c-email">E-mail ou téléphone</Label><Input id="c-email" name="email" toolparamdescription="Adresse e-mail ou numéro de téléphone où Alcoria répondra" autoComplete="email" required={pas === null || pas === PAS - 1} maxLength={200} /></div>
+          <div className="guide-mot grid gap-2"><Label htmlFor="c-message">Un exemple de mission pour laquelle vous aimeriez faire appel à nous&nbsp;? <span className="guide-option">Facultatif</span></Label><Textarea id="c-message" name="message" rows={2} className="min-h-20" toolparamdescription="Le message, relu par la personne" placeholder="Par exemple : chaque lundi, nous passons une demi-journée à recopier les commandes reçues par e-mail dans notre logiciel." maxLength={4000} /></div>
         </div>
         {/* left empty by people, filled by bots */}
         <div className="hidden" aria-hidden="true"><input name="site" tabIndex={-1} autoComplete="off" /></div>
