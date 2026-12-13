@@ -1139,25 +1139,35 @@ p + .film-donnees { margin-top: clamp(22px, 2.4vw, 2.125rem); }
 .acc-txt { row-gap: var(--e1); }
 .acc-suite { row-gap: var(--e2); }
 /* A card: --cp its padding, --ct how far down its gold tick meets the line (the middle of its title's first line).
-   What a card shows (.logos3d, .film-donnees) runs to its edge, past the padding. */
+   What a card shows (.logos3d, .film-donnees) runs to its edge, past the padding. A panel (.acc-groupe) is a head
+   card that holds the cards its title is the heading of: only the panel is tied to the line. */
 .acc { --cg: clamp(14px, 1.4vw, 1.25rem); --cp: clamp(18px, 1.9vw, 1.75rem); }
 .acc-cartes { gap: var(--cg); }
-.acc-liste { display: contents; }
-.acc-carte { --ct: calc(var(--cp) + 1px + var(--is) * .5); position: relative; isolation: isolate; display: flex; flex-direction: column; min-width: 0; padding: var(--cp); background: #faf9f6; border: 1px solid var(--trait); border-radius: 18px;
+.acc .acc-liste { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--cg); margin-top: var(--cp); }
+.acc-carte { --fond: #faf9f6; --ct: calc(var(--cp) + 1px + var(--is) * .5); position: relative; isolation: isolate; display: flex; flex-direction: column; min-width: 0; padding: var(--cp); background: var(--fond); border: 1px solid var(--trait); border-radius: 18px;
   box-shadow: 0 1px 1px rgba(21,21,20,.03), 0 3px 6px -2px rgba(21,21,20,.05), 0 10px 20px -8px rgba(21,21,20,.07), 0 24px 40px -20px rgba(21,21,20,.08); }
 .acc-carte-pas { --ct: calc(var(--cp) + 1px + var(--h3) * .54); }
 .acc-carte-choix { --ct: calc(var(--cp) + 1px + var(--fp) * .75); }
+.acc-groupe { --fond: #e7e4dd; box-shadow: none; }
+.acc-carte .acc-carte::before, .acc-carte .acc-carte::after { visibility: hidden; }
 /* with the script the outline is a pen's (js/cartes.js): the drawn shape carries the fill and the stroke, the box keeps
-   the shadow; over a picture that runs to the edge, the stroke is drawn again on top and the picture is cut along it */
+   the shadow, and a picture that runs to the edge is cut along it. Under the pointer a card lifts, its icon tips and
+   the gold of its tick runs round its outline, both ways from the tick (.acc-cadre-or, a dash that grows from its middle). */
 .acc-carte.acc-cadre-js { background: none; border-color: transparent; }
 .acc-cadre { position: absolute; z-index: -1; inset: -1px; width: calc(100% + 2px); height: calc(100% + 2px); overflow: visible; pointer-events: none; }
-.acc-cadre path { fill: #faf9f6; stroke: rgba(21,21,20,.46); stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; }
-.acc-cadre-dessus { z-index: 1; }
-.acc-cadre-dessus path { fill: none; }
+.acc-cadre path { fill: var(--fond); stroke: rgba(21,21,20,.46); stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; }
+.acc-cadre-or { display: none; z-index: 1; }
+.acc-cadre-or path { fill: none; stroke: var(--or); stroke-width: 2; stroke-dasharray: 0 1; opacity: 0; }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .acc-carte:has(a) { transition: transform .2s ease-out, box-shadow .2s ease-out; }
-  .acc-carte:has(a):hover { transform: translateY(-2px);
-    box-shadow: 0 1px 1px rgba(21,21,20,.03), 0 5px 9px -3px rgba(21,21,20,.06), 0 16px 28px -10px rgba(21,21,20,.09), 0 34px 52px -24px rgba(21,21,20,.11); }
+  .acc-carte:not(.acc-groupe) { --sortie: cubic-bezier(.23, 1, .32, 1); transition: transform .25s var(--sortie), box-shadow .25s var(--sortie); }
+  .acc-carte:not(.acc-groupe):hover { transform: translateY(-4px);
+    box-shadow: 0 1px 1px rgba(21,21,20,.03), 0 6px 10px -3px rgba(21,21,20,.07), 0 20px 32px -10px rgba(21,21,20,.11), 0 42px 60px -24px rgba(21,21,20,.14); }
+  .acc-carte .acc-ico { transition: transform .3s var(--sortie); }
+  .acc-carte:not(.acc-groupe):hover .acc-ico { transform: rotate(-7deg) scale(1.1); }
+  .acc-carte:not(.acc-groupe):hover .acc-fin span { transform: translateX(4px); }
+  .acc-cadre-or { display: block; }
+  .acc-cadre-or path { transition: stroke-dasharray .3s var(--sortie), stroke-dashoffset .3s var(--sortie), opacity .2s ease-out; }
+  .acc-carte:not(.acc-groupe):hover > .acc-cadre-or path { stroke-dasharray: 1 0; stroke-dashoffset: .5; opacity: 1; transition-duration: .55s, .55s, .1s; }
 }
 .acc-carte::before { content: ""; position: absolute; top: var(--ct); left: calc(var(--xi) - var(--pg) - 1px); width: calc(var(--pg) - var(--xi)); height: 2px; margin-top: -2px; background: var(--or); }
 .acc-carte::after { content: ""; position: absolute; top: calc(var(--ct) - 5px); left: -5px; width: 8px; height: 8px; border-radius: 50%; background: var(--or); }
@@ -1179,19 +1189,31 @@ p + .film-donnees { margin-top: clamp(22px, 2.4vw, 2.125rem); }
 .acc-br > h4 { grid-row: 1; grid-column: 2; align-self: center; display: flex; align-items: center; min-height: var(--is); }
 .acc-br > :not(.acc-ico, h4) { grid-column: 1 / -1; }
 .acc-carte > .acc-br { flex: none; }
-.acc-liste > li:not(.acc-carte-logos, .acc-carte-film) > .acc-br { flex: 1; grid-template-rows: auto auto 1fr; }
-.acc-liste > li:not(.acc-carte-logos, .acc-carte-film) .acc-liens { align-self: end; }
-.acc-carte > .logos3d { margin: auto calc(-1 * var(--cp) - 1px) calc(var(--cp) * -.3); padding-top: calc(var(--e2) * .7); overflow: clip; font-size: clamp(6.5px, .5vw, .5rem); }
-.acc-carte > .film-donnees { --cadre: 0px; flex: none; margin: var(--e2) calc(-1 * var(--cp) - 1px) calc(-1 * var(--cp) - 1px); border-radius: 0 0 18px 18px; overflow: hidden; }
+.acc-liste > li > .acc-br { flex: 1; grid-template-rows: auto auto 1fr; }
+.acc-liste > .acc-carte-film > .acc-br { grid-template-rows: auto 1fr; }
+.acc-liste .acc-liens { align-self: end; }
+/* the band of logos lies along the top of its card, --bt from the edge and --bh high: the title, and the tick, come under it */
+.acc-carte-logos { --bf: clamp(6.5px, .5vw, .5rem); --bt: 5px; --bh: calc(var(--bf) * 6.75); --bb: calc(var(--cp) * .55); --ct: calc(var(--bt) + var(--bh) + var(--bb) + var(--is) * .5); }
+.acc-carte > .logos3d { order: -1; flex: none; display: grid; align-items: center; height: var(--bh); margin: calc(var(--bt) - var(--cp) - 1px) calc(-1 * var(--cp) - 1px) var(--bb); overflow: clip; font-size: var(--bf); }
+/* the film melts into its card on every side, so the outline of the card shows all round it */
+.acc-carte > .film-donnees { --cadre: 0px; --fx: 16px; flex: none; margin: var(--e2) calc(-1 * var(--cp) - 1px) calc(-1 * var(--cp) - 1px); background: none; overflow: hidden;
+  -webkit-mask-image: linear-gradient(transparent, #000 34%, #000 calc(100% - var(--fx)), transparent calc(100% - 2px)), linear-gradient(90deg, transparent 2px, #000 var(--fx), #000 calc(100% - var(--fx)), transparent calc(100% - 2px)); -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(transparent, #000 34%, #000 calc(100% - var(--fx)), transparent calc(100% - 2px)), linear-gradient(90deg, transparent 2px, #000 var(--fx), #000 calc(100% - var(--fx)), transparent calc(100% - 2px)); mask-composite: intersect; }
+.acc-carte > .film-donnees:has(.film-jouer[hidden]) { background: var(--nuit); -webkit-mask-image: none; mask-image: none; }
+.acc-carte > .film-donnees video { background: none; }
 .acc-carte > .film-donnees::before { content: ""; display: block; padding-top: 56.25%; }
 .acc-carte > .film-donnees video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; outline: 0; }
 .acc-carte > .film-donnees:has(.film-jouer[hidden]) video { object-fit: contain; }
-.acc-carte > .film-donnees .film-titre { max-width: 78%; font-size: clamp(.62rem, 4.4cqw, 1.5rem); }
+.film-sans-titre { justify-content: flex-end; background: linear-gradient(to top, rgba(3,6,26,.78), rgba(3,6,26,0) 42%); }
 .acc-carte > .film-donnees .film-barre { font-size: clamp(.66rem, 2.6cqw, .9rem); }
+.acc-carte > .film-donnees .film-lecture { width: clamp(34px, 11cqw, 2.75rem); }
+@media (max-width: 599.98px) { .acc .acc-liste { margin-inline: calc(var(--cp) * -.5); } }
 @media (min-width: 600px) {
   .acc-carte-film { flex-direction: row; }
-  .acc-carte-film > .acc-br { flex: 1; align-content: center; }
-  .acc-carte > .film-donnees { flex: 0 0 min(56%, 27rem); margin: calc(-1 * var(--cp) - 1px) calc(-1 * var(--cp) - 1px) calc(-1 * var(--cp) - 1px) var(--cp); border-radius: 0 18px 18px 0; }
+  .acc-carte > .film-donnees { flex: 0 0 min(46%, 21rem); margin: calc(-1 * var(--cp) - 1px) calc(-1 * var(--cp) - 1px) calc(-1 * var(--cp) - 1px) calc(var(--cp) * .5);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 26%, #000 calc(100% - var(--fx)), transparent calc(100% - 2px)), linear-gradient(transparent 2px, #000 var(--fx), #000 calc(100% - var(--fx)), transparent calc(100% - 2px));
+    mask-image: linear-gradient(90deg, transparent, #000 26%, #000 calc(100% - var(--fx)), transparent calc(100% - 2px)), linear-gradient(transparent 2px, #000 var(--fx), #000 calc(100% - var(--fx)), transparent calc(100% - 2px)); }
+  .acc-carte > .film-donnees .film-barre { padding-left: 27cqw; }
 }
 @media (prefers-reduced-motion: reduce) {
   .acc-carte > .logos3d { -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
@@ -1200,8 +1222,9 @@ p + .film-donnees { margin-top: clamp(22px, 2.4vw, 2.125rem); }
 }
 .acc-liens { display: flex; flex-wrap: wrap; column-gap: 1.5em; }
 .acc-voir { display: block; width: fit-content; margin-top: .5em; font-weight: 600; font-size: clamp(.98rem, 1.1vw, 1.1rem); color: var(--encre); text-decoration: none; }
-.acc-voir span { display: inline-block; transition: transform .45s var(--ease); }
-.acc-voir:hover span, .acc-voir:focus-visible span { transform: translateX(4px); }
+.acc-fin { white-space: nowrap; }
+.acc-fin span { display: inline-block; transition: transform .45s var(--ease); }
+.acc-voir:hover .acc-fin span, .acc-voir:focus-visible .acc-fin span { transform: translateX(4px); }
 .acc-br p { margin-top: .35em; font-size: clamp(.98rem, 1.1vw, 1.1rem); line-height: 1.45; }
 .acc .acc-choix { font-weight: 600; color: var(--encre); }
 .acc-bulles { display: grid; gap: 12px; font: 600 clamp(1.04rem, 1.3vw, 1.3rem)/1.28 var(--f-titre); letter-spacing: -.015em; }
@@ -1224,12 +1247,11 @@ p + .film-donnees { margin-top: clamp(22px, 2.4vw, 2.125rem); }
   .acc .acc-quai { grid-row: 3; }
   .acc-bulles { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 18px; max-width: 52em; }
   .acc { --n: 5; }
-  .acc-cartes { grid-column: 1 / -1; grid-template-columns: repeat(12, minmax(0, 1fr)); }
-  .acc-carte { grid-column: 1 / -1; }
+  .acc-cartes { grid-column: 1 / -1; }
+  .acc .acc-liste { grid-template-columns: repeat(12, minmax(0, 1fr)); }
   .acc-liste > li:nth-child(odd) { grid-column: span var(--n); }
   .acc-liste > li:nth-child(even) { grid-column: span calc(12 - var(--n)); }
   .acc-liste > li:nth-child(4n+3) { order: 1; }
-  .acc-liste > li:nth-child(4n+2)::before, .acc-liste > li:nth-child(4n+3)::before { left: calc(-1 * var(--cg) - 1px); width: var(--cg); }
   .acc-carte-pas .acc-txt, .acc-carte-duo, .acc .acc-options { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--cp); }
   .acc-carte-pas:not(.acc-carte-duo) .acc-txt { align-items: center; }
   .acc-carte-duo { display: grid; }
