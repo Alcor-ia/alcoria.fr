@@ -52,6 +52,9 @@ p { text-wrap: pretty; }
    main.js adds later (PageSpeed: "LCP request discovery", 5 December 2026) */
 .scene .vid { inset: .5px; width: calc(100% - 1px); height: calc(100% - 1px); }
 .scene canvas.on, .scene .vid.on { opacity: 1; }
+/* a scene drawn past its slot for a moment (meta.deborde, js/scenes3d.js): the canvas takes the place of the window, over the page, and lets every click through */
+.scene.deborde { overflow: visible; }
+.scene.deborde canvas { inset: auto; z-index: 5; pointer-events: none; }
 /* a slot with its own format on a computer (src/js/formats.js): its poster has that shape (--pf, set by Scene.jsx or main.js) */
 @media (min-width: 901px) { .scene[data-format] { background-image: var(--pf) !important; } }
 
@@ -1115,6 +1118,7 @@ p + .film-donnees { margin-top: clamp(22px, 2.4vw, 2.125rem); }
 .acc-bang .scene { width: 100%; height: 100%; background-color: transparent;
   -webkit-mask-image: linear-gradient(transparent, #000 7%, #000 82%, transparent 94%), linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); -webkit-mask-composite: source-in;
   mask-image: linear-gradient(transparent, #000 7%, #000 82%, transparent 94%), linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); mask-composite: intersect; }
+.acc-bang .scene.deborde { -webkit-mask-image: none; mask-image: none; }
 .acc-descente { position: absolute; left: var(--xi); top: calc(var(--p) - 1px); width: calc(var(--xg) - var(--xi)); height: calc(var(--d) - var(--p) + 1px); overflow: visible; clip-path: inset(0 -4px calc((1 - var(--f)) * 100%) -4px); }
 .acc-descente path { fill: none; stroke: var(--encre); stroke-width: 2; }
 .acc-descente, .acc-descente-fond { -webkit-mask-image: linear-gradient(transparent, #000 8%); mask-image: linear-gradient(transparent, #000 8%); }

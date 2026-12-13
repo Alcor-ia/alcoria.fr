@@ -10,7 +10,11 @@
 // is the very point where the ink line of the page starts (PIED), in the same ink and width, so the page's line
 // is the stem going on. A gold wave runs out from the heart, fine veins flood the petals (ζ a little off the
 // critical line, where it misses the heart), the view dives from above to the side as the corolla opens, gold
-// thoughts run round the petals, it takes a breath, and every line, the stem last, is drawn back into the point.
+// thoughts run round the petals. Then the big bang (BOUM): the flower is flung out from its heart, many times its
+// size, in a fifth of a second, the tips of the petals furthest, two rings leave the heart again, and it all falls
+// back into place, a little short of it before it settles. The heart and the stem do not move. For that second the
+// live scene is drawn over the whole window (meta.deborde, js/scenes3d.js); the video keeps to its frame.
+// It takes a breath, and every line, the stem last, is drawn back into the point.
 // Depth is an ink shade: what is far is thinner and greyer.
 // The loop starts on the point alone (meta.poster), meta.repos is the open flower on its stem, shown under reduced motion.
 import * as THREE from 'three';
@@ -18,13 +22,15 @@ import { palette } from '../core/brand.js';
 import { seg, smooth, outBack, outCubic, outExpo, rng } from '../core/ease.js';
 
 const FOV = 30, DIST = 5.8, ZOOM = .74;
+const T0 = .04, ALIGNE = .9, OUVRE = 1.55, EVENTAIL = .7, FLOT = .7, BOUM = 2.9, SOUFFLE = 4.9, DEFAIT = 5.3, VIDE = 5.95, FIN = 6.5;
+const GRAND = 7, RETOUR = .8;
 export const meta = {
-  title: 'Big bang', section: 'schéma de l\'accompagnement, première étape (Les machines savent maintenant raisonner)', duration: 10, loop: true, poster: 0, repos: 7,
+  title: 'Big bang', section: 'schéma de l\'accompagnement, première étape (Les machines savent maintenant raisonner)', duration: FIN, loop: true, poster: 0, repos: 4.5,
+  deborde: [BOUM, BOUM + RETOUR],
   stage: { transparent: true, fov: 30, shadows: false },
   video: { fond: palette.papier, zoom: ZOOM },
 };
 
-const T0 = .04, ALIGNE = 1.5, OUVRE = 2.6, EVENTAIL = .9, FLOT = 1, SOUFFLE = 8, DEFAIT = 8.7, VIDE = 9.4, FIN = 10;
 const NP = 12, ECART = .028, M = 260, MV = 150, S = 7;
 const SERRE = .3, POINTE = .78, RETOMBE = .5, VEINES = [.6, .74, .95];
 const HAUT = .7, EPARS = .95, ECH = .84;
@@ -53,16 +59,19 @@ const PLACE = `uniform vec4 uAxe[${NP}], uPiv[${NP}]; uniform vec3 uDec[${NP}]; 
     return q * mix(1., uPiv[k].w * mix(.25, 1., jet), w) + uDec[k] * w * jet; }`;
 // where a point is seen: on its curve, or at its height on the critical line, which stands still facing the reader.
 // The line fills from the foot up. It opens into the flower from the heart outwards, and each stretch snaps past
-// its place in the flower before it settles.
-const VUE = `uniform float uOuvre; float range, voile, monte, eclos;
+// its place in the flower before it settles. At the big bang the flower is thrown out from its heart, the tips furthest.
+const VUE = `uniform float uOuvre, uBoum; float range, voile, monte, eclos;
   vec4 vue(vec4 p, float e, float k, vec2 d){
     float h = (d.y - (${BAS.toFixed(3)})) / ${HAUTEUR.toFixed(3)};
-    monte = uT - ${ALIGNE.toFixed(2)} - .65 * h;
+    monte = uT - ${ALIGNE.toFixed(2)} - .4 * h;
     eclos = clamp(uOuvre * 1.5 - .5 * abs(d.y - ${HAUT.toFixed(2)}) / ${LONG.toFixed(2)}, 0., 1.);
     float b = eclos - 1., sur = smoothstep(0., .35, monte) * -(3.2 * b * b * b + 2.2 * b * b);
     range = clamp(sur, 0., 1.);
     voile = 1. - range * smoothstep(${VOILE[0].toFixed(2)}, ${VOILE[1].toFixed(2)}, d.y);
-    return mix(modelViewMatrix * vec4(place(forme(p, e), k), 1.), viewMatrix * vec4(d, 0., 1.), sur); }`;
+    vec4 m = mix(modelViewMatrix * vec4(place(forme(p, e), k), 1.), viewMatrix * vec4(d, 0., 1.), sur);
+    vec2 c = (viewMatrix * vec4(0., ${HAUT.toFixed(2)}, 0., 1.)).xy;
+    m.xy = c + (m.xy - c) * (1. + (uBoum - 1.) * (.4 + .6 * min(1., mix(p.x, p.z, uFleur) / 1.5)));
+    return m; }`;
 
 // ζ(σ + it) e^{iθ(t)} by Borwein's alternating series: real on the critical line (Hardy's Z), so a zero is a change of sign
 function zeta() {
@@ -165,7 +174,7 @@ export function setup({ scene, camera, renderer }) {
   });
 
   const u = { uT: { value: 0 }, uTau: { value: 0 }, uD: { value: DIST }, uPense: { value: 0 }, uFin: { value: 0 }, uEp: { value: 1 }, uOnde: { value: -9 },
-    uFleur: { value: 0 }, uLeve: { value: 0 }, uOuvre: { value: 0 }, uAxe: { value: axes }, uPiv: { value: pivots }, uDec: { value: decals } };
+    uFleur: { value: 0 }, uLeve: { value: 0 }, uOuvre: { value: 0 }, uBoum: { value: 1 }, uAxe: { value: axes }, uPiv: { value: pivots }, uDec: { value: decals } };
   const teintes = { uOr: { value: new THREE.Color(palette.or) }, uEncre: { value: new THREE.Color(palette.encre) }, uGris: { value: new THREE.Color(palette.gris) } };
   const monde = new THREE.Group(); scene.add(monde);
 
@@ -263,10 +272,11 @@ export function setup({ scene, camera, renderer }) {
   // 2 px of the page at the foot of the stem. The video is rendered 720 px high and shown in a slot about 350 px high on a phone.
   const rendu = !!document.querySelector('[data-render]');
 
-  // the click: two thin rings leave the point, gold then ink, and thin out to nothing (they never fade: gold stays gold)
-  const RAYON = 2.7;
+  // the click, then the big bang: two thin rings leave the point, gold then ink, and thin out to nothing (they never
+  // fade: gold stays gold). The second time they run past the edges of the window.
+  const RAYON = 2.7, LOIN = 15;
   const anneaux = [palette.or, palette.encre].map((c, i) => {
-    const m = new THREE.Mesh(new THREE.PlaneGeometry(2 * RAYON, 2 * RAYON), new THREE.ShaderMaterial({
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(2 * LOIN, 2 * LOIN), new THREE.ShaderMaterial({
       transparent: true, depthWrite: false, depthTest: false, toneMapped: false, uniforms: { uC: { value: new THREE.Color(c) }, uR: { value: 0 }, uL: { value: 0 } },
       vertexShader: `varying vec2 vP; void main(){ vP = position.xy; gl_Position = projectionMatrix * viewMatrix * vec4(position.xy + vec2(0., ${HAUT.toFixed(2)}), 0., 1.); }`,
       fragmentShader: `uniform vec3 uC; uniform float uR, uL; varying vec2 vP;
@@ -278,7 +288,7 @@ export function setup({ scene, camera, renderer }) {
 
   // how far the form has turned: slow at first, quicker as the scribbles pile up, slow again once the flower is open.
   // A whole number of turns over the loop, so the point is at the same place when the loop starts again.
-  const vitesse = t => .24 + (t > T0 ? 2.4 * Math.exp(-(t - T0) / .4) : 0) + 1.1 * smooth(seg(t, OUVRE - .2, OUVRE + .3)) * (1 - smooth(seg(t, OUVRE + .5, OUVRE + 1.8))) + 1.2 * smooth(seg(t, DEFAIT, VIDE)) * (1 - smooth(seg(t, VIDE, FIN)));
+  const vitesse = t => .24 + (t > T0 ? 2.4 * Math.exp(-(t - T0) / .4) : 0) + 1.1 * smooth(seg(t, OUVRE - .2, OUVRE + .3)) * (1 - smooth(seg(t, OUVRE + .5, OUVRE + 1.3))) + (t > BOUM ? 1.5 * Math.exp(-(t - BOUM) / .3) : 0) + 1.2 * smooth(seg(t, DEFAIT, VIDE)) * (1 - smooth(seg(t, VIDE, FIN)));
   const PAS = 1 / 60, tours = [0];
   for (let i = 1; i <= FIN / PAS; i++) tours.push(tours[i - 1] + vitesse((i - .5) * PAS) * PAS);
   const rythme = Math.PI * 2 * Math.max(1, Math.round(tours.at(-1) / (Math.PI * 2))) / tours.at(-1);
@@ -294,20 +304,24 @@ export function setup({ scene, camera, renderer }) {
       const enLigne = smooth(seg(t, ALIGNE, ALIGNE + .4)) * (1 - smooth(seg(t, OUVRE + .1, OUVRE + .6)));
       u.uT.value = t; u.uFin.value = defait;
       u.uFleur.value = fleur; u.uOuvre.value = seg(t, OUVRE, OUVRE + EVENTAIL);
+      // the big bang: out in a fifth of a second, held a moment, back in half a second, a little short of its place before it settles
+      const jet = outExpo(seg(t, BOUM, BOUM + .2)) * (1 - smooth(seg(t, BOUM + .26, BOUM + RETOUR))) ** 2, creux = seg(t, BOUM + RETOUR - .1, BOUM + RETOUR + .3);
+      u.uBoum.value = 1 + (GRAND - 1) * jet - .06 * Math.sin(Math.PI * creux) * (1 - creux);
       // a bud first, the petals held up, then the corolla snaps open, a little too far, and comes back; a breath lifts them again
-      u.uLeve.value = fleur * (1.55 - .55 * outBack(seg(t, OUVRE + .45, OUVRE + 1.7), 2.6) + .16 * souffle);
-      u.uPense.value = smooth(seg(t, OUVRE + 1, OUVRE + 1.6)) * (1 - smooth(seg(t, SOUFFLE - .4, SOUFFLE + .2)));
-      const sp = Math.max(0, t - OUVRE - 1); u.uTau.value = .62 * sp + .03 * sp * sp;
-      // a gold wave runs out from the heart as the flower opens, and once more while it lives
-      const onde = [OUVRE + .3, OUVRE + 3.1].map(d => seg(t, d, d + .9)).find(x => x > 0 && x < 1);
+      u.uLeve.value = fleur * (1.55 - .55 * outBack(seg(t, OUVRE + .35, OUVRE + 1.2), 2.6) + .16 * souffle - .3 * jet);
+      u.uPense.value = smooth(seg(t, OUVRE + .7, OUVRE + 1.1)) * (1 - smooth(seg(t, SOUFFLE - .4, SOUFFLE + .2)));
+      const sp = Math.max(0, t - OUVRE - .7); u.uTau.value = .62 * sp + .03 * sp * sp;
+      // a gold wave runs out from the heart as the flower opens, and once more at the big bang
+      const onde = [OUVRE + .3, BOUM].map(d => seg(t, d, d + .7)).find(x => x > 0 && x < 1);
       u.uOnde.value = onde ? -.2 + outCubic(onde) * 2.1 : -9;
-      u.uEp.value = 1 + .3 * souffle;
+      u.uEp.value = 1 + .3 * souffle + .5 * jet;
       points.material.uniforms.uH.value = renderer.getDrawingBufferSize(taille).y;
-      ut.uPx.value = 2 * DEMI / (rendu ? 350 : renderer.getSize(taille).y);
+      // the frame is as high as the slot, also when the canvas is larger than it (meta.deborde)
+      ut.uPx.value = 2 * DEMI / (rendu ? 350 : camera.view?.enabled ? camera.view.fullHeight : renderer.getSize(taille).y);
       ut.uMonte.value = -q0 + (1 + q0) * seg(t, ALIGNE, ALIGNE + .28) * 1.001 - (t < ALIGNE ? 1 : 0); ut.uRentre.value = defait ? -q0 + (1 + q0) * seg(t, DEFAIT, VIDE - .1) * 1.01 : -1;
       anneaux.forEach((a, i) => {
-        const x = seg(t, T0 + .05 * i, T0 + .75 + .25 * i);
-        a.uR.value = RAYON * (.92 - .2 * i) * outExpo(x); a.uL.value = x > 0 && x < 1 ? (.016 - .011 * i) * (1 - x) ** 1.5 : 0;
+        const boum = t >= BOUM, x = boum ? seg(t, BOUM + .04 * i, BOUM + .55 + .2 * i) : seg(t, T0 + .05 * i, T0 + .75 + .25 * i);
+        a.uR.value = (boum ? LOIN : RAYON) * (.92 - .2 * i) * outExpo(x); a.uL.value = x > 0 && x < 1 ? (boum ? 1.5 : 1) * (.016 - .011 * i) * (1 - x) ** 1.5 : 0;
       });
 
       fils.forEach(({ pts, n, depart, fin, part }, k) => {
@@ -315,20 +329,20 @@ export function setup({ scene, camera, renderer }) {
         tg.attributes.aP.setXYZW(k, e(0), e(1), e(2), e(3)); tg.attributes.aH.setXY(k, e(5), e(6));
         const trace = (k ? smooth(seg(t, depart, depart + .08)) : 1) * (1 - smooth(seg(q, fin ? .92 : .9, 1)));
         const rentre = smooth(seg(defait, 0, .12)) * (k ? 1 - smooth(seg(defait, .6, 1)) : 1);
-        // the heart swells at the click
-        tg.attributes.aV.setXY(k, k ? Math.max(trace, rentre) : 1.25 - .55 * enLigne + (t > T0 ? 1.3 * Math.exp(-(t - T0) / .14) : 0), e(4));
+        // the heart swells at the click, and at the big bang
+        tg.attributes.aV.setXY(k, k ? Math.max(trace, rentre) : 1.25 - .55 * enLigne + (t > BOUM ? 1.3 * Math.exp(-(t - BOUM) / .14) : t > T0 ? 1.3 * Math.exp(-(t - T0) / .14) : 0), e(4));
       });
       tg.attributes.aP.needsUpdate = true; tg.attributes.aV.needsUpdate = true; tg.attributes.aH.needsUpdate = true;
 
       // the dive: seen from above while it scatters, the view drops to the side of the flower as it opens, a little
       // too far, and the lens opens as the camera comes closer (the plane of the stem keeps its size, the depth grows)
-      const plonge = outBack(seg(t, OUVRE, OUVRE + 1.5), 1.5) * (1 - retour);
-      const vertige = smooth(seg(t, OUVRE, OUVRE + .7)) * (1 - .6 * smooth(seg(t, OUVRE + 1.2, OUVRE + 3.6))) * (1 - retour);
+      const plonge = outBack(seg(t, OUVRE, OUVRE + 1.1), 1.5) * (1 - retour);
+      const vertige = smooth(seg(t, OUVRE, OUVRE + .6)) * (1 - .6 * smooth(seg(t, OUVRE + .9, OUVRE + 2.4))) * (1 - retour);
       camera.fov = FOV + 10 * vertige;
       const dist = DIST * Math.tan(FOV * Math.PI / 360) / Math.tan(camera.fov * Math.PI / 360);
       u.uD.value = dist;
       monde.position.y = HAUT; monde.scale.setScalar((t < OUVRE - .02 ? EPARS : ECH) * (1 + .04 * souffle));
-      monde.rotation.set(1.3 - .08 * seg(t, 0, ALIGNE) * (1 - retour) - .42 * plonge + .07 * Math.sin((t - OUVRE - 2) * .9) * smooth(seg(t, OUVRE + 2, OUVRE + 3)) * (1 - retour), .5 + tourne(t), 0);
+      monde.rotation.set(1.3 - .08 * seg(t, 0, ALIGNE) * (1 - retour) - .42 * plonge + .07 * Math.sin((t - BOUM - 1) * .9) * smooth(seg(t, BOUM + 1, BOUM + 1.8)) * (1 - retour), .5 + tourne(t), 0);
       camera.position.set(0, 0, dist); camera.lookAt(0, 0, 0); camera.updateProjectionMatrix();
     },
   };
