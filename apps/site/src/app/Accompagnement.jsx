@@ -4,7 +4,8 @@ import { Scene } from './Scene.jsx';
 import tailles from './logos-tailles.json';
 
 // The accompaniment as one drawing read from top to bottom, with a single line (drawn by hand by js/ligne.js). AI is the ink line: it comes out of
-// the paper under a 3D scene at the top, where a strange mind weaves itself (3d/scenes/big-bang.js). The reader stands beside it with his questions; at the audit a gold curve leaves his point and joins the
+// the foot of a 3D scene at the top, drawn on the paper, where a strange mind weaves itself (3d/scenes/big-bang.js),
+// and an ink curve (Descente) carries it to the left. The reader stands beside it with his questions; at the audit a gold curve leaves his point and joins the
 // line, which is gold from there on (the reader, with us) and runs past the last step. The line follows the scroll
 // (js/schema.js). Styles: .acc-* in css/style.css.
 // A step is its title and text (.acc-txt), then what it leads to (.acc-suite), in a second column on a computer.
@@ -20,6 +21,13 @@ const Montee = () => (
     <path d="M40 0C40 62 0 38 0 100" pathLength="1" vectorEffect="non-scaling-stroke" />
   </svg>
 );
+
+// from the foot of the scene to the line on the left: the track, then the ink the scroll draws over it
+const Descente = () => ['acc-descente acc-descente-fond', 'acc-descente'].map((c, i) => (
+  <svg key={c} className={c} viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" data-trace={i ? '' : undefined}>
+    <path d="M100 0C100 62 0 38 0 100" vectorEffect="non-scaling-stroke" />
+  </svg>
+));
 
 const Icone = ({ B, id }) => (
   <span className="acc-ico" data-trace="170" data-seuil=".86" data-tour={`${B}logos/tour/${id}.webp`} style={{ '--r': (tailles[id][0] / tailles[id][1]).toFixed(3) }}>
@@ -47,7 +55,7 @@ export function Accompagnement({ B, vers }) {
     <ol className="acc" data-schema>
       {ACCOMPAGNEMENT.map((e, i) => (
         <li key={e.id} className={`acc-pas acc-${e.id}${i > 1 ? ' acc-avec' : ''}`} data-trace>
-          {i === 0 && <><div className="acc-bang"><Scene B={B} nom="big-bang" poster="big-bang.webp" differe debut repos /></div><span className="acc-depart" /></>}
+          {i === 0 && <><div className="acc-bang"><Scene B={B} nom="big-bang" poster="big-bang.webp" differe debut repos /></div><Descente /></>}
           {i === 2 && <><img className="acc-quai-pt" src={`${B}logos/alcoria.webp`} alt="" width="48" height="48" /><Montee /></>}
           {i > 1 && <span className="acc-point" data-point />}
           <div className="acc-txt">

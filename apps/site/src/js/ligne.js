@@ -1,9 +1,9 @@
-// The line of the accompaniment (Accompagnement.jsx), drawn by hand instead of the straight CSS line: it fades in
-// beside the first title, runs down the steps with a slight wobble (none where it meets a point or the
-// reader's curve), ink until the reader's curve joins it, gold from there on. On the landing it
+// The line of the accompaniment (Accompagnement.jsx), drawn by hand instead of the straight CSS line: it leaves the
+// foot of the curve under the scene, runs down the steps with a slight wobble (none where it meets a point, the
+// reader's curve or the scene's curve), ink until the reader's curve joins it, gold from there on. On the landing it
 // then goes down into the contact, winds once round the Alcoria symbol and runs into the progress bar of the form.
-// Elsewhere it fades under the last step. The scroll draws it and it never rewinds; under reduced motion it is
-// drawn whole. Its colours and widths are those of css/style.css (.acc-ligne).
+// Elsewhere it fades under the last step. The scroll draws it, back and forth, and the symbol fills in behind the
+// line as it goes round. Under reduced motion it is drawn whole. Its colours and widths are those of css/style.css (.acc-ligne).
 const ns = 'http://www.w3.org/2000/svg';
 const el = (nom, attrs, parent) => {
   const e = document.createElementNS(ns, nom);
@@ -43,21 +43,17 @@ const rayons = contour();
 
 for (const schema of document.querySelectorAll('[data-schema]')) {
   const pas = [...schema.querySelectorAll(':scope > .acc-pas')];
-  const descente = schema.querySelector('.acc-depart'), montee = schema.querySelector('.acc-montee');
+  const descente = schema.querySelector('.acc-descente-fond'), montee = schema.querySelector('.acc-montee');
   if (!descente || !montee || pas.length < 3) continue;
   const immobile = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const contact = document.querySelector('#contact');
   schema.classList.add('acc-ligne-js');
 
   const svg = el('svg', { class: 'acc-ligne', 'aria-hidden': 'true' });
-  const masque = el('mask', { id: 'acc-ligne-fin', maskUnits: 'userSpaceOnUse', x: -9999, y: -9999, width: 199999, height: 999999 }, svg);
+  const masque = el('mask', { id: 'acc-ligne-fin', maskUnits: 'userSpaceOnUse' }, svg);
   const degrade = el('linearGradient', { id: 'acc-ligne-fondu', gradientUnits: 'userSpaceOnUse', x1: 0, x2: 0 }, svg);
   el('stop', { offset: 0, 'stop-color': '#fff' }, degrade);
   el('stop', { offset: 1, 'stop-color': '#000' }, degrade);
-  const aube = el('linearGradient', { id: 'acc-ligne-aube', gradientUnits: 'userSpaceOnUse', x1: 0, x2: 0 }, svg);
-  el('stop', { offset: 0, 'stop-color': '#000' }, aube);
-  el('stop', { offset: 1, 'stop-color': '#fff' }, aube);
-  const debutVoile = el('rect', { x: -9999, width: 99999, fill: 'url(#acc-ligne-aube)' }, masque);
   const voile = el('rect', { x: -9999, width: 99999, fill: 'url(#acc-ligne-fondu)' }, masque);
   const groupe = el('g', {}, svg);
   const pisteEncre = el('path', { class: 'acc-ligne-piste' }, groupe);
@@ -65,19 +61,20 @@ for (const schema of document.querySelectorAll('[data-schema]')) {
   const pisteNuit = el('path', { class: 'acc-ligne-piste acc-ligne-or acc-ligne-nuit' }, groupe);
   const encre = el('path', { class: 'acc-ligne-trait' }, groupe);
   const or = el('path', { class: 'acc-ligne-trait acc-ligne-or' }, groupe);
-  const symbole = el('use', { class: 'acc-ligne-symbole', href: '#alc' }, svg);
+  const coupe = el('clipPath', { id: 'acc-ligne-part' }, svg);
+  const part = el('path', {}, coupe);
+  const symbole = el('use', { class: 'acc-ligne-symbole', href: '#alc' }, el('g', { 'clip-path': 'url(#acc-ligne-part)' }, svg));
   document.body.append(svg);
 
-  let pts = [], s = [], m = [], iJ = 0, iN = -1, boucle = null, tete = 0, demande = 0;
+  let pts = [], s = [], m = [], iJ = 0, iN = -1, boucle = null, demande = 0;
 
   const page = r => ({ x: r.left + scrollX, y: r.top + scrollY, l: r.width, h: r.height, b: r.bottom + scrollY, d: r.right + scrollX });
 
   const construit = () => {
-    const rd = page(descente.getBoundingClientRect()), titre = pas[0].querySelector('.acc-txt')?.getBoundingClientRect(), rm = page(montee.getBoundingClientRect());
-    if (titre) rd.b = Math.min(rd.b, titre.top + scrollY);
+    const rd = page(descente.getBoundingClientRect()), rm = page(montee.getBoundingClientRect());
     const x = rd.x, petit = innerWidth < 700, amp = petit ? 1.6 : 2.2;
     const points = [...schema.querySelectorAll('.acc-point')].map(p => { const r = p.getBoundingClientRect(); return r.top + scrollY + r.height / 2; });
-    const ancres = [rm.b, ...points];
+    const ancres = [rd.b, rm.b, ...points];
     const barre = contact?.querySelector('.guide-barre');
     const rb = barre && barre.offsetParent && page(barre.getBoundingClientRect());
     const dernier = page(pas.at(-1).getBoundingClientRect());
@@ -108,7 +105,7 @@ for (const schema of document.querySelectorAll('[data-schema]')) {
         const k = ((kE - i) % 360 + 360) % 360, a = k / 180 * Math.PI, r = anneau(k, p0 + (p1 - p0) * i / 360);
         pts.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]);
       }
-      boucle = { debut, finale: pts.length - 1 };
+      boucle = { debut, finale: pts.length - 1, cx, cy, aE, R: L };
       const [ex, ey] = pts.at(-1), by = rb.y + rb.h / 2, bx = Math.max(rb.x, ex + 28);
       const c1 = [ex, ey + (by - ey) * .7], c2 = [bx - Math.max(16, Math.abs(bx - ex) * .45), by];
       const n = Math.max(12, Math.round(Math.hypot(bx - ex, by - ey) / 3));
@@ -126,7 +123,13 @@ for (const schema of document.querySelectorAll('[data-schema]')) {
     for (let i = 1; i < pts.length; i++) {
       const dx = pts[i][0] - pts[i - 1][0], dy = pts[i][1] - pts[i - 1][1], ds = Math.hypot(dx, dy);
       s.push(s[i - 1] + ds);
-      m.push(m[i - 1] + Math.max(dy, ds * .45));
+      const tour = boucle && i > boucle.debut && i <= boucle.finale;
+      m.push(m[i - 1] + (tour ? ds * 1.3 : Math.max(dy, ds * .6)));
+    }
+    const plafond = document.documentElement.scrollHeight - innerHeight * .5 - 24;
+    if (boucle && m.at(-1) > plafond) {
+      const a = m[boucle.debut], k = Math.max(.2, (plafond - a) / (m.at(-1) - a));
+      for (let i = boucle.debut + 1; i < m.length; i++) m[i] = a + (m[i] - a) * k;
     }
     const haut = Math.max(...pts.map(p => p[1])) + 20;
     svg.setAttribute('width', document.documentElement.scrollWidth);
@@ -139,17 +142,14 @@ for (const schema of document.querySelectorAll('[data-schema]')) {
     if (iN > 0) {
       pistePapier.setAttribute('d', d(pts.slice(iJ, iN + 1)));
       pisteNuit.setAttribute('d', d(pts.slice(iN)));
-      voile.setAttribute('y', rd.b + 80); voile.setAttribute('height', 999999);
-      degrade.setAttribute('y1', 1e7); degrade.setAttribute('y2', 1e7 + 1);
+      groupe.removeAttribute('mask');
     } else {
       pistePapier.setAttribute('d', d(orPts));
       pisteNuit.setAttribute('d', '');
       degrade.setAttribute('y1', fin - 96); degrade.setAttribute('y2', fin);
-      voile.setAttribute('y', rd.b + 80); voile.setAttribute('height', fin - rd.b - 80);
+      voile.setAttribute('y', -9999); voile.setAttribute('height', fin + 9999);
+      groupe.setAttribute('mask', 'url(#acc-ligne-fin)');
     }
-    aube.setAttribute('y1', rd.b); aube.setAttribute('y2', rd.b + 80);
-    debutVoile.setAttribute('y', rd.b - 10); debutVoile.setAttribute('height', 90);
-    groupe.setAttribute('mask', 'url(#acc-ligne-fin)');
     svg.classList.toggle('acc-ligne-contact', !!boucle);
     for (const [p, a, b] of [[encre, 0, s[iJ]], [or, s[iJ], s.at(-1)]]) p.style.strokeDasharray = `${b - a} ${b - a + 9999}`;
     dessine();
@@ -157,8 +157,7 @@ for (const schema of document.querySelectorAll('[data-schema]')) {
 
   const dessine = () => {
     demande = 0;
-    tete = Math.max(tete, scrollY);
-    const y = immobile ? Infinity : tete + innerHeight * .5;
+    const y = immobile ? Infinity : scrollY + innerHeight * .5;
     let i = 0;
     while (i < m.length - 1 && m[i + 1] <= y) i++;
     let l = s[i] ?? 0;
@@ -167,7 +166,13 @@ for (const schema of document.querySelectorAll('[data-schema]')) {
     const lJ = s[iJ];
     encre.style.strokeDashoffset = Math.max(0, lJ - Math.min(l, lJ));
     or.style.strokeDashoffset = Math.max(0, (s.at(-1) - lJ) - Math.max(0, l - lJ));
-    if (boucle) symbole.classList.toggle('vu', l >= s[boucle.finale] - 1);
+    if (boucle) {
+      const { debut, finale, cx, cy, aE, R } = boucle;
+      const q = Math.min(1, Math.max(0, (l - s[debut]) / (s[finale] - s[debut])));
+      const arc = [];
+      for (let i = 0; i <= 48; i++) { const a = aE - q * 2 * Math.PI * i / 48; arc.push([cx + R * Math.cos(a), cy + R * Math.sin(a)]); }
+      part.setAttribute('d', q <= 0 ? '' : q >= 1 ? `M${cx - R} ${cy - R}h${2 * R}v${2 * R}h${-2 * R}Z` : `M${cx} ${cy}L${d(arc).slice(1)}Z`);
+    }
   };
 
   const plus_tard = () => { demande ||= requestAnimationFrame(dessine); };

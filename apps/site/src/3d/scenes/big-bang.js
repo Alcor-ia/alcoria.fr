@@ -1,7 +1,7 @@
 // BIG BANG, "l'esprit étrange": a strange attractor drawn in ink on the paper of the page. A gold point appears from
 // nowhere and starts to trace, then others elsewhere, quicker and quicker: scattered scribbles, each in its own place
 // and its own direction, that never repeat themselves. Then they lock into one form nobody designed (a shell around
-// a spindle), a gold wave climbs it, an ink line leaves its foot, and fine lines flood it at full speed while the
+// a spindle), a gold wave climbs it, and fine lines flood it at full speed while the
 // view dives from above to its side. Gold thoughts race along it, it takes a breath, and every line is drawn back
 // into the point it came from. Depth is an ink shade: what is far is thinner and greyer. The loop starts on the
 // point alone (meta.poster), meta.repos is the woven form shown under reduced motion.
@@ -18,7 +18,7 @@ export const meta = {
 const T0 = .45, DECLIC = 5, FLOT = 1.15, SOUFFLE = 10.05, DEFAIT = 10.8, VIDE = 11.5, FIN = 12;
 const DEPARTS = [0, .9, 1.5, 2, 2.4, 2.75, 3.05, 3.3, 3.5, 3.7, 3.85, 4].map(d => T0 + d);
 const NP = DEPARTS.length, NF = 16, N1 = 7000, N2 = 4000, H = .012, B = .6;
-const FOV = 30, DIST = 5.8, HAUT = .33, BAS = 3.2;
+const FOV = 30, DIST = 5.8, HAUT = .33;
 const COULEUR = '\n#include <colorspace_fragment>\n';
 // a line of the scattered state: turned around its pivot, shrunk and moved aside, until the click brings it home
 const PLACE = `uniform vec4 uAxe[${NP}], uPiv[${NP}]; uniform vec3 uDec[${NP}]; uniform float uT;
@@ -127,17 +127,6 @@ export function setup({ scene, camera, renderer }) {
   }));
   points.frustumCulled = false; points.renderOrder = 3; monde.add(points);
 
-  // the ink line that leaves the foot of the form: drawn downwards after the click, drained downwards at the end
-  const fil = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.ShaderMaterial({
-    transparent: true, depthWrite: false, toneMapped: false, uniforms: { ...u, ...teintes, uTrace: { value: 0 }, uVide: { value: 0 } },
-    vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
-    fragmentShader: `uniform vec3 uOr, uEncre; uniform float uTau, uPense, uTrace, uVide; varying vec2 vUv;
-      void main(){ float x = abs(vUv.x - .5) * 12., y = 1. - vUv.y, passe = exp(-fract(uTau * .5 - y * 1.6) * 9.) * uPense;
-        float l = 1. + .8 * passe;
-        gl_FragColor = vec4(mix(uEncre, uOr, smoothstep(.2, .6, passe)), step(y, uTrace) * step(uVide, y) * smoothstep(l + .4, l - .4, x));${COULEUR}}`,
-  }));
-  fil.renderOrder = 4; scene.add(fil);
-
   // how far the form has turned: slow at first, quicker towards the click, fastest while the fine lines flood it.
   // A whole number of turns over the loop, so the point is at the same place when the loop starts again.
   const vitesse = t => .3 + .5 * seg(t, T0, DECLIC) ** 2 * (1 - smooth(seg(t, DECLIC + 1.6, DECLIC + 3.8))) + 1.25 * smooth(seg(t, DECLIC - .3, DECLIC + .4)) * (1 - smooth(seg(t, DECLIC + 1.3, DECLIC + 3.6)));
@@ -146,7 +135,7 @@ export function setup({ scene, camera, renderer }) {
   const rythme = Math.PI * 2 * Math.max(1, Math.round(tours.at(-1) / (Math.PI * 2))) / tours.at(-1);
   const tour = t => { const x = Math.min(FIN, Math.max(0, t)) / PAS, i = Math.min(tours.length - 2, Math.floor(x)); return (tours[i] + (tours[i + 1] - tours[i]) * (x - i)) * rythme; };
 
-  const taille = new THREE.Vector2(), pied = new THREE.Vector3();
+  const taille = new THREE.Vector2();
   return {
     update(t) {
       const defait = smooth(seg(t, DEFAIT, VIDE)), retour = smooth(seg(t, VIDE - .2, FIN));
@@ -179,12 +168,6 @@ export function setup({ scene, camera, renderer }) {
       monde.rotation.set(1.02 - .1 * seg(t, 0, DECLIC) * (1 - retour) - .58 * plonge + .13 * Math.sin((t - DECLIC - 2.7) * 1.05) * smooth(seg(t, DECLIC + 2.7, DECLIC + 3.7)) * (1 - retour), .5 + tour(t), 0);
       camera.position.set(0, 0, dist); camera.lookAt(0, 0, 0); camera.updateProjectionMatrix();
 
-      pied.set(0, (bas + .04) * monde.scale.y, 0).applyEuler(monde.rotation); pied.y += HAUT;
-      // 12 units wide, a unit being 1/480 of the frame's height: the line is 2 px wide in a slot 480 px high
-      const unite = 2 * Math.tan(camera.fov * Math.PI / 360) * (dist - pied.z) / (camera.zoom * 480);
-      fil.scale.set(12 * unite, BAS + pied.y, 1); fil.position.set(pied.x, (pied.y - BAS) / 2, pied.z);
-      fil.material.uniforms.uTrace.value = seg(t, DECLIC + .25, DECLIC + 1.05);
-      fil.material.uniforms.uVide.value = seg(t, DEFAIT + .1, VIDE - .1);
     },
   };
 }

@@ -1,5 +1,5 @@
-// The drawing of the accompaniment (Accompagnement.jsx): its lines, bubbles and icons are moved by the scroll and
-// never rewind. Each [data-trace] gets --y (the pixels of it the scroll has passed) and --f (the same as a share of
+// The drawing of the accompaniment (Accompagnement.jsx): its lines, bubbles and icons are moved by the scroll; the
+// lines follow it back up, the bubbles and icons never close again. Each [data-trace] gets --y (the pixels of it the scroll has passed) and --f (the same as a share of
 // its height, or of the length its attribute gives); it is .vu once fully drawn, and a [data-point] once the line
 // reaches it. The scroll reaches an element at the middle of the screen, or at the share of its height that
 // [data-seuil] gives. A [data-tour] names its strip of frames (tools/logos-3d.js --tours): it is loaded when the
@@ -14,13 +14,13 @@ for (const schema of matchMedia('(prefers-reduced-motion: reduce)').matches ? []
     tete = Math.max(tete, scrollY);
     for (const t of traces) {
       const r = t.getBoundingClientRect(), long = Number(t.dataset.trace) || r.height;
-      const y = Math.min(long, Math.max(0, tete + innerHeight * (Number(t.dataset.seuil) || .5) - r.top - scrollY));
+      const y = Math.min(long, Math.max(0, (t.matches('svg') ? scrollY : tete) + innerHeight * (Number(t.dataset.seuil) || .5) - r.top - scrollY));
       t.style.setProperty('--y', `${y.toFixed(1)}px`);
       t.style.setProperty('--f', long ? (y / long).toFixed(3) : 1);
       if (t.dataset.tour) t.style.setProperty('--i', Math.round((y / long) * (vues - 1)));
       t.classList.toggle('vu', y >= long);
     }
-    for (const p of points) p.classList.toggle('vu', tete + innerHeight * .5 >= p.getBoundingClientRect().top + scrollY);
+    for (const p of points) p.classList.toggle('vu', scrollY + innerHeight * .5 >= p.getBoundingClientRect().top + scrollY);
   };
   const plus_tard = () => { demande ||= requestAnimationFrame(maj); };
   const proche = new IntersectionObserver(vus => {
