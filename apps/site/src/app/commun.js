@@ -68,17 +68,17 @@ export const ACCOMPAGNEMENT = [
     id: 'point',
     titre: 'Vous faites le point avec nous',
     texte: "Nous faisons un audit dans votre entreprise : l'état des lieux, puis le plan de votre accompagnement.",
-    lien: { nom: "L'audit", icone: 'rapport-audit', chemin: 'audit/', ancre: 'audit' },
+    lien: { nom: "L'audit", icone: 'rapport-audit', chemin: 'audit/', ancre: 'audit', voir: "En savoir plus sur l'audit" },
   },
   {
     id: 'besoins',
     titre: 'Ce dont votre entreprise a besoin',
     texte: "L'état des lieux nous donne les clés pour savoir comment l'IA peut bénéficier à votre entreprise. Voici les axes sur lesquels nous travaillerons ensemble.",
     branches: [
-      { nom: 'La formation de vos équipes', texte: 'Des journées de formation, par groupes de 8 personnes.', icone: 'formation', chemin: 'formation-ia/', ancre: 'formation' },
-      { nom: 'Vos outils sur mesure et vos agents', texte: "Nous développons vos outils et intégrons l'IA dans vos logiciels.", icone: 'outil', chemin: 'outils-sur-mesure/', ancre: 'outils' },
+      { nom: 'La formation de vos équipes', texte: 'Des journées de formation, par groupes de 8 personnes.', icone: 'formation', chemin: 'formation-ia/', ancre: 'formation', voir: 'Découvrir nos formations' },
+      { nom: 'Vos outils sur mesure et vos agents', texte: "Nous développons vos outils et intégrons l'IA dans vos logiciels.", icone: 'outil', chemin: 'outils-sur-mesure/', ancre: 'outils', voir: 'Voir comment nous construisons vos outils sur mesure', plus: { voir: 'Comment fonctionnent nos agents IA', chemin: 'agent-ia/', ancre: 'agent' } },
       { nom: 'Vos façons de travailler', texte: 'Un accompagnement sur la transformation de vos process et de votre business.', icone: 'parcours' },
-      { nom: 'La gouvernance et la sécurité de vos données', icone: 'cadenas', chemin: 'donnees-ia/', ancre: 'donnees' },
+      { nom: 'La gouvernance et la sécurité de vos données', icone: 'cadenas', chemin: 'donnees-ia/', ancre: 'donnees', voir: 'En savoir plus sur la gouvernance de vos données' },
     ],
   },
   {
@@ -86,7 +86,7 @@ export const ACCOMPAGNEMENT = [
     titre: 'Une fois votre entreprise transformée, nous ne vous laissons pas tomber',
     texte: "L'IA ne s'arrête pas. Pour que votre entreprise suive, nous vous accompagnons sur le long terme.",
     choix: 'Selon le format que vous choisissez :',
-    lien: { nom: 'Le rapport mensuel', texte: "Chaque mois, vous recevez les nouveautés de l'IA, triées pour votre entreprise.", icone: 'rapport-mensuel', chemin: 'suivi-ia/', ancre: 'suivi' },
+    lien: { nom: 'Le rapport mensuel', texte: "Chaque mois, vous recevez les nouveautés de l'IA, triées pour votre entreprise.", icone: 'rapport-mensuel', chemin: 'suivi-ia/', ancre: 'suivi', voir: 'Voir un exemple de rapport mensuel' },
     branches: [
       { nom: 'Vous nous confiez toute la partie IA', texte: 'Nous appliquons les nouveautés pour votre entreprise.', icone: 'cle' },
       { nom: 'Ou vous faites évoluer vos outils vous-mêmes', texte: 'Nous vous tenons informés, et vos équipes prennent le relais sur la transformation.', icone: 'reglages' },

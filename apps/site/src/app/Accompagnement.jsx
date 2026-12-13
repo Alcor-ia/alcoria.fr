@@ -33,8 +33,17 @@ export const INTRO = <>Vous ne voulez pas d'un prestataire qui change tout à vo
 /** vers: l => href of a link of the drawing ({ chemin, ancre }) */
 export function Accompagnement({ B, vers }) {
   const Branche = ({ b }) => {
-    const dedans = <><Icone B={B} id={b.icone} /><div><h4>{b.nom}{b.chemin && <>&nbsp;<span aria-hidden="true">→</span></>}</h4>{b.texte && <p>{b.texte}</p>}</div></>;
-    return b.chemin ? <a className="acc-br" href={vers(b)}>{dedans}</a> : <div className="acc-br">{dedans}</div>;
+    const liens = b.chemin ? [b, ...(b.plus ? [b.plus] : [])] : [];
+    return (
+      <div className="acc-br">
+        <Icone B={B} id={b.icone} />
+        <div>
+          <h4>{b.nom}</h4>
+          {b.texte && <p>{b.texte}</p>}
+          {liens.map(l => <a key={l.chemin} className="acc-voir" href={vers(l)}>{l.voir}&nbsp;<span aria-hidden="true">→</span></a>)}
+        </div>
+      </div>
+    );
   };
   return (
     <ol className="acc" data-schema>
