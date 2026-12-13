@@ -17,7 +17,7 @@ import tailles from './logos-tailles.json';
 // reader when the scroll reaches it: a strip of frames, public/logos/tour/ (tools/logos-3d.js --tours), laid over
 // the still picture by js/schema.js. The symbol stays on the two reports and on the point where we arrive.
 // A branch is a card whose outline is drawn by a pen (js/cartes.js). Three cards show what they talk about (`montre` in
-// commun.js): the drifting band of software for the ways of working, of AI providers and agents for the tools, the
+// commun.js): the drifting band, at the bottom, of software for the ways of working, of AI providers and agents for the tools, the
 // data film for the data (it has a voice: it waits for a click, js/film.js).
 // The landing shows it under its hero (links to its own sections); /accompagnement/ is the page of the menu's
 // « L'offre » (links to the offer pages).
@@ -50,13 +50,13 @@ export function Accompagnement({ B, vers }) {
     const liens = b.chemin ? [b, ...(b.plus ? [b.plus] : [])] : [];
     return (
       <div className={`acc-br${b.montre ? ` acc-br-${b.montre === 'film' ? 'film' : 'logos'}` : ''}`}>
-        {b.montre === 'logiciels' && <Defile B={B} rangs={1} />}
-        {b.montre === 'ia' && <Defile B={B} items={[...fournisseurs, ...outilsIA]} rangs={1} />}
         <Icone B={B} id={b.icone} />
         <h4>{b.nom}</h4>
         {b.texte && <p>{b.texte}</p>}
         {b.montre === 'film' && <FilmDonnees B={B} />}
         {liens.map(l => <a key={l.chemin} className="acc-voir" href={vers(l)}>{l.voir}&nbsp;<span aria-hidden="true">→</span></a>)}
+        {b.montre === 'logiciels' && <Defile B={B} rangs={1} />}
+        {b.montre === 'ia' && <Defile B={B} items={[...fournisseurs, ...outilsIA]} rangs={1} />}
       </div>
     );
   };
