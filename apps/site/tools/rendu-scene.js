@@ -10,14 +10,16 @@
 // The loop starts at meta.poster. The film grain of the live scenes is left out: invisible at phone size, it
 // made every frame different and the encoder smeared the image to keep the weight down.
 // meta.video can set { w, h } (render size), zoom (the camera's, live scene included), recadre ('w:h', a centred crop for the video and the WebP, then
-// scaled to taille 'w:h') and fond (the colour of the page behind a transparent scene: a video has no alpha).
+// scaled to taille 'w:h'), fond (the colour of the page behind a transparent scene: a video has no alpha) and fige
+// ([from, to], two times of the loop between which the scene stands still: one image is rendered and repeated, which
+// weighs next to nothing in the video and the WebP, however long it lasts).
 //   bun tools/rendu-scene.js introuvable                 everything
 //   bun tools/rendu-scene.js introuvable --images 0,2.5,5 stills only, in .rendu/<scene>/ (quick check)
 //   bun tools/rendu-scene.js introuvable --encoder       encode again from the frames already rendered
 //   bun tools/rendu-scene.js offre-suivi --format carre  the computer version of a slot that is not 16:9
 //                          (src/js/formats.js): <scene>.carre.mp4, .webp and poster, the poster rendered larger
 // Needs ffmpeg (libx264, libwebp). Chromium: CHROME_PATH, like tools/test-ecrans.js.
-import { mkdirSync, writeFileSync, rmSync } from 'node:fs';
+import { mkdirSync, writeFileSync, rmSync, symlinkSync } from 'node:fs';
 import path from 'node:path';
 import { chromium } from 'playwright';
 import { FORMATS } from '../src/js/formats.js';
@@ -77,8 +79,13 @@ if (images) {
   const k = Math.round((meta.poster || 0) * FPS);   // the loop starts on the poster's pose, so the swap shows no jump
   mkdirSync(dir, { recursive: true });
   const t0 = Date.now();
+  const [de, a] = meta.video?.fige || [];
+  let fige = null;
   for (let i = 0; i < n; i++) {
-    writeFileSync(path.join(dir, `${String(i).padStart(4, '0')}.png`), await image(((k + i) % n) / FPS));
+    const t = ((k + i) % n) / FPS, f = `${String(i).padStart(4, '0')}.png`;
+    if (t >= de && t < a && fige) { symlinkSync(fige, path.join(dir, f)); continue; }
+    writeFileSync(path.join(dir, f), await image(t));
+    if (t >= de && t < a) fige = f;
     if (i % 30 === 0) process.stdout.write(`\r${nom} : ${i}/${n} images (${Math.round((Date.now() - t0) / 1000)} s)`);
   }
   console.log(`\n${dir}`);
@@ -100,7 +107,7 @@ function encode() {
   const fond = reglage.fond ? `color=c=${reglage.fond}:s=${W}x${H}:r=${FPS}[f];[f][0:v]overlay=shortest=1,` : '';
   const mp4 = `public/v/${sortie}.mp4`;
   ff(...entree, ...(fond ? ['-filter_complex', `${fond}${cadre}`] : ['-vf', cadre]),
-    '-c:v', 'libx264', '-profile:v', 'high', '-preset', 'veryslow', '-crf', '26', '-maxrate', '1600k', '-bufsize', '3200k', '-g', String(FPS * 2),
+    '-c:v', 'libx264', '-profile:v', 'high', '-preset', 'veryslow', '-crf', '26', '-maxrate', '1600k', '-bufsize', '3200k', '-g', String(reglage.fige ? 99999 : FPS * 2),
     '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv', '-movflags', '+faststart', '-an', mp4);
   // 15 images a second and 960 pixels wide: the WebP is decoded by the processor, not the video chip
   const anim = `public/a/${sortie}.webp`;

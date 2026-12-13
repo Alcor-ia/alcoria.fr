@@ -4,7 +4,7 @@
 // all fall back into the centre. A 2D canvas laid over the page for that moment only: it takes no click, changes no
 // layout and is removed afterwards. It needs no three.js, so a phone playing the video of the scene gets it too
 // (main.js gives it the time of the video, scenes3d.js the time of the live scene).
-// Only the first time the moment comes while the slot is on screen: every few seconds over the text would tire.
+// Only the first time the moment comes while the slot is on screen: every loop over the text would tire.
 import { fenetre } from './vue.js';
 
 const FOIS = 1, BRAS = 17, RANGS = 64, TOURS = 9, TAU = Math.PI * 2, OR = '#FABB3C', ENCRE = '#151514';
@@ -34,7 +34,7 @@ export function eclat(el) {
   const dessine = x => {
     const { d, w, h, x: cx, y: cy } = pose();
     const loin = Math.hypot(Math.max(cx, w - cx), Math.max(cy, h - cy));
-    // out in a fifth of a second, held a moment, back in half a second: the pace of the flower in the scene
+    // out in a fifth of a second, held a moment, back by the end: the pace of the flower in the scene
     const jet = jaillit(seg(x, 0, .2)) * (1 - lisse(seg(x, .26, duree))) ** 2, R = loin * 1.05 * jet, q = x / duree;
     g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, w, h);
     g.translate(cx, cy);

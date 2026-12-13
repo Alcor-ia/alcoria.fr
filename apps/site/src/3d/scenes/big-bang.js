@@ -16,22 +16,28 @@
 // heart and the stem do not move. When the burst is drawn over the window (ctx.ample: js/eclat.js draws rings and a
 // spiral of dots over the page, on phones too) the live scene is drawn over the whole window as well (meta.deborde,
 // js/scenes3d.js) and the flower grows many times its size; otherwise, and in the video, it only swells in its frame.
-// It takes a breath, and every line, the stem last, is drawn back into the point.
+// Then the open flower stays a whole minute (TENUE), every line of it there: it turns once, slowly, breathes, and the
+// gold thoughts keep running round its petals. Only then does it take a breath, and every line, the stem last, is
+// drawn back into the point.
+// Everything is written in the time of the scene (seconds of the first, quicker cut) and played LENT times slower;
+// the throw of the big bang alone keeps the time of the page, so it stays a snap. In the video the minute is one
+// still image (meta.video.fige): the flower does not turn there, and comes out of it as it went in.
 // Depth is an ink shade: what is far is thinner and greyer.
 // The loop starts on the point alone (meta.poster), meta.repos is the open flower on its stem, shown under reduced motion.
 import * as THREE from 'three';
 import { palette } from '../core/brand.js';
 import { seg, smooth, outBack, outCubic, outExpo, rng } from '../core/ease.js';
-import { BOUM, RETOUR, COEUR, BOUCLE } from './big-bang.temps.js';
+import { BOUM, RETOUR, COEUR, TENUE, BOUCLE } from './big-bang.temps.js';
 
 const FOV = 30, DIST = 5.8, ZOOM = .74;
-const T0 = .04, ALIGNE = .9, OUVRE = 1.85, EVENTAIL = .7, FLOT = .7, SOUFFLE = 5, DEFAIT = 5.4, VIDE = 6.05, FIN = BOUCLE;
+const LENT = 1.4, B = BOUM / LENT;
+const T0 = .04, ALIGNE = .9, OUVRE = 1.85, EVENTAIL = .7, FLOT = .7, TENU = 4.4, SOUFFLE = 4.8, DEFAIT = 5.2, VIDE = 5.85, FIN = 6.4, POSE = TENU * LENT;
 const GRAND = 7, PETIT = 1.3;
 export const meta = {
-  title: 'Big bang', section: 'schéma de l\'accompagnement, première étape (Les machines savent maintenant raisonner)', duration: FIN, loop: true, poster: 0, repos: 4.7,
+  title: 'Big bang', section: 'schéma de l\'accompagnement, première étape (Les machines savent maintenant raisonner)', duration: BOUCLE, loop: true, poster: 0, repos: POSE + 1,
   deborde: [BOUM, BOUM + RETOUR],
   stage: { transparent: true, fov: 30, shadows: false },
-  video: { fond: palette.papier, zoom: ZOOM },
+  video: { fond: palette.papier, zoom: ZOOM, fige: [POSE, POSE + TENUE] },
 };
 
 const NP = 12, ECART = .028, M = 260, MV = 150, S = 7;
@@ -325,8 +331,8 @@ export function setup({ scene, camera, renderer }) {
   });
 
   // how far the form has turned: slow at first, quicker as the scribbles pile up, slow again once the flower is open.
-  // A whole number of turns over the loop, so the point is at the same place when the loop starts again.
-  const vitesse = t => .24 + (t > T0 ? 2.4 * Math.exp(-(t - T0) / .4) : 0) + 1.1 * smooth(seg(t, OUVRE - .2, OUVRE + .3)) * (1 - smooth(seg(t, OUVRE + .5, OUVRE + 1.3))) + (t > BOUM ? 1.5 * Math.exp(-(t - BOUM) / .3) : 0) + 1.2 * smooth(seg(t, DEFAIT, VIDE)) * (1 - smooth(seg(t, VIDE, FIN)));
+  // A whole number of turns over the loop, and one more during the minute the flower stays, so the point is at the same place when the loop starts again.
+  const vitesse = t => .24 + (t > T0 ? 2.4 * Math.exp(-(t - T0) / .4) : 0) + 1.1 * smooth(seg(t, OUVRE - .2, OUVRE + .3)) * (1 - smooth(seg(t, OUVRE + .5, OUVRE + 1.3))) + (t > B ? 1.5 * Math.exp(-(t - B) / .3) : 0) + 1.2 * smooth(seg(t, DEFAIT, VIDE)) * (1 - smooth(seg(t, VIDE, FIN)));
   const PAS = 1 / 60, tours = [0];
   for (let i = 1; i <= FIN / PAS; i++) tours.push(tours[i - 1] + vitesse((i - .5) * PAS) * PAS);
   const rythme = Math.PI * 2 * Math.max(1, Math.round(tours.at(-1) / (Math.PI * 2))) / tours.at(-1);
@@ -334,7 +340,9 @@ export function setup({ scene, camera, renderer }) {
 
   const taille = new THREE.Vector2();
   return {
-    update(t, ctx) {
+    update(reel, ctx) {
+      const tenu = rendu ? 0 : Math.min(TENUE, Math.max(0, reel - POSE)), respire = Math.sin(tenu * Math.PI * 2 / 7.5);
+      const t = reel < POSE ? reel / LENT : TENU + Math.max(0, reel - POSE - TENUE) / LENT;
       const defait = smooth(seg(t, DEFAIT, VIDE)), retour = smooth(seg(t, VIDE - .2, FIN));
       const souffle = smooth(seg(t, SOUFFLE, DEFAIT)) * (1 - defait);
       // the lines take the shape of the flower while they are still held on the critical line, where it does not show
@@ -342,15 +350,15 @@ export function setup({ scene, camera, renderer }) {
       const enLigne = smooth(seg(t, ALIGNE, ALIGNE + .4)) * (1 - smooth(seg(t, OUVRE + .1, OUVRE + .6)));
       u.uT.value = t; u.uFin.value = defait;
       u.uFleur.value = fleur; u.uOuvre.value = seg(t, OUVRE, OUVRE + EVENTAIL);
-      // the big bang: out in a fifth of a second, held a moment, back in half a second, a little short of its place before it settles
-      const jet = outExpo(seg(t, BOUM, BOUM + .2)) * (1 - smooth(seg(t, BOUM + .26, BOUM + RETOUR))) ** 2, creux = seg(t, BOUM + RETOUR - .1, BOUM + RETOUR + .3);
+      // the big bang: out in a fifth of a second, held a moment, back in under a second, a little short of its place before it settles
+      const jet = outExpo(seg(reel, BOUM, BOUM + .2)) * (1 - smooth(seg(reel, BOUM + .26, BOUM + RETOUR))) ** 2, creux = seg(reel, BOUM + RETOUR - .1, BOUM + RETOUR + .4);
       u.uBoum.value = 1 + ((ctx?.ample ? GRAND : PETIT) - 1) * jet - .06 * Math.sin(Math.PI * creux) * (1 - creux);
       // a bud first, the petals held up, then the corolla snaps open, a little too far, and comes back; a breath lifts them again
-      u.uLeve.value = fleur * (1.55 - .55 * outBack(seg(t, OUVRE + .35, OUVRE + 1.2), 2.6) + .16 * souffle - .3 * jet);
-      u.uPense.value = smooth(seg(t, OUVRE + .7, OUVRE + 1.1)) * (1 - smooth(seg(t, SOUFFLE - .4, SOUFFLE + .2)));
-      const sp = Math.max(0, t - OUVRE - .7); u.uTau.value = .62 * sp + .03 * sp * sp;
+      u.uLeve.value = fleur * (1.55 - .55 * outBack(seg(t, OUVRE + .35, OUVRE + 1.2), 2.6) + .16 * souffle + .05 * respire - .3 * jet);
+      u.uPense.value = smooth(seg(t, OUVRE + .7, OUVRE + 1.1)) * (1 - smooth(seg(t, TENU, SOUFFLE + .2)));
+      const sp = Math.max(0, t - OUVRE - .7); u.uTau.value = .62 * sp + .03 * sp * sp + .35 * tenu;
       // a gold wave runs out from the heart as the flower opens, and once more at the big bang
-      const onde = [OUVRE + .3, BOUM].map(d => seg(t, d, d + .7)).find(x => x > 0 && x < 1);
+      const onde = [OUVRE + .3, B].map(d => seg(t, d, d + .7)).find(x => x > 0 && x < 1);
       u.uOnde.value = onde ? -.2 + outCubic(onde) * 2.1 : -9;
       u.uEp.value = 1 + .3 * souffle + .5 * jet;
       points.material.uniforms.uH.value = renderer.getDrawingBufferSize(taille).y;
@@ -368,7 +376,7 @@ export function setup({ scene, camera, renderer }) {
         const trace = (k ? smooth(seg(t, depart, depart + .08)) : 1) * (1 - smooth(seg(q, fin ? .92 : .9, 1)));
         const rentre = smooth(seg(defait, 0, .12)) * (k ? 1 - smooth(seg(defait, .6, 1)) : 1);
         // the heart swells at the click, and at the big bang
-        tg.attributes.aV.setXY(k, k ? Math.max(trace, rentre) : 1.25 - .55 * enLigne + (t > BOUM ? 1.3 * Math.exp(-(t - BOUM) / .14) : t > T0 ? 1.3 * Math.exp(-(t - T0) / .14) : 0), e(4));
+        tg.attributes.aV.setXY(k, k ? Math.max(trace, rentre) : 1.25 - .55 * enLigne + (t > B ? 1.3 * Math.exp(-(t - B) / .14) : t > T0 ? 1.3 * Math.exp(-(t - T0) / .14) : 0), e(4));
       });
       tg.attributes.aP.needsUpdate = true; tg.attributes.aV.needsUpdate = true; tg.attributes.aH.needsUpdate = true;
 
@@ -379,8 +387,8 @@ export function setup({ scene, camera, renderer }) {
       camera.fov = FOV + 10 * vertige;
       const dist = DIST * Math.tan(FOV * Math.PI / 360) / Math.tan(camera.fov * Math.PI / 360);
       u.uD.value = dist;
-      monde.position.y = HAUT; monde.scale.setScalar((t < OUVRE - .02 ? EPARS : ECH) * (1 + .04 * souffle));
-      monde.rotation.set(1.3 - .08 * seg(t, 0, ALIGNE) * (1 - retour) - .42 * plonge + .07 * Math.sin((t - BOUM - 1) * .9) * smooth(seg(t, BOUM + 1, BOUM + 1.8)) * (1 - retour), .5 + tourne(t), 0);
+      monde.position.y = HAUT; monde.scale.setScalar((t < OUVRE - .02 ? EPARS : ECH) * (1 + .04 * souffle + .012 * respire));
+      monde.rotation.set(1.3 - .08 * seg(t, 0, ALIGNE) * (1 - retour) - .42 * plonge + .07 * Math.sin(tenu * Math.PI / 10), .5 + tourne(t) + Math.PI * 2 * tenu / TENUE, 0);
       camera.position.set(0, 0, dist); camera.lookAt(0, 0, 0); camera.updateProjectionMatrix();
     },
   };
