@@ -18,7 +18,7 @@ import tailles from './logos-tailles.json';
 
 const Montee = () => (
   <svg className="acc-montee" viewBox="0 0 40 100" preserveAspectRatio="none" aria-hidden="true" data-trace>
-    <path d="M0 0C0 62 40 38 40 100" pathLength="1" vectorEffect="non-scaling-stroke" />
+    <path d="M40 0C40 62 0 38 0 100" pathLength="1" vectorEffect="non-scaling-stroke" />
   </svg>
 );
 

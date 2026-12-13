@@ -1091,7 +1091,7 @@ p + .film-donnees { margin-top: clamp(22px, 2.4vw, 2.125rem); }
    without the script everything is drawn. The same --f opens a bubble of .acc-bulles. With the script an icon
    becomes a strip of --vues frames (tools/logos-3d.js --tours) and --i is the one shown, the last being the still
    picture. */
-.acc { --y: 99999px; --f: 1; --vues: 8; --xi: 14px; --xq: -6px; --pg: 46px; --lq: 40px;
+.acc { --y: 99999px; --f: 1; --vues: 8; --xi: 14px; --xq: 31px; --pg: 46px; --lq: 30px;
   --is: clamp(44px, 4vw, 3.75rem); --ih: calc(var(--is) / .63); --gi: clamp(14px, 1.5vw, 1.5rem);
   --e1: clamp(8px, .8vw, .75rem); --e2: clamp(20px, 2.2vw, 2.25rem); --bas: clamp(48px, 5.5vw, 5.5rem);
   --h3: clamp(1.35rem, 2.1vw, 2.1rem); --h4: clamp(1.1rem, 1.35vw, 1.35rem); --fp: clamp(1.02rem, 1.2vw, 1.2rem);
@@ -1121,8 +1121,8 @@ p + .film-donnees { margin-top: clamp(22px, 2.4vw, 2.125rem); }
 
 .acc-vous { --bas: calc(var(--lq) / 2 - var(--fp) * .75); }
 .acc-point { --haut: clamp(56px, 5vw, 5rem); }
-.acc-quai-pt { position: absolute; z-index: 1; left: calc(var(--xq) - 4px); top: calc(-1 * var(--lq)); width: var(--lq); height: var(--lq); }
-.acc-montee { position: absolute; left: var(--xq); top: 0; width: calc(var(--xi) - var(--xq)); height: var(--haut); overflow: visible; clip-path: inset(0 -4px calc((1 - var(--f)) * 100%) -4px); }
+.acc-quai-pt { position: absolute; z-index: 1; left: calc(var(--xq) - var(--lq) / 2); top: calc(-1 * var(--lq)); width: var(--lq); height: var(--lq); }
+.acc-montee { position: absolute; left: var(--xi); top: 0; width: calc(var(--xq) - var(--xi)); height: var(--haut); overflow: visible; clip-path: inset(0 -4px calc((1 - var(--f)) * 100%) -4px); }
 .acc-montee path { fill: none; stroke: var(--or); stroke-width: 3; }
 .acc-pas > .acc-point { --haut: inherit; position: absolute; z-index: 1; left: calc(var(--xi) - 8px); top: calc(var(--haut) + var(--h3) * .54 - 8px); width: 16px; height: 16px; border-radius: 50%; background: radial-gradient(var(--encre) 3px, var(--or) 3.6px); transition: background-color .3s ease; }
 .acc-anime .acc-pas > .acc-point:not(.vu) { background: var(--papier); box-shadow: inset 0 0 0 2px var(--trait); }
@@ -1154,7 +1154,7 @@ p + .film-donnees { margin-top: clamp(22px, 2.4vw, 2.125rem); }
 .acc-bulles li::after { content: ""; position: absolute; left: 0; top: calc(100% - 1px); width: 15px; height: 12px; background: inherit; clip-path: polygon(0 0, 100% 0, 0 100%); }
 
 @media (min-width: 900px) {
-  .acc { --xi: 2rem; --xq: .5rem; --pg: 5.5rem; --lq: 3rem; }
+  .acc { --xi: 2rem; --xq: 3.75rem; --pg: 5.5rem; --lq: 3rem; }
   .acc-pas { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); column-gap: clamp(40px, 5vw, 5rem); }
   .acc-txt { grid-column: 1; }
   .acc-suite { grid-column: 2; grid-row: 1 / span 2; }
@@ -1165,7 +1165,6 @@ p + .film-donnees { margin-top: clamp(22px, 2.4vw, 2.125rem); }
   .acc-origine .acc-txt { position: relative; z-index: 1; grid-row: 1; align-self: center; max-width: calc(var(--xg) - var(--hb) * .52 - var(--pg)); padding-bottom: calc(var(--hb) * .12); }
   .acc-txt:has(> .acc-ico) { grid-template-columns: calc(var(--ih) * .72) minmax(0, 1fr); column-gap: var(--gi); align-items: center; }
   .acc-txt .acc-ico { margin-bottom: calc(var(--ih) * -.25); }
-  .acc-quai-pt { left: calc(var(--xq) - var(--lq) / 2); }
   .acc-vous .acc-suite { grid-column: 1 / -1; grid-row: 2; }
   .acc .acc-quai { grid-row: 3; }
   .acc-bulles { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 18px; max-width: 52em; }
