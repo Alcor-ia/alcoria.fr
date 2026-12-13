@@ -1,9 +1,9 @@
 // The line of the accompaniment (Accompagnement.jsx), drawn by hand instead of the straight CSS line: it leaves the
 // foot of the curve under the scene, runs down the steps with a slight wobble (none where it meets a point, the
 // reader's curve or the scene's curve), ink until the reader's curve joins it, gold from there on. On the landing it
-// then goes down into the contact, winds once round the Alcoria symbol and runs into the progress bar of the form.
-// Elsewhere it fades under the last step. The scroll draws it, back and forth, and the symbol fills in behind the
-// line as it goes round. Under reduced motion it is drawn whole. Its colours and widths are those of css/style.css (.acc-ligne).
+// then goes down into the contact, signs the Alcoria symbol in outline (a hook into its bottom-left corner, its edge in
+// one stroke, its star) and runs into the progress bar of the form. Elsewhere it fades under the last step. The scroll
+// draws it, back and forth. Under reduced motion it is drawn whole. Its colours and widths are those of css/style.css (.acc-ligne).
 import { vue, suit } from './vue.js';
 
 const ns = 'http://www.w3.org/2000/svg';
@@ -15,33 +15,52 @@ const el = (nom, attrs, parent) => {
 };
 const bruit = (s, g) => Math.sin(s * .011 + g) * .55 + Math.sin(s * .029 + g * 2.7) * .3 + Math.sin(s * .067 + g * 5.1) * .15;
 const lisse = t => t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t);
-const d = pts => pts.length < 2 ? '' : 'M' + pts.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join('L');
+const d = pts => pts.length < 2 ? '' : pts.map(([x, y, leve], i) => `${i && !leve ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`).join('');
+const seme = (pts, pas) => pts.flatMap((p, i) => {
+  if (!i) return [p];
+  const q = pts[i - 1], n = Math.max(1, Math.ceil(Math.hypot(p[0] - q[0], p[1] - q[1]) / pas));
+  return Array.from({ length: n }, (_, k) => [q[0] + (p[0] - q[0]) * (k + 1) / n, q[1] + (p[1] - q[1]) * (k + 1) / n]);
+});
 
-// outer edge of the symbol (#alc of Symbole.jsx), as the farthest point inside it along each ray from its centre
-function contour() {
+// the symbol (#alc of Symbole.jsx) as a pen signs it, in the units of its viewBox: the outer edge of the four blades
+// as one piece, from the bottom-left corner round and back to it, then the hollow star
+function signature() {
   const forme = document.querySelector('#alc path'), vb = document.querySelector('#alc')?.getAttribute('viewBox');
   if (!forme || !vb) return null;
   const pales = [...forme.getAttribute('d').matchAll(/M\s*([\d.]+)\s+([\d.]+)\s*L\s*([\d.]+)\s+([\d.]+)\s*A\s*([\d.]+)\s+[\d.]+\s+[\d.]+\s+[01]\s+[01]\s+([\d.]+)\s+([\d.]+)/g)]
-    .map(m => m.slice(1).map(Number)).map(([cx, cy, ax, ay, r, bx, by]) => ({ cx, cy, r, a: Math.atan2(ay - cy, ax - cx), b: Math.atan2(by - cy, bx - cx) }));
-  if (!pales.length) return null;
-  const T = 2 * Math.PI;
-  const dedans = (x, y) => pales.some(p => {
-    const dx = x - p.cx, dy = y - p.cy;
-    if (dx * dx + dy * dy > p.r * p.r) return false;
-    return ((Math.atan2(dy, dx) - p.a) % T + T) % T <= ((p.b - p.a) % T + T) % T;
-  });
-  const [x0, y0, l] = vb.split(/\s+/).map(Number), c = x0 + l / 2;
-  const rayons = [];
-  for (let i = 0; i < 360; i++) {
-    const a = i / 360 * T, ca = Math.cos(a), sa = Math.sin(a);
-    let r = l / 2;
-    while (r > 0 && !dedans(c + r * ca, c + r * sa)) r -= .25;
-    rayons.push(r / l);
+    .map(m => m.slice(1).map(Number)).map(([ax, ay, tx, ty, r, ex, ey]) => ({ a: [ax, ay], t: [tx, ty], r, e: [ex, ey] }));
+  if (pales.length !== 4) return null;
+  const [x0, , l] = vb.split(/\s+/).map(Number), c = x0 + l / 2;
+  const arc = (p, de, vers) => {
+    const a0 = Math.atan2(de[1] - p.a[1], de[0] - p.a[0]);
+    const da = ((Math.atan2(vers[1] - p.a[1], vers[0] - p.a[0]) - a0 + 3 * Math.PI) % (2 * Math.PI)) - Math.PI;
+    const n = Math.max(2, Math.ceil(Math.abs(da) * p.r / 1.5));
+    return Array.from({ length: n + 1 }, (_, i) => [p.a[0] + p.r * Math.cos(a0 + da * i / n), p.a[1] + p.r * Math.sin(a0 + da * i / n)]);
+  };
+  const encoche = (p, q) => {
+    const dx = q.e[0] - q.a[0], dy = q.e[1] - q.a[1], fx = q.a[0] - p.a[0], fy = q.a[1] - p.a[1];
+    const A = dx * dx + dy * dy, B = 2 * (fx * dx + fy * dy), t = (-B - Math.sqrt(B * B - 4 * A * (fx * fx + fy * fy - p.r * p.r))) / (2 * A);
+    return t > 0 && t < 1 ? [q.a[0] + dx * t, q.a[1] + dy * t] : null;
+  };
+  const pointe = (p, q) => {
+    const mx = (p.a[0] + q.a[0]) / 2, my = (p.a[1] + q.a[1]) / 2, h = Math.sqrt(p.r * p.r - ((p.a[0] - mx) ** 2 + (p.a[1] - my) ** 2)), k = h / Math.hypot(c - mx, c - my);
+    return [mx + (c - mx) * k, my + (c - my) * k];
+  };
+  const k = pales.reduce((m, p, i) => p.a[1] - p.a[0] > pales[m].a[1] - pales[m].a[0] ? i : m, 0);
+  const bord = [], etoile = [];
+  for (let q = 0; q < 4; q++) {
+    const p = pales[(k + q) % 4], suivante = pales[(k + q + 1) % 4], n = encoche(p, suivante);
+    if (!n) return null;
+    bord.push(p.a, ...arc(p, p.t, n));
+    etoile.push(...arc(suivante, pointe(p, suivante), pointe(suivante, pales[(k + q + 2) % 4])));
   }
-  return rayons.map((_, i) => { let t = 0; for (let j = -3; j <= 3; j++) t += rayons[(i + j + 360) % 360]; return t / 7; });
+  bord.push(pales[k].a);
+  bord.reverse(); etoile.reverse();
+  const vers = (a, b) => { const n = Math.hypot(b[0] - a[0], b[1] - a[1]); return [(b[0] - a[0]) / n, (b[1] - a[1]) / n]; };
+  return { bord, etoile, c, l, entree: vers(bord[0], bord[1]), sortie: vers(bord.at(-2), bord.at(-1)), large: Math.max(...bord.map(p => p[0])) - bord[0][0] };
 }
 
-const rayons = contour();
+const trace = signature();
 
 for (const schema of document.querySelectorAll('[data-schema]')) {
   const pas = [...schema.querySelectorAll(':scope > .acc-pas')];
@@ -63,9 +82,6 @@ for (const schema of document.querySelectorAll('[data-schema]')) {
   const pisteNuit = el('path', { class: 'acc-ligne-piste acc-ligne-or acc-ligne-nuit' }, groupe);
   const encre = el('path', { class: 'acc-ligne-trait' }, groupe);
   const or = el('path', { class: 'acc-ligne-trait acc-ligne-or' }, groupe);
-  const coupe = el('clipPath', { id: 'acc-ligne-part' }, svg);
-  const part = el('path', {}, coupe);
-  const symbole = el('use', { class: 'acc-ligne-symbole', href: '#alc' }, el('g', { 'clip-path': 'url(#acc-ligne-part)' }, svg));
   document.body.append(svg);
 
   let pts = [], s = [], m = [], iJ = 0, iN = -1, boucle = null, demande = 0;
@@ -88,45 +104,54 @@ for (const schema of document.querySelectorAll('[data-schema]')) {
       pts.push([x + amp * bruit(y, 1.3) * lisse(loin / 60), y]);
       if (!iJ && y >= rm.b) iJ = pts.length - 1;
     }
-    if (rb && rayons) {
-      const h2 = contact.querySelector('h2')?.getBoundingClientRect();
-      const L = petit ? 40 : 56, p0 = petit ? 3 : 4, p1 = p0 + (petit ? 3 : 4);
-      const cy = h2 ? h2.top + scrollY + Math.min(h2.height, parseFloat(getComputedStyle(contact.querySelector('h2')).lineHeight) || h2.height) / 2 : fin + 90;
-      const anneau = (k, pad) => (rayons[k] * L + pad);
-      let kE = 180;
-      for (let k = 90; k <= 270; k++) if (anneau(k, p0) * Math.cos(k / 180 * Math.PI) < anneau(kE, p0) * Math.cos(kE / 180 * Math.PI)) kE = k;
-      const aE = kE / 180 * Math.PI, cx = x - anneau(kE, p0) * Math.cos(aE), yE = cy + anneau(kE, p0) * Math.sin(aE);
+    if (rb && trace) {
+      const h2 = contact.querySelector('h2'), texte = document.createRange();
+      if (h2) texte.selectNodeContents(h2);
+      const lignes = h2 ? [...texte.getClientRects()] : [];
+      const cy = lignes.length ? lignes[0].top + scrollY + lignes[0].height / 2 : fin + 90;
+      const droite = Math.min(innerWidth, ...lignes.map(r => r.left + scrollX)) - (petit ? 10 : 24), gauche = 10;
+      const courbe = petit ? .3 : .44, place = k => k * ((1 - trace.entree[1]) * courbe + trace.large / trace.l);
+      const L = Math.max(28, Math.min(petit ? 44 : 80, (droite - gauche) / place(1))), e = L / trace.l, r = courbe * L;
+      const xe = Math.max(gauche, Math.min(x, droite - place(L)));
+      const [ux, uy] = trace.entree, [vx, vy] = trace.sortie;
+      const C = [xe + r * (1 - uy), cy + (trace.bord[0][1] - trace.c) * e], O = [C[0] + r * uy, C[1] - r * ux];
+      const pose = ([px, py]) => [C[0] + (px - trace.bord[0][0]) * e, C[1] + (py - trace.bord[0][1]) * e];
       const [xa, y0] = pts.at(-1);
-      for (let i = 1, k = Math.max(2, Math.round((yE - y0) / 3)); i <= k; i++) {
+      for (let i = 1, k = Math.max(2, Math.round((O[1] - y0) / 3)); i <= k; i++) {
         const u = i / k;
-        pts.push([xa + (x - xa) * lisse(u) + amp * .6 * bruit(y0 + u * (yE - y0), 4.2) * Math.sin(Math.PI * u), y0 + (yE - y0) * u]);
+        pts.push([xa + (xe - xa) * lisse(u) + amp * .6 * bruit(y0 + u * (O[1] - y0), 4.2) * Math.sin(Math.PI * u), y0 + (O[1] - y0) * u]);
       }
       iN = pts.findIndex(p => p[1] >= fin);
-      const debut = pts.length - 1;
-      for (let i = 1; i <= 360; i++) {
-        const k = ((kE - i) % 360 + 360) % 360, a = k / 180 * Math.PI, r = anneau(k, p0 + (p1 - p0) * i / 360);
-        pts.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]);
+      const debut = pts.length - 1, a1 = Math.atan2(ux, -uy);
+      for (let i = 1, k = Math.ceil((Math.PI - a1) * r / 2); i <= k; i++) {
+        const a = Math.PI + (a1 - Math.PI) * i / k;
+        pts.push([O[0] + r * Math.cos(a), O[1] + r * Math.sin(a)]);
       }
-      boucle = { debut, finale: pts.length - 1, cx, cy, aE, R: L };
-      const [ex, ey] = pts.at(-1), by = rb.y + rb.h / 2, bx = Math.max(rb.x, ex + 28);
-      const c1 = [ex, ey + (by - ey) * .7], c2 = [bx - Math.max(16, Math.abs(bx - ex) * .45), by];
-      const n = Math.max(12, Math.round(Math.hypot(bx - ex, by - ey) / 3));
+      const main = (forme, g) => seme(forme.map(pose), 2).map(([px, py], i, tous) => {
+        const w = amp * .22 * Math.sin(Math.PI * i / (tous.length - 1));
+        return [px + w * bruit(i * 5, g), py + w * bruit(i * 5, g + 3.1)];
+      });
+      pts.push(...main(trace.bord, 2.4).slice(1));
+      main(trace.etoile, 6.3).forEach((p, i) => pts.push(i ? p : [...p, true]));
+      pts.push([...C, true]);
+      boucle = { debut, finale: pts.length - 1 };
+      const by = rb.y + rb.h / 2, bx = Math.max(rb.x, C[0] + 28), elan = (by - C[1]) * .6 / vy;
+      const c1 = [C[0] + vx * elan, C[1] + vy * elan], c2 = [bx - Math.max(16, Math.abs(bx - C[0]) * .45), by];
+      const n = Math.max(12, Math.round(Math.hypot(bx - C[0], by - C[1]) / 3));
       for (let i = 1; i <= n; i++) {
         const u = i / n, v = 1 - u;
-        const px = v * v * v * ex + 3 * v * v * u * c1[0] + 3 * v * u * u * c2[0] + u * u * u * bx;
-        const py = v * v * v * ey + 3 * v * v * u * c1[1] + 3 * v * u * u * c2[1] + u * u * u * by;
+        const px = v * v * v * C[0] + 3 * v * v * u * c1[0] + 3 * v * u * u * c2[0] + u * u * u * bx;
+        const py = v * v * v * C[1] + 3 * v * v * u * c1[1] + 3 * v * u * u * c2[1] + u * u * u * by;
         const w = amp * .8 * bruit(i * 3, 7.7) * Math.sin(Math.PI * u);
         pts.push([px + w, py + w * .6]);
       }
-      symbole.setAttribute('x', cx - L / 2); symbole.setAttribute('y', cy - L / 2);
-      symbole.setAttribute('width', L); symbole.setAttribute('height', L);
     }
     s = [0]; m = [pts[0][1]];
+    for (let i = 1; i < pts.length; i++) s.push(s[i - 1] + (pts[i][2] ? 0 : Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1])));
+    const allure = boucle ? Math.min(1.25, vue().hauteur * .3 / (s[boucle.finale] - s[boucle.debut])) : 1;
     for (let i = 1; i < pts.length; i++) {
-      const dx = pts[i][0] - pts[i - 1][0], dy = pts[i][1] - pts[i - 1][1], ds = Math.hypot(dx, dy);
-      s.push(s[i - 1] + ds);
-      const tour = boucle && i > boucle.debut && i <= boucle.finale;
-      m.push(m[i - 1] + (tour ? ds * 1.3 : Math.max(dy, ds * .6)));
+      const ds = s[i] - s[i - 1], tour = boucle && i > boucle.debut && i <= boucle.finale, approche = boucle && i > iN && i <= boucle.debut;
+      m.push(m[i - 1] + (tour ? ds * allure : approche ? ds * .35 : ds && Math.max(pts[i][1] - pts[i - 1][1], ds * .6)));
     }
     const plafond = document.documentElement.scrollHeight - vue().hauteur * .5 - 24;
     if (boucle && m.at(-1) > plafond) {
@@ -150,7 +175,6 @@ for (const schema of document.querySelectorAll('[data-schema]')) {
       voile.setAttribute('y', -9999); voile.setAttribute('height', fin + 9999);
       groupe.setAttribute('mask', 'url(#acc-ligne-fin)');
     }
-    svg.classList.toggle('acc-ligne-contact', !!boucle);
     dessine();
   };
 
@@ -174,13 +198,6 @@ for (const schema of document.querySelectorAll('[data-schema]')) {
     const lJ = s[iJ];
     encre.setAttribute('d', jusqua(0, Math.min(l, lJ)));
     or.setAttribute('d', l > lJ ? jusqua(iJ, l) : '');
-    if (boucle) {
-      const { debut, finale, cx, cy, aE, R } = boucle;
-      const q = Math.min(1, Math.max(0, (l - s[debut]) / (s[finale] - s[debut])));
-      const arc = [];
-      for (let i = 0; i <= 48; i++) { const a = aE - q * 2 * Math.PI * i / 48; arc.push([cx + R * Math.cos(a), cy + R * Math.sin(a)]); }
-      part.setAttribute('d', q <= 0 ? '' : q >= 1 ? `M${cx - R} ${cy - R}h${2 * R}v${2 * R}h${-2 * R}Z` : `M${cx} ${cy}L${d(arc).slice(1)}Z`);
-    }
   };
 
   const plus_tard = () => { demande ||= requestAnimationFrame(dessine); };

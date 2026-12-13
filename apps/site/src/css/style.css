@@ -1181,7 +1181,6 @@ p + .film-donnees { margin-top: clamp(22px, 2.4vw, 2.125rem); }
 .acc-ligne .acc-ligne-or { stroke-width: 3; }
 .acc-ligne-trait.acc-ligne-or { stroke: var(--or); }
 .acc-ligne .acc-ligne-nuit { stroke: var(--traitn); }
-.acc-ligne-symbole { --lg: var(--or); }
 .acc-tete { padding: calc(4.25rem + env(safe-area-inset-top, 0px) + clamp(32px, 5vw, 5rem)) 0 clamp(36px, 5vw, 5rem); background: var(--papier2); border-bottom: 1px solid var(--trait); }
 .acc-tete .wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(16px, 2vw, 1.625rem); }
 .acc-tete .fil { margin-bottom: 0; }
