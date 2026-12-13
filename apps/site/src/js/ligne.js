@@ -146,16 +146,13 @@ for (const schema of document.querySelectorAll('[data-schema]')) {
         }
       };
       const pas3 = (a, b) => Math.max(12, Math.round(Math.hypot(b[0] - a[0], b[1] - a[1]) / 3));
-      if (petit) {
-        // no room between the screen edge and the title: the line loops back left over itself and runs into the bar from its start
-        const R = Math.max(14, (by - C[1]) * .42), xl = Math.max(4, Math.min(x - 16, rb.x - 6));
-        const A = [xl, by - R], B = [xl + R, by], elan = (A[1] - C[1]) * .3;
+      if (rb.x < C[0] + 28) {
+        // the bar starts under the symbol: the line loops back left over itself and ends on the very start of the bar
+        const R = Math.max(10, Math.min((by - C[1]) * .42, rb.x - 4)), A = [rb.x - R, by - R], B = [rb.x, by], elan = (A[1] - C[1]) * .3;
         courbe3(C, [C[0] + vx * elan, C[1] + vy * elan], [A[0], A[1] - R * .9], A, pas3(C, A), 7.7);
         courbe3(A, [A[0], A[1] + R * .55], [B[0] - R * .55, by], B, pas3(A, B), 8.3);
-        const bx = Math.max(B[0] + 12, rb.x + 16);
-        courbe3(B, [B[0] + (bx - B[0]) / 3, by], [B[0] + (bx - B[0]) * 2 / 3, by], [bx, by], pas3(B, [bx, by]), 9.1);
       } else {
-        const bx = Math.max(rb.x, C[0] + 28), elan = (by - C[1]) * .6 / vy;
+        const bx = rb.x, elan = (by - C[1]) * .6 / vy;
         courbe3(C, [C[0] + vx * elan, C[1] + vy * elan], [bx - Math.max(16, Math.abs(bx - C[0]) * .45), by], [bx, by], pas3(C, [bx, by]), 7.7);
       }
     }
