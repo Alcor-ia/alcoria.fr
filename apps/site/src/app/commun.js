@@ -72,7 +72,7 @@ export const ACCOMPAGNEMENT = [
   },
   {
     id: 'besoins',
-    titre: 'Ce dont votre entreprise a besoin',
+    titre: 'Différentes façons de vous accompagner',
     texte: "L'état des lieux nous donne les clés pour savoir comment l'IA peut bénéficier à votre entreprise. Voici les axes sur lesquels nous travaillerons ensemble.",
     branches: [
       { nom: 'La formation de vos équipes', texte: 'Des journées de formation, par groupes de 8 personnes.', icone: 'formation', chemin: 'formation-ia/', ancre: 'formation', voir: 'Découvrir nos formations' },
