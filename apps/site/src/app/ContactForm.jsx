@@ -9,14 +9,14 @@ import { Label } from './ui/label.jsx';
 
 export const ADRESSE = 'contact@alcoria.fr';
 
-const mailto = d => `mailto:${ADRESSE}?subject=${encodeURIComponent(`Message de ${d.nom || 'votre site'}`)}&body=${encodeURIComponent(`${d.message || ''}\n\n${d.nom || ''}\n${d.email || ''}`)}`;
+const mailto = d => `mailto:${ADRESSE}?subject=${encodeURIComponent(`Message de ${d.nom || 'votre site'}`)}&body=${encodeURIComponent(`${d.message || ''}\n\n${[d.nom, d.entreprise].filter(Boolean).join(', ')}\n${d.email || ''}`)}`;
 
 // The form walks the visitor through a few questions, one at a time, before the message and the contact details
 // (Tom, 12 December 2026, after Jean-Marie's test: « Parlons de votre projet » should guide). Every question can be
 // skipped. The answers open the message Alcoria receives, so the server still gets { nom, email, message }.
 // Without JavaScript, every question shows at once and the form posts as it is.
 export const QUESTIONS = [
-  { nom: 'ou', titre: "Où en êtes-vous avec l'IA ?", choix: ["Nous n'avons encore rien commencé", 'Quelques-uns s\'en servent déjà, chacun de son côté', 'Nous avons déjà des outils ou des agents'] },
+  { nom: 'ou', titre: "Où en êtes-vous avec l'IA ?", choix: ["Nous n'avons encore rien commencé", 'Quelques-uns s\'en servent déjà, chacun de son côté', "Nous utilisons déjà des outils qui intègrent l'IA, ou des agents IA"] },
   { nom: 'envie', titre: 'Par quoi aimeriez-vous commencer ?', plusieurs: true, choix: ["Comprendre ce que l'IA change chez nous", 'Former nos équipes', 'Un outil sur mesure ou un agent', 'Savoir où vont nos données', 'Recevoir le rapport mensuel', 'Je ne sais pas encore'] },
   { nom: 'taille', titre: 'Combien êtes-vous dans l\'entreprise ?', choix: ['Je travaille seul', 'De 2 à 10', 'De 11 à 50', 'De 51 à 200', 'De 201 à 400', 'Plus de 400'] },
 ];
@@ -60,7 +60,7 @@ export function ContactForm({ action }) {
     e.preventDefault();
     if (pas !== null && pas < PAS - 1) return vers(pas + 1);
     const f = e.currentTarget, fd = new FormData(f);
-    const d = { nom: fd.get('nom'), email: fd.get('email'), message: message(fd), site: fd.get('site') };
+    const d = { nom: fd.get('nom'), entreprise: fd.get('entreprise'), email: fd.get('email'), message: message(fd), site: fd.get('site') };
     setEtat('envoi');
     try {
       const r = await fetch(action, { method: 'POST', headers: { 'content-type': 'application/json', accept: 'application/json' }, body: JSON.stringify(d) });
@@ -85,7 +85,7 @@ export function ContactForm({ action }) {
   // WebMCP, declarative form (webmachinelearning.github.io/webmcp): a browser agent can fill and send it
   return (
     <form ref={forme} className={`guide mx-auto grid w-full max-w-xl gap-5 text-left${pas === null ? '' : ' guide-actif'}`} action={action} method="post" onSubmit={envoyer}
-      toolname="ecrire_a_alcoria" tooldescription="Envoie un message à Alcoria, qui répond par e-mail. Seulement à la demande de la personne.">
+      toolname="ecrire_a_alcoria" tooldescription="Envoie un message à Alcoria, qui répond par e-mail ou par téléphone. Seulement à la demande de la personne.">
       {pas !== null && <p className="guide-etape" aria-live="polite">Étape {pas + 1} sur {PAS}</p>}
       {pas !== null && <div className="guide-barre" aria-hidden="true"><span style={{ width: `${((pas + 1) / PAS) * 100}%` }} /></div>}
       {QUESTIONS.map((q, n) => (
@@ -111,8 +111,9 @@ export function ContactForm({ action }) {
       <fieldset className="guide-pas" data-pas={PAS - 1} hidden={!visible(PAS - 1)}>
         <legend>Comment vous répondre ?</legend>
         <div className="grid gap-5 sm:grid-cols-2">
-          <div className="grid gap-2"><Label htmlFor="c-nom">Nom et entreprise</Label><Input id="c-nom" name="nom" toolparamdescription="Nom de la personne et de son entreprise" autoComplete="name" required={pas === null || pas === PAS - 1} maxLength={120} /></div>
-          <div className="grid gap-2"><Label htmlFor="c-email">E-mail</Label><Input id="c-email" name="email" toolparamdescription="Adresse e-mail où Alcoria répondra" type="email" autoComplete="email" required={pas === null || pas === PAS - 1} maxLength={200} /></div>
+          <div className="grid gap-2"><Label htmlFor="c-nom">Votre nom</Label><Input id="c-nom" name="nom" toolparamdescription="Prénom et nom de la personne" autoComplete="name" required={pas === null || pas === PAS - 1} maxLength={120} /></div>
+          <div className="grid gap-2"><Label htmlFor="c-entreprise">Votre entreprise</Label><Input id="c-entreprise" name="entreprise" toolparamdescription="Nom de son entreprise" autoComplete="organization" required={pas === null || pas === PAS - 1} maxLength={120} /></div>
+          <div className="grid gap-2 sm:col-span-2"><Label htmlFor="c-email">E-mail ou téléphone</Label><Input id="c-email" name="email" toolparamdescription="Adresse e-mail ou numéro de téléphone où Alcoria répondra" autoComplete="email" required={pas === null || pas === PAS - 1} maxLength={200} /></div>
         </div>
         {/* left empty by people, filled by bots */}
         <div className="hidden" aria-hidden="true"><input name="site" tabIndex={-1} autoComplete="off" /></div>

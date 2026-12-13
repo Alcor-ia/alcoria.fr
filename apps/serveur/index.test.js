@@ -41,6 +41,10 @@ test('ne sort pas du dossier du site', async () => {
 test('vérifie les champs', () => {
   expect(lireMessage(bon)).toEqual(bon);
   expect(lireMessage({ ...bon, email: 'pas-un-mail' }).erreur).toBe('email');
+  expect(lireMessage({ ...bon, email: '06 12 34 56 78' }).email).toBe('06 12 34 56 78');
+  expect(lireMessage({ ...bon, email: '+33 6 12 34 56 78' }).erreur).toBeUndefined();
+  expect(lireMessage({ ...bon, email: '1234' }).erreur).toBe('email');
+  expect(lireMessage({ ...bon, entreprise: 'Atelier Rive' }).nom).toBe(`${bon.nom}, Atelier Rive`);
   expect(lireMessage({ ...bon, message: ' ' }).erreur).toBe('message');
   expect(lireMessage({ ...bon, site: 'http://spam' }).robot).toBe(true);
 });
