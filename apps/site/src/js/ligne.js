@@ -1,6 +1,6 @@
-// The line of the accompaniment (Accompagnement.jsx), drawn by hand instead of the straight CSS line: it leaves the
-// foot of the curve under the scene, runs down the steps with a slight wobble (none where it meets a point, the
-// reader's curve or the scene's curve), ink until the reader's curve joins it, gold from there on. On the landing it
+// The line of the accompaniment (Accompagnement.jsx), drawn by hand instead of the straight CSS line: it fades in
+// beside the first title, runs down the steps with a slight wobble (none where it meets a point or the
+// reader's curve), ink until the reader's curve joins it, gold from there on. On the landing it
 // then goes down into the contact, winds once round the Alcoria symbol and runs into the progress bar of the form.
 // Elsewhere it fades under the last step. The scroll draws it and it never rewinds; under reduced motion it is
 // drawn whole. Its colours and widths are those of css/style.css (.acc-ligne).
@@ -43,17 +43,21 @@ const rayons = contour();
 
 for (const schema of document.querySelectorAll('[data-schema]')) {
   const pas = [...schema.querySelectorAll(':scope > .acc-pas')];
-  const descente = schema.querySelector('.acc-descente-fond'), montee = schema.querySelector('.acc-montee');
+  const descente = schema.querySelector('.acc-depart'), montee = schema.querySelector('.acc-montee');
   if (!descente || !montee || pas.length < 3) continue;
   const immobile = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const contact = document.querySelector('#contact');
   schema.classList.add('acc-ligne-js');
 
   const svg = el('svg', { class: 'acc-ligne', 'aria-hidden': 'true' });
-  const masque = el('mask', { id: 'acc-ligne-fin', maskUnits: 'userSpaceOnUse' }, svg);
+  const masque = el('mask', { id: 'acc-ligne-fin', maskUnits: 'userSpaceOnUse', x: -9999, y: -9999, width: 199999, height: 999999 }, svg);
   const degrade = el('linearGradient', { id: 'acc-ligne-fondu', gradientUnits: 'userSpaceOnUse', x1: 0, x2: 0 }, svg);
   el('stop', { offset: 0, 'stop-color': '#fff' }, degrade);
   el('stop', { offset: 1, 'stop-color': '#000' }, degrade);
+  const aube = el('linearGradient', { id: 'acc-ligne-aube', gradientUnits: 'userSpaceOnUse', x1: 0, x2: 0 }, svg);
+  el('stop', { offset: 0, 'stop-color': '#000' }, aube);
+  el('stop', { offset: 1, 'stop-color': '#fff' }, aube);
+  const debutVoile = el('rect', { x: -9999, width: 99999, fill: 'url(#acc-ligne-aube)' }, masque);
   const voile = el('rect', { x: -9999, width: 99999, fill: 'url(#acc-ligne-fondu)' }, masque);
   const groupe = el('g', {}, svg);
   const pisteEncre = el('path', { class: 'acc-ligne-piste' }, groupe);
@@ -69,10 +73,11 @@ for (const schema of document.querySelectorAll('[data-schema]')) {
   const page = r => ({ x: r.left + scrollX, y: r.top + scrollY, l: r.width, h: r.height, b: r.bottom + scrollY, d: r.right + scrollX });
 
   const construit = () => {
-    const rd = page(descente.getBoundingClientRect()), rm = page(montee.getBoundingClientRect());
+    const rd = page(descente.getBoundingClientRect()), titre = pas[0].querySelector('.acc-txt')?.getBoundingClientRect(), rm = page(montee.getBoundingClientRect());
+    if (titre) rd.b = Math.min(rd.b, titre.top + scrollY);
     const x = rd.x, petit = innerWidth < 700, amp = petit ? 1.6 : 2.2;
     const points = [...schema.querySelectorAll('.acc-point')].map(p => { const r = p.getBoundingClientRect(); return r.top + scrollY + r.height / 2; });
-    const ancres = [rd.b, rm.b, ...points];
+    const ancres = [rm.b, ...points];
     const barre = contact?.querySelector('.guide-barre');
     const rb = barre && barre.offsetParent && page(barre.getBoundingClientRect());
     const dernier = page(pas.at(-1).getBoundingClientRect());
@@ -134,14 +139,17 @@ for (const schema of document.querySelectorAll('[data-schema]')) {
     if (iN > 0) {
       pistePapier.setAttribute('d', d(pts.slice(iJ, iN + 1)));
       pisteNuit.setAttribute('d', d(pts.slice(iN)));
-      groupe.removeAttribute('mask');
+      voile.setAttribute('y', rd.b + 80); voile.setAttribute('height', 999999);
+      degrade.setAttribute('y1', 1e7); degrade.setAttribute('y2', 1e7 + 1);
     } else {
       pistePapier.setAttribute('d', d(orPts));
       pisteNuit.setAttribute('d', '');
       degrade.setAttribute('y1', fin - 96); degrade.setAttribute('y2', fin);
-      voile.setAttribute('y', -9999); voile.setAttribute('height', fin + 9999);
-      groupe.setAttribute('mask', 'url(#acc-ligne-fin)');
+      voile.setAttribute('y', rd.b + 80); voile.setAttribute('height', fin - rd.b - 80);
     }
+    aube.setAttribute('y1', rd.b); aube.setAttribute('y2', rd.b + 80);
+    debutVoile.setAttribute('y', rd.b - 10); debutVoile.setAttribute('height', 90);
+    groupe.setAttribute('mask', 'url(#acc-ligne-fin)');
     svg.classList.toggle('acc-ligne-contact', !!boucle);
     for (const [p, a, b] of [[encre, 0, s[iJ]], [or, s[iJ], s.at(-1)]]) p.style.strokeDasharray = `${b - a} ${b - a + 9999}`;
     dessine();

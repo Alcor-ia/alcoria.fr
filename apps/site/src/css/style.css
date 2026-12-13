@@ -1106,18 +1106,14 @@ p + .film-donnees { margin-top: clamp(22px, 2.4vw, 2.125rem); }
 .acc-pas:last-child::after { -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 6rem), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 6rem), transparent); }
 
 /* the scene of AI in the world (3d/scenes/big-bang.js) lives on the paper: a transparent canvas, no panel. Its edges melt into the page,
-   so a video whose paper is one shade off shows no rectangle. The line of the schema starts inside the scene, on
-   the ink line that leaves the foot of the form: the scene is cut at --p, and from there an ink curve (.acc-descente,
-   the shape of .acc-montee) carries the line to the left, where it goes down from --d. --xg is where the foot stands. */
+   so a video whose paper is one shade off shows no rectangle. The line of the schema starts under it, at --d
+   (.acc-depart), and fades in there. */
 .acc-origine { --hb: 100cqw; --wb: 100cqw; --xg: 50cqw; --p: calc(var(--hb) * .85); --d: calc(var(--hb) + var(--e2) * .7); }
 .acc-bang { width: var(--wb); height: var(--hb); margin: 0 0 0 calc(-1 * var(--pg)); }
 .acc-bang .scene { width: 100%; height: 100%; background-color: transparent;
-  -webkit-mask-image: linear-gradient(transparent, #000 7%, #000 85%, transparent 85%), linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(transparent, #000 7%, #000 85%, transparent 85%), linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); mask-composite: intersect; }
-.acc-descente { position: absolute; left: var(--xi); top: calc(var(--p) - 1px); width: calc(var(--xg) - var(--xi)); height: calc(var(--d) - var(--p) + 1px); overflow: visible; clip-path: inset(0 -4px calc((1 - var(--f)) * 100%) -4px); }
-.acc-descente path { fill: none; stroke: var(--encre); stroke-width: 2; }
-.acc-descente-fond { clip-path: none; }
-.acc-descente-fond path { stroke: var(--trait); }
+  -webkit-mask-image: linear-gradient(transparent, #000 7%, #000 76%, transparent 88%), linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(transparent, #000 7%, #000 76%, transparent 88%), linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); mask-composite: intersect; }
+.acc-depart { position: absolute; left: var(--xi); top: var(--d); }
 
 .acc-vous { --bas: calc(var(--lq) / 2 - var(--fp) * .75); }
 .acc-point { --haut: clamp(56px, 5vw, 5rem); }
