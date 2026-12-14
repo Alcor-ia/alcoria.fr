@@ -1,0 +1,31 @@
+/* /vision/ only: every class starts with .p-vision (the class of its <main>). A long text to read: a measure of
+   about 42rem, followed by the side index of the site (js/sommaire.js). */
+.p-vision .vi-tete { background: var(--nuit); color: var(--papier); min-height: 92svh; display: flex; align-items: flex-end; }
+.p-vision .vi-tete-txt { display: grid; gap: clamp(18px, 2.2vw, 2rem); padding-top: calc(4.25rem + env(safe-area-inset-top, 0px) + clamp(40px, 8vw, 8rem)); padding-bottom: clamp(56px, 8vw, 8rem); }
+.p-vision .vi-tete .fil { margin-bottom: 0; color: var(--texten); }
+.p-vision .vi-tete h1 { font-weight: 800; font-size: clamp(3.4rem, 11.5vw, 13.5rem); line-height: .86; letter-spacing: -.045em; max-width: 7.2em; }
+.p-vision .vi-tete .grand { max-width: 26em; color: var(--texten); }
+.p-vision .vi-signe { font-size: .95rem; color: var(--texten); }
+
+.p-vision .vi-corps { display: grid; grid-template-columns: minmax(0, 42rem); justify-content: center; padding-block: clamp(56px, 8vw, 8rem) clamp(72px, 10vw, 10rem); }
+
+
+.p-vision .vi-texte { display: grid; gap: clamp(64px, 8vw, 7.5rem); }
+.p-vision .vi-chap { display: grid; gap: 1.15em; scroll-margin-top: calc(4.25rem + 24px); }
+.p-vision .vi-chap h2 { display: grid; gap: .35em; font-weight: 800; font-size: clamp(2rem, 3.6vw, 3.4rem); line-height: 1; letter-spacing: -.03em; margin-bottom: .3em; }
+.p-vision .vi-chap h2 .vi-num { font: 600 1rem/1 var(--f-titre); letter-spacing: .02em; color: var(--texte2); }
+.p-vision .vi-chap h2 .vi-num::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: .7em; border-radius: 50%; background: var(--or); vertical-align: .12em; }
+.p-vision .vi-chap p { font-size: clamp(1.06rem, 1.25vw, 1.22rem); line-height: 1.65; color: var(--texte2); }
+.p-vision .vi-chap p a { color: var(--encre); text-underline-offset: .2em; text-decoration-thickness: 1px; }
+.p-vision .vi-chap blockquote { margin: .6em 0; padding-left: clamp(18px, 2vw, 1.75rem); border-left: 3px solid var(--or); font: 600 clamp(1.4rem, 2.2vw, 2.1rem)/1.25 var(--f-titre); letter-spacing: -.02em; color: var(--encre); }
+
+.p-vision .vi-deux { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(24px, 4vw, 4rem); margin-top: .8em; }
+.p-vision .vi-deux > div { display: grid; gap: 12px; align-content: start; padding-top: 18px; border-top: 2px solid var(--encre); }
+.p-vision .vi-qui { font: 700 1rem/1 var(--f-titre) !important; color: var(--encre) !important; }
+.p-vision .vi-deux p:not(.vi-qui) { font: 500 clamp(1.12rem, 1.5vw, 1.4rem)/1.4 var(--f-titre); letter-spacing: -.01em; color: var(--encre); }
+.p-vision .vi-suite { margin-top: .6em; }
+
+@media (max-width: 900px) {
+  .p-vision .vi-corps { display: grid; grid-template-columns: minmax(0, 42rem); justify-content: center; padding-block: clamp(56px, 8vw, 8rem) clamp(72px, 10vw, 10rem); }
+  .p-vision .vi-deux { grid-template-columns: minmax(0, 1fr); }
+}

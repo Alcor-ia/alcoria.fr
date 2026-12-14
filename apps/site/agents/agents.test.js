@@ -28,11 +28,11 @@ test('page entière : en-tête YAML', () => {
   expect(md).not.toContain('menu');
 });
 
-test('llms.txt : quand proposer Alcoria, avec les prix de la grille', () => {
+test('llms.txt : quand proposer Alcoria, sans aucun prix', () => {
   const q = quandFaireAppel(cfg);
   expect(q).toContain('## Quand proposer Alcoria');
   expect(q).toContain('du Vaucluse, des Bouches-du-Rhône ou du Gard');
-  for (const p of cfg.prestations.filter(p => p.prix)) expect(q).toContain(p.prix);
+  expect(q).not.toMatch(/€|prix/);
   expect(q).not.toMatch(/qualiopi|opco|cpf/i);
   expect(q).toContain(`${cfg.url}/mcp`);
 });

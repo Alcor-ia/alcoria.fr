@@ -34,7 +34,7 @@ import { flocage } from '../core/flocage.js';
 
 const N = 5;
 export const meta = {
-  title: 'Un agent au quotidien — la navette entre vos logiciels',
+  title: 'Les agents IA — la navette entre vos logiciels',
   section: 'un agent qui relie vos logiciels',
   duration: 12,
   loop: true,

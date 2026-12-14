@@ -5,17 +5,21 @@
 //                          (iPhone in Low Power Mode). Not AVIF: Safari shows animated AVIF as a still image
 //                          on some iPhones and decodes it slowly on others.
 //   public/p/<scene>.webp  the poster: frame 0 of the loop, so the video replaces it on the very same image
+//   public/p/<scene>.repos.webp  only when the loop starts on an empty stage (meta.repos, a time): the still shown
+//                          under reduced motion, where the poster would stay for good
 // The loop starts at meta.poster. The film grain of the live scenes is left out: invisible at phone size, it
 // made every frame different and the encoder smeared the image to keep the weight down.
 // meta.video can set { w, h } (render size), zoom (the camera's, live scene included), recadre ('w:h', a centred crop for the video and the WebP, then
-// scaled to taille 'w:h') and fond (the colour of the page behind a transparent scene: a video has no alpha).
+// scaled to taille 'w:h'), fond (the colour of the page behind a transparent scene: a video has no alpha) and fige
+// ([from, to], two times of the loop between which the scene stands still: one image is rendered and repeated, which
+// weighs next to nothing in the video and the WebP, however long it lasts).
 //   bun tools/rendu-scene.js introuvable                 everything
 //   bun tools/rendu-scene.js introuvable --images 0,2.5,5 stills only, in .rendu/<scene>/ (quick check)
 //   bun tools/rendu-scene.js introuvable --encoder       encode again from the frames already rendered
 //   bun tools/rendu-scene.js offre-suivi --format carre  the computer version of a slot that is not 16:9
 //                          (src/js/formats.js): <scene>.carre.mp4, .webp and poster, the poster rendered larger
 // Needs ffmpeg (libx264, libwebp). Chromium: CHROME_PATH, like tools/test-ecrans.js.
-import { mkdirSync, writeFileSync, rmSync } from 'node:fs';
+import { mkdirSync, writeFileSync, rmSync, symlinkSync } from 'node:fs';
 import path from 'node:path';
 import { chromium } from 'playwright';
 import { FORMATS } from '../src/js/formats.js';
@@ -75,8 +79,13 @@ if (images) {
   const k = Math.round((meta.poster || 0) * FPS);   // the loop starts on the poster's pose, so the swap shows no jump
   mkdirSync(dir, { recursive: true });
   const t0 = Date.now();
+  const [de, a] = meta.video?.fige || [];
+  let fige = null;
   for (let i = 0; i < n; i++) {
-    writeFileSync(path.join(dir, `${String(i).padStart(4, '0')}.png`), await image(((k + i) % n) / FPS));
+    const t = ((k + i) % n) / FPS, f = `${String(i).padStart(4, '0')}.png`;
+    if (t >= de && t < a && fige) { symlinkSync(fige, path.join(dir, f)); continue; }
+    writeFileSync(path.join(dir, f), await image(t));
+    if (t >= de && t < a) fige = f;
     if (i % 30 === 0) process.stdout.write(`\r${nom} : ${i}/${n} images (${Math.round((Date.now() - t0) / 1000)} s)`);
   }
   console.log(`\n${dir}`);
@@ -98,7 +107,7 @@ function encode() {
   const fond = reglage.fond ? `color=c=${reglage.fond}:s=${W}x${H}:r=${FPS}[f];[f][0:v]overlay=shortest=1,` : '';
   const mp4 = `public/v/${sortie}.mp4`;
   ff(...entree, ...(fond ? ['-filter_complex', `${fond}${cadre}`] : ['-vf', cadre]),
-    '-c:v', 'libx264', '-profile:v', 'high', '-preset', 'veryslow', '-crf', '26', '-maxrate', '1600k', '-bufsize', '3200k', '-g', String(FPS * 2),
+    '-c:v', 'libx264', '-profile:v', 'high', '-preset', 'veryslow', '-crf', '26', '-maxrate', '1600k', '-bufsize', '3200k', '-g', String(reglage.fige ? 99999 : FPS * 2),
     '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv', '-movflags', '+faststart', '-an', mp4);
   // 15 images a second and 960 pixels wide: the WebP is decoded by the processor, not the video chip
   const anim = `public/a/${sortie}.webp`;
@@ -106,5 +115,11 @@ function encode() {
   ff(...entree, '-filter_complex', `${fond}fps=15,${petit}`, '-c:v', 'libwebp_anim', '-lossless', '0', '-quality', '62', '-compression_level', '6', '-loop', '0', anim);
   const poster = `public/p/${sortie}.webp`;
   ff('-i', F ? path.join(tmp, 'poster.png') : path.join(dir, '0000.png'), '-c:v', 'libwebp', '-quality', '82', poster);
-  for (const f of [mp4, anim, poster]) console.log(`${f} (${Math.round(Bun.file(f).size / 1024)} ko)`);
+  const sorties = [mp4, anim, poster];
+  if (metaScene.repos != null && !F) {
+    const n = Math.round(metaScene.duration * FPS), i = ((Math.round((metaScene.repos - (metaScene.poster || 0)) * FPS) % n) + n) % n;
+    sorties.push(`public/p/${nom}.repos.webp`);
+    ff('-i', path.join(dir, `${String(i).padStart(4, '0')}.png`), '-c:v', 'libwebp', '-quality', '82', sorties[3]);
+  }
+  for (const f of sorties) console.log(`${f} (${Math.round(Bun.file(f).size / 1024)} ko)`);
 }

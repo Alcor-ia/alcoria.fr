@@ -4,11 +4,18 @@ import './nav.js';
 import './webmcp.js';
 import './sommaire.js';
 import './frise.js';
+import './schema.js';
+import './ligne.js';
+import './cartes.js';
 import './agent-schema.js';
 import './demo-echelle.js';
 import './faq.js';
 import './film.js';
 import { formatDe } from './formats.js';
+import { SEUILS, entier } from './debut.js';
+import { eclat } from './eclat.js';
+
+document.documentElement.classList.add('js');
 
 // the contact form becomes interactive (React) only when its section comes near
 const ile = document.querySelector('[data-ile]');
@@ -35,7 +42,7 @@ const differes = document.querySelectorAll('[data-poster]');
 if (differes.length) {
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return;
-    e.target.style.backgroundImage = e.target.dataset.poster; io.unobserve(e.target);
+    e.target.style.backgroundImage = (reduced && e.target.dataset.repos) || e.target.dataset.poster; io.unobserve(e.target);
     if (e.target.dataset.posterFormat) e.target.style.setProperty('--pf', e.target.dataset.posterFormat);
   }), { rootMargin: '200% 0px' });
   differes.forEach(el => io.observe(el));
@@ -70,11 +77,13 @@ function videos(slots) {
     if (v.dataset.anim === 'oui' || !v.isConnected) return; v.dataset.anim = 'oui';
     const img = new Image(); img.className = 'vid'; img.alt = ''; img.decoding = 'async';
     img.src = v.dataset.animSrc;
-    img.decode().then(() => {
+    const pose = () => {
       if (!v.isConnected) return;
       v.parentElement.appendChild(img); visible.delete(v); v.pause(); v.removeAttribute('src'); v.load(); v.remove();
-      requestAnimationFrame(() => img.classList.add('on'));
-    }).catch(() => {});
+      requestAnimationFrame(() => { img.classList.add('on'); img.depuis = performance.now(); });
+    };
+    // Safari can reject decode() of a large animated WebP that still plays once in the page
+    img.decode().then(pose, () => img.complete && img.naturalWidth ? pose() : img.addEventListener('load', pose, { once: true }));
   };
   const tryPlay = v => {
     if (!v.src || !v.isConnected || document.hidden) return;
@@ -112,13 +121,24 @@ function videos(slots) {
     const v = e.target;
     if (e.isIntersecting) { visible.add(v); tryPlay(v); } else { visible.delete(v); v.pause(); }
   }), { threshold: 0.01 });
+  // data-debut: nothing plays before the whole slot is on screen; from then on it behaves like the others
+  const enAttente = new Set();
+  const part = v => { if (!enAttente.delete(v)) return; debut.unobserve(v); seen.observe(v); };
+  const debut = new IntersectionObserver(es => es.forEach(e => { if (entier(e)) part(e.target); }), { threshold: SEUILS });
+  // the same check from the box itself: inside an embedding frame or on some WebKit builds the observer never reports the full ratio
+  const verifie = () => enAttente.forEach(v => {
+    const r = v.getBoundingClientRect(), h = innerHeight;
+    if (r.height && ((r.top >= -2 && r.bottom <= h + 2) || Math.min(r.bottom, h) - Math.max(r.top, 0) >= h * .8)) part(v);
+  });
+  for (const ev of ['scroll', 'resize', 'touchend']) addEventListener(ev, verifie, { passive: true });
   for (const el of slots) {
     const v = document.createElement('video');
     // iOS plays inline and without a tap only if these are set before the source
     v.setAttribute('muted', ''); v.muted = true; v.defaultMuted = true;
     v.setAttribute('playsinline', ''); v.setAttribute('webkit-playsinline', ''); v.playsInline = true;
     v.setAttribute('loop', ''); v.loop = true;
-    v.setAttribute('autoplay', '');
+    const attend = el.hasAttribute('data-debut');
+    if (!attend) v.setAttribute('autoplay', '');
     v.setAttribute('preload', 'auto'); v.disablePictureInPicture = true;
     v.setAttribute('disableremoteplayback', ''); v.setAttribute('aria-hidden', 'true'); v.tabIndex = -1;
     const f = formatDe(el);
@@ -129,13 +149,35 @@ function videos(slots) {
     for (const ev of ['loadedmetadata', 'canplay']) v.addEventListener(ev, () => { if (visible.has(v) && v.paused) tryPlay(v); });
     v.addEventListener('error', () => repli(v));
     el.appendChild(v); vids.push(v);
-    near.observe(v); seen.observe(v);
+    near.observe(v);
+    if (attend) { enAttente.add(v); debut.observe(v); } else seen.observe(v);
   }
   // a tap also starts what is on screen (a browser that refused autoplay for another reason)
   const kick = () => visible.forEach(v => { if (v.paused) tryPlay(v); });
   for (const ev of ['touchend', 'click', 'scroll']) addEventListener(ev, kick, { passive: true });
   addEventListener('couche', () => vids.forEach(v => visible.has(v) ? tryPlay(v) : v.pause()));
   document.addEventListener('visibilitychange', () => document.hidden ? vids.forEach(v => v.pause()) : kick());
+}
+
+// a slot whose scene bursts over the whole window (data-eclat, js/eclat.js) and plays as a video: the burst follows
+// the time of the video; of the animated WebP only the moment it was shown is known, and its loop lasts as long
+function eclats(slots) {
+  if (reduced) return;
+  for (const el of slots.filter(el => el.dataset.eclat)) {
+    const e = eclat(el);
+    let vu = false, tourne = false;
+    const temps = () => {
+      const m = el.querySelector('.vid.on');
+      if (!m) return -1;
+      if (m.tagName === 'VIDEO') return m.paused ? -1 : m.currentTime;
+      return m.depuis ? (performance.now() - m.depuis) / 1000 % e.boucle : -1;
+    };
+    const suit = () => {
+      if (!vu) { tourne = false; e.passe(-1, false); return; }
+      e.passe(temps(), true); requestAnimationFrame(suit);
+    };
+    new IntersectionObserver(es => { vu = es.at(-1).isIntersecting; if (vu && !tourne) { tourne = true; requestAnimationFrame(suit); } }).observe(el);
+  }
 }
 
 // what is not on the first screen starts once the page has loaded: the first paint does not wait for it
@@ -151,8 +193,8 @@ const enDirect = () => { activerPlonge(); import('./scenes3d.js'); };
 // nor a scene the scroll drives
 const premiers = slots.filter(el => !el.dataset.poster && !el.hasAttribute('data-plein') && !el.hasAttribute('data-layer') && !el.closest('[data-scrub]'));
 const autres = slots.filter(el => !premiers.includes(el));
-if (force === '0' || (force !== '1' && (coarse || modeste()))) apresChargement(() => videos(slots));
+if (force === '0' || (force !== '1' && (coarse || modeste()))) apresChargement(() => { videos(slots); eclats(slots); });
 else {
   videos(premiers);
-  apresChargement(() => { if (force !== '1' && sansGPU()) videos(autres); else enDirect(); });
+  apresChargement(() => { if (force !== '1' && sansGPU()) { videos(autres); eclats(autres); } else enDirect(); });
 }

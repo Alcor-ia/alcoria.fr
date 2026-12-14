@@ -7,11 +7,14 @@ import { DEFINITIONS } from './commun.js';
 export const OFFRES = [
   { nom: "L'audit", chemin: 'audit/', ancre: 'audit', texte: "Nous regardons vos tâches pour repérer où l'IA peut aider." },
   { nom: 'La formation', chemin: 'formation-ia/', ancre: 'formation', texte: 'De la première découverte à la pratique sur les outils que vous aurez choisis.' },
-  { nom: 'Les outils sur mesure', chemin: 'outils-sur-mesure/', ancre: 'outils', texte: "Un logiciel fait pour votre métier, où des agents d'IA font l'essentiel du travail." },
-  { nom: 'Un agent au quotidien', chemin: 'agent-ia/', ancre: 'outils', texte: 'Branché sur vos logiciels, il répond à vos clients ou suit vos commandes.' },
+  { nom: 'Vos outils sur mesure', chemin: 'outils-sur-mesure/', ancre: 'outils', texte: "Un logiciel fait pour votre métier, où des agents d'IA prennent les tâches répétitives." },
+  { nom: 'Les agents IA', chemin: 'agent-ia/', ancre: 'outils', texte: 'Dans vos logiciels, ils répondent à vos clients ou suivent vos commandes.' },
   { nom: 'Le rapport mensuel', chemin: 'suivi-ia/', ancre: 'suivi', texte: DEFINITIONS.rapport },
   { nom: 'Vos données', chemin: 'donnees-ia/', ancre: 'donnees', texte: 'Nous vous aidons à décider ce qui part vers une IA en ligne, et ce qui reste chez vous.' },
 ];
+
+// the page of the menu's « L'offre »: the accompaniment as one drawing (Accompagnement.jsx), first line of the panel
+export const ACCOMPAGNER = { nom: 'Notre accompagnement', chemin: 'accompagnement/', ancre: 'offre', texte: "De l'audit au rapport mensuel, à votre rythme." };
 
 // standalone pages of public/demo/, always built; both are invented, and each demo says so itself
 export const DEMOS = [
@@ -25,7 +28,7 @@ export const RUBRIQUES = [
   { nom: 'Exemples', hub: 'exemples', chemin: 'exemples/', texte: 'Des skills fabriqués pendant la formation.' },
 ];
 
-const TOUT = [...OFFRES, ...DEMOS, ...RUBRIQUES];
+const TOUT = [ACCOMPAGNER, ...OFFRES, ...DEMOS, ...RUBRIQUES];
 
 /** { href, nom, texte } of a page of this list, from a page whose way back to the root is B. An offer page that this
     build does not have falls back to its section of the landing; a hub without pages gives null.

@@ -1,6 +1,6 @@
 # Stratégie SEO et AEO d'Alcoria
 
-**Mise à jour du 7 décembre 2026 (Tom).** Le blog, les guides, les fiches de formation et les pages métiers sont en pause (`enPause` dans `apps/site/site.config.json`) : l'offre et les livrables d'abord, le SEO plus tard. Seule la rubrique « Exemples » est construite. Ce document reste le plan à reprendre à leur retour ; ses dates ne tiennent plus. Retirés de ce plan : le guide sur le financement (aucun financement n'est mentionné, nulle part : ni OPCO, ni CPF, ni Qualiopi), le coaching, l'atelier de 3 h, la direction IA externalisée et la page `/tarifs/`. Les prix se lisent sur l'accueil (`/#prix`) et sur chaque page d'offre.
+**Mise à jour du 7 décembre 2026 (Tom).** Le blog, les guides, les fiches de formation et les pages métiers sont en pause (`enPause` dans `apps/site/site.config.json`) : l'offre et les livrables d'abord, le SEO plus tard. Seule la rubrique « Exemples » est construite. Ce document reste le plan à reprendre à leur retour ; ses dates ne tiennent plus. Retirés de ce plan : le guide sur le financement (aucun financement n'est mentionné, nulle part : ni OPCO, ni CPF, ni Qualiopi), le coaching, l'atelier de 3 h, la direction IA externalisée et la page `/tarifs/`. Le site n'affiche aucun prix (Tom, 13 décembre 2026).
 
 3 décembre 2026. À lire avec `mots-cles.md` (la carte des requêtes), `programmatique.md`, `aeo-suivi.md` et `calendrier.md`.
 La technique (balises, JSON-LD, robots.txt, llms.txt, sitemap, IndexNow) est tranchée dans `/mnt/project-files/site-alcoria-final/seo/recherche-skills.md`, sections 3.1 à 3.6. Ce document ne la répète pas.
@@ -85,7 +85,7 @@ Règles :
 ### Profils tiers, par ordre
 | # | Profil | Quand | Ce qu'on y met | Pourquoi |
 |---|---|---|---|---|
-| 1 | Page LinkedIn entreprise + profils de Tom et Gabriel | Semaine 1 | Description d'une phrase, site, zone, prestations, lien vers les prix (`/#prix`) | Perplexity cite surtout les pages entreprise, ChatGPT surtout les posts (`ai-seo`, référence linkedin-ai-citations) ; c'est le canal existant de Gabriel |
+| 1 | Page LinkedIn entreprise + profils de Tom et Gabriel | Semaine 1 | Description d'une phrase, site, zone, prestations | Perplexity cite surtout les pages entreprise, ChatGPT surtout les posts (`ai-seo`, référence linkedin-ai-citations) ; c'est le canal existant de Gabriel |
 | 2 | Google Business Profile, en zone de service (adresse masquée si pas de local recevant du public) | Dès SIREN + adresse | Catégorie principale à choisir dans l'interface GBP parmi les catégories de conseil et de formation (la liste française n'a pas été vérifiée ici), services avec prix de la grille, zone = 3 départements, photos réelles, posts | Pack local, AI Overviews, Gemini |
 | 3 | Bing Places (import depuis GBP) + Bing Webmaster Tools | Le même jour que GBP | Identique à GBP | Index de ChatGPT et Copilot (recherche-skills.md 3.3) |
 | 4 | Apple Business Connect | Mois 1 | Identique | Plans et Siri, coût nul |
@@ -102,7 +102,7 @@ Programme « Ambassadeurs IA » de l'État : l'appel à manifestation d'intérê
 
 ### Ce que les IA doivent pouvoir lire sur le site
 - Une page `/a-propos/` qui répond en texte à : qui, où, depuis quand, quoi, combien, pour qui, qui ne pas viser.
-- Les prix en texte sur l'accueil (`/#prix`) et sur chaque page d'offre, dits « prix d'exemple » et « à partir de ».
+- Retiré : aucun prix sur le site (Tom, 13 décembre 2026).
 - Les faits vérifiables des fondateurs, formulés comme dans `product-marketing.md`, identiques partout.
 - Chaque page et chaque H2 commence par la réponse (recherche-skills.md 3.3).
 - Le premier relevé AEO (`aeo-suivi.md`) sert de point zéro avant toute publication.

@@ -47,7 +47,6 @@ Nous signons un accord de confidentialité dès le départ. Nous respectons le c
 ## Questions fréquentes
 
 ### Combien coûte la formation ?
-Le prix d'une journée, donné en exemple, est sur la page [La formation](/formation-ia/#prix).
 
 ### Combien de personnes par groupe ?
 Huit personnes au plus.

@@ -1,7 +1,8 @@
-import { Tete, Bloc, Voisins, Prix, Suite, Fin, lien } from './Offre.jsx';
+import { Tete, Bloc, Voisins, Suite, Fin, lien } from './Offre.jsx';
 import { Frise } from './Frise.jsx';
 import { Faq } from './Faq.jsx';
 import { Marque } from './Marque.jsx';
+import { Bande, fournisseurs, outilsIA } from './Logos.jsx';
 import { DEFINITIONS } from './commun.js';
 
 // Sources of the facts:
@@ -42,7 +43,16 @@ export function Page({ B, pages }) {
         <Frise B={B} etapes={ETAPES} courte colonnes={5} />
       </Bloc>
 
-      <Bloc id="metiers" nom="Par métier" fond large titre={<>Des exemples pris dans votre&nbsp;métier</>}>
+      <Bloc id="ia" nom="Vos IA" fond large titre={<>Les IA que vous utilisez peut-être&nbsp;déjà</>} dessous={
+        <div className="logiciels-bandes">
+          <Bande B={B} nom="Fournisseurs d'IA" items={fournisseurs} noms />
+          <Bande B={B} nom="Outils d'IA" items={outilsIA} />
+        </div>
+      }>
+        <p>Nous vous apprenons à en tirer le meilleur, ou choisissons ensemble celles qui conviennent à votre&nbsp;entreprise.</p>
+      </Bloc>
+
+      <Bloc id="metiers" nom="Par métier" large titre={<>Des exemples pris dans votre&nbsp;métier</>}>
         <ul className="p-formation-metiers">
           <li><h3>Développeurs</h3><p>Coder avec <Marque B={B} nom="claude">Claude&nbsp;Code</Marque> et écrire les tests qui vérifient les&nbsp;agents.</p></li>
           <li><h3>RH</h3><p>Rédiger ses mails et planifier ses réunions depuis l'IA, reliée à <Marque B={B} nom="outlook">Outlook</Marque>.</p></li>
@@ -50,7 +60,7 @@ export function Page({ B, pages }) {
         </ul>
       </Bloc>
 
-      <Bloc id="questions" nom="Questions" titre={<>Vos questions sur la&nbsp;formation</>}>
+      <Bloc id="questions" nom="Questions" fond titre={<>Vos questions sur la&nbsp;formation</>}>
         <Faq questions={[
           { q: "Qu'est-ce qu'un skill ?", r: <>
             <p id="skill">{DEFINITIONS.skill} Chacun fabrique le sien avec nous pendant la journée, c'est&nbsp;compris.</p>
@@ -68,12 +78,8 @@ export function Page({ B, pages }) {
 
       <Voisins B={B} pages={pages} vers={['exemples/', 'audit/', 'donnees-ia/', 'suivi-ia/']} />
 
-      <Prix B={B}
-        lignes={[
-          ['Une journée de formation', <>Pour un groupe de 8 personnes au plus, que nous venions à un ou à deux. Le skill de chacun est&nbsp;compris.</>, 'formation-intra'],
-        ]} />
 
-      <Suite href={outils}>Puis nous fabriquons vos&nbsp;outils</Suite>
+      <Suite href={outils}>Vos outils sur mesure et vos agents</Suite>
 
       <Fin B={B} demande="formation" bouton="Demander une formation" titre={<>Dites-nous qui vous voulez&nbsp;former</>} />
     </main>

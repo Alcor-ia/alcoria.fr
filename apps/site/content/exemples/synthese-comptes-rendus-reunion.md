@@ -41,8 +41,8 @@ Nous partons de vos meilleurs comptes rendus et de votre modèle s'il existe. Pe
 
 ## Questions fréquentes
 
-### Combien coûte ce skill ?
-Chacun fabrique son skill pendant la formation, c'est compris dans le prix de la journée. Ce prix, donné en exemple, est sur la page [La formation](/formation-ia/#prix).
+### Ce skill est-il compris dans la formation ?
+Oui. Chacun fabrique son skill pendant la [formation](/formation-ia/).
 
 ### Faut-il enregistrer les réunions ?
 Non, des notes prises à la main suffisent. Pour enregistrer, il faut l'accord des participants.

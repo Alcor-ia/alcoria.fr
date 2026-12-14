@@ -2,19 +2,23 @@
 // Only web standards here (Request, Response, URL): no Bun or Node API, so both runtimes can import it.
 
 export const MAX_CORPS = 20_000;   // bytes accepted for one form
-const EMAIL = /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/;
+export const EMAIL = /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/;
+const TELEPHONE = /^\+?[\d\s.()-]{8,25}$/;
+const telephone = v => TELEPHONE.test(v) && v.replace(/\D/g, '').length >= 9;
 const ENVOYE = 'C\'est envoyé. Nous vous répondons sous 24 heures.';
 const ECHEC = 'L\'envoi n\'a pas marché. Écrivez-nous à contact@alcoria.fr.';
 
 export const ENTETES = { 'x-content-type-options': 'nosniff', 'referrer-policy': 'strict-origin-when-cross-origin' };
 
-// the fields of the form, checked; returns { erreur } or { nom, email, message, robot }
+// the fields of the form, checked; returns { erreur } or { nom, email, message, robot }.
+// `email` holds an e-mail address or a phone number; `entreprise` is optional and joins the name.
 export function lireMessage(d) {
   const t = k => (typeof d?.[k] === 'string' ? d[k].trim() : '');
-  const nom = t('nom'), email = t('email'), message = t('message');
+  const personne = t('nom'), entreprise = t('entreprise'), email = t('email'), message = t('message');
   if (t('site')) return { robot: true };   // honeypot: hidden field, left empty by people
-  if (!nom || nom.length > 120) return { erreur: 'nom' };
-  if (!EMAIL.test(email) || email.length > 200) return { erreur: 'email' };
+  if (!personne || personne.length > 120 || entreprise.length > 120) return { erreur: 'nom' };
+  if (!(EMAIL.test(email) || telephone(email)) || email.length > 200) return { erreur: 'email' };
+  const nom = entreprise ? `${personne}, ${entreprise}` : personne;
   if (!message || message.length > 5000) return { erreur: 'message' };
   return { nom, email, message };
 }

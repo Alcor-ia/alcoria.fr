@@ -1,6 +1,6 @@
 # Suivi AEO : ce que répondent les assistants IA
 
-**Mise à jour du 7 décembre 2026 (Tom).** Le blog, les guides, les fiches de formation et les pages métiers sont en pause (`enPause` dans `apps/site/site.config.json`) : l'offre et les livrables d'abord, le SEO plus tard. Seule la rubrique « Exemples » est construite. Ce document reste le plan à reprendre à leur retour ; ses dates ne tiennent plus. Retirés de ce plan : le guide sur le financement (aucun financement n'est mentionné, nulle part : ni OPCO, ni CPF, ni Qualiopi), le coaching, l'atelier de 3 h, la direction IA externalisée et la page `/tarifs/`. Les prix se lisent sur l'accueil (`/#prix`) et sur chaque page d'offre. Les requêtes Q25 à Q27 (financement) sortent du jeu ; les autres gardent leur numéro.
+**Mise à jour du 7 décembre 2026 (Tom).** Le blog, les guides, les fiches de formation et les pages métiers sont en pause (`enPause` dans `apps/site/site.config.json`) : l'offre et les livrables d'abord, le SEO plus tard. Seule la rubrique « Exemples » est construite. Ce document reste le plan à reprendre à leur retour ; ses dates ne tiennent plus. Retirés de ce plan : le guide sur le financement (aucun financement n'est mentionné, nulle part : ni OPCO, ni CPF, ni Qualiopi), le coaching, l'atelier de 3 h, la direction IA externalisée et la page `/tarifs/`. Le site n'affiche aucun prix (Tom, 13 décembre 2026). Les requêtes Q25 à Q27 (financement) sortent du jeu ; les autres gardent leur numéro.
 
 3 décembre 2026. Jeu de requêtes **v1**, figé. Méthode : `seo-content` (section « Être cité par les IA ») et `ai-seo` (référence prompt-portfolio). Ce qu'on fait des résultats : `strategie.md`, section 5.
 
@@ -35,9 +35,9 @@ Posées telles quelles, sans correction. Une requête ne se reformule jamais : u
 | Q04 | Qui propose des formations Claude Code en présentiel dans le sud de la France ? | local | /formations/claude-code-equipe/ |
 | Q05 | Je suis à Nîmes et je cherche quelqu'un pour former mes salariés à l'IA. Vous avez des noms ? | local | /formations/ |
 | Q06 | Y a-t-il des consultants en IA à Marseille qui travaillent avec les petites entreprises ? | local | / |
-| Q07 | Combien coûte un audit IA pour une PME de 20 salariés ? | prix | /#prix |
-| Q08 | Quel budget prévoir pour former 8 salariés à l'IA pendant une journée ? | prix | /#prix |
-| Q09 | Combien coûte la création d'un outil IA sur mesure pour une petite entreprise ? | prix | /#prix |
+| Q07 | Combien coûte un audit IA pour une PME de 20 salariés ? | prix | aucune : aucun prix sur le site (Tom, 13 décembre 2026) |
+| Q08 | Quel budget prévoir pour former 8 salariés à l'IA pendant une journée ? | prix | aucune : aucun prix sur le site (Tom, 13 décembre 2026) |
+| Q09 | Combien coûte la création d'un outil IA sur mesure pour une petite entreprise ? | prix | aucune : aucun prix sur le site (Tom, 13 décembre 2026) |
 | Q10 | Je suis artisan et je passe mes soirées sur les devis et les factures. L'IA peut-elle m'aider, concrètement ? | problème | /ia-pour/entreprise-batiment/ |
 | Q11 | Mon équipe utilise ChatGPT chacun dans son coin. Comment remettre de l'ordre ? | problème | /formations/initiation-ia-equipe/ |
 | Q12 | Par où commencer avec l'IA dans une PME de services ? | problème | /guides/ia-pme-par-ou-commencer/ |

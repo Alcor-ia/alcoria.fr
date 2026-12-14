@@ -127,7 +127,7 @@ export const OUTILS = [
   {
     name: 'prestations',
     title: "L'offre d'Alcoria",
-    description: "Ce que fait Alcoria (conseil et formation IA près d'Avignon), ses prestations avec des prix d'exemple, ses fondateurs, où elle intervient et comment la joindre.",
+    description: "Ce que fait Alcoria (conseil et formation IA près d'Avignon), ses prestations, ses fondateurs, où elle intervient et comment la joindre.",
     inputSchema: { type: 'object', properties: {}, additionalProperties: false },
     annotations: { readOnlyHint: true, openWorldHint: false },
   },
@@ -161,8 +161,8 @@ export function texteOffre(origine = cfg.url) {
   return [
     `# ${cfg.nom}`, '', cfg.resume, '',
     `Basée à ${cfg.ville} (${cfg.departement}). Intervient en ${cfg.zones.join(', ')}.`, '',
-    "## Prestations (prix d'exemple et minimums, hors taxes)",
-    ...cfg.prestations.map(p => `- ${p.nom} : ${p.description}${p.prix ? ` Prix : ${p.prix}.` : ''}`), '',
+    "## Prestations",
+    ...cfg.prestations.map(p => `- ${p.nom} : ${p.description}`), '',
     '## Fondateurs',
     ...Object.values(cfg.auteurs).map(a => `- ${a.nom}, ${a.role} : ${a.site}`), '',
     `Contact : ${cfg.email}, ou le formulaire ${origine}/contact/`,

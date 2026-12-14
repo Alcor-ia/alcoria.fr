@@ -1,6 +1,6 @@
 # SEO programmatique
 
-**Mise à jour du 7 décembre 2026 (Tom).** Le blog, les guides, les fiches de formation et les pages métiers sont en pause (`enPause` dans `apps/site/site.config.json`) : l'offre et les livrables d'abord, le SEO plus tard. Seule la rubrique « Exemples » est construite. Ce document reste le plan à reprendre à leur retour ; ses dates ne tiennent plus. Retirés de ce plan : le guide sur le financement (aucun financement n'est mentionné, nulle part : ni OPCO, ni CPF, ni Qualiopi), le coaching, l'atelier de 3 h, la direction IA externalisée et la page `/tarifs/`. Les prix se lisent sur l'accueil (`/#prix`) et sur chaque page d'offre.
+**Mise à jour du 7 décembre 2026 (Tom).** Le blog, les guides, les fiches de formation et les pages métiers sont en pause (`enPause` dans `apps/site/site.config.json`) : l'offre et les livrables d'abord, le SEO plus tard. Seule la rubrique « Exemples » est construite. Ce document reste le plan à reprendre à leur retour ; ses dates ne tiennent plus. Retirés de ce plan : le guide sur le financement (aucun financement n'est mentionné, nulle part : ni OPCO, ni CPF, ni Qualiopi), le coaching, l'atelier de 3 h, la direction IA externalisée et la page `/tarifs/`. Le site n'affiche aucun prix (Tom, 13 décembre 2026).
 
 3 décembre 2026. Formats de base et adresses : `.claude/rules/contenu.md` (fait foi, vérifié par `apps/site/tools/contenu.test.js`). Ce document ajoute les champs, les règles de qualité, le maillage et les listes de départ. Recette d'écriture : skill `pages-metiers`.
 
@@ -171,7 +171,7 @@ brouillon: true
 - Le nom d'un outil change souvent : le vérifier le jour de l'écriture et à chaque `maj`.
 
 ### Maillage
-`/formations/` liste tout, groupé par niveau. Chaque formation renvoie à `/formation-ia/#prix`, aux métiers qui la citent (calculé), et à un article qui la prolonge.
+`/formations/` liste tout, groupé par niveau. Chaque formation renvoie à `/formation-ia/`, aux métiers qui la citent (calculé), et à un article qui la prolonge.
 
 ### Liste de départ (8)
 

@@ -27,7 +27,6 @@ Un skill décrit votre façon de faire une tâche, pour que l'IA la refasse comm
 ## Questions fréquentes
 
 ### Combien coûte la formation ?
-Le prix d'une journée, donné en exemple, est sur la page [La formation](/formation-ia/#prix).
 
 ### Et la journée Claude ?
 La [journée Claude](/formations/claude-pour-equipe/) se fait sur Claude Desktop, pour toute l'équipe. Nous y codons un connecteur si un logiciel de l'entreprise en a besoin.

@@ -47,11 +47,6 @@ typography:
     fontWeight: 500
     lineHeight: 1.3
     letterSpacing: -0.015em
-  montant:
-    fontFamily: Sora
-    fontSize: 2.1rem
-    fontWeight: 800
-    lineHeight: 1
     letterSpacing: -0.03em
   body-md:
     fontFamily: Red Hat Text
@@ -162,10 +157,6 @@ components:
   preuve-nuit:
     backgroundColor: "{colors.nuit}"
     textColor: "{colors.or}"
-  tarifs:
-    backgroundColor: "{colors.papier-2}"
-    textColor: "{colors.encre}"
-    typography: "{typography.montant}"
   numero-liste:
     textColor: "{colors.or}"
     typography: "{typography.mono}"
@@ -207,7 +198,7 @@ La retenue fait partie de la marque. Une page qui montre tous ses effets ressemb
 
 - **Encre (#151514) :** le texte et les titres sur papier, le texte des boutons or. Couleur primaire.
 - **Papier (#EFEDE8) :** le fond de la page. Plus chaud qu'un blanc pur.
-- **Papier 2 (#F6F5F1) :** une bande claire qui se détache du papier (audit, prix), séparée par un trait.
+- **Papier 2 (#F6F5F1) :** une bande claire qui se détache du papier (audit), séparée par un trait.
 - **Nuit (#0E1733) :** les bandes sombres (accueil, contact, pied de page), le fond des images de partage et des bannières.
 - **Or (#FABB3C) :** le bouton principal, le symbole, les chiffres et les numéros sur nuit. Une seule teinte d'or partout (site, scènes 3D, logo 3D, bannières). Sur papier, l'or ne colore que des formes (symbole, cercles et traits des étapes, puces, étoiles) : du texte or y serait illisible (1,5:1), alors le texte reste en encre.
 - **Or pâle (#F6E7BD) :** le survol du bouton or.
@@ -241,7 +232,7 @@ Les tailles du front matter sont les maximums : sur le site, chaque titre suit u
 
 ## Elevation & Depth
 
-Aucune ombre, aucune carte. La profondeur vient des scènes 3D et de l'alternance papier et nuit. Une image s'intègre dans la mise en page (écran partagé, pleine largeur, masque en fondu) plutôt que dans une boîte arrondie. Seules exceptions : le cadre des deux démos (`demo-outil`, `demo-audit`) et la fiche des mentions légales.
+Aucune ombre, aucune carte. La profondeur vient des scènes 3D et de l'alternance papier et nuit. Une image s'intègre dans la mise en page (écran partagé, pleine largeur, masque en fondu) plutôt que dans une boîte arrondie. Seules exceptions : le cadre des deux démos (`demo-outil`, `demo-audit`), la fiche des mentions légales et les cartes du schéma de l'accompagnement (`.acc-carte`, reliées au trait) : à partir de l'audit, une étape n'y est faite que de cartes, son titre et son texte compris, et aucun texte n'est posé à côté d'une carte. Ces cartes sont « artisanales » : un contour tracé à la plume, qui ondule à peine comme le trait du schéma (`apps/site/src/js/cartes.js`), et une ombre en quatre couches très légères, teintée d'encre (`rgba(21,21,20,…)` de 3 à 8 %, flou croissant, étendue négative), jamais une ombre grise ou dure ; au survol, chaque carte monte de 4 px en 0,25 s (`ease-out`), son ombre s'allonge, son icône penche, la flèche de ses liens avance et l'or de sa branche fait le tour de son contour, avec une souris seulement et jamais avec « réduire les animations ». Trois d'entre elles montrent leur sujet : la bande des logiciels qui défile, celle des fournisseurs d'IA et des agents pour les outils sur mesure, un aperçu du film des données pour les données. Ce qu'une carte montre va jusqu'à son bord, sans cadre ni fond à lui : le film, sans le titre de sa miniature, occupe un côté de la carte et s'y fond sur ses quatre bords, pour que le contour de la carte se voie tout autour ; une bande de logos tient sur un rang, d'un bord à l'autre, en haut, tout contre le bord. Le titre « Différentes façons de vous accompagner » est celui de ses quatre cartes : un grand panneau (`.acc-groupe`), un peu plus foncé que le papier, sans ombre, les contient, et elles y forment une grille sans vide. Raison : Tom, 13 décembre 2026 (« des cards un peu + stylé », « des shadow selon les skills d'emil », « des bordures avec les formes de la frise genre pas hyper droite », « un peu plus "artisanales" », puis « texte ET card comme ça c'est moche, je veux que des cards », « rends la vidéo + intégrée genre sans bordure, qu'elle se fonde en bordure de card et qu'elle prenne - de place, pareil pour la frise », « sur chaque card au hover faut faire une vraie animation de hover », « soit fais une big card qui encadre les 4 »).
 
 ## Shapes
 
@@ -255,7 +246,7 @@ Aucune ombre, aucune carte. La profondeur vient des scènes 3D et de l'alternanc
 - Courbe de la maison : `cubic-bezier(.32, .72, 0, 1)`. Couleurs en 250 ms, flèche d'un bouton qui avance de 4 px en 450 ms au survol, soulignement or qui se dessine en 600 ms.
 - Deux à cinq scènes 3D par page, une par rôle. Elles montrent l'IA d'Alcoria comme de petits outils réels en plâtre clair (classeurs, fichier à fiches, imprimante, armoire serveur, écran), floqués du symbole or. Jamais de boîte noire, de centre unique ni d'humain.
 - Sur téléphone et sans carte graphique, la scène joue en vidéo ou en boucle WebP.
-- Le texte ne bouge jamais : aucun effet d'apparition au défilement. Seuls les traits or des étapes se dessinent avec le défilement.
+- Le texte ne bouge jamais : aucun effet d'apparition au défilement. Seuls les traits or des étapes se dessinent avec le défilement. Exception : le schéma de l'accompagnement, où les bulles des questions s'ouvrent et les icônes 3D tournent avec le défilement (`.claude/rules/site.md`).
 - `prefers-reduced-motion` coupe toutes les transitions.
 
 ## Voice & Content Strategy
@@ -263,9 +254,9 @@ Aucune ombre, aucune carte. La profondeur vient des scènes 3D et de l'alternanc
 Tout texte visible suit `.claude/rules/copy.md`. L'essentiel :
 
 - Alcoria dit « nous », jamais « on », et vouvoie le lecteur. Phrases courtes, à l'actif.
-- Phrase d'accueil : « Trouvons ensemble où l'IA vous fait gagner du temps ». Phrase courte : « Conseil et formation IA près d'Avignon ».
+- Phrase d'accueil : « Nous accompagnons votre entreprise à l'ère de l'IA ». Phrase courte : « Conseil et formation IA près d'Avignon ».
 - Jamais « expert », jamais de surtitre ni de sous-titre décoratif, pas de triade, pas de « ce n'est pas X, c'est Y », pas de peur.
-- Nous promettons ce que nous faisons, jamais un gain chiffré. Chaque prix est un exemple et s'écrit « à partir de ».
+- Nous promettons ce que nous faisons, jamais un gain chiffré. Aucun prix sur le site.
 - Un bouton vers le formulaire commence par « Demander » ou « Parlons de » et tient en 2 à 4 mots.
 - Aucun fait inventé sur Alcoria : chaque fait vient de Tom ou de Gabriel.
 
@@ -276,7 +267,6 @@ Tout texte visible suit `.claude/rules/copy.md`. L'essentiel :
 - **Petit bouton** (`button-petit`) : « Nous écrire » dans la barre du haut.
 - **Lockup** (`lockup`) : symbole + « Alcoria » en Sora 500. Symbole or, sur nuit comme sur papier.
 - **Preuve** (`preuve-nuit`) : à côté du bouton de l'accueil, la note et le nombre de personnes formées, chiffres en Sora 700, en or sur nuit et en encre sur papier, sans bordure ni fond.
-- **Liste de prix** (`tarifs`) : nom à gauche, montant à droite en Sora 800, filets entre les lignes, note « prix d'exemple » dessous.
 - **Liste d'offres** : titres h3 séparés par des filets, une phrase sous chacun.
 - **Frise** (`apps/site/src/app/Frise.jsx`) : numéros dans des cercles cerclés d'or, reliés par un trait or net que le défilement dessine et ne rembobine jamais. Elle peut bifurquer en Y (deux voies titrées sous l'étape d'un choix), revenir sur une étape (boucle) et finir sur une flèche vers une autre page. Le texte d'une étape reste sous son titre, à côté de son point.
 - **FAQ** (`apps/site/src/app/Faq.jsx`) : questions sous un petit « + » qui se déplie, filets de 1 px, sans carte.

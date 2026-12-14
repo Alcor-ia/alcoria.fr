@@ -1,7 +1,7 @@
-import { Tete, Bloc, Voisins, Prix, Suite, Fin, lien } from './Offre.jsx';
+import { Tete, Bloc, Voisins, Suite, Fin, lien } from './Offre.jsx';
 import { Frise } from './Frise.jsx';
 import { Faq } from './Faq.jsx';
-import { NOUVEAUTES } from './commun.js';
+import { NOUVEAUTES, ACCOMPAGNEMENT } from './commun.js';
 
 // Facts (Tom, 7 and 9 December 2026; copy.md, rule 17): a report and a presentation made for the company, we
 // propose and the manager decides; it starts after an audit; a training or an update may be included; the
@@ -35,17 +35,14 @@ export function Page({ B, pages }) {
         <Faq questions={[
           { q: 'Faut-il avoir déjà travaillé avec nous ?', r: <p>Il commence après <a href={lien(B, pages, 'audit/', 'audit')}>un audit</a>, même si nous n'avons encore rien mis en place&nbsp;ensemble.</p> },
           { q: 'Une formation est-elle comprise ?', r: <p>Elle peut l'être, comme une mise à jour de vos outils, selon ce que nous&nbsp;convenons.</p> },
-          { q: 'Et la maintenance de vos outils ?', r: <p>Elle n'est pas dans le rapport mensuel. Nous la faisons à un tarif à part, qui dépend de <a href={lien(B, pages, 'outils-sur-mesure/', 'outils')}>l'outil</a>.</p> },
+          { q: 'Et la maintenance de vos outils ?', r: <p>Elle n'est pas dans le rapport mensuel. Nous la faisons à part, selon <a href={lien(B, pages, 'outils-sur-mesure/', 'outils')}>l'outil</a>.</p> },
         ]} />
       </Bloc>
 
       <Voisins B={B} pages={pages} vers={['audit/', 'agent-ia/', 'outils-sur-mesure/', 'formation-ia/']} />
 
-      <Prix B={B} lignes={[
-        ['Le rapport de suivi mensuel', null, 'suivi'],
-      ]} />
 
-      <Suite href={lien(B, pages, 'donnees-ia/', 'donnees')}>Nous décidons avec vous où vont vos&nbsp;données</Suite>
+      <Suite href={lien(B, pages, 'donnees-ia/', 'donnees')}>{ACCOMPAGNEMENT.find(e => e.id === 'besoins').branches.find(b => b.chemin === 'donnees-ia/').nom}</Suite>
 
       <Fin B={B} demande="suivi" bouton="Demander le rapport mensuel" titre={<>Vous voulez savoir ce que l'IA change chez&nbsp;vous&nbsp;?</>} />
     </main>

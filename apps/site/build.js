@@ -25,6 +25,7 @@ import * as outilsSurMesure from './src/app/Outils.jsx';
 import * as suiviIa from './src/app/Suivi.jsx';
 import * as donneesIa from './src/app/Donnees.jsx';
 import * as vision from './src/app/Vision.jsx';
+import * as accompagnement from './src/app/Accompagnement.jsx';
 import { TYPES, PageContenu, Hub, Taches } from './src/app/Contenu.jsx';
 import { ContactForm } from './src/app/ContactForm.jsx';
 import { minifier, elaguer, motsDe, versionner } from './tools/vitesse.js';
@@ -57,7 +58,7 @@ const organisation = () => ({
   areaServed: cfg.zones.map(z => ({ '@type': 'AdministrativeArea', name: z })),
   founder: Object.keys(cfg.auteurs).map(k => ({ '@id': `${URL0}/#${k}` })),
   knowsAbout: ['Intelligence artificielle', 'Audit IA', 'Formation IA', 'Outils sur mesure', 'Agents IA', 'Données et IA', 'Claude', 'Mistral'],
-  hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Prestations', itemListElement: cfg.prestations.map(p => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: p.nom, description: p.description }, ...(p.prixMin ? { priceSpecification: { '@type': 'PriceSpecification', minPrice: p.prixMin, priceCurrency: 'EUR', valueAddedTaxIncluded: false }, description: p.prix } : {}) })) },
+  hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Prestations', itemListElement: cfg.prestations.map(p => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: p.nom, description: p.description } })) },
 });
 
 // ---------- page shell ----------
@@ -148,8 +149,8 @@ const sansVides = html => html.replace(/<h3[^>]*>(?:(?!<\/h3>)[\s\S])*<\/h3>\s*(
 // (Tom, 7 December 2026: the blog and the guides wait for real articles; the training sheets and the trade pages wait
 // until the offer and its deliverables are in place).
 // a content links an offer page by its address (/formation-ia/#skill); while that page is a draft the link goes to
-// its section of the landing, or to the prices for #prix
-const versOffres = html => OFFRES.reduce((h, o) => pagesNav[o.chemin] ? h : h.replace(new RegExp(`href="\\.\\./\\.\\./${o.chemin}(#[a-z-]+)?"`, 'g'), (_, a) => `href="../../#${a === '#prix' ? 'prix' : o.ancre}"`), html);
+// its section of the landing
+const versOffres = html => OFFRES.reduce((h, o) => pagesNav[o.chemin] ? h : h.replace(new RegExp(`href="\\.\\./\\.\\./${o.chemin}(#[a-z-]+)?"`, 'g'), `href="../../#${o.ancre}"`), html);
 const connus = {};   // type -> every slug written in content/, drafts included
 const inconnus = new Set();   // neighbours named by a trade page that no file carries yet
 async function lire(type) {
@@ -186,8 +187,9 @@ const descriptionsHub = {
 
 const urlDe = c => `${TYPES[c.type].url}/${c.slug}/`;
 // offer pages written as React components (src/app), outside content/: same draft rule as the Markdown pages
-// each module exports `page` (chemin, titre, fil, description, brouillon, offre: its line of the grid, for JSON-LD) and `Page`
-const MODULES = [formationIa, outilsSurMesure, agentIa, suiviIa, donneesIa, vision];
+// each module exports `page` (chemin, titre, fil, description, brouillon, offre: its line of the grid, for JSON-LD;
+// type: what the page is when it is not one Service) and `Page`
+const MODULES = [accompagnement, formationIa, outilsSurMesure, agentIa, suiviIa, donneesIa, vision];
 const offres = MODULES.map(m => ({ ...m.page, Page: m.Page })).filter(o => !o.brouillon || DRAFTS);
 const pagesNav = { 'audit/': true, ...Object.fromEntries(offres.map(o => [o.chemin, true])) };
 const publies = l => l.filter(c => !c.brouillon);
@@ -213,14 +215,14 @@ Basée à ${cfg.ville} (${cfg.departement}). Intervient en ${cfg.zones.join(', '
 
 ${quandFaireAppel(cfg)}
 ## Prestations
-${cfg.prestations.map(p => `- **${p.nom}** : ${p.description}${p.prix ? ` Prix : ${p.prix}.` : ''}`).join('\n')}
+${cfg.prestations.map(p => `- **${p.nom}** : ${p.description}`).join('\n')}
 
 ## Fondateurs
 ${Object.values(cfg.auteurs).map(a => `- ${a.nom}, ${a.role} : ${a.site}`).join('\n')}
 
 ## Pages
-- [Accueil](${URL0}/) : présentation, audit, prestations, prix, contact
-- [L'audit](${URL0}/audit/) : le premier rendez-vous (au moins deux heures, sans frais), le temps passé avec les équipes, le rapport d'audit, la suite et un prix d'exemple
+- [Accueil](${URL0}/) : présentation, audit, prestations, contact
+- [L'audit](${URL0}/audit/) : le premier rendez-vous (au moins deux heures, sans frais), le temps passé avec les équipes, le rapport d'audit et la suite
 - [Exemple de rapport d'audit](${URL0}/demo/audit/) : le rapport remis après l'audit, pour un cabinet inventé
 - [À propos](${URL0}/a-propos/) : l'entreprise et ses deux fondateurs
 - [Nous écrire](${URL0}/contact/) : le formulaire, l'e-mail, les zones où Alcoria intervient
@@ -297,8 +299,8 @@ function liensDe(c, tout, pagesBuilt) {
     offre('donnees-ia/', "Vos données et l'IA"),
     ...(cfg.enPause?.includes('blog') ? [] : (c.articles || []).map(a => lien('blog', a))),
   ]);
-  if (c.type === 'formations') return uniques([offre('formation-ia/', 'Comment se passent nos formations'), offre('exemples/', 'Des exemples de skills fabriqués en formation'), offre('audit/', "L'audit, pour choisir par où commencer"), { href: `${B}#prix`, titre: 'Les prix' }]);
-  if (c.type === 'exemples') return uniques([offre('formation-ia/', 'La formation, où ce skill se fabrique'), offre('outils-sur-mesure/', 'Les outils sur mesure, quand un skill ne suffit pas'), offre('demo/outil/')]);
+  if (c.type === 'formations') return uniques([offre('formation-ia/', 'Comment se passent nos formations'), offre('exemples/', 'Des exemples de skills fabriqués en formation'), offre('audit/', "L'audit, pour choisir par où commencer")]);
+  if (c.type === 'exemples') return uniques([offre('formation-ia/', 'La formation, où ce skill se fabrique'), offre('outils-sur-mesure/', 'Vos outils sur mesure, quand un skill ne suffit pas'), offre('demo/outil/')]);
   return [];
 }
 
@@ -315,21 +317,19 @@ async function pages() {
   await writeFile('dist/audit/index.html', page({ chemin: 'audit/', titre: `Comment se passe l'audit IA · ${cfg.nom}`, hubs,
     description: "Comment se passe l'audit : un premier rendez-vous d'au moins deux heures, sans frais, du temps dans vos locaux avec vos équipes, puis le rapport d'audit.",
     corps: B => <Audit B={B} pages={pagesBuilt} />,
-    ld: [...ldBase, { '@type': 'Service', '@id': `${URL0}/audit/#service`, name: audit.nom, url: `${URL0}/audit/`, provider: { '@id': ORG_ID }, areaServed: cfg.zones.map(z => ({ '@type': 'AdministrativeArea', name: z })),
-      offers: { '@type': 'Offer', price: audit.prixMin, priceCurrency: 'EUR', priceSpecification: { '@type': 'PriceSpecification', price: audit.prixMin, priceCurrency: 'EUR', valueAddedTaxIncluded: false }, description: audit.prix } },
+    ld: [...ldBase, { '@type': 'Service', '@id': `${URL0}/audit/#service`, name: audit.nom, url: `${URL0}/audit/`, provider: { '@id': ORG_ID }, areaServed: cfg.zones.map(z => ({ '@type': 'AdministrativeArea', name: z })) },
       { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Accueil', item: `${URL0}/` }, { '@type': 'ListItem', position: 2, name: "L'audit", item: `${URL0}/audit/` }] }] }));
   for (const o of offres) {
     const url = `${URL0}/${o.chemin}`;
-    const g = cfg.offres[o.offre];
-    const prix = g ? { offers: { '@type': 'Offer', description: g.prix, priceSpecification: { '@type': g.par ? 'UnitPriceSpecification' : 'PriceSpecification', minPrice: g.montant, priceCurrency: 'EUR', valueAddedTaxIncluded: false, ...(g.par ? { unitText: g.par } : {}) } } } : {};
     await mkdir(`dist/${o.chemin}`, { recursive: true });
     await writeFile(`dist/${o.chemin}index.html`, page({ chemin: o.chemin, titre: `${o.titre} · ${cfg.nom}`, description: o.description, hubs,
       extraHead: o.brouillon ? '<meta name="robots" content="noindex">\n' : '',
       corps: B => <o.Page B={B} pages={pagesBuilt} />,
       ld: [...ldBase,
-        o.auteur  // a signed page (Vision.jsx): an Article by its author, not a Service
+        o.auteur  // a signed page: an Article by its author, not a Service
           ? { '@type': 'Article', '@id': `${url}#article`, headline: o.titre, description: o.description, inLanguage: cfg.langue, mainEntityOfPage: url, publisher: { '@id': ORG_ID }, image: `${URL0}/og.png`, author: { '@id': `${URL0}/#${o.auteur}` }, ...(o.essai ? { isBasedOn: o.essai } : {}) }
-          : { '@type': 'Service', '@id': `${url}#service`, name: o.fil, description: o.description, url, provider: { '@id': ORG_ID }, areaServed: cfg.zones.map(z => ({ '@type': 'AdministrativeArea', name: z })), ...prix },
+          : o.type ? { '@type': o.type, '@id': `${url}#page`, url, name: o.titre, description: o.description, inLanguage: cfg.langue, isPartOf: { '@id': `${URL0}/#site` }, about: { '@id': ORG_ID } }
+          : { '@type': 'Service', '@id': `${url}#service`, name: o.fil, description: o.description, url, provider: { '@id': ORG_ID }, areaServed: cfg.zones.map(z => ({ '@type': 'AdministrativeArea', name: z })) },
         { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Accueil', item: `${URL0}/` }, { '@type': 'ListItem', position: 2, name: o.fil, item: url }] }] }));
   }
   const fil = (type, c) => ({ '@type': 'BreadcrumbList', itemListElement: [
@@ -364,7 +364,7 @@ async function pages() {
             ...(c.tags.length ? { keywords: c.tags.join(', ') } : {}), ...(c.metier ? { about: { '@type': 'Occupation', name: c.metier } } : {}), wordCount: c.mots };
       await mkdir(`dist/${urlDe(c)}`, { recursive: true });
       await writeFile(`dist/${urlDe(c)}index.html`, page({ chemin: urlDe(c), titre: `${c.titre} · ${cfg.nom}`, description: c.description, type: 'article', hubs,
-        corps: () => <PageContenu type={type} c={c} auteur={auteur} offre={c.offre ? cfg.offres?.[c.offre] : null} detailPrix={c.offre === 'formation-intra' ? versOffres('href="../../formation-ia/#prix"').slice(6, -1) : null} liens={liensDe(c, tout, pagesBuilt)} lies={lies} dateFr={dateFr} iso={iso} />,
+        corps: () => <PageContenu type={type} c={c} auteur={auteur} liens={liensDe(c, tout, pagesBuilt)} lies={lies} dateFr={dateFr} iso={iso} />,
         extraHead: `${c.brouillon ? '<meta name="robots" content="noindex">\n' : ''}${c.date ? `<meta property="article:published_time" content="${iso(c.date)}">\n` : ''}${auteur ? `<meta name="author" content="${esc(auteur.nom)}">\n` : ''}`,
         ld: [...ldBase, principal, fil(type, c),
           ...(c.faq.length ? [{ '@type': 'FAQPage', '@id': `${url}#faq`, mainEntity: c.faq.map(x => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.r } })) }] : [])] }));

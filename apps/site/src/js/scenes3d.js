@@ -3,6 +3,9 @@
 import * as THREE from 'three';
 import { createStage } from '../3d/core/stage.js';
 import { FORMATS, formatDe } from './formats.js';
+import { SEUILS, entier } from './debut.js';
+import { fenetre } from './vue.js';
+import { eclat } from './eclat.js';
 import * as fusionOr from '../3d/scenes/fusion-or.js';
 import * as modelesLocaux from '../3d/scenes/modeles-locaux.js';
 import * as auditCarte from '../3d/scenes/audit-carte.js';
@@ -13,10 +16,10 @@ import * as offreOutils from '../3d/scenes/offre-outils.js';
 import * as offreSuivi from '../3d/scenes/offre-suivi.js';
 import * as offreDonnees from '../3d/scenes/offre-donnees.js';
 import * as introuvable from '../3d/scenes/introuvable.js';
-import * as vision from '../3d/scenes/vision.js';
+import * as bigBang from '../3d/scenes/big-bang.js';
 
 const SCENES = { 'fusion-or': fusionOr, 'modeles-locaux': modelesLocaux, 'audit-carte': auditCarte, 'agent-logiciels': agentLogiciels, 'agent-anatomie': agentAnatomie,
-  'offre-formation': offreFormation, 'offre-outils': offreOutils, 'offre-suivi': offreSuivi, 'offre-donnees': offreDonnees, introuvable, vision };
+  'offre-formation': offreFormation, 'offre-outils': offreOutils, 'offre-suivi': offreSuivi, 'offre-donnees': offreDonnees, introuvable, 'big-bang': bigBang };
 
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -38,11 +41,14 @@ class Slot {
     this.from = +(el.dataset.from ?? 0); this.to = +(el.dataset.to ?? this.meta.duration);
     this.t = this.meta.poster || 0; this.lastT = -1;
     this.active = false; this.loading = false; this.visible = false; this.failed = false;
+    // data-debut: the scene stays on its first image until most of the slot is on screen
+    this.parti = !el.hasAttribute('data-debut');
     // data-plein: the canvas covers the whole hero, the symbol is drawn where its box (the anchor) sits,
     // so the star dive can bring it to the centre and fly through it without any box edge showing
     this.ancre = el.hasAttribute('data-plein') ? el.parentElement : null;
     this.hero = this.ancre ? el.closest('.hero') : null;
     this.lastP = -1;
+    this.eclat = el.dataset.eclat ? eclat(el) : null;
   }
   async activate() {
     if (this.active || this.loading || this.failed) return;
@@ -74,13 +80,14 @@ class Slot {
       this.stage.scene.traverse(o => { o.geometry?.dispose?.(); const m = o.material; (Array.isArray(m) ? m : m ? [m] : []).forEach(x => x.dispose?.()); });
       this.stage.dispose(); this.stage.renderer.forceContextLoss();
     } catch {}
+    this.zone = null; this.el.classList.remove('deborde');
     this.canvas.remove(); this.canvas = null; this.stage = null;
     if (this.ancre) { this.hero.classList.remove('plein-3d'); this.ancre.style.backgroundImage = ''; }
   }
   resize() {
     if (!this.active) return;
-    const w = Math.max(1, this.el.clientWidth), h = Math.max(1, this.el.clientHeight);
-    this.stage.setSize(w, h);
+    const w = Math.max(1, this.el.clientWidth), h = Math.max(1, this.el.clientHeight), z = this.zone;
+    this.stage.setSize(z ? z.w : w, z ? z.h : h);
     const cam = this.stage.camera, a = w / h, base = 16 / 9;
     if (this.ancre) {
       // same size and place as when the scene filled the anchor box
@@ -97,10 +104,36 @@ class Slot {
     const f = formatDe(this.el), r = f ? FORMATS[f].r : base;
     const vw = a < r ? h * r : w, vh = a < r ? h : w / r;
     cam.aspect = r; cam.zoom = (this.meta.video?.zoom || 1) * (r < base ? Math.max(0.42, Math.pow(r / base, 0.8)) : 1);
-    cam.setViewOffset(vw, vh, (vw - w) / 2, (vh - h) / 2, w, h);
+    this.vue = [vw, vh, (vw - w) / 2, (vh - h) / 2, w, h];
     this.stage.finishPass?.uniforms.cadre.value.set((vw - w) / 2 / vw, (vh - h) / 2 / vh, w / vw, h / vh);
-    cam.updateProjectionMatrix();
+    this.vise();
+  }
+  // the frame keeps its place and its size on the page, whether the canvas fills the slot or the window
+  vise() {
+    const [vw, vh, x, y, w, h] = this.vue, z = this.zone;
+    this.stage.camera.setViewOffset(vw, vh, z ? x - z.x : x, z ? y - z.y : y, z ? z.w : w, z ? z.h : h);
+    this.stage.camera.updateProjectionMatrix();
     this.lastT = -1;
+  }
+  // meta.deborde [from, to]: between these two moments of the loop the scene is drawn over the whole window, past the
+  // edges of its slot. The canvas stays in the page, where the window is, so it scrolls with it, and goes back to the
+  // slot afterwards. Only when the middle of the slot is on screen as the moment comes, or, for a slot with a burst
+  // (js/eclat.js), when the burst is drawn: ample. In a frame as tall as the page the window is the part on screen.
+  deborde(t, ample) {
+    const [de, a] = this.meta.deborde, dedans = this.visible && !this.fresh && t >= de && t < a;
+    if (!dedans) { this.vu = false; if (this.zone) this.rentre(); return; }
+    const r = this.el.getBoundingClientRect(), { y, w, h } = fenetre(), haut = r.top - y, z = this.zone;
+    if (!this.vu) { this.vu = true; const m = haut + r.height / 2; this.large = ample ?? (m > 0 && m < h); }
+    if (!this.large || (z && z.x === r.left && z.y === haut && z.w === w && z.h === h)) return;
+    this.zone = { x: r.left, y: haut, w, h };
+    this.el.classList.add('deborde');
+    Object.assign(this.canvas.style, { left: `${-r.left}px`, top: `${-haut}px`, width: `${w}px`, height: `${h}px` });
+    if (z && z.w === w && z.h === h) this.vise(); else this.resize();
+  }
+  rentre() {
+    this.zone = null; this.el.classList.remove('deborde');
+    Object.assign(this.canvas.style, { left: '', top: '', width: '', height: '' });
+    this.resize();
   }
   // the first frames keep what the slot shows, so the swap is invisible: the pose of the poster, or the moment
   // its video has reached (the video is the same loop, started on the poster: tools/rendu-scene.js)
@@ -131,13 +164,18 @@ class Slot {
     if (d > 1) { r.setPixelRatio(Math.max(1, d * 0.8)); this.resize(); this.stage.render(); }
   }
   frame(dt) {
+    if (this.active && this.zone && !this.visible) this.rentre();
+    if (!this.visible) this.eclat?.passe(-1, false);
     if (!this.active || !this.visible) return;
     if (!this.ancre && window.plonge < 1) return;   // during the dive only the hero draws
     let t;
     if (this.scrub) t = this.from + (this.to - this.from) * scrubProgress(this.scrub);
-    else if (REDUCED) t = this.meta.poster || 0;
+    else if (REDUCED) t = this.meta.repos ?? (this.meta.poster || 0);
     else if (this.fresh) t = this.t = this.depart();
-    else { this.t = (this.t + dt) % this.meta.duration; t = this.t; }
+    else { if (this.parti) this.t = (this.t + dt) % this.meta.duration; t = this.t; }
+    const ample = this.eclat?.passe(t, !this.fresh && this.parti && !REDUCED);
+    this.ctx.ample = ample ?? true;
+    if (this.meta.deborde) this.deborde(t, ample);
     const bouge = this.ancre ? this.cadre() : false;
     if (this.ancre && window.plonge >= 1 && this.lastT >= 0) return;   // the dive is over: only papier shows
     if (t === this.lastT && !bouge && !this.fresh) return;
@@ -176,8 +214,9 @@ const sync = s => {
 const near = new IntersectionObserver(es => es.forEach(e => { const s = byEl.get(e.target); s.near = e.isIntersecting; sync(s); }), { rootMargin: '500px 0px 500px 0px' });
 addEventListener('couche', () => slots.forEach(s => { if (s.el.hasAttribute('data-layer')) { s.lastT = -1; sync(s); } }));
 const seen = new IntersectionObserver(es => es.forEach(e => { const s = byEl.get(e.target); s.visible = e.isIntersecting; s.lastT = -1; }), { rootMargin: '0px' });
+const debut = new IntersectionObserver(es => es.forEach(e => { if (entier(e)) { byEl.get(e.target).parti = true; debut.unobserve(e.target); } }), { threshold: SEUILS });
 const ro = new ResizeObserver(es => es.forEach(e => byEl.get(e.target)?.resize()));
-slots.forEach(s => { near.observe(s.el); seen.observe(s.el); ro.observe(s.el); });
+slots.forEach(s => { near.observe(s.el); seen.observe(s.el); ro.observe(s.el); if (!s.parti) debut.observe(s.el); });
 // build every scene ahead of time, one by one, while the page is idle, so none is built mid-scroll
 (window.requestIdleCallback || (f => setTimeout(f, 1200)))(async () => {
   for (const s of slots) { await s.activate(); await new Promise(r => setTimeout(r, 300)); }

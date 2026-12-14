@@ -1,4 +1,4 @@
-import { Tete, Bloc, Voisins, Prix, Suite, Fin, DemoOutil, lien } from './Offre.jsx';
+import { Tete, Bloc, Voisins, Suite, Fin, DemoOutil, lien } from './Offre.jsx';
 import { Frise } from './Frise.jsx';
 import { Faq } from './Faq.jsx';
 import { Defile, Logo } from './Logos.jsx';
@@ -11,8 +11,8 @@ import { DEFINITIONS, ANNONCES, CONSTRUCTION_OUTIL, BRANCHE_LEGERE } from './com
 export const page = {
   chemin: 'outils-sur-mesure/',
   titre: "Des outils d'IA sur mesure pour votre entreprise",
-  fil: 'Les outils sur mesure',
-  description: "Un logiciel fait pour votre métier, avec une interface adaptée et des agents d'IA qui font l'essentiel du travail. Fabriqué près d'Avignon par Alcoria.",
+  fil: 'Vos outils sur mesure',
+  description: "Un logiciel fait pour votre métier, avec une interface adaptée et des agents d'IA qui prennent les tâches répétitives. Fabriqué près d'Avignon par Alcoria.",
   brouillon: false,
   offre: 'journee-conseil',
 };
@@ -24,7 +24,7 @@ const EDITEUR = [
 
 const questions = B => [
   { q: 'Combien de temps faut-il pour construire un outil ?', r: "En général, une semaine. Selon l'outil, d'un jour à plusieurs mois." },
-  { q: "Qui maintient l'outil ensuite ?", r: "Nous, à un tarif à part qui dépend de l'outil." },
+  { q: "Qui maintient l'outil ensuite ?", r: "Nous, à part, selon l'outil." },
   { q: 'Quels modèles et quels agents utilisez-vous ?', r: <p>Un modèle que nous préparons pour votre entreprise, ou branché sur vos documents (RAG). Des agents open source comme <Marque B={B} nom="hermes">Hermes</Marque>, déjà dans un outil connu (<Marque B={B} nom="claude">Claude</Marque>, <Marque B={B} nom="mistral">Mistral</Marque>, <Marque B={B} nom="codex">Codex</Marque>), ou construits pour vous. Un petit modèle Mistral dédié, sur votre&nbsp;serveur.</p> },
   { q: 'Pouvez-vous remplacer notre CRM ou notre ERP ?', r: "Oui, nous pouvons le repenser autour de l'IA. Des agents relient alors vos nouveaux outils aux logiciels que vous gardez." },
 ];
@@ -36,7 +36,7 @@ export function Page({ B, pages }) {
         intro={DEFINITIONS.outil}
         scene={{ nom: 'offre-outils', poster: 'offre-outils.webp' }} />
 
-      <Bloc id="interface" nom="L'interface" titre={<>Une interface adaptée, branchée sur vos&nbsp;logiciels</>} dessous={<Defile B={B} />}>
+      <Bloc id="interface" nom="L'interface" titre={<>Une interface adaptée à votre métier et à vos&nbsp;logiciels</>} dessous={<Defile B={B} />}>
         <p>Vos équipes y trouvent le nécessaire pour adapter le travail des agents et prendre les bonnes décisions au bon&nbsp;moment.</p>
         <p>Ceux qui ne vous conviennent plus, nous les remplaçons par des outils à&nbsp;vous.</p>
       </Bloc>
@@ -78,13 +78,8 @@ export function Page({ B, pages }) {
 
       <Voisins B={B} pages={pages} vers={['audit/', 'demo/audit/', 'formation-ia/', 'donnees-ia/', 'exemples/']} />
 
-      <Prix B={B} lignes={[[
-        'La fabrication de vos outils',
-        <>Au temps passé, par jour et par personne qui développe. Nous estimons le nombre de jours avec&nbsp;vous.</>,
-        'journee-conseil',
-      ]]} />
 
-      <Suite href={lien(B, pages, 'suivi-ia/', 'suivi')}>Et chaque mois, nous suivons l'IA pour&nbsp;vous</Suite>
+      <Suite href={lien(B, pages, 'suivi-ia/', 'suivi')}>Le rapport mensuel</Suite>
 
       <Fin B={B} demande="outils" bouton="Parlons de votre outil" titre={<>Dites-nous quel outil vous&nbsp;manque</>} />
     </main>

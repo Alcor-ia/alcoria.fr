@@ -1,8 +1,8 @@
 import { TexteMentions, TexteDonnees } from './Legal.jsx';
-import { OFFRES, DEMOS, RUBRIQUES, versPage } from './offres.js';
+import { ACCOMPAGNER, OFFRES, DEMOS, RUBRIQUES, versPage } from './offres.js';
 import cfg from '../../site.config.json';
 
-// the offer column lists the six offer pages (their section of the landing while a page is a draft), like the menu
+// the offer column lists the page of the accompaniment and the six offer pages (their section of the landing while a page is a draft), like the menu
 export function Pied({ B, hubs = {}, pages = {} }) {
   return (
     <footer className="pied">
@@ -10,8 +10,7 @@ export function Pied({ B, hubs = {}, pages = {} }) {
       <div className="wrap pied-haut">
         <nav className="pied-col" aria-labelledby="pied-offre">
           <h2 className="pied-titre" id="pied-offre">L'offre</h2>
-          {OFFRES.map(o => <a key={o.chemin} href={versPage(B, pages, o.chemin).href}>{o.nom}</a>)}
-          <a href={`${B}#prix`}>Les prix</a>
+          {[ACCOMPAGNER, ...OFFRES].map(o => <a key={o.chemin} href={versPage(B, pages, o.chemin).href}>{o.nom}</a>)}
         </nav>
         <nav className="pied-col" aria-labelledby="pied-lire">
           <h2 className="pied-titre" id="pied-lire">À lire</h2>

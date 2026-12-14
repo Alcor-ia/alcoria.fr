@@ -1,6 +1,6 @@
 # Carte des requêtes
 
-**Mise à jour du 7 décembre 2026 (Tom).** Le blog, les guides, les fiches de formation et les pages métiers sont en pause (`enPause` dans `apps/site/site.config.json`) : l'offre et les livrables d'abord, le SEO plus tard. Seule la rubrique « Exemples » est construite. Ce document reste le plan à reprendre à leur retour ; ses dates ne tiennent plus. Retirés de ce plan : le guide sur le financement (aucun financement n'est mentionné, nulle part : ni OPCO, ni CPF, ni Qualiopi), le coaching, l'atelier de 3 h, la direction IA externalisée et la page `/tarifs/`. Les prix se lisent sur l'accueil (`/#prix`) et sur chaque page d'offre. La section « C3. Financement » est supprimée ; les sections gardent leurs numéros.
+**Mise à jour du 7 décembre 2026 (Tom).** Le blog, les guides, les fiches de formation et les pages métiers sont en pause (`enPause` dans `apps/site/site.config.json`) : l'offre et les livrables d'abord, le SEO plus tard. Seule la rubrique « Exemples » est construite. Ce document reste le plan à reprendre à leur retour ; ses dates ne tiennent plus. Retirés de ce plan : le guide sur le financement (aucun financement n'est mentionné, nulle part : ni OPCO, ni CPF, ni Qualiopi), le coaching, l'atelier de 3 h, la direction IA externalisée et la page `/tarifs/`. Le site n'affiche aucun prix (Tom, 13 décembre 2026). La section « C3. Financement » est supprimée ; les sections gardent leurs numéros.
 
 3 décembre 2026. Une ligne = une requête = une page (règle : `strategie.md`, section 4). Avant de créer une page, cherche ici la requête et sa page cible. Une requête nouvelle s'ajoute avec sa date.
 
@@ -17,7 +17,7 @@
 | Requête | Intention | Volume | Page | Prio | Classés aujourd'hui | Angle pour mieux répondre |
 |---|---|---|---|---|---|---|
 | audit ia pme | comm | fort | /audit-ia/ | P3 | T, TIA, guides génériques | Le seul à dire ce que contient le document, en combien de jours, à quel prix, et qui vient (deux noms, deux visages) |
-| audit ia entreprise prix / combien coûte un audit ia | comm | moyen | /audit/#prix et /#prix | P1 | T (« méthode et coût 2026 »), TIA (fourchettes 2 000 à 8 000 €) | Un prix réel publié, la règle de déduction écrite, ce qui est inclus et ce qui ne l'est pas |
+| audit ia entreprise prix / combien coûte un audit ia | comm | moyen | /audit/ (sans prix : aucun prix sur le site (Tom, 13 décembre 2026)) | P1 | T (« méthode et coût 2026 »), TIA (fourchettes 2 000 à 8 000 €) | Un prix réel publié, la règle de déduction écrite, ce qui est inclus et ce qui ne l'est pas |
 | que contient un audit ia | info | faible | /blog/que-contient-un-audit-ia/ | P2 | T (PDF de 10 à 20 pages décrit), TIA | Une page type montrée, sur une entreprise fictive annoncée comme telle ; renvoie à /audit-ia/ |
 | audit ia avignon / audit ia vaucluse | local | faible | /audit-ia/ | P1 | Data Lumen, Versatik (page ville générique) | Un ou deux jours sur place dans le Vaucluse, Gard, Bouches-du-Rhône ; dirigeant présent ; page signée |
 | consultant ia avignon / consultant intelligence artificielle vaucluse | local | faible | / (accueil) | P1 | Data Lumen, Barberin, SAB84, Vpcrazy | Fondateurs nommés, faits vérifiables, prix publics, GBP |
@@ -99,4 +99,4 @@
 |---|---|---|---|---|---|
 | alcoria / alcoria avignon / alcoria ia | marque | faible | / | P1 | Vérifier les homonymes à l'immatriculation ; description d'une phrase identique partout |
 | tom andrieu / gabriel desbouis | marque | faible | /auteurs/tom-andrieu/, /auteurs/gabriel-desbouis/ | P1 | LinkedIn sortira devant : les deux pages se renvoient |
-| alcoria avis / alcoria tarifs | marque | faible | GBP, /#prix | P1 | Avis réels uniquement, jamais filtrés |
+| alcoria avis / alcoria tarifs | marque | faible | GBP | P1 | Avis réels uniquement, jamais filtrés |
