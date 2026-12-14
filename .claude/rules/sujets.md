@@ -42,7 +42,7 @@ Source : `commun.js:ACCOMPAGNEMENT` et le schéma `Accompagnement.jsx` (un seul 
 - Le haut de `Accueil.jsx` (le h1 « Nous accompagnons votre entreprise à l'ère de l'IA » et la ligne qui part du lecteur, `.claude/rules/copy.md` règle 11).
 - `offres.js:ACCOMPAGNER` (la ligne « Notre accompagnement » du menu et du pied), `Nav.jsx` (« L'offre » mène à la page, le bouton à côté ouvre le panneau : `src/js/nav.js`), `Pied.jsx`.
 - `tools/video-partage.js` (titre, premier plan et plan de la frise), `tools/logo-3d.js` (`OG.titre`, le h1 de l'accueil ; l'image `public/og/accompagnement.png`).
-- Les deux façons de rester touchent l'offre : Gabriel les relit (CLAUDE.md).
+- Les deux façons de rester touchent l'offre : Gabriel les relit (AGENTS.md).
 - Raison : Tom, 12 décembre 2026, après le test de Jean-Marie : les dirigeants voient l'IA comme un train lancé à pleine vitesse, nous les aidons à monter, puis nous ne partons pas à la fin de notre passage. Le même jour, il demande un schéma à la place de la frise en trois temps (« le commencement, c'est le choc de l'IA », des branches plutôt qu'un ordre 1-2-3-4), puis une forme moins « brut de décoffrage » et une page pour ce schéma, ouverte par « L'offre » du menu.
 
 ### Le parcours (rendez-vous, audit, rapport d'audit, formation, outil ou agent, formation à l'outil, rapport mensuel)
@@ -112,7 +112,7 @@ Source : `commun.js:DEFINITIONS` (`outil`), `commun.js:ANNONCES`, `commun.js:CON
 ### Vos logiciels (nous les connaissons et y intégrons l'IA)
 Source : `logos.js` et `Logos.jsx` (bandes `Defile`, `Bande`).
 - `Formation.jsx#ia` (bandes « Fournisseurs d'IA » et « Outils d'IA »).
-- `Outils.jsx#interface` (bande `Defile`), deux cartes du schéma de l'accompagnement (`Accompagnement.jsx#schema`, `Accueil.jsx#offre` : la même bande `Defile` des logiciels en bas de « Les process et moyens de production », et une bande `Defile` des fournisseurs d'IA et des agents en bas de « Vos outils sur mesure et vos agents »), `Outils.jsx#questions` (CRM, ERP), `Agent.jsx#questions`, `Agent.jsx#marche` (`agents-connus.js:AGENTS`), `Agent.jsx#anatomie` (`AgentSchema.jsx`).
+- `Outils.jsx#interface` (bande `Defile`), deux cartes du schéma de l'accompagnement (`Accompagnement.jsx#schema`, `Accueil.jsx#offre` : la même bande `Defile` des logiciels en bas de « Les process et moyens de production », et une bande `Defile` des fournisseurs d'IA et des agents en haut de « Vos outils sur mesure et vos agents »), `Outils.jsx#questions` (CRM, ERP), `Agent.jsx#questions`, `Agent.jsx#marche` (`agents-connus.js:AGENTS`), `Agent.jsx#anatomie` (`AgentSchema.jsx`).
 - `Pages.jsx` (À propos : « Des outils qui vous appartiennent »).
 - `tools/video-partage.js` (plan des logos), `src/3d/scenes/agent-logiciels.js`.
 
