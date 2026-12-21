@@ -153,7 +153,7 @@ if (pied) {
     const proche = ptr ? Math.max(0, 1 - Math.hypot(ptr[0] - mz.X, ptr[1] - mz.Y) / 120) : 0;
     vu += ((trouve ? 1 : proche) - vu) * .1;
     if (vu > .02) { halo(ax, ay, 14 * vu, '250,187,60', .45 * vu); halo(ax, ay, 3, '246,231,189', vu); }
-    if (!trouve && proche > .8) { trouve = true; boite.classList.add('trouve'); }
+    if (!trouve && proche > .8) trouve = true;
     g.globalAlpha = 1;
   }
 

@@ -163,8 +163,6 @@ p { text-wrap: pretty; }
 /* footer: the Big Dipper drawn in fine lines (find Alcor next to Mizar with the pointer),
    live Avignon time, and a giant wordmark lit by a gold spotlight that follows the pointer */
 .pied { position: relative; background: var(--nuit); color: var(--papier); overflow: hidden; padding-bottom: env(safe-area-inset-bottom, 0px); border-top: 1px solid var(--traitn); }
-.ciel-msg { position: absolute; right: var(--gr); top: 0; font: italic 500 clamp(1rem, 1.6vw, 1.5rem)/1 var(--f-titre); color: var(--or); opacity: 0; transform: translateY(8px); transition: opacity .6s ease, transform .6s var(--ease); pointer-events: none; }
-.geant.trouve .ciel-msg { opacity: 1; transform: none; }
 .pied-haut { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto; gap: 28px clamp(24px, 4vw, 4rem); align-items: start; padding-block: clamp(28px, 4vw, 3rem); border-top: 1px solid var(--traitn); }
 .pied-col { display: grid; gap: 6px; }
 .pied a { text-decoration: none; color: rgba(239,237,232,.72); transition: color .2s ease; }

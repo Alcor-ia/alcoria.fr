@@ -27,7 +27,7 @@ export function Pied({ B, hubs = {}, pages = {} }) {
           <a className="haut" href="#top">Haut de page <span aria-hidden="true">↑</span></a>
         </div>
       </div>
-      <div className="geant" aria-hidden="true"><canvas className="geant-c"></canvas><p className="ciel-msg">Il faut de bons yeux.</p></div>
+      <div className="geant" aria-hidden="true"><canvas className="geant-c"></canvas></div>
       <div className="wrap pied-bas">
         <span>© 2026 Alcoria · SAS en cours d'immatriculation</span>
         <span className="legal-liens">
